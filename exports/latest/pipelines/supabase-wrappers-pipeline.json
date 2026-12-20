@@ -1,8 +1,8 @@
 {
   "org": "supabase",
   "repository": "wrappers",
-  "sha": "e42239a8ddfd6b195e40fe9497f2b440a477aeef",
-  "analyzed_at": "2026-12-13T22:37:43Z",
+  "sha": "e6200d846af1d395abd8469dde337303ff4d9ef8",
+  "analyzed_at": "2026-12-20T13:14:04Z",
   "workflows": [
     {
       "id": "coverage.yml",
@@ -534,7 +534,7 @@
           "id": "test_wasm",
           "name": "Run Wasm wrappers tests",
           "runner": "blacksmith-4vcpu-ubuntu-2404",
-          "steps_count": 12,
+          "steps_count": 13,
           "needs": [
             "changes"
           ]
@@ -606,8 +606,8 @@
           "message": "Job 'test_upgrade' step 6 interpolates untrusted event context or writes untrusted data to $GITHUB_ENV/$GITHUB_PATH.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/test_wrappers.yml",
-          "start_line": 202,
-          "end_line": 211,
+          "start_line": 216,
+          "end_line": 225,
           "remediation": "Pass untrusted GitHub context values through intermediate step 'env:' variables, quote shell expansions, and avoid writing untrusted data to $GITHUB_ENV or $GITHUB_PATH."
         },
         {
@@ -617,8 +617,8 @@
           "message": "Job 'test_upgrade' step 7 interpolates untrusted event context or writes untrusted data to $GITHUB_ENV/$GITHUB_PATH.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/test_wrappers.yml",
-          "start_line": 213,
-          "end_line": 220,
+          "start_line": 227,
+          "end_line": 234,
           "remediation": "Pass untrusted GitHub context values through intermediate step 'env:' variables, quote shell expansions, and avoid writing untrusted data to $GITHUB_ENV or $GITHUB_PATH."
         },
         {
@@ -651,7 +651,7 @@
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/test_wrappers.yml",
           "start_line": 103,
-          "end_line": 162,
+          "end_line": 177,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         },
         {
@@ -661,8 +661,8 @@
           "message": "Job 'test_upgrade' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/test_wrappers.yml",
-          "start_line": 167,
-          "end_line": 252,
+          "start_line": 181,
+          "end_line": 266,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         }
       ]

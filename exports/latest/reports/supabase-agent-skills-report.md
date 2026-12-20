@@ -59,7 +59,7 @@ graph TD;
 
 - **Overall Grade**: `D` (63.21/100)
 - **Technical Debt Score**: 36.79
-- **Estimated Remediation Effort**: 101.64h
+- **Estimated Remediation Effort**: 102.64h
 
 | Dimension | Grade | Score | Weight | Details |
 | :--- | :---: | :---: | :---: | :--- |
@@ -67,7 +67,7 @@ graph TD;
 | Dependency Health | `A` | 95.38 | 0.15 | dependencies=119, outdated=0, vulnerable=11, has_lockfile=True |
 | Maintainability | `A` | 94.00 | 0.15 | avg_cognitive=1.43, max_cognitive=6, fitness_violations=1, oversized_files=0 |
 | Pipeline Health | `D` | 62.00 | 0.15 | workflows=2, operational_antipatterns=5, parallel_branches=False |
-| Security | `F` | 0.00 | 0.20 | vulnerabilities=77, secrets=0, pipeline_security_findings=3 |
+| Security | `F` | 0.00 | 0.20 | vulnerabilities=78, secrets=0, pipeline_security_findings=3 |
 | Test Coverage | `C` | 70.00 | 0.15 | coverage=unavailable, ci_test_job=True, test_files_detected=True |
 
 ## Architecture Fitness & Workspace Boundaries
@@ -76,7 +76,7 @@ graph TD;
 
 ## Supply Chain Dependencies, Vulnerabilities & Secrets
 
-- **Dependencies Parsed**: 119 | **Vulnerabilities**: 77 | **Secrets**: 0
+- **Dependencies Parsed**: 119 | **Vulnerabilities**: 78 | **Secrets**: 0
 
 ### Known Vulnerabilities (OSV)
 - **[MEDIUM] `GHSA-23hp-3jrh-7fpw`** `tar` `7.5.15` (fixed: `none`, REACHABLE_FROM_RUNTIME)
@@ -163,18 +163,18 @@ flowchart LR
     classDef atlasJob fill:#171c22,stroke:#8d9199,stroke-width:1px,color:#dfe3eb
     classDef atlasTarget fill:#005227,stroke:#8bd99b,stroke-width:1.5px,color:#a7f6b6
     subgraph code_modules["Code Modules"]
-        mod_93c7810d_047a_4008_a237_ffc1e5f27ede["93c7810d-047a-4008-a237-ffc1e5f27ede"]:::atlasCategory
+        mod_c07d2d68_e5e9_4eb5_9131_be341765848d["c07d2d68-e5e9-4eb5-9131-be341765848d"]:::atlasCategory
     end
     subgraph ci_jobs["CI/CD Jobs"]
         job_ci_yml_test["ci.yml#test"]:::atlasJob
         job_release_yml_release["release.yml#release"]:::atlasJob
     end
-    mod_93c7810d_047a_4008_a237_ffc1e5f27ede -->|BUILT_BY| job_ci_yml_test
-    mod_93c7810d_047a_4008_a237_ffc1e5f27ede -->|DEPLOYED_BY| job_release_yml_release
+    mod_c07d2d68_e5e9_4eb5_9131_be341765848d -->|BUILT_BY| job_ci_yml_test
+    mod_c07d2d68_e5e9_4eb5_9131_be341765848d -->|DEPLOYED_BY| job_release_yml_release
 ```
 
-- `93c7810d-047a-4008-a237-ffc1e5f27ede` (code_module) --[BUILT_BY]--> `ci.yml#test` (ci_job)
-- `93c7810d-047a-4008-a237-ffc1e5f27ede` (code_module) --[DEPLOYED_BY]--> `release.yml#release` (ci_job)
+- `c07d2d68-e5e9-4eb5-9131-be341765848d` (code_module) --[BUILT_BY]--> `ci.yml#test` (ci_job)
+- `c07d2d68-e5e9-4eb5-9131-be341765848d` (code_module) --[DEPLOYED_BY]--> `release.yml#release` (ci_job)
 
 
 ## CI/CD Pipeline Topology

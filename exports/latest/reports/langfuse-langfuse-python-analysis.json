@@ -1,18 +1,18 @@
 {
   "repository": "langfuse/langfuse-python",
-  "sha": "45e9ccecddb923287b04b00232552bbfbe4d02bd",
+  "sha": "3e717b67299b4a4b13a43352fd7604f2c2df2510",
   "ecosystem": "Python",
   "metrics": {
     "files_analyzed": 676,
-    "loc": 139306,
-    "sloc": 116457,
+    "loc": 139375,
+    "sloc": 116523,
     "component_count": 35,
     "avg_cyclomatic_complexity": 2.6,
-    "max_cyclomatic_complexity": 54,
+    "max_cyclomatic_complexity": 59,
     "ast_engine": "tree-sitter",
     "avg_cognitive_complexity": 2.07,
-    "max_cognitive_complexity": 130,
-    "duplication_pct": 90.68,
+    "max_cognitive_complexity": 131,
+    "duplication_pct": 90.66,
     "dead_code_count": 7,
     "dead_code_symbols": [
       {
@@ -60,9 +60,9 @@
       },
       {
         "file": "langfuse/langchain/CallbackHandler.py",
-        "loc": 1868,
-        "cyclomatic": 273,
-        "cognitive": 395
+        "loc": 1884,
+        "cyclomatic": 278,
+        "cognitive": 406
       },
       {
         "file": "langfuse/_client/client.py",
@@ -733,7 +733,7 @@
             },
             {
               "name": "Install uv and set Python version",
-              "uses": "astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d",
+              "uses": "astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951",
               "with": {
                 "version": "0.11.2",
                 "python-version": "3.13",
@@ -761,7 +761,7 @@
             },
             {
               "name": "Install uv and set Python version",
-              "uses": "astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d",
+              "uses": "astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951",
               "with": {
                 "version": "0.11.2",
                 "python-version": "3.13",
@@ -826,7 +826,7 @@
             },
             {
               "name": "Install uv and set Python version",
-              "uses": "astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d",
+              "uses": "astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951",
               "with": {
                 "version": "0.11.2",
                 "python-version": "${{ matrix.python-version }}",
@@ -918,7 +918,7 @@
             {
               "name": "Install uv and set Python version",
               "if": "${{ env.SKIP_LIVE_PROVIDER != 'true' }}",
-              "uses": "astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d",
+              "uses": "astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951",
               "with": {
                 "version": "0.11.2",
                 "python-version": "3.13",
@@ -1381,7 +1381,7 @@
             },
             {
               "name": "Initialize CodeQL",
-              "uses": "github/codeql-action/init@915412ff23e8b7659517e607487dbeae018f2934",
+              "uses": "github/codeql-action/init@819595899d1cfe1cc8699600736abce75d59edb3",
               "with": {
                 "languages": "${{ matrix.language }}",
                 "build-mode": "${{ matrix.build-mode }}"
@@ -1394,7 +1394,7 @@
             },
             {
               "name": "Perform CodeQL Analysis",
-              "uses": "github/codeql-action/analyze@915412ff23e8b7659517e607487dbeae018f2934",
+              "uses": "github/codeql-action/analyze@819595899d1cfe1cc8699600736abce75d59edb3",
               "with": {
                 "category": "/language:${{matrix.language}}"
               }
@@ -1666,7 +1666,7 @@
             },
             {
               "name": "Install uv and set Python version",
-              "uses": "astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d",
+              "uses": "astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951",
               "with": {
                 "version": "0.11.2",
                 "python-version": "3.12",
@@ -2328,7 +2328,7 @@
         "score": 36.0,
         "grade": "F",
         "weight": 0.2,
-        "details": "avg_cc=2.60, max_cc=54, duplication=90.68%, dead_code=7"
+        "details": "avg_cc=2.60, max_cc=59, duplication=90.66%, dead_code=7"
       },
       "security": {
         "name": "Security",
@@ -2342,7 +2342,7 @@
         "score": 37.0,
         "grade": "F",
         "weight": 0.15,
-        "details": "avg_cognitive=2.07, max_cognitive=130, fitness_violations=3, oversized_files=23"
+        "details": "avg_cognitive=2.07, max_cognitive=131, fitness_violations=3, oversized_files=23"
       },
       "test_coverage": {
         "name": "Test Coverage",
@@ -5704,7 +5704,7 @@
       "rule_id": "ATRUSS-ARCH-005",
       "type": "COMPLEXITY_THRESHOLD",
       "severity": "MEDIUM",
-      "message": "Repository duplication_pct (90.68) exceeds policy threshold (15.0).",
+      "message": "Repository duplication_pct (90.66) exceeds policy threshold (15.0).",
       "source_component": "langfuse/openai.py",
       "target_component": "duplication_pct",
       "source_layer": "REPOSITORY",
@@ -5717,7 +5717,7 @@
       "rule_id": "ATRUSS-ARCH-005",
       "type": "COMPLEXITY_THRESHOLD",
       "severity": "MEDIUM",
-      "message": "Repository max_cognitive_complexity (130.0) exceeds policy threshold (25.0).",
+      "message": "Repository max_cognitive_complexity (131.0) exceeds policy threshold (25.0).",
       "source_component": "langfuse/openai.py",
       "target_component": "max_cognitive_complexity",
       "source_layer": "REPOSITORY",
@@ -5730,7 +5730,7 @@
       "rule_id": "ATRUSS-ARCH-005",
       "type": "COMPLEXITY_THRESHOLD",
       "severity": "MEDIUM",
-      "message": "Repository max_cyclomatic_complexity (54.0) exceeds policy threshold (20.0).",
+      "message": "Repository max_cyclomatic_complexity (59.0) exceeds policy threshold (20.0).",
       "source_component": "langfuse/openai.py",
       "target_component": "max_cyclomatic_complexity",
       "source_layer": "REPOSITORY",
@@ -5749,91 +5749,91 @@
       "relationship": "DEPLOYS_TO"
     },
     {
-      "source": "087f69d8-aa68-46e6-adf5-ace14b801d38",
+      "source": "7d1d729f-1295-470d-9505-f1d7d8335cc6",
       "source_type": "code_module",
       "target": "ci.yml#all-tests-passed",
       "target_type": "ci_job",
       "relationship": "BUILT_BY"
     },
     {
-      "source": "087f69d8-aa68-46e6-adf5-ace14b801d38",
+      "source": "7d1d729f-1295-470d-9505-f1d7d8335cc6",
       "source_type": "code_module",
       "target": "ci.yml#e2e-tests",
       "target_type": "ci_job",
       "relationship": "BUILT_BY"
     },
     {
-      "source": "087f69d8-aa68-46e6-adf5-ace14b801d38",
+      "source": "7d1d729f-1295-470d-9505-f1d7d8335cc6",
       "source_type": "code_module",
       "target": "ci.yml#linting",
       "target_type": "ci_job",
       "relationship": "BUILT_BY"
     },
     {
-      "source": "087f69d8-aa68-46e6-adf5-ace14b801d38",
+      "source": "7d1d729f-1295-470d-9505-f1d7d8335cc6",
       "source_type": "code_module",
       "target": "ci.yml#type-checking",
       "target_type": "ci_job",
       "relationship": "BUILT_BY"
     },
     {
-      "source": "087f69d8-aa68-46e6-adf5-ace14b801d38",
+      "source": "7d1d729f-1295-470d-9505-f1d7d8335cc6",
       "source_type": "code_module",
       "target": "ci.yml#unit-tests",
       "target_type": "ci_job",
       "relationship": "BUILT_BY"
     },
     {
-      "source": "087f69d8-aa68-46e6-adf5-ace14b801d38",
+      "source": "7d1d729f-1295-470d-9505-f1d7d8335cc6",
       "source_type": "code_module",
       "target": "cla-gate.yml#evaluate",
       "target_type": "ci_job",
       "relationship": "BUILT_BY"
     },
     {
-      "source": "087f69d8-aa68-46e6-adf5-ace14b801d38",
+      "source": "7d1d729f-1295-470d-9505-f1d7d8335cc6",
       "source_type": "code_module",
       "target": "claude-review-maintainer-prs.yml#comment",
       "target_type": "ci_job",
       "relationship": "BUILT_BY"
     },
     {
-      "source": "087f69d8-aa68-46e6-adf5-ace14b801d38",
+      "source": "7d1d729f-1295-470d-9505-f1d7d8335cc6",
       "source_type": "code_module",
       "target": "codeql.yml#analyze",
       "target_type": "ci_job",
       "relationship": "BUILT_BY"
     },
     {
-      "source": "087f69d8-aa68-46e6-adf5-ace14b801d38",
+      "source": "7d1d729f-1295-470d-9505-f1d7d8335cc6",
       "source_type": "code_module",
       "target": "dependabot-merge.yml#dependabot",
       "target_type": "ci_job",
       "relationship": "BUILT_BY"
     },
     {
-      "source": "087f69d8-aa68-46e6-adf5-ace14b801d38",
+      "source": "7d1d729f-1295-470d-9505-f1d7d8335cc6",
       "source_type": "code_module",
       "target": "package-availability-check.yml#build",
       "target_type": "ci_job",
       "relationship": "BUILT_BY"
     },
     {
-      "source": "087f69d8-aa68-46e6-adf5-ace14b801d38",
+      "source": "7d1d729f-1295-470d-9505-f1d7d8335cc6",
       "source_type": "code_module",
       "target": "validate-pr-title.yml#validate-pr-title",
       "target_type": "ci_job",
       "relationship": "BUILT_BY"
     },
     {
-      "source": "087f69d8-aa68-46e6-adf5-ace14b801d38",
+      "source": "7d1d729f-1295-470d-9505-f1d7d8335cc6",
       "source_type": "code_module",
       "target": "zizmor.yml#zizmor",
       "target_type": "ci_job",
       "relationship": "BUILT_BY"
     },
     {
-      "source": "087f69d8-aa68-46e6-adf5-ace14b801d38",
+      "source": "7d1d729f-1295-470d-9505-f1d7d8335cc6",
       "source_type": "code_module",
       "target": "release.yml#release-python-sdk",
       "target_type": "ci_job",

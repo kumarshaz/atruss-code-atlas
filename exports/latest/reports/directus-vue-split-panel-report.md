@@ -57,17 +57,17 @@ graph TD;
 
 ## 6-Dimension Repository Scorecard
 
-- **Overall Grade**: `F` (53.56/100)
-- **Technical Debt Score**: 46.44
-- **Estimated Remediation Effort**: 359.96h
+- **Overall Grade**: `F` (53.55/100)
+- **Technical Debt Score**: 46.45
+- **Estimated Remediation Effort**: 364.97h
 
 | Dimension | Grade | Score | Weight | Details |
 | :--- | :---: | :---: | :---: | :--- |
 | Code Quality | `F` | 59.54 | 0.20 | avg_cc=3.49, max_cc=24, duplication=84.27%, dead_code=0 |
-| Dependency Health | `A` | 97.67 | 0.15 | dependencies=1634, outdated=0, vulnerable=76, has_lockfile=True |
+| Dependency Health | `A` | 97.61 | 0.15 | dependencies=1634, outdated=0, vulnerable=78, has_lockfile=True |
 | Maintainability | `F` | 57.00 | 0.15 | avg_cognitive=4.21, max_cognitive=40, fitness_violations=3, oversized_files=0 |
 | Pipeline Health | `F` | 53.00 | 0.15 | workflows=4, operational_antipatterns=7, parallel_branches=False |
-| Security | `F` | 0.00 | 0.20 | vulnerabilities=310, secrets=0, pipeline_security_findings=7 |
+| Security | `F` | 0.00 | 0.20 | vulnerabilities=315, secrets=0, pipeline_security_findings=7 |
 | Test Coverage | `C` | 70.00 | 0.15 | coverage=unavailable, ci_test_job=True, test_files_detected=True |
 
 ## Architecture Fitness & Workspace Boundaries
@@ -78,7 +78,7 @@ graph TD;
 
 ## Supply Chain Dependencies, Vulnerabilities & Secrets
 
-- **Dependencies Parsed**: 1634 | **Vulnerabilities**: 310 | **Secrets**: 0
+- **Dependencies Parsed**: 1634 | **Vulnerabilities**: 315 | **Secrets**: 0
 
 ### Known Vulnerabilities (OSV)
 - **[MEDIUM] `GHSA-22jm-h49p-29qw`** `@modelcontextprotocol/sdk` `1.29.0` (fixed: `none`, UNREACHABLE_DORMANT)

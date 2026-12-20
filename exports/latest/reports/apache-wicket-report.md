@@ -6,34 +6,34 @@ description: Arc42 and Pipeline report for apache/wicket
 # Repository Architecture Analysis: apache/wicket
 
 ## Metadata
-- **SHA**: `c7e6a691c1e1fc0998103ea723e53e6942008863`
+- **SHA**: `797cafa92ced67a06cee447f2349f5b462cac14a`
 - **Primary Ecosystem**: Java
 
 ## Quality Metrics
 - **ast_engine**: tree-sitter
-- **avg_cognitive_complexity**: 1.95
-- **avg_cyclomatic_complexity**: 2.54
-- **component_count**: 63
+- **avg_cognitive_complexity**: 1.85
+- **avg_cyclomatic_complexity**: 2.43
+- **component_count**: 64
 - **dead_code_count**: 24
 - **dead_code_symbols**: 24 entry(ies)
-- **duplication_pct**: 88.75
+- **duplication_pct**: 88.81
 - **file_complexities**: 25 entry(ies)
-- **files_analyzed**: 3619
+- **files_analyzed**: 3655
 - **fitness_passed**: False
 - **fitness_violation_count**: 3
 - **framework**: Spring Boot
 - **import_edges**: 100 entry(ies)
-- **loc**: 488303
+- **loc**: 494662
 - **max_cognitive_complexity**: 93
 - **max_cyclomatic_complexity**: 56
-- **sloc**: 258668
-- **test_file_count**: 2832
+- **sloc**: 262600
+- **test_file_count**: 2879
 
 # Architecture: apache/wicket
 
 ## Context
 - **Repository**: `apache/wicket`
-- **SHA**: `c7e6a691c1e1fc0998103ea723e53e6942008863`
+- **SHA**: `797cafa92ced67a06cee447f2349f5b462cac14a`
 - **Ecosystem**: Java
 - **Framework**: Spring Boot
 
@@ -49,7 +49,7 @@ graph TD;
   classDef atlasTarget fill:#005227,stroke:#8bd99b,stroke-width:1.5px,color:#a7f6b6
   classDef atlasAlert fill:#93000a,stroke:#ffb4ab,stroke-width:1.5px,color:#ffdad6
   classDef atlasMore fill:#252a31,stroke:#8d9199,stroke-dasharray:4 4,color:#c3c6cf
-    repo_root(["apache/wicket (63 components)"]):::atlasRoot
+    repo_root(["apache/wicket (64 components)"]):::atlasRoot
     subgraph sg_dir_0_wicket_examples["wicket-examples (15)"]
       direction TB
       dir_0_wicket_examples["wicket-examples (15)"]:::atlasCategory
@@ -72,7 +72,7 @@ graph TD;
       dir_1_wicket_experimental --> sub_1_more
     end
     repo_root --> dir_1_wicket_experimental
-    dir_2_testing["testing (5)"]:::atlasCategory
+    dir_2_testing["testing (6)"]:::atlasCategory
     repo_root --> dir_2_testing
     dir_3_wicket_native_websocket["wicket-native-websocket (4)"]:::atlasCategory
     repo_root --> dir_3_wicket_native_websocket
@@ -84,11 +84,11 @@ graph TD;
 
 ## Component Details
 
-Showing top 60 representative components out of 63 across 32 module group(s):
+Showing top 60 representative components out of 64 across 32 module group(s):
 
 - **Module `wicket-examples`** (15 components — UI_COMPONENT: 12, MODULE: 2, CONFIG: 1)
 - **Module `wicket-experimental`** (10 components — MODULE: 10)
-- **Module `testing`** (5 components — MODULE: 4, DATA_ACCESS_LAYER: 1)
+- **Module `testing`** (6 components — MODULE: 5, DATA_ACCESS_LAYER: 1)
 - **Module `wicket-native-websocket`** (4 components — MODULE: 4)
 - **Module `archetypes`** (2 components — MODULE: 2)
 - **Module `(root)`** (1 components — MODULE: 1)
@@ -125,6 +125,7 @@ Showing top 60 representative components out of 63 across 32 module group(s):
 - **wicket-bean-validation** (`wicket-bean-validation/pom.xml`): MODULE
 - **wicket-benchmarks** (`wicket-benchmarks/pom.xml`): MODULE
 - **wicket-bom** (`wicket-bom/pom.xml`): MODULE
+- **wicket-browser-tests** (`testing/wicket-browser-tests/pom.xml`): MODULE
 - **wicket-cdi** (`wicket-cdi/pom.xml`): MODULE
 - **wicket-cdi-tests** (`wicket-cdi-tests/pom.xml`): MODULE
 - **wicket-common-tests** (`testing/wicket-common-tests/pom.xml`): MODULE
@@ -158,32 +159,31 @@ Showing top 60 representative components out of 63 across 32 module group(s):
 - **wicket-resumable-upload** (`wicket-experimental/wicket-resumable-upload/pom.xml`): MODULE
 - **wicket-spring** (`wicket-spring/pom.xml`): MODULE
 - **wicket-tester** (`wicket-tester/pom.xml`): MODULE
-- **wicket-threadtest** (`testing/wicket-threadtest/pom.xml`): MODULE
 
 ## 6-Dimension Repository Scorecard
 
-- **Overall Grade**: `F` (51.02/100)
-- **Technical Debt Score**: 48.98
-- **Estimated Remediation Effort**: 627.50h
+- **Overall Grade**: `F` (51.27/100)
+- **Technical Debt Score**: 48.73
+- **Estimated Remediation Effort**: 672.94h
 
 | Dimension | Grade | Score | Weight | Details |
 | :--- | :---: | :---: | :---: | :--- |
-| Code Quality | `F` | 30.00 | 0.20 | avg_cc=2.54, max_cc=56, duplication=88.75%, dead_code=24 |
-| Dependency Health | `A` | 96.10 | 0.15 | dependencies=1268, outdated=0, vulnerable=99, has_lockfile=True |
-| Maintainability | `F` | 37.00 | 0.15 | avg_cognitive=1.95, max_cognitive=93, fitness_violations=3, oversized_files=21 |
-| Pipeline Health | `A` | 97.00 | 0.15 | workflows=1, operational_antipatterns=1, parallel_branches=False |
-| Security | `F` | 0.00 | 0.20 | vulnerabilities=555, secrets=0, pipeline_security_findings=0 |
-| Test Coverage | `C` | 70.00 | 0.15 | coverage=unavailable, ci_test_job=False, test_files_detected=True |
+| Code Quality | `F` | 30.00 | 0.20 | avg_cc=2.43, max_cc=56, duplication=88.81%, dead_code=24 |
+| Dependency Health | `A` | 95.81 | 0.15 | dependencies=1277, outdated=0, vulnerable=107, has_lockfile=True |
+| Maintainability | `F` | 37.00 | 0.15 | avg_cognitive=1.85, max_cognitive=93, fitness_violations=3, oversized_files=21 |
+| Pipeline Health | `A` | 99.00 | 0.15 | workflows=1, operational_antipatterns=2, parallel_branches=True |
+| Security | `F` | 0.00 | 0.20 | vulnerabilities=600, secrets=0, pipeline_security_findings=0 |
+| Test Coverage | `C` | 70.00 | 0.15 | coverage=unavailable, ci_test_job=True, test_files_detected=True |
 
 ## Architecture Fitness & Workspace Boundaries
 
-- **[MEDIUM] `ATRUSS-ARCH-005` (COMPLEXITY_THRESHOLD)**: Repository duplication_pct (88.75) exceeds policy threshold (15.0).
+- **[MEDIUM] `ATRUSS-ARCH-005` (COMPLEXITY_THRESHOLD)**: Repository duplication_pct (88.81) exceeds policy threshold (15.0).
 - **[MEDIUM] `ATRUSS-ARCH-005` (COMPLEXITY_THRESHOLD)**: Repository max_cognitive_complexity (93.0) exceeds policy threshold (25.0).
 - **[MEDIUM] `ATRUSS-ARCH-005` (COMPLEXITY_THRESHOLD)**: Repository max_cyclomatic_complexity (56.0) exceeds policy threshold (20.0).
 
 ## Supply Chain Dependencies, Vulnerabilities & Secrets
 
-- **Dependencies Parsed**: 1268 | **Vulnerabilities**: 555 | **Secrets**: 0
+- **Dependencies Parsed**: 1277 | **Vulnerabilities**: 600 | **Secrets**: 0
 
 ### Known Vulnerabilities (OSV)
 - **[MEDIUM] `GHSA-23c5-xmqv-rm74`** `minimatch` `3.0.8` (fixed: `none`, UNREACHABLE_DORMANT)
@@ -216,6 +216,8 @@ Showing top 60 representative components out of 63 across 32 module group(s):
 - **[MEDIUM] `GHSA-244g-8368-6wr9`** `org.apache.wicket:wicket-core` `` (fixed: `none`, REACHABLE_FROM_RUNTIME)
 - **[MEDIUM] `GHSA-244g-8368-6wr9`** `org.apache.wicket:wicket-core` `` (fixed: `none`, REACHABLE_FROM_RUNTIME)
 - **[MEDIUM] `GHSA-244g-8368-6wr9`** `org.apache.wicket:wicket-core` `` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-244g-8368-6wr9`** `org.apache.wicket:wicket-core` `` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-26vr-8j45-3r4w`** `org.eclipse.jetty:jetty-server` `` (fixed: `none`, REACHABLE_FROM_RUNTIME)
 - **[MEDIUM] `GHSA-26vr-8j45-3r4w`** `org.eclipse.jetty:jetty-server` `` (fixed: `none`, REACHABLE_FROM_RUNTIME)
 - **[MEDIUM] `GHSA-26vr-8j45-3r4w`** `org.eclipse.jetty:jetty-server` `` (fixed: `none`, REACHABLE_FROM_RUNTIME)
 - **[MEDIUM] `GHSA-26vr-8j45-3r4w`** `org.eclipse.jetty:jetty-server` `` (fixed: `none`, REACHABLE_FROM_RUNTIME)
@@ -224,8 +226,6 @@ Showing top 60 representative components out of 63 across 32 module group(s):
 - **[MEDIUM] `GHSA-2rmj-mq67-h97g`** `org.springframework:spring-web` `` (fixed: `none`, REACHABLE_FROM_RUNTIME)
 - **[MEDIUM] `GHSA-2rmj-mq67-h97g`** `org.springframework:spring-web` `` (fixed: `none`, REACHABLE_FROM_RUNTIME)
 - **[MEDIUM] `GHSA-2wrp-6fg6-hmc5`** `org.springframework:spring-web` `` (fixed: `none`, REACHABLE_FROM_RUNTIME)
-- **[MEDIUM] `GHSA-2wrp-6fg6-hmc5`** `org.springframework:spring-web` `` (fixed: `none`, REACHABLE_FROM_RUNTIME)
-- **[MEDIUM] `GHSA-37g9-w4hg-h9qr`** `ws` `7.5.9` (fixed: `none`, UNREACHABLE_DORMANT)
 
 ### Inventory Sample
 - `com.github.axet:kaptcha` `0.0.9` (Maven, `wicket-examples/pom.xml`)
@@ -258,7 +258,7 @@ Showing top 60 representative components out of 63 across 32 module group(s):
 - `jakarta.servlet:jakarta.servlet-api` `6.1.0` (Maven, `pom.xml`)
 - `jakarta.validation:jakarta.validation-api` `*` (Maven, `wicket-bean-validation/pom.xml`)
 - `jakarta.validation:jakarta.validation-api` `*` (Maven, `wicket-examples/pom.xml`)
-- ... (+1238 more dependencies)
+- ... (+1247 more dependencies)
 
 ## Section 7: Code-to-Cloud Deployment Traceability
 
@@ -270,16 +270,24 @@ flowchart LR
     classDef atlasJob fill:#171c22,stroke:#8d9199,stroke-width:1px,color:#dfe3eb
     classDef atlasTarget fill:#005227,stroke:#8bd99b,stroke-width:1.5px,color:#a7f6b6
     subgraph code_modules["Code Modules"]
+        mod_testing_wicket_browser_tests["testing/wicket-browser-tests"]:::atlasCategory
         mod_wicket["wicket"]:::atlasCategory
         mod_wicket_examples["wicket-examples"]:::atlasCategory
     end
     subgraph build_artifacts["Build Artifacts / Containers"]
         art_wicket_examples_Dockerfile["wicket-examples/Dockerfile"]:::atlasWorkflow
     end
+    subgraph ci_jobs["CI/CD Jobs"]
+        job_maven_yml_browser_tests["maven.yml#browser-tests"]:::atlasJob
+    end
+    mod_testing_wicket_browser_tests -->|BUILT_BY| job_maven_yml_browser_tests
+    mod_wicket -->|BUILT_BY| job_maven_yml_browser_tests
     mod_wicket -->|PACKAGED_BY| art_wicket_examples_Dockerfile
     mod_wicket_examples -->|PACKAGED_BY| art_wicket_examples_Dockerfile
 ```
 
+- `testing/wicket-browser-tests` (code_module) --[BUILT_BY]--> `maven.yml#browser-tests` (ci_job)
+- `wicket` (code_module) --[BUILT_BY]--> `maven.yml#browser-tests` (ci_job)
 - `wicket` (code_module) --[PACKAGED_BY]--> `wicket-examples/Dockerfile` (container)
 - `wicket-examples` (code_module) --[PACKAGED_BY]--> `wicket-examples/Dockerfile` (container)
 
@@ -299,5 +307,6 @@ graph TD;
   subgraph Java_CI_0["Java CI"]
     direction TB
     0_build["build"]:::atlasJob
+    0_browser_tests["browser-tests"]:::atlasJob
   end
 ```

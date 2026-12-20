@@ -1,8 +1,8 @@
 {
   "org": "nextcloud",
   "repository": "serverinfo",
-  "sha": "f4bece34a1c81a2253990025cd21bf7e37ec8df8",
-  "analyzed_at": "2026-12-13T22:37:45Z",
+  "sha": "2f565d78904201c88b82111cabaaf56cfbd5272d",
+  "analyzed_at": "2026-12-20T13:14:06Z",
   "workflows": [
     {
       "id": "ai-policy.yml",
@@ -126,6 +126,58 @@
           "file_source": ".github/workflows/block-merge-freeze.yml",
           "start_line": 23,
           "end_line": 57,
+          "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
+        }
+      ]
+    },
+    {
+      "id": "block-stable-migrations.yml",
+      "path": ".github/workflows/block-stable-migrations.yml",
+      "name": "Block migrations on stable branches",
+      "triggers": [
+        "pull_request"
+      ],
+      "jobs": [
+        {
+          "id": "block-stable-migrations",
+          "name": "Block migrations on stable branches",
+          "runner": "${{ fromJSON(vars.RUNS_ON_UBUNTU_LATEST_LOW || '\"ubuntu-latest-low\"') }}",
+          "steps_count": 2,
+          "needs": []
+        }
+      ],
+      "dag_metrics": {
+        "node_count": 1,
+        "edge_count": 0,
+        "is_valid_dag": true,
+        "max_depth": 0
+      },
+      "cross_workflow_edges": [],
+      "blast_radius": {
+        "betweenness_centrality": {
+          "block-stable-migrations": 0.0
+        },
+        "pagerank": {
+          "block-stable-migrations": 1.0
+        },
+        "downstream_impact": {
+          "block-stable-migrations": []
+        },
+        "critical_nodes": [
+          "block-stable-migrations"
+        ],
+        "max_blast_radius": 0
+      },
+      "anti_patterns": [
+        {
+          "rule_id": "ATRUSS-PIPE-012",
+          "type": "NO_TIMEOUT",
+          "severity": "LOW",
+          "message": "Job 'block-stable-migrations' omits 'timeout-minutes', risking 360-minute hung runners.",
+          "entity_type": "PIPELINE",
+          "file_source": ".github/workflows/block-stable-migrations.yml",
+          "start_line": 25,
+          "end_line": 46,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         }
       ]
@@ -1540,16 +1592,16 @@
     {
       "id": "pr-feedback.yml",
       "path": ".github/workflows/pr-feedback.yml",
-      "name": "Ask for feedback on PRs",
+      "name": "No-op please remove this workflow",
       "triggers": [
-        "schedule"
+        "pull_request"
       ],
       "jobs": [
         {
           "id": "pr-feedback",
           "name": "pr-feedback",
-          "runner": "${{ fromJSON(vars.RUNS_ON_UBUNTU_LATEST || '\"ubuntu-latest\"') }}",
-          "steps_count": 3,
+          "runner": "${{ fromJSON(vars.RUNS_ON_UBUNTU_LATEST_LOW || '\"ubuntu-latest-low\"') }}",
+          "steps_count": 1,
           "needs": []
         }
       ],
@@ -1583,8 +1635,8 @@
           "message": "Job 'pr-feedback' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/pr-feedback.yml",
-          "start_line": 23,
-          "end_line": 55,
+          "start_line": 27,
+          "end_line": 32,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         }
       ]

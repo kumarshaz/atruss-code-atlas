@@ -1,18 +1,18 @@
 {
   "repository": "mattermost/mattermost-plugin-zoom",
-  "sha": "596a199cccfc649e5ac50bccee8150f3f579013c",
+  "sha": "0b0dc38cd09ef0d9aa1e99a77817b605f2fa6037",
   "ecosystem": "JavaScript/TypeScript",
   "metrics": {
     "files_analyzed": 50,
-    "loc": 3993,
-    "sloc": 2784,
+    "loc": 4015,
+    "sloc": 2796,
     "component_count": 6,
     "avg_cyclomatic_complexity": 2.55,
     "max_cyclomatic_complexity": 16,
     "ast_engine": "tree-sitter",
     "avg_cognitive_complexity": 1.8,
     "max_cognitive_complexity": 27,
-    "duplication_pct": 57.79,
+    "duplication_pct": 58.16,
     "dead_code_count": 1,
     "dead_code_symbols": [
       {
@@ -144,7 +144,7 @@
       },
       {
         "file": "e2e/playwright/tests/meetings.spec.ts",
-        "loc": 205,
+        "loc": 227,
         "cyclomatic": 2,
         "cognitive": 1
       },
@@ -675,7 +675,7 @@
         "confidence": 1.0
       }
     ],
-    "test_file_count": 33,
+    "test_file_count": 34,
     "framework": "React (Vite)",
     "fitness_passed": false,
     "fitness_violation_count": 2
@@ -844,7 +844,8 @@
       "triggers": [
         "schedule",
         "push",
-        "pull_request"
+        "pull_request",
+        "workflow_dispatch"
       ],
       "jobs": {
         "playwright": {
@@ -996,7 +997,7 @@
         },
         "contract-drift": {
           "name": "fake-zoom contract drift",
-          "if": "github.event_name == 'schedule'",
+          "if": "github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'",
           "runs-on": "ubuntu-latest",
           "timeout-minutes": 5,
           "steps": [
@@ -1210,24 +1211,24 @@
     }
   ],
   "scorecard": {
-    "overall_score": 66.1,
+    "overall_score": 66.05,
     "overall_grade": "D",
-    "technical_debt_score": 33.9,
-    "remediation_hours": 85.28,
+    "technical_debt_score": 33.95,
+    "remediation_hours": 91.37,
     "dimensions": {
       "code_quality": {
         "name": "Code Quality",
         "score": 71.5,
         "grade": "C",
         "weight": 0.2,
-        "details": "avg_cc=2.55, max_cc=16, duplication=57.79%, dead_code=1"
+        "details": "avg_cc=2.55, max_cc=16, duplication=58.16%, dead_code=1"
       },
       "security": {
         "name": "Security",
         "score": 0.0,
         "grade": "F",
         "weight": 0.2,
-        "details": "vulnerabilities=55, secrets=3, pipeline_security_findings=0"
+        "details": "vulnerabilities=61, secrets=3, pipeline_security_findings=0"
       },
       "maintainability": {
         "name": "Maintainability",
@@ -1245,10 +1246,10 @@
       },
       "dependency_health": {
         "name": "Dependency Health",
-        "score": 98.81,
+        "score": 98.51,
         "grade": "A",
         "weight": 0.15,
-        "details": "dependencies=1178, outdated=0, vulnerable=28, has_lockfile=True"
+        "details": "dependencies=1178, outdated=0, vulnerable=35, has_lockfile=True"
       },
       "pipeline_health": {
         "name": "Pipeline Health",
@@ -9565,7 +9566,9 @@
       "license": "ISC",
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "GHSA-rfgr-cjwv-66j6"
+      ]
     },
     {
       "name": "eslint-module-utils",
@@ -11442,7 +11445,9 @@
       "license": "ISC",
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "GHSA-rfgr-cjwv-66j6"
+      ]
     },
     {
       "name": "istanbul-lib-report",
@@ -11481,7 +11486,9 @@
       "license": "ISC",
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "GHSA-rfgr-cjwv-66j6"
+      ]
     },
     {
       "name": "istanbul-lib-source-maps",
@@ -12573,7 +12580,9 @@
       "license": "ISC",
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "GHSA-rfgr-cjwv-66j6"
+      ]
     },
     {
       "name": "jest-util",
@@ -13067,7 +13076,9 @@
       "license": "ISC",
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "GHSA-rfgr-cjwv-66j6"
+      ]
     },
     {
       "name": "makeerror",
@@ -14497,7 +14508,9 @@
       "license": "ISC",
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "GHSA-rfgr-cjwv-66j6"
+      ]
     },
     {
       "name": "serialize-error",
@@ -17136,6 +17149,19 @@
       "line": 2513
     },
     {
+      "id": "GHSA-rfgr-cjwv-66j6",
+      "package": "semver",
+      "purl": "pkg:npm/semver@5.7.2",
+      "installed_version": "5.7.2",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "webapp/package-lock.json",
+      "line": 6327
+    },
+    {
       "id": "GHSA-6j4f-fj2g-mc7p",
       "package": "brace-expansion",
       "purl": "pkg:npm/brace-expansion@1.1.18",
@@ -17305,6 +17331,71 @@
       "line": 7228
     },
     {
+      "id": "GHSA-rfgr-cjwv-66j6",
+      "package": "semver",
+      "purl": "pkg:npm/semver@7.8.5",
+      "installed_version": "7.8.5",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "webapp/package-lock.json",
+      "line": 8227
+    },
+    {
+      "id": "GHSA-rfgr-cjwv-66j6",
+      "package": "semver",
+      "purl": "pkg:npm/semver@7.8.5",
+      "installed_version": "7.8.5",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "webapp/package-lock.json",
+      "line": 8271
+    },
+    {
+      "id": "GHSA-rfgr-cjwv-66j6",
+      "package": "semver",
+      "purl": "pkg:npm/semver@7.8.5",
+      "installed_version": "7.8.5",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "webapp/package-lock.json",
+      "line": 9593
+    },
+    {
+      "id": "GHSA-rfgr-cjwv-66j6",
+      "package": "semver",
+      "purl": "pkg:npm/semver@5.7.2",
+      "installed_version": "5.7.2",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "webapp/package-lock.json",
+      "line": 10089
+    },
+    {
+      "id": "GHSA-rfgr-cjwv-66j6",
+      "package": "semver",
+      "purl": "pkg:npm/semver@6.3.1",
+      "installed_version": "6.3.1",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "webapp/package-lock.json",
+      "line": 11497
+    },
+    {
       "id": "GHSA-6jpm-p5cq-9q44",
       "package": "terser",
       "purl": "pkg:npm/terser@5.51.2",
@@ -17410,7 +17501,7 @@
       "rule_id": "ATRUSS-ARCH-005",
       "type": "COMPLEXITY_THRESHOLD",
       "severity": "MEDIUM",
-      "message": "Repository duplication_pct (57.79) exceeds policy threshold (15.0).",
+      "message": "Repository duplication_pct (58.16) exceeds policy threshold (15.0).",
       "source_component": "e2e/playwright/fake-zoom/server.ts",
       "target_component": "duplication_pct",
       "source_layer": "REPOSITORY",

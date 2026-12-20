@@ -6,27 +6,27 @@ description: Arc42 and Pipeline report for zulip/zulip-terminal
 # Repository Architecture Analysis: zulip/zulip-terminal
 
 ## Metadata
-- **SHA**: `5578ed83a63f867385b252326cdd0aa942152ed5`
+- **SHA**: `262087dada61e1fecd4d44ff4c7ca35059e62be4`
 - **Primary Ecosystem**: Python
 
 ## Quality Metrics
 - **ast_engine**: tree-sitter
 - **avg_cognitive_complexity**: 2.37
-- **avg_cyclomatic_complexity**: 2.45
+- **avg_cyclomatic_complexity**: 2.44
 - **component_count**: 0
 - **dead_code_count**: 1
 - **dead_code_symbols**: 1 entry(ies)
-- **duplication_pct**: 80.66
+- **duplication_pct**: 80.67
 - **file_complexities**: 25 entry(ies)
 - **files_analyzed**: 69
 - **fitness_passed**: False
 - **fitness_violation_count**: 3
 - **framework**: Unknown
 - **import_edges**: 100 entry(ies)
-- **loc**: 34327
+- **loc**: 34382
 - **max_cognitive_complexity**: 142
 - **max_cyclomatic_complexity**: 61
-- **sloc**: 29684
+- **sloc**: 29730
 - **test_file_count**: 26
 
 ## 6-Dimension Repository Scorecard
@@ -37,7 +37,7 @@ description: Arc42 and Pipeline report for zulip/zulip-terminal
 
 | Dimension | Grade | Score | Weight | Details |
 | :--- | :---: | :---: | :---: | :--- |
-| Code Quality | `F` | 48.00 | 0.20 | avg_cc=2.45, max_cc=61, duplication=80.66%, dead_code=1 |
+| Code Quality | `F` | 48.00 | 0.20 | avg_cc=2.44, max_cc=61, duplication=80.67%, dead_code=1 |
 | Dependency Health | `A` | 90.00 | 0.15 | dependencies=0 (no manifests parsed) |
 | Maintainability | `F` | 37.00 | 0.15 | avg_cognitive=2.37, max_cognitive=142, fitness_violations=3, oversized_files=16 |
 | Pipeline Health | `D` | 63.00 | 0.15 | workflows=2, operational_antipatterns=13, parallel_branches=True |
@@ -46,7 +46,7 @@ description: Arc42 and Pipeline report for zulip/zulip-terminal
 
 ## Architecture Fitness & Workspace Boundaries
 
-- **[MEDIUM] `ATRUSS-ARCH-005` (COMPLEXITY_THRESHOLD)**: Repository duplication_pct (80.66) exceeds policy threshold (15.0).
+- **[MEDIUM] `ATRUSS-ARCH-005` (COMPLEXITY_THRESHOLD)**: Repository duplication_pct (80.67) exceeds policy threshold (15.0).
 - **[MEDIUM] `ATRUSS-ARCH-005` (COMPLEXITY_THRESHOLD)**: Repository max_cognitive_complexity (142.0) exceeds policy threshold (25.0).
 - **[MEDIUM] `ATRUSS-ARCH-005` (COMPLEXITY_THRESHOLD)**: Repository max_cyclomatic_complexity (61.0) exceeds policy threshold (20.0).
 

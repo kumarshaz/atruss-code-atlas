@@ -6,7 +6,7 @@ description: Arc42 and Pipeline report for woodpecker-ci/woodpecker
 # Repository Architecture Analysis: woodpecker-ci/woodpecker
 
 ## Metadata
-- **SHA**: `5fdb6372a6c976e1c31e25a34a0d0b7a803bcb40`
+- **SHA**: `ea1b33da03dc8d6bb1d64149486ff4c6a82b81a4`
 - **Primary Ecosystem**: Go
 
 ## Quality Metrics
@@ -16,24 +16,24 @@ description: Arc42 and Pipeline report for woodpecker-ci/woodpecker
 - **component_count**: 266
 - **dead_code_count**: 6
 - **dead_code_symbols**: 6 entry(ies)
-- **duplication_pct**: 3.05
+- **duplication_pct**: 3.04
 - **file_complexities**: 25 entry(ies)
-- **files_analyzed**: 935
+- **files_analyzed**: 938
 - **fitness_passed**: False
 - **fitness_violation_count**: 1
 - **framework**: Go Gin / Echo / Fiber
 - **import_edges**: 100 entry(ies)
-- **loc**: 165769
+- **loc**: 166443
 - **max_cognitive_complexity**: 22
 - **max_cyclomatic_complexity**: 28
-- **sloc**: 124976
-- **test_file_count**: 298
+- **sloc**: 125503
+- **test_file_count**: 301
 
 # Architecture: woodpecker-ci/woodpecker
 
 ## Context
 - **Repository**: `woodpecker-ci/woodpecker`
-- **SHA**: `5fdb6372a6c976e1c31e25a34a0d0b7a803bcb40`
+- **SHA**: `ea1b33da03dc8d6bb1d64149486ff4c6a82b81a4`
 - **Ecosystem**: Go
 - **Framework**: Go Gin / Echo / Fiber
 
@@ -50,23 +50,23 @@ graph TD;
   classDef atlasAlert fill:#93000a,stroke:#ffb4ab,stroke-width:1.5px,color:#ffdad6
   classDef atlasMore fill:#252a31,stroke:#8d9199,stroke-dasharray:4 4,color:#c3c6cf
     repo_root(["woodpecker-ci/woodpecker (266 components)"]):::atlasRoot
-    subgraph sg_dir_0_cli["cli (121)"]
+    subgraph sg_dir_0_cli["cli (124)"]
       direction TB
-      dir_0_cli["cli (121)"]:::atlasCategory
-      sub_0_0_repo["repo (29)"]:::atlasWorkflow
+      dir_0_cli["cli (124)"]:::atlasCategory
+      sub_0_0_repo["repo (31)"]:::atlasWorkflow
       dir_0_cli --> sub_0_0_repo
       sub_0_1_pipeline["pipeline (21)"]:::atlasWorkflow
       dir_0_cli --> sub_0_1_pipeline
       sub_0_2_admin["admin (20)"]:::atlasWorkflow
       dir_0_cli --> sub_0_2_admin
-      sub_0_more["+10 more submodules (51)"]:::atlasMore
+      sub_0_more["+10 more submodules (52)"]:::atlasMore
       dir_0_cli --> sub_0_more
     end
     repo_root --> dir_0_cli
-    subgraph sg_dir_1_pipeline["pipeline (66)"]
+    subgraph sg_dir_1_pipeline["pipeline (63)"]
       direction TB
-      dir_1_pipeline["pipeline (66)"]:::atlasCategory
-      sub_1_0_backend["backend (65)"]:::atlasWorkflow
+      dir_1_pipeline["pipeline (63)"]:::atlasCategory
+      sub_1_0_backend["backend (62)"]:::atlasWorkflow
       dir_1_pipeline --> sub_1_0_backend
       sub_1_1__module_root_["(module root) (1)"]:::atlasWorkflow
       dir_1_pipeline --> sub_1_1__module_root_
@@ -113,8 +113,8 @@ graph TD;
 
 Showing top 60 representative components out of 266 across 7 module group(s):
 
-- **Module `cli`** (121 components — module: 121)
-- **Module `pipeline`** (66 components — module: 66)
+- **Module `cli`** (124 components — module: 124)
+- **Module `pipeline`** (63 components — module: 63)
 - **Module `cmd`** (33 components — module: 33)
 - **Module `agent`** (15 components — module: 15)
 - **Module `e2e`** (15 components — module: 15)
@@ -184,17 +184,17 @@ Showing top 60 representative components out of 266 across 7 module group(s):
 
 ## 6-Dimension Repository Scorecard
 
-- **Overall Grade**: `F` (55.51/100)
-- **Technical Debt Score**: 44.49
-- **Estimated Remediation Effort**: 77.73h
+- **Overall Grade**: `F` (55.49/100)
+- **Technical Debt Score**: 44.51
+- **Estimated Remediation Effort**: 79.74h
 
 | Dimension | Grade | Score | Weight | Details |
 | :--- | :---: | :---: | :---: | :--- |
-| Code Quality | `D` | 63.92 | 0.20 | avg_cc=2.01, max_cc=28, duplication=3.05%, dead_code=6 |
-| Dependency Health | `B` | 83.84 | 0.15 | dependencies=302, outdated=0, vulnerable=7, has_lockfile=False |
+| Code Quality | `D` | 63.94 | 0.20 | avg_cc=2.01, max_cc=28, duplication=3.04%, dead_code=6 |
+| Dependency Health | `B` | 83.66 | 0.15 | dependencies=298, outdated=0, vulnerable=8, has_lockfile=False |
 | Maintainability | `A` | 91.00 | 0.15 | avg_cognitive=1.33, max_cognitive=22, fitness_violations=1, oversized_files=0 |
 | Pipeline Health | `F` | 40.00 | 0.15 | workflows=0 |
-| Security | `F` | 0.00 | 0.20 | vulnerabilities=59, secrets=2, pipeline_security_findings=0 |
+| Security | `F` | 0.00 | 0.20 | vulnerabilities=61, secrets=2, pipeline_security_findings=0 |
 | Test Coverage | `C` | 70.00 | 0.15 | coverage=unavailable, ci_test_job=False, test_files_detected=True |
 
 ## Architecture Fitness & Workspace Boundaries
@@ -203,7 +203,7 @@ Showing top 60 representative components out of 266 across 7 module group(s):
 
 ## Supply Chain Dependencies, Vulnerabilities & Secrets
 
-- **Dependencies Parsed**: 302 | **Vulnerabilities**: 59 | **Secrets**: 2
+- **Dependencies Parsed**: 298 | **Vulnerabilities**: 61 | **Secrets**: 2
 
 ### Known Vulnerabilities (OSV)
 - **[MEDIUM] `GHSA-35jp-ww65-95wh`** `axios` `1.13.4` (fixed: `none`, REACHABLE_FROM_RUNTIME)
@@ -254,6 +254,7 @@ Showing top 60 representative components out of 266 across 7 module group(s):
 ### Inventory Sample
 - `al.essio.dev/pkg/shellescape` `1.6.1` (golang, `go.mod`)
 - `charm.land/huh/v2` `2.0.3` (golang, `go.mod`)
+- `charm.land/lipgloss/v2` `2.1.1` (golang, `go.mod`)
 - `codeberg.org/6543/go-yaml2json/v2` `2.0.0` (golang, `go.mod`)
 - `codeberg.org/6543/xyaml/v2` `2.0.1` (golang, `go.mod`)
 - `codeberg.org/mvdkleijn/forgejo-sdk/forgejo/v4` `4.0.1-0.20261121172830-0f7befc6b835` (golang, `go.mod`)
@@ -281,8 +282,7 @@ Showing top 60 representative components out of 266 across 7 module group(s):
 - `github.com/hashicorp/go-plugin` `1.8.0` (golang, `go.mod`)
 - `github.com/jellydator/ttlcache/v3` `3.4.1` (golang, `go.mod`)
 - `github.com/joho/godotenv` `1.5.1` (golang, `go.mod`)
-- `github.com/kinbiko/jsonassert` `1.2.0` (golang, `go.mod`)
-- ... (+272 more dependencies)
+- ... (+268 more dependencies)
 
 ## Section 7: Code-to-Cloud Deployment Traceability
 
@@ -294,7 +294,7 @@ flowchart LR
     classDef atlasJob fill:#171c22,stroke:#8d9199,stroke-width:1px,color:#dfe3eb
     classDef atlasTarget fill:#005227,stroke:#8bd99b,stroke-width:1.5px,color:#a7f6b6
     subgraph code_modules["Code Modules"]
-        mod_837cf706_675f_4fd8_afb3_ad664cbe644b["837cf706-675f-4fd8-afb3-ad664cbe644b"]:::atlasCategory
+        mod_1e199e84_5b4f_4be9_a33b_e94db3211312["1e199e84-5b4f-4be9-a33b-e94db3211312"]:::atlasCategory
         mod_docker["docker"]:::atlasCategory
     end
     subgraph build_artifacts["Build Artifacts / Containers"]
@@ -307,7 +307,7 @@ flowchart LR
         art_docker_Dockerfile_server_alpine_multiarch_rootless["docker/Dockerfile.server.alpine.multiarch.rootless"]:::atlasWorkflow
         art_docker_Dockerfile_server_multiarch_rootless["docker/Dockerfile.server.multiarch.rootless"]:::atlasWorkflow
     end
-    mod_837cf706_675f_4fd8_afb3_ad664cbe644b -->|PACKAGED_BY| art_docker_compose_example_yaml
+    mod_1e199e84_5b4f_4be9_a33b_e94db3211312 -->|PACKAGED_BY| art_docker_compose_example_yaml
     mod_docker -->|PACKAGED_BY| art_docker_compose_example_yaml
     mod_docker -->|PACKAGED_BY| art_docker_Dockerfile_agent_alpine_multiarch
     mod_docker -->|PACKAGED_BY| art_docker_Dockerfile_agent_multiarch
@@ -318,7 +318,7 @@ flowchart LR
     mod_docker -->|PACKAGED_BY| art_docker_Dockerfile_server_multiarch_rootless
 ```
 
-- `837cf706-675f-4fd8-afb3-ad664cbe644b` (code_module) --[PACKAGED_BY]--> `docker-compose.example.yaml` (container)
+- `1e199e84-5b4f-4be9-a33b-e94db3211312` (code_module) --[PACKAGED_BY]--> `docker-compose.example.yaml` (container)
 - `docker` (code_module) --[PACKAGED_BY]--> `docker-compose.example.yaml` (container)
 - `docker` (code_module) --[PACKAGED_BY]--> `docker/Dockerfile.agent.alpine.multiarch` (container)
 - `docker` (code_module) --[PACKAGED_BY]--> `docker/Dockerfile.agent.multiarch` (container)

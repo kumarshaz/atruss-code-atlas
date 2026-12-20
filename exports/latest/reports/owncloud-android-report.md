@@ -6,7 +6,7 @@ description: Arc42 and Pipeline report for owncloud/android
 # Repository Architecture Analysis: owncloud/android
 
 ## Metadata
-- **SHA**: `7685fc5eb3b485b8c4f6097fbf0e0d8f53ab205e`
+- **SHA**: `1923fb9f7ac77056a348385e8e829f67f2bab07e`
 - **Primary Ecosystem**: Java
 
 ## Quality Metrics
@@ -16,17 +16,17 @@ description: Arc42 and Pipeline report for owncloud/android
 - **component_count**: 0
 - **dead_code_count**: 2
 - **dead_code_symbols**: 2 entry(ies)
-- **duplication_pct**: 85.29
+- **duplication_pct**: 85.27
 - **file_complexities**: 25 entry(ies)
 - **files_analyzed**: 1017
 - **fitness_passed**: False
 - **fitness_violation_count**: 3
 - **framework**: Java Maven/Gradle
 - **import_edges**: 100 entry(ies)
-- **loc**: 118678
+- **loc**: 118694
 - **max_cognitive_complexity**: 382
 - **max_cyclomatic_complexity**: 338
-- **sloc**: 78038
+- **sloc**: 78049
 - **test_file_count**: 119
 
 ## 6-Dimension Repository Scorecard
@@ -37,7 +37,7 @@ description: Arc42 and Pipeline report for owncloud/android
 
 | Dimension | Grade | Score | Weight | Details |
 | :--- | :---: | :---: | :---: | :--- |
-| Code Quality | `F` | 33.92 | 0.20 | avg_cc=6.02, max_cc=338, duplication=85.29%, dead_code=2 |
+| Code Quality | `F` | 33.92 | 0.20 | avg_cc=6.02, max_cc=338, duplication=85.27%, dead_code=2 |
 | Dependency Health | `B` | 85.00 | 0.15 | dependencies=6, outdated=0, vulnerable=0, has_lockfile=False |
 | Maintainability | `F` | 37.00 | 0.15 | avg_cognitive=3.57, max_cognitive=382, fitness_violations=3, oversized_files=15 |
 | Pipeline Health | `D` | 67.00 | 0.15 | workflows=11, operational_antipatterns=9, parallel_branches=False |
@@ -46,7 +46,7 @@ description: Arc42 and Pipeline report for owncloud/android
 
 ## Architecture Fitness & Workspace Boundaries
 
-- **[MEDIUM] `ATRUSS-ARCH-005` (COMPLEXITY_THRESHOLD)**: Repository duplication_pct (85.29) exceeds policy threshold (15.0).
+- **[MEDIUM] `ATRUSS-ARCH-005` (COMPLEXITY_THRESHOLD)**: Repository duplication_pct (85.27) exceeds policy threshold (15.0).
 - **[MEDIUM] `ATRUSS-ARCH-005` (COMPLEXITY_THRESHOLD)**: Repository max_cognitive_complexity (382.0) exceeds policy threshold (25.0).
 - **[MEDIUM] `ATRUSS-ARCH-005` (COMPLEXITY_THRESHOLD)**: Repository max_cyclomatic_complexity (338.0) exceeds policy threshold (20.0).
 

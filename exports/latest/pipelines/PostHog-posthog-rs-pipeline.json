@@ -1,8 +1,8 @@
 {
   "org": "PostHog",
   "repository": "posthog-rs",
-  "sha": "182e2a2418658b0abe4dff57e6266d56c0561285",
-  "analyzed_at": "2026-12-13T22:37:47Z",
+  "sha": "c97b8c592baec45ee930957c26ac1ad69292ed29",
+  "analyzed_at": "2026-12-20T13:14:08Z",
   "workflows": [
     {
       "id": "ci.yaml",
@@ -82,7 +82,7 @@
           "id": "test",
           "name": "${{ matrix.name }}",
           "runner": "${{ matrix.os || 'ubuntu-latest' }}",
-          "steps_count": 5,
+          "steps_count": 4,
           "needs": []
         }
       ],
@@ -294,7 +294,7 @@
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/ci.yaml",
           "start_line": 301,
-          "end_line": 430,
+          "end_line": 420,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         }
       ]
@@ -361,15 +361,22 @@
       ],
       "jobs": [
         {
+          "id": "build-linux",
+          "name": "Build (${{ matrix.target }})",
+          "runner": "${{ matrix.os }}",
+          "steps_count": 14,
+          "needs": []
+        },
+        {
           "id": "build",
           "name": "Build (${{ matrix.target }})",
           "runner": "${{ matrix.os }}",
-          "steps_count": 12,
+          "steps_count": 15,
           "needs": []
         }
       ],
       "dag_metrics": {
-        "node_count": 1,
+        "node_count": 2,
         "edge_count": 0,
         "is_valid_dag": true,
         "max_depth": 0
@@ -377,20 +384,46 @@
       "cross_workflow_edges": [],
       "blast_radius": {
         "betweenness_centrality": {
-          "build": 0.0
+          "build": 0.0,
+          "build-linux": 0.0
         },
         "pagerank": {
-          "build": 1.0
+          "build": 0.5,
+          "build-linux": 0.5
         },
         "downstream_impact": {
-          "build": []
+          "build": [],
+          "build-linux": []
         },
         "critical_nodes": [
-          "build"
+          "build",
+          "build-linux"
         ],
         "max_blast_radius": 0
       },
       "anti_patterns": [
+        {
+          "rule_id": "ATRUSS-PIPE-009",
+          "type": "TEMPLATE_INJECTION",
+          "severity": "CRITICAL",
+          "message": "Job 'build-linux' step 5 interpolates untrusted event context or writes untrusted data to $GITHUB_ENV/$GITHUB_PATH.",
+          "entity_type": "PIPELINE",
+          "file_source": ".github/workflows/ffi-build.yml",
+          "start_line": 96,
+          "end_line": 112,
+          "remediation": "Pass untrusted GitHub context values through intermediate step 'env:' variables, quote shell expansions, and avoid writing untrusted data to $GITHUB_ENV or $GITHUB_PATH."
+        },
+        {
+          "rule_id": "ATRUSS-PIPE-012",
+          "type": "NO_TIMEOUT",
+          "severity": "LOW",
+          "message": "Job 'build-linux' omits 'timeout-minutes', risking 360-minute hung runners.",
+          "entity_type": "PIPELINE",
+          "file_source": ".github/workflows/ffi-build.yml",
+          "start_line": 29,
+          "end_line": 236,
+          "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
+        },
         {
           "rule_id": "ATRUSS-PIPE-012",
           "type": "NO_TIMEOUT",
@@ -398,8 +431,8 @@
           "message": "Job 'build' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/ffi-build.yml",
-          "start_line": 29,
-          "end_line": 214,
+          "start_line": 238,
+          "end_line": 487,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         }
       ]
@@ -444,6 +477,17 @@
       },
       "anti_patterns": [
         {
+          "rule_id": "ATRUSS-PIPE-001",
+          "type": "NO_TEST_GATE",
+          "severity": "CRITICAL",
+          "message": "CRITICAL: Job 'generate-references' performs deployment without upstream test gates ('needs:' block is empty).",
+          "entity_type": "PIPELINE",
+          "file_source": ".github/workflows/generate-references.yml",
+          "start_line": 11,
+          "end_line": 57,
+          "remediation": "Add a 'needs:' dependency on a test or verification job before executing deployment steps."
+        },
+        {
           "rule_id": "ATRUSS-PIPE-012",
           "type": "NO_TIMEOUT",
           "severity": "LOW",
@@ -451,7 +495,7 @@
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/generate-references.yml",
           "start_line": 11,
-          "end_line": 55,
+          "end_line": 57,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         }
       ]

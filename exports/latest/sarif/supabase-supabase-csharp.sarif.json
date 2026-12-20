@@ -338,6 +338,22 @@
               }
             },
             {
+              "id": "GHSA-q7cg-43mg-qp69",
+              "name": "VULNERABILITY_GHSA-q7cg-43mg-qp69",
+              "shortDescription": {
+                "text": "Known vulnerability GHSA-q7cg-43mg-qp69 affecting Microsoft.AspNetCore.Authentication.JwtBearer."
+              },
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "properties": {
+                "tags": [
+                  "atruss",
+                  "vulnerability"
+                ]
+              }
+            },
+            {
               "id": "GHSA-rpch-cqj9-h65r",
               "name": "VULNERABILITY_GHSA-rpch-cqj9-h65r",
               "shortDescription": {
@@ -690,7 +706,7 @@
           "ruleId": "ATRUSS-PIPE-012",
           "level": "note",
           "message": {
-            "text": "Job 'quality-gate-tests' omits 'timeout-minutes', risking 360-minute hung runners."
+            "text": "Job 'spelling' omits 'timeout-minutes', risking 360-minute hung runners."
           },
           "locations": [
             {
@@ -701,7 +717,34 @@
                 },
                 "region": {
                   "startLine": 234,
-                  "endLine": 280
+                  "endLine": 245
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "LOW",
+            "category": "pipeline",
+            "repository": "supabase/supabase-csharp",
+            "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
+          }
+        },
+        {
+          "ruleId": "ATRUSS-PIPE-012",
+          "level": "note",
+          "message": {
+            "text": "Job 'quality-gate-tests' omits 'timeout-minutes', risking 360-minute hung runners."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": ".github/workflows/build-and-test.yml",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 247,
+                  "endLine": 293
                 }
               }
             }
@@ -727,8 +770,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 242,
-                  "endLine": 242
+                  "startLine": 255,
+                  "endLine": 255
                 }
               }
             }
@@ -754,8 +797,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 282,
-                  "endLine": 307
+                  "startLine": 295,
+                  "endLine": 320
                 }
               }
             }
@@ -1724,7 +1767,7 @@
           "ruleId": "ATRUSS-ARCH-005",
           "level": "warning",
           "message": {
-            "text": "Repository duplication_pct (90.86) exceeds policy threshold (15.0)."
+            "text": "Repository duplication_pct (91.09) exceeds policy threshold (15.0)."
           },
           "locations": [
             {
@@ -2638,6 +2681,58 @@
             "category": "secret",
             "repository": "supabase/supabase-csharp",
             "remediation": "Remove hardcoded credential and use secret management."
+          }
+        },
+        {
+          "ruleId": "GHSA-q7cg-43mg-qp69",
+          "level": "warning",
+          "message": {
+            "text": "[GHSA-q7cg-43mg-qp69] Microsoft.AspNetCore.Authentication.JwtBearer : Vulnerable package Microsoft.AspNetCore.Authentication.JwtBearer"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "packages/extensions/AspNetCore.Authentication/AspNetCore.Authentication/AspNetCore.Authentication.csproj",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 42,
+                  "endLine": 42
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "MEDIUM",
+            "category": "vulnerability",
+            "repository": "supabase/supabase-csharp"
+          }
+        },
+        {
+          "ruleId": "GHSA-jhxf-6qff-p2jg",
+          "level": "warning",
+          "message": {
+            "text": "[GHSA-jhxf-6qff-p2jg] Microsoft.Bcl.Cryptography : Vulnerable package Microsoft.Bcl.Cryptography"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "packages/extensions/AspNetCore.Authentication/AspNetCore.Authentication/AspNetCore.Authentication.csproj",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 43,
+                  "endLine": 43
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "MEDIUM",
+            "category": "vulnerability",
+            "repository": "supabase/supabase-csharp"
           }
         },
         {

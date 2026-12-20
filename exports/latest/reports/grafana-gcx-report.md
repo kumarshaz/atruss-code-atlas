@@ -6,7 +6,7 @@ description: Arc42 and Pipeline report for grafana/gcx
 # Repository Architecture Analysis: grafana/gcx
 
 ## Metadata
-- **SHA**: `3c3563b0f2216b7157f14761d68daf8fe9a48a67`
+- **SHA**: `bf6c26b0ea59771917ce87c4e425eb7b89c0a559`
 - **Primary Ecosystem**: Go
 
 ## Quality Metrics
@@ -18,22 +18,22 @@ description: Arc42 and Pipeline report for grafana/gcx
 - **dead_code_symbols**: 0 entry(ies)
 - **duplication_pct**: 0.0
 - **file_complexities**: 0 entry(ies)
-- **files_analyzed**: 2265
+- **files_analyzed**: 2325
 - **fitness_passed**: True
 - **fitness_violation_count**: 0
 - **framework**: Go Service
 - **import_edges**: 0 entry(ies)
-- **loc**: 497243
+- **loc**: 517055
 - **max_cognitive_complexity**: 0
 - **max_cyclomatic_complexity**: 0
-- **sloc**: 407327
-- **test_file_count**: 1165
+- **sloc**: 424138
+- **test_file_count**: 1198
 
 # Architecture: grafana/gcx
 
 ## Context
 - **Repository**: `grafana/gcx`
-- **SHA**: `3c3563b0f2216b7157f14761d68daf8fe9a48a67`
+- **SHA**: `bf6c26b0ea59771917ce87c4e425eb7b89c0a559`
 - **Ecosystem**: Go
 - **Framework**: Go Service
 
@@ -55,11 +55,11 @@ graph TD;
       dir_0_cmd["cmd (249)"]:::atlasCategory
       sub_0_0_gcx_instrumentation["gcx/instrumentation (66)"]:::atlasWorkflow
       dir_0_cmd --> sub_0_0_gcx_instrumentation
-      sub_0_1_gcx_resources["gcx/resources (47)"]:::atlasWorkflow
+      sub_0_1_gcx_resources["gcx/resources (48)"]:::atlasWorkflow
       dir_0_cmd --> sub_0_1_gcx_resources
-      sub_0_2_gcx_fail["gcx/fail (31)"]:::atlasWorkflow
+      sub_0_2_gcx_fail["gcx/fail (33)"]:::atlasWorkflow
       dir_0_cmd --> sub_0_2_gcx_fail
-      sub_0_more["+15 more submodules (105)"]:::atlasMore
+      sub_0_more["+15 more submodules (102)"]:::atlasMore
       dir_0_cmd --> sub_0_more
     end
     repo_root --> dir_0_cmd
@@ -74,6 +74,8 @@ Showing top 60 representative components out of 250 across 2 module group(s):
 - **Module `cmd`** (249 components — module: 249)
 - **Module `claude-plugin`** (1 components — module: 1)
 
+- **access_policies** (`cmd/gcx/fail/access_policies.go`): module
+- **access_policies_test** (`cmd/gcx/fail/access_policies_test.go`): module
 - **agent_output_contract_test** (`cmd/gcx/api/agent_output_contract_test.go`): module
 - **agent_output_contract_test** (`cmd/gcx/config/agent_output_contract_test.go`): module
 - **agent_output_contract_test** (`cmd/gcx/dev/agent_output_contract_test.go`): module
@@ -84,6 +86,7 @@ Showing top 60 representative components out of 250 across 2 module group(s):
 - **agento11y_workflow_test** (`cmd/gcx/resources/agento11y_workflow_test.go`): module
 - **agenttelemetry_process_test** (`cmd/gcx/agenttelemetry_process_test.go`): module
 - **appo11y_config_routing_test** (`cmd/gcx/root/appo11y_config_routing_test.go`): module
+- **argument_errors_test** (`cmd/gcx/argument_errors_test.go`): module
 - **assets** (`claude-plugin/assets.go`): module
 - **assistant_test** (`cmd/gcx/fail/assistant_test.go`): module
 - **auth_remediation_test** (`cmd/gcx/fail/auth_remediation_test.go`): module
@@ -125,15 +128,12 @@ Showing top 60 representative components out of 250 across 2 module group(s):
 - **command** (`cmd/gcx/login/command.go`): module
 - **command** (`cmd/gcx/providers/command.go`): module
 - **command** (`cmd/gcx/resources/command.go`): module
-- **command** (`cmd/gcx/root/command.go`): module
 - **command_config_test** (`cmd/gcx/resources/command_config_test.go`): module
 - **command_test** (`cmd/gcx/api/command_test.go`): module
 - **command_test** (`cmd/gcx/cloud/command_test.go`): module
 - **command_test** (`cmd/gcx/commands/command_test.go`): module
 - **command_test** (`cmd/gcx/config/command_test.go`): module
 - **command_test** (`cmd/gcx/docs/command_test.go`): module
-- **command_test** (`cmd/gcx/ext/command_test.go`): module
-- **command_test** (`cmd/gcx/instrumentation/command_test.go`): module
 
 ## 6-Dimension Repository Scorecard
 
@@ -221,7 +221,7 @@ flowchart LR
     classDef atlasJob fill:#171c22,stroke:#8d9199,stroke-width:1px,color:#dfe3eb
     classDef atlasTarget fill:#005227,stroke:#8bd99b,stroke-width:1.5px,color:#a7f6b6
     subgraph code_modules["Code Modules"]
-        mod_31b63571_983a_4dc8_9d2b_8472bace3162["31b63571-983a-4dc8-9d2b-8472bace3162"]:::atlasCategory
+        mod_714ee553_951b_486e_a24f_2c8a3aa4d13f["714ee553-951b-486e-a24f-2c8a3aa4d13f"]:::atlasCategory
         mod_experimental_sandbox["experimental/sandbox"]:::atlasCategory
     end
     subgraph build_artifacts["Build Artifacts / Containers"]
@@ -234,9 +234,9 @@ flowchart LR
         job_publish_gcx_wasm_yaml_publish["publish-gcx-wasm.yaml#publish"]:::atlasJob
         job_sandbox_yaml_sandbox["sandbox.yaml#sandbox"]:::atlasJob
     end
-    mod_31b63571_983a_4dc8_9d2b_8472bace3162 -->|BUILT_BY| job_publish_gcx_wasm_yaml_precompile
-    mod_31b63571_983a_4dc8_9d2b_8472bace3162 -->|PACKAGED_BY| art_Dockerfile
-    mod_31b63571_983a_4dc8_9d2b_8472bace3162 -->|PACKAGED_BY| art_docker_compose_yml
+    mod_714ee553_951b_486e_a24f_2c8a3aa4d13f -->|BUILT_BY| job_publish_gcx_wasm_yaml_precompile
+    mod_714ee553_951b_486e_a24f_2c8a3aa4d13f -->|PACKAGED_BY| art_Dockerfile
+    mod_714ee553_951b_486e_a24f_2c8a3aa4d13f -->|PACKAGED_BY| art_docker_compose_yml
     mod_experimental_sandbox -->|BUILT_BY| job_publish_gcx_wasm_yaml_build
     mod_experimental_sandbox -->|BUILT_BY| job_publish_gcx_wasm_yaml_precompile
     mod_experimental_sandbox -->|BUILT_BY| job_sandbox_yaml_sandbox
@@ -244,9 +244,9 @@ flowchart LR
     art_Dockerfile -->|BUILT_BY| job_publish_gcx_wasm_yaml_precompile
 ```
 
-- `31b63571-983a-4dc8-9d2b-8472bace3162` (code_module) --[BUILT_BY]--> `publish-gcx-wasm.yaml#precompile` (ci_job)
-- `31b63571-983a-4dc8-9d2b-8472bace3162` (code_module) --[PACKAGED_BY]--> `Dockerfile` (container)
-- `31b63571-983a-4dc8-9d2b-8472bace3162` (code_module) --[PACKAGED_BY]--> `docker-compose.yml` (container)
+- `714ee553-951b-486e-a24f-2c8a3aa4d13f` (code_module) --[BUILT_BY]--> `publish-gcx-wasm.yaml#precompile` (ci_job)
+- `714ee553-951b-486e-a24f-2c8a3aa4d13f` (code_module) --[PACKAGED_BY]--> `Dockerfile` (container)
+- `714ee553-951b-486e-a24f-2c8a3aa4d13f` (code_module) --[PACKAGED_BY]--> `docker-compose.yml` (container)
 - `experimental/sandbox` (code_module) --[BUILT_BY]--> `publish-gcx-wasm.yaml#build` (ci_job)
 - `experimental/sandbox` (code_module) --[BUILT_BY]--> `publish-gcx-wasm.yaml#precompile` (ci_job)
 - `experimental/sandbox` (code_module) --[BUILT_BY]--> `sandbox.yaml#sandbox` (ci_job)

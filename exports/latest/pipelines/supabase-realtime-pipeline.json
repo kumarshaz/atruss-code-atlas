@@ -1,8 +1,8 @@
 {
   "org": "supabase",
   "repository": "realtime",
-  "sha": "d954475addf0c33d423e4624bdfb0e26c9f0ca9f",
-  "analyzed_at": "2026-12-13T22:37:40Z",
+  "sha": "83bfc8af570ffc683c0361393eb078e9b1503420",
+  "analyzed_at": "2026-12-20T13:14:01Z",
   "workflows": [
     {
       "id": "bump-db-images.yml",
@@ -243,8 +243,8 @@
           "message": "Job 'e2e' step 2 uses unpinned action 'jdx/mise-action@v4.0.1'. Pin to a 40-character commit SHA.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/e2e_tests.yml",
-          "start_line": 49,
-          "end_line": 49,
+          "start_line": 48,
+          "end_line": 48,
           "remediation": "Pin third-party actions to a full 40-character commit SHA (for example, uses: owner/action@<40-hex-sha> # v1.2.3)."
         },
         {
@@ -254,8 +254,8 @@
           "message": "Job 'e2e-supabase-cli' step 2 uses unpinned action 'jdx/mise-action@v4.0.1'. Pin to a 40-character commit SHA.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/e2e_tests.yml",
-          "start_line": 71,
-          "end_line": 71,
+          "start_line": 70,
+          "end_line": 70,
           "remediation": "Pin third-party actions to a full 40-character commit SHA (for example, uses: owner/action@<40-hex-sha> # v1.2.3)."
         },
         {
@@ -266,7 +266,7 @@
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/e2e_tests.yml",
           "start_line": 36,
-          "end_line": 60,
+          "end_line": 59,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         },
         {
@@ -276,8 +276,8 @@
           "message": "Job 'e2e-supabase-cli' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/e2e_tests.yml",
-          "start_line": 64,
-          "end_line": 78,
+          "start_line": 63,
+          "end_line": 77,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         }
       ]
@@ -1267,8 +1267,8 @@
           "message": "Job 'postgres' step 3 uses unpinned action 'erlef/setup-beam@v1.24.0'. Pin to a 40-character commit SHA.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/policy_eval_tests.yml",
-          "start_line": 91,
-          "end_line": 91,
+          "start_line": 90,
+          "end_line": 90,
           "remediation": "Pin third-party actions to a full 40-character commit SHA (for example, uses: owner/action@<40-hex-sha> # v1.2.3)."
         },
         {
@@ -1289,8 +1289,8 @@
           "message": "Job 'postgres' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/policy_eval_tests.yml",
-          "start_line": 71,
-          "end_line": 108,
+          "start_line": 70,
+          "end_line": 107,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         }
       ]
@@ -1675,7 +1675,7 @@
           "id": "tests",
           "name": "Rollcall Tests & Lint",
           "runner": "blacksmith-4vcpu-ubuntu-2404",
-          "steps_count": 12,
+          "steps_count": 15,
           "needs": []
         }
       ],
@@ -1714,6 +1714,17 @@
           "remediation": "Pin third-party actions to a full 40-character commit SHA (for example, uses: owner/action@<40-hex-sha> # v1.2.3)."
         },
         {
+          "rule_id": "ATRUSS-PIPE-008",
+          "type": "UNPINNED_ACTION",
+          "severity": "HIGH",
+          "message": "Job 'tests' step 8 uses unpinned action 'jdx/mise-action@v4.0.1'. Pin to a 40-character commit SHA.",
+          "entity_type": "PIPELINE",
+          "file_source": ".github/workflows/rollcall_tests.yml",
+          "start_line": 53,
+          "end_line": 53,
+          "remediation": "Pin third-party actions to a full 40-character commit SHA (for example, uses: owner/action@<40-hex-sha> # v1.2.3)."
+        },
+        {
           "rule_id": "ATRUSS-PIPE-012",
           "type": "NO_TIMEOUT",
           "severity": "LOW",
@@ -1721,7 +1732,7 @@
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/rollcall_tests.yml",
           "start_line": 21,
-          "end_line": 69,
+          "end_line": 79,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         }
       ]

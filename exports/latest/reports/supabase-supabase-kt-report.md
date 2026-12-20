@@ -6,49 +6,49 @@ description: Arc42 and Pipeline report for supabase/supabase-kt
 # Repository Architecture Analysis: supabase/supabase-kt
 
 ## Metadata
-- **SHA**: `2972b6ec6b467e42a6650a02a48adfe4a8da63af`
+- **SHA**: `da2c62a04154b412c1c3b033dd12a3697e3fd84f`
 - **Primary Ecosystem**: Java
 
 ## Quality Metrics
 - **ast_engine**: fallback
-- **avg_cognitive_complexity**: 1.71
-- **avg_cyclomatic_complexity**: 6.43
+- **avg_cognitive_complexity**: 1.79
+- **avg_cyclomatic_complexity**: 6.58
 - **component_count**: 0
 - **dead_code_count**: 0
 - **dead_code_symbols**: 0 entry(ies)
-- **duplication_pct**: 77.87
+- **duplication_pct**: 79.17
 - **file_complexities**: 25 entry(ies)
-- **files_analyzed**: 641
+- **files_analyzed**: 646
 - **fitness_passed**: False
 - **fitness_violation_count**: 3
 - **framework**: Java Maven/Gradle
 - **import_edges**: 0 entry(ies)
-- **loc**: 42204
-- **max_cognitive_complexity**: 106
-- **max_cyclomatic_complexity**: 169
-- **sloc**: 31364
+- **loc**: 44952
+- **max_cognitive_complexity**: 110
+- **max_cyclomatic_complexity**: 173
+- **sloc**: 33856
 - **test_file_count**: 13
 
 ## 6-Dimension Repository Scorecard
 
-- **Overall Grade**: `F` (37.56/100)
-- **Technical Debt Score**: 62.44
-- **Estimated Remediation Effort**: 85.18h
+- **Overall Grade**: `F` (36.69/100)
+- **Technical Debt Score**: 63.31
+- **Estimated Remediation Effort**: 87.16h
 
 | Dimension | Grade | Score | Weight | Details |
 | :--- | :---: | :---: | :---: | :--- |
-| Code Quality | `F` | 36.28 | 0.20 | avg_cc=6.43, max_cc=169, duplication=77.87%, dead_code=0 |
+| Code Quality | `F` | 35.68 | 0.20 | avg_cc=6.58, max_cc=173, duplication=79.17%, dead_code=0 |
 | Dependency Health | `B` | 85.00 | 0.15 | dependencies=1, outdated=0, vulnerable=0, has_lockfile=False |
-| Maintainability | `F` | 47.00 | 0.15 | avg_cognitive=1.71, max_cognitive=106, fitness_violations=3, oversized_files=2 |
+| Maintainability | `F` | 42.00 | 0.15 | avg_cognitive=1.79, max_cognitive=110, fitness_violations=3, oversized_files=3 |
 | Pipeline Health | `F` | 0.00 | 0.15 | workflows=9, operational_antipatterns=18, parallel_branches=False |
 | Security | `F` | 0.00 | 0.20 | vulnerabilities=0, secrets=2, pipeline_security_findings=18 |
 | Test Coverage | `C` | 70.00 | 0.15 | coverage=unavailable, ci_test_job=True, test_files_detected=True |
 
 ## Architecture Fitness & Workspace Boundaries
 
-- **[MEDIUM] `ATRUSS-ARCH-005` (COMPLEXITY_THRESHOLD)**: Repository duplication_pct (77.87) exceeds policy threshold (15.0).
-- **[MEDIUM] `ATRUSS-ARCH-005` (COMPLEXITY_THRESHOLD)**: Repository max_cognitive_complexity (106.0) exceeds policy threshold (25.0).
-- **[MEDIUM] `ATRUSS-ARCH-005` (COMPLEXITY_THRESHOLD)**: Repository max_cyclomatic_complexity (169.0) exceeds policy threshold (20.0).
+- **[MEDIUM] `ATRUSS-ARCH-005` (COMPLEXITY_THRESHOLD)**: Repository duplication_pct (79.17) exceeds policy threshold (15.0).
+- **[MEDIUM] `ATRUSS-ARCH-005` (COMPLEXITY_THRESHOLD)**: Repository max_cognitive_complexity (110.0) exceeds policy threshold (25.0).
+- **[MEDIUM] `ATRUSS-ARCH-005` (COMPLEXITY_THRESHOLD)**: Repository max_cyclomatic_complexity (173.0) exceeds policy threshold (20.0).
 
 ## Supply Chain Dependencies, Vulnerabilities & Secrets
 

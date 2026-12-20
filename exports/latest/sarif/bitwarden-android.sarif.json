@@ -2913,7 +2913,7 @@
           "ruleId": "ATRUSS-ARCH-005",
           "level": "warning",
           "message": {
-            "text": "Repository duplication_pct (95.34) exceeds policy threshold (15.0)."
+            "text": "Repository duplication_pct (95.29) exceeds policy threshold (15.0)."
           },
           "locations": [
             {
@@ -3028,8 +3028,35 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 730,
-                  "endLine": 730
+                  "startLine": 798,
+                  "endLine": 798
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "HIGH",
+            "category": "secret",
+            "repository": "bitwarden/android",
+            "remediation": "Remove hardcoded credential and use secret management."
+          }
+        },
+        {
+          "ruleId": "ATRUSS-SEC-005",
+          "level": "error",
+          "message": {
+            "text": "High-entropy credential candidate (H=4.54 > 4.5) detected. Snippet: private const val KEY_URI = \"cert***REDACTED***\""
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "app/src/test/kotlin/com/x8bit/bitwarden/data/platform/repository/EnvironmentRepositoryTest.kt",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 396,
+                  "endLine": 396
                 }
               }
             }

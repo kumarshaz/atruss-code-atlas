@@ -6,7 +6,7 @@ description: Arc42 and Pipeline report for getsentry/spotlight
 # Repository Architecture Analysis: getsentry/spotlight
 
 ## Metadata
-- **SHA**: `a285f213b1aef52cd2ada7c7c0f59d73b8e485eb`
+- **SHA**: `5942c688ce681fb966090020d35228ab5f72c324`
 - **Primary Ecosystem**: JavaScript/TypeScript
 
 ## Quality Metrics
@@ -33,7 +33,7 @@ description: Arc42 and Pipeline report for getsentry/spotlight
 
 ## Context
 - **Repository**: `getsentry/spotlight`
-- **SHA**: `a285f213b1aef52cd2ada7c7c0f59d73b8e485eb`
+- **SHA**: `5942c688ce681fb966090020d35228ab5f72c324`
 - **Ecosystem**: JavaScript/TypeScript
 - **Framework**: Next.js
 
@@ -133,17 +133,17 @@ Showing top 60 representative components out of 108 across 2 module group(s):
 
 ## 6-Dimension Repository Scorecard
 
-- **Overall Grade**: `F` (34.88/100)
-- **Technical Debt Score**: 65.12
-- **Estimated Remediation Effort**: 146.00h
+- **Overall Grade**: `F` (34.84/100)
+- **Technical Debt Score**: 65.16
+- **Estimated Remediation Effort**: 154.01h
 
 | Dimension | Grade | Score | Weight | Details |
 | :--- | :---: | :---: | :---: | :--- |
 | Code Quality | `F` | 40.00 | 0.20 | avg_cc=4.50, max_cc=40, duplication=73.61%, dead_code=2 |
-| Dependency Health | `A` | 99.26 | 0.15 | dependencies=1483, outdated=0, vulnerable=22, has_lockfile=True |
+| Dependency Health | `A` | 99.04 | 0.15 | dependencies=1464, outdated=0, vulnerable=28, has_lockfile=True |
 | Maintainability | `F` | 9.92 | 0.15 | avg_cognitive=5.36, max_cognitive=82, fitness_violations=6, oversized_files=2 |
 | Pipeline Health | `F` | 0.00 | 0.15 | workflows=3, operational_antipatterns=13, parallel_branches=True |
-| Security | `F` | 0.00 | 0.20 | vulnerabilities=50, secrets=2, pipeline_security_findings=21 |
+| Security | `F` | 0.00 | 0.20 | vulnerabilities=58, secrets=2, pipeline_security_findings=21 |
 | Test Coverage | `C` | 70.00 | 0.15 | coverage=unavailable, ci_test_job=True, test_files_detected=True |
 
 ## Architecture Fitness & Workspace Boundaries
@@ -161,7 +161,7 @@ Showing top 60 representative components out of 108 across 2 module group(s):
 
 ## Supply Chain Dependencies, Vulnerabilities & Secrets
 
-- **Dependencies Parsed**: 1483 | **Vulnerabilities**: 50 | **Secrets**: 2
+- **Dependencies Parsed**: 1464 | **Vulnerabilities**: 58 | **Secrets**: 2
 
 ### Known Vulnerabilities (OSV)
 - **[MEDIUM] `GHSA-2rq8-3rm6-2w8f`** `react-router` `7.18.4` (fixed: `none`, UNREACHABLE_DORMANT)
@@ -201,9 +201,9 @@ Showing top 60 representative components out of 108 across 2 module group(s):
 - **[MEDIUM] `GHSA-m6qr-m48x-3xhh`** `cross-spawn` `7.0.6` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-mv48-hcvh-8jj8`** `vite` `` (fixed: `none`, REACHABLE_FROM_RUNTIME)
 - **[MEDIUM] `GHSA-mvjj-gqq2-p4hw`** `react-dom` `` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-p4f5-76q4-ffq7`** `vite` `` (fixed: `none`, REACHABLE_FROM_RUNTIME)
 - **[MEDIUM] `GHSA-p9ff-h696-f583`** `vite` `` (fixed: `none`, REACHABLE_FROM_RUNTIME)
 - **[MEDIUM] `GHSA-qhgm-jj2j-75wj`** `react-router` `7.18.4` (fixed: `none`, UNREACHABLE_DORMANT)
-- **[MEDIUM] `GHSA-qppr-rxr4-jjq2`** `vite` `` (fixed: `none`, REACHABLE_FROM_RUNTIME)
 
 ### Secret Findings (Redacted)
 - **[CRITICAL] `ATRUSS-SEC-004`** at `.github/workflows/build.yml:90` (`-----BEGIN ... PRIVATE KEY----- [REDACTED]`)
@@ -240,7 +240,7 @@ Showing top 60 representative components out of 108 across 2 module group(s):
 - `@sentry/core` `*` (npm, `packages/spotlight/package.json`)
 - `@sentry/core` `10.75.0` (npm, `pnpm-lock.yaml`)
 - `@sentry/core` `10.78.0` (npm, `pnpm-lock.yaml`)
-- ... (+1453 more dependencies)
+- ... (+1434 more dependencies)
 
 ## Section 7: Code-to-Cloud Deployment Traceability
 
@@ -252,7 +252,7 @@ flowchart LR
     classDef atlasJob fill:#171c22,stroke:#8d9199,stroke-width:1px,color:#dfe3eb
     classDef atlasTarget fill:#005227,stroke:#8bd99b,stroke-width:1.5px,color:#a7f6b6
     subgraph code_modules["Code Modules"]
-        mod_e6710546_e36f_423b_a852_38907076d4a2["e6710546-e36f-423b-a852-38907076d4a2"]:::atlasCategory
+        mod_dd0dfb79_38cb_4081_9350_c849730e1afb["dd0dfb79-38cb-4081-9350-c849730e1afb"]:::atlasCategory
         mod_packages_spotlight["packages/spotlight"]:::atlasCategory
     end
     subgraph build_artifacts["Build Artifacts / Containers"]
@@ -271,8 +271,8 @@ flowchart LR
     end
     job_build_yml_build -->|DEPLOYS_TO| env_____github_event_name_____push______github_ref_name_____main_____startsWith_github_ref_name___release_________Production______Preview____
     job_build_yml_electron_mac -->|DEPLOYS_TO| env_Production
-    mod_e6710546_e36f_423b_a852_38907076d4a2 -->|BUILT_BY| job_build_yml_docker
-    mod_e6710546_e36f_423b_a852_38907076d4a2 -->|PACKAGED_BY| art_Dockerfile
+    mod_dd0dfb79_38cb_4081_9350_c849730e1afb -->|BUILT_BY| job_build_yml_docker
+    mod_dd0dfb79_38cb_4081_9350_c849730e1afb -->|PACKAGED_BY| art_Dockerfile
     mod_packages_spotlight -->|BUILT_BY| job_build_yml_docker
     mod_packages_spotlight -->|BUILT_BY| job_build_yml_test_e2e_cli
     mod_packages_spotlight -->|BUILT_BY| job_build_yml_test_e2e_ui
@@ -284,8 +284,8 @@ flowchart LR
 
 - `build.yml#build` (ci_job) --[DEPLOYS_TO]--> `${{ github.event_name == 'push' && (github.ref_name == 'main' || startsWith(github.ref_name, 'release/')) && 'Production' || 'Preview' }}` (environment)
 - `build.yml#electron-mac` (ci_job) --[DEPLOYS_TO]--> `Production` (environment)
-- `e6710546-e36f-423b-a852-38907076d4a2` (code_module) --[BUILT_BY]--> `build.yml#docker` (ci_job)
-- `e6710546-e36f-423b-a852-38907076d4a2` (code_module) --[PACKAGED_BY]--> `Dockerfile` (container)
+- `dd0dfb79-38cb-4081-9350-c849730e1afb` (code_module) --[BUILT_BY]--> `build.yml#docker` (ci_job)
+- `dd0dfb79-38cb-4081-9350-c849730e1afb` (code_module) --[PACKAGED_BY]--> `Dockerfile` (container)
 - `packages/spotlight` (code_module) --[BUILT_BY]--> `build.yml#docker` (ci_job)
 - `packages/spotlight` (code_module) --[BUILT_BY]--> `build.yml#test-e2e-cli` (ci_job)
 - `packages/spotlight` (code_module) --[BUILT_BY]--> `build.yml#test-e2e-ui` (ci_job)

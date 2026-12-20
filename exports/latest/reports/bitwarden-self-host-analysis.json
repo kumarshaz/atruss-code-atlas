@@ -1,6 +1,6 @@
 {
   "repository": "bitwarden/self-host",
-  "sha": "7b1587fa2db6c3324a26b0ba24574aa2d938ac61",
+  "sha": "f8a61b5f0f6528afc40699e40b8f5404647b9436",
   "ecosystem": "Container / Helm / IaC",
   "metrics": {
     "files_analyzed": 2,
@@ -162,10 +162,11 @@
                 "SERVER_BRANCH_INPUT": "${{ inputs.server_branch || github.event.client_payload.server_branch }}",
                 "WEB_BRANCH_INPUT": "${{ inputs.web_branch || github.event.client_payload.web_branch }}",
                 "OVERRIDE_TAG_INPUT": "${{ inputs.override_tag || github.event.client_payload.override_tag }}",
+                "RELEASE_VERSION_INPUT": "${{ inputs.release_version || github.event.client_payload.release_version }}",
                 "USE_LATEST_CORE_VERSION": "${{ github.event_name == 'repository_dispatch' && github.event.client_payload.use_latest_core_version || inputs.use_latest_core_version }}",
                 "USE_LATEST_WEB_VERSION": "${{ github.event_name == 'repository_dispatch' && github.event.client_payload.use_latest_web_version || inputs.use_latest_web_version }}"
               },
-              "run": "SERVER_BRANCH=\"$SERVER_BRANCH_INPUT\"\nWEB_BRANCH=\"$WEB_BRANCH_INPUT\"\nOVERRIDE_TAG=\"$OVERRIDE_TAG_INPUT\"\n\n# Reject overrides that collide with reserved tags\ncase \"$OVERRIDE_TAG\" in\n  rc|hotfix-rc|dev)\n    echo \"ERROR: override_tag cannot be a reserved value (rc, hotfix-rc, dev)\"\n    exit 1\n    ;;\nesac\n\n# Branch normalization: both empty -> main; one empty -> mirror the other\nif [[ -z \"$SERVER_BRANCH\" && -z \"$WEB_BRANCH\" ]]; then\n  SERVER_BRANCH=main\n  WEB_BRANCH=main\nelif [[ -z \"$SERVER_BRANCH\" ]]; then\n  SERVER_BRANCH=\"$WEB_BRANCH\"\nelif [[ -z \"$WEB_BRANCH\" ]]; then\n  WEB_BRANCH=\"$SERVER_BRANCH\"\nfi\n\n# Resolve refs (version flags take precedence over branch)\nif [[ \"$USE_LATEST_CORE_VERSION\" == \"true\" ]]; then\n  CORE_VERSION=$(jq -r '.versions.coreVersion' version.json)\n  echo \"Server version from version.json: $CORE_VERSION\"\n  SERVER_REF=\"refs/tags/v$CORE_VERSION\"\nelse\n  SERVER_REF=\"refs/heads/${SERVER_BRANCH#refs/heads/}\"\nfi\n\nif [[ \"$USE_LATEST_WEB_VERSION\" == \"true\" ]]; then\n  WEB_VERSION=$(jq -r '.versions.webVersion' version.json)\n  echo \"Web version from version.json: $WEB_VERSION\"\n  WEB_REF=\"refs/tags/web-v$WEB_VERSION\"\nelse\n  WEB_REF=\"refs/heads/${WEB_BRANCH#refs/heads/}\"\nfi\n\n# Extract version from web's `refs/tags/web-v<version>` format so the\n# sanitize-image-tag action sees just the version string.\nif [[ \"$WEB_REF\" =~ ^refs/tags/web-v(.+)$ ]]; then\n  WEB_REF_FOR_TAG=\"${BASH_REMATCH[1]}\"\nelse\n  WEB_REF_FOR_TAG=\"$WEB_REF\"\nfi\n\necho \"server_ref=$SERVER_REF\" >> \"$GITHUB_OUTPUT\"\necho \"web_ref=$WEB_REF\" >> \"$GITHUB_OUTPUT\"\necho \"web_ref_for_tag=$WEB_REF_FOR_TAG\" >> \"$GITHUB_OUTPUT\"\necho \"server_branch=$SERVER_BRANCH\" >> \"$GITHUB_OUTPUT\"\necho \"web_branch=$WEB_BRANCH\" >> \"$GITHUB_OUTPUT\"\necho \"override_tag=$OVERRIDE_TAG\" >> \"$GITHUB_OUTPUT\"\n"
+              "run": "SERVER_BRANCH=\"$SERVER_BRANCH_INPUT\"\nWEB_BRANCH=\"$WEB_BRANCH_INPUT\"\nOVERRIDE_TAG=\"$OVERRIDE_TAG_INPUT\"\nRELEASE_VERSION=\"$RELEASE_VERSION_INPUT\"\n\n# Reject overrides that collide with reserved tags\ncase \"$OVERRIDE_TAG\" in\n  rc|hotfix-rc|dev)\n    echo \"ERROR: override_tag cannot be a reserved value (rc, hotfix-rc, dev)\"\n    exit 1\n    ;;\nesac\n\n# release_version names a released image, so it must be a bare self-host version and\n# can't be combined with a one-off override_tag.\nif [[ -n \"$RELEASE_VERSION\" ]]; then\n  if [[ ! \"$RELEASE_VERSION\" =~ ^[0-9]{4}\\.[0-9]+\\.[0-9]+$ ]]; then\n    echo \"ERROR: release_version must be a bare self-host version (e.g. 2026.12.0), got '$RELEASE_VERSION'\"\n    exit 1\n  fi\n  if [[ -n \"$OVERRIDE_TAG\" ]]; then\n    echo \"ERROR: release_version and override_tag can't both be set\"\n    exit 1\n  fi\nfi\n\n# Branch normalization: both empty -> main; one empty -> mirror the other\nif [[ -z \"$SERVER_BRANCH\" && -z \"$WEB_BRANCH\" ]]; then\n  SERVER_BRANCH=main\n  WEB_BRANCH=main\nelif [[ -z \"$SERVER_BRANCH\" ]]; then\n  SERVER_BRANCH=\"$WEB_BRANCH\"\nelif [[ -z \"$WEB_BRANCH\" ]]; then\n  WEB_BRANCH=\"$SERVER_BRANCH\"\nfi\n\n# Resolve refs (version flags take precedence over branch)\nif [[ \"$USE_LATEST_CORE_VERSION\" == \"true\" ]]; then\n  CORE_VERSION=$(jq -r '.versions.coreVersion' version.json)\n  echo \"Server version from version.json: $CORE_VERSION\"\n  SERVER_REF=\"refs/tags/v$CORE_VERSION\"\nelse\n  SERVER_REF=\"refs/heads/${SERVER_BRANCH#refs/heads/}\"\nfi\n\nif [[ \"$USE_LATEST_WEB_VERSION\" == \"true\" ]]; then\n  WEB_VERSION=$(jq -r '.versions.webVersion' version.json)\n  echo \"Web version from version.json: $WEB_VERSION\"\n  WEB_REF=\"refs/tags/web-v$WEB_VERSION\"\nelse\n  WEB_REF=\"refs/heads/${WEB_BRANCH#refs/heads/}\"\nfi\n\n# Extract version from web's `refs/tags/web-v<version>` format so the\n# sanitize-image-tag action sees just the version string.\nif [[ \"$WEB_REF\" =~ ^refs/tags/web-v(.+)$ ]]; then\n  WEB_REF_FOR_TAG=\"${BASH_REMATCH[1]}\"\nelse\n  WEB_REF_FOR_TAG=\"$WEB_REF\"\nfi\n\necho \"server_ref=$SERVER_REF\" >> \"$GITHUB_OUTPUT\"\necho \"web_ref=$WEB_REF\" >> \"$GITHUB_OUTPUT\"\necho \"web_ref_for_tag=$WEB_REF_FOR_TAG\" >> \"$GITHUB_OUTPUT\"\necho \"server_branch=$SERVER_BRANCH\" >> \"$GITHUB_OUTPUT\"\necho \"web_branch=$WEB_BRANCH\" >> \"$GITHUB_OUTPUT\"\necho \"override_tag=$OVERRIDE_TAG\" >> \"$GITHUB_OUTPUT\"\necho \"release_version=$RELEASE_VERSION\" >> \"$GITHUB_OUTPUT\"\n"
             },
             {
               "name": "Sanitize server tag",
@@ -194,13 +195,14 @@
                 "SERVER_BRANCH": "${{ steps.refs.outputs.server_branch }}",
                 "WEB_BRANCH": "${{ steps.refs.outputs.web_branch }}",
                 "OVERRIDE_TAG": "${{ steps.refs.outputs.override_tag }}",
+                "RELEASE_VERSION": "${{ steps.refs.outputs.release_version }}",
                 "SERVER_TAG_OVERRIDE": "${{ inputs.server_tag || github.event.client_payload.server_tag }}",
                 "WEB_TAG_OVERRIDE": "${{ inputs.web_tag || github.event.client_payload.web_tag }}",
                 "SERVER_TAG_FROM_ACTION": "${{ steps.sanitize-server.outputs.tag }}",
                 "WEB_TAG_FROM_ACTION": "${{ steps.sanitize-web.outputs.tag }}",
                 "IS_FORK_PR": "${{ github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name != github.repository }}"
               },
-              "run": "SERVER_TAG=\"${SERVER_TAG_OVERRIDE:-$SERVER_TAG_FROM_ACTION}\"\nWEB_TAG=\"${WEB_TAG_OVERRIDE:-$WEB_TAG_FROM_ACTION}\"\n\n# Web image: release goes to GHCR `web`; reserved tags (dev/rc/hotfix-rc-web) go to\n# GHCR `web-dev`; everything else (feature branches) is ACR-only at `web`.\nif [[ \"$WEB_REF\" =~ ^refs/tags/web-v ]]; then\n  WEB_IMAGE=\"ghcr.io/bitwarden/web\"\nelif [[ \"$WEB_TAG\" == \"dev\" || \"$WEB_TAG\" == \"rc\" || \"$WEB_TAG\" == \"hotfix-rc-web\" ]]; then\n  WEB_IMAGE=\"ghcr.io/bitwarden/web-dev\"\nelse\n  WEB_IMAGE=\"bitwardenprod.azurecr.io/web\"\nfi\n\n# Bitwarden Lite image tag: override > version > branch agreement.\n# `use_latest_core_version` selects which upstream server code to consume; it does not\n# name the output image. A non-blank override_tag is always honored.\nif [[ -n \"$OVERRIDE_TAG\" ]]; then\n  IMAGE_TAG=\"$OVERRIDE_TAG\"\nelif [[ \"$SERVER_REF\" =~ ^refs/tags/v(.+)$ ]]; then\n  IMAGE_TAG=\"${BASH_REMATCH[1]}\"\nelif [[ \"$SERVER_BRANCH\" == \"$WEB_BRANCH\" ]]; then\n  case \"$SERVER_BRANCH\" in\n    main) IMAGE_TAG=dev ;;\n    rc) IMAGE_TAG=rc ;;\n    hotfix-rc) IMAGE_TAG=hotfix-rc ;;\n    *)\n      echo \"ERROR: override_tag must be specified when server_branch=$SERVER_BRANCH and web_branch=$WEB_BRANCH\"\n      exit 1\n      ;;\n  esac\nelse\n  echo \"ERROR: override_tag must be specified when server_branch=$SERVER_BRANCH and web_branch=$WEB_BRANCH\"\n  exit 1\nfi\n\n# Upstream server registry: GHCR for rc/hotfix-rc/version, ACR otherwise\nif [[ \"$SERVER_TAG\" == \"rc\" || \"$SERVER_TAG\" == \"hotfix-rc\" ]] || [[ \"$SERVER_REF\" =~ ^refs/tags/v ]]; then\n  SERVER_REGISTRY=\"ghcr.io/bitwarden\"\nelse\n  SERVER_REGISTRY=\"bitwardenprod.azurecr.io\"\nfi\n\n# Fork PRs get no secrets, so they can't log in to ACR. Pull the public GHCR server images\n# instead. Web already comes from GHCR, since PR builds always use the `dev` web tag.\nif [[ \"$IS_FORK_PR\" == \"true\" ]]; then\n  SERVER_REGISTRY=\"ghcr.io/bitwarden\"\nfi\n\n# Always push Bitwarden Lite to ACR; also push to GHCR for reserved tags and version tags.\n# A custom override_tag stays ACR-only even when consuming released upstream code: it\n# names a one-off build, not a published artifact. Checked first, because SERVER_REF is\n# a version tag whenever use_latest_core_version=true.\nif [[ -n \"$OVERRIDE_TAG\" ]]; then\n  PUSH_TO_GHCR=false\nelif [[ \"$IMAGE_TAG\" == \"rc\" || \"$IMAGE_TAG\" == \"hotfix-rc\" || \"$IMAGE_TAG\" == \"dev\" ]] || [[ \"$SERVER_REF\" =~ ^refs/tags/v ]]; then\n  PUSH_TO_GHCR=true\nelse\n  PUSH_TO_GHCR=false\nfi\n\necho \"image_tag=$IMAGE_TAG\" >> \"$GITHUB_OUTPUT\"\necho \"server_tag=$SERVER_TAG\" >> \"$GITHUB_OUTPUT\"\necho \"web_tag=$WEB_TAG\" >> \"$GITHUB_OUTPUT\"\necho \"web_image=$WEB_IMAGE\" >> \"$GITHUB_OUTPUT\"\necho \"server_registry=$SERVER_REGISTRY\" >> \"$GITHUB_OUTPUT\"\necho \"push_to_ghcr=$PUSH_TO_GHCR\" >> \"$GITHUB_OUTPUT\"\n\necho \"Lite tag: $IMAGE_TAG\"\necho \"Server: $SERVER_REGISTRY/*:$SERVER_TAG\"\necho \"Web: $WEB_IMAGE:$WEB_TAG\"\necho \"Push to GHCR: $PUSH_TO_GHCR\"\n"
+              "run": "SERVER_TAG=\"${SERVER_TAG_OVERRIDE:-$SERVER_TAG_FROM_ACTION}\"\nWEB_TAG=\"${WEB_TAG_OVERRIDE:-$WEB_TAG_FROM_ACTION}\"\n\n# Web image: release goes to GHCR `web`; reserved tags (dev/rc/hotfix-rc-web) go to\n# GHCR `web-dev`; everything else (feature branches) is ACR-only at `web`.\nif [[ \"$WEB_REF\" =~ ^refs/tags/web-v ]]; then\n  WEB_IMAGE=\"ghcr.io/bitwarden/web\"\nelif [[ \"$WEB_TAG\" == \"dev\" || \"$WEB_TAG\" == \"rc\" || \"$WEB_TAG\" == \"hotfix-rc-web\" ]]; then\n  WEB_IMAGE=\"ghcr.io/bitwarden/web-dev\"\nelse\n  WEB_IMAGE=\"bitwardenprod.azurecr.io/web\"\nfi\n\n# Bitwarden Lite image tag: override > release version > branch agreement.\n# Lite is released only as part of a self-host release, so a version tag comes only from\n# release_version (the self-host version, sent by Release Self-Host). Consuming released\n# server code (use_latest_core_version) without it would name the image after the core\n# version, so that needs release_version or override_tag.\nif [[ -n \"$OVERRIDE_TAG\" ]]; then\n  IMAGE_TAG=\"$OVERRIDE_TAG\"\nelif [[ -n \"$RELEASE_VERSION\" ]]; then\n  IMAGE_TAG=\"$RELEASE_VERSION\"\nelif [[ \"$SERVER_REF\" =~ ^refs/tags/v ]]; then\n  echo \"ERROR: release_version or override_tag must be specified when building from a released server version ($SERVER_REF)\"\n  exit 1\nelif [[ \"$SERVER_BRANCH\" == \"$WEB_BRANCH\" ]]; then\n  case \"$SERVER_BRANCH\" in\n    main) IMAGE_TAG=dev ;;\n    rc) IMAGE_TAG=rc ;;\n    hotfix-rc) IMAGE_TAG=hotfix-rc ;;\n    *)\n      echo \"ERROR: override_tag must be specified when server_branch=$SERVER_BRANCH and web_branch=$WEB_BRANCH\"\n      exit 1\n      ;;\n  esac\nelse\n  echo \"ERROR: override_tag must be specified when server_branch=$SERVER_BRANCH and web_branch=$WEB_BRANCH\"\n  exit 1\nfi\n\n# Upstream server registry: GHCR for rc/hotfix-rc/version, ACR otherwise\nif [[ \"$SERVER_TAG\" == \"rc\" || \"$SERVER_TAG\" == \"hotfix-rc\" ]] || [[ \"$SERVER_REF\" =~ ^refs/tags/v ]]; then\n  SERVER_REGISTRY=\"ghcr.io/bitwarden\"\nelse\n  SERVER_REGISTRY=\"bitwardenprod.azurecr.io\"\nfi\n\n# Fork PRs get no secrets, so they can't log in to ACR. Pull the public GHCR server images\n# instead. Web already comes from GHCR, since PR builds always use the `dev` web tag.\nif [[ \"$IS_FORK_PR\" == \"true\" ]]; then\n  SERVER_REGISTRY=\"ghcr.io/bitwarden\"\nfi\n\n# Always push Bitwarden Lite to ACR; also push to GHCR for reserved tags and release\n# versions. A custom override_tag stays ACR-only even when consuming released upstream\n# code: it names a one-off build, not a published artifact.\nif [[ -n \"$OVERRIDE_TAG\" ]]; then\n  PUSH_TO_GHCR=false\nelif [[ -n \"$RELEASE_VERSION\" || \"$IMAGE_TAG\" == \"rc\" || \"$IMAGE_TAG\" == \"hotfix-rc\" || \"$IMAGE_TAG\" == \"dev\" ]]; then\n  PUSH_TO_GHCR=true\nelse\n  PUSH_TO_GHCR=false\nfi\n\necho \"image_tag=$IMAGE_TAG\" >> \"$GITHUB_OUTPUT\"\necho \"server_tag=$SERVER_TAG\" >> \"$GITHUB_OUTPUT\"\necho \"web_tag=$WEB_TAG\" >> \"$GITHUB_OUTPUT\"\necho \"web_image=$WEB_IMAGE\" >> \"$GITHUB_OUTPUT\"\necho \"server_registry=$SERVER_REGISTRY\" >> \"$GITHUB_OUTPUT\"\necho \"push_to_ghcr=$PUSH_TO_GHCR\" >> \"$GITHUB_OUTPUT\"\n\necho \"Lite tag: $IMAGE_TAG\"\necho \"Server: $SERVER_REGISTRY/*:$SERVER_TAG\"\necho \"Web: $WEB_IMAGE:$WEB_TAG\"\necho \"Push to GHCR: $PUSH_TO_GHCR\"\n"
             }
           ]
         },
@@ -405,8 +407,8 @@
           "message": "HIGH: Job 'build-docker' performs deployment without an upstream test job in its 'needs:' chain.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/build-bitwarden-lite.yml",
-          "start_line": 265,
-          "end_line": 480,
+          "start_line": 291,
+          "end_line": 506,
           "remediation": "Add a 'needs:' dependency on a test or verification job before executing deployment steps."
         },
         {
@@ -416,8 +418,8 @@
           "message": "Job 'setup' step 3 uses unpinned action 'bitwarden/gh-actions/sanitize-image-tag@main'. Pin to a 40-character commit SHA.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/build-bitwarden-lite.yml",
-          "start_line": 168,
-          "end_line": 168,
+          "start_line": 189,
+          "end_line": 189,
           "remediation": "Pin third-party actions to a full 40-character commit SHA (for example, uses: owner/action@<40-hex-sha> # v1.2.3)."
         },
         {
@@ -427,8 +429,8 @@
           "message": "Job 'setup' step 4 uses unpinned action 'bitwarden/gh-actions/sanitize-image-tag@main'. Pin to a 40-character commit SHA.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/build-bitwarden-lite.yml",
-          "start_line": 175,
-          "end_line": 175,
+          "start_line": 196,
+          "end_line": 196,
           "remediation": "Pin third-party actions to a full 40-character commit SHA (for example, uses: owner/action@<40-hex-sha> # v1.2.3)."
         },
         {
@@ -438,8 +440,8 @@
           "message": "Job 'build-docker' step 5 uses unpinned action 'bitwarden/gh-actions/azure-login@main'. Pin to a 40-character commit SHA.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/build-bitwarden-lite.yml",
-          "start_line": 300,
-          "end_line": 300,
+          "start_line": 326,
+          "end_line": 326,
           "remediation": "Pin third-party actions to a full 40-character commit SHA (for example, uses: owner/action@<40-hex-sha> # v1.2.3)."
         },
         {
@@ -449,8 +451,8 @@
           "message": "Job 'setup' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/build-bitwarden-lite.yml",
-          "start_line": 81,
-          "end_line": 264,
+          "start_line": 86,
+          "end_line": 290,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         }
       ],

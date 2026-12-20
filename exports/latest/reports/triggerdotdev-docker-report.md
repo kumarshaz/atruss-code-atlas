@@ -83,21 +83,21 @@ flowchart LR
     classDef atlasJob fill:#171c22,stroke:#8d9199,stroke-width:1px,color:#dfe3eb
     classDef atlasTarget fill:#005227,stroke:#8bd99b,stroke-width:1.5px,color:#a7f6b6
     subgraph code_modules["Code Modules"]
-        mod_23172b7d_dbba_4b75_9c36_a2374a80a4b7["23172b7d-dbba-4b75-9c36-a2374a80a4b7"]:::atlasCategory
+        mod_ae1a6c67_ab11_4a49_99ad_31fe35c92407["ae1a6c67-ab11-4a49-99ad-31fe35c92407"]:::atlasCategory
     end
     subgraph build_artifacts["Build Artifacts / Containers"]
         art_docker_compose_webapp_yml["docker-compose.webapp.yml"]:::atlasWorkflow
         art_docker_compose_worker_yml["docker-compose.worker.yml"]:::atlasWorkflow
         art_docker_compose_yml["docker-compose.yml"]:::atlasWorkflow
     end
-    mod_23172b7d_dbba_4b75_9c36_a2374a80a4b7 -->|PACKAGED_BY| art_docker_compose_webapp_yml
-    mod_23172b7d_dbba_4b75_9c36_a2374a80a4b7 -->|PACKAGED_BY| art_docker_compose_worker_yml
-    mod_23172b7d_dbba_4b75_9c36_a2374a80a4b7 -->|PACKAGED_BY| art_docker_compose_yml
+    mod_ae1a6c67_ab11_4a49_99ad_31fe35c92407 -->|PACKAGED_BY| art_docker_compose_webapp_yml
+    mod_ae1a6c67_ab11_4a49_99ad_31fe35c92407 -->|PACKAGED_BY| art_docker_compose_worker_yml
+    mod_ae1a6c67_ab11_4a49_99ad_31fe35c92407 -->|PACKAGED_BY| art_docker_compose_yml
 ```
 
-- `23172b7d-dbba-4b75-9c36-a2374a80a4b7` (code_module) --[PACKAGED_BY]--> `docker-compose.webapp.yml` (container)
-- `23172b7d-dbba-4b75-9c36-a2374a80a4b7` (code_module) --[PACKAGED_BY]--> `docker-compose.worker.yml` (container)
-- `23172b7d-dbba-4b75-9c36-a2374a80a4b7` (code_module) --[PACKAGED_BY]--> `docker-compose.yml` (container)
+- `ae1a6c67-ab11-4a49-99ad-31fe35c92407` (code_module) --[PACKAGED_BY]--> `docker-compose.webapp.yml` (container)
+- `ae1a6c67-ab11-4a49-99ad-31fe35c92407` (code_module) --[PACKAGED_BY]--> `docker-compose.worker.yml` (container)
+- `ae1a6c67-ab11-4a49-99ad-31fe35c92407` (code_module) --[PACKAGED_BY]--> `docker-compose.yml` (container)
 
 
 ## CI/CD Pipeline Topology

@@ -6,7 +6,7 @@ description: Arc42 and Pipeline report for mattermost/mattermost-operator
 # Repository Architecture Analysis: mattermost/mattermost-operator
 
 ## Metadata
-- **SHA**: `70425df4d937f2db47677324a9f14c5e223d378f`
+- **SHA**: `67d88e415aca0740f6ab54be82e928ecc8718254`
 - **Primary Ecosystem**: Go
 
 ## Quality Metrics
@@ -23,17 +23,17 @@ description: Arc42 and Pipeline report for mattermost/mattermost-operator
 - **fitness_violation_count**: 0
 - **framework**: Go Service
 - **import_edges**: 0 entry(ies)
-- **loc**: 36246
+- **loc**: 36448
 - **max_cognitive_complexity**: 0
 - **max_cyclomatic_complexity**: 0
-- **sloc**: 29934
+- **sloc**: 30116
 - **test_file_count**: 41
 
 # Architecture: mattermost/mattermost-operator
 
 ## Context
 - **Repository**: `mattermost/mattermost-operator`
-- **SHA**: `70425df4d937f2db47677324a9f14c5e223d378f`
+- **SHA**: `67d88e415aca0740f6ab54be82e928ecc8718254`
 - **Ecosystem**: Go
 - **Framework**: Go Service
 
@@ -187,26 +187,22 @@ Showing top 60 representative components out of 179 across 8 module group(s):
 
 ## 6-Dimension Repository Scorecard
 
-- **Overall Grade**: `C` (76.67/100)
-- **Technical Debt Score**: 23.33
-- **Estimated Remediation Effort**: 17.83h
+- **Overall Grade**: `C` (79.55/100)
+- **Technical Debt Score**: 20.45
+- **Estimated Remediation Effort**: 15.11h
 
 | Dimension | Grade | Score | Weight | Details |
 | :--- | :---: | :---: | :---: | :--- |
 | Code Quality | `A` | 100.00 | 0.20 | avg_cc=0.00, max_cc=0, duplication=0.00%, dead_code=0 |
-| Dependency Health | `B` | 84.44 | 0.15 | dependencies=89, outdated=0, vulnerable=1, has_lockfile=False |
+| Dependency Health | `B` | 85.00 | 0.15 | dependencies=91, outdated=0, vulnerable=0, has_lockfile=False |
 | Maintainability | `A` | 100.00 | 0.15 | avg_cognitive=0.00, max_cognitive=0, fitness_violations=0, oversized_files=0 |
 | Pipeline Health | `C` | 78.00 | 0.15 | workflows=4, operational_antipatterns=9, parallel_branches=True |
-| Security | `F` | 34.00 | 0.20 | vulnerabilities=2, secrets=0, pipeline_security_findings=3 |
+| Security | `F` | 48.00 | 0.20 | vulnerabilities=0, secrets=0, pipeline_security_findings=3 |
 | Test Coverage | `C` | 70.00 | 0.15 | coverage=unavailable, ci_test_job=True, test_files_detected=True |
 
 ## Supply Chain Dependencies, Vulnerabilities & Secrets
 
-- **Dependencies Parsed**: 89 | **Vulnerabilities**: 2 | **Secrets**: 0
-
-### Known Vulnerabilities (OSV)
-- **[MEDIUM] `GO-2026-7051`** `golang.org/x/net` `0.62.0` (fixed: `none`, UNREACHABLE_DORMANT)
-- **[MEDIUM] `GO-2026-7052`** `golang.org/x/net` `0.62.0` (fixed: `none`, UNREACHABLE_DORMANT)
+- **Dependencies Parsed**: 91 | **Vulnerabilities**: 0 | **Secrets**: 0
 
 ### Inventory Sample
 - `github.com/banzaicloud/k8s-objectmatcher` `1.8.0` (golang, `go.mod`)
@@ -221,13 +217,13 @@ Showing top 60 representative components out of 179 across 8 module group(s):
 - `github.com/sirupsen/logrus` `1.10.2` (golang, `go.mod`)
 - `github.com/stretchr/testify` `1.12.1` (golang, `go.mod`)
 - `github.com/vrischmann/envconfig` `1.4.1` (golang, `go.mod`)
-- `golang.org/x/net` `0.62.0` (golang, `go.mod`)
-- `k8s.io/api` `0.37.2` (golang, `go.mod`)
-- `k8s.io/apimachinery` `0.37.2` (golang, `go.mod`)
-- `k8s.io/client-go` `0.37.2` (golang, `go.mod`)
-- `k8s.io/code-generator` `0.37.2` (golang, `go.mod`)
+- `golang.org/x/net` `0.65.0` (golang, `go.mod`)
+- `k8s.io/api` `0.37.4` (golang, `go.mod`)
+- `k8s.io/apimachinery` `0.37.4` (golang, `go.mod`)
+- `k8s.io/client-go` `0.37.4` (golang, `go.mod`)
+- `k8s.io/code-generator` `0.37.4` (golang, `go.mod`)
 - `k8s.io/kube-openapi` `0.0.0-20260721132016-d427ff9ee9ad` (golang, `go.mod`)
-- `sigs.k8s.io/controller-runtime` `0.25.2` (golang, `go.mod`)
+- `sigs.k8s.io/controller-runtime` `0.25.3` (golang, `go.mod`)
 - `sigs.k8s.io/yaml` `1.6.0` (golang, `go.mod`)
 - `emperror.dev/errors` `0.8.1` (golang, `go.mod`)
 - `github.com/beorn7/perks` `1.0.1` (golang, `go.mod`)
@@ -239,7 +235,7 @@ Showing top 60 representative components out of 179 across 8 module group(s):
 - `github.com/fsnotify/fsnotify` `1.10.1` (golang, `go.mod`)
 - `github.com/fxamacker/cbor/v2` `2.10.0` (golang, `go.mod`)
 - `github.com/go-logr/zapr` `1.3.0` (golang, `go.mod`)
-- ... (+59 more dependencies)
+- ... (+61 more dependencies)
 
 ## Section 7: Code-to-Cloud Deployment Traceability
 
@@ -251,7 +247,7 @@ flowchart LR
     classDef atlasJob fill:#171c22,stroke:#8d9199,stroke-width:1px,color:#dfe3eb
     classDef atlasTarget fill:#005227,stroke:#8bd99b,stroke-width:1.5px,color:#a7f6b6
     subgraph code_modules["Code Modules"]
-        mod_bf0c8ba2_6ca2_47f5_b204_77a044d9c793["bf0c8ba2-6ca2-47f5-b204-77a044d9c793"]:::atlasCategory
+        mod_63aa98c1_d362_4811_a944_85bd35d998bb["63aa98c1-d362-4811-a944-85bd35d998bb"]:::atlasCategory
         mod_config_crd["config/crd"]:::atlasCategory
     end
     subgraph build_artifacts["Build Artifacts / Containers"]
@@ -261,13 +257,13 @@ flowchart LR
     subgraph ci_jobs["CI/CD Jobs"]
         job_ci_yml_test["ci.yml#test"]:::atlasJob
     end
-    mod_bf0c8ba2_6ca2_47f5_b204_77a044d9c793 -->|PACKAGED_BY| art_Dockerfile
-    mod_bf0c8ba2_6ca2_47f5_b204_77a044d9c793 -->|PACKAGED_BY| art_Dockerfile_fips
+    mod_63aa98c1_d362_4811_a944_85bd35d998bb -->|PACKAGED_BY| art_Dockerfile
+    mod_63aa98c1_d362_4811_a944_85bd35d998bb -->|PACKAGED_BY| art_Dockerfile_fips
     mod_config_crd -->|BUILT_BY| job_ci_yml_test
 ```
 
-- `bf0c8ba2-6ca2-47f5-b204-77a044d9c793` (code_module) --[PACKAGED_BY]--> `Dockerfile` (container)
-- `bf0c8ba2-6ca2-47f5-b204-77a044d9c793` (code_module) --[PACKAGED_BY]--> `Dockerfile.fips` (container)
+- `63aa98c1-d362-4811-a944-85bd35d998bb` (code_module) --[PACKAGED_BY]--> `Dockerfile` (container)
+- `63aa98c1-d362-4811-a944-85bd35d998bb` (code_module) --[PACKAGED_BY]--> `Dockerfile.fips` (container)
 - `config/crd` (code_module) --[BUILT_BY]--> `ci.yml#test` (ci_job)
 
 

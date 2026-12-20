@@ -6,7 +6,7 @@ description: Arc42 and Pipeline report for bitwarden/sm-action
 # Repository Architecture Analysis: bitwarden/sm-action
 
 ## Metadata
-- **SHA**: `b7f7d3dbd23dcdb983969dc724f07c392c337ce2`
+- **SHA**: `3cf8a3af93411c3851d47fc4089065c972cd5b8a`
 - **Primary Ecosystem**: Rust
 
 ## Quality Metrics
@@ -32,7 +32,7 @@ description: Arc42 and Pipeline report for bitwarden/sm-action
 
 ## Context
 - **Repository**: `bitwarden/sm-action`
-- **SHA**: `b7f7d3dbd23dcdb983969dc724f07c392c337ce2`
+- **SHA**: `3cf8a3af93411c3851d47fc4089065c972cd5b8a`
 - **Ecosystem**: Rust
 - **Framework**: Rust Cargo
 
@@ -151,21 +151,21 @@ flowchart LR
     classDef atlasJob fill:#171c22,stroke:#8d9199,stroke-width:1px,color:#dfe3eb
     classDef atlasTarget fill:#005227,stroke:#8bd99b,stroke-width:1.5px,color:#a7f6b6
     subgraph code_modules["Code Modules"]
-        mod_6f6154a9_04e3_44f8_b1cf_bad983e7e3f2["6f6154a9-04e3-44f8-b1cf-bad983e7e3f2"]:::atlasCategory
+        mod_93eb0c6c_d85d_4c0a_b53f_4fe819aa4bb3["93eb0c6c-d85d-4c0a-b53f-4fe819aa4bb3"]:::atlasCategory
     end
     subgraph ci_jobs["CI/CD Jobs"]
         job_build_test_yml_build["build-test.yml#build"]:::atlasJob
         job_lint_yml_lint["lint.yml#lint"]:::atlasJob
         job_version_bump_yml_bump_version["version-bump.yml#bump_version"]:::atlasJob
     end
-    mod_6f6154a9_04e3_44f8_b1cf_bad983e7e3f2 -->|BUILT_BY| job_build_test_yml_build
-    mod_6f6154a9_04e3_44f8_b1cf_bad983e7e3f2 -->|BUILT_BY| job_lint_yml_lint
-    mod_6f6154a9_04e3_44f8_b1cf_bad983e7e3f2 -->|BUILT_BY| job_version_bump_yml_bump_version
+    mod_93eb0c6c_d85d_4c0a_b53f_4fe819aa4bb3 -->|BUILT_BY| job_build_test_yml_build
+    mod_93eb0c6c_d85d_4c0a_b53f_4fe819aa4bb3 -->|BUILT_BY| job_lint_yml_lint
+    mod_93eb0c6c_d85d_4c0a_b53f_4fe819aa4bb3 -->|BUILT_BY| job_version_bump_yml_bump_version
 ```
 
-- `6f6154a9-04e3-44f8-b1cf-bad983e7e3f2` (code_module) --[BUILT_BY]--> `build-test.yml#build` (ci_job)
-- `6f6154a9-04e3-44f8-b1cf-bad983e7e3f2` (code_module) --[BUILT_BY]--> `lint.yml#lint` (ci_job)
-- `6f6154a9-04e3-44f8-b1cf-bad983e7e3f2` (code_module) --[BUILT_BY]--> `version-bump.yml#bump_version` (ci_job)
+- `93eb0c6c-d85d-4c0a-b53f-4fe819aa4bb3` (code_module) --[BUILT_BY]--> `build-test.yml#build` (ci_job)
+- `93eb0c6c-d85d-4c0a-b53f-4fe819aa4bb3` (code_module) --[BUILT_BY]--> `lint.yml#lint` (ci_job)
+- `93eb0c6c-d85d-4c0a-b53f-4fe819aa4bb3` (code_module) --[BUILT_BY]--> `version-bump.yml#bump_version` (ci_job)
 
 
 ## CI/CD Pipeline Topology

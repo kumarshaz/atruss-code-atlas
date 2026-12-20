@@ -6,7 +6,7 @@ description: Arc42 and Pipeline report for mattermost/mattermost-plugin-calls
 # Repository Architecture Analysis: mattermost/mattermost-plugin-calls
 
 ## Metadata
-- **SHA**: `8394d07b3591985acf51372b985191c812ff4191`
+- **SHA**: `ef80eba8bab7c9fb73dc7a4f02507289450f11c9`
 - **Primary Ecosystem**: JavaScript/TypeScript
 
 ## Quality Metrics
@@ -33,7 +33,7 @@ description: Arc42 and Pipeline report for mattermost/mattermost-plugin-calls
 
 ## Context
 - **Repository**: `mattermost/mattermost-plugin-calls`
-- **SHA**: `8394d07b3591985acf51372b985191c812ff4191`
+- **SHA**: `ef80eba8bab7c9fb73dc7a4f02507289450f11c9`
 - **Ecosystem**: JavaScript/TypeScript
 - **Framework**: React (Vite)
 
@@ -144,7 +144,7 @@ Showing top 60 representative components out of 312 across 5 module group(s):
 
 - **Overall Grade**: `F` (45.12/100)
 - **Technical Debt Score**: 54.88
-- **Estimated Remediation Effort**: 497.90h
+- **Estimated Remediation Effort**: 533.90h
 
 | Dimension | Grade | Score | Weight | Details |
 | :--- | :---: | :---: | :---: | :--- |
@@ -152,7 +152,7 @@ Showing top 60 representative components out of 312 across 5 module group(s):
 | Dependency Health | `A` | 96.88 | 0.15 | dependencies=4171, outdated=0, vulnerable=260, has_lockfile=True |
 | Maintainability | `F` | 37.00 | 0.15 | avg_cognitive=2.96, max_cognitive=172, fitness_violations=3, oversized_files=13 |
 | Pipeline Health | `F` | 58.00 | 0.15 | workflows=5, operational_antipatterns=9, parallel_branches=True |
-| Security | `F` | 0.00 | 0.20 | vulnerabilities=413, secrets=0, pipeline_security_findings=4 |
+| Security | `F` | 0.00 | 0.20 | vulnerabilities=449, secrets=0, pipeline_security_findings=4 |
 | Test Coverage | `C` | 70.00 | 0.15 | coverage=unavailable, ci_test_job=True, test_files_detected=True |
 
 ## Architecture Fitness & Workspace Boundaries
@@ -163,7 +163,7 @@ Showing top 60 representative components out of 312 across 5 module group(s):
 
 ## Supply Chain Dependencies, Vulnerabilities & Secrets
 
-- **Dependencies Parsed**: 4171 | **Vulnerabilities**: 413 | **Secrets**: 0
+- **Dependencies Parsed**: 4171 | **Vulnerabilities**: 449 | **Secrets**: 0
 
 ### Known Vulnerabilities (OSV)
 - **[MEDIUM] `GHSA-238p-pmpm-9mq7`** `katex` `0.16.10` (fixed: `none`, UNREACHABLE_DORMANT)
@@ -251,9 +251,9 @@ flowchart LR
     classDef atlasTarget fill:#005227,stroke:#8bd99b,stroke-width:1.5px,color:#a7f6b6
     subgraph code_modules["Code Modules"]
         mod__cursor[".cursor"]:::atlasCategory
-        mod_b1195612_8968_4f37_b25a_cf2946c8682e["b1195612-8968-4f37-b25a-cf2946c8682e"]:::atlasCategory
         mod_e2e["e2e"]:::atlasCategory
         mod_e2e_docker["e2e/docker"]:::atlasCategory
+        mod_fe40bdf5_ea2e_4f4d_804b_3623bb7469ff["fe40bdf5-ea2e-4f4d-804b-3623bb7469ff"]:::atlasCategory
         mod_lt["lt"]:::atlasCategory
     end
     subgraph build_artifacts["Build Artifacts / Containers"]
@@ -271,13 +271,13 @@ flowchart LR
     end
     job_generate_e2e_report_yml_generate_report -->|DEPLOYS_TO| env_aws
     mod__cursor -->|PACKAGED_BY| art__cursor_Dockerfile
-    mod_b1195612_8968_4f37_b25a_cf2946c8682e -->|BUILT_BY| job_e2e_yml_e2e_playwright_test
     mod_e2e -->|BUILT_BY| job_e2e_yml_e2e_playwright_test
     mod_e2e -->|DEPLOYED_BY| job_e2e_yml_build_rtcd_image
     mod_e2e -->|DEPLOYED_BY| job_generate_e2e_report_yml_generate_report
     mod_e2e -->|PACKAGED_BY| art__cursor_Dockerfile
     mod_e2e_docker -->|PACKAGED_BY| art__cursor_Dockerfile
     mod_e2e_docker -->|PACKAGED_BY| art_e2e_docker_docker_compose_yaml
+    mod_fe40bdf5_ea2e_4f4d_804b_3623bb7469ff -->|BUILT_BY| job_e2e_yml_e2e_playwright_test
     mod_lt -->|BUILT_BY| job_ci_yml_lt
     mod_lt -->|DEPLOYED_BY| job_generate_e2e_report_yml_generate_report
     mod_lt -->|PACKAGED_BY| art__cursor_Dockerfile
@@ -287,13 +287,13 @@ flowchart LR
 
 - `generate-e2e-report.yml#generate-report` (ci_job) --[DEPLOYS_TO]--> `aws` (environment)
 - `.cursor` (code_module) --[PACKAGED_BY]--> `.cursor/Dockerfile` (container)
-- `b1195612-8968-4f37-b25a-cf2946c8682e` (code_module) --[BUILT_BY]--> `e2e.yml#e2e-playwright-test` (ci_job)
 - `e2e` (code_module) --[BUILT_BY]--> `e2e.yml#e2e-playwright-test` (ci_job)
 - `e2e` (code_module) --[DEPLOYED_BY]--> `e2e.yml#build-rtcd-image` (ci_job)
 - `e2e` (code_module) --[DEPLOYED_BY]--> `generate-e2e-report.yml#generate-report` (ci_job)
 - `e2e` (code_module) --[PACKAGED_BY]--> `.cursor/Dockerfile` (container)
 - `e2e/docker` (code_module) --[PACKAGED_BY]--> `.cursor/Dockerfile` (container)
 - `e2e/docker` (code_module) --[PACKAGED_BY]--> `e2e/docker/docker-compose.yaml` (container)
+- `fe40bdf5-ea2e-4f4d-804b-3623bb7469ff` (code_module) --[BUILT_BY]--> `e2e.yml#e2e-playwright-test` (ci_job)
 - `lt` (code_module) --[BUILT_BY]--> `ci.yml#lt` (ci_job)
 - `lt` (code_module) --[DEPLOYED_BY]--> `generate-e2e-report.yml#generate-report` (ci_job)
 - `lt` (code_module) --[PACKAGED_BY]--> `.cursor/Dockerfile` (container)

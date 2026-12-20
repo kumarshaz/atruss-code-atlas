@@ -6,7 +6,7 @@ description: Arc42 and Pipeline report for grafana/unused
 # Repository Architecture Analysis: grafana/unused
 
 ## Metadata
-- **SHA**: `d6623e1b87ce58d35fdd15e59a455d7f93053b7a`
+- **SHA**: `bc00d1ac2aa88ab2dd0d56099c04172e2d5786e0`
 - **Primary Ecosystem**: Go
 
 ## Quality Metrics
@@ -33,7 +33,7 @@ description: Arc42 and Pipeline report for grafana/unused
 
 ## Context
 - **Repository**: `grafana/unused`
-- **SHA**: `d6623e1b87ce58d35fdd15e59a455d7f93053b7a`
+- **SHA**: `bc00d1ac2aa88ab2dd0d56099c04172e2d5786e0`
 - **Ecosystem**: Go
 - **Framework**: Go Service
 
@@ -127,33 +127,29 @@ graph TD;
 
 ## 6-Dimension Repository Scorecard
 
-- **Overall Grade**: `B` (86.45/100)
-- **Technical Debt Score**: 13.55
-- **Estimated Remediation Effort**: 8.39h
+- **Overall Grade**: `B` (89.35/100)
+- **Technical Debt Score**: 10.65
+- **Estimated Remediation Effort**: 5.66h
 
 | Dimension | Grade | Score | Weight | Details |
 | :--- | :---: | :---: | :---: | :--- |
 | Code Quality | `A` | 100.00 | 0.20 | avg_cc=0.00, max_cc=0, duplication=0.00%, dead_code=0 |
-| Dependency Health | `B` | 84.35 | 0.15 | dependencies=77, outdated=0, vulnerable=1, has_lockfile=False |
+| Dependency Health | `B` | 85.00 | 0.15 | dependencies=77, outdated=0, vulnerable=0, has_lockfile=False |
 | Maintainability | `A` | 100.00 | 0.15 | avg_cognitive=0.00, max_cognitive=0, fitness_violations=0, oversized_files=0 |
 | Pipeline Health | `C` | 74.00 | 0.15 | workflows=2, operational_antipatterns=3, parallel_branches=False |
-| Security | `B` | 86.00 | 0.20 | vulnerabilities=2, secrets=0, pipeline_security_findings=0 |
+| Security | `A` | 100.00 | 0.20 | vulnerabilities=0, secrets=0, pipeline_security_findings=0 |
 | Test Coverage | `C` | 70.00 | 0.15 | coverage=unavailable, ci_test_job=False, test_files_detected=True |
 
 ## Supply Chain Dependencies, Vulnerabilities & Secrets
 
-- **Dependencies Parsed**: 77 | **Vulnerabilities**: 2 | **Secrets**: 0
-
-### Known Vulnerabilities (OSV)
-- **[MEDIUM] `GO-2026-7051`** `golang.org/x/net` `0.63.0` (fixed: `none`, UNREACHABLE_DORMANT)
-- **[MEDIUM] `GO-2026-7052`** `golang.org/x/net` `0.63.0` (fixed: `none`, UNREACHABLE_DORMANT)
+- **Dependencies Parsed**: 77 | **Vulnerabilities**: 0 | **Secrets**: 0
 
 ### Inventory Sample
 - `charm.land/bubbles/v2` `2.2.2` (golang, `go.mod`)
 - `charm.land/bubbletea/v2` `2.3.0` (golang, `go.mod`)
 - `charm.land/lipgloss/v2` `2.1.1` (golang, `go.mod`)
 - `github.com/Azure/azure-sdk-for-go/sdk/azidentity` `1.15.0` (golang, `go.mod`)
-- `github.com/Azure/azure-sdk-for-go/sdk/resourcemanager/compute/armcompute/v9` `9.0.0` (golang, `go.mod`)
+- `github.com/Azure/azure-sdk-for-go/sdk/resourcemanager/compute/armcompute/v9` `9.0.1` (golang, `go.mod`)
 - `github.com/aws/aws-sdk-go-v2` `1.49.0` (golang, `go.mod`)
 - `github.com/aws/aws-sdk-go-v2/config` `1.33.26` (golang, `go.mod`)
 - `github.com/aws/aws-sdk-go-v2/credentials` `1.21.7` (golang, `go.mod`)
@@ -167,7 +163,7 @@ graph TD;
 - `cloud.google.com/go/auth` `0.24.1-0.20261001053825-dbc26066f70a` (golang, `go.mod`)
 - `cloud.google.com/go/auth/oauth2adapt` `0.3.1` (golang, `go.mod`)
 - `cloud.google.com/go/compute/metadata` `0.10.0` (golang, `go.mod`)
-- `github.com/Azure/azure-sdk-for-go/sdk/azcore` `1.23.3` (golang, `go.mod`)
+- `github.com/Azure/azure-sdk-for-go/sdk/azcore` `1.24.0` (golang, `go.mod`)
 - `github.com/Azure/azure-sdk-for-go/sdk/internal` `1.13.0` (golang, `go.mod`)
 - `github.com/AzureAD/microsoft-authentication-library-for-go` `1.10.1` (golang, `go.mod`)
 - `github.com/atotto/clipboard` `0.1.4` (golang, `go.mod`)
@@ -191,7 +187,7 @@ flowchart LR
     classDef atlasJob fill:#171c22,stroke:#8d9199,stroke-width:1px,color:#dfe3eb
     classDef atlasTarget fill:#005227,stroke:#8bd99b,stroke-width:1.5px,color:#a7f6b6
     subgraph code_modules["Code Modules"]
-        mod_20da4fa0_2a5c_44c1_8669_6189a801c792["20da4fa0-2a5c-44c1-8669-6189a801c792"]:::atlasCategory
+        mod_986b692d_2d77_4b0d_9f9d_a4b9bf4f3cc2["986b692d-2d77-4b0d-9f9d-a4b9bf4f3cc2"]:::atlasCategory
     end
     subgraph build_artifacts["Build Artifacts / Containers"]
         art_Dockerfile_exporter["Dockerfile.exporter"]:::atlasWorkflow
@@ -200,15 +196,15 @@ flowchart LR
         job_go_yml_build["go.yml#build"]:::atlasJob
         job_publish_yml_publish["publish.yml#publish"]:::atlasJob
     end
-    mod_20da4fa0_2a5c_44c1_8669_6189a801c792 -->|BUILT_BY| job_go_yml_build
-    mod_20da4fa0_2a5c_44c1_8669_6189a801c792 -->|DEPLOYED_BY| job_publish_yml_publish
-    mod_20da4fa0_2a5c_44c1_8669_6189a801c792 -->|PACKAGED_BY| art_Dockerfile_exporter
+    mod_986b692d_2d77_4b0d_9f9d_a4b9bf4f3cc2 -->|BUILT_BY| job_go_yml_build
+    mod_986b692d_2d77_4b0d_9f9d_a4b9bf4f3cc2 -->|DEPLOYED_BY| job_publish_yml_publish
+    mod_986b692d_2d77_4b0d_9f9d_a4b9bf4f3cc2 -->|PACKAGED_BY| art_Dockerfile_exporter
     art_Dockerfile_exporter -->|BUILT_BY| job_publish_yml_publish
 ```
 
-- `20da4fa0-2a5c-44c1-8669-6189a801c792` (code_module) --[BUILT_BY]--> `go.yml#build` (ci_job)
-- `20da4fa0-2a5c-44c1-8669-6189a801c792` (code_module) --[DEPLOYED_BY]--> `publish.yml#publish` (ci_job)
-- `20da4fa0-2a5c-44c1-8669-6189a801c792` (code_module) --[PACKAGED_BY]--> `Dockerfile.exporter` (container)
+- `986b692d-2d77-4b0d-9f9d-a4b9bf4f3cc2` (code_module) --[BUILT_BY]--> `go.yml#build` (ci_job)
+- `986b692d-2d77-4b0d-9f9d-a4b9bf4f3cc2` (code_module) --[DEPLOYED_BY]--> `publish.yml#publish` (ci_job)
+- `986b692d-2d77-4b0d-9f9d-a4b9bf4f3cc2` (code_module) --[PACKAGED_BY]--> `Dockerfile.exporter` (container)
 - `Dockerfile.exporter` (container) --[BUILT_BY]--> `publish.yml#publish` (ci_job)
 
 

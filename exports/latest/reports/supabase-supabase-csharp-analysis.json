@@ -1,19 +1,19 @@
 {
   "repository": "supabase/supabase-csharp",
-  "sha": "f1876451a1abd3d8ebce0198fe69f3a3ae8410e3",
+  "sha": "865c603236acbbe2a5bc2b9d82296ad7e47255fc",
   "ecosystem": ".NET",
   "metrics": {
-    "files_analyzed": 1470,
-    "loc": 123845,
-    "sloc": 88044,
-    "component_count": 94,
-    "avg_cyclomatic_complexity": 1.3,
+    "files_analyzed": 1514,
+    "loc": 128698,
+    "sloc": 91777,
+    "component_count": 108,
+    "avg_cyclomatic_complexity": 1.29,
     "max_cyclomatic_complexity": 42,
     "ast_engine": "tree-sitter",
     "avg_cognitive_complexity": 0.29,
     "max_cognitive_complexity": 37,
-    "duplication_pct": 90.86,
-    "dead_code_count": 237,
+    "duplication_pct": 91.09,
+    "dead_code_count": 250,
     "dead_code_symbols": [
       {
         "name": "Fixtures",
@@ -131,6 +131,11 @@
         "line": 6
       },
       {
+        "name": "VerifyWebAuthn",
+        "file": "packages/Gotrue/Gotrue.Tests/Mfa/MfaFixture.cs",
+        "line": 37
+      },
+      {
         "name": "SignInMessages",
         "file": "packages/Gotrue/Gotrue.Tests/SignInWithWeb3/SignInMessages.cs",
         "line": 15
@@ -139,6 +144,11 @@
         "name": "AccessTokens",
         "file": "packages/Gotrue/Gotrue.Tests/Support/AccessTokens.cs",
         "line": 15
+      },
+      {
+        "name": "HeldRequestHandler",
+        "file": "packages/Gotrue/Gotrue.Tests/Support/HeldRequestHandler.cs",
+        "line": 16
       },
       {
         "name": "Mailbox",
@@ -158,17 +168,22 @@
       {
         "name": "SignedInClients",
         "file": "packages/Gotrue/Gotrue.Tests/Support/SignedInClients.cs",
-        "line": 16
+        "line": 19
       },
       {
         "name": "SoftwareAuthenticator",
         "file": "packages/Gotrue/Gotrue.Tests/Support/SoftwareAuthenticator.cs",
-        "line": 30
+        "line": 32
       },
       {
         "name": "SoftwarePasskey",
         "file": "packages/Gotrue/Gotrue.Tests/Support/SoftwarePasskey.cs",
         "line": 18
+      },
+      {
+        "name": "SynchronousAnswerHandler",
+        "file": "packages/Gotrue/Gotrue.Tests/Support/SynchronousAnswerHandler.cs",
+        "line": 17
       },
       {
         "name": "TestClients",
@@ -213,7 +228,12 @@
       {
         "name": "JwtVerification",
         "file": "packages/Gotrue/Gotrue/Claims/JwtVerification.cs",
-        "line": 12
+        "line": 13
+      },
+      {
+        "name": "CanonicalUuid",
+        "file": "packages/Gotrue/Gotrue/Common/CanonicalUuid.cs",
+        "line": 6
       },
       {
         "name": "CustomProviderOptionsBody",
@@ -244,52 +264,32 @@
         "name": "SamlAttributeResponse",
         "file": "packages/Gotrue/Gotrue/Common/SamlAttributeResponse.cs",
         "line": 7
-      },
-      {
-        "name": "SamlConfigurationResponse",
-        "file": "packages/Gotrue/Gotrue/Common/SamlConfigurationResponse.cs",
-        "line": 9
-      },
-      {
-        "name": "SamlNameIdFormatUrn",
-        "file": "packages/Gotrue/Gotrue/Common/SamlNameIdFormatUrn.cs",
-        "line": 3
-      },
-      {
-        "name": "SsoDomainResponse",
-        "file": "packages/Gotrue/Gotrue/Common/SsoDomainResponse.cs",
-        "line": 5
-      },
-      {
-        "name": "PrintMembers",
-        "file": "packages/Gotrue/Gotrue/Common/SsoProviderReference.cs",
-        "line": 44
       }
     ],
     "file_complexities": [
       {
         "file": "packages/Gotrue/Gotrue/Client.cs",
-        "loc": 1513,
-        "cyclomatic": 154,
+        "loc": 1556,
+        "cyclomatic": 153,
         "cognitive": 147
       },
       {
         "file": "packages/Realtime/Realtime/RealtimeChannel.cs",
-        "loc": 952,
-        "cyclomatic": 85,
-        "cognitive": 84
+        "loc": 931,
+        "cyclomatic": 92,
+        "cognitive": 91
       },
       {
         "file": "packages/Gotrue/Gotrue/Api.cs",
-        "loc": 1162,
+        "loc": 1180,
         "cyclomatic": 80,
         "cognitive": 76
       },
       {
         "file": "packages/Realtime/Realtime/RealtimeSocket.cs",
         "loc": 683,
-        "cyclomatic": 50,
-        "cognitive": 68
+        "cyclomatic": 51,
+        "cognitive": 71
       },
       {
         "file": "packages/Storage/Storage/StorageFileApi.cs",
@@ -317,13 +317,13 @@
       },
       {
         "file": "packages/Realtime/Realtime/Client.cs",
-        "loc": 515,
-        "cyclomatic": 51,
+        "loc": 514,
+        "cyclomatic": 50,
         "cognitive": 47
       },
       {
         "file": "packages/Gotrue/Gotrue/Claims/DecodedJwt.cs",
-        "loc": 331,
+        "loc": 328,
         "cyclomatic": 43,
         "cognitive": 46
       },
@@ -364,27 +364,27 @@
         "cognitive": 31
       },
       {
-        "file": "packages/Postgrest/Postgrest/Attributes/ReferenceAttribute.cs",
-        "loc": 202,
-        "cyclomatic": 18,
-        "cognitive": 31
-      },
-      {
         "file": "packages/Gotrue/Gotrue/TokenRefresh.cs",
         "loc": 231,
         "cyclomatic": 29,
         "cognitive": 28
       },
       {
-        "file": "packages/Gotrue/Gotrue/StatelessClient.cs",
-        "loc": 432,
-        "cyclomatic": 25,
-        "cognitive": 25
+        "file": "packages/Postgrest/Postgrest/Attributes/ReferenceAttribute.cs",
+        "loc": 200,
+        "cyclomatic": 17,
+        "cognitive": 28
       },
       {
         "file": "packages/Gotrue/Gotrue/Helpers.cs",
         "loc": 314,
         "cyclomatic": 28,
+        "cognitive": 24
+      },
+      {
+        "file": "packages/Gotrue/Gotrue/StatelessClient.cs",
+        "loc": 423,
+        "cyclomatic": 24,
         "cognitive": 24
       },
       {
@@ -1063,7 +1063,7 @@
               "name": "Setup Supabase CLI",
               "uses": "supabase/setup-cli@v3",
               "with": {
-                "version": "latest"
+                "version": "beta"
               }
             },
             {
@@ -1167,6 +1167,25 @@
               "env": {
                 "BASE": "${{ github.event.pull_request.base.sha }}"
               }
+            }
+          ]
+        },
+        "spelling": {
+          "name": "Check spelling",
+          "runs-on": "ubuntu-latest",
+          "permissions": {
+            "contents": "read"
+          },
+          "steps": [
+            {
+              "uses": "actions/checkout@v7",
+              "with": {
+                "persist-credentials": false
+              }
+            },
+            {
+              "name": "Check spelling with typos",
+              "uses": "crate-ci/typos@530a344fe896d73d3051f14d9985d10463c95fba"
             }
           ]
         },
@@ -1326,6 +1345,14 @@
           "environment": null
         },
         {
+          "id": "spelling",
+          "name": "Check spelling",
+          "runner": "ubuntu-latest",
+          "steps_count": 2,
+          "needs": [],
+          "environment": null
+        },
+        {
           "id": "quality-gate-tests",
           "name": "Quality gate tests",
           "runner": "ubuntu-latest",
@@ -1347,7 +1374,7 @@
         }
       ],
       "dag_metrics": {
-        "node_count": 8,
+        "node_count": 9,
         "edge_count": 8,
         "is_valid_dag": true,
         "max_depth": 3
@@ -1362,6 +1389,7 @@
         "[LOW] NO_TIMEOUT: Job 'build-and-test' omits 'timeout-minutes', risking 360-minute hung runners.",
         "[LOW] NO_TIMEOUT: Job 'scheduled-run-failure' omits 'timeout-minutes', risking 360-minute hung runners.",
         "[LOW] NO_TIMEOUT: Job 'compare-baselines' omits 'timeout-minutes', risking 360-minute hung runners.",
+        "[LOW] NO_TIMEOUT: Job 'spelling' omits 'timeout-minutes', risking 360-minute hung runners.",
         "[LOW] NO_TIMEOUT: Job 'quality-gate-tests' omits 'timeout-minutes', risking 360-minute hung runners.",
         "[LOW] NO_TIMEOUT: Job 'capability-matrix' omits 'timeout-minutes', risking 360-minute hung runners.",
         "[MEDIUM] ARTIFACT_CREDENTIAL_PERSISTENCE: Job 'gate-unit' runs actions/checkout without 'persist-credentials: false' and uploads build artifacts.",
@@ -1472,11 +1500,22 @@
           "rule_id": "ATRUSS-PIPE-012",
           "type": "NO_TIMEOUT",
           "severity": "LOW",
-          "message": "Job 'quality-gate-tests' omits 'timeout-minutes', risking 360-minute hung runners.",
+          "message": "Job 'spelling' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/build-and-test.yml",
           "start_line": 234,
-          "end_line": 280,
+          "end_line": 245,
+          "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
+        },
+        {
+          "rule_id": "ATRUSS-PIPE-012",
+          "type": "NO_TIMEOUT",
+          "severity": "LOW",
+          "message": "Job 'quality-gate-tests' omits 'timeout-minutes', risking 360-minute hung runners.",
+          "entity_type": "PIPELINE",
+          "file_source": ".github/workflows/build-and-test.yml",
+          "start_line": 247,
+          "end_line": 293,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         },
         {
@@ -1486,8 +1525,8 @@
           "message": "Job 'capability-matrix' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/build-and-test.yml",
-          "start_line": 282,
-          "end_line": 307,
+          "start_line": 295,
+          "end_line": 320,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         },
         {
@@ -1519,32 +1558,34 @@
           "message": "Job 'quality-gate-tests' runs actions/checkout without 'persist-credentials: false' and uploads build artifacts.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/build-and-test.yml",
-          "start_line": 242,
-          "end_line": 242,
+          "start_line": 255,
+          "end_line": 255,
           "remediation": "Set 'with: persist-credentials: false' on actions/checkout steps in jobs that upload artifacts."
         }
       ],
       "cross_workflow_edges": [],
       "blast_radius": {
         "betweenness_centrality": {
-          "build-and-test": 0.071429,
+          "build-and-test": 0.053571,
           "capability-matrix": 0.0,
           "changes": 0.0,
           "compare-baselines": 0.0,
           "gate-e2e": 0.0,
           "gate-unit": 0.0,
           "quality-gate-tests": 0.0,
-          "scheduled-run-failure": 0.0
+          "scheduled-run-failure": 0.0,
+          "spelling": 0.0
         },
         "pagerank": {
-          "build-and-test": 0.233583,
-          "capability-matrix": 0.086512,
-          "changes": 0.073942,
-          "compare-baselines": 0.073942,
-          "gate-e2e": 0.086512,
-          "gate-unit": 0.086512,
-          "quality-gate-tests": 0.086512,
-          "scheduled-run-failure": 0.272487
+          "build-and-test": 0.2175,
+          "capability-matrix": 0.080556,
+          "changes": 0.068851,
+          "compare-baselines": 0.068851,
+          "gate-e2e": 0.080556,
+          "gate-unit": 0.080556,
+          "quality-gate-tests": 0.080556,
+          "scheduled-run-failure": 0.253724,
+          "spelling": 0.068851
         },
         "downstream_impact": {
           "build-and-test": [
@@ -1569,7 +1610,8 @@
             "scheduled-run-failure"
           ],
           "quality-gate-tests": [],
-          "scheduled-run-failure": []
+          "scheduled-run-failure": [],
+          "spelling": []
         },
         "critical_nodes": [
           "build-and-test",
@@ -1579,7 +1621,8 @@
           "capability-matrix",
           "quality-gate-tests",
           "changes",
-          "compare-baselines"
+          "compare-baselines",
+          "spelling"
         ],
         "max_blast_radius": 6
       }
@@ -1986,7 +2029,7 @@
               "env": {
                 "STRYKER_MUTATION": "true"
               },
-              "run": "git diff --name-only origin/master...HEAD -- 'packages/**/*.cs' \\\n  | sed -E 's#(packages/[^/]+)/.*#\\1#' | sort -u \\\n  | while read -r pkg; do\n      cfg=$(ls \"$pkg\"/*.Tests/stryker-config.json 2>/dev/null) || continue\n      ( cd \"$(dirname \"$cfg\")\" && dotnet stryker --since:origin/master )\n    done\n"
+              "run": "git diff --name-only origin/master...HEAD -- 'packages/**/*.cs' \\\n  | awk -F/ '{ print ($2 == \"extensions\" ? $1 \"/\" $2 \"/\" $3 : $1 \"/\" $2) }' | sort -u \\\n  | while read -r pkg; do\n      cfg=$(ls \"$pkg\"/*.Tests/stryker-config.json 2>/dev/null) || continue\n      ( cd \"$(dirname \"$cfg\")\" && dotnet stryker --since:origin/master )\n    done\n"
             },
             {
               "name": "Evaluate mutation reports",
@@ -2592,6 +2635,25 @@
       ]
     },
     {
+      "name": "AspNetCore.Authentication",
+      "type": "MODULE",
+      "file": "packages/extensions/AspNetCore.Authentication/AspNetCore.Authentication/AspNetCore.Authentication.csproj",
+      "ecosystem": ".net",
+      "dependencies": [
+        "DependencyInjection"
+      ]
+    },
+    {
+      "name": "AspNetCore.Authentication.Tests",
+      "type": "MODULE",
+      "file": "packages/extensions/AspNetCore.Authentication/AspNetCore.Authentication.Tests/AspNetCore.Authentication.Tests.csproj",
+      "ecosystem": ".net",
+      "dependencies": [
+        "AspNetCore.Authentication",
+        "Supabase.TestSupport"
+      ]
+    },
+    {
       "name": "DependencyInjection",
       "type": "MODULE",
       "file": "packages/extensions/DependencyInjection/DependencyInjection/DependencyInjection.csproj",
@@ -3031,6 +3093,20 @@
       "dependencies": []
     },
     {
+      "name": "HeldRequestHandler",
+      "type": "SERVICE",
+      "file": "packages/Gotrue/Gotrue.Tests/Support/HeldRequestHandler.cs",
+      "ecosystem": ".net",
+      "dependencies": []
+    },
+    {
+      "name": "SynchronousAnswerHandler",
+      "type": "SERVICE",
+      "file": "packages/Gotrue/Gotrue.Tests/Support/SynchronousAnswerHandler.cs",
+      "ecosystem": ".net",
+      "dependencies": []
+    },
+    {
       "name": "UnreachableHandler",
       "type": "SERVICE",
       "file": "packages/Gotrue/Gotrue.Tests/TokenRefresh/SessionRestoreContractTests.cs",
@@ -3047,13 +3123,6 @@
       "dependencies": [
         "UnreachableHandler"
       ]
-    },
-    {
-      "name": "SynchronousVerificationHandler",
-      "type": "SERVICE",
-      "file": "packages/Gotrue/Gotrue.Tests/VerifyRecoveryCode/VerifyRecoveryCodeContractTests.cs",
-      "ecosystem": ".net",
-      "dependencies": []
     },
     {
       "name": "VectorService",
@@ -3153,6 +3222,83 @@
     {
       "name": "GET_todos",
       "type": "API_ROUTE",
+      "file": "packages/extensions/AspNetCore.Authentication/AspNetCore.Authentication/IUserSupabaseClient.cs",
+      "ecosystem": ".net",
+      "dependencies": []
+    },
+    {
+      "name": "GET_me",
+      "type": "API_ROUTE",
+      "file": "packages/extensions/AspNetCore.Authentication/AspNetCore.Authentication/SupabaseAuthenticationBuilderExtensions.cs",
+      "ecosystem": ".net",
+      "dependencies": []
+    },
+    {
+      "name": "GET_orders",
+      "type": "API_ROUTE",
+      "file": "packages/extensions/AspNetCore.Authentication/AspNetCore.Authentication/SupabaseClaimsPrincipalExtensions.cs",
+      "ecosystem": ".net",
+      "dependencies": []
+    },
+    {
+      "name": "POST_checkout",
+      "type": "API_ROUTE",
+      "file": "packages/extensions/AspNetCore.Authentication/AspNetCore.Authentication/SupabasePolicies.cs",
+      "ecosystem": ".net",
+      "dependencies": []
+    },
+    {
+      "name": "DELETE_account",
+      "type": "API_ROUTE",
+      "file": "packages/extensions/AspNetCore.Authentication/AspNetCore.Authentication/SupabasePolicies.cs",
+      "ecosystem": ".net",
+      "dependencies": []
+    },
+    {
+      "name": "GET_todos",
+      "type": "API_ROUTE",
+      "file": "packages/extensions/AspNetCore.Authentication/AspNetCore.Authentication/SupabaseUserClientServiceCollectionExtensions.cs",
+      "ecosystem": ".net",
+      "dependencies": []
+    },
+    {
+      "name": "GET_user",
+      "type": "API_ROUTE",
+      "file": "packages/extensions/AspNetCore.Authentication/AspNetCore.Authentication.Tests/Support/TestApi.cs",
+      "ecosystem": ".net",
+      "dependencies": []
+    },
+    {
+      "name": "GET_non-anonymous",
+      "type": "API_ROUTE",
+      "file": "packages/extensions/AspNetCore.Authentication/AspNetCore.Authentication.Tests/Support/TestApi.cs",
+      "ecosystem": ".net",
+      "dependencies": []
+    },
+    {
+      "name": "GET_mfa",
+      "type": "API_ROUTE",
+      "file": "packages/extensions/AspNetCore.Authentication/AspNetCore.Authentication.Tests/Support/TestApi.cs",
+      "ecosystem": ".net",
+      "dependencies": []
+    },
+    {
+      "name": "GET_claims",
+      "type": "API_ROUTE",
+      "file": "packages/extensions/AspNetCore.Authentication/AspNetCore.Authentication.Tests/Support/TestApi.cs",
+      "ecosystem": ".net",
+      "dependencies": []
+    },
+    {
+      "name": "GET_as-user_{call}",
+      "type": "API_ROUTE",
+      "file": "packages/extensions/AspNetCore.Authentication/AspNetCore.Authentication.Tests/Support/TestApi.cs",
+      "ecosystem": ".net",
+      "dependencies": []
+    },
+    {
+      "name": "GET_todos",
+      "type": "API_ROUTE",
       "file": "packages/extensions/DependencyInjection/DependencyInjection/SupabaseServiceCollectionExtensions.cs",
       "ecosystem": ".net",
       "dependencies": []
@@ -3166,24 +3312,24 @@
     }
   ],
   "scorecard": {
-    "overall_score": 32.33,
+    "overall_score": 31.84,
     "overall_grade": "F",
-    "technical_debt_score": 67.67,
-    "remediation_hours": 212.34,
+    "technical_debt_score": 68.16,
+    "remediation_hours": 218.26,
     "dimensions": {
       "code_quality": {
         "name": "Code Quality",
         "score": 30.0,
         "grade": "F",
         "weight": 0.2,
-        "details": "avg_cc=1.30, max_cc=42, duplication=90.86%, dead_code=237"
+        "details": "avg_cc=1.29, max_cc=42, duplication=91.09%, dead_code=250"
       },
       "security": {
         "name": "Security",
         "score": 0.0,
         "grade": "F",
         "weight": 0.2,
-        "details": "vulnerabilities=43, secrets=10, pipeline_security_findings=12"
+        "details": "vulnerabilities=45, secrets=10, pipeline_security_findings=12"
       },
       "maintainability": {
         "name": "Maintainability",
@@ -3201,17 +3347,17 @@
       },
       "dependency_health": {
         "name": "Dependency Health",
-        "score": 80.5,
+        "score": 80.28,
         "grade": "B",
         "weight": 0.15,
-        "details": "dependencies=200, outdated=0, vulnerable=18, has_lockfile=False"
+        "details": "dependencies=212, outdated=0, vulnerable=20, has_lockfile=False"
       },
       "pipeline_health": {
         "name": "Pipeline Health",
-        "score": 25.0,
+        "score": 22.0,
         "grade": "F",
         "weight": 0.15,
-        "details": "workflows=5, operational_antipatterns=19, parallel_branches=True"
+        "details": "workflows=5, operational_antipatterns=20, parallel_branches=True"
       }
     }
   },
@@ -4712,6 +4858,140 @@
       "version": "",
       "ecosystem": "NuGet",
       "purl": "pkg:nuget/FluentAssertions",
+      "manifest_file": "packages/extensions/AspNetCore.Authentication/AspNetCore.Authentication.Tests/AspNetCore.Authentication.Tests.csproj",
+      "line": 15,
+      "is_direct": true,
+      "license": null,
+      "is_outdated": false,
+      "latest_version": null,
+      "vulnerability_ids": []
+    },
+    {
+      "name": "Microsoft.NET.Test.Sdk",
+      "version": "",
+      "ecosystem": "NuGet",
+      "purl": "pkg:nuget/Microsoft.NET.Test.Sdk",
+      "manifest_file": "packages/extensions/AspNetCore.Authentication/AspNetCore.Authentication.Tests/AspNetCore.Authentication.Tests.csproj",
+      "line": 16,
+      "is_direct": true,
+      "license": null,
+      "is_outdated": false,
+      "latest_version": null,
+      "vulnerability_ids": []
+    },
+    {
+      "name": "MSTest.TestAdapter",
+      "version": "",
+      "ecosystem": "NuGet",
+      "purl": "pkg:nuget/MSTest.TestAdapter",
+      "manifest_file": "packages/extensions/AspNetCore.Authentication/AspNetCore.Authentication.Tests/AspNetCore.Authentication.Tests.csproj",
+      "line": 17,
+      "is_direct": true,
+      "license": null,
+      "is_outdated": false,
+      "latest_version": null,
+      "vulnerability_ids": []
+    },
+    {
+      "name": "MSTest.TestFramework",
+      "version": "",
+      "ecosystem": "NuGet",
+      "purl": "pkg:nuget/MSTest.TestFramework",
+      "manifest_file": "packages/extensions/AspNetCore.Authentication/AspNetCore.Authentication.Tests/AspNetCore.Authentication.Tests.csproj",
+      "line": 18,
+      "is_direct": true,
+      "license": null,
+      "is_outdated": false,
+      "latest_version": null,
+      "vulnerability_ids": []
+    },
+    {
+      "name": "coverlet.collector",
+      "version": "",
+      "ecosystem": "NuGet",
+      "purl": "pkg:nuget/coverlet.collector",
+      "manifest_file": "packages/extensions/AspNetCore.Authentication/AspNetCore.Authentication.Tests/AspNetCore.Authentication.Tests.csproj",
+      "line": 19,
+      "is_direct": true,
+      "license": null,
+      "is_outdated": false,
+      "latest_version": null,
+      "vulnerability_ids": []
+    },
+    {
+      "name": "Microsoft.AspNetCore.TestHost",
+      "version": "",
+      "ecosystem": "NuGet",
+      "purl": "pkg:nuget/Microsoft.AspNetCore.TestHost",
+      "manifest_file": "packages/extensions/AspNetCore.Authentication/AspNetCore.Authentication.Tests/AspNetCore.Authentication.Tests.csproj",
+      "line": 23,
+      "is_direct": true,
+      "license": null,
+      "is_outdated": false,
+      "latest_version": null,
+      "vulnerability_ids": []
+    },
+    {
+      "name": "NSubstitute",
+      "version": "",
+      "ecosystem": "NuGet",
+      "purl": "pkg:nuget/NSubstitute",
+      "manifest_file": "packages/extensions/AspNetCore.Authentication/AspNetCore.Authentication.Tests/AspNetCore.Authentication.Tests.csproj",
+      "line": 24,
+      "is_direct": true,
+      "license": null,
+      "is_outdated": false,
+      "latest_version": null,
+      "vulnerability_ids": []
+    },
+    {
+      "name": "Microsoft.CodeAnalysis.PublicApiAnalyzers",
+      "version": "",
+      "ecosystem": "NuGet",
+      "purl": "pkg:nuget/Microsoft.CodeAnalysis.PublicApiAnalyzers",
+      "manifest_file": "packages/extensions/AspNetCore.Authentication/AspNetCore.Authentication/AspNetCore.Authentication.csproj",
+      "line": 38,
+      "is_direct": true,
+      "license": null,
+      "is_outdated": false,
+      "latest_version": null,
+      "vulnerability_ids": []
+    },
+    {
+      "name": "Microsoft.AspNetCore.Authentication.JwtBearer",
+      "version": "",
+      "ecosystem": "NuGet",
+      "purl": "pkg:nuget/Microsoft.AspNetCore.Authentication.JwtBearer",
+      "manifest_file": "packages/extensions/AspNetCore.Authentication/AspNetCore.Authentication/AspNetCore.Authentication.csproj",
+      "line": 42,
+      "is_direct": true,
+      "license": null,
+      "is_outdated": false,
+      "latest_version": null,
+      "vulnerability_ids": [
+        "GHSA-q7cg-43mg-qp69"
+      ]
+    },
+    {
+      "name": "Microsoft.Bcl.Cryptography",
+      "version": "",
+      "ecosystem": "NuGet",
+      "purl": "pkg:nuget/Microsoft.Bcl.Cryptography",
+      "manifest_file": "packages/extensions/AspNetCore.Authentication/AspNetCore.Authentication/AspNetCore.Authentication.csproj",
+      "line": 43,
+      "is_direct": true,
+      "license": null,
+      "is_outdated": false,
+      "latest_version": null,
+      "vulnerability_ids": [
+        "GHSA-jhxf-6qff-p2jg"
+      ]
+    },
+    {
+      "name": "FluentAssertions",
+      "version": "",
+      "ecosystem": "NuGet",
+      "purl": "pkg:nuget/FluentAssertions",
       "manifest_file": "packages/extensions/DependencyInjection/DependencyInjection.Tests/DependencyInjection.Tests.csproj",
       "line": 15,
       "is_direct": true,
@@ -4760,12 +5040,25 @@
       "vulnerability_ids": []
     },
     {
+      "name": "NSubstitute",
+      "version": "",
+      "ecosystem": "NuGet",
+      "purl": "pkg:nuget/NSubstitute",
+      "manifest_file": "packages/extensions/DependencyInjection/DependencyInjection.Tests/DependencyInjection.Tests.csproj",
+      "line": 19,
+      "is_direct": true,
+      "license": null,
+      "is_outdated": false,
+      "latest_version": null,
+      "vulnerability_ids": []
+    },
+    {
       "name": "coverlet.collector",
       "version": "",
       "ecosystem": "NuGet",
       "purl": "pkg:nuget/coverlet.collector",
       "manifest_file": "packages/extensions/DependencyInjection/DependencyInjection.Tests/DependencyInjection.Tests.csproj",
-      "line": 19,
+      "line": 20,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -4778,7 +5071,7 @@
       "ecosystem": "NuGet",
       "purl": "pkg:nuget/WireMock.Net",
       "manifest_file": "packages/extensions/DependencyInjection/DependencyInjection.Tests/DependencyInjection.Tests.csproj",
-      "line": 23,
+      "line": 24,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -4844,6 +5137,19 @@
       "purl": "pkg:nuget/Supabase.Extensions.DependencyInjection",
       "manifest_file": "scripts/package-smoke-test/PackageSmokeTest.csproj",
       "line": 10,
+      "is_direct": true,
+      "license": null,
+      "is_outdated": false,
+      "latest_version": null,
+      "vulnerability_ids": []
+    },
+    {
+      "name": "Supabase.AspNetCore.Authentication",
+      "version": "",
+      "ecosystem": "NuGet",
+      "purl": "pkg:nuget/Supabase.AspNetCore.Authentication",
+      "manifest_file": "scripts/package-smoke-test/PackageSmokeTest.csproj",
+      "line": 11,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -6360,6 +6666,32 @@
       "line": 41
     },
     {
+      "id": "GHSA-q7cg-43mg-qp69",
+      "package": "Microsoft.AspNetCore.Authentication.JwtBearer",
+      "purl": "pkg:nuget/Microsoft.AspNetCore.Authentication.JwtBearer",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "packages/extensions/AspNetCore.Authentication/AspNetCore.Authentication/AspNetCore.Authentication.csproj",
+      "line": 42
+    },
+    {
+      "id": "GHSA-jhxf-6qff-p2jg",
+      "package": "Microsoft.Bcl.Cryptography",
+      "purl": "pkg:nuget/Microsoft.Bcl.Cryptography",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "packages/extensions/AspNetCore.Authentication/AspNetCore.Authentication/AspNetCore.Authentication.csproj",
+      "line": 43
+    },
+    {
       "id": "GHSA-5crp-9r3c-p9vr",
       "package": "Newtonsoft.Json",
       "purl": "pkg:nuget/Newtonsoft.Json@12.0.1",
@@ -6607,7 +6939,7 @@
       "rule_id": "ATRUSS-ARCH-005",
       "type": "COMPLEXITY_THRESHOLD",
       "severity": "MEDIUM",
-      "message": "Repository duplication_pct (90.86) exceeds policy threshold (15.0).",
+      "message": "Repository duplication_pct (91.09) exceeds policy threshold (15.0).",
       "source_component": "packages/Gotrue/Gotrue/Client.cs",
       "target_component": "duplication_pct",
       "source_layer": "REPOSITORY",

@@ -6,7 +6,7 @@ description: Arc42 and Pipeline report for home-assistant/cli
 # Repository Architecture Analysis: home-assistant/cli
 
 ## Metadata
-- **SHA**: `f0b0f7d4319eaae5f7b82c9df0b2f3f2b29666ae`
+- **SHA**: `54adcffec09a59dc5314f9190a47c0e0852032b9`
 - **Primary Ecosystem**: Go
 
 ## Quality Metrics
@@ -23,17 +23,17 @@ description: Arc42 and Pipeline report for home-assistant/cli
 - **fitness_violation_count**: 0
 - **framework**: Go Service
 - **import_edges**: 0 entry(ies)
-- **loc**: 12790
+- **loc**: 12798
 - **max_cognitive_complexity**: 0
 - **max_cyclomatic_complexity**: 0
-- **sloc**: 10663
+- **sloc**: 10667
 - **test_file_count**: 8
 
 # Architecture: home-assistant/cli
 
 ## Context
 - **Repository**: `home-assistant/cli`
-- **SHA**: `f0b0f7d4319eaae5f7b82c9df0b2f3f2b29666ae`
+- **SHA**: `54adcffec09a59dc5314f9190a47c0e0852032b9`
 - **Ecosystem**: Go
 - **Framework**: Go Service
 
@@ -170,7 +170,7 @@ flowchart LR
     classDef atlasJob fill:#171c22,stroke:#8d9199,stroke-width:1px,color:#dfe3eb
     classDef atlasTarget fill:#005227,stroke:#8bd99b,stroke-width:1.5px,color:#a7f6b6
     subgraph code_modules["Code Modules"]
-        mod_e21a8cbf_69ef_4606_a0aa_e3dbe91c3576["e21a8cbf-69ef-4606-a0aa-e3dbe91c3576"]:::atlasCategory
+        mod_9474c4da_f038_4655_be75_5f54ddd79c6f["9474c4da-f038-4655-be75-5f54ddd79c6f"]:::atlasCategory
     end
     subgraph ci_jobs["CI/CD Jobs"]
         job_build_yml_build["build.yml#build"]:::atlasJob
@@ -179,18 +179,18 @@ flowchart LR
         job_release_drafter_yml_update_release_draft["release-drafter.yml#update_release_draft"]:::atlasJob
         job_test_yml_test["test.yml#test"]:::atlasJob
     end
-    mod_e21a8cbf_69ef_4606_a0aa_e3dbe91c3576 -->|BUILT_BY| job_build_yml_build
-    mod_e21a8cbf_69ef_4606_a0aa_e3dbe91c3576 -->|BUILT_BY| job_codespell_yml_codespell
-    mod_e21a8cbf_69ef_4606_a0aa_e3dbe91c3576 -->|BUILT_BY| job_golangci_lint_yml_golangci
-    mod_e21a8cbf_69ef_4606_a0aa_e3dbe91c3576 -->|BUILT_BY| job_test_yml_test
-    mod_e21a8cbf_69ef_4606_a0aa_e3dbe91c3576 -->|DEPLOYED_BY| job_release_drafter_yml_update_release_draft
+    mod_9474c4da_f038_4655_be75_5f54ddd79c6f -->|BUILT_BY| job_build_yml_build
+    mod_9474c4da_f038_4655_be75_5f54ddd79c6f -->|BUILT_BY| job_codespell_yml_codespell
+    mod_9474c4da_f038_4655_be75_5f54ddd79c6f -->|BUILT_BY| job_golangci_lint_yml_golangci
+    mod_9474c4da_f038_4655_be75_5f54ddd79c6f -->|BUILT_BY| job_test_yml_test
+    mod_9474c4da_f038_4655_be75_5f54ddd79c6f -->|DEPLOYED_BY| job_release_drafter_yml_update_release_draft
 ```
 
-- `e21a8cbf-69ef-4606-a0aa-e3dbe91c3576` (code_module) --[BUILT_BY]--> `build.yml#build` (ci_job)
-- `e21a8cbf-69ef-4606-a0aa-e3dbe91c3576` (code_module) --[BUILT_BY]--> `codespell.yml#codespell` (ci_job)
-- `e21a8cbf-69ef-4606-a0aa-e3dbe91c3576` (code_module) --[BUILT_BY]--> `golangci-lint.yml#golangci` (ci_job)
-- `e21a8cbf-69ef-4606-a0aa-e3dbe91c3576` (code_module) --[BUILT_BY]--> `test.yml#test` (ci_job)
-- `e21a8cbf-69ef-4606-a0aa-e3dbe91c3576` (code_module) --[DEPLOYED_BY]--> `release-drafter.yml#update_release_draft` (ci_job)
+- `9474c4da-f038-4655-be75-5f54ddd79c6f` (code_module) --[BUILT_BY]--> `build.yml#build` (ci_job)
+- `9474c4da-f038-4655-be75-5f54ddd79c6f` (code_module) --[BUILT_BY]--> `codespell.yml#codespell` (ci_job)
+- `9474c4da-f038-4655-be75-5f54ddd79c6f` (code_module) --[BUILT_BY]--> `golangci-lint.yml#golangci` (ci_job)
+- `9474c4da-f038-4655-be75-5f54ddd79c6f` (code_module) --[BUILT_BY]--> `test.yml#test` (ci_job)
+- `9474c4da-f038-4655-be75-5f54ddd79c6f` (code_module) --[DEPLOYED_BY]--> `release-drafter.yml#update_release_draft` (ci_job)
 
 
 ## CI/CD Pipeline Topology

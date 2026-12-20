@@ -2,7 +2,7 @@
   "$schema": "http://cyclonedx.org/schema/bom-1.6.schema.json",
   "bomFormat": "CycloneDX",
   "specVersion": "1.6",
-  "serialNumber": "urn:uuid:90afe009-1b16-4ce0-af83-dd840478b38d",
+  "serialNumber": "urn:uuid:50804d7a-20df-45b0-bdfb-0a0128d04724",
   "version": 1,
   "metadata": {
     "tools": {
@@ -16,9 +16,9 @@
     },
     "component": {
       "type": "application",
-      "bom-ref": "pkg:github/grafana/mimir@862a4e172c8b487e412b59e8e254113bfe09b64d",
+      "bom-ref": "pkg:github/grafana/mimir@f67104feef41bef2f11e70c29001706cd9fd77a6",
       "name": "grafana/mimir",
-      "version": "862a4e172c8b487e412b59e8e254113bfe09b64d"
+      "version": "f67104feef41bef2f11e70c29001706cd9fd77a6"
     }
   },
   "components": [
@@ -816,10 +816,10 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:golang/github.com/Azure/azure-sdk-for-go/sdk/storage/azblob@1.8.3",
+      "bom-ref": "pkg:golang/github.com/Azure/azure-sdk-for-go/sdk/storage/azblob@1.8.4",
       "name": "github.com/Azure/azure-sdk-for-go/sdk/storage/azblob",
-      "version": "1.8.3",
-      "purl": "pkg:golang/github.com/Azure/azure-sdk-for-go/sdk/storage/azblob@1.8.3",
+      "version": "1.8.4",
+      "purl": "pkg:golang/github.com/Azure/azure-sdk-for-go/sdk/storage/azblob@1.8.4",
       "scope": "required",
       "properties": [
         {
@@ -4468,10 +4468,10 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:golang/github.com/gobwas/ws@1.5.0",
+      "bom-ref": "pkg:golang/github.com/gobwas/ws@1.6.0",
       "name": "github.com/gobwas/ws",
-      "version": "1.5.0",
-      "purl": "pkg:golang/github.com/gobwas/ws@1.5.0",
+      "version": "1.6.0",
+      "purl": "pkg:golang/github.com/gobwas/ws@1.6.0",
       "scope": "optional",
       "properties": [
         {
@@ -5128,10 +5128,10 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:golang/github.com/grafana/dskit@0.0.0-20261211011246-a27e2cbda866",
+      "bom-ref": "pkg:golang/github.com/grafana/dskit@0.0.0-20261217183522-f780a91cefb7",
       "name": "github.com/grafana/dskit",
-      "version": "0.0.0-20261211011246-a27e2cbda866",
-      "purl": "pkg:golang/github.com/grafana/dskit@0.0.0-20261211011246-a27e2cbda866",
+      "version": "0.0.0-20261217183522-f780a91cefb7",
+      "purl": "pkg:golang/github.com/grafana/dskit@0.0.0-20261217183522-f780a91cefb7",
       "scope": "required",
       "properties": [
         {
@@ -8274,10 +8274,10 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:golang/github.com/pierrec/lz4/v4@4.1.34",
+      "bom-ref": "pkg:golang/github.com/pierrec/lz4/v4@4.1.35",
       "name": "github.com/pierrec/lz4/v4",
-      "version": "4.1.34",
-      "purl": "pkg:golang/github.com/pierrec/lz4/v4@4.1.34",
+      "version": "4.1.35",
+      "purl": "pkg:golang/github.com/pierrec/lz4/v4@4.1.35",
       "scope": "required",
       "properties": [
         {
@@ -9704,10 +9704,10 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:golang/github.com/tjhop/slog-gokit@0.2.2",
+      "bom-ref": "pkg:golang/github.com/tjhop/slog-gokit@0.2.3",
       "name": "github.com/tjhop/slog-gokit",
-      "version": "0.2.2",
-      "purl": "pkg:golang/github.com/tjhop/slog-gokit@0.2.2",
+      "version": "0.2.3",
+      "purl": "pkg:golang/github.com/tjhop/slog-gokit@0.2.3",
       "scope": "required",
       "properties": [
         {
@@ -12432,28 +12432,6 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:golang/golang.org/x/crypto@0.59.0",
-      "name": "golang.org/x/crypto",
-      "version": "0.59.0",
-      "purl": "pkg:golang/golang.org/x/crypto@0.59.0",
-      "scope": "optional",
-      "properties": [
-        {
-          "name": "atruss:ecosystem",
-          "value": "golang"
-        },
-        {
-          "name": "atruss:is_direct",
-          "value": "false"
-        },
-        {
-          "name": "atruss:manifest_files",
-          "value": "mimir-build-image/go.mod"
-        }
-      ]
-    },
-    {
-      "type": "library",
       "bom-ref": "pkg:golang/golang.org/x/crypto@0.60.0",
       "name": "golang.org/x/crypto",
       "version": "0.60.0",
@@ -12470,7 +12448,7 @@
         },
         {
           "name": "atruss:manifest_files",
-          "value": "go.mod"
+          "value": "go.mod,mimir-build-image/go.mod"
         }
       ]
     },
@@ -12564,28 +12542,6 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:golang/golang.org/x/net@0.62.0",
-      "name": "golang.org/x/net",
-      "version": "0.62.0",
-      "purl": "pkg:golang/golang.org/x/net@0.62.0",
-      "scope": "optional",
-      "properties": [
-        {
-          "name": "atruss:ecosystem",
-          "value": "golang"
-        },
-        {
-          "name": "atruss:is_direct",
-          "value": "false"
-        },
-        {
-          "name": "atruss:manifest_files",
-          "value": "mimir-build-image/go.mod"
-        }
-      ]
-    },
-    {
-      "type": "library",
       "bom-ref": "pkg:golang/golang.org/x/net@0.64.0",
       "name": "golang.org/x/net",
       "version": "0.64.0",
@@ -12602,7 +12558,7 @@
         },
         {
           "name": "atruss:manifest_files",
-          "value": "go.mod"
+          "value": "go.mod,mimir-build-image/go.mod"
         }
       ]
     },
@@ -14673,10 +14629,10 @@
   ],
   "dependencies": [
     {
-      "ref": "pkg:github/grafana/mimir@862a4e172c8b487e412b59e8e254113bfe09b64d",
+      "ref": "pkg:github/grafana/mimir@f67104feef41bef2f11e70c29001706cd9fd77a6",
       "dependsOn": [
         "pkg:golang/cloud.google.com/go/storage@1.62.3",
-        "pkg:golang/github.com/Azure/azure-sdk-for-go/sdk/storage/azblob@1.8.3",
+        "pkg:golang/github.com/Azure/azure-sdk-for-go/sdk/storage/azblob@1.8.4",
         "pkg:golang/github.com/DmitriyVTitov/size@1.5.0",
         "pkg:golang/github.com/alecthomas/chroma/v2@2.27.0",
         "pkg:golang/github.com/alecthomas/kingpin/v2@2.4.0",
@@ -14706,7 +14662,7 @@
         "pkg:golang/github.com/google/gopacket@1.1.19",
         "pkg:golang/github.com/google/uuid@1.6.0",
         "pkg:golang/github.com/gorilla/mux@1.8.1",
-        "pkg:golang/github.com/grafana/dskit@0.0.0-20261211011246-a27e2cbda866",
+        "pkg:golang/github.com/grafana/dskit@0.0.0-20261217183522-f780a91cefb7",
         "pkg:golang/github.com/grafana/e2e@0.1.2-0.20261026011823-81b51f5a0481",
         "pkg:golang/github.com/grafana/gomemcache@0.0.0-20261209153048-c4870ffb8c19",
         "pkg:golang/github.com/grafana/regexp@0.0.0-20261125153703-2a302228d4e4",
@@ -14727,7 +14683,7 @@
         "pkg:golang/github.com/okzk/sdnotify@0.0.0-20240725214427-1c1fdd37c5ac",
         "pkg:golang/github.com/opentracing-contrib/go-grpc@0.1.4",
         "pkg:golang/github.com/opentracing/opentracing-go@1.2.1-0.20220228012449-10b1cf09e00b",
-        "pkg:golang/github.com/pierrec/lz4/v4@4.1.34",
+        "pkg:golang/github.com/pierrec/lz4/v4@4.1.35",
         "pkg:golang/github.com/pkg/errors@0.9.1",
         "pkg:golang/github.com/prometheus/alertmanager@0.35.1",
         "pkg:golang/github.com/prometheus/client_golang@1.25.0",
@@ -14742,7 +14698,7 @@
         "pkg:golang/github.com/spf13/pflag@1.0.10",
         "pkg:golang/github.com/stretchr/testify@1.12.1",
         "pkg:golang/github.com/thanos-io/objstore@0.0.0-20260817070452-e42d91c337ee",
-        "pkg:golang/github.com/tjhop/slog-gokit@0.2.2",
+        "pkg:golang/github.com/tjhop/slog-gokit@0.2.3",
         "pkg:golang/github.com/twmb/franz-go/pkg/kadm@1.18.1-0.20260529212035-11b03a277c72",
         "pkg:golang/github.com/twmb/franz-go/pkg/kfake@0.0.0-20260820024614-9b174ed31afe",
         "pkg:golang/github.com/twmb/franz-go/pkg/kmsg@1.15.0",
@@ -14924,7 +14880,7 @@
       "dependsOn": []
     },
     {
-      "ref": "pkg:golang/github.com/Azure/azure-sdk-for-go/sdk/storage/azblob@1.8.3",
+      "ref": "pkg:golang/github.com/Azure/azure-sdk-for-go/sdk/storage/azblob@1.8.4",
       "dependsOn": []
     },
     {
@@ -15588,7 +15544,7 @@
       "dependsOn": []
     },
     {
-      "ref": "pkg:golang/github.com/gobwas/ws@1.5.0",
+      "ref": "pkg:golang/github.com/gobwas/ws@1.6.0",
       "dependsOn": []
     },
     {
@@ -15708,7 +15664,7 @@
       "dependsOn": []
     },
     {
-      "ref": "pkg:golang/github.com/grafana/dskit@0.0.0-20261211011246-a27e2cbda866",
+      "ref": "pkg:golang/github.com/grafana/dskit@0.0.0-20261217183522-f780a91cefb7",
       "dependsOn": []
     },
     {
@@ -16280,7 +16236,7 @@
       "dependsOn": []
     },
     {
-      "ref": "pkg:golang/github.com/pierrec/lz4/v4@4.1.34",
+      "ref": "pkg:golang/github.com/pierrec/lz4/v4@4.1.35",
       "dependsOn": []
     },
     {
@@ -16540,7 +16496,7 @@
       "dependsOn": []
     },
     {
-      "ref": "pkg:golang/github.com/tjhop/slog-gokit@0.2.2",
+      "ref": "pkg:golang/github.com/tjhop/slog-gokit@0.2.3",
       "dependsOn": []
     },
     {
@@ -17036,10 +16992,6 @@
       "dependsOn": []
     },
     {
-      "ref": "pkg:golang/golang.org/x/crypto@0.59.0",
-      "dependsOn": []
-    },
-    {
       "ref": "pkg:golang/golang.org/x/crypto@0.60.0",
       "dependsOn": []
     },
@@ -17057,10 +17009,6 @@
     },
     {
       "ref": "pkg:golang/golang.org/x/mod@0.43.0",
-      "dependsOn": []
-    },
-    {
-      "ref": "pkg:golang/golang.org/x/net@0.62.0",
       "dependsOn": []
     },
     {
@@ -17563,72 +17511,6 @@
         {
           "name": "atruss:manifest_file",
           "value": "go.mod"
-        }
-      ]
-    },
-    {
-      "id": "GO-2026-7051",
-      "source": {
-        "name": "OSV",
-        "url": "https://osv.dev/vulnerability/GO-2026-7051"
-      },
-      "ratings": [
-        {
-          "severity": "medium"
-        }
-      ],
-      "affects": [
-        {
-          "ref": "pkg:golang/golang.org/x/net@0.62.0",
-          "versions": [
-            {
-              "version": "0.62.0",
-              "status": "affected"
-            }
-          ]
-        }
-      ],
-      "properties": [
-        {
-          "name": "atruss:reachability",
-          "value": "UNREACHABLE_DORMANT"
-        },
-        {
-          "name": "atruss:manifest_file",
-          "value": "mimir-build-image/go.mod"
-        }
-      ]
-    },
-    {
-      "id": "GO-2026-7052",
-      "source": {
-        "name": "OSV",
-        "url": "https://osv.dev/vulnerability/GO-2026-7052"
-      },
-      "ratings": [
-        {
-          "severity": "medium"
-        }
-      ],
-      "affects": [
-        {
-          "ref": "pkg:golang/golang.org/x/net@0.62.0",
-          "versions": [
-            {
-              "version": "0.62.0",
-              "status": "affected"
-            }
-          ]
-        }
-      ],
-      "properties": [
-        {
-          "name": "atruss:reachability",
-          "value": "UNREACHABLE_DORMANT"
-        },
-        {
-          "name": "atruss:manifest_file",
-          "value": "mimir-build-image/go.mod"
         }
       ]
     }

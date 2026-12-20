@@ -1,8 +1,8 @@
 {
   "org": "grafana",
   "repository": "ai-sdk",
-  "sha": "f64b92e90a7ccfec204138879811d506761dca37",
-  "analyzed_at": "2026-12-13T22:37:44Z",
+  "sha": "9606ac826f936ddb4571f6e8329300f66782c303",
+  "analyzed_at": "2026-12-20T13:14:05Z",
   "workflows": [
     {
       "id": "ci.yml",
@@ -55,7 +55,17 @@
           "id": "race",
           "name": "race",
           "runner": "ubuntu-latest",
-          "steps_count": 8,
+          "steps_count": 2,
+          "needs": [
+            "changes",
+            "race-shard"
+          ]
+        },
+        {
+          "id": "race-shard",
+          "name": "race-shard",
+          "runner": "ubuntu-latest",
+          "steps_count": 9,
           "needs": [
             "changes"
           ]
@@ -126,7 +136,7 @@
           "id": "direct-conformance-test",
           "name": "direct-conformance-test",
           "runner": "ubuntu-latest",
-          "steps_count": 8,
+          "steps_count": 11,
           "needs": [
             "changes"
           ]
@@ -152,46 +162,48 @@
         }
       ],
       "dag_metrics": {
-        "node_count": 15,
-        "edge_count": 18,
+        "node_count": 16,
+        "edge_count": 20,
         "is_valid_dag": true,
         "max_depth": 2
       },
       "cross_workflow_edges": [],
       "blast_radius": {
         "betweenness_centrality": {
-          "build-test": 0.001374,
+          "build-test": 0.00119,
           "changes": 0.0,
           "ci": 0.0,
           "conformance-test": 0.0,
-          "direct-conformance-test": 0.002747,
+          "direct-conformance-test": 0.002381,
           "docs-lint": 0.0,
-          "gateway-conformance-test": 0.002747,
-          "gateway-test": 0.004121,
+          "gateway-conformance-test": 0.002381,
+          "gateway-test": 0.003571,
           "integration-test": 0.0,
-          "lint": 0.001374,
+          "lint": 0.00119,
           "module-resolution": 0.0,
           "parity-baseline": 0.0,
-          "plugin-build": 0.004121,
+          "plugin-build": 0.003571,
           "plugin-validation": 0.0,
-          "race": 0.0
+          "race": 0.0,
+          "race-shard": 0.0
         },
         "pagerank": {
-          "build-test": 0.05074,
-          "changes": 0.046765,
-          "ci": 0.176151,
-          "conformance-test": 0.133023,
-          "direct-conformance-test": 0.05074,
-          "docs-lint": 0.046765,
-          "gateway-conformance-test": 0.05074,
-          "gateway-test": 0.05074,
-          "integration-test": 0.05074,
-          "lint": 0.05074,
-          "module-resolution": 0.05074,
-          "parity-baseline": 0.05074,
-          "plugin-build": 0.05074,
-          "plugin-validation": 0.089894,
-          "race": 0.05074
+          "build-test": 0.046315,
+          "changes": 0.042993,
+          "ci": 0.161096,
+          "conformance-test": 0.121728,
+          "direct-conformance-test": 0.046315,
+          "docs-lint": 0.042993,
+          "gateway-conformance-test": 0.046315,
+          "gateway-test": 0.046315,
+          "integration-test": 0.046315,
+          "lint": 0.046315,
+          "module-resolution": 0.046315,
+          "parity-baseline": 0.046315,
+          "plugin-build": 0.046315,
+          "plugin-validation": 0.08236,
+          "race": 0.085683,
+          "race-shard": 0.046315
         },
         "downstream_impact": {
           "build-test": [
@@ -210,7 +222,8 @@
             "parity-baseline",
             "plugin-build",
             "plugin-validation",
-            "race"
+            "race",
+            "race-shard"
           ],
           "ci": [],
           "conformance-test": [],
@@ -236,11 +249,15 @@
             "plugin-validation"
           ],
           "plugin-validation": [],
-          "race": []
+          "race": [],
+          "race-shard": [
+            "race"
+          ]
         },
         "critical_nodes": [
           "ci",
           "conformance-test",
+          "race",
           "plugin-validation",
           "gateway-test",
           "plugin-build",
@@ -248,14 +265,14 @@
           "gateway-conformance-test",
           "build-test",
           "lint",
+          "race-shard",
           "integration-test",
           "module-resolution",
           "parity-baseline",
-          "race",
           "changes",
           "docs-lint"
         ],
-        "max_blast_radius": 13
+        "max_blast_radius": 14
       },
       "anti_patterns": [
         {
@@ -310,7 +327,18 @@
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/ci.yml",
           "start_line": 166,
-          "end_line": 211,
+          "end_line": 178,
+          "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
+        },
+        {
+          "rule_id": "ATRUSS-PIPE-012",
+          "type": "NO_TIMEOUT",
+          "severity": "LOW",
+          "message": "Job 'race-shard' omits 'timeout-minutes', risking 360-minute hung runners.",
+          "entity_type": "PIPELINE",
+          "file_source": ".github/workflows/ci.yml",
+          "start_line": 180,
+          "end_line": 234,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         },
         {
@@ -320,8 +348,8 @@
           "message": "Job 'docs-lint' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/ci.yml",
-          "start_line": 213,
-          "end_line": 228,
+          "start_line": 236,
+          "end_line": 251,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         },
         {
@@ -331,8 +359,8 @@
           "message": "Job 'module-resolution' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/ci.yml",
-          "start_line": 230,
-          "end_line": 275,
+          "start_line": 253,
+          "end_line": 298,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         },
         {
@@ -342,8 +370,8 @@
           "message": "Job 'parity-baseline' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/ci.yml",
-          "start_line": 277,
-          "end_line": 332,
+          "start_line": 300,
+          "end_line": 355,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         },
         {
@@ -353,8 +381,8 @@
           "message": "Job 'integration-test' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/ci.yml",
-          "start_line": 334,
-          "end_line": 373,
+          "start_line": 357,
+          "end_line": 396,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         },
         {
@@ -364,8 +392,8 @@
           "message": "Job 'gateway-test' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/ci.yml",
-          "start_line": 375,
-          "end_line": 404,
+          "start_line": 398,
+          "end_line": 427,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         },
         {
@@ -375,8 +403,8 @@
           "message": "Job 'plugin-build' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/ci.yml",
-          "start_line": 406,
-          "end_line": 531,
+          "start_line": 429,
+          "end_line": 554,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         },
         {
@@ -386,8 +414,8 @@
           "message": "Job 'plugin-validation' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/ci.yml",
-          "start_line": 533,
-          "end_line": 573,
+          "start_line": 556,
+          "end_line": 596,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         },
         {
@@ -397,8 +425,8 @@
           "message": "Job 'direct-conformance-test' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/ci.yml",
-          "start_line": 575,
-          "end_line": 637,
+          "start_line": 598,
+          "end_line": 685,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         },
         {
@@ -408,8 +436,8 @@
           "message": "Job 'conformance-test' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/ci.yml",
-          "start_line": 739,
-          "end_line": 754,
+          "start_line": 788,
+          "end_line": 803,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         }
       ]

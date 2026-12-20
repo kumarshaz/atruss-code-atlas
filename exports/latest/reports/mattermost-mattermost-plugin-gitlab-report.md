@@ -101,17 +101,17 @@ graph TD;
 
 ## 6-Dimension Repository Scorecard
 
-- **Overall Grade**: `F` (53.06/100)
-- **Technical Debt Score**: 46.94
-- **Estimated Remediation Effort**: 74.05h
+- **Overall Grade**: `F` (52.98/100)
+- **Technical Debt Score**: 47.02
+- **Estimated Remediation Effort**: 86.06h
 
 | Dimension | Grade | Score | Weight | Details |
 | :--- | :---: | :---: | :---: | :--- |
 | Code Quality | `F` | 38.00 | 0.20 | avg_cc=2.38, max_cc=34, duplication=69.05%, dead_code=6 |
-| Dependency Health | `A` | 99.06 | 0.15 | dependencies=1384, outdated=0, vulnerable=26, has_lockfile=True |
+| Dependency Health | `A` | 98.55 | 0.15 | dependencies=1384, outdated=0, vulnerable=40, has_lockfile=True |
 | Maintainability | `F` | 57.00 | 0.15 | avg_cognitive=1.74, max_cognitive=56, fitness_violations=3, oversized_files=0 |
 | Pipeline Health | `C` | 77.00 | 0.15 | workflows=4, operational_antipatterns=2, parallel_branches=False |
-| Security | `F` | 0.00 | 0.20 | vulnerabilities=40, secrets=0, pipeline_security_findings=0 |
+| Security | `F` | 0.00 | 0.20 | vulnerabilities=52, secrets=0, pipeline_security_findings=0 |
 | Test Coverage | `C` | 70.00 | 0.15 | coverage=unavailable, ci_test_job=True, test_files_detected=True |
 
 ## Architecture Fitness & Workspace Boundaries
@@ -122,7 +122,7 @@ graph TD;
 
 ## Supply Chain Dependencies, Vulnerabilities & Secrets
 
-- **Dependencies Parsed**: 1384 | **Vulnerabilities**: 40 | **Secrets**: 0
+- **Dependencies Parsed**: 1384 | **Vulnerabilities**: 52 | **Secrets**: 0
 
 ### Known Vulnerabilities (OSV)
 - **[MEDIUM] `GHSA-2g4f-4pwh-qvx6`** `ajv` `8.17.1` (fixed: `none`, UNREACHABLE_DORMANT)
@@ -143,6 +143,18 @@ graph TD;
 - **[MEDIUM] `GHSA-c6wh-w8c3-cv3g`** `glob` `7.2.3` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-jmr9-qjv8-65gv`** `extract-zip` `2.0.1` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-r4jh-29pc-gfqr`** `basic-ftp` `5.3.1` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-rfgr-cjwv-66j6`** `semver` `7.8.1` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-rfgr-cjwv-66j6`** `semver` `7.8.0` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-rfgr-cjwv-66j6`** `semver` `7.8.0` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-rfgr-cjwv-66j6`** `semver` `7.8.0` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-rfgr-cjwv-66j6`** `semver` `7.8.0` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-rfgr-cjwv-66j6`** `semver` `5.7.2` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-rfgr-cjwv-66j6`** `semver` `7.8.0` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-rfgr-cjwv-66j6`** `semver` `7.8.1` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-rfgr-cjwv-66j6`** `semver` `7.8.1` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-rfgr-cjwv-66j6`** `semver` `5.7.2` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-rfgr-cjwv-66j6`** `semver` `5.7.2` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-rfgr-cjwv-66j6`** `semver` `6.3.1` (fixed: `none`, REACHABLE_FROM_RUNTIME)
 - **[MEDIUM] `GHSA-w3rx-r6r6-pgpr`** `image-size` `1.2.1` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-w5hq-g745-h8pq`** `uuid` `13.0.0` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-w5hq-g745-h8pq`** `uuid` `8.3.2` (fixed: `none`, UNREACHABLE_DORMANT)
@@ -153,18 +165,6 @@ graph TD;
 - **[MEDIUM] `GO-2026-6355`** `golang.org/x/crypto` `0.55.0` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GO-2026-6603`** `golang.org/x/net` `0.58.0` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GO-2026-6610`** `golang.org/x/net` `0.58.0` (fixed: `none`, UNREACHABLE_DORMANT)
-- **[MEDIUM] `GO-2026-6611`** `golang.org/x/net` `0.58.0` (fixed: `none`, UNREACHABLE_DORMANT)
-- **[MEDIUM] `GO-2026-6612`** `golang.org/x/net` `0.58.0` (fixed: `none`, UNREACHABLE_DORMANT)
-- **[MEDIUM] `GO-2026-6617`** `golang.org/x/net` `0.58.0` (fixed: `none`, UNREACHABLE_DORMANT)
-- **[MEDIUM] `GO-2026-6814`** `github.com/beevik/etree` `1.6.0` (fixed: `none`, UNREACHABLE_DORMANT)
-- **[MEDIUM] `GO-2026-6815`** `github.com/beevik/etree` `1.6.0` (fixed: `none`, UNREACHABLE_DORMANT)
-- **[MEDIUM] `GO-2026-6816`** `github.com/beevik/etree` `1.6.0` (fixed: `none`, UNREACHABLE_DORMANT)
-- **[MEDIUM] `GO-2026-6817`** `github.com/beevik/etree` `1.6.0` (fixed: `none`, UNREACHABLE_DORMANT)
-- **[MEDIUM] `GO-2026-6821`** `github.com/russellhaering/goxmldsig` `1.6.0` (fixed: `none`, UNREACHABLE_DORMANT)
-- **[MEDIUM] `GO-2026-6860`** `golang.org/x/net` `0.58.0` (fixed: `none`, UNREACHABLE_DORMANT)
-- **[MEDIUM] `GO-2026-6866`** `golang.org/x/net` `0.58.0` (fixed: `none`, UNREACHABLE_DORMANT)
-- **[MEDIUM] `GO-2026-7051`** `golang.org/x/net` `0.58.0` (fixed: `none`, UNREACHABLE_DORMANT)
-- **[MEDIUM] `GO-2026-7052`** `golang.org/x/net` `0.58.0` (fixed: `none`, UNREACHABLE_DORMANT)
 
 ### Inventory Sample
 - `github.com/Masterminds/semver/v3` `3.4.0` (golang, `go.mod`)

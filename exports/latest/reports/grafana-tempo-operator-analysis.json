@@ -1,11 +1,11 @@
 {
   "repository": "grafana/tempo-operator",
-  "sha": "3427af43e0035f8740027f9eba126fee2a440884",
+  "sha": "4f48fdda946536aafa86cae6b8a63d67da55cb12",
   "ecosystem": "Go",
   "metrics": {
-    "files_analyzed": 311,
-    "loc": 69327,
-    "sloc": 60574,
+    "files_analyzed": 313,
+    "loc": 69959,
+    "sloc": 61054,
     "component_count": 300,
     "avg_cyclomatic_complexity": 0.0,
     "max_cyclomatic_complexity": 0,
@@ -17,7 +17,7 @@
     "dead_code_symbols": [],
     "file_complexities": [],
     "import_edges": [],
-    "test_file_count": 928,
+    "test_file_count": 924,
     "framework": "Go Service",
     "fitness_passed": true,
     "fitness_violation_count": 0
@@ -316,18 +316,18 @@
             },
             {
               "name": "Initialize CodeQL",
-              "uses": "github/codeql-action/init@915412ff23e8b7659517e607487dbeae018f2934",
+              "uses": "github/codeql-action/init@819595899d1cfe1cc8699600736abce75d59edb3",
               "with": {
                 "languages": "go"
               }
             },
             {
               "name": "Autobuild",
-              "uses": "github/codeql-action/autobuild@915412ff23e8b7659517e607487dbeae018f2934"
+              "uses": "github/codeql-action/autobuild@819595899d1cfe1cc8699600736abce75d59edb3"
             },
             {
               "name": "Perform CodeQL Analysis",
-              "uses": "github/codeql-action/analyze@915412ff23e8b7659517e607487dbeae018f2934"
+              "uses": "github/codeql-action/analyze@819595899d1cfe1cc8699600736abce75d59edb3"
             }
           ]
         },
@@ -2373,6 +2373,18 @@
       "line": 1
     },
     {
+      "name": "s3_bucket",
+      "type": "module",
+      "file": "internal/manifests/manifestutils/s3_bucket.go",
+      "line": 1
+    },
+    {
+      "name": "s3_bucket_test",
+      "type": "module",
+      "file": "internal/manifests/manifestutils/s3_bucket_test.go",
+      "line": 1
+    },
+    {
       "name": "securitycontext",
       "type": "module",
       "file": "internal/manifests/manifestutils/securitycontext.go",
@@ -2937,18 +2949,6 @@
       "line": 1
     },
     {
-      "name": "v0_5_0",
-      "type": "module",
-      "file": "internal/upgrade/v0_5_0.go",
-      "line": 1
-    },
-    {
-      "name": "v0_6_0",
-      "type": "module",
-      "file": "internal/upgrade/v0_6_0.go",
-      "line": 1
-    },
-    {
       "name": "certificate",
       "type": "module",
       "file": "config/certmanager/certificate.yaml",
@@ -3458,9 +3458,9 @@
     },
     {
       "name": "github.com/operator-framework/api",
-      "version": "0.46.0",
+      "version": "0.47.1",
       "ecosystem": "golang",
-      "purl": "pkg:golang/github.com/operator-framework/api@0.46.0",
+      "purl": "pkg:golang/github.com/operator-framework/api@0.47.1",
       "manifest_file": "go.mod",
       "line": 18,
       "is_direct": true,
@@ -3536,9 +3536,9 @@
     },
     {
       "name": "go.opentelemetry.io/otel",
-      "version": "1.47.0",
+      "version": "1.48.0",
       "ecosystem": "golang",
-      "purl": "pkg:golang/go.opentelemetry.io/otel@1.47.0",
+      "purl": "pkg:golang/go.opentelemetry.io/otel@1.48.0",
       "manifest_file": "go.mod",
       "line": 24,
       "is_direct": true,
@@ -3549,9 +3549,9 @@
     },
     {
       "name": "go.opentelemetry.io/otel/exporters/prometheus",
-      "version": "0.69.0",
+      "version": "0.70.0",
       "ecosystem": "golang",
-      "purl": "pkg:golang/go.opentelemetry.io/otel/exporters/prometheus@0.69.0",
+      "purl": "pkg:golang/go.opentelemetry.io/otel/exporters/prometheus@0.70.0",
       "manifest_file": "go.mod",
       "line": 25,
       "is_direct": true,
@@ -3562,9 +3562,9 @@
     },
     {
       "name": "go.opentelemetry.io/otel/metric",
-      "version": "1.47.0",
+      "version": "1.48.0",
       "ecosystem": "golang",
-      "purl": "pkg:golang/go.opentelemetry.io/otel/metric@1.47.0",
+      "purl": "pkg:golang/go.opentelemetry.io/otel/metric@1.48.0",
       "manifest_file": "go.mod",
       "line": 26,
       "is_direct": true,
@@ -3575,9 +3575,9 @@
     },
     {
       "name": "go.opentelemetry.io/otel/sdk/metric",
-      "version": "1.47.0",
+      "version": "1.48.0",
       "ecosystem": "golang",
-      "purl": "pkg:golang/go.opentelemetry.io/otel/sdk/metric@1.47.0",
+      "purl": "pkg:golang/go.opentelemetry.io/otel/sdk/metric@1.48.0",
       "manifest_file": "go.mod",
       "line": 27,
       "is_direct": true,
@@ -4550,9 +4550,9 @@
     },
     {
       "name": "github.com/prometheus/procfs",
-      "version": "0.22.0",
+      "version": "0.23.0",
       "ecosystem": "golang",
-      "purl": "pkg:golang/github.com/prometheus/procfs@0.22.0",
+      "purl": "pkg:golang/github.com/prometheus/procfs@0.23.0",
       "manifest_file": "go.mod",
       "line": 108,
       "is_direct": false,
@@ -4602,9 +4602,9 @@
     },
     {
       "name": "go.opentelemetry.io/auto/sdk",
-      "version": "1.2.1",
+      "version": "1.2.2",
       "ecosystem": "golang",
-      "purl": "pkg:golang/go.opentelemetry.io/auto/sdk@1.2.1",
+      "purl": "pkg:golang/go.opentelemetry.io/auto/sdk@1.2.2",
       "manifest_file": "go.mod",
       "line": 112,
       "is_direct": false,
@@ -4654,9 +4654,9 @@
     },
     {
       "name": "go.opentelemetry.io/otel/log",
-      "version": "1.47.0",
+      "version": "1.48.0",
       "ecosystem": "golang",
-      "purl": "pkg:golang/go.opentelemetry.io/otel/log@1.47.0",
+      "purl": "pkg:golang/go.opentelemetry.io/otel/log@1.48.0",
       "manifest_file": "go.mod",
       "line": 116,
       "is_direct": false,
@@ -4667,9 +4667,9 @@
     },
     {
       "name": "go.opentelemetry.io/otel/sdk",
-      "version": "1.47.0",
+      "version": "1.48.0",
       "ecosystem": "golang",
-      "purl": "pkg:golang/go.opentelemetry.io/otel/sdk@1.47.0",
+      "purl": "pkg:golang/go.opentelemetry.io/otel/sdk@1.48.0",
       "manifest_file": "go.mod",
       "line": 117,
       "is_direct": false,
@@ -4680,9 +4680,9 @@
     },
     {
       "name": "go.opentelemetry.io/otel/trace",
-      "version": "1.47.0",
+      "version": "1.48.0",
       "ecosystem": "golang",
-      "purl": "pkg:golang/go.opentelemetry.io/otel/trace@1.47.0",
+      "purl": "pkg:golang/go.opentelemetry.io/otel/trace@1.48.0",
       "manifest_file": "go.mod",
       "line": 118,
       "is_direct": false,
@@ -4732,9 +4732,9 @@
     },
     {
       "name": "go.yaml.in/yaml/v3",
-      "version": "3.0.5",
+      "version": "3.0.6",
       "ecosystem": "golang",
-      "purl": "pkg:golang/go.yaml.in/yaml/v3@3.0.5",
+      "purl": "pkg:golang/go.yaml.in/yaml/v3@3.0.6",
       "manifest_file": "go.mod",
       "line": 122,
       "is_direct": false,
@@ -4813,9 +4813,9 @@
     },
     {
       "name": "golang.org/x/sys",
-      "version": "0.49.0",
+      "version": "0.50.0",
       "ecosystem": "golang",
-      "purl": "pkg:golang/golang.org/x/sys@0.49.0",
+      "purl": "pkg:golang/golang.org/x/sys@0.50.0",
       "manifest_file": "go.mod",
       "line": 128,
       "is_direct": false,
@@ -5330,6 +5330,20 @@
       "relationship": "DEPLOYS_TO"
     },
     {
+      "source": "64171053-3882-4538-b850-e86dbab92781",
+      "source_type": "code_module",
+      "target": "reusable-publish-images.yaml#publish",
+      "target_type": "ci_job",
+      "relationship": "DEPLOYED_BY"
+    },
+    {
+      "source": "64171053-3882-4538-b850-e86dbab92781",
+      "source_type": "code_module",
+      "target": "Dockerfile",
+      "target_type": "container",
+      "relationship": "PACKAGED_BY"
+    },
+    {
       "source": "cmd/gather",
       "source_type": "code_module",
       "target": "cmd/gather/Dockerfile",
@@ -5389,20 +5403,6 @@
       "source": "config/samples/openshift",
       "source_type": "code_module",
       "target": "tests/Dockerfile.utils",
-      "target_type": "container",
-      "relationship": "PACKAGED_BY"
-    },
-    {
-      "source": "f622168c-2450-4316-8546-e0132f6d1ef3",
-      "source_type": "code_module",
-      "target": "reusable-publish-images.yaml#publish",
-      "target_type": "ci_job",
-      "relationship": "DEPLOYED_BY"
-    },
-    {
-      "source": "f622168c-2450-4316-8546-e0132f6d1ef3",
-      "source_type": "code_module",
-      "target": "Dockerfile",
       "target_type": "container",
       "relationship": "PACKAGED_BY"
     },

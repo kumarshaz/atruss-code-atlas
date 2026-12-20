@@ -48,6 +48,25 @@
               }
             },
             {
+              "id": "ATRUSS-PIPE-009",
+              "name": "TEMPLATE_INJECTION",
+              "shortDescription": {
+                "text": "Workflow run block interpolates untrusted event context or writes to GITHUB_ENV/PATH."
+              },
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "properties": {
+                "tags": [
+                  "atruss",
+                  "pipeline"
+                ]
+              },
+              "help": {
+                "text": "Pass untrusted GitHub context values through intermediate step 'env:' variables, quote shell expansions, and avoid writing untrusted data to $GITHUB_ENV or $GITHUB_PATH."
+              }
+            },
+            {
               "id": "ATRUSS-PIPE-012",
               "name": "NO_TIMEOUT",
               "shortDescription": {
@@ -1029,7 +1048,7 @@
                 },
                 "region": {
                   "startLine": 301,
-                  "endLine": 430
+                  "endLine": 420
                 }
               }
             }
@@ -1072,7 +1091,7 @@
           "ruleId": "ATRUSS-PIPE-012",
           "level": "note",
           "message": {
-            "text": "Job 'build' omits 'timeout-minutes', risking 360-minute hung runners."
+            "text": "Job 'build-linux' omits 'timeout-minutes', risking 360-minute hung runners."
           },
           "locations": [
             {
@@ -1083,7 +1102,7 @@
                 },
                 "region": {
                   "startLine": 29,
-                  "endLine": 214
+                  "endLine": 236
                 }
               }
             }
@@ -1093,6 +1112,87 @@
             "category": "pipeline",
             "repository": "PostHog/posthog-rs",
             "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
+          }
+        },
+        {
+          "ruleId": "ATRUSS-PIPE-009",
+          "level": "error",
+          "message": {
+            "text": "Job 'build-linux' step 5 interpolates untrusted event context or writes untrusted data to $GITHUB_ENV/$GITHUB_PATH."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": ".github/workflows/ffi-build.yml",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 96,
+                  "endLine": 112
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "CRITICAL",
+            "category": "pipeline",
+            "repository": "PostHog/posthog-rs",
+            "remediation": "Pass untrusted GitHub context values through intermediate step 'env:' variables, quote shell expansions, and avoid writing untrusted data to $GITHUB_ENV or $GITHUB_PATH."
+          }
+        },
+        {
+          "ruleId": "ATRUSS-PIPE-012",
+          "level": "note",
+          "message": {
+            "text": "Job 'build' omits 'timeout-minutes', risking 360-minute hung runners."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": ".github/workflows/ffi-build.yml",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 238,
+                  "endLine": 487
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "LOW",
+            "category": "pipeline",
+            "repository": "PostHog/posthog-rs",
+            "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
+          }
+        },
+        {
+          "ruleId": "ATRUSS-PIPE-001",
+          "level": "error",
+          "message": {
+            "text": "CRITICAL: Job 'generate-references' performs deployment without upstream test gates ('needs:' block is empty)."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": ".github/workflows/generate-references.yml",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 11,
+                  "endLine": 57
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "CRITICAL",
+            "category": "pipeline",
+            "repository": "PostHog/posthog-rs",
+            "remediation": "Add a 'needs:' dependency on a test or verification job before executing deployment steps."
           }
         },
         {
@@ -1110,7 +1210,7 @@
                 },
                 "region": {
                   "startLine": 11,
-                  "endLine": 55
+                  "endLine": 57
                 }
               }
             }
@@ -1369,7 +1469,7 @@
           "ruleId": "RUSTSEC-2026-0543",
           "level": "warning",
           "message": {
-            "text": "[RUSTSEC-2026-0543] chrono 0.4.45: Vulnerable package chrono"
+            "text": "[RUSTSEC-2026-0543] chrono 0.4.46: Vulnerable package chrono"
           },
           "locations": [
             {
@@ -1405,8 +1505,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 103,
-                  "endLine": 103
+                  "startLine": 101,
+                  "endLine": 101
                 }
               }
             }
@@ -1431,8 +1531,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 311,
-                  "endLine": 311
+                  "startLine": 307,
+                  "endLine": 307
                 }
               }
             }
@@ -1457,8 +1557,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 311,
-                  "endLine": 311
+                  "startLine": 307,
+                  "endLine": 307
                 }
               }
             }
@@ -1483,8 +1583,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 311,
-                  "endLine": 311
+                  "startLine": 307,
+                  "endLine": 307
                 }
               }
             }
@@ -1509,8 +1609,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 311,
-                  "endLine": 311
+                  "startLine": 307,
+                  "endLine": 307
                 }
               }
             }
@@ -1535,8 +1635,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 311,
-                  "endLine": 311
+                  "startLine": 307,
+                  "endLine": 307
                 }
               }
             }
@@ -1561,8 +1661,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 311,
-                  "endLine": 311
+                  "startLine": 307,
+                  "endLine": 307
                 }
               }
             }
@@ -1587,8 +1687,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 311,
-                  "endLine": 311
+                  "startLine": 307,
+                  "endLine": 307
                 }
               }
             }
@@ -1925,8 +2025,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 42,
-                  "endLine": 42
+                  "startLine": 41,
+                  "endLine": 41
                 }
               }
             }
@@ -1951,8 +2051,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 43,
-                  "endLine": 43
+                  "startLine": 42,
+                  "endLine": 42
                 }
               }
             }
@@ -1977,8 +2077,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 46,
-                  "endLine": 46
+                  "startLine": 45,
+                  "endLine": 45
                 }
               }
             }
@@ -2003,8 +2103,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 49,
-                  "endLine": 49
+                  "startLine": 48,
+                  "endLine": 48
                 }
               }
             }
@@ -2029,8 +2129,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 49,
-                  "endLine": 49
+                  "startLine": 48,
+                  "endLine": 48
                 }
               }
             }
@@ -2055,8 +2155,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 61,
-                  "endLine": 61
+                  "startLine": 60,
+                  "endLine": 60
                 }
               }
             }
@@ -2081,8 +2181,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 62,
-                  "endLine": 62
+                  "startLine": 61,
+                  "endLine": 61
                 }
               }
             }
@@ -2107,8 +2207,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 62,
-                  "endLine": 62
+                  "startLine": 61,
+                  "endLine": 61
                 }
               }
             }
@@ -2133,8 +2233,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 62,
-                  "endLine": 62
+                  "startLine": 61,
+                  "endLine": 61
                 }
               }
             }
@@ -2159,8 +2259,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 62,
-                  "endLine": 62
+                  "startLine": 61,
+                  "endLine": 61
                 }
               }
             }
@@ -2185,8 +2285,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 62,
-                  "endLine": 62
+                  "startLine": 61,
+                  "endLine": 61
                 }
               }
             }
@@ -2211,8 +2311,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 62,
-                  "endLine": 62
+                  "startLine": 61,
+                  "endLine": 61
                 }
               }
             }
@@ -2237,8 +2337,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 62,
-                  "endLine": 62
+                  "startLine": 61,
+                  "endLine": 61
                 }
               }
             }
@@ -2263,8 +2363,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 72,
-                  "endLine": 72
+                  "startLine": 71,
+                  "endLine": 71
                 }
               }
             }
@@ -2289,8 +2389,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 72,
-                  "endLine": 72
+                  "startLine": 71,
+                  "endLine": 71
                 }
               }
             }
@@ -2786,8 +2886,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 222,
-                  "endLine": 222
+                  "startLine": 254,
+                  "endLine": 254
                 }
               }
             }

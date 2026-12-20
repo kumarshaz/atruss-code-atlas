@@ -1,6 +1,6 @@
 {
   "repository": "appwrite/templates",
-  "sha": "5c171c96e2fcd1a170023743898726baa05bfe19",
+  "sha": "6e3f6f3deb93aead45701ad195c2eaf2e0afff58",
   "ecosystem": "JavaScript/TypeScript",
   "metrics": {
     "files_analyzed": 35,
@@ -763,7 +763,7 @@
             {
               "uses": "actions/setup-dotnet@a98b56852c35b8e3190ac28c8c2271da59106c68",
               "with": {
-                "dotnet-version": "8.0.x"
+                "dotnet-version": "11.0.x"
               }
             },
             {
@@ -1299,12 +1299,12 @@
                 },
                 {
                   "template": "java/starter",
-                  "image": "openruntimes/java:v4-17.0",
+                  "image": "openruntimes/java:v5-25",
                   "entrypoint": "src/Main.java"
                 },
                 {
                   "template": "kotlin/starter",
-                  "image": "openruntimes/kotlin:v4-1.8",
+                  "image": "openruntimes/kotlin:v5-2.3",
                   "entrypoint": "src/Main.kt"
                 },
                 {
@@ -1633,7 +1633,7 @@
             },
             {
               "name": "Prepare Node.js",
-              "uses": "actions/setup-node@v3",
+              "uses": "actions/setup-node@3235b876344d2a9aa001b8d1453c930bba69e610",
               "with": {
                 "node-version": 18
               }
@@ -1644,7 +1644,7 @@
             },
             {
               "name": "Commit changes",
-              "uses": "stefanzweifel/git-auto-commit-action@v5",
+              "uses": "stefanzweifel/git-auto-commit-action@b863ae1933cb653a53c021fe36dbb774e1fb9403",
               "with": {
                 "commit_message": "docs: update README table"
               }
@@ -1670,7 +1670,6 @@
       },
       "findings": [
         "[MEDIUM] NO_CACHE: MEDIUM: Workflow installs dependencies without 'actions/cache' or setup action caching.",
-        "[HIGH] UNPINNED_ACTION: Job 'readme-generator' step 4 uses unpinned action 'stefanzweifel/git-auto-commit-action@v5'. Pin to a 40-character commit SHA.",
         "[LOW] NO_TIMEOUT: Job 'readme-generator' omits 'timeout-minutes', risking 360-minute hung runners."
       ],
       "anti_patterns": [
@@ -1684,17 +1683,6 @@
           "start_line": 24,
           "end_line": 28,
           "remediation": "Enable built-in caching on setup-* actions (e.g., cache: 'pip' or 'npm') or add an explicit actions/cache step."
-        },
-        {
-          "rule_id": "ATRUSS-PIPE-008",
-          "type": "UNPINNED_ACTION",
-          "severity": "HIGH",
-          "message": "Job 'readme-generator' step 4 uses unpinned action 'stefanzweifel/git-auto-commit-action@v5'. Pin to a 40-character commit SHA.",
-          "entity_type": "PIPELINE",
-          "file_source": ".github/workflows/markdown-table-workflow.yml",
-          "start_line": 30,
-          "end_line": 30,
-          "remediation": "Pin third-party actions to a full 40-character commit SHA (for example, uses: owner/action@<40-hex-sha> # v1.2.3)."
         },
         {
           "rule_id": "ATRUSS-PIPE-012",
@@ -1850,10 +1838,10 @@
     }
   ],
   "scorecard": {
-    "overall_score": 48.13,
+    "overall_score": 48.12,
     "overall_grade": "F",
-    "technical_debt_score": 51.87,
-    "remediation_hours": 313.35,
+    "technical_debt_score": 51.88,
+    "remediation_hours": 314.85,
     "dimensions": {
       "code_quality": {
         "name": "Code Quality",
@@ -1867,7 +1855,7 @@
         "score": 0.0,
         "grade": "F",
         "weight": 0.2,
-        "details": "vulnerabilities=276, secrets=0, pipeline_security_findings=1"
+        "details": "vulnerabilities=279, secrets=0, pipeline_security_findings=0"
       },
       "maintainability": {
         "name": "Maintainability",
@@ -1885,10 +1873,10 @@
       },
       "dependency_health": {
         "name": "Dependency Health",
-        "score": 97.78,
+        "score": 97.68,
         "grade": "A",
         "weight": 0.15,
-        "details": "dependencies=1465, outdated=0, vulnerable=65, has_lockfile=True"
+        "details": "dependencies=1465, outdated=0, vulnerable=68, has_lockfile=True"
       },
       "pipeline_health": {
         "name": "Pipeline Health",
@@ -5314,7 +5302,9 @@
       "license": "ISC",
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "GHSA-rfgr-cjwv-66j6"
+      ]
     },
     {
       "name": "sha256",
@@ -12597,7 +12587,9 @@
       "license": "ISC",
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "GHSA-rfgr-cjwv-66j6"
+      ]
     },
     {
       "name": "stream-events",
@@ -18491,7 +18483,9 @@
       "license": "ISC",
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "GHSA-rfgr-cjwv-66j6"
+      ]
     },
     {
       "name": "sha256",
@@ -21530,6 +21524,19 @@
       "line": 14
     },
     {
+      "id": "GHSA-rfgr-cjwv-66j6",
+      "package": "semver",
+      "purl": "pkg:npm/semver@7.8.5",
+      "installed_version": "7.8.5",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "node-typescript/whatsapp-with-vonage/package-lock.json",
+      "line": 213
+    },
+    {
       "id": "GHSA-2m5v-pch6-74hx",
       "package": "undici",
       "purl": "pkg:npm/undici@6.18.1",
@@ -23322,6 +23329,19 @@
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "node/password-expiry/package.json",
       "line": 12
+    },
+    {
+      "id": "GHSA-rfgr-cjwv-66j6",
+      "package": "semver",
+      "purl": "pkg:npm/semver@7.8.5",
+      "installed_version": "7.8.5",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "node/push-notification-with-fcm/package-lock.json",
+      "line": 1838
     },
     {
       "id": "GHSA-28wg-ghj8-5hjv",
@@ -23374,6 +23394,19 @@
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "node/url-shortener/package.json",
       "line": 12
+    },
+    {
+      "id": "GHSA-rfgr-cjwv-66j6",
+      "package": "semver",
+      "purl": "pkg:npm/semver@7.8.5",
+      "installed_version": "7.8.5",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "node/whatsapp-with-vonage/package-lock.json",
+      "line": 171
     },
     {
       "id": "GHSA-2m5v-pch6-74hx",

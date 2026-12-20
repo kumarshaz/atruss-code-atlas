@@ -6,7 +6,7 @@ description: Arc42 and Pipeline report for PostHog/duckgres
 # Repository Architecture Analysis: PostHog/duckgres
 
 ## Metadata
-- **SHA**: `7f25d9b937099c129a03fcae4b67092f00824561`
+- **SHA**: `0db9dd679c92273c289e4f3b333222f9892b86f4`
 - **Primary Ecosystem**: Go
 
 ## Quality Metrics
@@ -16,24 +16,24 @@ description: Arc42 and Pipeline report for PostHog/duckgres
 - **component_count**: 322
 - **dead_code_count**: 0
 - **dead_code_symbols**: 0 entry(ies)
-- **duplication_pct**: 4.75
+- **duplication_pct**: 4.72
 - **file_complexities**: 25 entry(ies)
 - **files_analyzed**: 1041
 - **fitness_passed**: False
 - **fitness_violation_count**: 2
 - **framework**: Go Gin / Echo / Fiber
 - **import_edges**: 100 entry(ies)
-- **loc**: 331958
+- **loc**: 334366
 - **max_cognitive_complexity**: 730
 - **max_cyclomatic_complexity**: 92
-- **sloc**: 265064
+- **sloc**: 266981
 - **test_file_count**: 624
 
 # Architecture: PostHog/duckgres
 
 ## Context
 - **Repository**: `PostHog/duckgres`
-- **SHA**: `7f25d9b937099c129a03fcae4b67092f00824561`
+- **SHA**: `0db9dd679c92273c289e4f3b333222f9892b86f4`
 - **Ecosystem**: Go
 - **Framework**: Go Gin / Echo / Fiber
 
@@ -156,17 +156,17 @@ Showing top 60 representative components out of 322 across 6 module group(s):
 
 ## 6-Dimension Repository Scorecard
 
-- **Overall Grade**: `F` (43.92/100)
-- **Technical Debt Score**: 56.08
-- **Estimated Remediation Effort**: 162.47h
+- **Overall Grade**: `F` (43.90/100)
+- **Technical Debt Score**: 56.10
+- **Estimated Remediation Effort**: 167.47h
 
 | Dimension | Grade | Score | Weight | Details |
 | :--- | :---: | :---: | :---: | :--- |
-| Code Quality | `D` | 62.08 | 0.20 | avg_cc=4.45, max_cc=92, duplication=4.75%, dead_code=0 |
-| Dependency Health | `A` | 97.43 | 0.15 | dependencies=779, outdated=0, vulnerable=40, has_lockfile=True |
+| Code Quality | `D` | 62.12 | 0.20 | avg_cc=4.45, max_cc=92, duplication=4.72%, dead_code=0 |
+| Dependency Health | `A` | 97.24 | 0.15 | dependencies=779, outdated=0, vulnerable=43, has_lockfile=True |
 | Maintainability | `F` | 42.58 | 0.15 | avg_cognitive=5.14, max_cognitive=730, fitness_violations=2, oversized_files=6 |
 | Pipeline Health | `F` | 0.00 | 0.15 | workflows=13, operational_antipatterns=34, parallel_branches=True |
-| Security | `F` | 0.00 | 0.20 | vulnerabilities=99, secrets=1, pipeline_security_findings=3 |
+| Security | `F` | 0.00 | 0.20 | vulnerabilities=104, secrets=1, pipeline_security_findings=3 |
 | Test Coverage | `C` | 70.00 | 0.15 | coverage=unavailable, ci_test_job=True, test_files_detected=True |
 
 ## Architecture Fitness & Workspace Boundaries
@@ -176,7 +176,7 @@ Showing top 60 representative components out of 322 across 6 module group(s):
 
 ## Supply Chain Dependencies, Vulnerabilities & Secrets
 
-- **Dependencies Parsed**: 779 | **Vulnerabilities**: 99 | **Secrets**: 1
+- **Dependencies Parsed**: 779 | **Vulnerabilities**: 104 | **Secrets**: 1
 
 ### Known Vulnerabilities (OSV)
 - **[MEDIUM] `GHSA-2883-xcg3-v3hh`** `js-yaml` `4.3.0` (fixed: `none`, REACHABLE_FROM_RUNTIME)
@@ -266,7 +266,7 @@ flowchart LR
     classDef atlasJob fill:#171c22,stroke:#8d9199,stroke-width:1px,color:#dfe3eb
     classDef atlasTarget fill:#005227,stroke:#8bd99b,stroke-width:1.5px,color:#a7f6b6
     subgraph code_modules["Code Modules"]
-        mod_4d2196e2_a230_4e15_81b5_76bed22ca7e9["4d2196e2-a230-4e15-81b5-76bed22ca7e9"]:::atlasCategory
+        mod_76157669_4507_4d87_bf7f_90bc67a9fb4a["76157669-4507-4d87-bf7f-90bc67a9fb4a"]:::atlasCategory
         mod_cmd_cache_proxy["cmd/cache-proxy"]:::atlasCategory
         mod_controlplane_admin_ui["controlplane/admin/ui"]:::atlasCategory
         mod_scripts_client_compat["scripts/client-compat"]:::atlasCategory
@@ -328,18 +328,18 @@ flowchart LR
     job_e2e_mw_dev_yml_e2e_teardown -->|DEPLOYS_TO| env_azure
     job_e2e_mw_dev_yml_e2e_lanes -->|DEPLOYS_TO| env_azure
     job_scenario_dev_yml_scenario -->|DEPLOYS_TO| env_azure
-    mod_4d2196e2_a230_4e15_81b5_76bed22ca7e9 -->|DEPLOYED_BY| job__image_build_yml_build
-    mod_4d2196e2_a230_4e15_81b5_76bed22ca7e9 -->|DEPLOYED_BY| job_container_image_cache_proxy_cd_yml_build
-    mod_4d2196e2_a230_4e15_81b5_76bed22ca7e9 -->|DEPLOYED_BY| job_container_image_cd_yml_build
-    mod_4d2196e2_a230_4e15_81b5_76bed22ca7e9 -->|DEPLOYED_BY| job_container_image_controlplane_cd_yml_build
-    mod_4d2196e2_a230_4e15_81b5_76bed22ca7e9 -->|DEPLOYED_BY| job_container_image_worker_cd_yml_build
-    mod_4d2196e2_a230_4e15_81b5_76bed22ca7e9 -->|PACKAGED_BY| art_____inputs_dockerfile___
-    mod_4d2196e2_a230_4e15_81b5_76bed22ca7e9 -->|PACKAGED_BY| art_Dockerfile
-    mod_4d2196e2_a230_4e15_81b5_76bed22ca7e9 -->|PACKAGED_BY| art_Dockerfile_controlplane
-    mod_4d2196e2_a230_4e15_81b5_76bed22ca7e9 -->|PACKAGED_BY| art_Dockerfile_worker
-    mod_4d2196e2_a230_4e15_81b5_76bed22ca7e9 -->|PACKAGED_BY| art_docker_compose_yaml
-    mod_4d2196e2_a230_4e15_81b5_76bed22ca7e9 -->|PACKAGED_BY| art_scripts_client_compat_docker_compose_yml
-    mod_4d2196e2_a230_4e15_81b5_76bed22ca7e9 -->|PACKAGED_BY| art_tests_integration_docker_compose_yml
+    mod_76157669_4507_4d87_bf7f_90bc67a9fb4a -->|DEPLOYED_BY| job__image_build_yml_build
+    mod_76157669_4507_4d87_bf7f_90bc67a9fb4a -->|DEPLOYED_BY| job_container_image_cache_proxy_cd_yml_build
+    mod_76157669_4507_4d87_bf7f_90bc67a9fb4a -->|DEPLOYED_BY| job_container_image_cd_yml_build
+    mod_76157669_4507_4d87_bf7f_90bc67a9fb4a -->|DEPLOYED_BY| job_container_image_controlplane_cd_yml_build
+    mod_76157669_4507_4d87_bf7f_90bc67a9fb4a -->|DEPLOYED_BY| job_container_image_worker_cd_yml_build
+    mod_76157669_4507_4d87_bf7f_90bc67a9fb4a -->|PACKAGED_BY| art_____inputs_dockerfile___
+    mod_76157669_4507_4d87_bf7f_90bc67a9fb4a -->|PACKAGED_BY| art_Dockerfile
+    mod_76157669_4507_4d87_bf7f_90bc67a9fb4a -->|PACKAGED_BY| art_Dockerfile_controlplane
+    mod_76157669_4507_4d87_bf7f_90bc67a9fb4a -->|PACKAGED_BY| art_Dockerfile_worker
+    mod_76157669_4507_4d87_bf7f_90bc67a9fb4a -->|PACKAGED_BY| art_docker_compose_yaml
+    mod_76157669_4507_4d87_bf7f_90bc67a9fb4a -->|PACKAGED_BY| art_scripts_client_compat_docker_compose_yml
+    mod_76157669_4507_4d87_bf7f_90bc67a9fb4a -->|PACKAGED_BY| art_tests_integration_docker_compose_yml
     mod_cmd_cache_proxy -->|PACKAGED_BY| art_cmd_cache_proxy_Dockerfile
     mod_controlplane_admin_ui -->|PACKAGED_BY| art_Dockerfile
     mod_controlplane_admin_ui -->|PACKAGED_BY| art_Dockerfile_controlplane
@@ -401,18 +401,18 @@ flowchart LR
 - `e2e-mw-dev.yml#e2e-teardown` (ci_job) --[DEPLOYS_TO]--> `azure` (environment)
 - `e2e-mw-dev.yml#e2e_lanes` (ci_job) --[DEPLOYS_TO]--> `azure` (environment)
 - `scenario-dev.yml#scenario` (ci_job) --[DEPLOYS_TO]--> `azure` (environment)
-- `4d2196e2-a230-4e15-81b5-76bed22ca7e9` (code_module) --[DEPLOYED_BY]--> `_image-build.yml#build` (ci_job)
-- `4d2196e2-a230-4e15-81b5-76bed22ca7e9` (code_module) --[DEPLOYED_BY]--> `container-image-cache-proxy-cd.yml#build` (ci_job)
-- `4d2196e2-a230-4e15-81b5-76bed22ca7e9` (code_module) --[DEPLOYED_BY]--> `container-image-cd.yml#build` (ci_job)
-- `4d2196e2-a230-4e15-81b5-76bed22ca7e9` (code_module) --[DEPLOYED_BY]--> `container-image-controlplane-cd.yml#build` (ci_job)
-- `4d2196e2-a230-4e15-81b5-76bed22ca7e9` (code_module) --[DEPLOYED_BY]--> `container-image-worker-cd.yml#build` (ci_job)
-- `4d2196e2-a230-4e15-81b5-76bed22ca7e9` (code_module) --[PACKAGED_BY]--> `${{ inputs.dockerfile }}` (container)
-- `4d2196e2-a230-4e15-81b5-76bed22ca7e9` (code_module) --[PACKAGED_BY]--> `Dockerfile` (container)
-- `4d2196e2-a230-4e15-81b5-76bed22ca7e9` (code_module) --[PACKAGED_BY]--> `Dockerfile.controlplane` (container)
-- `4d2196e2-a230-4e15-81b5-76bed22ca7e9` (code_module) --[PACKAGED_BY]--> `Dockerfile.worker` (container)
-- `4d2196e2-a230-4e15-81b5-76bed22ca7e9` (code_module) --[PACKAGED_BY]--> `docker-compose.yaml` (container)
-- `4d2196e2-a230-4e15-81b5-76bed22ca7e9` (code_module) --[PACKAGED_BY]--> `scripts/client-compat/docker-compose.yml` (container)
-- `4d2196e2-a230-4e15-81b5-76bed22ca7e9` (code_module) --[PACKAGED_BY]--> `tests/integration/docker-compose.yml` (container)
+- `76157669-4507-4d87-bf7f-90bc67a9fb4a` (code_module) --[DEPLOYED_BY]--> `_image-build.yml#build` (ci_job)
+- `76157669-4507-4d87-bf7f-90bc67a9fb4a` (code_module) --[DEPLOYED_BY]--> `container-image-cache-proxy-cd.yml#build` (ci_job)
+- `76157669-4507-4d87-bf7f-90bc67a9fb4a` (code_module) --[DEPLOYED_BY]--> `container-image-cd.yml#build` (ci_job)
+- `76157669-4507-4d87-bf7f-90bc67a9fb4a` (code_module) --[DEPLOYED_BY]--> `container-image-controlplane-cd.yml#build` (ci_job)
+- `76157669-4507-4d87-bf7f-90bc67a9fb4a` (code_module) --[DEPLOYED_BY]--> `container-image-worker-cd.yml#build` (ci_job)
+- `76157669-4507-4d87-bf7f-90bc67a9fb4a` (code_module) --[PACKAGED_BY]--> `${{ inputs.dockerfile }}` (container)
+- `76157669-4507-4d87-bf7f-90bc67a9fb4a` (code_module) --[PACKAGED_BY]--> `Dockerfile` (container)
+- `76157669-4507-4d87-bf7f-90bc67a9fb4a` (code_module) --[PACKAGED_BY]--> `Dockerfile.controlplane` (container)
+- `76157669-4507-4d87-bf7f-90bc67a9fb4a` (code_module) --[PACKAGED_BY]--> `Dockerfile.worker` (container)
+- `76157669-4507-4d87-bf7f-90bc67a9fb4a` (code_module) --[PACKAGED_BY]--> `docker-compose.yaml` (container)
+- `76157669-4507-4d87-bf7f-90bc67a9fb4a` (code_module) --[PACKAGED_BY]--> `scripts/client-compat/docker-compose.yml` (container)
+- `76157669-4507-4d87-bf7f-90bc67a9fb4a` (code_module) --[PACKAGED_BY]--> `tests/integration/docker-compose.yml` (container)
 - `cmd/cache-proxy` (code_module) --[PACKAGED_BY]--> `cmd/cache-proxy/Dockerfile` (container)
 - `controlplane/admin/ui` (code_module) --[PACKAGED_BY]--> `Dockerfile` (container)
 - `controlplane/admin/ui` (code_module) --[PACKAGED_BY]--> `Dockerfile.controlplane` (container)

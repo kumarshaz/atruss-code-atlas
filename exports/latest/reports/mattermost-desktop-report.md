@@ -6,34 +6,34 @@ description: Arc42 and Pipeline report for mattermost/desktop
 # Repository Architecture Analysis: mattermost/desktop
 
 ## Metadata
-- **SHA**: `0de0e5e663021c4ce96c3dff9dde7064e48771bd`
+- **SHA**: `5ee33b8698c53b033afb973a1c8b570edf63848d`
 - **Primary Ecosystem**: JavaScript/TypeScript
 
 ## Quality Metrics
 - **ast_engine**: tree-sitter
-- **avg_cognitive_complexity**: 3.37
-- **avg_cyclomatic_complexity**: 3.43
-- **component_count**: 230
+- **avg_cognitive_complexity**: 3.35
+- **avg_cyclomatic_complexity**: 3.42
+- **component_count**: 231
 - **dead_code_count**: 22
 - **dead_code_symbols**: 22 entry(ies)
 - **duplication_pct**: 86.46
 - **file_complexities**: 25 entry(ies)
-- **files_analyzed**: 553
+- **files_analyzed**: 558
 - **fitness_passed**: False
 - **fitness_violation_count**: 3
 - **framework**: React (Vite)
 - **import_edges**: 100 entry(ies)
-- **loc**: 92107
+- **loc**: 92664
 - **max_cognitive_complexity**: 108
 - **max_cyclomatic_complexity**: 107
-- **sloc**: 75600
-- **test_file_count**: 202
+- **sloc**: 76040
+- **test_file_count**: 207
 
 # Architecture: mattermost/desktop
 
 ## Context
 - **Repository**: `mattermost/desktop`
-- **SHA**: `0de0e5e663021c4ce96c3dff9dde7064e48771bd`
+- **SHA**: `5ee33b8698c53b033afb973a1c8b570edf63848d`
 - **Ecosystem**: JavaScript/TypeScript
 - **Framework**: React (Vite)
 
@@ -49,11 +49,11 @@ graph TD;
   classDef atlasTarget fill:#005227,stroke:#8bd99b,stroke-width:1.5px,color:#a7f6b6
   classDef atlasAlert fill:#93000a,stroke:#ffb4ab,stroke-width:1.5px,color:#ffdad6
   classDef atlasMore fill:#252a31,stroke:#8d9199,stroke-dasharray:4 4,color:#c3c6cf
-    repo_root(["mattermost/desktop (230 components)"]):::atlasRoot
-    subgraph sg_dir_0_src["src (223)"]
+    repo_root(["mattermost/desktop (231 components)"]):::atlasRoot
+    subgraph sg_dir_0_src["src (224)"]
       direction TB
-      dir_0_src["src (223)"]:::atlasCategory
-      sub_0_0_common["common (197)"]:::atlasWorkflow
+      dir_0_src["src (224)"]:::atlasCategory
+      sub_0_0_common["common (198)"]:::atlasWorkflow
       dir_0_src --> sub_0_0_common
       sub_0_1_renderer["renderer (25)"]:::atlasWorkflow
       dir_0_src --> sub_0_1_renderer
@@ -71,9 +71,9 @@ graph TD;
 
 ## Component Details
 
-Showing top 60 representative components out of 230 across 4 module group(s):
+Showing top 60 representative components out of 231 across 4 module group(s):
 
-- **Module `src`** (223 components — UI_COMPONENT: 222, SERVICE: 1)
+- **Module `src`** (224 components — UI_COMPONENT: 223, SERVICE: 1)
 - **Module `e2e`** (5 components — UI_COMPONENT: 4, MODULE: 1)
 - **Module `(root)`** (1 components — MODULE: 1)
 - **Module `api-types`** (1 components — MODULE: 1)
@@ -141,17 +141,17 @@ Showing top 60 representative components out of 230 across 4 module group(s):
 
 ## 6-Dimension Repository Scorecard
 
-- **Overall Grade**: `F` (36.26/100)
-- **Technical Debt Score**: 63.74
-- **Estimated Remediation Effort**: 585.23h
+- **Overall Grade**: `F` (36.18/100)
+- **Technical Debt Score**: 63.82
+- **Estimated Remediation Effort**: 609.25h
 
 | Dimension | Grade | Score | Weight | Details |
 | :--- | :---: | :---: | :---: | :--- |
-| Code Quality | `F` | 28.28 | 0.20 | avg_cc=3.43, max_cc=107, duplication=86.46%, dead_code=22 |
-| Dependency Health | `A` | 97.01 | 0.15 | dependencies=1792, outdated=0, vulnerable=107, has_lockfile=True |
-| Maintainability | `F` | 37.00 | 0.15 | avg_cognitive=3.37, max_cognitive=108, fitness_violations=3, oversized_files=8 |
-| Pipeline Health | `F` | 0.00 | 0.15 | workflows=25, operational_antipatterns=48, parallel_branches=True |
-| Security | `F` | 0.00 | 0.20 | vulnerabilities=425, secrets=4, pipeline_security_findings=47 |
+| Code Quality | `F` | 28.32 | 0.20 | avg_cc=3.42, max_cc=107, duplication=86.46%, dead_code=22 |
+| Dependency Health | `A` | 96.46 | 0.15 | dependencies=1793, outdated=0, vulnerable=127, has_lockfile=True |
+| Maintainability | `F` | 37.00 | 0.15 | avg_cognitive=3.35, max_cognitive=108, fitness_violations=3, oversized_files=8 |
+| Pipeline Health | `F` | 0.00 | 0.15 | workflows=26, operational_antipatterns=48, parallel_branches=True |
+| Security | `F` | 0.00 | 0.20 | vulnerabilities=445, secrets=6, pipeline_security_findings=47 |
 | Test Coverage | `C` | 70.00 | 0.15 | coverage=unavailable, ci_test_job=True, test_files_detected=True |
 
 ## Architecture Fitness & Workspace Boundaries
@@ -162,7 +162,7 @@ Showing top 60 representative components out of 230 across 4 module group(s):
 
 ## Supply Chain Dependencies, Vulnerabilities & Secrets
 
-- **Dependencies Parsed**: 1792 | **Vulnerabilities**: 425 | **Secrets**: 4
+- **Dependencies Parsed**: 1793 | **Vulnerabilities**: 445 | **Secrets**: 6
 
 ### Known Vulnerabilities (OSV)
 - **[MEDIUM] `GHSA-23c5-xmqv-rm74`** `minimatch` `3.1.2` (fixed: `none`, UNREACHABLE_DORMANT)
@@ -207,10 +207,12 @@ Showing top 60 representative components out of 230 across 4 module group(s):
 - **[MEDIUM] `GHSA-395f-4hp3-45gv`** `shell-quote` `1.8.1` (fixed: `none`, UNREACHABLE_DORMANT)
 
 ### Secret Findings (Redacted)
-- **[HIGH] `ATRUSS-SEC-005`** at `i18n/ja.json:200` (`"renderer.components.configureServer.error.basicAuthRequired": "このサー***REDACTED***",`)
-- **[HIGH] `ATRUSS-SEC-005`** at `i18n/ja.json:202` (`"renderer.components.configureServer.error.preAuthRequired": "このサー***REDACTED***",`)
-- **[HIGH] `ATRUSS-SEC-005`** at `i18n/zh-CN.json:204` (`"renderer.components.configureServer.error.basicAuthRequired": "此服务器***REDACTED***",`)
-- **[HIGH] `ATRUSS-SEC-005`** at `i18n/zh-CN.json:207` (`"renderer.components.configureServer.error.preAuthRequired": "此服务器***REDACTED***",`)
+- **[HIGH] `ATRUSS-SEC-005`** at `i18n/ja.json:170` (`"renderer.components.configureServer.error.basicAuthRequired": "このサー***REDACTED***",`)
+- **[HIGH] `ATRUSS-SEC-005`** at `i18n/ja.json:172` (`"renderer.components.configureServer.error.preAuthRequired": "このサー***REDACTED***",`)
+- **[HIGH] `ATRUSS-SEC-005`** at `i18n/zh-CN.json:170` (`"renderer.components.configureServer.error.basicAuthRequired": "此服务器***REDACTED***",`)
+- **[HIGH] `ATRUSS-SEC-005`** at `i18n/zh-CN.json:172` (`"renderer.components.configureServer.error.preAuthRequired": "此服务器***REDACTED***",`)
+- **[HIGH] `ATRUSS-SEC-005`** at `i18n/zh-TW.json:170` (`"renderer.components.configureServer.error.basicAuthRequired": "此伺服器***REDACTED***",`)
+- **[HIGH] `ATRUSS-SEC-005`** at `i18n/zh-TW.json:172` (`"renderer.components.configureServer.error.preAuthRequired": "此伺服器***REDACTED***",`)
 
 ### Inventory Sample
 - `@babel/preset-env` `7.24.0` (npm, `package-lock.json`)
@@ -229,6 +231,8 @@ Showing top 60 representative components out of 230 across 4 module group(s):
 - `@formatjs/cli` `6.7.4` (npm, `package.json`)
 - `@formatjs/icu-messageformat-parser` `2.7.6` (npm, `package-lock.json`)
 - `@formatjs/icu-messageformat-parser` `2.7.6` (npm, `package.json`)
+- `@formatjs/intl-localematcher` `0.5.4` (npm, `package-lock.json`)
+- `@formatjs/intl-localematcher` `0.5.4` (npm, `package.json`)
 - `@mattermost/compass-icons` `0.1.45` (npm, `package-lock.json`)
 - `@mattermost/compass-icons` `0.1.45` (npm, `package.json`)
 - `@mattermost/desktop-api` `*` (npm, `package.json`)
@@ -241,9 +245,7 @@ Showing top 60 representative components out of 230 across 4 module group(s):
 - `@types/auto-launch` `5.0.5` (npm, `package-lock.json`)
 - `@types/auto-launch` `5.0.5` (npm, `package.json`)
 - `@types/jest` `29.4.1` (npm, `package-lock.json`)
-- `@types/jest` `29.4.1` (npm, `package.json`)
-- `@types/react` `17.0.43` (npm, `package-lock.json`)
-- ... (+1762 more dependencies)
+- ... (+1763 more dependencies)
 
 ## Section 7: Code-to-Cloud Deployment Traceability
 
@@ -317,7 +319,7 @@ graph TD;
   classDef atlasTarget fill:#005227,stroke:#8bd99b,stroke-width:1.5px,color:#a7f6b6
   classDef atlasAlert fill:#93000a,stroke:#ffb4ab,stroke-width:1.5px,color:#ffdad6
   classDef atlasMore fill:#252a31,stroke:#8d9199,stroke-dasharray:4 4,color:#c3c6cf
-  pipeline_root(["mattermost/desktop (25 workflows)"]):::atlasRoot
+  pipeline_root(["mattermost/desktop (26 workflows)"]):::atlasRoot
   subgraph sg_grp_0_Scheduled___Manual["Scheduled & Manual (9 workflows · 45 jobs)"]
     direction TB
     subgraph sg_wf_4_Compatibility_Matrix_Testing["Compatibility Matrix Testing (11 jobs)"]
@@ -344,7 +346,7 @@ graph TD;
     end
     pipeline_root --> wf_7_Electron_Playwright_Tests
   end
-  subgraph sg_grp_1_CI___Verification["CI & Verification (7 workflows · 14 jobs)"]
+  subgraph sg_grp_1_CI___Verification["CI & Verification (8 workflows · 15 jobs)"]
     direction TB
     subgraph sg_wf_0_build_for_pr["build-for-pr (4 jobs)"]
       direction TB
@@ -371,24 +373,24 @@ graph TD;
   end
   subgraph sg_grp_2_Release___Deploy["Release & Deploy (4 workflows · 10 jobs)"]
     direction TB
-    subgraph sg_wf_20_release["release (7 jobs)"]
+    subgraph sg_wf_21_release["release (7 jobs)"]
       direction TB
-      wf_20_release(["Trigger: release"]):::atlasWorkflow
-      job_20_begin_notification["begin-notification"]:::atlasJob
-      job_20_build_linux["build-linux"]:::atlasJob
-      job_20_build_msi_installer["build-msi-installer"]:::atlasJob
-      wf_20_release --> job_20_begin_notification
-      job_20_begin_notification --> job_20_build_linux
-      job_20_begin_notification --> job_20_build_msi_installer
+      wf_21_release(["Trigger: release"]):::atlasWorkflow
+      job_21_begin_notification["begin-notification"]:::atlasJob
+      job_21_build_linux["build-linux"]:::atlasJob
+      job_21_build_msi_installer["build-msi-installer"]:::atlasJob
+      wf_21_release --> job_21_begin_notification
+      job_21_begin_notification --> job_21_build_linux
+      job_21_begin_notification --> job_21_build_msi_installer
     end
-    pipeline_root --> wf_20_release
-    subgraph sg_wf_21_Run_Release_Script["Run Release Script (1 jobs)"]
+    pipeline_root --> wf_21_release
+    subgraph sg_wf_22_Run_Release_Script["Run Release Script (1 jobs)"]
       direction TB
-      wf_21_Run_Release_Script(["Trigger: Run Release Script"]):::atlasWorkflow
-      job_21_run_release["run-release"]:::atlasJob
-      wf_21_Run_Release_Script --> job_21_run_release
+      wf_22_Run_Release_Script(["Trigger: Run Release Script"]):::atlasWorkflow
+      job_22_run_release["run-release"]:::atlasJob
+      wf_22_Run_Release_Script --> job_22_run_release
     end
-    pipeline_root --> wf_21_Run_Release_Script
+    pipeline_root --> wf_22_Run_Release_Script
   end
   subgraph sg_grp_3_Automation___Other["Automation & Other (3 workflows · 3 jobs)"]
     direction TB
@@ -401,9 +403,9 @@ graph TD;
     direction TB
     wf_3_CodeQL["CodeQL (1 jobs)"]:::atlasWorkflow
     pipeline_root --> wf_3_CodeQL
-    wf_22_Scorecards_supply_chain_security["Scorecards supply-chain security (1 jobs)"]:::atlasWorkflow
-    pipeline_root --> wf_22_Scorecards_supply_chain_security
+    wf_23_Scorecards_supply_chain_security["Scorecards supply-chain security (1 jobs)"]:::atlasWorkflow
+    pipeline_root --> wf_23_Scorecards_supply_chain_security
   end
-  wf_more["+15 more workflows"]:::atlasMore
+  wf_more["+16 more workflows"]:::atlasMore
   pipeline_root --> wf_more
 ```

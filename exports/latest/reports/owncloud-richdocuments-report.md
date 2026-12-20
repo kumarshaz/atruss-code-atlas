@@ -6,7 +6,7 @@ description: Arc42 and Pipeline report for owncloud/richdocuments
 # Repository Architecture Analysis: owncloud/richdocuments
 
 ## Metadata
-- **SHA**: `38783f576b3b9202fa7984ea95c1212813ef6584`
+- **SHA**: `adfe34624f7c4ef65f8a64e62d191ad9b641137b`
 - **Primary Ecosystem**: PHP
 
 ## Quality Metrics
@@ -33,7 +33,7 @@ description: Arc42 and Pipeline report for owncloud/richdocuments
 
 ## Context
 - **Repository**: `owncloud/richdocuments`
-- **SHA**: `38783f576b3b9202fa7984ea95c1212813ef6584`
+- **SHA**: `adfe34624f7c4ef65f8a64e62d191ad9b641137b`
 - **Ecosystem**: PHP
 - **Framework**: Symfony
 
@@ -133,22 +133,22 @@ graph TD;
 
 ## 6-Dimension Repository Scorecard
 
-- **Overall Grade**: `C` (72.23/100)
-- **Technical Debt Score**: 27.77
-- **Estimated Remediation Effort**: 29.94h
+- **Overall Grade**: `C` (72.19/100)
+- **Technical Debt Score**: 27.81
+- **Estimated Remediation Effort**: 33.95h
 
 | Dimension | Grade | Score | Weight | Details |
 | :--- | :---: | :---: | :---: | :--- |
 | Code Quality | `A` | 100.00 | 0.20 | avg_cc=0.00, max_cc=0, duplication=0.00%, dead_code=0 |
-| Dependency Health | `A` | 99.23 | 0.15 | dependencies=584, outdated=0, vulnerable=9, has_lockfile=True |
+| Dependency Health | `A` | 98.90 | 0.15 | dependencies=589, outdated=0, vulnerable=13, has_lockfile=True |
 | Maintainability | `A` | 100.00 | 0.15 | avg_cognitive=0.00, max_cognitive=0, fitness_violations=0, oversized_files=0 |
 | Pipeline Health | `C` | 79.00 | 0.15 | workflows=6, operational_antipatterns=3, parallel_branches=True |
-| Security | `F` | 0.00 | 0.20 | vulnerabilities=20, secrets=0, pipeline_security_findings=0 |
+| Security | `F` | 0.00 | 0.20 | vulnerabilities=24, secrets=0, pipeline_security_findings=0 |
 | Test Coverage | `C` | 70.00 | 0.15 | coverage=unavailable, ci_test_job=True, test_files_detected=True |
 
 ## Supply Chain Dependencies, Vulnerabilities & Secrets
 
-- **Dependencies Parsed**: 584 | **Vulnerabilities**: 20 | **Secrets**: 0
+- **Dependencies Parsed**: 589 | **Vulnerabilities**: 24 | **Secrets**: 0
 
 ### Known Vulnerabilities (OSV)
 - **[MEDIUM] `GHSA-27r3-jxmh-p828`** `body-parser` `1.20.8` (fixed: `none`, UNREACHABLE_DORMANT)
@@ -166,6 +166,10 @@ graph TD;
 - **[MEDIUM] `GHSA-g446-98w2-8p5w`** `guzzlehttp/guzzle` `7.12` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-h95v-h523-3mw8`** `guzzlehttp/guzzle` `7.12` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-hmqg-cxww-wqhq`** `squizlabs/php_codesniffer` `3.7` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-p4f5-76q4-ffq7`** `vite` `6.4.5` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-p4f5-76q4-ffq7`** `vite` `6.4.5` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-rfgr-cjwv-66j6`** `semver` `6.3.1` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-rfgr-cjwv-66j6`** `semver` `7.8.5` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-v5mv-p594-2x33`** `guzzlehttp/guzzle` `7.12` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-v775-f652-7rv6`** `engine.io` `6.6.10` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-vvj3-c3rp-c85p`** `phpunit/phpunit` `9.6` (fixed: `none`, UNREACHABLE_DORMANT)
@@ -200,10 +204,10 @@ graph TD;
 - `@ownclouders/web-pkg` `0.0.3` (npm, `pnpm-lock.yaml`)
 - `@types/node` `26.6.11` (npm, `package.json`)
 - `@types/node` `26.6.11` (npm, `pnpm-lock.yaml`)
-- `axios` `1.21.1` (npm, `package.json`)
-- `axios` `1.21.1` (npm, `pnpm-lock.yaml`)
+- `axios` `1.22.0` (npm, `package.json`)
+- `axios` `1.22.0` (npm, `pnpm-lock.yaml`)
 - `easygettext` `*` (npm, `package.json`)
-- ... (+554 more dependencies)
+- ... (+559 more dependencies)
 
 
 ## CI/CD Pipeline Topology

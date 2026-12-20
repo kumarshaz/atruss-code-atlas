@@ -137,7 +137,7 @@ flowchart LR
     classDef atlasJob fill:#171c22,stroke:#8d9199,stroke-width:1px,color:#dfe3eb
     classDef atlasTarget fill:#005227,stroke:#8bd99b,stroke-width:1.5px,color:#a7f6b6
     subgraph code_modules["Code Modules"]
-        mod_7b76a79c_fcfc_4a0c_b1f7_1dbbbbed75ed["7b76a79c-fcfc-4a0c-b1f7-1dbbbbed75ed"]:::atlasCategory
+        mod_47978c33_4c7e_480a_b370_5ed6df58eb23["47978c33-4c7e-480a-b370-5ed6df58eb23"]:::atlasCategory
     end
     subgraph ci_jobs["CI/CD Jobs"]
         job_deploy_yml_build["deploy.yml#build"]:::atlasJob
@@ -147,13 +147,13 @@ flowchart LR
         env_github_pages["github-pages"]:::atlasTarget
     end
     job_deploy_yml_deploy -->|DEPLOYS_TO| env_github_pages
-    mod_7b76a79c_fcfc_4a0c_b1f7_1dbbbbed75ed -->|BUILT_BY| job_deploy_yml_build
-    mod_7b76a79c_fcfc_4a0c_b1f7_1dbbbbed75ed -->|DEPLOYED_BY| job_deploy_yml_deploy
+    mod_47978c33_4c7e_480a_b370_5ed6df58eb23 -->|BUILT_BY| job_deploy_yml_build
+    mod_47978c33_4c7e_480a_b370_5ed6df58eb23 -->|DEPLOYED_BY| job_deploy_yml_deploy
 ```
 
 - `deploy.yml#deploy` (ci_job) --[DEPLOYS_TO]--> `github-pages` (environment)
-- `7b76a79c-fcfc-4a0c-b1f7-1dbbbbed75ed` (code_module) --[BUILT_BY]--> `deploy.yml#build` (ci_job)
-- `7b76a79c-fcfc-4a0c-b1f7-1dbbbbed75ed` (code_module) --[DEPLOYED_BY]--> `deploy.yml#deploy` (ci_job)
+- `47978c33-4c7e-480a-b370-5ed6df58eb23` (code_module) --[BUILT_BY]--> `deploy.yml#build` (ci_job)
+- `47978c33-4c7e-480a-b370-5ed6df58eb23` (code_module) --[DEPLOYED_BY]--> `deploy.yml#deploy` (ci_job)
 
 
 ## CI/CD Pipeline Topology

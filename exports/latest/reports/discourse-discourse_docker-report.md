@@ -6,7 +6,7 @@ description: Arc42 and Pipeline report for discourse/discourse_docker
 # Repository Architecture Analysis: discourse/discourse_docker
 
 ## Metadata
-- **SHA**: `aa8ac22956059f49780e7738bc9d4c31ed014fd2`
+- **SHA**: `5c4749e27c6ad64e848a115085ffa3810e9ca62e`
 - **Primary Ecosystem**: Ruby
 
 ## Quality Metrics
@@ -32,7 +32,7 @@ description: Arc42 and Pipeline report for discourse/discourse_docker
 
 ## Context
 - **Repository**: `discourse/discourse_docker`
-- **SHA**: `aa8ac22956059f49780e7738bc9d4c31ed014fd2`
+- **SHA**: `5c4749e27c6ad64e848a115085ffa3810e9ca62e`
 - **Ecosystem**: Ruby
 - **Framework**: Ruby
 

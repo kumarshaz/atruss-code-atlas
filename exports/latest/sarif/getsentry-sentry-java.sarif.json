@@ -921,8 +921,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 58,
-                  "endLine": 58
+                  "startLine": 69,
+                  "endLine": 69
                 }
               }
             }
@@ -1517,6 +1517,60 @@
                 "region": {
                   "startLine": 24,
                   "endLine": 25
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "MEDIUM",
+            "category": "pipeline",
+            "repository": "getsentry/sentry-java",
+            "remediation": "Enable built-in caching on setup-* actions (e.g., cache: 'pip' or 'npm') or add an explicit actions/cache step."
+          }
+        },
+        {
+          "ruleId": "ATRUSS-PIPE-013",
+          "level": "warning",
+          "message": {
+            "text": "Job 'check' runs actions/checkout without 'persist-credentials: false' and uploads build artifacts."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": ".github/workflows/integration-tests-nav3-r8.yml",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 76,
+                  "endLine": 76
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "MEDIUM",
+            "category": "pipeline",
+            "repository": "getsentry/sentry-java",
+            "remediation": "Set 'with: persist-credentials: false' on actions/checkout steps in jobs that upload artifacts."
+          }
+        },
+        {
+          "ruleId": "ATRUSS-PIPE-002",
+          "level": "warning",
+          "message": {
+            "text": "MEDIUM: Workflow installs dependencies without 'actions/cache' or setup action caching."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": ".github/workflows/integration-tests-nav3-r8.yml",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 95,
+                  "endLine": 95
                 }
               }
             }
@@ -2460,8 +2514,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 182,
-                  "endLine": 182
+                  "startLine": 183,
+                  "endLine": 183
                 }
               }
             }
@@ -6870,7 +6924,7 @@
           "ruleId": "ATRUSS-ARCH-005",
           "level": "warning",
           "message": {
-            "text": "Repository duplication_pct (90.96) exceeds policy threshold (15.0)."
+            "text": "Repository duplication_pct (90.49) exceeds policy threshold (15.0)."
           },
           "locations": [
             {
@@ -6896,7 +6950,7 @@
           "ruleId": "ATRUSS-ARCH-005",
           "level": "warning",
           "message": {
-            "text": "Repository max_cognitive_complexity (167.0) exceeds policy threshold (25.0)."
+            "text": "Repository max_cognitive_complexity (174.0) exceeds policy threshold (25.0)."
           },
           "locations": [
             {

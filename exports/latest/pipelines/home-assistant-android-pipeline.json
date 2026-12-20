@@ -1,8 +1,8 @@
 {
   "org": "home-assistant",
   "repository": "android",
-  "sha": "6f70bb0064e77ae7df98bb4d19ab8cac4d4c166c",
-  "analyzed_at": "2026-12-13T22:37:41Z",
+  "sha": "8dda2c56a60a077ce514d9def5ab44f72e4a2020",
+  "analyzed_at": "2026-12-20T13:14:02Z",
   "workflows": [
     {
       "id": "e2e-triage.lock.yml",
@@ -632,7 +632,7 @@
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/onPush.yml",
           "start_line": 24,
-          "end_line": 154,
+          "end_line": 170,
           "remediation": "Add a 'needs:' dependency on a test or verification job before executing deployment steps."
         },
         {
@@ -642,8 +642,8 @@
           "message": "CRITICAL: Job 'play_publish' performs deployment without upstream test gates ('needs:' block is empty).",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/onPush.yml",
-          "start_line": 156,
-          "end_line": 227,
+          "start_line": 172,
+          "end_line": 246,
           "remediation": "Add a 'needs:' dependency on a test or verification job before executing deployment steps."
         },
         {
@@ -719,8 +719,8 @@
           "message": "Job 'play_publish' step 2 uses unpinned action '$/.github/actions/setup-build-env'. Pin to a 40-character commit SHA.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/onPush.yml",
-          "start_line": 170,
-          "end_line": 170,
+          "start_line": 186,
+          "end_line": 186,
           "remediation": "Pin third-party actions to a full 40-character commit SHA (for example, uses: owner/action@<40-hex-sha> # v1.2.3)."
         },
         {
@@ -730,8 +730,8 @@
           "message": "Job 'play_publish' step 4 uses unpinned action '$/.github/actions/create-release-number'. Pin to a 40-character commit SHA.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/onPush.yml",
-          "start_line": 179,
-          "end_line": 179,
+          "start_line": 195,
+          "end_line": 195,
           "remediation": "Pin third-party actions to a full 40-character commit SHA (for example, uses: owner/action@<40-hex-sha> # v1.2.3)."
         },
         {
@@ -741,8 +741,8 @@
           "message": "Job 'play_publish' step 5 uses unpinned action '$/.github/actions/inflate-secrets'. Pin to a 40-character commit SHA.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/onPush.yml",
-          "start_line": 183,
-          "end_line": 183,
+          "start_line": 199,
+          "end_line": 199,
           "remediation": "Pin third-party actions to a full 40-character commit SHA (for example, uses: owner/action@<40-hex-sha> # v1.2.3)."
         },
         {
@@ -752,8 +752,8 @@
           "message": "Job 'play_publish' step 6 uses unpinned action '$/.github/actions/create-release-notes'. Pin to a 40-character commit SHA.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/onPush.yml",
-          "start_line": 190,
-          "end_line": 190,
+          "start_line": 206,
+          "end_line": 206,
           "remediation": "Pin third-party actions to a full 40-character commit SHA (for example, uses: owner/action@<40-hex-sha> # v1.2.3)."
         },
         {
@@ -763,8 +763,8 @@
           "message": "Job 'play_publish' step 7 uses unpinned action '$/.github/actions/download-translations'. Pin to a 40-character commit SHA.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/onPush.yml",
-          "start_line": 196,
-          "end_line": 196,
+          "start_line": 212,
+          "end_line": 212,
           "remediation": "Pin third-party actions to a full 40-character commit SHA (for example, uses: owner/action@<40-hex-sha> # v1.2.3)."
         },
         {
@@ -774,8 +774,8 @@
           "message": "Job 'play_publish' step 8 uses unpinned action '$/.github/actions/monitor-resources'. Pin to a 40-character commit SHA.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/onPush.yml",
-          "start_line": 203,
-          "end_line": 203,
+          "start_line": 219,
+          "end_line": 219,
           "remediation": "Pin third-party actions to a full 40-character commit SHA (for example, uses: owner/action@<40-hex-sha> # v1.2.3)."
         },
         {
@@ -786,7 +786,7 @@
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/onPush.yml",
           "start_line": 24,
-          "end_line": 154,
+          "end_line": 170,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         },
         {
@@ -796,8 +796,8 @@
           "message": "Job 'play_publish' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/onPush.yml",
-          "start_line": 156,
-          "end_line": 227,
+          "start_line": 172,
+          "end_line": 246,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         }
       ]
@@ -1416,11 +1416,22 @@
           "rule_id": "ATRUSS-PIPE-008",
           "type": "UNPINNED_ACTION",
           "severity": "HIGH",
+          "message": "Job 'unit_tests' step 3 uses unpinned action '$/.github/actions/monitor-resources'. Pin to a 40-character commit SHA.",
+          "entity_type": "PIPELINE",
+          "file_source": ".github/workflows/pr.yml",
+          "start_line": 365,
+          "end_line": 365,
+          "remediation": "Pin third-party actions to a full 40-character commit SHA (for example, uses: owner/action@<40-hex-sha> # v1.2.3)."
+        },
+        {
+          "rule_id": "ATRUSS-PIPE-008",
+          "type": "UNPINNED_ACTION",
+          "severity": "HIGH",
           "message": "Job 'unit_tests' step 4 uses unpinned action '$/.github/actions/upload-test-results'. Pin to a 40-character commit SHA.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/pr.yml",
-          "start_line": 371,
-          "end_line": 371,
+          "start_line": 373,
+          "end_line": 373,
           "remediation": "Pin third-party actions to a full 40-character commit SHA (for example, uses: owner/action@<40-hex-sha> # v1.2.3)."
         },
         {
@@ -1430,8 +1441,8 @@
           "message": "Job 'build_emulator_wtf_apks' step 2 uses unpinned action '$/.github/actions/setup-build-env'. Pin to a 40-character commit SHA.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/pr.yml",
-          "start_line": 386,
-          "end_line": 386,
+          "start_line": 388,
+          "end_line": 388,
           "remediation": "Pin third-party actions to a full 40-character commit SHA (for example, uses: owner/action@<40-hex-sha> # v1.2.3)."
         },
         {
@@ -1441,8 +1452,8 @@
           "message": "Job 'instrumentation_test' step 3 uses unpinned action '$/.github/actions/setup-build-env'. Pin to a 40-character commit SHA.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/pr.yml",
-          "start_line": 462,
-          "end_line": 462,
+          "start_line": 464,
+          "end_line": 464,
           "remediation": "Pin third-party actions to a full 40-character commit SHA (for example, uses: owner/action@<40-hex-sha> # v1.2.3)."
         },
         {
@@ -1452,8 +1463,8 @@
           "message": "Job 'instrumentation_test' step 6 uses unpinned action '$/.github/actions/upload-test-results'. Pin to a 40-character commit SHA.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/pr.yml",
-          "start_line": 493,
-          "end_line": 493,
+          "start_line": 495,
+          "end_line": 495,
           "remediation": "Pin third-party actions to a full 40-character commit SHA (for example, uses: owner/action@<40-hex-sha> # v1.2.3)."
         },
         {
@@ -1574,7 +1585,7 @@
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/pr.yml",
           "start_line": 347,
-          "end_line": 375,
+          "end_line": 377,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         },
         {
@@ -1584,8 +1595,8 @@
           "message": "Job 'build_emulator_wtf_apks' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/pr.yml",
-          "start_line": 377,
-          "end_line": 418,
+          "start_line": 379,
+          "end_line": 420,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         },
         {
@@ -1595,8 +1606,8 @@
           "message": "Job 'instrumentation_test' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/pr.yml",
-          "start_line": 419,
-          "end_line": 497,
+          "start_line": 421,
+          "end_line": 499,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         }
       ]

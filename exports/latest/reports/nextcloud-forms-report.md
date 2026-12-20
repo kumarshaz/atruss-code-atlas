@@ -6,34 +6,34 @@ description: Arc42 and Pipeline report for nextcloud/forms
 # Repository Architecture Analysis: nextcloud/forms
 
 ## Metadata
-- **SHA**: `74e8989c3d429281eb4ef0683f292ad4b6f9152a`
+- **SHA**: `b259c2d24e598e854481a8bb43f16847e74a1d0c`
 - **Primary Ecosystem**: PHP
 
 ## Quality Metrics
 - **ast_engine**: fallback
 - **avg_cognitive_complexity**: 0.0
 - **avg_cyclomatic_complexity**: 0.0
-- **component_count**: 159
+- **component_count**: 182
 - **dead_code_count**: 0
 - **dead_code_symbols**: 0 entry(ies)
 - **duplication_pct**: 0.0
 - **file_complexities**: 0 entry(ies)
-- **files_analyzed**: 159
+- **files_analyzed**: 182
 - **fitness_passed**: True
 - **fitness_violation_count**: 0
 - **framework**: PHP Composer
 - **import_edges**: 0 entry(ies)
-- **loc**: 38437
+- **loc**: 44291
 - **max_cognitive_complexity**: 0
 - **max_cyclomatic_complexity**: 0
-- **sloc**: 28161
-- **test_file_count**: 82
+- **sloc**: 32593
+- **test_file_count**: 95
 
 # Architecture: nextcloud/forms
 
 ## Context
 - **Repository**: `nextcloud/forms`
-- **SHA**: `74e8989c3d429281eb4ef0683f292ad4b6f9152a`
+- **SHA**: `b259c2d24e598e854481a8bb43f16847e74a1d0c`
 - **Ecosystem**: PHP
 - **Framework**: PHP Composer
 
@@ -49,26 +49,26 @@ graph TD;
   classDef atlasTarget fill:#005227,stroke:#8bd99b,stroke-width:1.5px,color:#a7f6b6
   classDef atlasAlert fill:#93000a,stroke:#ffb4ab,stroke-width:1.5px,color:#ffdad6
   classDef atlasMore fill:#252a31,stroke:#8d9199,stroke-dasharray:4 4,color:#c3c6cf
-    repo_root(["nextcloud/forms (159 components)"]):::atlasRoot
-    subgraph sg_dir_0_lib["lib (103)"]
+    repo_root(["nextcloud/forms (182 components)"]):::atlasRoot
+    subgraph sg_dir_0_lib["lib (115)"]
       direction TB
-      dir_0_lib["lib (103)"]:::atlasCategory
-      sub_0_0_Migration["Migration (41)"]:::atlasWorkflow
+      dir_0_lib["lib (115)"]:::atlasCategory
+      sub_0_0_Migration["Migration (44)"]:::atlasWorkflow
       dir_0_lib --> sub_0_0_Migration
-      sub_0_1_Db["Db (14)"]:::atlasWorkflow
+      sub_0_1_Db["Db (19)"]:::atlasWorkflow
       dir_0_lib --> sub_0_1_Db
       sub_0_2_Activity["Activity (8)"]:::atlasWorkflow
       dir_0_lib --> sub_0_2_Activity
-      sub_0_more["+15 more submodules (40)"]:::atlasMore
+      sub_0_more["+16 more submodules (44)"]:::atlasMore
       dir_0_lib --> sub_0_more
     end
     repo_root --> dir_0_lib
-    subgraph sg_dir_1_tests["tests (51)"]
+    subgraph sg_dir_1_tests["tests (62)"]
       direction TB
-      dir_1_tests["tests (51)"]:::atlasCategory
-      sub_1_0_Unit["Unit (39)"]:::atlasWorkflow
+      dir_1_tests["tests (62)"]:::atlasCategory
+      sub_1_0_Unit["Unit (48)"]:::atlasWorkflow
       dir_1_tests --> sub_1_0_Unit
-      sub_1_1_Integration["Integration (8)"]:::atlasWorkflow
+      sub_1_1_Integration["Integration (10)"]:::atlasWorkflow
       dir_1_tests --> sub_1_1_Integration
       sub_1_2_stubs["stubs (3)"]:::atlasWorkflow
       dir_1_tests --> sub_1_2_stubs
@@ -84,10 +84,10 @@ graph TD;
 
 ## Component Details
 
-Showing top 60 representative components out of 159 across 4 module group(s):
+Showing top 60 representative components out of 182 across 4 module group(s):
 
-- **Module `lib`** (103 components — module: 103)
-- **Module `tests`** (51 components — module: 51)
+- **Module `lib`** (115 components — module: 115)
+- **Module `tests`** (62 components — module: 62)
 - **Module `(root)`** (3 components — module: 3)
 - **Module `templates`** (2 components — module: 2)
 
@@ -112,9 +112,12 @@ Showing top 60 representative components out of 159 across 4 module group(s):
 - **Capabilities** (`lib/Capabilities.php`): module
 - **CirclesService** (`lib/Service/CirclesService.php`): module
 - **CirclesServiceTest** (`tests/Unit/Service/CirclesServiceTest.php`): module
+- **CleanUpFormAccessJob** (`lib/BackgroundJob/CleanUpFormAccessJob.php`): module
+- **CleanUpFormAccessJobTest** (`tests/Unit/BackgroundJob/CleanUpFormAccessJobTest.php`): module
 - **CleanupUploadedFilesJob** (`lib/BackgroundJob/CleanupUploadedFilesJob.php`): module
 - **CleanupUploadedFilesJobTest** (`tests/Unit/BackgroundJob/CleanupUploadedFilesJobTest.php`): module
 - **CommentsEntityListener** (`lib/Listener/CommentsEntityListener.php`): module
+- **CommentsEntityListenerTest** (`tests/Unit/Listener/CommentsEntityListenerTest.php`): module
 - **ConfigController** (`lib/Controller/ConfigController.php`): module
 - **ConfigControllerTest** (`tests/Unit/Controller/ConfigControllerTest.php`): module
 - **ConfigService** (`lib/Service/ConfigService.php`): module
@@ -122,13 +125,18 @@ Showing top 60 representative components out of 159 across 4 module group(s):
 - **ConfirmationEmailService** (`lib/Service/ConfirmationEmailService.php`): module
 - **ConfirmationEmailServiceTest** (`tests/Unit/Service/ConfirmationEmailServiceTest.php`): module
 - **Constants** (`lib/Constants.php`): module
+- **DeleteForm** (`lib/Command/DeleteForm.php`): module
+- **DeleteFormTest** (`tests/Unit/Command/DeleteFormTest.php`): module
 - **DeleteQuestionFoldersJob** (`lib/BackgroundJob/DeleteQuestionFoldersJob.php`): module
 - **DeleteQuestionFoldersJobTest** (`tests/Integration/BackgroundJob/DeleteQuestionFoldersJobTest.php`): module
+- **FavoriteMapper** (`lib/Db/FavoriteMapper.php`): module
+- **FavoriteMapperTest** (`tests/Integration/DB/FavoriteMapperTest.php`): module
 - **FilePathHelper** (`lib/Helper/FilePathHelper.php`): module
 - **FilePathHelperTest** (`tests/Unit/Helper/FilePathHelperTest.php`): module
 - **Filter** (`lib/Activity/Filter.php`): module
 - **FilterTest** (`tests/Unit/Activity/FilterTest.php`): module
 - **Form** (`lib/Db/Form.php`): module
+- **FormLabelMapper** (`lib/Db/FormLabelMapper.php`): module
 - **FormMapper** (`lib/Db/FormMapper.php`): module
 - **FormMapperTest** (`tests/Unit/Db/FormMapperTest.php`): module
 - **FormSubmittedEvent** (`lib/Events/FormSubmittedEvent.php`): module
@@ -143,33 +151,25 @@ Showing top 60 representative components out of 159 across 4 module group(s):
 - **GroupDeletedListenerTest** (`tests/Unit/Listener/GroupDeletedListenerTest.php`): module
 - **IntegrationBase** (`tests/Integration/IntegrationBase.php`): module
 - **JumpHelper** (`lib/Helper/JumpHelper.php`): module
-- **JumpHelperTest** (`tests/Unit/Helper/JumpHelperTest.php`): module
-- **MediaService** (`lib/Service/MediaService.php`): module
-- **MediaServiceTest** (`tests/Unit/Service/MediaServiceTest.php`): module
-- **MockedMapperException** (`tests/Unit/MockedMapperException.php`): module
-- **NewShare** (`lib/Activity/Settings/NewShare.php`): module
-- **NewShareTest** (`tests/Unit/Activity/Settings/NewShareTest.php`): module
-- **NewSharedSubmission** (`lib/Activity/Settings/NewSharedSubmission.php`): module
-- **NewSharedSubmissionTest** (`tests/Unit/Activity/Settings/NewSharedSubmissionTest.php`): module
 
 ## 6-Dimension Repository Scorecard
 
-- **Overall Grade**: `D` (60.45/100)
-- **Technical Debt Score**: 39.55
-- **Estimated Remediation Effort**: 96.39h
+- **Overall Grade**: `D` (60.43/100)
+- **Technical Debt Score**: 39.57
+- **Estimated Remediation Effort**: 98.39h
 
 | Dimension | Grade | Score | Weight | Details |
 | :--- | :---: | :---: | :---: | :--- |
 | Code Quality | `A` | 100.00 | 0.20 | avg_cc=0.00, max_cc=0, duplication=0.00%, dead_code=0 |
-| Dependency Health | `A` | 99.70 | 0.15 | dependencies=1015, outdated=0, vulnerable=6, has_lockfile=True |
+| Dependency Health | `A` | 99.56 | 0.15 | dependencies=1015, outdated=0, vulnerable=9, has_lockfile=True |
 | Maintainability | `A` | 100.00 | 0.15 | avg_cognitive=0.00, max_cognitive=0, fitness_violations=0, oversized_files=0 |
 | Pipeline Health | `F` | 0.00 | 0.15 | workflows=24, operational_antipatterns=53, parallel_branches=True |
-| Security | `F` | 0.00 | 0.20 | vulnerabilities=20, secrets=7, pipeline_security_findings=10 |
+| Security | `F` | 0.00 | 0.20 | vulnerabilities=22, secrets=7, pipeline_security_findings=10 |
 | Test Coverage | `C` | 70.00 | 0.15 | coverage=unavailable, ci_test_job=True, test_files_detected=True |
 
 ## Supply Chain Dependencies, Vulnerabilities & Secrets
 
-- **Dependencies Parsed**: 1015 | **Vulnerabilities**: 20 | **Secrets**: 7
+- **Dependencies Parsed**: 1015 | **Vulnerabilities**: 22 | **Secrets**: 7
 
 ### Known Vulnerabilities (OSV)
 - **[MEDIUM] `GHSA-2mrg-gjxq-2gvr`** `phpoffice/phpspreadsheet` `5.0` (fixed: `none`, UNREACHABLE_DORMANT)
@@ -188,26 +188,28 @@ Showing top 60 representative components out of 159 across 4 module group(s):
 - **[MEDIUM] `GHSA-hrmw-qprp-wgmc`** `phpoffice/phpspreadsheet` `5.0` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-j2w7-387v-m2rq`** `phpoffice/phpspreadsheet` `5.0` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-q4q6-r8wh-5cgh`** `phpoffice/phpspreadsheet` `5.0` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-rfgr-cjwv-66j6`** `semver` `7.7.4` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-rfgr-cjwv-66j6`** `semver` `7.7.4` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-rx7m-68vc-ppxh`** `phpoffice/phpspreadsheet` `5.0` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-rxj4-h86g-25gc`** `phpoffice/phpspreadsheet` `5.0` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-vvj3-c3rp-c85p`** `phpunit/phpunit` `10.5` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-xh5m-36r6-47m3`** `phpoffice/phpspreadsheet` `5.0` (fixed: `none`, UNREACHABLE_DORMANT)
 
 ### Secret Findings (Redacted)
-- **[HIGH] `ATRUSS-SEC-005`** at `docs/API_v3.md:731` (`"token": "abcd***REDACTED***"`)
-- **[HIGH] `ATRUSS-SEC-005`** at `l10n/zh_CN.js:358` (`"Set the public share link token to something easy to remember or generate a new token." : "将公开共***REDACTED***",`)
-- **[HIGH] `ATRUSS-SEC-005`** at `l10n/zh_CN.json:356` (`"Set the public share link token to something easy to remember or generate a new token." : "将公开共***REDACTED***",`)
-- **[HIGH] `ATRUSS-SEC-005`** at `l10n/zh_HK.js:358` (`"Set the public share link token to something easy to remember or generate a new token." : "將公開分***REDACTED***",`)
-- **[HIGH] `ATRUSS-SEC-005`** at `l10n/zh_HK.json:356` (`"Set the public share link token to something easy to remember or generate a new token." : "將公開分***REDACTED***",`)
-- **[HIGH] `ATRUSS-SEC-005`** at `l10n/zh_TW.js:358` (`"Set the public share link token to something easy to remember or generate a new token." : "將公開分***REDACTED***",`)
-- **[HIGH] `ATRUSS-SEC-005`** at `l10n/zh_TW.json:356` (`"Set the public share link token to something easy to remember or generate a new token." : "將公開分***REDACTED***",`)
+- **[HIGH] `ATRUSS-SEC-005`** at `docs/API_v3.md:909` (`"token": "abcd***REDACTED***"`)
+- **[HIGH] `ATRUSS-SEC-005`** at `l10n/zh_CN.js:390` (`"Set the public share link token to something easy to remember or generate a new token." : "将公开共***REDACTED***",`)
+- **[HIGH] `ATRUSS-SEC-005`** at `l10n/zh_CN.json:388` (`"Set the public share link token to something easy to remember or generate a new token." : "将公开共***REDACTED***",`)
+- **[HIGH] `ATRUSS-SEC-005`** at `l10n/zh_HK.js:397` (`"Set the public share link token to something easy to remember or generate a new token." : "將公開分***REDACTED***",`)
+- **[HIGH] `ATRUSS-SEC-005`** at `l10n/zh_HK.json:395` (`"Set the public share link token to something easy to remember or generate a new token." : "將公開分***REDACTED***",`)
+- **[HIGH] `ATRUSS-SEC-005`** at `l10n/zh_TW.js:390` (`"Set the public share link token to something easy to remember or generate a new token." : "將公開分***REDACTED***",`)
+- **[HIGH] `ATRUSS-SEC-005`** at `l10n/zh_TW.json:388` (`"Set the public share link token to something easy to remember or generate a new token." : "將公開分***REDACTED***",`)
 
 ### Inventory Sample
 - `maennchen/zipstream-php` `2.4` (composer, `composer.json`)
 - `nextcloud/coding-standard` `1.3` (composer, `vendor-bin/cs-fixer/composer.json`)
 - `phpoffice/phpspreadsheet` `5.0` (composer, `composer.json`)
-- `@material-symbols/svg-400` `0.50.0` (npm, `package-lock.json`)
-- `@material-symbols/svg-400` `0.50.0` (npm, `package.json`)
+- `@material-symbols/svg-400` `0.51.0` (npm, `package-lock.json`)
+- `@material-symbols/svg-400` `0.51.0` (npm, `package.json`)
 - `@nextcloud/auth` `2.6.0` (npm, `package-lock.json`)
 - `@nextcloud/auth` `2.6.0` (npm, `package.json`)
 - `@nextcloud/axios` `2.6.0` (npm, `package-lock.json`)
@@ -216,18 +218,18 @@ Showing top 60 representative components out of 159 across 4 module group(s):
 - `@nextcloud/browserslist-config` `3.1.2` (npm, `package.json`)
 - `@nextcloud/dialogs` `8.0.0` (npm, `package-lock.json`)
 - `@nextcloud/dialogs` `8.0.0` (npm, `package.json`)
-- `@nextcloud/e2e-test-server` `0.6.1` (npm, `package-lock.json`)
-- `@nextcloud/e2e-test-server` `0.6.1` (npm, `package.json`)
+- `@nextcloud/e2e-test-server` `0.7.0` (npm, `package-lock.json`)
+- `@nextcloud/e2e-test-server` `0.7.0` (npm, `package.json`)
 - `@nextcloud/eslint-config` `9.1.0` (npm, `package-lock.json`)
 - `@nextcloud/eslint-config` `9.1.0` (npm, `package.json`)
 - `@nextcloud/event-bus` `3.3.3` (npm, `package-lock.json`)
 - `@nextcloud/event-bus` `3.3.3` (npm, `package.json`)
-- `@nextcloud/files` `4.2.0` (npm, `package-lock.json`)
-- `@nextcloud/files` `4.2.0` (npm, `package.json`)
+- `@nextcloud/files` `4.2.1` (npm, `package-lock.json`)
+- `@nextcloud/files` `4.2.1` (npm, `package.json`)
 - `@nextcloud/initial-state` `3.0.0` (npm, `package-lock.json`)
 - `@nextcloud/initial-state` `3.0.0` (npm, `package.json`)
-- `@nextcloud/l10n` `3.4.1` (npm, `package-lock.json`)
-- `@nextcloud/l10n` `3.4.1` (npm, `package.json`)
+- `@nextcloud/l10n` `3.5.0` (npm, `package-lock.json`)
+- `@nextcloud/l10n` `3.5.0` (npm, `package.json`)
 - `@nextcloud/logger` `3.0.3` (npm, `package-lock.json`)
 - `@nextcloud/logger` `3.0.3` (npm, `package.json`)
 - `@nextcloud/moment` `1.3.5` (npm, `package-lock.json`)

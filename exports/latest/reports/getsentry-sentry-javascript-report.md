@@ -6,34 +6,34 @@ description: Arc42 and Pipeline report for getsentry/sentry-javascript
 # Repository Architecture Analysis: getsentry/sentry-javascript
 
 ## Metadata
-- **SHA**: `cdd91dbc3f5b033b1f7b0e3872241375852bd7ed`
+- **SHA**: `c1af3050631e281728b4aadec5501c6d8579be69`
 - **Primary Ecosystem**: JavaScript/TypeScript
 
 ## Quality Metrics
 - **ast_engine**: tree-sitter
 - **avg_cognitive_complexity**: 0.84
 - **avg_cyclomatic_complexity**: 1.67
-- **component_count**: 1397
+- **component_count**: 1406
 - **dead_code_count**: 64
 - **dead_code_symbols**: 50 entry(ies)
-- **duplication_pct**: 92.7
+- **duplication_pct**: 92.67
 - **file_complexities**: 25 entry(ies)
-- **files_analyzed**: 9901
+- **files_analyzed**: 9997
 - **fitness_passed**: False
 - **fitness_violation_count**: 12
 - **framework**: Next.js
 - **import_edges**: 100 entry(ies)
-- **loc**: 815042
+- **loc**: 821234
 - **max_cognitive_complexity**: 77
 - **max_cyclomatic_complexity**: 38
-- **sloc**: 618650
-- **test_file_count**: 2457
+- **sloc**: 623761
+- **test_file_count**: 2491
 
 # Architecture: getsentry/sentry-javascript
 
 ## Context
 - **Repository**: `getsentry/sentry-javascript`
-- **SHA**: `cdd91dbc3f5b033b1f7b0e3872241375852bd7ed`
+- **SHA**: `c1af3050631e281728b4aadec5501c6d8579be69`
 - **Ecosystem**: JavaScript/TypeScript
 - **Framework**: Next.js
 
@@ -49,11 +49,11 @@ graph TD;
   classDef atlasTarget fill:#005227,stroke:#8bd99b,stroke-width:1.5px,color:#a7f6b6
   classDef atlasAlert fill:#93000a,stroke:#ffb4ab,stroke-width:1.5px,color:#ffdad6
   classDef atlasMore fill:#252a31,stroke:#8d9199,stroke-dasharray:4 4,color:#c3c6cf
-    repo_root(["getsentry/sentry-javascript (1397 components)"]):::atlasRoot
-    subgraph sg_dir_0_dev_packages["dev-packages (1212)"]
+    repo_root(["getsentry/sentry-javascript (1406 components)"]):::atlasRoot
+    subgraph sg_dir_0_dev_packages["dev-packages (1218)"]
       direction TB
-      dir_0_dev_packages["dev-packages (1212)"]:::atlasCategory
-      sub_0_0_e2e_tests["e2e-tests (847)"]:::atlasWorkflow
+      dir_0_dev_packages["dev-packages (1218)"]:::atlasCategory
+      sub_0_0_e2e_tests["e2e-tests (853)"]:::atlasWorkflow
       dir_0_dev_packages --> sub_0_0_e2e_tests
       sub_0_1_node_integration_tests["node-integration-tests (312)"]:::atlasWorkflow
       dir_0_dev_packages --> sub_0_1_node_integration_tests
@@ -63,16 +63,16 @@ graph TD;
       dir_0_dev_packages --> sub_0_more
     end
     repo_root --> dir_0_dev_packages
-    subgraph sg_dir_1_packages["packages (184)"]
+    subgraph sg_dir_1_packages["packages (187)"]
       direction TB
-      dir_1_packages["packages (184)"]:::atlasCategory
-      sub_1_0_bundler_plugins["bundler-plugins (40)"]:::atlasWorkflow
+      dir_1_packages["packages (187)"]:::atlasCategory
+      sub_1_0_bundler_plugins["bundler-plugins (41)"]:::atlasWorkflow
       dir_1_packages --> sub_1_0_bundler_plugins
       sub_1_1_hono["hono (22)"]:::atlasWorkflow
       dir_1_packages --> sub_1_1_hono
       sub_1_2_server_utils["server-utils (12)"]:::atlasWorkflow
       dir_1_packages --> sub_1_2_server_utils
-      sub_1_more["+47 more submodules (110)"]:::atlasMore
+      sub_1_more["+47 more submodules (112)"]:::atlasMore
       dir_1_packages --> sub_1_more
     end
     repo_root --> dir_1_packages
@@ -80,11 +80,11 @@ graph TD;
     repo_root --> dir_2__root_
     sub_1_0_bundler_plugins -.->|"104 deps"| sub_0_0_e2e_tests
     sub_0_0_e2e_tests -.->|"47 deps"| sub_0_1_node_integration_tests
-    sub_1_more -.->|"45 deps"| sub_0_0_e2e_tests
-    sub_1_more -.->|"41 deps"| sub_0_1_node_integration_tests
+    sub_1_more -.->|"47 deps"| sub_0_0_e2e_tests
+    sub_1_more -.->|"42 deps"| sub_0_1_node_integration_tests
     sub_0_0_e2e_tests -.->|"39 deps"| sub_1_more
     sub_1_2_server_utils -.->|"24 deps"| sub_0_0_e2e_tests
-    sub_1_0_bundler_plugins -.->|"18 deps"| sub_0_1_node_integration_tests
+    sub_1_0_bundler_plugins -.->|"19 deps"| sub_0_1_node_integration_tests
     sub_1_2_server_utils -.->|"18 deps"| sub_1_more
     sub_1_more -.->|"10 deps"| sub_1_0_bundler_plugins
     sub_1_2_server_utils -.->|"9 deps"| sub_0_1_node_integration_tests
@@ -94,10 +94,10 @@ graph TD;
 
 ## Component Details
 
-Showing top 60 representative components out of 1397 across 3 module group(s):
+Showing top 60 representative components out of 1406 across 3 module group(s):
 
-- **Module `dev-packages`** (1212 components — API_ROUTE: 558, UI_COMPONENT: 412, MODULE: 214)
-- **Module `packages`** (184 components — UI_COMPONENT: 66, MODULE: 57, SERVICE: 32)
+- **Module `dev-packages`** (1218 components — API_ROUTE: 559, UI_COMPONENT: 415, MODULE: 216)
+- **Module `packages`** (187 components — UI_COMPONENT: 67, MODULE: 57, SERVICE: 33)
 - **Module `(root)`** (1 components — MODULE: 1)
 
 - **GET_api_sessions_:id** (`packages/nuxt/test/server/tracingChannels.test.ts`): API_ROUTE (deps: GET_api_anchor, GET_api_error, GET_assets_*path, GET_bounce, GET_check, GET_done (+19 more))
@@ -163,17 +163,17 @@ Showing top 60 representative components out of 1397 across 3 module group(s):
 
 ## 6-Dimension Repository Scorecard
 
-- **Overall Grade**: `F` (27.40/100)
-- **Technical Debt Score**: 72.60
-- **Estimated Remediation Effort**: 2212.19h
+- **Overall Grade**: `F` (27.38/100)
+- **Technical Debt Score**: 72.62
+- **Estimated Remediation Effort**: 2258.19h
 
 | Dimension | Grade | Score | Weight | Details |
 | :--- | :---: | :---: | :---: | :--- |
-| Code Quality | `F` | 30.00 | 0.20 | avg_cc=1.67, max_cc=38, duplication=92.70%, dead_code=64 |
-| Dependency Health | `C` | 72.64 | 0.15 | dependencies=2954, outdated=0, vulnerable=730, has_lockfile=False |
+| Code Quality | `F` | 30.00 | 0.20 | avg_cc=1.67, max_cc=38, duplication=92.67%, dead_code=64 |
+| Dependency Health | `C` | 72.56 | 0.15 | dependencies=2975, outdated=0, vulnerable=740, has_lockfile=False |
 | Maintainability | `F` | 0.00 | 0.15 | avg_cognitive=0.84, max_cognitive=77, fitness_violations=12, oversized_files=2 |
 | Pipeline Health | `F` | 0.00 | 0.15 | workflows=26, operational_antipatterns=33, parallel_branches=True |
-| Security | `F` | 0.00 | 0.20 | vulnerabilities=1994, secrets=0, pipeline_security_findings=73 |
+| Security | `F` | 0.00 | 0.20 | vulnerabilities=2040, secrets=0, pipeline_security_findings=73 |
 | Test Coverage | `C` | 70.00 | 0.15 | coverage=unavailable, ci_test_job=True, test_files_detected=True |
 
 ## Architecture Fitness & Workspace Boundaries
@@ -187,7 +187,7 @@ Showing top 60 representative components out of 1397 across 3 module group(s):
 - **[HIGH] `ATRUSS-ARCH-004` (CIRCULAR_DEPENDENCY)**: Circular dependency detected between architectural components. (Route -> WithMiddlewarePage -> Route)
 - **[HIGH] `ATRUSS-ARCH-004` (CIRCULAR_DEPENDENCY)**: Circular dependency detected between architectural components. (ServerLoaderErrorPage -> ServerLoaderPage -> ServerLoaderErrorPage)
 - **[HIGH] `ATRUSS-ARCH-004` (CIRCULAR_DEPENDENCY)**: Circular dependency detected between architectural components. (ServerRuntimeClient -> TestClient -> ServerRuntimeClient)
-- **[MEDIUM] `ATRUSS-ARCH-005` (COMPLEXITY_THRESHOLD)**: Repository duplication_pct (92.7) exceeds policy threshold (15.0).
+- **[MEDIUM] `ATRUSS-ARCH-005` (COMPLEXITY_THRESHOLD)**: Repository duplication_pct (92.67) exceeds policy threshold (15.0).
 - **[MEDIUM] `ATRUSS-ARCH-005` (COMPLEXITY_THRESHOLD)**: Repository max_cognitive_complexity (77.0) exceeds policy threshold (25.0).
 - **[MEDIUM] `ATRUSS-ARCH-005` (COMPLEXITY_THRESHOLD)**: Repository max_cyclomatic_complexity (38.0) exceeds policy threshold (20.0).
 
@@ -235,7 +235,7 @@ Showing top 60 representative components out of 1397 across 3 module group(s):
 
 ## Supply Chain Dependencies, Vulnerabilities & Secrets
 
-- **Dependencies Parsed**: 2954 | **Vulnerabilities**: 1994 | **Secrets**: 0
+- **Dependencies Parsed**: 2975 | **Vulnerabilities**: 2040 | **Secrets**: 0
 
 ### Known Vulnerabilities (OSV)
 - **[MEDIUM] `GHSA-22jm-h49p-29qw`** `@modelcontextprotocol/sdk` `1.26.0` (fixed: `none`, REACHABLE_FROM_RUNTIME)
@@ -272,12 +272,12 @@ Showing top 60 representative components out of 1397 across 3 module group(s):
 - **[MEDIUM] `GHSA-2j2x-hqr9-3h42`** `react-router` `7.13.0` (fixed: `none`, REACHABLE_FROM_RUNTIME)
 - **[MEDIUM] `GHSA-2j2x-hqr9-3h42`** `react-router` `7.13.0` (fixed: `none`, REACHABLE_FROM_RUNTIME)
 - **[MEDIUM] `GHSA-2j2x-hqr9-3h42`** `react-router` `7.13.0` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-2mw9-3rwf-qwcg`** `tedious` `19.2.1` (fixed: `none`, REACHABLE_FROM_RUNTIME)
 - **[MEDIUM] `GHSA-2pvr-wf23-7pc7`** `astro` `4.16.19` (fixed: `none`, REACHABLE_FROM_RUNTIME)
 - **[MEDIUM] `GHSA-2pvr-wf23-7pc7`** `astro` `5.17.1` (fixed: `none`, REACHABLE_FROM_RUNTIME)
 - **[MEDIUM] `GHSA-2pvr-wf23-7pc7`** `astro` `5.17.1` (fixed: `none`, REACHABLE_FROM_RUNTIME)
 - **[MEDIUM] `GHSA-2pvr-wf23-7pc7`** `astro` `5.0.3` (fixed: `none`, REACHABLE_FROM_RUNTIME)
 - **[MEDIUM] `GHSA-2pvr-wf23-7pc7`** `astro` `6.2.0` (fixed: `none`, REACHABLE_FROM_RUNTIME)
-- **[MEDIUM] `GHSA-2pvr-wf23-7pc7`** `astro` `4.16.19` (fixed: `none`, REACHABLE_FROM_RUNTIME)
 
 ### Inventory Sample
 - `@actions/artifact` `6.2.1` (npm, `dev-packages/size-limit-gh-action/package.json`)
@@ -310,7 +310,7 @@ Showing top 60 representative components out of 1397 across 3 module group(s):
 - `@angular/common` `17.1.0` (npm, `dev-packages/e2e-tests/test-applications/angular-17/package.json`)
 - `@angular/common` `18.0.0` (npm, `dev-packages/e2e-tests/test-applications/angular-18/package.json`)
 - `@angular/common` `19.0.0` (npm, `dev-packages/e2e-tests/test-applications/angular-19/package.json`)
-- ... (+2924 more dependencies)
+- ... (+2945 more dependencies)
 
 ## Section 7: Code-to-Cloud Deployment Traceability
 
@@ -382,6 +382,7 @@ flowchart LR
         mod_dev_packages_node_integration_tests_suites_tracing_redis_cache["dev-packages/node-integration-tests/suites/tracing/redis-cache"]:::atlasCategory
         mod_dev_packages_node_integration_tests_suites_tracing_redis_dc["dev-packages/node-integration-tests/suites/tracing/redis-dc"]:::atlasCategory
         mod_dev_packages_node_integration_tests_suites_tracing_tedious["dev-packages/node-integration-tests/suites/tracing/tedious"]:::atlasCategory
+        mod_dev_packages_size_limit_gh_action["dev-packages/size-limit-gh-action"]:::atlasCategory
         mod_packages_astro_test["packages/astro/test"]:::atlasCategory
         mod_packages_aws_serverless_test["packages/aws-serverless/test"]:::atlasCategory
         mod_packages_browser["packages/browser"]:::atlasCategory
@@ -481,6 +482,7 @@ flowchart LR
         job_build_yml_job_optional_cloudflare_integration_tests["build.yml#job_optional_cloudflare_integration_tests"]:::atlasJob
         job_build_yml_job_optional_e2e_tests_without_secrets["build.yml#job_optional_e2e_tests_without_secrets"]:::atlasJob
         job_build_yml_job_optional_node_integration_tests["build.yml#job_optional_node_integration_tests"]:::atlasJob
+        job_build_yml_job_size_check["build.yml#job_size_check"]:::atlasJob
         job_build_yml_job_sql_server_integration_tests["build.yml#job_sql_server_integration_tests"]:::atlasJob
         job_canary_yml_job_bun_integration_tests["canary.yml#job_bun_integration_tests"]:::atlasJob
         job_canary_yml_job_e2e_prepare["canary.yml#job_e2e_prepare"]:::atlasJob
@@ -741,6 +743,7 @@ flowchart LR
     mod_dev_packages_node_integration_tests_suites_tracing_redis_cache -->|PACKAGED_BY| art_dev_packages_node_integration_tests_suites_tracing_redis_cache_docker_compose_yml
     mod_dev_packages_node_integration_tests_suites_tracing_redis_dc -->|PACKAGED_BY| art_dev_packages_node_integration_tests_suites_tracing_redis_dc_docker_compose_yml
     mod_dev_packages_node_integration_tests_suites_tracing_tedious -->|PACKAGED_BY| art_dev_packages_node_integration_tests_suites_tracing_tedious_docker_compose_yml
+    mod_dev_packages_size_limit_gh_action -->|BUILT_BY| job_build_yml_job_size_check
     mod_packages_astro_test -->|PACKAGED_BY| art_dev_packages_e2e_tests_test_applications_astro_6_docker_compose_yml
     mod_packages_astro_test -->|PACKAGED_BY| art_dev_packages_e2e_tests_test_applications_astro_7_docker_compose_yml
     mod_packages_astro_test -->|PACKAGED_BY| art_dev_packages_e2e_tests_test_applications_bun_mysql_docker_compose_yml

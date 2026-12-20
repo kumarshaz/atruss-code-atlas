@@ -226,22 +226,6 @@
               }
             },
             {
-              "id": "GHSA-8hxf-qr8p-62x4",
-              "name": "VULNERABILITY_GHSA-8hxf-qr8p-62x4",
-              "shortDescription": {
-                "text": "Known vulnerability GHSA-8hxf-qr8p-62x4 affecting zip."
-              },
-              "defaultConfiguration": {
-                "level": "warning"
-              },
-              "properties": {
-                "tags": [
-                  "atruss",
-                  "vulnerability"
-                ]
-              }
-            },
-            {
               "id": "GHSA-fg7r-2g4j-5cgr",
               "name": "VULNERABILITY_GHSA-fg7r-2g4j-5cgr",
               "shortDescription": {
@@ -294,22 +278,6 @@
               "name": "VULNERABILITY_GHSA-m665-v7pm-7grj",
               "shortDescription": {
                 "text": "Known vulnerability GHSA-m665-v7pm-7grj affecting zip."
-              },
-              "defaultConfiguration": {
-                "level": "warning"
-              },
-              "properties": {
-                "tags": [
-                  "atruss",
-                  "vulnerability"
-                ]
-              }
-            },
-            {
-              "id": "GHSA-q7v9-x93c-xqv3",
-              "name": "VULNERABILITY_GHSA-q7v9-x93c-xqv3",
-              "shortDescription": {
-                "text": "Known vulnerability GHSA-q7v9-x93c-xqv3 affecting zip."
               },
               "defaultConfiguration": {
                 "level": "warning"
@@ -466,54 +434,6 @@
               }
             },
             {
-              "id": "RUSTSEC-2026-0367",
-              "name": "VULNERABILITY_RUSTSEC-2026-0367",
-              "shortDescription": {
-                "text": "Known vulnerability RUSTSEC-2026-0367 affecting zip."
-              },
-              "defaultConfiguration": {
-                "level": "warning"
-              },
-              "properties": {
-                "tags": [
-                  "atruss",
-                  "vulnerability"
-                ]
-              }
-            },
-            {
-              "id": "RUSTSEC-2026-0368",
-              "name": "VULNERABILITY_RUSTSEC-2026-0368",
-              "shortDescription": {
-                "text": "Known vulnerability RUSTSEC-2026-0368 affecting zip."
-              },
-              "defaultConfiguration": {
-                "level": "warning"
-              },
-              "properties": {
-                "tags": [
-                  "atruss",
-                  "vulnerability"
-                ]
-              }
-            },
-            {
-              "id": "RUSTSEC-2026-0369",
-              "name": "VULNERABILITY_RUSTSEC-2026-0369",
-              "shortDescription": {
-                "text": "Known vulnerability RUSTSEC-2026-0369 affecting zip."
-              },
-              "defaultConfiguration": {
-                "level": "warning"
-              },
-              "properties": {
-                "tags": [
-                  "atruss",
-                  "vulnerability"
-                ]
-              }
-            },
-            {
               "id": "RUSTSEC-2026-0386",
               "name": "VULNERABILITY_RUSTSEC-2026-0386",
               "shortDescription": {
@@ -530,42 +450,10 @@
               }
             },
             {
-              "id": "RUSTSEC-2026-0429",
-              "name": "VULNERABILITY_RUSTSEC-2026-0429",
-              "shortDescription": {
-                "text": "Known vulnerability RUSTSEC-2026-0429 affecting zip."
-              },
-              "defaultConfiguration": {
-                "level": "warning"
-              },
-              "properties": {
-                "tags": [
-                  "atruss",
-                  "vulnerability"
-                ]
-              }
-            },
-            {
               "id": "RUSTSEC-2026-0543",
               "name": "VULNERABILITY_RUSTSEC-2026-0543",
               "shortDescription": {
                 "text": "Known vulnerability RUSTSEC-2026-0543 affecting chrono."
-              },
-              "defaultConfiguration": {
-                "level": "warning"
-              },
-              "properties": {
-                "tags": [
-                  "atruss",
-                  "vulnerability"
-                ]
-              }
-            },
-            {
-              "id": "RUSTSEC-2026-0545",
-              "name": "VULNERABILITY_RUSTSEC-2026-0545",
-              "shortDescription": {
-                "text": "Known vulnerability RUSTSEC-2026-0545 affecting zip."
               },
               "defaultConfiguration": {
                 "level": "warning"
@@ -601,6 +489,33 @@
           "ruleId": "ATRUSS-PIPE-012",
           "level": "note",
           "message": {
+            "text": "Job 'workflows' omits 'timeout-minutes', risking 360-minute hung runners."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": ".github/workflows/ci.yml",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 19,
+                  "endLine": 29
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "LOW",
+            "category": "pipeline",
+            "repository": "appwrite/mcp",
+            "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
+          }
+        },
+        {
+          "ruleId": "ATRUSS-PIPE-012",
+          "level": "note",
+          "message": {
             "text": "Job 'tests' omits 'timeout-minutes', risking 360-minute hung runners."
           },
           "locations": [
@@ -611,8 +526,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 9,
-                  "endLine": 45
+                  "startLine": 31,
+                  "endLine": 82
                 }
               }
             }
@@ -638,8 +553,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 46,
-                  "endLine": 55
+                  "startLine": 83,
+                  "endLine": 98
                 }
               }
             }
@@ -665,8 +580,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 56,
-                  "endLine": 74
+                  "startLine": 100,
+                  "endLine": 126
                 }
               }
             }
@@ -692,8 +607,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 75,
-                  "endLine": 80
+                  "startLine": 127,
+                  "endLine": 133
                 }
               }
             }
@@ -828,7 +743,7 @@
                 },
                 "region": {
                   "startLine": 16,
-                  "endLine": 136
+                  "endLine": 142
                 }
               }
             }
@@ -936,7 +851,7 @@
                 },
                 "region": {
                   "startLine": 78,
-                  "endLine": 97
+                  "endLine": 104
                 }
               }
             }
@@ -963,7 +878,7 @@
                 },
                 "region": {
                   "startLine": 78,
-                  "endLine": 97
+                  "endLine": 104
                 }
               }
             }
@@ -990,7 +905,7 @@
                 },
                 "region": {
                   "startLine": 78,
-                  "endLine": 97
+                  "endLine": 104
                 }
               }
             }
@@ -1043,8 +958,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 99,
-                  "endLine": 136
+                  "startLine": 105,
+                  "endLine": 142
                 }
               }
             }
@@ -1070,8 +985,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 99,
-                  "endLine": 136
+                  "startLine": 105,
+                  "endLine": 142
                 }
               }
             }
@@ -1232,268 +1147,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 34,
-                  "endLine": 34
-                }
-              }
-            }
-          ],
-          "properties": {
-            "severity": "MEDIUM",
-            "category": "vulnerability",
-            "repository": "appwrite/mcp"
-          }
-        },
-        {
-          "ruleId": "GHSA-h395-gr6q-cpjc",
-          "level": "warning",
-          "message": {
-            "text": "[GHSA-h395-gr6q-cpjc] jsonwebtoken 9.3.1: Vulnerable package jsonwebtoken"
-          },
-          "locations": [
-            {
-              "physicalLocation": {
-                "artifactLocation": {
-                  "uri": "Cargo.lock",
-                  "uriBaseId": "%SRCROOT%"
-                },
-                "region": {
-                  "startLine": 122,
-                  "endLine": 122
-                }
-              }
-            }
-          ],
-          "properties": {
-            "severity": "MEDIUM",
-            "category": "vulnerability",
-            "repository": "appwrite/mcp"
-          }
-        },
-        {
-          "ruleId": "GHSA-8hxf-qr8p-62x4",
-          "level": "warning",
-          "message": {
-            "text": "[GHSA-8hxf-qr8p-62x4] zip 4.6.1: Vulnerable package zip"
-          },
-          "locations": [
-            {
-              "physicalLocation": {
-                "artifactLocation": {
-                  "uri": "Cargo.lock",
-                  "uriBaseId": "%SRCROOT%"
-                },
-                "region": {
-                  "startLine": 337,
-                  "endLine": 337
-                }
-              }
-            }
-          ],
-          "properties": {
-            "severity": "MEDIUM",
-            "category": "vulnerability",
-            "repository": "appwrite/mcp"
-          }
-        },
-        {
-          "ruleId": "GHSA-m665-v7pm-7grj",
-          "level": "warning",
-          "message": {
-            "text": "[GHSA-m665-v7pm-7grj] zip 4.6.1: Vulnerable package zip"
-          },
-          "locations": [
-            {
-              "physicalLocation": {
-                "artifactLocation": {
-                  "uri": "Cargo.lock",
-                  "uriBaseId": "%SRCROOT%"
-                },
-                "region": {
-                  "startLine": 337,
-                  "endLine": 337
-                }
-              }
-            }
-          ],
-          "properties": {
-            "severity": "MEDIUM",
-            "category": "vulnerability",
-            "repository": "appwrite/mcp"
-          }
-        },
-        {
-          "ruleId": "GHSA-q7v9-x93c-xqv3",
-          "level": "warning",
-          "message": {
-            "text": "[GHSA-q7v9-x93c-xqv3] zip 4.6.1: Vulnerable package zip"
-          },
-          "locations": [
-            {
-              "physicalLocation": {
-                "artifactLocation": {
-                  "uri": "Cargo.lock",
-                  "uriBaseId": "%SRCROOT%"
-                },
-                "region": {
-                  "startLine": 337,
-                  "endLine": 337
-                }
-              }
-            }
-          ],
-          "properties": {
-            "severity": "MEDIUM",
-            "category": "vulnerability",
-            "repository": "appwrite/mcp"
-          }
-        },
-        {
-          "ruleId": "RUSTSEC-2026-0367",
-          "level": "warning",
-          "message": {
-            "text": "[RUSTSEC-2026-0367] zip 4.6.1: Vulnerable package zip"
-          },
-          "locations": [
-            {
-              "physicalLocation": {
-                "artifactLocation": {
-                  "uri": "Cargo.lock",
-                  "uriBaseId": "%SRCROOT%"
-                },
-                "region": {
-                  "startLine": 337,
-                  "endLine": 337
-                }
-              }
-            }
-          ],
-          "properties": {
-            "severity": "MEDIUM",
-            "category": "vulnerability",
-            "repository": "appwrite/mcp"
-          }
-        },
-        {
-          "ruleId": "RUSTSEC-2026-0368",
-          "level": "warning",
-          "message": {
-            "text": "[RUSTSEC-2026-0368] zip 4.6.1: Vulnerable package zip"
-          },
-          "locations": [
-            {
-              "physicalLocation": {
-                "artifactLocation": {
-                  "uri": "Cargo.lock",
-                  "uriBaseId": "%SRCROOT%"
-                },
-                "region": {
-                  "startLine": 337,
-                  "endLine": 337
-                }
-              }
-            }
-          ],
-          "properties": {
-            "severity": "MEDIUM",
-            "category": "vulnerability",
-            "repository": "appwrite/mcp"
-          }
-        },
-        {
-          "ruleId": "RUSTSEC-2026-0369",
-          "level": "warning",
-          "message": {
-            "text": "[RUSTSEC-2026-0369] zip 4.6.1: Vulnerable package zip"
-          },
-          "locations": [
-            {
-              "physicalLocation": {
-                "artifactLocation": {
-                  "uri": "Cargo.lock",
-                  "uriBaseId": "%SRCROOT%"
-                },
-                "region": {
-                  "startLine": 337,
-                  "endLine": 337
-                }
-              }
-            }
-          ],
-          "properties": {
-            "severity": "MEDIUM",
-            "category": "vulnerability",
-            "repository": "appwrite/mcp"
-          }
-        },
-        {
-          "ruleId": "RUSTSEC-2026-0429",
-          "level": "warning",
-          "message": {
-            "text": "[RUSTSEC-2026-0429] zip 4.6.1: Vulnerable package zip"
-          },
-          "locations": [
-            {
-              "physicalLocation": {
-                "artifactLocation": {
-                  "uri": "Cargo.lock",
-                  "uriBaseId": "%SRCROOT%"
-                },
-                "region": {
-                  "startLine": 337,
-                  "endLine": 337
-                }
-              }
-            }
-          ],
-          "properties": {
-            "severity": "MEDIUM",
-            "category": "vulnerability",
-            "repository": "appwrite/mcp"
-          }
-        },
-        {
-          "ruleId": "RUSTSEC-2026-0545",
-          "level": "warning",
-          "message": {
-            "text": "[RUSTSEC-2026-0545] zip 4.6.1: Vulnerable package zip"
-          },
-          "locations": [
-            {
-              "physicalLocation": {
-                "artifactLocation": {
-                  "uri": "Cargo.lock",
-                  "uriBaseId": "%SRCROOT%"
-                },
-                "region": {
-                  "startLine": 337,
-                  "endLine": 337
-                }
-              }
-            }
-          ],
-          "properties": {
-            "severity": "MEDIUM",
-            "category": "vulnerability",
-            "repository": "appwrite/mcp"
-          }
-        },
-        {
-          "ruleId": "RUSTSEC-2026-0548",
-          "level": "warning",
-          "message": {
-            "text": "[RUSTSEC-2026-0548] zip 4.6.1: Vulnerable package zip"
-          },
-          "locations": [
-            {
-              "physicalLocation": {
-                "artifactLocation": {
-                  "uri": "Cargo.lock",
-                  "uriBaseId": "%SRCROOT%"
-                },
-                "region": {
-                  "startLine": 337,
-                  "endLine": 337
+                  "startLine": 33,
+                  "endLine": 33
                 }
               }
             }
@@ -1716,7 +1371,7 @@
           "ruleId": "GHSA-h395-gr6q-cpjc",
           "level": "warning",
           "message": {
-            "text": "[GHSA-h395-gr6q-cpjc] jsonwebtoken 9: Vulnerable package jsonwebtoken"
+            "text": "[GHSA-h395-gr6q-cpjc] jsonwebtoken 10: Vulnerable package jsonwebtoken"
           },
           "locations": [
             {
@@ -1739,192 +1394,10 @@
           }
         },
         {
-          "ruleId": "GHSA-8hxf-qr8p-62x4",
-          "level": "warning",
-          "message": {
-            "text": "[GHSA-8hxf-qr8p-62x4] zip 4: Vulnerable package zip"
-          },
-          "locations": [
-            {
-              "physicalLocation": {
-                "artifactLocation": {
-                  "uri": "Cargo.toml",
-                  "uriBaseId": "%SRCROOT%"
-                },
-                "region": {
-                  "startLine": 30,
-                  "endLine": 30
-                }
-              }
-            }
-          ],
-          "properties": {
-            "severity": "MEDIUM",
-            "category": "vulnerability",
-            "repository": "appwrite/mcp"
-          }
-        },
-        {
           "ruleId": "GHSA-m665-v7pm-7grj",
           "level": "warning",
           "message": {
-            "text": "[GHSA-m665-v7pm-7grj] zip 4: Vulnerable package zip"
-          },
-          "locations": [
-            {
-              "physicalLocation": {
-                "artifactLocation": {
-                  "uri": "Cargo.toml",
-                  "uriBaseId": "%SRCROOT%"
-                },
-                "region": {
-                  "startLine": 30,
-                  "endLine": 30
-                }
-              }
-            }
-          ],
-          "properties": {
-            "severity": "MEDIUM",
-            "category": "vulnerability",
-            "repository": "appwrite/mcp"
-          }
-        },
-        {
-          "ruleId": "GHSA-q7v9-x93c-xqv3",
-          "level": "warning",
-          "message": {
-            "text": "[GHSA-q7v9-x93c-xqv3] zip 4: Vulnerable package zip"
-          },
-          "locations": [
-            {
-              "physicalLocation": {
-                "artifactLocation": {
-                  "uri": "Cargo.toml",
-                  "uriBaseId": "%SRCROOT%"
-                },
-                "region": {
-                  "startLine": 30,
-                  "endLine": 30
-                }
-              }
-            }
-          ],
-          "properties": {
-            "severity": "MEDIUM",
-            "category": "vulnerability",
-            "repository": "appwrite/mcp"
-          }
-        },
-        {
-          "ruleId": "RUSTSEC-2026-0367",
-          "level": "warning",
-          "message": {
-            "text": "[RUSTSEC-2026-0367] zip 4: Vulnerable package zip"
-          },
-          "locations": [
-            {
-              "physicalLocation": {
-                "artifactLocation": {
-                  "uri": "Cargo.toml",
-                  "uriBaseId": "%SRCROOT%"
-                },
-                "region": {
-                  "startLine": 30,
-                  "endLine": 30
-                }
-              }
-            }
-          ],
-          "properties": {
-            "severity": "MEDIUM",
-            "category": "vulnerability",
-            "repository": "appwrite/mcp"
-          }
-        },
-        {
-          "ruleId": "RUSTSEC-2026-0368",
-          "level": "warning",
-          "message": {
-            "text": "[RUSTSEC-2026-0368] zip 4: Vulnerable package zip"
-          },
-          "locations": [
-            {
-              "physicalLocation": {
-                "artifactLocation": {
-                  "uri": "Cargo.toml",
-                  "uriBaseId": "%SRCROOT%"
-                },
-                "region": {
-                  "startLine": 30,
-                  "endLine": 30
-                }
-              }
-            }
-          ],
-          "properties": {
-            "severity": "MEDIUM",
-            "category": "vulnerability",
-            "repository": "appwrite/mcp"
-          }
-        },
-        {
-          "ruleId": "RUSTSEC-2026-0369",
-          "level": "warning",
-          "message": {
-            "text": "[RUSTSEC-2026-0369] zip 4: Vulnerable package zip"
-          },
-          "locations": [
-            {
-              "physicalLocation": {
-                "artifactLocation": {
-                  "uri": "Cargo.toml",
-                  "uriBaseId": "%SRCROOT%"
-                },
-                "region": {
-                  "startLine": 30,
-                  "endLine": 30
-                }
-              }
-            }
-          ],
-          "properties": {
-            "severity": "MEDIUM",
-            "category": "vulnerability",
-            "repository": "appwrite/mcp"
-          }
-        },
-        {
-          "ruleId": "RUSTSEC-2026-0429",
-          "level": "warning",
-          "message": {
-            "text": "[RUSTSEC-2026-0429] zip 4: Vulnerable package zip"
-          },
-          "locations": [
-            {
-              "physicalLocation": {
-                "artifactLocation": {
-                  "uri": "Cargo.toml",
-                  "uriBaseId": "%SRCROOT%"
-                },
-                "region": {
-                  "startLine": 30,
-                  "endLine": 30
-                }
-              }
-            }
-          ],
-          "properties": {
-            "severity": "MEDIUM",
-            "category": "vulnerability",
-            "repository": "appwrite/mcp"
-          }
-        },
-        {
-          "ruleId": "RUSTSEC-2026-0545",
-          "level": "warning",
-          "message": {
-            "text": "[RUSTSEC-2026-0545] zip 4: Vulnerable package zip"
+            "text": "[GHSA-m665-v7pm-7grj] zip 9: Vulnerable package zip"
           },
           "locations": [
             {
@@ -1950,7 +1423,7 @@
           "ruleId": "RUSTSEC-2026-0548",
           "level": "warning",
           "message": {
-            "text": "[RUSTSEC-2026-0548] zip 4: Vulnerable package zip"
+            "text": "[RUSTSEC-2026-0548] zip 9: Vulnerable package zip"
           },
           "locations": [
             {

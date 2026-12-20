@@ -6,34 +6,34 @@ description: Arc42 and Pipeline report for supabase/etl
 # Repository Architecture Analysis: supabase/etl
 
 ## Metadata
-- **SHA**: `16aa5703754bc78b303d04dffd2289c7382cb9c3`
+- **SHA**: `d8ca5dffbdeea3c4e12d15832f4150cebbc927c2`
 - **Primary Ecosystem**: Rust
 
 ## Quality Metrics
 - **ast_engine**: tree-sitter
-- **avg_cognitive_complexity**: 2.58
-- **avg_cyclomatic_complexity**: 3.38
-- **component_count**: 270
+- **avg_cognitive_complexity**: 2.47
+- **avg_cyclomatic_complexity**: 3.17
+- **component_count**: 269
 - **dead_code_count**: 0
 - **dead_code_symbols**: 0 entry(ies)
-- **duplication_pct**: 0.76
+- **duplication_pct**: 0.68
 - **file_complexities**: 25 entry(ies)
-- **files_analyzed**: 473
+- **files_analyzed**: 478
 - **fitness_passed**: False
 - **fitness_violation_count**: 2
 - **framework**: Axum / Actix / Rocket
 - **import_edges**: 100 entry(ies)
-- **loc**: 215947
-- **max_cognitive_complexity**: 44
-- **max_cyclomatic_complexity**: 60
-- **sloc**: 164996
-- **test_file_count**: 117
+- **loc**: 218044
+- **max_cognitive_complexity**: 38
+- **max_cyclomatic_complexity**: 52
+- **sloc**: 167063
+- **test_file_count**: 120
 
 # Architecture: supabase/etl
 
 ## Context
 - **Repository**: `supabase/etl`
-- **SHA**: `16aa5703754bc78b303d04dffd2289c7382cb9c3`
+- **SHA**: `d8ca5dffbdeea3c4e12d15832f4150cebbc927c2`
 - **Ecosystem**: Rust
 - **Framework**: Axum / Actix / Rocket
 
@@ -49,7 +49,7 @@ graph TD;
   classDef atlasTarget fill:#005227,stroke:#8bd99b,stroke-width:1.5px,color:#a7f6b6
   classDef atlasAlert fill:#93000a,stroke:#ffb4ab,stroke-width:1.5px,color:#ffdad6
   classDef atlasMore fill:#252a31,stroke:#8d9199,stroke-dasharray:4 4,color:#c3c6cf
-    repo_root(["supabase/etl (270 components)"]):::atlasRoot
+    repo_root(["supabase/etl (269 components)"]):::atlasRoot
     subgraph sg_dir_0_crates["crates (250)"]
       direction TB
       dir_0_crates["crates (250)"]:::atlasCategory
@@ -63,10 +63,10 @@ graph TD;
       dir_0_crates --> sub_0_more
     end
     repo_root --> dir_0_crates
-    subgraph sg_dir_1_site["site (16)"]
+    subgraph sg_dir_1_site["site (15)"]
       direction TB
-      dir_1_site["site (16)"]:::atlasCategory
-      sub_1_0_src["src (15)"]:::atlasWorkflow
+      dir_1_site["site (15)"]:::atlasCategory
+      sub_1_0_src["src (14)"]:::atlasWorkflow
       dir_1_site --> sub_1_0_src
       sub_1_1__module_root_["(module root) (1)"]:::atlasWorkflow
       dir_1_site --> sub_1_1__module_root_
@@ -78,10 +78,10 @@ graph TD;
 
 ## Component Details
 
-Showing top 60 representative components out of 270 across 3 module group(s):
+Showing top 60 representative components out of 269 across 3 module group(s):
 
 - **Module `crates`** (250 components — module: 250)
-- **Module `site`** (16 components — UI_COMPONENT: 14, MODULE: 1, API_ROUTE: 1)
+- **Module `site`** (15 components — UI_COMPONENT: 13, MODULE: 1, API_ROUTE: 1)
 - **Module `scripts`** (4 components — module: 4)
 
 - **@supabase/etl-docs** (`site/package.json`): MODULE
@@ -96,7 +96,6 @@ Showing top 60 representative components out of 270 across 3 module group(s):
 - **Mermaid** (`site/src/components/mermaid.tsx`): UI_COMPONENT
 - **NotFound** (`site/src/app/(docs)/not-found.tsx`): UI_COMPONENT
 - **OpenGraphImage** (`site/src/app/opengraph-image.tsx`): UI_COMPONENT
-- **PipelinesMark** (`site/src/components/brand.tsx`): UI_COMPONENT
 - **Provider** (`site/src/components/provider.tsx`): UI_COMPONENT
 - **ReplicationFlow** (`site/src/components/replication-flow.tsx`): UI_COMPONENT
 - **RootLayout** (`site/src/app/layout.tsx`): UI_COMPONENT
@@ -144,33 +143,34 @@ Showing top 60 representative components out of 270 across 3 module group(s):
 - **copy_locks** (`crates/etl/tests/postgres/copy_locks.rs`): module
 - **core** (`crates/etl-destinations/src/bigquery/core.rs`): module
 - **core** (`crates/etl-destinations/src/clickhouse/core.rs`): module
+- **core** (`crates/etl-destinations/src/ducklake/core.rs`): module
 
 ## 6-Dimension Repository Scorecard
 
-- **Overall Grade**: `F` (48.17/100)
-- **Technical Debt Score**: 51.83
-- **Estimated Remediation Effort**: 406.11h
+- **Overall Grade**: `F` (48.33/100)
+- **Technical Debt Score**: 51.67
+- **Estimated Remediation Effort**: 411.05h
 
 | Dimension | Grade | Score | Weight | Details |
 | :--- | :---: | :---: | :---: | :--- |
-| Code Quality | `C` | 72.34 | 0.20 | avg_cc=3.38, max_cc=60, duplication=0.76%, dead_code=0 |
-| Dependency Health | `A` | 96.69 | 0.15 | dependencies=1676, outdated=0, vulnerable=111, has_lockfile=True |
-| Maintainability | `F` | 58.00 | 0.15 | avg_cognitive=2.58, max_cognitive=44, fitness_violations=2, oversized_files=1 |
+| Code Quality | `C` | 73.30 | 0.20 | avg_cc=3.17, max_cc=52, duplication=0.68%, dead_code=0 |
+| Dependency Health | `A` | 96.48 | 0.15 | dependencies=1675, outdated=0, vulnerable=118, has_lockfile=True |
+| Maintainability | `F` | 58.00 | 0.15 | avg_cognitive=2.47, max_cognitive=38, fitness_violations=2, oversized_files=1 |
 | Pipeline Health | `F` | 0.00 | 0.15 | workflows=17, operational_antipatterns=12, parallel_branches=True |
-| Security | `F` | 0.00 | 0.20 | vulnerabilities=341, secrets=4, pipeline_security_findings=11 |
+| Security | `F` | 0.00 | 0.20 | vulnerabilities=350, secrets=2, pipeline_security_findings=11 |
 | Test Coverage | `C` | 70.00 | 0.15 | coverage=unavailable, ci_test_job=True, test_files_detected=True |
 
 ## Architecture Fitness & Workspace Boundaries
 
-- **[MEDIUM] `ATRUSS-ARCH-005` (COMPLEXITY_THRESHOLD)**: Repository max_cognitive_complexity (44.0) exceeds policy threshold (25.0).
-- **[MEDIUM] `ATRUSS-ARCH-005` (COMPLEXITY_THRESHOLD)**: Repository max_cyclomatic_complexity (60.0) exceeds policy threshold (20.0).
+- **[MEDIUM] `ATRUSS-ARCH-005` (COMPLEXITY_THRESHOLD)**: Repository max_cognitive_complexity (38.0) exceeds policy threshold (25.0).
+- **[MEDIUM] `ATRUSS-ARCH-005` (COMPLEXITY_THRESHOLD)**: Repository max_cyclomatic_complexity (52.0) exceeds policy threshold (20.0).
 
 ### Workspace Packages
 - **etl** (`crates/etl`, rust, cargo) -> internal deps: `etl-config, etl-postgres, etl-telemetry`
-- **etl-benchmarks** (`crates/etl-benchmarks`, rust, cargo) -> internal deps: `etl, etl-config, etl-destinations, etl-postgres, etl-telemetry`
+- **etl-benchmarks** (`crates/etl-benchmarks`, rust, cargo) -> internal deps: `etl, etl-config, etl-destinations, etl-telemetry`
 - **etl-config** (`crates/etl-config`, rust, cargo)
 - **etl-destinations** (`crates/etl-destinations`, rust, cargo) -> internal deps: `etl, etl-config, etl-maintenance, etl-postgres, etl-telemetry`
-- **etl-examples** (`crates/etl-examples`, rust, cargo) -> internal deps: `etl, etl-config, etl-destinations`
+- **etl-examples** (`crates/etl-examples`, rust, cargo) -> internal deps: `etl, etl-destinations`
 - **etl-maintenance** (`crates/etl-maintenance`, rust, cargo) -> internal deps: `etl, etl-config, etl-telemetry`
 - **etl-postgres** (`crates/etl-postgres`, rust, cargo) -> internal deps: `etl-config`
 - **etl-replicator** (`crates/etl-replicator`, rust, cargo) -> internal deps: `etl, etl-config, etl-destinations, etl-maintenance, etl-telemetry`
@@ -179,7 +179,7 @@ Showing top 60 representative components out of 270 across 3 module group(s):
 
 ## Supply Chain Dependencies, Vulnerabilities & Secrets
 
-- **Dependencies Parsed**: 1676 | **Vulnerabilities**: 341 | **Secrets**: 4
+- **Dependencies Parsed**: 1675 | **Vulnerabilities**: 350 | **Secrets**: 2
 
 ### Known Vulnerabilities (OSV)
 - **[MEDIUM] `GHSA-2grh-hm3w-w7hv`** `tokio` `` (fixed: `none`, UNREACHABLE_DORMANT)
@@ -224,8 +224,6 @@ Showing top 60 representative components out of 270 across 3 module group(s):
 - **[MEDIUM] `GHSA-5wjr-9356-4wc8`** `tokio` `` (fixed: `none`, UNREACHABLE_DORMANT)
 
 ### Secret Findings (Redacted)
-- **[CRITICAL] `ATRUSS-SEC-004`** at `crates/etl-destinations/src/snowflake/README.md:186` (`-----BEGIN ... PRIVATE KEY----- [REDACTED]`)
-- **[CRITICAL] `ATRUSS-SEC-004`** at `crates/etl-destinations/src/snowflake/README.md:200` (`-----BEGIN ... PRIVATE KEY----- [REDACTED]`)
 - **[CRITICAL] `ATRUSS-SEC-004`** at `crates/etl-destinations/src/snowflake/auth.rs:352` (`-----BEGIN ... PRIVATE KEY----- [REDACTED]`)
 - **[CRITICAL] `ATRUSS-SEC-004`** at `crates/etl/src/postgres/client/raw.rs:1021` (`-----BEGIN ... PRIVATE KEY----- [REDACTED]`)
 
@@ -239,6 +237,7 @@ Showing top 60 representative components out of 270 across 3 module group(s):
 - `axum` `*` (cargo, `crates/etl-replicator/Cargo.toml`)
 - `axum` `*` (cargo, `crates/etl-telemetry/Cargo.toml`)
 - `base64` `*` (cargo, `crates/etl-destinations/Cargo.toml`)
+- `base64` `*` (cargo, `crates/etl-replicator/Cargo.toml`)
 - `byteorder` `*` (cargo, `crates/etl-postgres/Cargo.toml`)
 - `bytes` `*` (cargo, `crates/etl-benchmarks/Cargo.toml`)
 - `bytes` `*` (cargo, `crates/etl-destinations/Cargo.toml`)
@@ -259,8 +258,7 @@ Showing top 60 representative components out of 270 across 3 module group(s):
 - `configcat` `*` (cargo, `crates/etl-replicator/Cargo.toml`)
 - `const-oid` `*` (cargo, `crates/etl-postgres/Cargo.toml`)
 - `duckdb` `*` (cargo, `crates/etl-destinations/Cargo.toml`)
-- `duckdb` `*` (cargo, `crates/etl-maintenance/Cargo.toml`)
-- ... (+1646 more dependencies)
+- ... (+1645 more dependencies)
 
 ## Section 7: Code-to-Cloud Deployment Traceability
 

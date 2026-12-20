@@ -6,34 +6,34 @@ description: Arc42 and Pipeline report for goharbor/terraform-provider-harbor
 # Repository Architecture Analysis: goharbor/terraform-provider-harbor
 
 ## Metadata
-- **SHA**: `68455b209ec955b7abae5445625fff7b74d788ca`
+- **SHA**: `6134bb8e2e95b515d9a69e86ee1ae02ed4ae3d5b`
 - **Primary Ecosystem**: Go
 
 ## Quality Metrics
 - **ast_engine**: fallback
 - **avg_cognitive_complexity**: 0.0
 - **avg_cyclomatic_complexity**: 0.0
-- **component_count**: 103
+- **component_count**: 119
 - **dead_code_count**: 0
 - **dead_code_symbols**: 0 entry(ies)
 - **duplication_pct**: 0.0
 - **file_complexities**: 0 entry(ies)
-- **files_analyzed**: 103
+- **files_analyzed**: 119
 - **fitness_passed**: True
 - **fitness_violation_count**: 0
 - **framework**: Go Service
 - **import_edges**: 0 entry(ies)
-- **loc**: 11565
+- **loc**: 13859
 - **max_cognitive_complexity**: 0
 - **max_cyclomatic_complexity**: 0
-- **sloc**: 9959
-- **test_file_count**: 34
+- **sloc**: 11960
+- **test_file_count**: 44
 
 # Architecture: goharbor/terraform-provider-harbor
 
 ## Context
 - **Repository**: `goharbor/terraform-provider-harbor`
-- **SHA**: `68455b209ec955b7abae5445625fff7b74d788ca`
+- **SHA**: `6134bb8e2e95b515d9a69e86ee1ae02ed4ae3d5b`
 - **Ecosystem**: Go
 - **Framework**: Go Service
 
@@ -49,12 +49,12 @@ graph TD;
   classDef atlasTarget fill:#005227,stroke:#8bd99b,stroke-width:1.5px,color:#a7f6b6
   classDef atlasAlert fill:#93000a,stroke:#ffb4ab,stroke-width:1.5px,color:#ffdad6
   classDef atlasMore fill:#252a31,stroke:#8d9199,stroke-dasharray:4 4,color:#c3c6cf
-    repo_root(["goharbor/terraform-provider-harbor (103 components)"]):::atlasRoot
-    dir_0_provider["provider (60)"]:::atlasCategory
+    repo_root(["goharbor/terraform-provider-harbor (119 components)"]):::atlasRoot
+    dir_0_provider["provider (73)"]:::atlasCategory
     repo_root --> dir_0_provider
-    dir_1_client["client (22)"]:::atlasCategory
+    dir_1_client["client (24)"]:::atlasCategory
     repo_root --> dir_1_client
-    dir_2_models["models (20)"]:::atlasCategory
+    dir_2_models["models (21)"]:::atlasCategory
     repo_root --> dir_2_models
     dir_3__root_["(root) (1)"]:::atlasCategory
     repo_root --> dir_3__root_
@@ -62,11 +62,11 @@ graph TD;
 
 ## Component Details
 
-Showing top 60 representative components out of 103 across 4 module group(s):
+Showing top 60 representative components out of 119 across 4 module group(s):
 
-- **Module `provider`** (60 components — module: 60)
-- **Module `client`** (22 components — module: 22)
-- **Module `models`** (20 components — module: 20)
+- **Module `provider`** (73 components — module: 73)
+- **Module `client`** (24 components — module: 24)
+- **Module `models`** (21 components — module: 21)
 - **Module `(root)`** (1 components — module: 1)
 
 - **client** (`client/client.go`): module
@@ -83,7 +83,12 @@ Showing top 60 representative components out of 103 across 4 module group(s):
 - **data_registry** (`provider/data_registry.go`): module
 - **data_registry_test** (`provider/data_registry_test.go`): module
 - **data_robot_accounts** (`provider/data_robot_accounts.go`): module
+- **data_scanner** (`provider/data_scanner.go`): module
+- **data_scanner_test** (`provider/data_scanner_test.go`): module
+- **data_scanner_unit_test** (`provider/data_scanner_unit_test.go`): module
+- **data_source_name_lookup_test** (`provider/data_source_name_lookup_test.go`): module
 - **data_users** (`provider/data_users.go`): module
+- **data_users_test** (`provider/data_users_test.go`): module
 - **group** (`client/group.go`): module
 - **group** (`models/group.go`): module
 - **group_test** (`client/group_test.go`): module
@@ -108,6 +113,7 @@ Showing top 60 representative components out of 103 across 4 module group(s):
 - **projects** (`models/projects.go`): module
 - **provider** (`provider/provider.go`): module
 - **provider_test** (`provider/provider_test.go`): module
+- **provider_unit_test** (`provider/provider_unit_test.go`): module
 - **quota** (`models/quota.go`): module
 - **random** (`provider/random.go`): module
 - **random_test** (`provider/random_test.go`): module
@@ -123,12 +129,6 @@ Showing top 60 representative components out of 103 across 4 module group(s):
 - **resource_config_system** (`provider/resource_config_system.go`): module
 - **resource_config_system_test** (`provider/resource_config_system_test.go`): module
 - **resource_config_system_unit_test** (`provider/resource_config_system_unit_test.go`): module
-- **resource_garbage_collection** (`provider/resource_garbage_collection.go`): module
-- **resource_garbage_collection_test** (`provider/resource_garbage_collection_test.go`): module
-- **resource_garbage_collection_unit_test** (`provider/resource_garbage_collection_unit_test.go`): module
-- **resource_group** (`provider/resource_group.go`): module
-- **resource_harbor_project_webhook** (`provider/resource_harbor_project_webhook.go`): module
-- **resource_harbor_project_webhook_test** (`provider/resource_harbor_project_webhook_test.go`): module
 
 ## 6-Dimension Repository Scorecard
 
@@ -196,7 +196,7 @@ flowchart LR
     classDef atlasJob fill:#171c22,stroke:#8d9199,stroke-width:1px,color:#dfe3eb
     classDef atlasTarget fill:#005227,stroke:#8bd99b,stroke-width:1.5px,color:#a7f6b6
     subgraph code_modules["Code Modules"]
-        mod_5510b305_5f87_4c94_988d_3c48a1e0c24a["5510b305-5f87-4c94-988d-3c48a1e0c24a"]:::atlasCategory
+        mod_f4f15563_2dab_4e39_b8e7_deff905a6ef3["f4f15563-2dab-4e39-b8e7-deff905a6ef3"]:::atlasCategory
     end
     subgraph ci_jobs["CI/CD Jobs"]
         job_codeql_yml_analyze["codeql.yml#analyze"]:::atlasJob
@@ -212,22 +212,22 @@ flowchart LR
     end
     job_test_yml_test -->|DEPLOYS_TO| env_azure
     job_test_yml_test -->|DEPLOYS_TO| env_kubernetes
-    mod_5510b305_5f87_4c94_988d_3c48a1e0c24a -->|BUILT_BY| job_codeql_yml_analyze
-    mod_5510b305_5f87_4c94_988d_3c48a1e0c24a -->|BUILT_BY| job_scorecard_yml_analysis
-    mod_5510b305_5f87_4c94_988d_3c48a1e0c24a -->|BUILT_BY| job_test_yml_build
-    mod_5510b305_5f87_4c94_988d_3c48a1e0c24a -->|BUILT_BY| job_test_yml_generate
-    mod_5510b305_5f87_4c94_988d_3c48a1e0c24a -->|DEPLOYED_BY| job_release_yml_goreleaser
-    mod_5510b305_5f87_4c94_988d_3c48a1e0c24a -->|DEPLOYED_BY| job_test_yml_test
+    mod_f4f15563_2dab_4e39_b8e7_deff905a6ef3 -->|BUILT_BY| job_codeql_yml_analyze
+    mod_f4f15563_2dab_4e39_b8e7_deff905a6ef3 -->|BUILT_BY| job_scorecard_yml_analysis
+    mod_f4f15563_2dab_4e39_b8e7_deff905a6ef3 -->|BUILT_BY| job_test_yml_build
+    mod_f4f15563_2dab_4e39_b8e7_deff905a6ef3 -->|BUILT_BY| job_test_yml_generate
+    mod_f4f15563_2dab_4e39_b8e7_deff905a6ef3 -->|DEPLOYED_BY| job_release_yml_goreleaser
+    mod_f4f15563_2dab_4e39_b8e7_deff905a6ef3 -->|DEPLOYED_BY| job_test_yml_test
 ```
 
 - `test.yml#test` (ci_job) --[DEPLOYS_TO]--> `azure` (environment)
 - `test.yml#test` (ci_job) --[DEPLOYS_TO]--> `kubernetes` (environment)
-- `5510b305-5f87-4c94-988d-3c48a1e0c24a` (code_module) --[BUILT_BY]--> `codeql.yml#analyze` (ci_job)
-- `5510b305-5f87-4c94-988d-3c48a1e0c24a` (code_module) --[BUILT_BY]--> `scorecard.yml#analysis` (ci_job)
-- `5510b305-5f87-4c94-988d-3c48a1e0c24a` (code_module) --[BUILT_BY]--> `test.yml#build` (ci_job)
-- `5510b305-5f87-4c94-988d-3c48a1e0c24a` (code_module) --[BUILT_BY]--> `test.yml#generate` (ci_job)
-- `5510b305-5f87-4c94-988d-3c48a1e0c24a` (code_module) --[DEPLOYED_BY]--> `release.yml#goreleaser` (ci_job)
-- `5510b305-5f87-4c94-988d-3c48a1e0c24a` (code_module) --[DEPLOYED_BY]--> `test.yml#test` (ci_job)
+- `f4f15563-2dab-4e39-b8e7-deff905a6ef3` (code_module) --[BUILT_BY]--> `codeql.yml#analyze` (ci_job)
+- `f4f15563-2dab-4e39-b8e7-deff905a6ef3` (code_module) --[BUILT_BY]--> `scorecard.yml#analysis` (ci_job)
+- `f4f15563-2dab-4e39-b8e7-deff905a6ef3` (code_module) --[BUILT_BY]--> `test.yml#build` (ci_job)
+- `f4f15563-2dab-4e39-b8e7-deff905a6ef3` (code_module) --[BUILT_BY]--> `test.yml#generate` (ci_job)
+- `f4f15563-2dab-4e39-b8e7-deff905a6ef3` (code_module) --[DEPLOYED_BY]--> `release.yml#goreleaser` (ci_job)
+- `f4f15563-2dab-4e39-b8e7-deff905a6ef3` (code_module) --[DEPLOYED_BY]--> `test.yml#test` (ci_job)
 
 
 ## CI/CD Pipeline Topology

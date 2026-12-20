@@ -149,17 +149,17 @@ Showing top 60 representative components out of 64 across 3 module group(s):
 
 ## 6-Dimension Repository Scorecard
 
-- **Overall Grade**: `F` (44.91/100)
-- **Technical Debt Score**: 55.09
-- **Estimated Remediation Effort**: 165.11h
+- **Overall Grade**: `F` (44.89/100)
+- **Technical Debt Score**: 55.11
+- **Estimated Remediation Effort**: 170.12h
 
 | Dimension | Grade | Score | Weight | Details |
 | :--- | :---: | :---: | :---: | :--- |
 | Code Quality | `F` | 32.64 | 0.20 | avg_cc=4.34, max_cc=60, duplication=86.71%, dead_code=6 |
-| Dependency Health | `A` | 98.85 | 0.15 | dependencies=1177, outdated=0, vulnerable=27, has_lockfile=True |
+| Dependency Health | `A` | 98.77 | 0.15 | dependencies=1177, outdated=0, vulnerable=29, has_lockfile=True |
 | Maintainability | `F` | 37.00 | 0.15 | avg_cognitive=4.36, max_cognitive=219, fitness_violations=3, oversized_files=25 |
 | Pipeline Health | `F` | 50.00 | 0.15 | workflows=10, operational_antipatterns=11, parallel_branches=False |
-| Security | `F` | 0.00 | 0.20 | vulnerabilities=73, secrets=1, pipeline_security_findings=6 |
+| Security | `F` | 0.00 | 0.20 | vulnerabilities=78, secrets=1, pipeline_security_findings=6 |
 | Test Coverage | `C` | 70.00 | 0.15 | coverage=unavailable, ci_test_job=True, test_files_detected=True |
 
 ## Architecture Fitness & Workspace Boundaries
@@ -181,7 +181,7 @@ Showing top 60 representative components out of 64 across 3 module group(s):
 
 ## Supply Chain Dependencies, Vulnerabilities & Secrets
 
-- **Dependencies Parsed**: 1177 | **Vulnerabilities**: 73 | **Secrets**: 1
+- **Dependencies Parsed**: 1177 | **Vulnerabilities**: 78 | **Secrets**: 1
 
 ### Known Vulnerabilities (OSV)
 - **[MEDIUM] `GHSA-22jm-h49p-29qw`** `@modelcontextprotocol/sdk` `1.31.0` (fixed: `none`, UNREACHABLE_DORMANT)

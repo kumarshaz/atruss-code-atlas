@@ -6,13 +6,13 @@ description: Arc42 and Pipeline report for TryGhost/Ghost-CLI
 # Repository Architecture Analysis: TryGhost/Ghost-CLI
 
 ## Metadata
-- **SHA**: `912f422ebb4b03e1cb7ceb53c54caab1edaf0772`
+- **SHA**: `9eaa146485ab5e522a7ed677375f641dde8010af`
 - **Primary Ecosystem**: JavaScript/TypeScript
 
 ## Quality Metrics
 - **ast_engine**: tree-sitter
-- **avg_cognitive_complexity**: 2.84
-- **avg_cyclomatic_complexity**: 3.09
+- **avg_cognitive_complexity**: 2.82
+- **avg_cyclomatic_complexity**: 3.07
 - **component_count**: 4
 - **dead_code_count**: 3
 - **dead_code_symbols**: 3 entry(ies)
@@ -23,17 +23,17 @@ description: Arc42 and Pipeline report for TryGhost/Ghost-CLI
 - **fitness_violation_count**: 3
 - **framework**: Unknown
 - **import_edges**: 100 entry(ies)
-- **loc**: 37751
+- **loc**: 37792
 - **max_cognitive_complexity**: 60
 - **max_cyclomatic_complexity**: 25
-- **sloc**: 30231
+- **sloc**: 30266
 - **test_file_count**: 133
 
 # Architecture: TryGhost/Ghost-CLI
 
 ## Context
 - **Repository**: `TryGhost/Ghost-CLI`
-- **SHA**: `912f422ebb4b03e1cb7ceb53c54caab1edaf0772`
+- **SHA**: `9eaa146485ab5e522a7ed677375f641dde8010af`
 - **Ecosystem**: JavaScript/TypeScript
 - **Framework**: Unknown
 
@@ -63,15 +63,15 @@ graph TD;
 
 ## 6-Dimension Repository Scorecard
 
-- **Overall Grade**: `F` (48.23/100)
-- **Technical Debt Score**: 51.77
+- **Overall Grade**: `F` (48.24/100)
+- **Technical Debt Score**: 51.76
 - **Estimated Remediation Effort**: 78.53h
 
 | Dimension | Grade | Score | Weight | Details |
 | :--- | :---: | :---: | :---: | :--- |
-| Code Quality | `F` | 53.64 | 0.20 | avg_cc=3.09, max_cc=25, duplication=89.19%, dead_code=3 |
+| Code Quality | `F` | 53.72 | 0.20 | avg_cc=3.07, max_cc=25, duplication=89.19%, dead_code=3 |
 | Dependency Health | `B` | 85.00 | 0.15 | dependencies=42, outdated=0, vulnerable=0, has_lockfile=False |
-| Maintainability | `F` | 42.00 | 0.15 | avg_cognitive=2.84, max_cognitive=60, fitness_violations=3, oversized_files=3 |
+| Maintainability | `F` | 42.00 | 0.15 | avg_cognitive=2.82, max_cognitive=60, fitness_violations=3, oversized_files=3 |
 | Pipeline Health | `F` | 53.00 | 0.15 | workflows=4, operational_antipatterns=6, parallel_branches=True |
 | Security | `F` | 0.00 | 0.20 | vulnerabilities=0, secrets=8, pipeline_security_findings=8 |
 | Test Coverage | `C` | 70.00 | 0.15 | coverage=unavailable, ci_test_job=True, test_files_detected=True |
@@ -110,13 +110,13 @@ graph TD;
 - `global-modules` `2.0.0` (npm, `package.json`)
 - `has-ansi` `6.0.2` (npm, `package.json`)
 - `ini` `7.0.0` (npm, `package.json`)
-- `inquirer` `15.0.0` (npm, `package.json`)
+- `inquirer` `16.0.0` (npm, `package.json`)
 - `jsonwebtoken` `9.0.3` (npm, `package.json`)
 - `ky` `1.14.3` (npm, `package.json`)
-- `listr2` `11.4.1` (npm, `package.json`)
+- `listr2` `12.1.0` (npm, `package.json`)
 - `lodash` `4.18.1` (npm, `package.json`)
 - `log-symbols` `7.0.1` (npm, `package.json`)
-- `mysql2` `3.24.6` (npm, `package.json`)
+- `mysql2` `3.27.0` (npm, `package.json`)
 - `nock` `15.0.7` (npm, `package.json`)
 - `node-stream-zip` `1.17.0` (npm, `package.json`)
 - `ora` `10.0.0` (npm, `package.json`)

@@ -2,7 +2,7 @@
   "$schema": "http://cyclonedx.org/schema/bom-1.6.schema.json",
   "bomFormat": "CycloneDX",
   "specVersion": "1.6",
-  "serialNumber": "urn:uuid:d8034993-08c6-47fb-8cf5-76e2b9be6635",
+  "serialNumber": "urn:uuid:70c9cd9d-ec2b-47bc-ba3d-0dcb2a8c7a17",
   "version": 1,
   "metadata": {
     "tools": {
@@ -16,9 +16,9 @@
     },
     "component": {
       "type": "application",
-      "bom-ref": "pkg:github/mattermost/mattermost-plugin-starter-template@32c0d25f55405d489aeabe4acb13efb0df126174",
+      "bom-ref": "pkg:github/mattermost/mattermost-plugin-starter-template@a812869362d1e3198d0fb9eb7f5eba23d8b52e5a",
       "name": "mattermost/mattermost-plugin-starter-template",
-      "version": "32c0d25f55405d489aeabe4acb13efb0df126174"
+      "version": "a812869362d1e3198d0fb9eb7f5eba23d8b52e5a"
     }
   },
   "components": [
@@ -7117,10 +7117,10 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:npm/%40mattermost/compass-ui@0.1.0-alpha.15",
+      "bom-ref": "pkg:npm/%40mattermost/compass-ui@0.1.0-alpha.37",
       "name": "@mattermost/compass-ui",
-      "version": "0.1.0-alpha.15",
-      "purl": "pkg:npm/%40mattermost/compass-ui@0.1.0-alpha.15",
+      "version": "0.1.0-alpha.37",
+      "purl": "pkg:npm/%40mattermost/compass-ui@0.1.0-alpha.37",
       "scope": "required",
       "properties": [
         {
@@ -7980,10 +7980,10 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:npm/%40testing-library/user-event@14.6.13",
+      "bom-ref": "pkg:npm/%40testing-library/user-event@14.6.15",
       "name": "@testing-library/user-event",
-      "version": "14.6.13",
-      "purl": "pkg:npm/%40testing-library/user-event@14.6.13",
+      "version": "14.6.15",
+      "purl": "pkg:npm/%40testing-library/user-event@14.6.15",
       "scope": "required",
       "licenses": [
         {
@@ -25874,7 +25874,7 @@
   ],
   "dependencies": [
     {
-      "ref": "pkg:github/mattermost/mattermost-plugin-starter-template@32c0d25f55405d489aeabe4acb13efb0df126174",
+      "ref": "pkg:github/mattermost/mattermost-plugin-starter-template@a812869362d1e3198d0fb9eb7f5eba23d8b52e5a",
       "dependsOn": [
         "pkg:golang/github.com/gorilla/mux@1.8.1",
         "pkg:golang/github.com/mattermost/mattermost/server/public@0.6.1",
@@ -25887,13 +25887,13 @@
         "pkg:npm/%40babel/preset-typescript@7.29.7",
         "pkg:npm/%40mattermost/client@11.9.0",
         "pkg:npm/%40mattermost/compass-icons@0.1.67",
-        "pkg:npm/%40mattermost/compass-ui@0.1.0-alpha.15",
+        "pkg:npm/%40mattermost/compass-ui@0.1.0-alpha.37",
         "pkg:npm/%40mattermost/eslint-plugin@1.1.0-0",
         "pkg:npm/%40mattermost/types@11.9.0",
         "pkg:npm/%40testing-library/dom@10.4.2",
         "pkg:npm/%40testing-library/jest-dom@6.10.0",
         "pkg:npm/%40testing-library/react@16.3.3",
-        "pkg:npm/%40testing-library/user-event@14.6.13",
+        "pkg:npm/%40testing-library/user-event@14.6.15",
         "pkg:npm/%40types/jest@30.0.0",
         "pkg:npm/%40types/node@24.19.2",
         "pkg:npm/%40types/react-dom@18.2.25",
@@ -26997,7 +26997,7 @@
       "dependsOn": []
     },
     {
-      "ref": "pkg:npm/%40mattermost/compass-ui@0.1.0-alpha.15",
+      "ref": "pkg:npm/%40mattermost/compass-ui@0.1.0-alpha.37",
       "dependsOn": []
     },
     {
@@ -27117,7 +27117,7 @@
       "dependsOn": []
     },
     {
-      "ref": "pkg:npm/%40testing-library/user-event@14.6.13",
+      "ref": "pkg:npm/%40testing-library/user-event@14.6.15",
       "dependsOn": []
     },
     {
@@ -29999,6 +29999,72 @@
           "versions": [
             {
               "version": "13.0.6",
+              "status": "affected"
+            }
+          ]
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "UNREACHABLE_DORMANT"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "webapp/package-lock.json"
+        }
+      ]
+    },
+    {
+      "id": "GHSA-rfgr-cjwv-66j6",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/GHSA-rfgr-cjwv-66j6"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:npm/semver@6.3.1",
+          "versions": [
+            {
+              "version": "6.3.1",
+              "status": "affected"
+            }
+          ]
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "UNREACHABLE_DORMANT"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "webapp/package-lock.json"
+        }
+      ]
+    },
+    {
+      "id": "GHSA-rfgr-cjwv-66j6",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/GHSA-rfgr-cjwv-66j6"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:npm/semver@7.8.5",
+          "versions": [
+            {
+              "version": "7.8.5",
               "status": "affected"
             }
           ]

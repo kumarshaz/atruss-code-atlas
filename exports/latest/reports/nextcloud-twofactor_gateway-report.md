@@ -6,7 +6,7 @@ description: Arc42 and Pipeline report for nextcloud/twofactor_gateway
 # Repository Architecture Analysis: nextcloud/twofactor_gateway
 
 ## Metadata
-- **SHA**: `2b21d8ca73854f0ce49f3492267384cad69c802a`
+- **SHA**: `b97a50561f5e7b1b2ec202a632b1fb3ad77a5362`
 - **Primary Ecosystem**: PHP
 
 ## Quality Metrics
@@ -33,7 +33,7 @@ description: Arc42 and Pipeline report for nextcloud/twofactor_gateway
 
 ## Context
 - **Repository**: `nextcloud/twofactor_gateway`
-- **SHA**: `2b21d8ca73854f0ce49f3492267384cad69c802a`
+- **SHA**: `b97a50561f5e7b1b2ec202a632b1fb3ad77a5362`
 - **Ecosystem**: PHP
 - **Framework**: Symfony
 
@@ -153,22 +153,22 @@ Showing top 60 representative components out of 250 across 5 module group(s):
 
 ## 6-Dimension Repository Scorecard
 
-- **Overall Grade**: `D` (60.28/100)
-- **Technical Debt Score**: 39.72
-- **Estimated Remediation Effort**: 191.93h
+- **Overall Grade**: `D` (60.21/100)
+- **Technical Debt Score**: 39.79
+- **Estimated Remediation Effort**: 210.95h
 
 | Dimension | Grade | Score | Weight | Details |
 | :--- | :---: | :---: | :---: | :--- |
 | Code Quality | `A` | 100.00 | 0.20 | avg_cc=0.00, max_cc=0, duplication=0.00%, dead_code=0 |
-| Dependency Health | `A` | 98.55 | 0.15 | dependencies=1968, outdated=0, vulnerable=57, has_lockfile=True |
+| Dependency Health | `A` | 98.09 | 0.15 | dependencies=1968, outdated=0, vulnerable=75, has_lockfile=True |
 | Maintainability | `A` | 100.00 | 0.15 | avg_cognitive=0.00, max_cognitive=0, fitness_violations=0, oversized_files=0 |
 | Pipeline Health | `F` | 0.00 | 0.15 | workflows=19, operational_antipatterns=45, parallel_branches=True |
-| Security | `F` | 0.00 | 0.20 | vulnerabilities=142, secrets=0, pipeline_security_findings=6 |
+| Security | `F` | 0.00 | 0.20 | vulnerabilities=161, secrets=0, pipeline_security_findings=6 |
 | Test Coverage | `C` | 70.00 | 0.15 | coverage=unavailable, ci_test_job=True, test_files_detected=True |
 
 ## Supply Chain Dependencies, Vulnerabilities & Secrets
 
-- **Dependencies Parsed**: 1968 | **Vulnerabilities**: 142 | **Secrets**: 0
+- **Dependencies Parsed**: 1968 | **Vulnerabilities**: 161 | **Secrets**: 0
 
 ### Known Vulnerabilities (OSV)
 - **[MEDIUM] `GHSA-2328-f5f3-gj25`** `node-forge` `0.10.0` (fixed: `none`, UNREACHABLE_DORMANT)

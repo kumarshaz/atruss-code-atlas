@@ -6,17 +6,17 @@ description: Arc42 and Pipeline report for bitwarden/passwordless-dotnet
 # Repository Architecture Analysis: bitwarden/passwordless-dotnet
 
 ## Metadata
-- **SHA**: `486c4e93de361542dcf8d3a2a116bdda0e04d6c3`
+- **SHA**: `e3911f8f34791d26fa04f444fdec1528974ada0b`
 - **Primary Ecosystem**: .NET
 
 ## Quality Metrics
 - **ast_engine**: tree-sitter
-- **avg_cognitive_complexity**: 0.46
-- **avg_cyclomatic_complexity**: 1.49
+- **avg_cognitive_complexity**: 0.45
+- **avg_cyclomatic_complexity**: 1.48
 - **component_count**: 17
 - **dead_code_count**: 23
 - **dead_code_symbols**: 23 entry(ies)
-- **duplication_pct**: 70.75
+- **duplication_pct**: 70.98
 - **file_complexities**: 25 entry(ies)
 - **files_analyzed**: 92
 - **fitness_passed**: False
@@ -33,7 +33,7 @@ description: Arc42 and Pipeline report for bitwarden/passwordless-dotnet
 
 ## Context
 - **Repository**: `bitwarden/passwordless-dotnet`
-- **SHA**: `486c4e93de361542dcf8d3a2a116bdda0e04d6c3`
+- **SHA**: `e3911f8f34791d26fa04f444fdec1528974ada0b`
 - **Ecosystem**: .NET
 - **Framework**: ASP.NET Core
 
@@ -110,20 +110,20 @@ graph TD;
 
 - **Overall Grade**: `D` (67.43/100)
 - **Technical Debt Score**: 32.57
-- **Estimated Remediation Effort**: 42.04h
+- **Estimated Remediation Effort**: 42.09h
 
 | Dimension | Grade | Score | Weight | Details |
 | :--- | :---: | :---: | :---: | :--- |
-| Code Quality | `F` | 55.00 | 0.20 | avg_cc=1.49, max_cc=9, duplication=70.75%, dead_code=23 |
+| Code Quality | `F` | 55.00 | 0.20 | avg_cc=1.48, max_cc=9, duplication=70.98%, dead_code=23 |
 | Dependency Health | `B` | 83.84 | 0.15 | dependencies=43, outdated=0, vulnerable=1, has_lockfile=False |
-| Maintainability | `B` | 89.00 | 0.15 | avg_cognitive=0.46, max_cognitive=10, fitness_violations=1, oversized_files=1 |
+| Maintainability | `B` | 89.00 | 0.15 | avg_cognitive=0.45, max_cognitive=10, fitness_violations=1, oversized_files=1 |
 | Pipeline Health | `B` | 84.00 | 0.15 | workflows=1, operational_antipatterns=6, parallel_branches=True |
 | Security | `F` | 37.00 | 0.20 | vulnerabilities=1, secrets=0, pipeline_security_findings=4 |
 | Test Coverage | `C` | 70.00 | 0.15 | coverage=unavailable, ci_test_job=True, test_files_detected=True |
 
 ## Architecture Fitness & Workspace Boundaries
 
-- **[MEDIUM] `ATRUSS-ARCH-005` (COMPLEXITY_THRESHOLD)**: Repository duplication_pct (70.75) exceeds policy threshold (15.0).
+- **[MEDIUM] `ATRUSS-ARCH-005` (COMPLEXITY_THRESHOLD)**: Repository duplication_pct (70.98) exceeds policy threshold (15.0).
 
 ## Supply Chain Dependencies, Vulnerabilities & Secrets
 

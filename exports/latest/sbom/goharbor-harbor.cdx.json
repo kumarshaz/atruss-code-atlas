@@ -2,7 +2,7 @@
   "$schema": "http://cyclonedx.org/schema/bom-1.6.schema.json",
   "bomFormat": "CycloneDX",
   "specVersion": "1.6",
-  "serialNumber": "urn:uuid:e9edb1b8-3df6-4541-a2e3-edfd23b05b6a",
+  "serialNumber": "urn:uuid:22aa28ed-630c-4afd-b0e5-55cec6c5c045",
   "version": 1,
   "metadata": {
     "tools": {
@@ -16,9 +16,9 @@
     },
     "component": {
       "type": "application",
-      "bom-ref": "pkg:github/goharbor/harbor@356a844fa5530c9fc5af33f41a41f6fd46a2e9ab",
+      "bom-ref": "pkg:github/goharbor/harbor@f962686769fc218146a49fc8cd23f1b218ab7363",
       "name": "goharbor/harbor",
-      "version": "356a844fa5530c9fc5af33f41a41f6fd46a2e9ab"
+      "version": "f962686769fc218146a49fc8cd23f1b218ab7363"
     }
   },
   "components": [
@@ -42611,10 +42611,10 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:npm/semver@5.7.2",
+      "bom-ref": "pkg:npm/semver@5.7.3",
       "name": "semver",
-      "version": "5.7.2",
-      "purl": "pkg:npm/semver@5.7.2",
+      "version": "5.7.3",
+      "purl": "pkg:npm/semver@5.7.3",
       "scope": "optional",
       "licenses": [
         {
@@ -42640,10 +42640,10 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:npm/semver@6.3.1",
+      "bom-ref": "pkg:npm/semver@6.3.2",
       "name": "semver",
-      "version": "6.3.1",
-      "purl": "pkg:npm/semver@6.3.1",
+      "version": "6.3.2",
+      "purl": "pkg:npm/semver@6.3.2",
       "scope": "optional",
       "licenses": [
         {
@@ -48579,7 +48579,7 @@
   ],
   "dependencies": [
     {
-      "ref": "pkg:github/goharbor/harbor@356a844fa5530c9fc5af33f41a41f6fd46a2e9ab",
+      "ref": "pkg:github/goharbor/harbor@f962686769fc218146a49fc8cd23f1b218ab7363",
       "dependsOn": [
         "pkg:golang/github.com/FZambia/sentinel@1.1.1",
         "pkg:golang/github.com/Masterminds/semver/v3@3.5.0",
@@ -54800,11 +54800,11 @@
       "dependsOn": []
     },
     {
-      "ref": "pkg:npm/semver@5.7.2",
+      "ref": "pkg:npm/semver@5.7.3",
       "dependsOn": []
     },
     {
-      "ref": "pkg:npm/semver@6.3.1",
+      "ref": "pkg:npm/semver@6.3.2",
       "dependsOn": []
     },
     {
@@ -59190,6 +59190,39 @@
       ]
     },
     {
+      "id": "GHSA-p4f5-76q4-ffq7",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/GHSA-p4f5-76q4-ffq7"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:npm/vite@7.3.6",
+          "versions": [
+            {
+              "version": "7.3.6",
+              "status": "affected"
+            }
+          ]
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "UNREACHABLE_DORMANT"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "src/portal/package-lock.json"
+        }
+      ]
+    },
+    {
       "id": "GHSA-p96f-8xj2-g85p",
       "source": {
         "name": "OSV",
@@ -59714,6 +59747,72 @@
         {
           "name": "atruss:manifest_file",
           "value": "src/portal/package-lock.json"
+        }
+      ]
+    },
+    {
+      "id": "GHSA-rfgr-cjwv-66j6",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/GHSA-rfgr-cjwv-66j6"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:npm/semver@7.7.4",
+          "versions": [
+            {
+              "version": "7.7.4",
+              "status": "affected"
+            }
+          ]
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "UNREACHABLE_DORMANT"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "src/portal/package-lock.json"
+        }
+      ]
+    },
+    {
+      "id": "GHSA-rfgr-cjwv-66j6",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/GHSA-rfgr-cjwv-66j6"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:npm/semver@7.8.2",
+          "versions": [
+            {
+              "version": "7.8.2",
+              "status": "affected"
+            }
+          ]
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "UNREACHABLE_DORMANT"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "src/portal/app-swagger-ui/package-lock.json"
         }
       ]
     },

@@ -2,7 +2,7 @@
   "$schema": "http://cyclonedx.org/schema/bom-1.6.schema.json",
   "bomFormat": "CycloneDX",
   "specVersion": "1.6",
-  "serialNumber": "urn:uuid:5a6fa16e-c533-4b16-a2f5-fcb143d8befc",
+  "serialNumber": "urn:uuid:440cfda3-f4f1-477d-9896-35c28f441b7f",
   "version": 1,
   "metadata": {
     "tools": {
@@ -16,12 +16,34 @@
     },
     "component": {
       "type": "application",
-      "bom-ref": "pkg:github/getsentry/sentry-symfony@ff3377d6938837c5623fc19c247bef3b920ad1e7",
+      "bom-ref": "pkg:github/getsentry/sentry-symfony@2568367715163cbc65e199a932f71f8227d8414a",
       "name": "getsentry/sentry-symfony",
-      "version": "ff3377d6938837c5623fc19c247bef3b920ad1e7"
+      "version": "2568367715163cbc65e199a932f71f8227d8414a"
     }
   },
   "components": [
+    {
+      "type": "library",
+      "bom-ref": "pkg:composer/composer-runtime-api@2.0",
+      "name": "composer-runtime-api",
+      "version": "2.0",
+      "purl": "pkg:composer/composer-runtime-api@2.0",
+      "scope": "required",
+      "properties": [
+        {
+          "name": "atruss:ecosystem",
+          "value": "composer"
+        },
+        {
+          "name": "atruss:is_direct",
+          "value": "true"
+        },
+        {
+          "name": "atruss:manifest_files",
+          "value": "composer.json"
+        }
+      ]
+    },
     {
       "type": "library",
       "bom-ref": "pkg:composer/doctrine/dbal@2.13",
@@ -115,28 +137,6 @@
       "bom-ref": "pkg:composer/guzzlehttp/psr7",
       "name": "guzzlehttp/psr7",
       "purl": "pkg:composer/guzzlehttp/psr7",
-      "scope": "required",
-      "properties": [
-        {
-          "name": "atruss:ecosystem",
-          "value": "composer"
-        },
-        {
-          "name": "atruss:is_direct",
-          "value": "true"
-        },
-        {
-          "name": "atruss:manifest_files",
-          "value": "composer.json"
-        }
-      ]
-    },
-    {
-      "type": "library",
-      "bom-ref": "pkg:composer/jean85/pretty-package-versions@1.5",
-      "name": "jean85/pretty-package-versions",
-      "version": "1.5",
-      "purl": "pkg:composer/jean85/pretty-package-versions@1.5",
       "scope": "required",
       "properties": [
         {
@@ -287,10 +287,10 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:composer/sentry/sentry@4.38.0",
+      "bom-ref": "pkg:composer/sentry/sentry@5.0",
       "name": "sentry/sentry",
-      "version": "4.38.0",
-      "purl": "pkg:composer/sentry/sentry@4.38.0",
+      "version": "5.0",
+      "purl": "pkg:composer/sentry/sentry@5.0",
       "scope": "required",
       "properties": [
         {
@@ -749,6 +749,28 @@
     },
     {
       "type": "library",
+      "bom-ref": "pkg:composer/symfony/string@5.4.47",
+      "name": "symfony/string",
+      "version": "5.4.47",
+      "purl": "pkg:composer/symfony/string@5.4.47",
+      "scope": "optional",
+      "properties": [
+        {
+          "name": "atruss:ecosystem",
+          "value": "composer"
+        },
+        {
+          "name": "atruss:is_direct",
+          "value": "false"
+        },
+        {
+          "name": "atruss:manifest_files",
+          "value": "composer.json"
+        }
+      ]
+    },
+    {
+      "type": "library",
       "bom-ref": "pkg:composer/symfony/twig-bundle@4.4.20",
       "name": "symfony/twig-bundle",
       "version": "4.4.20",
@@ -816,11 +838,11 @@
   ],
   "dependencies": [
     {
-      "ref": "pkg:github/getsentry/sentry-symfony@ff3377d6938837c5623fc19c247bef3b920ad1e7",
+      "ref": "pkg:github/getsentry/sentry-symfony@2568367715163cbc65e199a932f71f8227d8414a",
       "dependsOn": [
+        "pkg:composer/composer-runtime-api@2.0",
         "pkg:composer/guzzlehttp/psr7",
-        "pkg:composer/jean85/pretty-package-versions@1.5",
-        "pkg:composer/sentry/sentry@4.38.0",
+        "pkg:composer/sentry/sentry@5.0",
         "pkg:composer/symfony/cache-contracts@1.1",
         "pkg:composer/symfony/config@4.4.20",
         "pkg:composer/symfony/console@4.4.20",
@@ -831,6 +853,10 @@
         "pkg:composer/symfony/psr-http-message-bridge@1.2",
         "pkg:composer/symfony/yaml@4.4.20"
       ]
+    },
+    {
+      "ref": "pkg:composer/composer-runtime-api@2.0",
+      "dependsOn": []
     },
     {
       "ref": "pkg:composer/doctrine/dbal@2.13",
@@ -850,10 +876,6 @@
     },
     {
       "ref": "pkg:composer/guzzlehttp/psr7",
-      "dependsOn": []
-    },
-    {
-      "ref": "pkg:composer/jean85/pretty-package-versions@1.5",
       "dependsOn": []
     },
     {
@@ -881,7 +903,7 @@
       "dependsOn": []
     },
     {
-      "ref": "pkg:composer/sentry/sentry@4.38.0",
+      "ref": "pkg:composer/sentry/sentry@5.0",
       "dependsOn": []
     },
     {
@@ -962,6 +984,10 @@
     },
     {
       "ref": "pkg:composer/symfony/security-http@4.4.20",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:composer/symfony/string@5.4.47",
       "dependsOn": []
     },
     {

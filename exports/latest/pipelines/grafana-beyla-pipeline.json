@@ -1,8 +1,8 @@
 {
   "org": "grafana",
   "repository": "beyla",
-  "sha": "0d6b50e9c947ab60d8e686f122d9b0f5ab8c98ab",
-  "analyzed_at": "2026-12-13T22:37:42Z",
+  "sha": "7a8fa41f300408067a6a3f361febf28fedfbf8e0",
+  "analyzed_at": "2026-12-20T13:14:03Z",
   "workflows": [
     {
       "id": "_required-check-scope.yml",
@@ -157,7 +157,7 @@
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/agent_fix-obi.yml",
           "start_line": 13,
-          "end_line": 424,
+          "end_line": 419,
           "remediation": "Parallelize independent jobs such as linting, unit testing, and security scanning to reduce pipeline cycle time."
         },
         {
@@ -167,8 +167,8 @@
           "message": "Job 'triage' step 6 interpolates untrusted event context or writes untrusted data to $GITHUB_ENV/$GITHUB_PATH.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/agent_fix-obi.yml",
-          "start_line": 176,
-          "end_line": 185,
+          "start_line": 174,
+          "end_line": 183,
           "remediation": "Pass untrusted GitHub context values through intermediate step 'env:' variables, quote shell expansions, and avoid writing untrusted data to $GITHUB_ENV or $GITHUB_PATH."
         },
         {
@@ -178,8 +178,8 @@
           "message": "Job 'plan' step 7 interpolates untrusted event context or writes untrusted data to $GITHUB_ENV/$GITHUB_PATH.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/agent_fix-obi.yml",
-          "start_line": 265,
-          "end_line": 274,
+          "start_line": 262,
+          "end_line": 271,
           "remediation": "Pass untrusted GitHub context values through intermediate step 'env:' variables, quote shell expansions, and avoid writing untrusted data to $GITHUB_ENV or $GITHUB_PATH."
         },
         {
@@ -189,8 +189,8 @@
           "message": "Job 'implement' step 8 interpolates untrusted event context or writes untrusted data to $GITHUB_ENV/$GITHUB_PATH.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/agent_fix-obi.yml",
-          "start_line": 359,
-          "end_line": 368,
+          "start_line": 355,
+          "end_line": 364,
           "remediation": "Pass untrusted GitHub context values through intermediate step 'env:' variables, quote shell expansions, and avoid writing untrusted data to $GITHUB_ENV or $GITHUB_PATH."
         }
       ]
@@ -205,160 +205,45 @@
       ],
       "jobs": [
         {
-          "id": "preflight-obi-adoption",
-          "name": "Sample and reconcile exact OBI source",
+          "id": "update-obi",
+          "name": "Update OBI submodule and open PR",
           "runner": "ubuntu-latest",
-          "steps_count": 3,
+          "steps_count": 8,
           "needs": []
-        },
-        {
-          "id": "prepare-obi-adoption",
-          "name": "Generate the exact-SHA OBI adoption candidate without write credentials",
-          "runner": "ubuntu-latest",
-          "steps_count": 7,
-          "needs": [
-            "preflight-obi-adoption"
-          ]
-        },
-        {
-          "id": "publish-obi-adoption",
-          "name": "Publish the selected build as a draft PR",
-          "runner": "ubuntu-latest",
-          "steps_count": 7,
-          "needs": [
-            "preflight-obi-adoption",
-            "prepare-obi-adoption"
-          ]
-        },
-        {
-          "id": "reconcile-managed-obi-adoption",
-          "name": "Reconcile managed adoption status and deadline",
-          "runner": "ubuntu-latest",
-          "steps_count": 2,
-          "needs": [
-            "preflight-obi-adoption"
-          ]
-        },
-        {
-          "id": "writer-disabled-report",
-          "name": "Report without public writes while writer is disabled",
-          "runner": "ubuntu-latest",
-          "steps_count": 1,
-          "needs": [
-            "preflight-obi-adoption"
-          ]
         }
       ],
       "dag_metrics": {
-        "node_count": 5,
-        "edge_count": 5,
+        "node_count": 1,
+        "edge_count": 0,
         "is_valid_dag": true,
-        "max_depth": 2
+        "max_depth": 0
       },
       "cross_workflow_edges": [],
       "blast_radius": {
         "betweenness_centrality": {
-          "preflight-obi-adoption": 0.0,
-          "prepare-obi-adoption": 0.0,
-          "publish-obi-adoption": 0.0,
-          "reconcile-managed-obi-adoption": 0.0,
-          "writer-disabled-report": 0.0
+          "update-obi": 0.0
         },
         "pagerank": {
-          "preflight-obi-adoption": 0.145336,
-          "prepare-obi-adoption": 0.176219,
-          "publish-obi-adoption": 0.326006,
-          "reconcile-managed-obi-adoption": 0.176219,
-          "writer-disabled-report": 0.176219
+          "update-obi": 1.0
         },
         "downstream_impact": {
-          "preflight-obi-adoption": [
-            "prepare-obi-adoption",
-            "publish-obi-adoption",
-            "reconcile-managed-obi-adoption",
-            "writer-disabled-report"
-          ],
-          "prepare-obi-adoption": [
-            "publish-obi-adoption"
-          ],
-          "publish-obi-adoption": [],
-          "reconcile-managed-obi-adoption": [],
-          "writer-disabled-report": []
+          "update-obi": []
         },
         "critical_nodes": [
-          "publish-obi-adoption",
-          "prepare-obi-adoption",
-          "reconcile-managed-obi-adoption",
-          "writer-disabled-report",
-          "preflight-obi-adoption"
+          "update-obi"
         ],
-        "max_blast_radius": 4
+        "max_blast_radius": 0
       },
       "anti_patterns": [
         {
-          "rule_id": "ATRUSS-PIPE-001",
-          "type": "NO_TEST_GATE",
-          "severity": "HIGH",
-          "message": "HIGH: Job 'publish-obi-adoption' performs deployment without an upstream test job in its 'needs:' chain.",
-          "entity_type": "PIPELINE",
-          "file_source": ".github/workflows/bot_sync-obi-submodule.yml",
-          "start_line": 236,
-          "end_line": 369,
-          "remediation": "Add a 'needs:' dependency on a test or verification job before executing deployment steps."
-        },
-        {
           "rule_id": "ATRUSS-PIPE-012",
           "type": "NO_TIMEOUT",
           "severity": "LOW",
-          "message": "Job 'preflight-obi-adoption' omits 'timeout-minutes', risking 360-minute hung runners.",
+          "message": "Job 'update-obi' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/bot_sync-obi-submodule.yml",
-          "start_line": 25,
-          "end_line": 71,
-          "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
-        },
-        {
-          "rule_id": "ATRUSS-PIPE-012",
-          "type": "NO_TIMEOUT",
-          "severity": "LOW",
-          "message": "Job 'prepare-obi-adoption' omits 'timeout-minutes', risking 360-minute hung runners.",
-          "entity_type": "PIPELINE",
-          "file_source": ".github/workflows/bot_sync-obi-submodule.yml",
-          "start_line": 72,
-          "end_line": 234,
-          "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
-        },
-        {
-          "rule_id": "ATRUSS-PIPE-012",
-          "type": "NO_TIMEOUT",
-          "severity": "LOW",
-          "message": "Job 'publish-obi-adoption' omits 'timeout-minutes', risking 360-minute hung runners.",
-          "entity_type": "PIPELINE",
-          "file_source": ".github/workflows/bot_sync-obi-submodule.yml",
-          "start_line": 236,
-          "end_line": 369,
-          "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
-        },
-        {
-          "rule_id": "ATRUSS-PIPE-012",
-          "type": "NO_TIMEOUT",
-          "severity": "LOW",
-          "message": "Job 'reconcile-managed-obi-adoption' omits 'timeout-minutes', risking 360-minute hung runners.",
-          "entity_type": "PIPELINE",
-          "file_source": ".github/workflows/bot_sync-obi-submodule.yml",
-          "start_line": 370,
-          "end_line": 404,
-          "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
-        },
-        {
-          "rule_id": "ATRUSS-PIPE-012",
-          "type": "NO_TIMEOUT",
-          "severity": "LOW",
-          "message": "Job 'writer-disabled-report' omits 'timeout-minutes', risking 360-minute hung runners.",
-          "entity_type": "PIPELINE",
-          "file_source": ".github/workflows/bot_sync-obi-submodule.yml",
-          "start_line": 405,
-          "end_line": 418,
+          "start_line": 16,
+          "end_line": 95,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         }
       ]
@@ -1085,169 +970,6 @@
       ]
     },
     {
-      "id": "obi-adoption-preflight.yml",
-      "path": ".github/workflows/obi-adoption-preflight.yml",
-      "name": "OBI adoption preflight",
-      "triggers": [
-        "workflow_dispatch"
-      ],
-      "jobs": [
-        {
-          "id": "preflight",
-          "name": "preflight",
-          "runner": "ubuntu-latest",
-          "steps_count": 2,
-          "needs": []
-        }
-      ],
-      "dag_metrics": {
-        "node_count": 1,
-        "edge_count": 0,
-        "is_valid_dag": true,
-        "max_depth": 0
-      },
-      "cross_workflow_edges": [],
-      "blast_radius": {
-        "betweenness_centrality": {
-          "preflight": 0.0
-        },
-        "pagerank": {
-          "preflight": 1.0
-        },
-        "downstream_impact": {
-          "preflight": []
-        },
-        "critical_nodes": [
-          "preflight"
-        ],
-        "max_blast_radius": 0
-      },
-      "anti_patterns": []
-    },
-    {
-      "id": "obi-adoption-repair.yml",
-      "path": ".github/workflows/obi-adoption-repair.yml",
-      "name": "OBI adoption repair worker",
-      "triggers": [
-        "workflow_call"
-      ],
-      "jobs": [
-        {
-          "id": "collect",
-          "name": "collect",
-          "runner": "ubuntu-latest",
-          "steps_count": 3,
-          "needs": []
-        },
-        {
-          "id": "analyze",
-          "name": "analyze",
-          "runner": "ubuntu-latest",
-          "steps_count": 6,
-          "needs": [
-            "collect"
-          ]
-        },
-        {
-          "id": "test",
-          "name": "test",
-          "runner": "ubuntu-latest",
-          "steps_count": 7,
-          "needs": [
-            "analyze"
-          ]
-        },
-        {
-          "id": "publish",
-          "name": "publish",
-          "runner": "ubuntu-latest",
-          "steps_count": 4,
-          "needs": [
-            "collect",
-            "analyze",
-            "test"
-          ]
-        },
-        {
-          "id": "result",
-          "name": "result",
-          "runner": "ubuntu-latest",
-          "steps_count": 1,
-          "needs": [
-            "collect",
-            "analyze",
-            "test",
-            "publish"
-          ]
-        }
-      ],
-      "dag_metrics": {
-        "node_count": 5,
-        "edge_count": 9,
-        "is_valid_dag": true,
-        "max_depth": 4
-      },
-      "cross_workflow_edges": [],
-      "blast_radius": {
-        "betweenness_centrality": {
-          "analyze": 0.083333,
-          "collect": 0.0,
-          "publish": 0.0,
-          "result": 0.0,
-          "test": 0.0
-        },
-        "pagerank": {
-          "analyze": 0.128431,
-          "collect": 0.100076,
-          "publish": 0.222817,
-          "result": 0.412212,
-          "test": 0.136465
-        },
-        "downstream_impact": {
-          "analyze": [
-            "publish",
-            "result",
-            "test"
-          ],
-          "collect": [
-            "analyze",
-            "publish",
-            "result",
-            "test"
-          ],
-          "publish": [
-            "result"
-          ],
-          "result": [],
-          "test": [
-            "publish",
-            "result"
-          ]
-        },
-        "critical_nodes": [
-          "result",
-          "publish",
-          "analyze",
-          "test",
-          "collect"
-        ],
-        "max_blast_radius": 4
-      },
-      "anti_patterns": [
-        {
-          "rule_id": "ATRUSS-PIPE-012",
-          "type": "NO_TIMEOUT",
-          "severity": "LOW",
-          "message": "Job 'result' omits 'timeout-minutes', risking 360-minute hung runners.",
-          "entity_type": "PIPELINE",
-          "file_source": ".github/workflows/obi-adoption-repair.yml",
-          "start_line": 282,
-          "end_line": 306,
-          "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
-        }
-      ]
-    },
-    {
       "id": "promote-patch-to-stable.yml",
       "path": ".github/workflows/promote-patch-to-stable.yml",
       "name": "Promote patch to stable release",
@@ -1744,8 +1466,8 @@
           "message": "HIGH: Job 'build' performs deployment without an upstream test job in its 'needs:' chain.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/publish_inject_sdk_image.yml",
-          "start_line": 87,
-          "end_line": 148,
+          "start_line": 89,
+          "end_line": 150,
           "remediation": "Add a 'needs:' dependency on a test or verification job before executing deployment steps."
         },
         {
@@ -1755,8 +1477,8 @@
           "message": "Job 'resolve-version' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/publish_inject_sdk_image.yml",
-          "start_line": 30,
-          "end_line": 86,
+          "start_line": 32,
+          "end_line": 88,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         },
         {
@@ -1766,8 +1488,8 @@
           "message": "Job 'build' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/publish_inject_sdk_image.yml",
-          "start_line": 87,
-          "end_line": 148,
+          "start_line": 89,
+          "end_line": 150,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         },
         {
@@ -1777,8 +1499,8 @@
           "message": "Job 'create-manifest' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/publish_inject_sdk_image.yml",
-          "start_line": 150,
-          "end_line": 203,
+          "start_line": 152,
+          "end_line": 205,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         }
       ]
@@ -1800,8 +1522,8 @@
           "needs": []
         },
         {
-          "id": "obi-adoption-tests",
-          "name": "Release reconciliation and OBI adoption tests",
+          "id": "release-reconciliation-tests",
+          "name": "Release reconciliation observer tests",
           "runner": "ubuntu-latest",
           "steps_count": 2,
           "needs": []
@@ -1847,7 +1569,7 @@
             "generate",
             "lint",
             "lint-dashboard",
-            "obi-adoption-tests",
+            "release-reconciliation-tests",
             "unit-test"
           ]
         }
@@ -1865,7 +1587,7 @@
           "generate": 0.0,
           "lint": 0.0,
           "lint-dashboard": 0.0,
-          "obi-adoption-tests": 0.0,
+          "release-reconciliation-tests": 0.0,
           "unit-test": 0.0,
           "vendor-obi-macos": 0.0
         },
@@ -1874,7 +1596,7 @@
           "generate": 0.085239,
           "lint": 0.10939,
           "lint-dashboard": 0.085239,
-          "obi-adoption-tests": 0.085239,
+          "release-reconciliation-tests": 0.085239,
           "unit-test": 0.10939,
           "vendor-obi-macos": 0.085239
         },
@@ -1891,7 +1613,7 @@
           "lint-dashboard": [
             "core-ci"
           ],
-          "obi-adoption-tests": [
+          "release-reconciliation-tests": [
             "core-ci"
           ],
           "unit-test": [
@@ -1905,7 +1627,7 @@
           "unit-test",
           "generate",
           "lint-dashboard",
-          "obi-adoption-tests",
+          "release-reconciliation-tests",
           "vendor-obi-macos"
         ],
         "max_blast_radius": 3
@@ -1915,7 +1637,7 @@
           "rule_id": "ATRUSS-PIPE-001",
           "type": "NO_TEST_GATE",
           "severity": "CRITICAL",
-          "message": "CRITICAL: Job 'obi-adoption-tests' performs deployment without upstream test gates ('needs:' block is empty).",
+          "message": "CRITICAL: Job 'release-reconciliation-tests' performs deployment without upstream test gates ('needs:' block is empty).",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/pull_request.yml",
           "start_line": 44,
@@ -1952,6 +1674,15 @@
           "needs": []
         },
         {
+          "id": "build-java-agent",
+          "name": "Build Java agent",
+          "runner": "ubuntu-latest",
+          "steps_count": 2,
+          "needs": [
+            "scope"
+          ]
+        },
+        {
           "id": "test-matrix",
           "name": "Build Beyla integration matrix",
           "runner": "ubuntu-x64",
@@ -1964,9 +1695,10 @@
           "id": "test",
           "name": "${{ matrix.description }}",
           "runner": "ubuntu-x64",
-          "steps_count": 10,
+          "steps_count": 11,
           "needs": [
-            "test-matrix"
+            "test-matrix",
+            "build-java-agent"
           ]
         },
         {
@@ -1982,8 +1714,8 @@
         }
       ],
       "dag_metrics": {
-        "node_count": 4,
-        "edge_count": 5,
+        "node_count": 5,
+        "edge_count": 7,
         "is_valid_dag": true,
         "max_depth": 3
       },
@@ -1997,20 +1729,27 @@
       ],
       "blast_radius": {
         "betweenness_centrality": {
+          "build-java-agent": 0.041667,
           "required-check": 0.0,
           "scope": 0.0,
-          "test": 0.0,
-          "test-matrix": 0.166667
+          "test": 0.083333,
+          "test-matrix": 0.041667
         },
         "pagerank": {
-          "required-check": 0.457231,
-          "scope": 0.134661,
-          "test": 0.216216,
-          "test-matrix": 0.191893
+          "build-java-agent": 0.124929,
+          "required-check": 0.396161,
+          "scope": 0.097348,
+          "test": 0.256632,
+          "test-matrix": 0.124929
         },
         "downstream_impact": {
+          "build-java-agent": [
+            "required-check",
+            "test"
+          ],
           "required-check": [],
           "scope": [
+            "build-java-agent",
             "required-check",
             "test",
             "test-matrix"
@@ -2025,11 +1764,12 @@
         },
         "critical_nodes": [
           "required-check",
-          "test-matrix",
           "test",
+          "build-java-agent",
+          "test-matrix",
           "scope"
         ],
-        "max_blast_radius": 3
+        "max_blast_radius": 4
       },
       "anti_patterns": [
         {
@@ -2039,8 +1779,8 @@
           "message": "Job 'test-matrix' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/pull_request_beyla_integration_tests.yml",
-          "start_line": 38,
-          "end_line": 58,
+          "start_line": 58,
+          "end_line": 78,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         }
       ]
@@ -2115,6 +1855,15 @@
           "needs": []
         },
         {
+          "id": "build-java-agent",
+          "name": "Build Java agent",
+          "runner": "ubuntu-latest",
+          "steps_count": 2,
+          "needs": [
+            "scope"
+          ]
+        },
+        {
           "id": "test-matrix",
           "name": "Build integration matrix",
           "runner": "ubuntu-latest",
@@ -2127,9 +1876,10 @@
           "id": "test",
           "name": "${{ matrix.description }}",
           "runner": "ubuntu-latest",
-          "steps_count": 15,
+          "steps_count": 16,
           "needs": [
-            "test-matrix"
+            "test-matrix",
+            "build-java-agent"
           ]
         },
         {
@@ -2145,8 +1895,8 @@
         }
       ],
       "dag_metrics": {
-        "node_count": 4,
-        "edge_count": 5,
+        "node_count": 5,
+        "edge_count": 7,
         "is_valid_dag": true,
         "max_depth": 3
       },
@@ -2160,20 +1910,27 @@
       ],
       "blast_radius": {
         "betweenness_centrality": {
+          "build-java-agent": 0.041667,
           "required-check": 0.0,
           "scope": 0.0,
-          "test": 0.0,
-          "test-matrix": 0.166667
+          "test": 0.083333,
+          "test-matrix": 0.041667
         },
         "pagerank": {
-          "required-check": 0.457231,
-          "scope": 0.134661,
-          "test": 0.216216,
-          "test-matrix": 0.191893
+          "build-java-agent": 0.124929,
+          "required-check": 0.396161,
+          "scope": 0.097348,
+          "test": 0.256632,
+          "test-matrix": 0.124929
         },
         "downstream_impact": {
+          "build-java-agent": [
+            "required-check",
+            "test"
+          ],
           "required-check": [],
           "scope": [
+            "build-java-agent",
             "required-check",
             "test",
             "test-matrix"
@@ -2188,11 +1945,12 @@
         },
         "critical_nodes": [
           "required-check",
-          "test-matrix",
           "test",
+          "build-java-agent",
+          "test-matrix",
           "scope"
         ],
-        "max_blast_radius": 3
+        "max_blast_radius": 4
       },
       "anti_patterns": []
     },
@@ -2213,6 +1971,15 @@
           "needs": []
         },
         {
+          "id": "build-java-agent",
+          "name": "Build Java agent",
+          "runner": "ubuntu-latest",
+          "steps_count": 2,
+          "needs": [
+            "scope"
+          ]
+        },
+        {
           "id": "test-matrix",
           "name": "Build ARM integration matrix",
           "runner": "ubuntu-latest",
@@ -2225,9 +1992,10 @@
           "id": "test",
           "name": "${{ matrix.description }}",
           "runner": "ubuntu-26.04-arm",
-          "steps_count": 13,
+          "steps_count": 14,
           "needs": [
-            "test-matrix"
+            "test-matrix",
+            "build-java-agent"
           ]
         },
         {
@@ -2243,8 +2011,8 @@
         }
       ],
       "dag_metrics": {
-        "node_count": 4,
-        "edge_count": 5,
+        "node_count": 5,
+        "edge_count": 7,
         "is_valid_dag": true,
         "max_depth": 3
       },
@@ -2258,20 +2026,27 @@
       ],
       "blast_radius": {
         "betweenness_centrality": {
+          "build-java-agent": 0.041667,
           "required-check": 0.0,
           "scope": 0.0,
-          "test": 0.0,
-          "test-matrix": 0.166667
+          "test": 0.083333,
+          "test-matrix": 0.041667
         },
         "pagerank": {
-          "required-check": 0.457231,
-          "scope": 0.134661,
-          "test": 0.216216,
-          "test-matrix": 0.191893
+          "build-java-agent": 0.124929,
+          "required-check": 0.396161,
+          "scope": 0.097348,
+          "test": 0.256632,
+          "test-matrix": 0.124929
         },
         "downstream_impact": {
+          "build-java-agent": [
+            "required-check",
+            "test"
+          ],
           "required-check": [],
           "scope": [
+            "build-java-agent",
             "required-check",
             "test",
             "test-matrix"
@@ -2286,11 +2061,12 @@
         },
         "critical_nodes": [
           "required-check",
-          "test-matrix",
           "test",
+          "build-java-agent",
+          "test-matrix",
           "scope"
         ],
-        "max_blast_radius": 3
+        "max_blast_radius": 4
       },
       "anti_patterns": []
     },
@@ -2311,6 +2087,15 @@
           "needs": []
         },
         {
+          "id": "build-java-agent",
+          "name": "Build Java agent",
+          "runner": "ubuntu-latest",
+          "steps_count": 2,
+          "needs": [
+            "scope"
+          ]
+        },
+        {
           "id": "test-matrix",
           "name": "Build integration k8s matrix",
           "runner": "ubuntu-latest",
@@ -2323,10 +2108,11 @@
           "id": "test",
           "name": "${{ matrix.basename }}",
           "runner": "ubuntu-latest",
-          "steps_count": 14,
+          "steps_count": 15,
           "needs": [
             "scope",
-            "test-matrix"
+            "test-matrix",
+            "build-java-agent"
           ]
         },
         {
@@ -2342,8 +2128,8 @@
         }
       ],
       "dag_metrics": {
-        "node_count": 4,
-        "edge_count": 6,
+        "node_count": 5,
+        "edge_count": 8,
         "is_valid_dag": true,
         "max_depth": 3
       },
@@ -2357,20 +2143,27 @@
       ],
       "blast_radius": {
         "betweenness_centrality": {
+          "build-java-agent": 0.0,
           "required-check": 0.0,
           "scope": 0.0,
-          "test": 0.0,
+          "test": 0.083333,
           "test-matrix": 0.0
         },
         "pagerank": {
-          "required-check": 0.451376,
-          "scope": 0.133417,
-          "test": 0.243987,
-          "test-matrix": 0.171219
+          "build-java-agent": 0.118224,
+          "required-check": 0.397087,
+          "scope": 0.097505,
+          "test": 0.26896,
+          "test-matrix": 0.118224
         },
         "downstream_impact": {
+          "build-java-agent": [
+            "required-check",
+            "test"
+          ],
           "required-check": [],
           "scope": [
+            "build-java-agent",
             "required-check",
             "test",
             "test-matrix"
@@ -2386,10 +2179,11 @@
         "critical_nodes": [
           "required-check",
           "test",
+          "build-java-agent",
           "test-matrix",
           "scope"
         ],
-        "max_blast_radius": 3
+        "max_blast_radius": 4
       },
       "anti_patterns": []
     },
@@ -2408,6 +2202,15 @@
           "runner": "unspecified",
           "steps_count": 0,
           "needs": []
+        },
+        {
+          "id": "build-java-agent",
+          "name": "Build Java agent",
+          "runner": "ubuntu-latest",
+          "steps_count": 2,
+          "needs": [
+            "scope"
+          ]
         },
         {
           "id": "test-matrix",
@@ -2431,10 +2234,11 @@
           "id": "test",
           "name": "${{ matrix.basename }}",
           "runner": "ubuntu-latest",
-          "steps_count": 10,
+          "steps_count": 11,
           "needs": [
             "scope",
-            "test-matrix"
+            "test-matrix",
+            "build-java-agent"
           ]
         },
         {
@@ -2451,8 +2255,8 @@
         }
       ],
       "dag_metrics": {
-        "node_count": 5,
-        "edge_count": 8,
+        "node_count": 6,
+        "edge_count": 10,
         "is_valid_dag": true,
         "max_depth": 3
       },
@@ -2466,25 +2270,32 @@
       ],
       "blast_radius": {
         "betweenness_centrality": {
+          "build-java-agent": 0.0,
           "finalizer-unit-tests": 0.0,
           "required-check": 0.0,
           "scope": 0.0,
-          "test": 0.0,
+          "test": 0.05,
           "test-matrix": 0.0
         },
         "pagerank": {
-          "finalizer-unit-tests": 0.129266,
-          "required-check": 0.450654,
-          "scope": 0.106611,
-          "test": 0.184204,
-          "test-matrix": 0.129266
+          "build-java-agent": 0.096726,
+          "finalizer-unit-tests": 0.096726,
+          "required-check": 0.407097,
+          "scope": 0.082672,
+          "test": 0.220052,
+          "test-matrix": 0.096726
         },
         "downstream_impact": {
+          "build-java-agent": [
+            "required-check",
+            "test"
+          ],
           "finalizer-unit-tests": [
             "required-check"
           ],
           "required-check": [],
           "scope": [
+            "build-java-agent",
             "finalizer-unit-tests",
             "required-check",
             "test",
@@ -2501,11 +2312,12 @@
         "critical_nodes": [
           "required-check",
           "test",
+          "build-java-agent",
           "test-matrix",
           "finalizer-unit-tests",
           "scope"
         ],
-        "max_blast_radius": 4
+        "max_blast_radius": 5
       },
       "anti_patterns": []
     },
@@ -2555,8 +2367,8 @@
           "message": "Job 'build' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/pull_request_sdk_artifacts.yml",
-          "start_line": 19,
-          "end_line": 46,
+          "start_line": 21,
+          "end_line": 48,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         }
       ]
@@ -2651,7 +2463,7 @@
           "id": "release-binaries",
           "name": "Release compiled binaries for Linux/${{inputs.arch}}",
           "runner": "${{inputs.runner}}",
-          "steps_count": 6,
+          "steps_count": 7,
           "needs": []
         }
       ],
@@ -2686,7 +2498,7 @@
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/release-binaries-base.yml",
           "start_line": 16,
-          "end_line": 54,
+          "end_line": 58,
           "remediation": "Add a 'needs:' dependency on a test or verification job before executing deployment steps."
         },
         {
@@ -2697,7 +2509,7 @@
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/release-binaries-base.yml",
           "start_line": 16,
-          "end_line": 54,
+          "end_line": 58,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         }
       ]
@@ -3173,47 +2985,15 @@
           "runner": "ubuntu-latest",
           "steps_count": 4,
           "needs": []
-        },
-        {
-          "id": "managed-adoption-status",
-          "name": "Reconcile managed OBI adoption",
-          "runner": "ubuntu-latest",
-          "steps_count": 2,
-          "needs": []
-        },
-        {
-          "id": "managed-adoption-repair",
-          "name": "Run bounded managed OBI repair",
-          "runner": "unspecified",
-          "steps_count": 0,
-          "needs": [
-            "managed-adoption-status"
-          ]
-        },
-        {
-          "id": "finalize-managed-adoption-repair",
-          "name": "Reconcile after bounded repair",
-          "runner": "ubuntu-latest",
-          "steps_count": 2,
-          "needs": [
-            "managed-adoption-status",
-            "managed-adoption-repair"
-          ]
         }
       ],
       "dag_metrics": {
-        "node_count": 6,
-        "edge_count": 5,
+        "node_count": 3,
+        "edge_count": 2,
         "is_valid_dag": true,
-        "max_depth": 2
+        "max_depth": 1
       },
       "cross_workflow_edges": [
-        {
-          "source_workflow": ".github/workflows/supervisor_rerun-flaky.yml",
-          "source_job": "managed-adoption-repair",
-          "target_workflow": ".github/workflows/obi-adoption-repair.yml",
-          "edge_type": "workflow_call"
-        },
         {
           "source_workflow": ".github/workflows/helm-test.yml",
           "source_job": "",
@@ -3285,45 +3065,28 @@
         "betweenness_centrality": {
           "add-agent-label": 0.0,
           "evaluate-and-rerun": 0.0,
-          "finalize-managed-adoption-repair": 0.0,
-          "handle-ci-completion": 0.0,
-          "managed-adoption-repair": 0.0,
-          "managed-adoption-status": 0.0
+          "handle-ci-completion": 0.0
         },
         "pagerank": {
-          "add-agent-label": 0.276605,
-          "evaluate-and-rerun": 0.102446,
-          "finalize-managed-adoption-repair": 0.270073,
-          "handle-ci-completion": 0.102446,
-          "managed-adoption-repair": 0.145985,
-          "managed-adoption-status": 0.102446
+          "add-agent-label": 0.574469,
+          "evaluate-and-rerun": 0.212766,
+          "handle-ci-completion": 0.212766
         },
         "downstream_impact": {
           "add-agent-label": [],
           "evaluate-and-rerun": [
             "add-agent-label"
           ],
-          "finalize-managed-adoption-repair": [],
           "handle-ci-completion": [
             "add-agent-label"
-          ],
-          "managed-adoption-repair": [
-            "finalize-managed-adoption-repair"
-          ],
-          "managed-adoption-status": [
-            "finalize-managed-adoption-repair",
-            "managed-adoption-repair"
           ]
         },
         "critical_nodes": [
           "add-agent-label",
-          "finalize-managed-adoption-repair",
-          "managed-adoption-repair",
-          "managed-adoption-status",
           "evaluate-and-rerun",
           "handle-ci-completion"
         ],
-        "max_blast_radius": 2
+        "max_blast_radius": 1
       },
       "anti_patterns": []
     },
@@ -3436,6 +3199,15 @@
           "needs": []
         },
         {
+          "id": "build-java-agent",
+          "name": "Build Java agent",
+          "runner": "ubuntu-latest",
+          "steps_count": 2,
+          "needs": [
+            "scope"
+          ]
+        },
+        {
           "id": "vm-test-matrix",
           "name": "Build VM integration matrix",
           "runner": "ubuntu-latest",
@@ -3448,10 +3220,11 @@
           "id": "prep",
           "name": "Prep VM test artifacts",
           "runner": "ubuntu-latest",
-          "steps_count": 16,
+          "steps_count": 17,
           "needs": [
             "scope",
-            "vm-test-matrix"
+            "vm-test-matrix",
+            "build-java-agent"
           ]
         },
         {
@@ -3479,8 +3252,8 @@
         }
       ],
       "dag_metrics": {
-        "node_count": 5,
-        "edge_count": 10,
+        "node_count": 6,
+        "edge_count": 12,
         "is_valid_dag": true,
         "max_depth": 4
       },
@@ -3494,26 +3267,34 @@
       ],
       "blast_radius": {
         "betweenness_centrality": {
-          "prep": 0.0,
+          "build-java-agent": 0.0,
+          "prep": 0.1,
           "required-check": 0.0,
           "scope": 0.0,
           "test": 0.0,
           "vm-test-matrix": 0.0
         },
         "pagerank": {
-          "prep": 0.154247,
-          "required-check": 0.406632,
-          "scope": 0.099127,
-          "test": 0.219801,
-          "vm-test-matrix": 0.120192
+          "build-java-agent": 0.089051,
+          "prep": 0.189976,
+          "required-check": 0.360789,
+          "scope": 0.076112,
+          "test": 0.195022,
+          "vm-test-matrix": 0.089051
         },
         "downstream_impact": {
+          "build-java-agent": [
+            "prep",
+            "required-check",
+            "test"
+          ],
           "prep": [
             "required-check",
             "test"
           ],
           "required-check": [],
           "scope": [
+            "build-java-agent",
             "prep",
             "required-check",
             "test",
@@ -3530,12 +3311,13 @@
         },
         "critical_nodes": [
           "required-check",
-          "test",
           "prep",
+          "test",
+          "build-java-agent",
           "vm-test-matrix",
           "scope"
         ],
-        "max_blast_radius": 4
+        "max_blast_radius": 5
       },
       "anti_patterns": []
     }

@@ -6,7 +6,7 @@ description: Arc42 and Pipeline report for nextcloud/all-in-one
 # Repository Architecture Analysis: nextcloud/all-in-one
 
 ## Metadata
-- **SHA**: `ba60d33836c2ad050eb74cb1761bffea177c681e`
+- **SHA**: `138f697e34603e116aad9ad9503d4db17e5a55eb`
 - **Primary Ecosystem**: PHP
 
 ## Quality Metrics
@@ -23,17 +23,17 @@ description: Arc42 and Pipeline report for nextcloud/all-in-one
 - **fitness_violation_count**: 0
 - **framework**: PHP Composer
 - **import_edges**: 0 entry(ies)
-- **loc**: 15162
+- **loc**: 15189
 - **max_cognitive_complexity**: 0
 - **max_cyclomatic_complexity**: 0
-- **sloc**: 13002
+- **sloc**: 13025
 - **test_file_count**: 32
 
 # Architecture: nextcloud/all-in-one
 
 ## Context
 - **Repository**: `nextcloud/all-in-one`
-- **SHA**: `ba60d33836c2ad050eb74cb1761bffea177c681e`
+- **SHA**: `138f697e34603e116aad9ad9503d4db17e5a55eb`
 - **Ecosystem**: PHP
 - **Framework**: PHP Composer
 
@@ -190,13 +190,13 @@ Showing top 60 representative components out of 69 across 3 module group(s):
 - `slim/psr7` `1.8` (composer, `php/composer.json`)
 - `slim/slim` `4.11` (composer, `php/composer.json`)
 - `slim/twig-view` `3.3` (composer, `php/composer.json`)
-- `@playwright/test` `1.66.0` (npm, `php/tests/package-lock.json`)
-- `@playwright/test` `1.66.0` (npm, `php/tests/package.json`)
+- `@playwright/test` `1.66.1` (npm, `php/tests/package-lock.json`)
+- `@playwright/test` `1.66.1` (npm, `php/tests/package.json`)
 - `sserbin/twig-linter` `*` (composer, `php/composer.json`)
 - `vimeo/psalm` `7.0` (composer, `php/composer.json`)
 - `wapmorgan/php-deprecation-detector` `dev-master` (composer, `php/composer.json`)
-- `playwright` `1.66.0` (npm, `php/tests/package-lock.json`)
-- `playwright-core` `1.66.0` (npm, `php/tests/package-lock.json`)
+- `playwright` `1.66.1` (npm, `php/tests/package-lock.json`)
+- `playwright-core` `1.66.1` (npm, `php/tests/package-lock.json`)
 
 ## Section 7: Code-to-Cloud Deployment Traceability
 

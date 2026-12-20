@@ -6,7 +6,7 @@ description: Arc42 and Pipeline report for bitwarden/sdk-sm
 # Repository Architecture Analysis: bitwarden/sdk-sm
 
 ## Metadata
-- **SHA**: `db735a12a8da505d99bec9498e3b21b4584acc6c`
+- **SHA**: `1d71cfffd7c771704d62b0eca103ae5d2c6c04ae`
 - **Primary Ecosystem**: Rust
 
 ## Quality Metrics
@@ -16,7 +16,7 @@ description: Arc42 and Pipeline report for bitwarden/sdk-sm
 - **component_count**: 80
 - **dead_code_count**: 6
 - **dead_code_symbols**: 6 entry(ies)
-- **duplication_pct**: 30.84
+- **duplication_pct**: 30.82
 - **file_complexities**: 25 entry(ies)
 - **files_analyzed**: 99
 - **fitness_passed**: False
@@ -33,7 +33,7 @@ description: Arc42 and Pipeline report for bitwarden/sdk-sm
 
 ## Context
 - **Repository**: `bitwarden/sdk-sm`
-- **SHA**: `db735a12a8da505d99bec9498e3b21b4584acc6c`
+- **SHA**: `1d71cfffd7c771704d62b0eca103ae5d2c6c04ae`
 - **Ecosystem**: Rust
 - **Framework**: Axum / Actix / Rocket
 
@@ -150,11 +150,11 @@ Showing top 60 representative components out of 80 across 2 module group(s):
 
 - **Overall Grade**: `F` (46.40/100)
 - **Technical Debt Score**: 53.60
-- **Estimated Remediation Effort**: 386.07h
+- **Estimated Remediation Effort**: 386.06h
 
 | Dimension | Grade | Score | Weight | Details |
 | :--- | :---: | :---: | :---: | :--- |
-| Code Quality | `D` | 63.00 | 0.20 | avg_cc=1.81, max_cc=14, duplication=30.84%, dead_code=6 |
+| Code Quality | `D` | 63.00 | 0.20 | avg_cc=1.81, max_cc=14, duplication=30.82%, dead_code=6 |
 | Dependency Health | `A` | 97.36 | 0.15 | dependencies=740, outdated=0, vulnerable=39, has_lockfile=True |
 | Maintainability | `F` | 58.00 | 0.15 | avg_cognitive=1.34, max_cognitive=56, fitness_violations=2, oversized_files=1 |
 | Pipeline Health | `F` | 0.00 | 0.15 | workflows=46, operational_antipatterns=125, parallel_branches=True |
@@ -163,7 +163,7 @@ Showing top 60 representative components out of 80 across 2 module group(s):
 
 ## Architecture Fitness & Workspace Boundaries
 
-- **[MEDIUM] `ATRUSS-ARCH-005` (COMPLEXITY_THRESHOLD)**: Repository duplication_pct (30.84) exceeds policy threshold (15.0).
+- **[MEDIUM] `ATRUSS-ARCH-005` (COMPLEXITY_THRESHOLD)**: Repository duplication_pct (30.82) exceeds policy threshold (15.0).
 - **[MEDIUM] `ATRUSS-ARCH-005` (COMPLEXITY_THRESHOLD)**: Repository max_cognitive_complexity (56.0) exceeds policy threshold (25.0).
 
 ### Workspace Packages
@@ -276,7 +276,7 @@ flowchart LR
     classDef atlasJob fill:#171c22,stroke:#8d9199,stroke-width:1px,color:#dfe3eb
     classDef atlasTarget fill:#005227,stroke:#8bd99b,stroke-width:1.5px,color:#a7f6b6
     subgraph code_modules["Code Modules"]
-        mod_a1ec07d0_5e0a_477a_a330_c08dcb3a92e5["a1ec07d0-5e0a-477a-a330-c08dcb3a92e5"]:::atlasCategory
+        mod_a079de4c_423a_40b5_ab53_7b3e8f1e7c61["a079de4c-423a-40b5-ab53-7b3e8f1e7c61"]:::atlasCategory
         mod_crates_bitwarden["crates/bitwarden"]:::atlasCategory
         mod_crates_bitwarden_napi["crates/bitwarden-napi"]:::atlasCategory
         mod_crates_bitwarden_py["crates/bitwarden-py"]:::atlasCategory
@@ -341,8 +341,8 @@ flowchart LR
     job_publish_wasm_yml_npm -->|DEPLOYS_TO| env_Bitwarden_SDK_WASM___Production
     job_rustdoc_yml_deploy -->|DEPLOYS_TO| env_github_pages
     job_rustdoc_yml_rustdoc -->|DEPLOYS_TO| env_github_pages
-    mod_a1ec07d0_5e0a_477a_a330_c08dcb3a92e5 -->|BUILT_BY| job_build_cli_docker_yml_build_docker
-    mod_a1ec07d0_5e0a_477a_a330_c08dcb3a92e5 -->|DEPLOYED_BY| job_publish_bws_yml_publish_docker
+    mod_a079de4c_423a_40b5_ab53_7b3e8f1e7c61 -->|BUILT_BY| job_build_cli_docker_yml_build_docker
+    mod_a079de4c_423a_40b5_ab53_7b3e8f1e7c61 -->|DEPLOYED_BY| job_publish_bws_yml_publish_docker
     mod_crates_bitwarden -->|BUILT_BY| job_release_python_yml_setup
     mod_crates_bitwarden -->|BUILT_BY| job_rust_test_yml_coverage
     mod_crates_bitwarden -->|BUILT_BY| job_rust_test_yml_wasm
@@ -408,8 +408,8 @@ flowchart LR
 - `publish-wasm.yml#npm` (ci_job) --[DEPLOYS_TO]--> `Bitwarden SDK WASM - Production` (environment)
 - `rustdoc.yml#deploy` (ci_job) --[DEPLOYS_TO]--> `github-pages` (environment)
 - `rustdoc.yml#rustdoc` (ci_job) --[DEPLOYS_TO]--> `github-pages` (environment)
-- `a1ec07d0-5e0a-477a-a330-c08dcb3a92e5` (code_module) --[BUILT_BY]--> `build-cli-docker.yml#build-docker` (ci_job)
-- `a1ec07d0-5e0a-477a-a330-c08dcb3a92e5` (code_module) --[DEPLOYED_BY]--> `publish-bws.yml#publish-docker` (ci_job)
+- `a079de4c-423a-40b5-ab53-7b3e8f1e7c61` (code_module) --[BUILT_BY]--> `build-cli-docker.yml#build-docker` (ci_job)
+- `a079de4c-423a-40b5-ab53-7b3e8f1e7c61` (code_module) --[DEPLOYED_BY]--> `publish-bws.yml#publish-docker` (ci_job)
 - `crates/bitwarden` (code_module) --[BUILT_BY]--> `release-python.yml#setup` (ci_job)
 - `crates/bitwarden` (code_module) --[BUILT_BY]--> `rust-test.yml#coverage` (ci_job)
 - `crates/bitwarden` (code_module) --[BUILT_BY]--> `rust-test.yml#wasm` (ci_job)

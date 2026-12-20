@@ -6,7 +6,7 @@ description: Arc42 and Pipeline report for apache/parquet-java
 # Repository Architecture Analysis: apache/parquet-java
 
 ## Metadata
-- **SHA**: `4c21cb6e1c23e2ad31999d5a45053ad044f8427a`
+- **SHA**: `ff4201876590afcbec8a79937f6bcb595fdb2901`
 - **Primary Ecosystem**: Java
 
 ## Quality Metrics
@@ -14,26 +14,26 @@ description: Arc42 and Pipeline report for apache/parquet-java
 - **avg_cognitive_complexity**: 0.96
 - **avg_cyclomatic_complexity**: 1.7
 - **component_count**: 18
-- **dead_code_count**: 90
+- **dead_code_count**: 91
 - **dead_code_symbols**: 50 entry(ies)
-- **duplication_pct**: 93.51
+- **duplication_pct**: 93.49
 - **file_complexities**: 25 entry(ies)
-- **files_analyzed**: 978
+- **files_analyzed**: 977
 - **fitness_passed**: False
 - **fitness_violation_count**: 3
 - **framework**: Java Maven/Gradle
 - **import_edges**: 100 entry(ies)
-- **loc**: 234703
+- **loc**: 235886
 - **max_cognitive_complexity**: 77
 - **max_cyclomatic_complexity**: 56
-- **sloc**: 165899
+- **sloc**: 167021
 - **test_file_count**: 404
 
 # Architecture: apache/parquet-java
 
 ## Context
 - **Repository**: `apache/parquet-java`
-- **SHA**: `4c21cb6e1c23e2ad31999d5a45053ad044f8427a`
+- **SHA**: `ff4201876590afcbec8a79937f6bcb595fdb2901`
 - **Ecosystem**: Java
 - **Framework**: Java Maven/Gradle
 
@@ -110,28 +110,28 @@ graph TD;
 
 ## 6-Dimension Repository Scorecard
 
-- **Overall Grade**: `F` (33.48/100)
-- **Technical Debt Score**: 66.52
-- **Estimated Remediation Effort**: 364.33h
+- **Overall Grade**: `F` (33.50/100)
+- **Technical Debt Score**: 66.50
+- **Estimated Remediation Effort**: 358.57h
 
 | Dimension | Grade | Score | Weight | Details |
 | :--- | :---: | :---: | :---: | :--- |
-| Code Quality | `F` | 30.00 | 0.20 | avg_cc=1.70, max_cc=56, duplication=93.51%, dead_code=90 |
-| Dependency Health | `C` | 76.23 | 0.15 | dependencies=171, outdated=0, vulnerable=30, has_lockfile=False |
+| Code Quality | `F` | 30.00 | 0.20 | avg_cc=1.70, max_cc=56, duplication=93.49%, dead_code=91 |
+| Dependency Health | `C` | 76.35 | 0.15 | dependencies=156, outdated=0, vulnerable=27, has_lockfile=False |
 | Maintainability | `F` | 37.00 | 0.15 | avg_cognitive=0.96, max_cognitive=77, fitness_violations=3, oversized_files=22 |
 | Pipeline Health | `F` | 0.00 | 0.15 | workflows=8, operational_antipatterns=12, parallel_branches=False |
-| Security | `F` | 0.00 | 0.20 | vulnerabilities=257, secrets=0, pipeline_security_findings=0 |
+| Security | `F` | 0.00 | 0.20 | vulnerabilities=251, secrets=0, pipeline_security_findings=0 |
 | Test Coverage | `C` | 70.00 | 0.15 | coverage=unavailable, ci_test_job=True, test_files_detected=True |
 
 ## Architecture Fitness & Workspace Boundaries
 
-- **[MEDIUM] `ATRUSS-ARCH-005` (COMPLEXITY_THRESHOLD)**: Repository duplication_pct (93.51) exceeds policy threshold (15.0).
+- **[MEDIUM] `ATRUSS-ARCH-005` (COMPLEXITY_THRESHOLD)**: Repository duplication_pct (93.49) exceeds policy threshold (15.0).
 - **[MEDIUM] `ATRUSS-ARCH-005` (COMPLEXITY_THRESHOLD)**: Repository max_cognitive_complexity (77.0) exceeds policy threshold (25.0).
 - **[MEDIUM] `ATRUSS-ARCH-005` (COMPLEXITY_THRESHOLD)**: Repository max_cyclomatic_complexity (56.0) exceeds policy threshold (20.0).
 
 ## Supply Chain Dependencies, Vulnerabilities & Secrets
 
-- **Dependencies Parsed**: 171 | **Vulnerabilities**: 257 | **Secrets**: 0
+- **Dependencies Parsed**: 156 | **Vulnerabilities**: 251 | **Secrets**: 0
 
 ### Known Vulnerabilities (OSV)
 - **[MEDIUM] `GHSA-27xj-rqx5-2255`** `com.fasterxml.jackson.core:jackson-databind` `` (fixed: `none`, REACHABLE_FROM_RUNTIME)
@@ -156,7 +156,6 @@ graph TD;
 - **[MEDIUM] `GHSA-5mg8-w23w-74h3`** `com.google.guava:guava` `` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-5mg8-w23w-74h3`** `com.google.guava:guava` `` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-5mg8-w23w-74h3`** `com.google.guava:guava` `` (fixed: `none`, UNREACHABLE_DORMANT)
-- **[MEDIUM] `GHSA-5mg8-w23w-74h3`** `com.google.guava:guava` `` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-5p34-5m6p-p58g`** `com.fasterxml.jackson.core:jackson-databind` `` (fixed: `none`, REACHABLE_FROM_RUNTIME)
 - **[MEDIUM] `GHSA-5r5r-6hpj-8gg9`** `com.fasterxml.jackson.core:jackson-databind` `` (fixed: `none`, REACHABLE_FROM_RUNTIME)
 - **[MEDIUM] `GHSA-5ww9-j83m-q7qx`** `com.fasterxml.jackson.core:jackson-databind` `` (fixed: `none`, REACHABLE_FROM_RUNTIME)
@@ -174,6 +173,7 @@ graph TD;
 - **[MEDIUM] `GHSA-7g45-4rm6-3mm3`** `com.google.guava:guava` `` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-7g45-4rm6-3mm3`** `com.google.guava:guava` `` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-7g45-4rm6-3mm3`** `com.google.guava:guava` `` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-7hhh-6rmp-j9qf`** `com.fasterxml.jackson.core:jackson-core` `` (fixed: `none`, REACHABLE_FROM_RUNTIME)
 
 ### Inventory Sample
 - `${jackson.datatype.groupId}:jackson-datatype-jsr310` `*` (Maven, `parquet-cli/pom.xml`)
@@ -189,10 +189,8 @@ graph TD;
 - `${jackson.groupId}:jackson-databind` `*` (Maven, `parquet-thrift/pom.xml`)
 - `com.aayushatharva.brotli4j:brotli4j` `*` (Maven, `parquet-hadoop/pom.xml`)
 - `com.beust:jcommander` `*` (Maven, `parquet-cli/pom.xml`)
-- `com.carrotsearch:junit-benchmarks` `0.7.2` (Maven, `parquet-column/pom.xml`)
 - `com.fasterxml.jackson.core:jackson-core` `*` (Maven, `parquet-jackson/pom.xml`)
 - `com.fasterxml.jackson.core:jackson-databind` `*` (Maven, `parquet-jackson/pom.xml`)
-- `com.github.luben:zstd-jni` `*` (Maven, `parquet-cli/pom.xml`)
 - `com.github.luben:zstd-jni` `*` (Maven, `parquet-hadoop/pom.xml`)
 - `com.google.api.grpc:proto-google-common-protos` `2.82.0` (Maven, `parquet-protobuf/pom.xml`)
 - `com.google.code.findbugs:jsr305` `*` (Maven, `parquet-cli/pom.xml`)
@@ -202,11 +200,13 @@ graph TD;
 - `com.google.guava:guava` `*` (Maven, `parquet-hadoop/pom.xml`)
 - `com.google.guava:guava` `*` (Maven, `parquet-protobuf/pom.xml`)
 - `com.google.guava:guava` `*` (Maven, `parquet-thrift/pom.xml`)
-- `com.google.guava:guava` `*` (Maven, `parquet-variant/pom.xml`)
 - `com.google.protobuf:protobuf-java` `4.36.2` (Maven, `parquet-cli/pom.xml`)
 - `com.google.protobuf:protobuf-java` `4.36.2` (Maven, `parquet-protobuf/pom.xml`)
 - `com.google.protobuf:protobuf-java-util` `4.36.2` (Maven, `parquet-protobuf/pom.xml`)
-- ... (+141 more dependencies)
+- `com.google.re2j:re2j` `1.9` (Maven, `parquet-thrift/pom.xml`)
+- `com.google.truth.extensions:truth-proto-extension` `1.4.5` (Maven, `parquet-protobuf/pom.xml`)
+- `com.squareup.okhttp3:okhttp-jvm` `5.5.1` (Maven, `parquet-hadoop/pom.xml`)
+- ... (+126 more dependencies)
 
 ## Section 7: Code-to-Cloud Deployment Traceability
 

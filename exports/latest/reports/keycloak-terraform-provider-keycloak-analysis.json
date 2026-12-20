@@ -1,6 +1,6 @@
 {
   "repository": "keycloak/terraform-provider-keycloak",
-  "sha": "494e6e6c0f9473bb2918bad0e72ea3e0bb280b5c",
+  "sha": "161840648f47e4b48df260cb154113372cbde7bf",
   "ecosystem": "Go",
   "metrics": {
     "files_analyzed": 446,
@@ -2449,10 +2449,10 @@
     }
   ],
   "scorecard": {
-    "overall_score": 68.36,
+    "overall_score": 68.49,
     "overall_grade": "D",
-    "technical_debt_score": 31.64,
-    "remediation_hours": 49.43,
+    "technical_debt_score": 31.51,
+    "remediation_hours": 47.39,
     "dimensions": {
       "code_quality": {
         "name": "Code Quality",
@@ -2466,7 +2466,7 @@
         "score": 0.0,
         "grade": "F",
         "weight": 0.2,
-        "details": "vulnerabilities=2, secrets=11, pipeline_security_findings=8"
+        "details": "vulnerabilities=0, secrets=11, pipeline_security_findings=8"
       },
       "maintainability": {
         "name": "Maintainability",
@@ -2484,10 +2484,10 @@
       },
       "dependency_health": {
         "name": "Dependency Health",
-        "score": 84.12,
+        "score": 85.0,
         "grade": "B",
         "weight": 0.15,
-        "details": "dependencies=57, outdated=0, vulnerable=1, has_lockfile=False"
+        "details": "dependencies=57, outdated=0, vulnerable=0, has_lockfile=False"
       },
       "pipeline_health": {
         "name": "Pipeline Health",
@@ -2540,9 +2540,9 @@
     },
     {
       "name": "github.com/golang-jwt/jwt/v5",
-      "version": "5.3.1",
+      "version": "5.4.0",
       "ecosystem": "golang",
-      "purl": "pkg:golang/github.com/golang-jwt/jwt/v5@5.3.1",
+      "purl": "pkg:golang/github.com/golang-jwt/jwt/v5@5.4.0",
       "manifest_file": "go.mod",
       "line": 5,
       "is_direct": true,
@@ -2670,19 +2670,16 @@
     },
     {
       "name": "golang.org/x/net",
-      "version": "0.63.0",
+      "version": "0.65.0",
       "ecosystem": "golang",
-      "purl": "pkg:golang/golang.org/x/net@0.63.0",
+      "purl": "pkg:golang/golang.org/x/net@0.65.0",
       "manifest_file": "go.mod",
       "line": 15,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": [
-        "GO-2026-7051",
-        "GO-2026-7052"
-      ]
+      "vulnerability_ids": []
     },
     {
       "name": "github.com/ProtonMail/go-crypto",
@@ -3115,9 +3112,9 @@
     },
     {
       "name": "golang.org/x/crypto",
-      "version": "0.59.0",
+      "version": "0.61.0",
       "ecosystem": "golang",
-      "purl": "pkg:golang/golang.org/x/crypto@0.59.0",
+      "purl": "pkg:golang/golang.org/x/crypto@0.61.0",
       "manifest_file": "go.mod",
       "line": 52,
       "is_direct": false,
@@ -3128,9 +3125,9 @@
     },
     {
       "name": "golang.org/x/mod",
-      "version": "0.42.0",
+      "version": "0.43.0",
       "ecosystem": "golang",
-      "purl": "pkg:golang/golang.org/x/mod@0.42.0",
+      "purl": "pkg:golang/golang.org/x/mod@0.43.0",
       "manifest_file": "go.mod",
       "line": 53,
       "is_direct": false,
@@ -3154,9 +3151,9 @@
     },
     {
       "name": "golang.org/x/sys",
-      "version": "0.50.0",
+      "version": "0.51.0",
       "ecosystem": "golang",
-      "purl": "pkg:golang/golang.org/x/sys@0.50.0",
+      "purl": "pkg:golang/golang.org/x/sys@0.51.0",
       "manifest_file": "go.mod",
       "line": 55,
       "is_direct": false,
@@ -3167,9 +3164,9 @@
     },
     {
       "name": "golang.org/x/text",
-      "version": "0.44.0",
+      "version": "0.45.0",
       "ecosystem": "golang",
-      "purl": "pkg:golang/golang.org/x/text@0.44.0",
+      "purl": "pkg:golang/golang.org/x/text@0.45.0",
       "manifest_file": "go.mod",
       "line": 56,
       "is_direct": false,
@@ -3180,9 +3177,9 @@
     },
     {
       "name": "golang.org/x/tools",
-      "version": "0.52.0",
+      "version": "0.53.0",
       "ecosystem": "golang",
-      "purl": "pkg:golang/golang.org/x/tools@0.52.0",
+      "purl": "pkg:golang/golang.org/x/tools@0.53.0",
       "manifest_file": "go.mod",
       "line": 57,
       "is_direct": false,
@@ -3244,34 +3241,7 @@
       "vulnerability_ids": []
     }
   ],
-  "vulnerabilities": [
-    {
-      "id": "GO-2026-7051",
-      "package": "golang.org/x/net",
-      "purl": "pkg:golang/golang.org/x/net@0.63.0",
-      "installed_version": "0.63.0",
-      "fixed_version": null,
-      "severity": "MEDIUM",
-      "cvss_score": null,
-      "summary": "",
-      "reachability": "UNREACHABLE_DORMANT",
-      "manifest_file": "go.mod",
-      "line": 15
-    },
-    {
-      "id": "GO-2026-7052",
-      "package": "golang.org/x/net",
-      "purl": "pkg:golang/golang.org/x/net@0.63.0",
-      "installed_version": "0.63.0",
-      "fixed_version": null,
-      "severity": "MEDIUM",
-      "cvss_score": null,
-      "summary": "",
-      "reachability": "UNREACHABLE_DORMANT",
-      "manifest_file": "go.mod",
-      "line": 15
-    }
-  ],
+  "vulnerabilities": [],
   "secrets": [
     {
       "rule_id": "ATRUSS-SEC-004",
@@ -3398,14 +3368,14 @@
   "fitness_violations": [],
   "code_to_cloud_edges": [
     {
-      "source": "6d872f76-1df9-4132-8773-18596fb77d9a",
+      "source": "8288edd9-b888-401b-aab2-35f75d7b505d",
       "source_type": "code_module",
       "target": "docker-compose-mtls.yml",
       "target_type": "container",
       "relationship": "PACKAGED_BY"
     },
     {
-      "source": "6d872f76-1df9-4132-8773-18596fb77d9a",
+      "source": "8288edd9-b888-401b-aab2-35f75d7b505d",
       "source_type": "code_module",
       "target": "docker-compose.yml",
       "target_type": "container",

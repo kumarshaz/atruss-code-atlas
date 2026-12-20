@@ -1,8 +1,8 @@
 {
   "org": "mattermost",
   "repository": "desktop",
-  "sha": "0de0e5e663021c4ce96c3dff9dde7064e48771bd",
-  "analyzed_at": "2026-12-13T22:37:42Z",
+  "sha": "5ee33b8698c53b033afb973a1c8b570edf63848d",
+  "analyzed_at": "2026-12-20T13:14:03Z",
   "workflows": [
     {
       "id": "build-for-pr.yml",
@@ -1812,6 +1812,53 @@
         },
         "critical_nodes": [
           "rerun"
+        ],
+        "max_blast_radius": 0
+      },
+      "anti_patterns": []
+    },
+    {
+      "id": "i18n.yml",
+      "path": ".github/workflows/i18n.yml",
+      "name": "i18n",
+      "triggers": [
+        "pull_request"
+      ],
+      "jobs": [
+        {
+          "id": "i18n",
+          "name": "i18n",
+          "runner": "unspecified",
+          "steps_count": 0,
+          "needs": []
+        }
+      ],
+      "dag_metrics": {
+        "node_count": 1,
+        "edge_count": 0,
+        "is_valid_dag": true,
+        "max_depth": 0
+      },
+      "cross_workflow_edges": [
+        {
+          "source_workflow": ".github/workflows/i18n.yml",
+          "source_job": "i18n",
+          "target_workflow": "mattermost/mattermost/.github/workflows/i18n-project-check.yml",
+          "edge_type": "workflow_call"
+        }
+      ],
+      "blast_radius": {
+        "betweenness_centrality": {
+          "i18n": 0.0
+        },
+        "pagerank": {
+          "i18n": 1.0
+        },
+        "downstream_impact": {
+          "i18n": []
+        },
+        "critical_nodes": [
+          "i18n"
         ],
         "max_blast_radius": 0
       },

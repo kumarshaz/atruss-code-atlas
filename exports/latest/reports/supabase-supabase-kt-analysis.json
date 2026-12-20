@@ -1,38 +1,38 @@
 {
   "repository": "supabase/supabase-kt",
-  "sha": "2972b6ec6b467e42a6650a02a48adfe4a8da63af",
+  "sha": "da2c62a04154b412c1c3b033dd12a3697e3fd84f",
   "ecosystem": "Java",
   "metrics": {
-    "files_analyzed": 641,
-    "loc": 42204,
-    "sloc": 31364,
+    "files_analyzed": 646,
+    "loc": 44952,
+    "sloc": 33856,
     "component_count": 0,
-    "avg_cyclomatic_complexity": 6.43,
-    "max_cyclomatic_complexity": 169,
+    "avg_cyclomatic_complexity": 6.58,
+    "max_cyclomatic_complexity": 173,
     "ast_engine": "fallback",
-    "avg_cognitive_complexity": 1.71,
-    "max_cognitive_complexity": 106,
-    "duplication_pct": 77.87,
+    "avg_cognitive_complexity": 1.79,
+    "max_cognitive_complexity": 110,
+    "duplication_pct": 79.17,
     "dead_code_count": 0,
     "dead_code_symbols": [],
     "file_complexities": [
       {
         "file": "Auth/src/commonMain/kotlin/io/supabase/auth/AuthImpl.kt",
-        "loc": 829,
-        "cyclomatic": 169,
-        "cognitive": 106
+        "loc": 838,
+        "cyclomatic": 173,
+        "cognitive": 110
       },
       {
         "file": "Realtime/src/commonMain/kotlin/io/supabase/realtime/RealtimeImpl.kt",
-        "loc": 418,
-        "cyclomatic": 83,
-        "cognitive": 87
+        "loc": 419,
+        "cyclomatic": 82,
+        "cognitive": 85
       },
       {
         "file": "Realtime/src/commonMain/kotlin/io/supabase/realtime/RealtimeChannelImpl.kt",
-        "loc": 413,
-        "cyclomatic": 61,
-        "cognitive": 52
+        "loc": 483,
+        "cyclomatic": 77,
+        "cognitive": 69
       },
       {
         "file": "sample/file-upload/common/src/commonMain/kotlin/io/github/jan/supabase/common/UploadViewModel.kt",
@@ -41,15 +41,21 @@
         "cognitive": 36
       },
       {
-        "file": "Storage/src/commonMain/kotlin/io/supabase/storage/resumable/ResumableUpload.kt",
-        "loc": 191,
-        "cyclomatic": 22,
-        "cognitive": 29
+        "file": "Storage/src/commonMain/kotlin/io/supabase/storage/BucketApiImpl.kt",
+        "loc": 368,
+        "cyclomatic": 45,
+        "cognitive": 24
       },
       {
         "file": "Postgrest/src/commonMain/kotlin/io/supabase/postgrest/query/PostgrestRequestBuilder.kt",
-        "loc": 300,
-        "cyclomatic": 33,
+        "loc": 301,
+        "cyclomatic": 32,
+        "cognitive": 24
+      },
+      {
+        "file": "Storage/src/commonMain/kotlin/io/supabase/storage/resumable/ResumableUpload.kt",
+        "loc": 189,
+        "cyclomatic": 21,
         "cognitive": 24
       },
       {
@@ -59,34 +65,28 @@
         "cognitive": 23
       },
       {
-        "file": "Storage/src/commonMain/kotlin/io/supabase/storage/BucketApiImpl.kt",
-        "loc": 368,
-        "cyclomatic": 43,
-        "cognitive": 22
-      },
-      {
         "file": "Realtime/src/commonTest/kotlin/RealtimeChannelBroadcastTest.kt",
         "loc": 127,
         "cyclomatic": 9,
         "cognitive": 22
       },
       {
-        "file": "Postgrest/src/commonMain/kotlin/io/supabase/postgrest/query/filter/PostgrestFilterBuilder.kt",
-        "loc": 423,
-        "cyclomatic": 36,
-        "cognitive": 19
+        "file": "Postgrest/src/commonMain/kotlin/io/supabase/postgrest/executor/RestRequestExecutor.kt",
+        "loc": 90,
+        "cyclomatic": 25,
+        "cognitive": 20
       },
       {
-        "file": "Postgrest/src/commonMain/kotlin/io/supabase/postgrest/executor/RestRequestExecutor.kt",
-        "loc": 75,
-        "cyclomatic": 14,
+        "file": "Postgrest/src/commonMain/kotlin/io/supabase/postgrest/query/filter/PostgrestFilterBuilder.kt",
+        "loc": 418,
+        "cyclomatic": 32,
         "cognitive": 19
       },
       {
         "file": "Postgrest/src/commonMain/kotlin/io/supabase/postgrest/query/filter/FilterOperation.kt",
-        "loc": 108,
-        "cyclomatic": 19,
-        "cognitive": 18
+        "loc": 119,
+        "cyclomatic": 27,
+        "cognitive": 19
       },
       {
         "file": "Supabase/src/commonMain/kotlin/io/supabase/collections/AtomicMutableList.kt",
@@ -119,8 +119,14 @@
         "cognitive": 15
       },
       {
+        "file": "Storage/src/commonTest/kotlin/BucketApiTest.kt",
+        "loc": 945,
+        "cyclomatic": 74,
+        "cognitive": 14
+      },
+      {
         "file": "Realtime/src/commonTest/kotlin/RealtimeChannelTest.kt",
-        "loc": 520,
+        "loc": 564,
         "cyclomatic": 16,
         "cognitive": 14
       },
@@ -132,7 +138,7 @@
       },
       {
         "file": "sample/file-upload/common/src/commonMain/kotlin/io/github/jan/supabase/common/ui/screen/UploadScreen.kt",
-        "loc": 158,
+        "loc": 157,
         "cyclomatic": 6,
         "cognitive": 14
       },
@@ -159,12 +165,6 @@
         "loc": 64,
         "cyclomatic": 19,
         "cognitive": 12
-      },
-      {
-        "file": "Auth/src/webMain/kotlin/io/supabase/auth/setupPlatform.kt",
-        "loc": 94,
-        "cyclomatic": 20,
-        "cognitive": 11
       }
     ],
     "import_edges": [],
@@ -697,9 +697,9 @@
             },
             {
               "name": "Setup Supabase CLI",
-              "uses": "supabase/setup-cli@v1",
+              "uses": "supabase/setup-cli@v3",
               "with": {
-                "version": "latest"
+                "version": "beta"
               }
             },
             {
@@ -754,7 +754,7 @@
       "findings": [
         "[MEDIUM] NO_CACHE: MEDIUM: Workflow installs dependencies without 'actions/cache' or setup action caching.",
         "[HIGH] UNPINNED_ACTION: Job 'integration-test' step 3 uses unpinned action 'gradle/actions/setup-gradle@v4'. Pin to a 40-character commit SHA.",
-        "[HIGH] UNPINNED_ACTION: Job 'integration-test' step 4 uses unpinned action 'supabase/setup-cli@v1'. Pin to a 40-character commit SHA.",
+        "[HIGH] UNPINNED_ACTION: Job 'integration-test' step 4 uses unpinned action 'supabase/setup-cli@v3'. Pin to a 40-character commit SHA.",
         "[CRITICAL] TEMPLATE_INJECTION: Job 'integration-test' step 7 interpolates untrusted event context or writes untrusted data to $GITHUB_ENV/$GITHUB_PATH.",
         "[HIGH] EXCESSIVE_PERMISSIONS: Workflow omits explicit 'permissions:' block, inheriting default GITHUB_TOKEN permissions.",
         "[LOW] NO_TIMEOUT: Job 'integration-test' omits 'timeout-minutes', risking 360-minute hung runners.",
@@ -787,7 +787,7 @@
           "rule_id": "ATRUSS-PIPE-008",
           "type": "UNPINNED_ACTION",
           "severity": "HIGH",
-          "message": "Job 'integration-test' step 4 uses unpinned action 'supabase/setup-cli@v1'. Pin to a 40-character commit SHA.",
+          "message": "Job 'integration-test' step 4 uses unpinned action 'supabase/setup-cli@v3'. Pin to a 40-character commit SHA.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/integration-test.yml",
           "start_line": 25,
@@ -1352,17 +1352,17 @@
   ],
   "architecture_components": [],
   "scorecard": {
-    "overall_score": 37.56,
+    "overall_score": 36.69,
     "overall_grade": "F",
-    "technical_debt_score": 62.44,
-    "remediation_hours": 85.18,
+    "technical_debt_score": 63.31,
+    "remediation_hours": 87.16,
     "dimensions": {
       "code_quality": {
         "name": "Code Quality",
-        "score": 36.28,
+        "score": 35.68,
         "grade": "F",
         "weight": 0.2,
-        "details": "avg_cc=6.43, max_cc=169, duplication=77.87%, dead_code=0"
+        "details": "avg_cc=6.58, max_cc=173, duplication=79.17%, dead_code=0"
       },
       "security": {
         "name": "Security",
@@ -1373,10 +1373,10 @@
       },
       "maintainability": {
         "name": "Maintainability",
-        "score": 47.0,
+        "score": 42.0,
         "grade": "F",
         "weight": 0.15,
-        "details": "avg_cognitive=1.71, max_cognitive=106, fitness_violations=3, oversized_files=2"
+        "details": "avg_cognitive=1.79, max_cognitive=110, fitness_violations=3, oversized_files=3"
       },
       "test_coverage": {
         "name": "Test Coverage",
@@ -1446,7 +1446,7 @@
       "rule_id": "ATRUSS-ARCH-005",
       "type": "COMPLEXITY_THRESHOLD",
       "severity": "MEDIUM",
-      "message": "Repository duplication_pct (77.87) exceeds policy threshold (15.0).",
+      "message": "Repository duplication_pct (79.17) exceeds policy threshold (15.0).",
       "source_component": "Auth/src/commonMain/kotlin/io/supabase/auth/AuthImpl.kt",
       "target_component": "duplication_pct",
       "source_layer": "REPOSITORY",
@@ -1459,7 +1459,7 @@
       "rule_id": "ATRUSS-ARCH-005",
       "type": "COMPLEXITY_THRESHOLD",
       "severity": "MEDIUM",
-      "message": "Repository max_cognitive_complexity (106.0) exceeds policy threshold (25.0).",
+      "message": "Repository max_cognitive_complexity (110.0) exceeds policy threshold (25.0).",
       "source_component": "Auth/src/commonMain/kotlin/io/supabase/auth/AuthImpl.kt",
       "target_component": "max_cognitive_complexity",
       "source_layer": "REPOSITORY",
@@ -1472,7 +1472,7 @@
       "rule_id": "ATRUSS-ARCH-005",
       "type": "COMPLEXITY_THRESHOLD",
       "severity": "MEDIUM",
-      "message": "Repository max_cyclomatic_complexity (169.0) exceeds policy threshold (20.0).",
+      "message": "Repository max_cyclomatic_complexity (173.0) exceeds policy threshold (20.0).",
       "source_component": "Auth/src/commonMain/kotlin/io/supabase/auth/AuthImpl.kt",
       "target_component": "max_cyclomatic_complexity",
       "source_layer": "REPOSITORY",

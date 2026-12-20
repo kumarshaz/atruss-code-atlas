@@ -6,7 +6,7 @@ description: Arc42 and Pipeline report for home-assistant/version
 # Repository Architecture Analysis: home-assistant/version
 
 ## Metadata
-- **SHA**: `bba2cbfa83b61a7979f34e04b31f1ff6576ee24f`
+- **SHA**: `b52a850fd968d5d50f05034f6921705c2a4d46a6`
 - **Primary Ecosystem**: Unknown
 
 ## Quality Metrics

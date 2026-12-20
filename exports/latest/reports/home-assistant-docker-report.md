@@ -6,7 +6,7 @@ description: Arc42 and Pipeline report for home-assistant/docker
 # Repository Architecture Analysis: home-assistant/docker
 
 ## Metadata
-- **SHA**: `30a208f71595c3e39d224f0ece075fd709987237`
+- **SHA**: `8820e8bf4819571cd6b89bea5f34cc85d3a9bcfd`
 - **Primary Ecosystem**: Python
 
 ## Quality Metrics
@@ -63,18 +63,18 @@ flowchart LR
     classDef atlasTarget fill:#005227,stroke:#8bd99b,stroke-width:1.5px,color:#a7f6b6
     subgraph code_modules["Code Modules"]
         mod__devcontainer[".devcontainer"]:::atlasCategory
-        mod_3c3ea291_0a69_4d34_8fb9_479c8d3d8d46["3c3ea291-0a69-4d34-8fb9-479c8d3d8d46"]:::atlasCategory
+        mod_1260bf11_2840_4d6e_9ce1_1f4850fb4d4a["1260bf11-2840-4d6e-9ce1-1f4850fb4d4a"]:::atlasCategory
     end
     subgraph build_artifacts["Build Artifacts / Containers"]
         art__devcontainer_Dockerfile[".devcontainer/Dockerfile"]:::atlasWorkflow
         art_Dockerfile["Dockerfile"]:::atlasWorkflow
     end
     mod__devcontainer -->|PACKAGED_BY| art__devcontainer_Dockerfile
-    mod_3c3ea291_0a69_4d34_8fb9_479c8d3d8d46 -->|PACKAGED_BY| art_Dockerfile
+    mod_1260bf11_2840_4d6e_9ce1_1f4850fb4d4a -->|PACKAGED_BY| art_Dockerfile
 ```
 
 - `.devcontainer` (code_module) --[PACKAGED_BY]--> `.devcontainer/Dockerfile` (container)
-- `3c3ea291-0a69-4d34-8fb9-479c8d3d8d46` (code_module) --[PACKAGED_BY]--> `Dockerfile` (container)
+- `1260bf11-2840-4d6e-9ce1-1f4850fb4d4a` (code_module) --[PACKAGED_BY]--> `Dockerfile` (container)
 
 
 ## CI/CD Pipeline Topology

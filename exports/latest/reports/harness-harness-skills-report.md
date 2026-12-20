@@ -6,38 +6,38 @@ description: Arc42 and Pipeline report for harness/harness-skills
 # Repository Architecture Analysis: harness/harness-skills
 
 ## Metadata
-- **SHA**: `232ebb48266c9052f0447dcb03a29dfc76f67715`
+- **SHA**: `f773fb0a5ae6189ace95669bbba80bd6b68b0280`
 - **Primary Ecosystem**: Python
 
 ## Quality Metrics
 - **ast_engine**: tree-sitter
 - **avg_cognitive_complexity**: 3.82
-- **avg_cyclomatic_complexity**: 3.46
+- **avg_cyclomatic_complexity**: 3.65
 - **component_count**: 0
 - **dead_code_count**: 1
 - **dead_code_symbols**: 1 entry(ies)
-- **duplication_pct**: 61.62
-- **file_complexities**: 16 entry(ies)
-- **files_analyzed**: 16
+- **duplication_pct**: 61.79
+- **file_complexities**: 19 entry(ies)
+- **files_analyzed**: 19
 - **fitness_passed**: False
 - **fitness_violation_count**: 3
 - **framework**: Unknown
 - **import_edges**: 100 entry(ies)
-- **loc**: 5039
+- **loc**: 6064
 - **max_cognitive_complexity**: 95
 - **max_cyclomatic_complexity**: 56
-- **sloc**: 4080
-- **test_file_count**: 4
+- **sloc**: 4946
+- **test_file_count**: 5
 
 ## 6-Dimension Repository Scorecard
 
-- **Overall Grade**: `F` (52.73/100)
-- **Technical Debt Score**: 47.27
-- **Estimated Remediation Effort**: 46.89h
+- **Overall Grade**: `F` (52.58/100)
+- **Technical Debt Score**: 47.42
+- **Estimated Remediation Effort**: 46.96h
 
 | Dimension | Grade | Score | Weight | Details |
 | :--- | :---: | :---: | :---: | :--- |
-| Code Quality | `F` | 46.16 | 0.20 | avg_cc=3.46, max_cc=56, duplication=61.62%, dead_code=1 |
+| Code Quality | `F` | 45.40 | 0.20 | avg_cc=3.65, max_cc=56, duplication=61.79%, dead_code=1 |
 | Dependency Health | `A` | 90.00 | 0.15 | dependencies=0 (no manifests parsed) |
 | Maintainability | `F` | 37.00 | 0.15 | avg_cognitive=3.82, max_cognitive=95, fitness_violations=3, oversized_files=4 |
 | Pipeline Health | `A` | 93.00 | 0.15 | workflows=1, operational_antipatterns=3, parallel_branches=True |
@@ -46,7 +46,7 @@ description: Arc42 and Pipeline report for harness/harness-skills
 
 ## Architecture Fitness & Workspace Boundaries
 
-- **[MEDIUM] `ATRUSS-ARCH-005` (COMPLEXITY_THRESHOLD)**: Repository duplication_pct (61.62) exceeds policy threshold (15.0).
+- **[MEDIUM] `ATRUSS-ARCH-005` (COMPLEXITY_THRESHOLD)**: Repository duplication_pct (61.79) exceeds policy threshold (15.0).
 - **[MEDIUM] `ATRUSS-ARCH-005` (COMPLEXITY_THRESHOLD)**: Repository max_cognitive_complexity (95.0) exceeds policy threshold (25.0).
 - **[MEDIUM] `ATRUSS-ARCH-005` (COMPLEXITY_THRESHOLD)**: Repository max_cyclomatic_complexity (56.0) exceeds policy threshold (20.0).
 

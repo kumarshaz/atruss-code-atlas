@@ -1,12 +1,12 @@
 {
   "repository": "getsentry/sentry-symfony",
-  "sha": "ff3377d6938837c5623fc19c247bef3b920ad1e7",
+  "sha": "2568367715163cbc65e199a932f71f8227d8414a",
   "ecosystem": "PHP",
   "metrics": {
-    "files_analyzed": 234,
-    "loc": 28105,
-    "sloc": 19306,
-    "component_count": 234,
+    "files_analyzed": 233,
+    "loc": 30906,
+    "sloc": 21347,
+    "component_count": 233,
     "avg_cyclomatic_complexity": 0.0,
     "max_cyclomatic_complexity": 0,
     "ast_engine": "fallback",
@@ -17,7 +17,7 @@
     "dead_code_symbols": [],
     "file_complexities": [],
     "import_edges": [],
-    "test_file_count": 247,
+    "test_file_count": 244,
     "framework": "Symfony",
     "fitness_passed": true,
     "fitness_violation_count": 0
@@ -124,7 +124,8 @@
               },
               "with": {
                 "version": "${{ github.event.inputs.version }}",
-                "force": "${{ github.event.inputs.force }}"
+                "force": "${{ github.event.inputs.force }}",
+                "merge_target": "${{ github.event.inputs.merge_target }}"
               }
             }
           ]
@@ -158,8 +159,8 @@
           "message": "CRITICAL: Job 'release' performs deployment without upstream test gates ('needs:' block is empty).",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/publish-release.yaml",
-          "start_line": 17,
-          "end_line": 40,
+          "start_line": 21,
+          "end_line": 45,
           "remediation": "Add a 'needs:' dependency on a test or verification job before executing deployment steps."
         },
         {
@@ -169,8 +170,8 @@
           "message": "Job 'release' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/publish-release.yaml",
-          "start_line": 17,
-          "end_line": 40,
+          "start_line": 21,
+          "end_line": 45,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         }
       ],
@@ -1063,6 +1064,12 @@
       "line": 1
     },
     {
+      "name": "Sentry",
+      "type": "module",
+      "file": "src/Sentry.php",
+      "line": 1
+    },
+    {
       "name": "SentryBundle",
       "type": "module",
       "file": "src/SentryBundle.php",
@@ -1261,12 +1268,6 @@
       "line": 1
     },
     {
-      "name": "LogsHandler",
-      "type": "module",
-      "file": "src/Monolog/LogsHandler.php",
-      "line": 1
-    },
-    {
       "name": "PhpErrorHandler",
       "type": "module",
       "file": "src/Monolog/PhpErrorHandler.php",
@@ -1276,6 +1277,18 @@
       "name": "UncaughtExceptionHandler",
       "type": "module",
       "file": "src/Monolog/UncaughtExceptionHandler.php",
+      "line": 1
+    },
+    {
+      "name": "MonitorConfigStamp",
+      "type": "module",
+      "file": "src/Scheduler/MonitorConfigStamp.php",
+      "line": 1
+    },
+    {
+      "name": "SentryMonitorStamp",
+      "type": "module",
+      "file": "src/Scheduler/SentryMonitorStamp.php",
       "line": 1
     },
     {
@@ -1498,6 +1511,12 @@
       "name": "ErrorTypesParserTest",
       "type": "module",
       "file": "tests/ErrorTypesParserTest.php",
+      "line": 1
+    },
+    {
+      "name": "SentryTest",
+      "type": "module",
+      "file": "tests/SentryTest.php",
       "line": 1
     },
     {
@@ -1837,12 +1856,6 @@
       "line": 1
     },
     {
-      "name": "MetricsDisabledEnd2EndTest",
-      "type": "module",
-      "file": "tests/End2End/MetricsDisabledEnd2EndTest.php",
-      "line": 1
-    },
-    {
       "name": "MetricsEnd2EndTest",
       "type": "module",
       "file": "tests/End2End/MetricsEnd2EndTest.php",
@@ -1909,6 +1922,12 @@
       "line": 1
     },
     {
+      "name": "CacheLoader",
+      "type": "module",
+      "file": "tests/End2End/App/CacheLoader.php",
+      "line": 1
+    },
+    {
       "name": "Kernel",
       "type": "module",
       "file": "tests/End2End/App/Kernel.php",
@@ -1945,12 +1964,6 @@
       "line": 1
     },
     {
-      "name": "KernelWithMetricsDisabled",
-      "type": "module",
-      "file": "tests/End2End/App/KernelWithMetricsDisabled.php",
-      "line": 1
-    },
-    {
       "name": "KernelWithMonologAndListeners",
       "type": "module",
       "file": "tests/End2End/App/KernelWithMonologAndListeners.php",
@@ -1972,18 +1985,6 @@
       "name": "KernelWithScheduler",
       "type": "module",
       "file": "tests/End2End/App/KernelWithScheduler.php",
-      "line": 1
-    },
-    {
-      "name": "KernelWithSendDefaultPii",
-      "type": "module",
-      "file": "tests/End2End/App/KernelWithSendDefaultPii.php",
-      "line": 1
-    },
-    {
-      "name": "KernelWithTraceIgnoreStatusCodes",
-      "type": "module",
-      "file": "tests/End2End/App/KernelWithTraceIgnoreStatusCodes.php",
       "line": 1
     },
     {
@@ -2311,12 +2312,6 @@
       "line": 1
     },
     {
-      "name": "LogsHandlerTest",
-      "type": "module",
-      "file": "tests/Monolog/LogsHandlerTest.php",
-      "line": 1
-    },
-    {
       "name": "ConsoleInputSerializerTest",
       "type": "module",
       "file": "tests/Serializer/ConsoleInputSerializerTest.php",
@@ -2456,10 +2451,10 @@
     }
   ],
   "scorecard": {
-    "overall_score": 67.12,
+    "overall_score": 67.17,
     "overall_grade": "D",
-    "technical_debt_score": 32.88,
-    "remediation_hours": 46.72,
+    "technical_debt_score": 32.83,
+    "remediation_hours": 46.71,
     "dimensions": {
       "code_quality": {
         "name": "Code Quality",
@@ -2491,10 +2486,10 @@
       },
       "dependency_health": {
         "name": "Dependency Health",
-        "score": 86.11,
+        "score": 86.49,
         "grade": "B",
         "weight": 0.15,
-        "details": "dependencies=36, outdated=0, vulnerable=10, has_lockfile=False"
+        "details": "dependencies=37, outdated=0, vulnerable=10, has_lockfile=False"
       },
       "pipeline_health": {
         "name": "Pipeline Health",
@@ -2507,12 +2502,25 @@
   },
   "dependencies": [
     {
+      "name": "composer-runtime-api",
+      "version": "2.0",
+      "ecosystem": "composer",
+      "purl": "pkg:composer/composer-runtime-api@2.0",
+      "manifest_file": "composer.json",
+      "line": 16,
+      "is_direct": true,
+      "license": null,
+      "is_outdated": false,
+      "latest_version": null,
+      "vulnerability_ids": []
+    },
+    {
       "name": "guzzlehttp/psr7",
       "version": "",
       "ecosystem": "composer",
       "purl": "pkg:composer/guzzlehttp/psr7",
       "manifest_file": "composer.json",
-      "line": 16,
+      "line": 17,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -2527,23 +2535,10 @@
       ]
     },
     {
-      "name": "jean85/pretty-package-versions",
-      "version": "1.5",
-      "ecosystem": "composer",
-      "purl": "pkg:composer/jean85/pretty-package-versions@1.5",
-      "manifest_file": "composer.json",
-      "line": 17,
-      "is_direct": true,
-      "license": null,
-      "is_outdated": false,
-      "latest_version": null,
-      "vulnerability_ids": []
-    },
-    {
       "name": "sentry/sentry",
-      "version": "4.38.0",
+      "version": "5.0",
       "ecosystem": "composer",
-      "purl": "pkg:composer/sentry/sentry@4.38.0",
+      "purl": "pkg:composer/sentry/sentry@5.0",
       "manifest_file": "composer.json",
       "line": 18,
       "is_direct": true,
@@ -2984,12 +2979,25 @@
       ]
     },
     {
+      "name": "symfony/string",
+      "version": "5.4.47",
+      "ecosystem": "composer",
+      "purl": "pkg:composer/symfony/string@5.4.47",
+      "manifest_file": "composer.json",
+      "line": 52,
+      "is_direct": false,
+      "license": null,
+      "is_outdated": false,
+      "latest_version": null,
+      "vulnerability_ids": []
+    },
+    {
       "name": "symfony/twig-bundle",
       "version": "4.4.20",
       "ecosystem": "composer",
       "purl": "pkg:composer/symfony/twig-bundle@4.4.20",
       "manifest_file": "composer.json",
-      "line": 52,
+      "line": 53,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -3002,7 +3010,7 @@
       "ecosystem": "composer",
       "purl": "pkg:composer/vimeo/psalm@4.3",
       "manifest_file": "composer.json",
-      "line": 53,
+      "line": 54,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -3022,7 +3030,7 @@
       "summary": "",
       "reachability": "UNREACHABLE_DORMANT",
       "manifest_file": "composer.json",
-      "line": 16
+      "line": 17
     },
     {
       "id": "GHSA-c2w2-prh8-qm98",
@@ -3035,7 +3043,7 @@
       "summary": "",
       "reachability": "UNREACHABLE_DORMANT",
       "manifest_file": "composer.json",
-      "line": 16
+      "line": 17
     },
     {
       "id": "GHSA-hq7v-mx3g-29hw",
@@ -3048,7 +3056,7 @@
       "summary": "",
       "reachability": "UNREACHABLE_DORMANT",
       "manifest_file": "composer.json",
-      "line": 16
+      "line": 17
     },
     {
       "id": "GHSA-q7rv-6hp3-vh96",
@@ -3061,7 +3069,7 @@
       "summary": "",
       "reachability": "UNREACHABLE_DORMANT",
       "manifest_file": "composer.json",
-      "line": 16
+      "line": 17
     },
     {
       "id": "GHSA-vm85-hxw5-5432",
@@ -3074,7 +3082,7 @@
       "summary": "",
       "reachability": "UNREACHABLE_DORMANT",
       "manifest_file": "composer.json",
-      "line": 16
+      "line": 17
     },
     {
       "id": "GHSA-wxmh-65f7-jcvw",
@@ -3087,7 +3095,7 @@
       "summary": "",
       "reachability": "UNREACHABLE_DORMANT",
       "manifest_file": "composer.json",
-      "line": 16
+      "line": 17
     },
     {
       "id": "GHSA-5jff-8h8q-r5qx",
@@ -3341,70 +3349,70 @@
   "fitness_violations": [],
   "code_to_cloud_edges": [
     {
-      "source": "a1d5411a-31ad-4300-8de8-be23eeb64a96",
+      "source": "95c50aa5-5464-4da0-83c0-ac5542823575",
       "source_type": "code_module",
       "target": "pr-classifiers.yml#classify",
       "target_type": "ci_job",
       "relationship": "BUILT_BY"
     },
     {
-      "source": "a1d5411a-31ad-4300-8de8-be23eeb64a96",
+      "source": "95c50aa5-5464-4da0-83c0-ac5542823575",
       "source_type": "code_module",
       "target": "static-analysis.yaml#php-cs-fixer",
       "target_type": "ci_job",
       "relationship": "BUILT_BY"
     },
     {
-      "source": "a1d5411a-31ad-4300-8de8-be23eeb64a96",
+      "source": "95c50aa5-5464-4da0-83c0-ac5542823575",
       "source_type": "code_module",
       "target": "static-analysis.yaml#phpstan",
       "target_type": "ci_job",
       "relationship": "BUILT_BY"
     },
     {
-      "source": "a1d5411a-31ad-4300-8de8-be23eeb64a96",
+      "source": "95c50aa5-5464-4da0-83c0-ac5542823575",
       "source_type": "code_module",
       "target": "static-analysis.yaml#psalm",
       "target_type": "ci_job",
       "relationship": "BUILT_BY"
     },
     {
-      "source": "a1d5411a-31ad-4300-8de8-be23eeb64a96",
+      "source": "95c50aa5-5464-4da0-83c0-ac5542823575",
       "source_type": "code_module",
       "target": "tests.yaml#missing-optional-packages-tests",
       "target_type": "ci_job",
       "relationship": "BUILT_BY"
     },
     {
-      "source": "a1d5411a-31ad-4300-8de8-be23eeb64a96",
+      "source": "95c50aa5-5464-4da0-83c0-ac5542823575",
       "source_type": "code_module",
       "target": "tests.yaml#runtime-tests-frankenphp",
       "target_type": "ci_job",
       "relationship": "BUILT_BY"
     },
     {
-      "source": "a1d5411a-31ad-4300-8de8-be23eeb64a96",
+      "source": "95c50aa5-5464-4da0-83c0-ac5542823575",
       "source_type": "code_module",
       "target": "tests.yaml#runtime-tests-roadrunner",
       "target_type": "ci_job",
       "relationship": "BUILT_BY"
     },
     {
-      "source": "a1d5411a-31ad-4300-8de8-be23eeb64a96",
+      "source": "95c50aa5-5464-4da0-83c0-ac5542823575",
       "source_type": "code_module",
       "target": "tests.yaml#scheduler-symfony-82-tests",
       "target_type": "ci_job",
       "relationship": "BUILT_BY"
     },
     {
-      "source": "a1d5411a-31ad-4300-8de8-be23eeb64a96",
+      "source": "95c50aa5-5464-4da0-83c0-ac5542823575",
       "source_type": "code_module",
       "target": "tests.yaml#tests",
       "target_type": "ci_job",
       "relationship": "BUILT_BY"
     },
     {
-      "source": "a1d5411a-31ad-4300-8de8-be23eeb64a96",
+      "source": "95c50aa5-5464-4da0-83c0-ac5542823575",
       "source_type": "code_module",
       "target": "publish-release.yaml#release",
       "target_type": "ci_job",

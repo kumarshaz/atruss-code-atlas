@@ -6,7 +6,7 @@ description: Arc42 and Pipeline report for mattermost/mattermost-plugin-boards
 # Repository Architecture Analysis: mattermost/mattermost-plugin-boards
 
 ## Metadata
-- **SHA**: `a4ef49c2ca2f965f3631f82b123b91d04da8cb19`
+- **SHA**: `610a83160485b82d121d6c96b578ce787652e587`
 - **Primary Ecosystem**: JavaScript/TypeScript
 
 ## Quality Metrics
@@ -33,7 +33,7 @@ description: Arc42 and Pipeline report for mattermost/mattermost-plugin-boards
 
 ## Context
 - **Repository**: `mattermost/mattermost-plugin-boards`
-- **SHA**: `a4ef49c2ca2f965f3631f82b123b91d04da8cb19`
+- **SHA**: `610a83160485b82d121d6c96b578ce787652e587`
 - **Ecosystem**: JavaScript/TypeScript
 - **Framework**: React (Vite)
 
@@ -134,17 +134,17 @@ Showing top 60 representative components out of 95 across 2 module group(s):
 
 ## 6-Dimension Repository Scorecard
 
-- **Overall Grade**: `F` (42.47/100)
-- **Technical Debt Score**: 57.53
-- **Estimated Remediation Effort**: 416.05h
+- **Overall Grade**: `F` (42.43/100)
+- **Technical Debt Score**: 57.57
+- **Estimated Remediation Effort**: 428.06h
 
 | Dimension | Grade | Score | Weight | Details |
 | :--- | :---: | :---: | :---: | :--- |
 | Code Quality | `F` | 27.64 | 0.20 | avg_cc=3.59, max_cc=92, duplication=85.82%, dead_code=60 |
-| Dependency Health | `A` | 98.25 | 0.15 | dependencies=2289, outdated=0, vulnerable=80, has_lockfile=True |
+| Dependency Health | `A` | 97.99 | 0.15 | dependencies=2289, outdated=0, vulnerable=92, has_lockfile=True |
 | Maintainability | `F` | 0.00 | 0.15 | avg_cognitive=3.91, max_cognitive=151, fitness_violations=9, oversized_files=8 |
 | Pipeline Health | `C` | 78.00 | 0.15 | workflows=6, operational_antipatterns=8, parallel_branches=True |
-| Security | `F` | 0.00 | 0.20 | vulnerabilities=319, secrets=3, pipeline_security_findings=6 |
+| Security | `F` | 0.00 | 0.20 | vulnerabilities=331, secrets=3, pipeline_security_findings=6 |
 | Test Coverage | `C` | 70.00 | 0.15 | coverage=unavailable, ci_test_job=True, test_files_detected=True |
 
 ## Architecture Fitness & Workspace Boundaries
@@ -161,7 +161,7 @@ Showing top 60 representative components out of 95 across 2 module group(s):
 
 ## Supply Chain Dependencies, Vulnerabilities & Secrets
 
-- **Dependencies Parsed**: 2289 | **Vulnerabilities**: 319 | **Secrets**: 3
+- **Dependencies Parsed**: 2289 | **Vulnerabilities**: 331 | **Secrets**: 3
 
 ### Known Vulnerabilities (OSV)
 - **[MEDIUM] `GHSA-27r3-jxmh-p828`** `body-parser` `1.20.8` (fixed: `none`, UNREACHABLE_DORMANT)

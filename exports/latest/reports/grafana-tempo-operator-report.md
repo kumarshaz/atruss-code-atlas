@@ -6,7 +6,7 @@ description: Arc42 and Pipeline report for grafana/tempo-operator
 # Repository Architecture Analysis: grafana/tempo-operator
 
 ## Metadata
-- **SHA**: `3427af43e0035f8740027f9eba126fee2a440884`
+- **SHA**: `4f48fdda946536aafa86cae6b8a63d67da55cb12`
 - **Primary Ecosystem**: Go
 
 ## Quality Metrics
@@ -18,22 +18,22 @@ description: Arc42 and Pipeline report for grafana/tempo-operator
 - **dead_code_symbols**: 0 entry(ies)
 - **duplication_pct**: 0.0
 - **file_complexities**: 0 entry(ies)
-- **files_analyzed**: 311
+- **files_analyzed**: 313
 - **fitness_passed**: True
 - **fitness_violation_count**: 0
 - **framework**: Go Service
 - **import_edges**: 0 entry(ies)
-- **loc**: 69327
+- **loc**: 69959
 - **max_cognitive_complexity**: 0
 - **max_cyclomatic_complexity**: 0
-- **sloc**: 60574
-- **test_file_count**: 928
+- **sloc**: 61054
+- **test_file_count**: 924
 
 # Architecture: grafana/tempo-operator
 
 ## Context
 - **Repository**: `grafana/tempo-operator`
-- **SHA**: `3427af43e0035f8740027f9eba126fee2a440884`
+- **SHA**: `4f48fdda946536aafa86cae6b8a63d67da55cb12`
 - **Ecosystem**: Go
 - **Framework**: Go Service
 
@@ -53,13 +53,13 @@ graph TD;
     subgraph sg_dir_0_internal["internal (217)"]
       direction TB
       dir_0_internal["internal (217)"]:::atlasCategory
-      sub_0_0_manifests["manifests (122)"]:::atlasWorkflow
+      sub_0_0_manifests["manifests (124)"]:::atlasWorkflow
       dir_0_internal --> sub_0_0_manifests
       sub_0_1_handlers["handlers (19)"]:::atlasWorkflow
       dir_0_internal --> sub_0_1_handlers
       sub_0_2_certrotation["certrotation (17)"]:::atlasWorkflow
       dir_0_internal --> sub_0_2_certrotation
-      sub_0_more["+8 more submodules (59)"]:::atlasMore
+      sub_0_more["+8 more submodules (57)"]:::atlasMore
       dir_0_internal --> sub_0_more
     end
     repo_root --> dir_0_internal
@@ -228,7 +228,7 @@ Showing top 60 representative components out of 300 across 4 module group(s):
 - `github.com/openshift/cloud-credential-operator` `0.0.0-20261106184921-fba3af8b887d` (golang, `go.mod`)
 - `github.com/openshift/controller-runtime-common` `0.0.0-20261026124434-bdfc411d93cd` (golang, `go.mod`)
 - `github.com/openshift/library-go` `0.0.0-20261001144932-192662696fc7` (golang, `go.mod`)
-- `github.com/operator-framework/api` `0.46.0` (golang, `go.mod`)
+- `github.com/operator-framework/api` `0.47.1` (golang, `go.mod`)
 - `github.com/operator-framework/operator-lib` `0.19.0` (golang, `go.mod`)
 - `github.com/prometheus-operator/prometheus-operator/pkg/apis/monitoring` `0.86.1` (golang, `go.mod`)
 - `github.com/prometheus/client_golang` `1.25.0` (golang, `go.mod`)
@@ -236,10 +236,10 @@ Showing top 60 representative components out of 300 across 4 module group(s):
 - `github.com/spf13/cobra` `1.10.2` (golang, `go.mod`)
 - `github.com/spf13/pflag` `1.1.0` (golang, `go.mod`)
 - `github.com/stretchr/testify` `1.12.1` (golang, `go.mod`)
-- `go.opentelemetry.io/otel` `1.47.0` (golang, `go.mod`)
-- `go.opentelemetry.io/otel/exporters/prometheus` `0.69.0` (golang, `go.mod`)
-- `go.opentelemetry.io/otel/metric` `1.47.0` (golang, `go.mod`)
-- `go.opentelemetry.io/otel/sdk/metric` `1.47.0` (golang, `go.mod`)
+- `go.opentelemetry.io/otel` `1.48.0` (golang, `go.mod`)
+- `go.opentelemetry.io/otel/exporters/prometheus` `0.70.0` (golang, `go.mod`)
+- `go.opentelemetry.io/otel/metric` `1.48.0` (golang, `go.mod`)
+- `go.opentelemetry.io/otel/sdk/metric` `1.48.0` (golang, `go.mod`)
 - `go.uber.org/zap` `1.28.0` (golang, `go.mod`)
 - `gopkg.in/yaml.v2` `2.4.0` (golang, `go.mod`)
 - `gopkg.in/yaml.v3` `3.0.1` (golang, `go.mod`)
@@ -256,12 +256,12 @@ flowchart LR
     classDef atlasJob fill:#171c22,stroke:#8d9199,stroke-width:1px,color:#dfe3eb
     classDef atlasTarget fill:#005227,stroke:#8bd99b,stroke-width:1.5px,color:#a7f6b6
     subgraph code_modules["Code Modules"]
+        mod_64171053_3882_4538_b850_e86dbab92781["64171053-3882-4538-b850-e86dbab92781"]:::atlasCategory
         mod_cmd_gather["cmd/gather"]:::atlasCategory
         mod_config_manager["config/manager"]:::atlasCategory
         mod_config_manifests_openshift["config/manifests/openshift"]:::atlasCategory
         mod_config_overlays_openshift["config/overlays/openshift"]:::atlasCategory
         mod_config_samples_openshift["config/samples/openshift"]:::atlasCategory
-        mod_f622168c_2450_4316_8546_e0132f6d1ef3["f622168c-2450-4316-8546-e0132f6d1ef3"]:::atlasCategory
         mod_tests["tests"]:::atlasCategory
     end
     subgraph build_artifacts["Build Artifacts / Containers"]
@@ -283,6 +283,8 @@ flowchart LR
     end
     job_e2e_yaml_e2e_tests -->|DEPLOYS_TO| env_kubernetes
     job_e2e_yaml_upgrade_tests -->|DEPLOYS_TO| env_kubernetes
+    mod_64171053_3882_4538_b850_e86dbab92781 -->|DEPLOYED_BY| job_reusable_publish_images_yaml_publish
+    mod_64171053_3882_4538_b850_e86dbab92781 -->|PACKAGED_BY| art_Dockerfile
     mod_cmd_gather -->|PACKAGED_BY| art_cmd_gather_Dockerfile
     mod_config_manager -->|PACKAGED_BY| art_Dockerfile
     mod_config_manager -->|PACKAGED_BY| art_cmd_gather_Dockerfile
@@ -292,8 +294,6 @@ flowchart LR
     mod_config_overlays_openshift -->|PACKAGED_BY| art_tests_Dockerfile_utils
     mod_config_samples_openshift -->|PACKAGED_BY| art_tests_Dockerfile
     mod_config_samples_openshift -->|PACKAGED_BY| art_tests_Dockerfile_utils
-    mod_f622168c_2450_4316_8546_e0132f6d1ef3 -->|DEPLOYED_BY| job_reusable_publish_images_yaml_publish
-    mod_f622168c_2450_4316_8546_e0132f6d1ef3 -->|PACKAGED_BY| art_Dockerfile
     mod_tests -->|BUILT_BY| job_publish_test_utils_image_yaml_test_utils
     mod_tests -->|BUILT_BY| job_scorecard_yaml_scorecard_tests
     mod_tests -->|BUILT_BY| job_validate_test_utils_image_yaml_validate
@@ -309,6 +309,8 @@ flowchart LR
 
 - `e2e.yaml#e2e-tests` (ci_job) --[DEPLOYS_TO]--> `kubernetes` (environment)
 - `e2e.yaml#upgrade-tests` (ci_job) --[DEPLOYS_TO]--> `kubernetes` (environment)
+- `64171053-3882-4538-b850-e86dbab92781` (code_module) --[DEPLOYED_BY]--> `reusable-publish-images.yaml#publish` (ci_job)
+- `64171053-3882-4538-b850-e86dbab92781` (code_module) --[PACKAGED_BY]--> `Dockerfile` (container)
 - `cmd/gather` (code_module) --[PACKAGED_BY]--> `cmd/gather/Dockerfile` (container)
 - `config/manager` (code_module) --[PACKAGED_BY]--> `Dockerfile` (container)
 - `config/manager` (code_module) --[PACKAGED_BY]--> `cmd/gather/Dockerfile` (container)
@@ -318,8 +320,6 @@ flowchart LR
 - `config/overlays/openshift` (code_module) --[PACKAGED_BY]--> `tests/Dockerfile.utils` (container)
 - `config/samples/openshift` (code_module) --[PACKAGED_BY]--> `tests/Dockerfile` (container)
 - `config/samples/openshift` (code_module) --[PACKAGED_BY]--> `tests/Dockerfile.utils` (container)
-- `f622168c-2450-4316-8546-e0132f6d1ef3` (code_module) --[DEPLOYED_BY]--> `reusable-publish-images.yaml#publish` (ci_job)
-- `f622168c-2450-4316-8546-e0132f6d1ef3` (code_module) --[PACKAGED_BY]--> `Dockerfile` (container)
 - `tests` (code_module) --[BUILT_BY]--> `publish-test-utils-image.yaml#test-utils` (ci_job)
 - `tests` (code_module) --[BUILT_BY]--> `scorecard.yaml#scorecard-tests` (ci_job)
 - `tests` (code_module) --[BUILT_BY]--> `validate-test-utils-image.yaml#validate` (ci_job)

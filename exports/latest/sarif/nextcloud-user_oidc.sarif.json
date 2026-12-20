@@ -48,25 +48,6 @@
               }
             },
             {
-              "id": "ATRUSS-PIPE-005",
-              "name": "SEQUENTIAL_ONLY",
-              "shortDescription": {
-                "text": "Workflow chains jobs strictly sequentially with no parallel branches."
-              },
-              "defaultConfiguration": {
-                "level": "note"
-              },
-              "properties": {
-                "tags": [
-                  "atruss",
-                  "pipeline"
-                ]
-              },
-              "help": {
-                "text": "Parallelize independent jobs such as linting, unit testing, and security scanning to reduce pipeline cycle time."
-              }
-            },
-            {
               "id": "ATRUSS-PIPE-009",
               "name": "TEMPLATE_INJECTION",
               "shortDescription": {
@@ -368,70 +349,11 @@
                   "vulnerability"
                 ]
               }
-            },
-            {
-              "id": "GHSA-hrxw-jjj6-2g2j",
-              "name": "VULNERABILITY_GHSA-hrxw-jjj6-2g2j",
-              "shortDescription": {
-                "text": "Known vulnerability GHSA-hrxw-jjj6-2g2j affecting dompurify."
-              },
-              "defaultConfiguration": {
-                "level": "warning"
-              },
-              "properties": {
-                "tags": [
-                  "atruss",
-                  "vulnerability"
-                ]
-              }
-            },
-            {
-              "id": "GHSA-qm7q-q8h9-jg8q",
-              "name": "VULNERABILITY_GHSA-qm7q-q8h9-jg8q",
-              "shortDescription": {
-                "text": "Known vulnerability GHSA-qm7q-q8h9-jg8q affecting dompurify."
-              },
-              "defaultConfiguration": {
-                "level": "warning"
-              },
-              "properties": {
-                "tags": [
-                  "atruss",
-                  "vulnerability"
-                ]
-              }
             }
           ]
         }
       },
       "results": [
-        {
-          "ruleId": "ATRUSS-PIPE-011",
-          "level": "error",
-          "message": {
-            "text": "Workflow omits explicit 'permissions:' block, inheriting default GITHUB_TOKEN permissions."
-          },
-          "locations": [
-            {
-              "physicalLocation": {
-                "artifactLocation": {
-                  "uri": ".github/workflows/appstore-build-publish.yml",
-                  "uriBaseId": "%SRCROOT%"
-                },
-                "region": {
-                  "startLine": 11,
-                  "endLine": 13
-                }
-              }
-            }
-          ],
-          "properties": {
-            "severity": "HIGH",
-            "category": "pipeline",
-            "repository": "nextcloud/user_oidc",
-            "remediation": "Declare explicit least-privilege 'permissions:' (for example, contents: read) at the workflow or job level."
-          }
-        },
         {
           "ruleId": "ATRUSS-PIPE-001",
           "level": "error",
@@ -447,7 +369,7 @@
                 },
                 "region": {
                   "startLine": 19,
-                  "endLine": 172
+                  "endLine": 200
                 }
               }
             }
@@ -474,7 +396,7 @@
                 },
                 "region": {
                   "startLine": 19,
-                  "endLine": 172
+                  "endLine": 200
                 }
               }
             }
@@ -527,8 +449,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 96,
-                  "endLine": 100
+                  "startLine": 115,
+                  "endLine": 119
                 }
               }
             }
@@ -538,6 +460,33 @@
             "category": "pipeline",
             "repository": "nextcloud/user_oidc",
             "remediation": "Enable built-in caching on setup-* actions (e.g., cache: 'pip' or 'npm') or add an explicit actions/cache step."
+          }
+        },
+        {
+          "ruleId": "ATRUSS-PIPE-009",
+          "level": "error",
+          "message": {
+            "text": "Job 'build_and_publish' step 19 interpolates untrusted event context or writes untrusted data to $GITHUB_ENV/$GITHUB_PATH."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": ".github/workflows/appstore-build-publish.yml",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 145,
+                  "endLine": 149
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "CRITICAL",
+            "category": "pipeline",
+            "repository": "nextcloud/user_oidc",
+            "remediation": "Pass untrusted GitHub context values through intermediate step 'env:' variables, quote shell expansions, and avoid writing untrusted data to $GITHUB_ENV or $GITHUB_PATH."
           }
         },
         {
@@ -555,7 +504,7 @@
                 },
                 "region": {
                   "startLine": 26,
-                  "endLine": 58
+                  "endLine": 101
                 }
               }
             }
@@ -690,7 +639,7 @@
                 },
                 "region": {
                   "startLine": 49,
-                  "endLine": 85
+                  "endLine": 82
                 }
               }
             }
@@ -716,8 +665,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 82,
-                  "endLine": 82
+                  "startLine": 79,
+                  "endLine": 79
                 }
               }
             }
@@ -743,8 +692,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 87,
-                  "endLine": 100
+                  "startLine": 84,
+                  "endLine": 97
                 }
               }
             }
@@ -928,12 +877,12 @@
             {
               "physicalLocation": {
                 "artifactLocation": {
-                  "uri": ".github/workflows/node.yml",
+                  "uri": ".github/workflows/npm-build.yml",
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
                   "startLine": 21,
-                  "endLine": 43
+                  "endLine": 46
                 }
               }
             }
@@ -955,12 +904,12 @@
             {
               "physicalLocation": {
                 "artifactLocation": {
-                  "uri": ".github/workflows/node.yml",
+                  "uri": ".github/workflows/npm-build.yml",
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 44,
-                  "endLine": 88
+                  "startLine": 47,
+                  "endLine": 96
                 }
               }
             }
@@ -982,12 +931,12 @@
             {
               "physicalLocation": {
                 "artifactLocation": {
-                  "uri": ".github/workflows/node.yml",
+                  "uri": ".github/workflows/npm-build.yml",
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 74,
-                  "endLine": 77
+                  "startLine": 82,
+                  "endLine": 85
                 }
               }
             }
@@ -1009,12 +958,12 @@
             {
               "physicalLocation": {
                 "artifactLocation": {
-                  "uri": ".github/workflows/node.yml",
+                  "uri": ".github/workflows/npm-build.yml",
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 89,
-                  "endLine": 102
+                  "startLine": 97,
+                  "endLine": 110
                 }
               }
             }
@@ -1041,7 +990,7 @@
                 },
                 "region": {
                   "startLine": 22,
-                  "endLine": 94
+                  "endLine": 93
                 }
               }
             }
@@ -1067,8 +1016,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 76,
-                  "endLine": 78
+                  "startLine": 75,
+                  "endLine": 77
                 }
               }
             }
@@ -1148,62 +1097,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 23,
-                  "endLine": 55
-                }
-              }
-            }
-          ],
-          "properties": {
-            "severity": "LOW",
-            "category": "pipeline",
-            "repository": "nextcloud/user_oidc",
-            "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
-          }
-        },
-        {
-          "ruleId": "ATRUSS-PIPE-005",
-          "level": "note",
-          "message": {
-            "text": "Workflow executes 3 jobs strictly sequentially with zero parallel branches."
-          },
-          "locations": [
-            {
-              "physicalLocation": {
-                "artifactLocation": {
-                  "uri": ".github/workflows/psalm.yml",
-                  "uriBaseId": "%SRCROOT%"
-                },
-                "region": {
-                  "startLine": 40,
-                  "endLine": 107
-                }
-              }
-            }
-          ],
-          "properties": {
-            "severity": "LOW",
-            "category": "pipeline",
-            "repository": "nextcloud/user_oidc",
-            "remediation": "Parallelize independent jobs such as linting, unit testing, and security scanning to reduce pipeline cycle time."
-          }
-        },
-        {
-          "ruleId": "ATRUSS-PIPE-012",
-          "level": "note",
-          "message": {
-            "text": "Job 'matrix' omits 'timeout-minutes', risking 360-minute hung runners."
-          },
-          "locations": [
-            {
-              "physicalLocation": {
-                "artifactLocation": {
-                  "uri": ".github/workflows/psalm.yml",
-                  "uriBaseId": "%SRCROOT%"
-                },
-                "region": {
-                  "startLine": 41,
-                  "endLine": 56
+                  "startLine": 27,
+                  "endLine": 32
                 }
               }
             }
@@ -1229,35 +1124,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 58,
-                  "endLine": 95
-                }
-              }
-            }
-          ],
-          "properties": {
-            "severity": "LOW",
-            "category": "pipeline",
-            "repository": "nextcloud/user_oidc",
-            "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
-          }
-        },
-        {
-          "ruleId": "ATRUSS-PIPE-012",
-          "level": "note",
-          "message": {
-            "text": "Job 'summary' omits 'timeout-minutes', risking 360-minute hung runners."
-          },
-          "locations": [
-            {
-              "physicalLocation": {
-                "artifactLocation": {
-                  "uri": ".github/workflows/psalm.yml",
-                  "uriBaseId": "%SRCROOT%"
-                },
-                "region": {
-                  "startLine": 97,
-                  "endLine": 107
+                  "startLine": 21,
+                  "endLine": 61
                 }
               }
             }
@@ -1408,33 +1276,6 @@
           "ruleId": "ATRUSS-PIPE-012",
           "level": "note",
           "message": {
-            "text": "Job 'auto-approve-merge' omits 'timeout-minutes', risking 360-minute hung runners."
-          },
-          "locations": [
-            {
-              "physicalLocation": {
-                "artifactLocation": {
-                  "uri": ".github/workflows/update-nextcloud-ocp-approve-merge.yml",
-                  "uriBaseId": "%SRCROOT%"
-                },
-                "region": {
-                  "startLine": 26,
-                  "endLine": 58
-                }
-              }
-            }
-          ],
-          "properties": {
-            "severity": "LOW",
-            "category": "pipeline",
-            "repository": "nextcloud/user_oidc",
-            "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
-          }
-        },
-        {
-          "ruleId": "ATRUSS-PIPE-012",
-          "level": "note",
-          "message": {
             "text": "Job 'update-nextcloud-ocp' omits 'timeout-minutes', risking 360-minute hung runners."
           },
           "locations": [
@@ -1445,8 +1286,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 21,
-                  "endLine": 128
+                  "startLine": 22,
+                  "endLine": 172
                 }
               }
             }
@@ -1552,8 +1393,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 5479,
-                  "endLine": 5479
+                  "startLine": 5512,
+                  "endLine": 5512
                 }
               }
             }
@@ -1578,8 +1419,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 5515,
-                  "endLine": 5515
+                  "startLine": 5548,
+                  "endLine": 5548
                 }
               }
             }
@@ -1604,8 +1445,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 6113,
-                  "endLine": 6113
+                  "startLine": 6146,
+                  "endLine": 6146
                 }
               }
             }
@@ -1630,60 +1471,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 6829,
-                  "endLine": 6829
-                }
-              }
-            }
-          ],
-          "properties": {
-            "severity": "MEDIUM",
-            "category": "vulnerability",
-            "repository": "nextcloud/user_oidc"
-          }
-        },
-        {
-          "ruleId": "GHSA-hrxw-jjj6-2g2j",
-          "level": "warning",
-          "message": {
-            "text": "[GHSA-hrxw-jjj6-2g2j] dompurify 3.4.17: Vulnerable package dompurify"
-          },
-          "locations": [
-            {
-              "physicalLocation": {
-                "artifactLocation": {
-                  "uri": "package-lock.json",
-                  "uriBaseId": "%SRCROOT%"
-                },
-                "region": {
-                  "startLine": 7722,
-                  "endLine": 7722
-                }
-              }
-            }
-          ],
-          "properties": {
-            "severity": "MEDIUM",
-            "category": "vulnerability",
-            "repository": "nextcloud/user_oidc"
-          }
-        },
-        {
-          "ruleId": "GHSA-qm7q-q8h9-jg8q",
-          "level": "warning",
-          "message": {
-            "text": "[GHSA-qm7q-q8h9-jg8q] dompurify 3.4.17: Vulnerable package dompurify"
-          },
-          "locations": [
-            {
-              "physicalLocation": {
-                "artifactLocation": {
-                  "uri": "package-lock.json",
-                  "uriBaseId": "%SRCROOT%"
-                },
-                "region": {
-                  "startLine": 7722,
-                  "endLine": 7722
+                  "startLine": 6862,
+                  "endLine": 6862
                 }
               }
             }
@@ -1708,8 +1497,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 7777,
-                  "endLine": 7777
+                  "startLine": 7810,
+                  "endLine": 7810
                 }
               }
             }
@@ -1734,8 +1523,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 9045,
-                  "endLine": 9045
+                  "startLine": 9078,
+                  "endLine": 9078
                 }
               }
             }
@@ -1760,8 +1549,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 9045,
-                  "endLine": 9045
+                  "startLine": 9078,
+                  "endLine": 9078
                 }
               }
             }
@@ -1786,8 +1575,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 9490,
-                  "endLine": 9490
+                  "startLine": 9523,
+                  "endLine": 9523
                 }
               }
             }
@@ -1812,8 +1601,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 12349,
-                  "endLine": 12349
+                  "startLine": 12382,
+                  "endLine": 12382
                 }
               }
             }
@@ -1838,8 +1627,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 12349,
-                  "endLine": 12349
+                  "startLine": 12382,
+                  "endLine": 12382
                 }
               }
             }
@@ -1864,8 +1653,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 13244,
-                  "endLine": 13244
+                  "startLine": 13280,
+                  "endLine": 13280
                 }
               }
             }
@@ -1890,8 +1679,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 14580,
-                  "endLine": 14580
+                  "startLine": 14616,
+                  "endLine": 14616
                 }
               }
             }
@@ -1916,8 +1705,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 16075,
-                  "endLine": 16075
+                  "startLine": 16111,
+                  "endLine": 16111
                 }
               }
             }
@@ -1942,8 +1731,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 17382,
-                  "endLine": 17382
+                  "startLine": 17418,
+                  "endLine": 17418
                 }
               }
             }
@@ -1968,8 +1757,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 17933,
-                  "endLine": 17933
+                  "startLine": 17969,
+                  "endLine": 17969
                 }
               }
             }

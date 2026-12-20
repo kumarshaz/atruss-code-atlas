@@ -202,38 +202,6 @@
                   "vulnerability"
                 ]
               }
-            },
-            {
-              "id": "GO-2026-7051",
-              "name": "VULNERABILITY_GO-2026-7051",
-              "shortDescription": {
-                "text": "Known vulnerability GO-2026-7051 affecting golang.org/x/net."
-              },
-              "defaultConfiguration": {
-                "level": "warning"
-              },
-              "properties": {
-                "tags": [
-                  "atruss",
-                  "vulnerability"
-                ]
-              }
-            },
-            {
-              "id": "GO-2026-7052",
-              "name": "VULNERABILITY_GO-2026-7052",
-              "shortDescription": {
-                "text": "Known vulnerability GO-2026-7052 affecting golang.org/x/net."
-              },
-              "defaultConfiguration": {
-                "level": "warning"
-              },
-              "properties": {
-                "tags": [
-                  "atruss",
-                  "vulnerability"
-                ]
-              }
             }
           ]
         }
@@ -903,33 +871,6 @@
                 "region": {
                   "startLine": 151,
                   "endLine": 221
-                }
-              }
-            }
-          ],
-          "properties": {
-            "severity": "LOW",
-            "category": "pipeline",
-            "repository": "grafana/mimir",
-            "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
-          }
-        },
-        {
-          "ruleId": "ATRUSS-PIPE-012",
-          "level": "note",
-          "message": {
-            "text": "Job 'signed-commits' omits 'timeout-minutes', risking 360-minute hung runners."
-          },
-          "locations": [
-            {
-              "physicalLocation": {
-                "artifactLocation": {
-                  "uri": ".github/workflows/signed-commits-info.yml",
-                  "uriBaseId": "%SRCROOT%"
-                },
-                "region": {
-                  "startLine": 12,
-                  "endLine": 22
                 }
               }
             }
@@ -1793,58 +1734,6 @@
                 "region": {
                   "startLine": 64,
                   "endLine": 64
-                }
-              }
-            }
-          ],
-          "properties": {
-            "severity": "MEDIUM",
-            "category": "vulnerability",
-            "repository": "grafana/mimir"
-          }
-        },
-        {
-          "ruleId": "GO-2026-7051",
-          "level": "warning",
-          "message": {
-            "text": "[GO-2026-7051] golang.org/x/net 0.62.0: Vulnerable package golang.org/x/net"
-          },
-          "locations": [
-            {
-              "physicalLocation": {
-                "artifactLocation": {
-                  "uri": "mimir-build-image/go.mod",
-                  "uriBaseId": "%SRCROOT%"
-                },
-                "region": {
-                  "startLine": 365,
-                  "endLine": 365
-                }
-              }
-            }
-          ],
-          "properties": {
-            "severity": "MEDIUM",
-            "category": "vulnerability",
-            "repository": "grafana/mimir"
-          }
-        },
-        {
-          "ruleId": "GO-2026-7052",
-          "level": "warning",
-          "message": {
-            "text": "[GO-2026-7052] golang.org/x/net 0.62.0: Vulnerable package golang.org/x/net"
-          },
-          "locations": [
-            {
-              "physicalLocation": {
-                "artifactLocation": {
-                  "uri": "mimir-build-image/go.mod",
-                  "uriBaseId": "%SRCROOT%"
-                },
-                "region": {
-                  "startLine": 365,
-                  "endLine": 365
                 }
               }
             }

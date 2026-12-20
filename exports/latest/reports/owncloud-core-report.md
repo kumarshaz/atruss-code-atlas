@@ -6,7 +6,7 @@ description: Arc42 and Pipeline report for owncloud/core
 # Repository Architecture Analysis: owncloud/core
 
 ## Metadata
-- **SHA**: `56c26a8c0fc11c0dc218535f2b3fa2a274ed409d`
+- **SHA**: `92103c2bdb91a1b907f2a749012d5fb0274ec020`
 - **Primary Ecosystem**: PHP
 
 ## Quality Metrics
@@ -23,17 +23,17 @@ description: Arc42 and Pipeline report for owncloud/core
 - **fitness_violation_count**: 0
 - **framework**: Symfony
 - **import_edges**: 0 entry(ies)
-- **loc**: 493742
+- **loc**: 493735
 - **max_cognitive_complexity**: 0
 - **max_cyclomatic_complexity**: 0
-- **sloc**: 285954
+- **sloc**: 285953
 - **test_file_count**: 2176
 
 # Architecture: owncloud/core
 
 ## Context
 - **Repository**: `owncloud/core`
-- **SHA**: `56c26a8c0fc11c0dc218535f2b3fa2a274ed409d`
+- **SHA**: `92103c2bdb91a1b907f2a749012d5fb0274ec020`
 - **Ecosystem**: PHP
 - **Framework**: Symfony
 

@@ -6,7 +6,7 @@ description: Arc42 and Pipeline report for grafana/helm-charts
 # Repository Architecture Analysis: grafana/helm-charts
 
 ## Metadata
-- **SHA**: `29fb9c2a883bea6526684fdc1a3bb7e385fba790`
+- **SHA**: `85103f9fd6886396af7e4f99ef6ea7fd63bcedc6`
 - **Primary Ecosystem**: Container / Helm / IaC
 
 ## Quality Metrics
@@ -33,7 +33,7 @@ description: Arc42 and Pipeline report for grafana/helm-charts
 
 ## Context
 - **Repository**: `grafana/helm-charts`
-- **SHA**: `29fb9c2a883bea6526684fdc1a3bb7e385fba790`
+- **SHA**: `85103f9fd6886396af7e4f99ef6ea7fd63bcedc6`
 - **Ecosystem**: Container / Helm / IaC
 - **Framework**: Helm Chart
 

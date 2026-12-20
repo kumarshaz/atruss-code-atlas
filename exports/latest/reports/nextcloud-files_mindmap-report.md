@@ -6,7 +6,7 @@ description: Arc42 and Pipeline report for nextcloud/files_mindmap
 # Repository Architecture Analysis: nextcloud/files_mindmap
 
 ## Metadata
-- **SHA**: `f6f96d846b1d288a5b89ae867a2123bb85407e25`
+- **SHA**: `016c0f54496928da72321119e9c2377eabc274de`
 - **Primary Ecosystem**: JavaScript/TypeScript
 
 ## Quality Metrics
@@ -16,24 +16,24 @@ description: Arc42 and Pipeline report for nextcloud/files_mindmap
 - **component_count**: 1
 - **dead_code_count**: 9
 - **dead_code_symbols**: 9 entry(ies)
-- **duplication_pct**: 77.74
+- **duplication_pct**: 77.94
 - **file_complexities**: 25 entry(ies)
 - **files_analyzed**: 113
 - **fitness_passed**: False
 - **fitness_violation_count**: 3
 - **framework**: React (Vite)
 - **import_edges**: 100 entry(ies)
-- **loc**: 5710
+- **loc**: 5773
 - **max_cognitive_complexity**: 51
 - **max_cyclomatic_complexity**: 27
-- **sloc**: 5213
+- **sloc**: 5276
 - **test_file_count**: 9
 
 # Architecture: nextcloud/files_mindmap
 
 ## Context
 - **Repository**: `nextcloud/files_mindmap`
-- **SHA**: `f6f96d846b1d288a5b89ae867a2123bb85407e25`
+- **SHA**: `016c0f54496928da72321119e9c2377eabc274de`
 - **Ecosystem**: JavaScript/TypeScript
 - **Framework**: React (Vite)
 
@@ -57,28 +57,28 @@ graph TD;
 
 ## 6-Dimension Repository Scorecard
 
-- **Overall Grade**: `F` (42.20/100)
-- **Technical Debt Score**: 57.80
-- **Estimated Remediation Effort**: 168.75h
+- **Overall Grade**: `F` (42.19/100)
+- **Technical Debt Score**: 57.81
+- **Estimated Remediation Effort**: 175.79h
 
 | Dimension | Grade | Score | Weight | Details |
 | :--- | :---: | :---: | :---: | :--- |
-| Code Quality | `F` | 39.00 | 0.20 | avg_cc=2.12, max_cc=27, duplication=77.74%, dead_code=9 |
-| Dependency Health | `A` | 97.32 | 0.15 | dependencies=1158, outdated=0, vulnerable=62, has_lockfile=True |
+| Code Quality | `F` | 39.00 | 0.20 | avg_cc=2.12, max_cc=27, duplication=77.94%, dead_code=9 |
+| Dependency Health | `A` | 97.24 | 0.15 | dependencies=1160, outdated=0, vulnerable=64, has_lockfile=True |
 | Maintainability | `F` | 57.00 | 0.15 | avg_cognitive=1.69, max_cognitive=51, fitness_violations=3, oversized_files=0 |
 | Pipeline Health | `F` | 5.00 | 0.15 | workflows=8, operational_antipatterns=18, parallel_branches=True |
-| Security | `F` | 0.00 | 0.20 | vulnerabilities=108, secrets=0, pipeline_security_findings=5 |
+| Security | `F` | 0.00 | 0.20 | vulnerabilities=115, secrets=0, pipeline_security_findings=5 |
 | Test Coverage | `C` | 70.00 | 0.15 | coverage=unavailable, ci_test_job=True, test_files_detected=True |
 
 ## Architecture Fitness & Workspace Boundaries
 
-- **[MEDIUM] `ATRUSS-ARCH-005` (COMPLEXITY_THRESHOLD)**: Repository duplication_pct (77.74) exceeds policy threshold (15.0).
+- **[MEDIUM] `ATRUSS-ARCH-005` (COMPLEXITY_THRESHOLD)**: Repository duplication_pct (77.94) exceeds policy threshold (15.0).
 - **[MEDIUM] `ATRUSS-ARCH-005` (COMPLEXITY_THRESHOLD)**: Repository max_cognitive_complexity (51.0) exceeds policy threshold (25.0).
 - **[MEDIUM] `ATRUSS-ARCH-005` (COMPLEXITY_THRESHOLD)**: Repository max_cyclomatic_complexity (27.0) exceeds policy threshold (20.0).
 
 ## Supply Chain Dependencies, Vulnerabilities & Secrets
 
-- **Dependencies Parsed**: 1158 | **Vulnerabilities**: 108 | **Secrets**: 0
+- **Dependencies Parsed**: 1160 | **Vulnerabilities**: 115 | **Secrets**: 0
 
 ### Known Vulnerabilities (OSV)
 - **[MEDIUM] `GHSA-22p9-wv53-3rq4`** `linkify-it` `2.0.3` (fixed: `none`, UNREACHABLE_DORMANT)
@@ -139,10 +139,10 @@ graph TD;
 - `@nextcloud/eslint-config` `9.1.0` (npm, `package.json`)
 - `@nextcloud/event-bus` `3.1.0` (npm, `package.json`)
 - `@nextcloud/event-bus` `3.3.3` (npm, `package-lock.json`)
-- `@nextcloud/files` `4.2.0` (npm, `package-lock.json`)
-- `@nextcloud/files` `4.2.0` (npm, `package.json`)
-- `@nextcloud/l10n` `3.0.0` (npm, `package.json`)
-- `@nextcloud/l10n` `3.4.1` (npm, `package-lock.json`)
+- `@nextcloud/files` `4.2.1` (npm, `package-lock.json`)
+- `@nextcloud/files` `4.2.1` (npm, `package.json`)
+- `@nextcloud/l10n` `3.5.0` (npm, `package-lock.json`)
+- `@nextcloud/l10n` `3.5.0` (npm, `package.json`)
 - `@nextcloud/logger` `3.0.0` (npm, `package.json`)
 - `@nextcloud/logger` `3.0.3` (npm, `package-lock.json`)
 - `@nextcloud/paths` `3.1.0` (npm, `package-lock.json`)
@@ -151,9 +151,9 @@ graph TD;
 - `@nextcloud/router` `3.2.0` (npm, `package.json`)
 - `@nextcloud/sharing` `0.4.0` (npm, `package-lock.json`)
 - `@nextcloud/sharing` `0.4.0` (npm, `package.json`)
-- `@nextcloud/viewer` `2.0.0-beta.20` (npm, `package.json`)
-- `@nextcloud/viewer` `2.0.0-beta.21` (npm, `package-lock.json`)
-- ... (+1128 more dependencies)
+- `@nextcloud/viewer` `2.0.0-beta.22` (npm, `package-lock.json`)
+- `@nextcloud/viewer` `2.0.0-beta.22` (npm, `package.json`)
+- ... (+1130 more dependencies)
 
 ## Section 7: Code-to-Cloud Deployment Traceability
 
@@ -165,7 +165,7 @@ flowchart LR
     classDef atlasJob fill:#171c22,stroke:#8d9199,stroke-width:1px,color:#dfe3eb
     classDef atlasTarget fill:#005227,stroke:#8bd99b,stroke-width:1.5px,color:#a7f6b6
     subgraph code_modules["Code Modules"]
-        mod_0feed98e_cf26_4be5_8f87_98f6b8df46ef["0feed98e-cf26-4be5-8f87-98f6b8df46ef"]:::atlasCategory
+        mod_aa851f14_3a58_4313_8469_8915ddc76caa["aa851f14-3a58-4313-8469-8915ddc76caa"]:::atlasCategory
     end
     subgraph ci_jobs["CI/CD Jobs"]
         job_ai_policy_yml_check_ai_trailers["ai-policy.yml#check-ai-trailers"]:::atlasJob
@@ -181,32 +181,32 @@ flowchart LR
         job_release_relay_yml_notify["release-relay.yml#notify"]:::atlasJob
         job_sync_workflow_templates_yml_dispatch["sync-workflow-templates.yml#dispatch"]:::atlasJob
     end
-    mod_0feed98e_cf26_4be5_8f87_98f6b8df46ef -->|BUILT_BY| job_ai_policy_yml_check_ai_trailers
-    mod_0feed98e_cf26_4be5_8f87_98f6b8df46ef -->|BUILT_BY| job_lint_eslint_yml_changes
-    mod_0feed98e_cf26_4be5_8f87_98f6b8df46ef -->|BUILT_BY| job_lint_eslint_yml_lint
-    mod_0feed98e_cf26_4be5_8f87_98f6b8df46ef -->|BUILT_BY| job_lint_eslint_yml_summary
-    mod_0feed98e_cf26_4be5_8f87_98f6b8df46ef -->|BUILT_BY| job_node_test_yml_changes
-    mod_0feed98e_cf26_4be5_8f87_98f6b8df46ef -->|BUILT_BY| job_node_test_yml_summary
-    mod_0feed98e_cf26_4be5_8f87_98f6b8df46ef -->|BUILT_BY| job_node_test_yml_test
-    mod_0feed98e_cf26_4be5_8f87_98f6b8df46ef -->|BUILT_BY| job_npm_audit_fix_yml_build
-    mod_0feed98e_cf26_4be5_8f87_98f6b8df46ef -->|BUILT_BY| job_pr_feedback_yml_pr_feedback
-    mod_0feed98e_cf26_4be5_8f87_98f6b8df46ef -->|BUILT_BY| job_sync_workflow_templates_yml_dispatch
-    mod_0feed98e_cf26_4be5_8f87_98f6b8df46ef -->|DEPLOYED_BY| job_appstore_build_publish_yml_build_and_publish
-    mod_0feed98e_cf26_4be5_8f87_98f6b8df46ef -->|DEPLOYED_BY| job_release_relay_yml_notify
+    mod_aa851f14_3a58_4313_8469_8915ddc76caa -->|BUILT_BY| job_ai_policy_yml_check_ai_trailers
+    mod_aa851f14_3a58_4313_8469_8915ddc76caa -->|BUILT_BY| job_lint_eslint_yml_changes
+    mod_aa851f14_3a58_4313_8469_8915ddc76caa -->|BUILT_BY| job_lint_eslint_yml_lint
+    mod_aa851f14_3a58_4313_8469_8915ddc76caa -->|BUILT_BY| job_lint_eslint_yml_summary
+    mod_aa851f14_3a58_4313_8469_8915ddc76caa -->|BUILT_BY| job_node_test_yml_changes
+    mod_aa851f14_3a58_4313_8469_8915ddc76caa -->|BUILT_BY| job_node_test_yml_summary
+    mod_aa851f14_3a58_4313_8469_8915ddc76caa -->|BUILT_BY| job_node_test_yml_test
+    mod_aa851f14_3a58_4313_8469_8915ddc76caa -->|BUILT_BY| job_npm_audit_fix_yml_build
+    mod_aa851f14_3a58_4313_8469_8915ddc76caa -->|BUILT_BY| job_pr_feedback_yml_pr_feedback
+    mod_aa851f14_3a58_4313_8469_8915ddc76caa -->|BUILT_BY| job_sync_workflow_templates_yml_dispatch
+    mod_aa851f14_3a58_4313_8469_8915ddc76caa -->|DEPLOYED_BY| job_appstore_build_publish_yml_build_and_publish
+    mod_aa851f14_3a58_4313_8469_8915ddc76caa -->|DEPLOYED_BY| job_release_relay_yml_notify
 ```
 
-- `0feed98e-cf26-4be5-8f87-98f6b8df46ef` (code_module) --[BUILT_BY]--> `ai-policy.yml#check-ai-trailers` (ci_job)
-- `0feed98e-cf26-4be5-8f87-98f6b8df46ef` (code_module) --[BUILT_BY]--> `lint-eslint.yml#changes` (ci_job)
-- `0feed98e-cf26-4be5-8f87-98f6b8df46ef` (code_module) --[BUILT_BY]--> `lint-eslint.yml#lint` (ci_job)
-- `0feed98e-cf26-4be5-8f87-98f6b8df46ef` (code_module) --[BUILT_BY]--> `lint-eslint.yml#summary` (ci_job)
-- `0feed98e-cf26-4be5-8f87-98f6b8df46ef` (code_module) --[BUILT_BY]--> `node-test.yml#changes` (ci_job)
-- `0feed98e-cf26-4be5-8f87-98f6b8df46ef` (code_module) --[BUILT_BY]--> `node-test.yml#summary` (ci_job)
-- `0feed98e-cf26-4be5-8f87-98f6b8df46ef` (code_module) --[BUILT_BY]--> `node-test.yml#test` (ci_job)
-- `0feed98e-cf26-4be5-8f87-98f6b8df46ef` (code_module) --[BUILT_BY]--> `npm-audit-fix.yml#build` (ci_job)
-- `0feed98e-cf26-4be5-8f87-98f6b8df46ef` (code_module) --[BUILT_BY]--> `pr-feedback.yml#pr-feedback` (ci_job)
-- `0feed98e-cf26-4be5-8f87-98f6b8df46ef` (code_module) --[BUILT_BY]--> `sync-workflow-templates.yml#dispatch` (ci_job)
-- `0feed98e-cf26-4be5-8f87-98f6b8df46ef` (code_module) --[DEPLOYED_BY]--> `appstore-build-publish.yml#build_and_publish` (ci_job)
-- `0feed98e-cf26-4be5-8f87-98f6b8df46ef` (code_module) --[DEPLOYED_BY]--> `release-relay.yml#notify` (ci_job)
+- `aa851f14-3a58-4313-8469-8915ddc76caa` (code_module) --[BUILT_BY]--> `ai-policy.yml#check-ai-trailers` (ci_job)
+- `aa851f14-3a58-4313-8469-8915ddc76caa` (code_module) --[BUILT_BY]--> `lint-eslint.yml#changes` (ci_job)
+- `aa851f14-3a58-4313-8469-8915ddc76caa` (code_module) --[BUILT_BY]--> `lint-eslint.yml#lint` (ci_job)
+- `aa851f14-3a58-4313-8469-8915ddc76caa` (code_module) --[BUILT_BY]--> `lint-eslint.yml#summary` (ci_job)
+- `aa851f14-3a58-4313-8469-8915ddc76caa` (code_module) --[BUILT_BY]--> `node-test.yml#changes` (ci_job)
+- `aa851f14-3a58-4313-8469-8915ddc76caa` (code_module) --[BUILT_BY]--> `node-test.yml#summary` (ci_job)
+- `aa851f14-3a58-4313-8469-8915ddc76caa` (code_module) --[BUILT_BY]--> `node-test.yml#test` (ci_job)
+- `aa851f14-3a58-4313-8469-8915ddc76caa` (code_module) --[BUILT_BY]--> `npm-audit-fix.yml#build` (ci_job)
+- `aa851f14-3a58-4313-8469-8915ddc76caa` (code_module) --[BUILT_BY]--> `pr-feedback.yml#pr-feedback` (ci_job)
+- `aa851f14-3a58-4313-8469-8915ddc76caa` (code_module) --[BUILT_BY]--> `sync-workflow-templates.yml#dispatch` (ci_job)
+- `aa851f14-3a58-4313-8469-8915ddc76caa` (code_module) --[DEPLOYED_BY]--> `appstore-build-publish.yml#build_and_publish` (ci_job)
+- `aa851f14-3a58-4313-8469-8915ddc76caa` (code_module) --[DEPLOYED_BY]--> `release-relay.yml#notify` (ci_job)
 
 
 ## CI/CD Pipeline Topology
@@ -222,7 +222,7 @@ graph TD;
   classDef atlasAlert fill:#93000a,stroke:#ffb4ab,stroke-width:1.5px,color:#ffdad6
   classDef atlasMore fill:#252a31,stroke:#8d9199,stroke-dasharray:4 4,color:#c3c6cf
   pipeline_root(["nextcloud/files_mindmap (8 workflows)"]):::atlasRoot
-  subgraph sg_grp_0_CI___Verification["CI & Verification (3 workflows · 7 jobs)"]
+  subgraph sg_grp_0_CI___Verification["CI & Verification (4 workflows · 8 jobs)"]
     direction TB
     subgraph sg_wf_0_AI_Policy["AI Policy (1 jobs)"]
       direction TB
@@ -255,6 +255,13 @@ graph TD;
       job_3_test --> job_3_summary
     end
     pipeline_root --> wf_3_Node_tests
+    subgraph sg_wf_5_No_op_please_remove_this_workflow["No-op please remove this workflow (1 jobs)"]
+      direction TB
+      wf_5_No_op_please_remove_this_workflow(["Trigger: No-op please remove this workflow"]):::atlasWorkflow
+      job_5_pr_feedback["pr-feedback"]:::atlasJob
+      wf_5_No_op_please_remove_this_workflow --> job_5_pr_feedback
+    end
+    pipeline_root --> wf_5_No_op_please_remove_this_workflow
   end
   subgraph sg_grp_1_Release___Deploy["Release & Deploy (2 workflows · 2 jobs)"]
     direction TB
@@ -273,15 +280,8 @@ graph TD;
     end
     pipeline_root --> wf_6_Notify_release_relay_on_release
   end
-  subgraph sg_grp_2_Scheduled___Manual["Scheduled & Manual (2 workflows · 2 jobs)"]
+  subgraph sg_grp_2_Scheduled___Manual["Scheduled & Manual (1 workflows · 1 jobs)"]
     direction TB
-    subgraph sg_wf_5_Ask_for_feedback_on_PRs["Ask for feedback on PRs (1 jobs)"]
-      direction TB
-      wf_5_Ask_for_feedback_on_PRs(["Trigger: Ask for feedback on PRs"]):::atlasWorkflow
-      job_5_pr_feedback["pr-feedback"]:::atlasJob
-      wf_5_Ask_for_feedback_on_PRs --> job_5_pr_feedback
-    end
-    pipeline_root --> wf_5_Ask_for_feedback_on_PRs
     subgraph sg_wf_7_Update_workflows["Update workflows (1 jobs)"]
       direction TB
       wf_7_Update_workflows(["Trigger: Update workflows"]):::atlasWorkflow

@@ -1,8 +1,8 @@
 {
   "org": "supabase",
   "repository": "supabase-csharp",
-  "sha": "f1876451a1abd3d8ebce0198fe69f3a3ae8410e3",
-  "analyzed_at": "2026-12-13T22:37:43Z",
+  "sha": "865c603236acbbe2a5bc2b9d82296ad7e47255fc",
+  "analyzed_at": "2026-12-20T13:14:04Z",
   "workflows": [
     {
       "id": "build-and-test.yml",
@@ -68,6 +68,13 @@
           "needs": []
         },
         {
+          "id": "spelling",
+          "name": "Check spelling",
+          "runner": "ubuntu-latest",
+          "steps_count": 2,
+          "needs": []
+        },
+        {
           "id": "quality-gate-tests",
           "name": "Quality gate tests",
           "runner": "ubuntu-latest",
@@ -87,7 +94,7 @@
         }
       ],
       "dag_metrics": {
-        "node_count": 8,
+        "node_count": 9,
         "edge_count": 8,
         "is_valid_dag": true,
         "max_depth": 3
@@ -95,24 +102,26 @@
       "cross_workflow_edges": [],
       "blast_radius": {
         "betweenness_centrality": {
-          "build-and-test": 0.071429,
+          "build-and-test": 0.053571,
           "capability-matrix": 0.0,
           "changes": 0.0,
           "compare-baselines": 0.0,
           "gate-e2e": 0.0,
           "gate-unit": 0.0,
           "quality-gate-tests": 0.0,
-          "scheduled-run-failure": 0.0
+          "scheduled-run-failure": 0.0,
+          "spelling": 0.0
         },
         "pagerank": {
-          "build-and-test": 0.233583,
-          "capability-matrix": 0.086512,
-          "changes": 0.073942,
-          "compare-baselines": 0.073942,
-          "gate-e2e": 0.086512,
-          "gate-unit": 0.086512,
-          "quality-gate-tests": 0.086512,
-          "scheduled-run-failure": 0.272487
+          "build-and-test": 0.2175,
+          "capability-matrix": 0.080556,
+          "changes": 0.068851,
+          "compare-baselines": 0.068851,
+          "gate-e2e": 0.080556,
+          "gate-unit": 0.080556,
+          "quality-gate-tests": 0.080556,
+          "scheduled-run-failure": 0.253724,
+          "spelling": 0.068851
         },
         "downstream_impact": {
           "build-and-test": [
@@ -137,7 +146,8 @@
             "scheduled-run-failure"
           ],
           "quality-gate-tests": [],
-          "scheduled-run-failure": []
+          "scheduled-run-failure": [],
+          "spelling": []
         },
         "critical_nodes": [
           "build-and-test",
@@ -147,7 +157,8 @@
           "capability-matrix",
           "quality-gate-tests",
           "changes",
-          "compare-baselines"
+          "compare-baselines",
+          "spelling"
         ],
         "max_blast_radius": 6
       },
@@ -255,11 +266,22 @@
           "rule_id": "ATRUSS-PIPE-012",
           "type": "NO_TIMEOUT",
           "severity": "LOW",
-          "message": "Job 'quality-gate-tests' omits 'timeout-minutes', risking 360-minute hung runners.",
+          "message": "Job 'spelling' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/build-and-test.yml",
           "start_line": 234,
-          "end_line": 280,
+          "end_line": 245,
+          "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
+        },
+        {
+          "rule_id": "ATRUSS-PIPE-012",
+          "type": "NO_TIMEOUT",
+          "severity": "LOW",
+          "message": "Job 'quality-gate-tests' omits 'timeout-minutes', risking 360-minute hung runners.",
+          "entity_type": "PIPELINE",
+          "file_source": ".github/workflows/build-and-test.yml",
+          "start_line": 247,
+          "end_line": 293,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         },
         {
@@ -269,8 +291,8 @@
           "message": "Job 'capability-matrix' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/build-and-test.yml",
-          "start_line": 282,
-          "end_line": 307,
+          "start_line": 295,
+          "end_line": 320,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         },
         {
@@ -302,8 +324,8 @@
           "message": "Job 'quality-gate-tests' runs actions/checkout without 'persist-credentials: false' and uploads build artifacts.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/build-and-test.yml",
-          "start_line": 242,
-          "end_line": 242,
+          "start_line": 255,
+          "end_line": 255,
           "remediation": "Set 'with: persist-credentials: false' on actions/checkout steps in jobs that upload artifacts."
         }
       ]

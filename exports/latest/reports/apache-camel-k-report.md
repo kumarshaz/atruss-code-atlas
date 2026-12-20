@@ -6,7 +6,7 @@ description: Arc42 and Pipeline report for apache/camel-k
 # Repository Architecture Analysis: apache/camel-k
 
 ## Metadata
-- **SHA**: `b1510fca3b8498db00094df996ed2778f97424b2`
+- **SHA**: `ab8f966c9553dd2cf617d96a43afff9d29e319b7`
 - **Primary Ecosystem**: Go
 
 ## Quality Metrics
@@ -23,17 +23,17 @@ description: Arc42 and Pipeline report for apache/camel-k
 - **fitness_violation_count**: 0
 - **framework**: Go Service
 - **import_edges**: 0 entry(ies)
-- **loc**: 220475
+- **loc**: 220519
 - **max_cognitive_complexity**: 0
 - **max_cyclomatic_complexity**: 0
-- **sloc**: 184178
+- **sloc**: 184208
 - **test_file_count**: 273
 
 # Architecture: apache/camel-k
 
 ## Context
 - **Repository**: `apache/camel-k`
-- **SHA**: `b1510fca3b8498db00094df996ed2778f97424b2`
+- **SHA**: `ab8f966c9553dd2cf617d96a43afff9d29e319b7`
 - **Ecosystem**: Go
 - **Framework**: Go Service
 
@@ -169,7 +169,7 @@ Showing top 60 representative components out of 300 across 5 module group(s):
 | Dimension | Grade | Score | Weight | Details |
 | :--- | :---: | :---: | :---: | :--- |
 | Code Quality | `A` | 100.00 | 0.20 | avg_cc=0.00, max_cc=0, duplication=0.00%, dead_code=0 |
-| Dependency Health | `B` | 85.00 | 0.15 | dependencies=126, outdated=0, vulnerable=0, has_lockfile=False |
+| Dependency Health | `B` | 85.00 | 0.15 | dependencies=124, outdated=0, vulnerable=0, has_lockfile=False |
 | Maintainability | `A` | 100.00 | 0.15 | avg_cognitive=0.00, max_cognitive=0, fitness_violations=0, oversized_files=0 |
 | Pipeline Health | `F` | 0.00 | 0.15 | workflows=23, operational_antipatterns=31, parallel_branches=True |
 | Security | `F` | 0.00 | 0.20 | vulnerabilities=0, secrets=1, pipeline_security_findings=21 |
@@ -177,14 +177,12 @@ Showing top 60 representative components out of 300 across 5 module group(s):
 
 ## Supply Chain Dependencies, Vulnerabilities & Secrets
 
-- **Dependencies Parsed**: 126 | **Vulnerabilities**: 0 | **Secrets**: 1
+- **Dependencies Parsed**: 124 | **Vulnerabilities**: 0 | **Secrets**: 1
 
 ### Secret Findings (Redacted)
 - **[CRITICAL] `ATRUSS-SEC-004`** at `pkg/trait/route_test.go:44` (`-----BEGIN ... PRIVATE KEY----- [REDACTED]`)
 
 ### Inventory Sample
-- `org.apache.camel.k:camel-k-runtime` `*` (Maven, `script/camel-k-runtime-archetype/pom.xml`)
-- `org.apache.camel.quarkus:camel-quarkus-core` `*` (Maven, `script/camel-k-runtime-archetype/pom.xml`)
 - `dario.cat/mergo` `1.0.2` (golang, `go.mod`)
 - `github.com/Masterminds/semver` `1.5.0` (golang, `go.mod`)
 - `github.com/camel-tooling/camel-monitor-operator` `1.0.0` (golang, `go.mod`)
@@ -201,7 +199,7 @@ Showing top 60 representative components out of 300 across 5 module group(s):
 - `github.com/onsi/gomega` `1.44.0` (golang, `go.mod`)
 - `github.com/openshift/api` `0.0.0-20260708103422-b1cc68a860b3` (golang, `go.mod`)
 - `github.com/operator-framework/api` `0.47.1` (golang, `go.mod`)
-- `github.com/prometheus-operator/prometheus-operator/pkg/apis/monitoring` `0.95.2` (golang, `go.mod`)
+- `github.com/prometheus-operator/prometheus-operator/pkg/apis/monitoring` `0.96.0` (golang, `go.mod`)
 - `github.com/prometheus/client_golang` `1.25.0` (golang, `go.mod`)
 - `github.com/prometheus/client_model` `0.6.3` (golang, `go.mod`)
 - `github.com/prometheus/common` `0.74.0` (golang, `go.mod`)
@@ -213,7 +211,9 @@ Showing top 60 representative components out of 300 across 5 module group(s):
 - `github.com/stoewer/go-strcase` `1.4.0` (golang, `go.mod`)
 - `github.com/stretchr/testify` `1.12.1` (golang, `go.mod`)
 - `go.uber.org/automaxprocs` `1.6.0` (golang, `go.mod`)
-- ... (+96 more dependencies)
+- `go.uber.org/multierr` `1.11.0` (golang, `go.mod`)
+- `go.uber.org/zap` `1.28.0` (golang, `go.mod`)
+- ... (+94 more dependencies)
 
 ## Section 7: Code-to-Cloud Deployment Traceability
 

@@ -1,8 +1,8 @@
 {
   "org": "apache",
   "repository": "wicket",
-  "sha": "c7e6a691c1e1fc0998103ea723e53e6942008863",
-  "analyzed_at": "2026-12-13T22:37:43Z",
+  "sha": "797cafa92ced67a06cee447f2349f5b462cac14a",
+  "analyzed_at": "2026-12-20T13:14:04Z",
   "workflows": [
     {
       "id": "maven.yml",
@@ -19,10 +19,17 @@
           "runner": "ubuntu-24.04",
           "steps_count": 8,
           "needs": []
+        },
+        {
+          "id": "browser-tests",
+          "name": "browser-tests",
+          "runner": "ubuntu-24.04",
+          "steps_count": 5,
+          "needs": []
         }
       ],
       "dag_metrics": {
-        "node_count": 1,
+        "node_count": 2,
         "edge_count": 0,
         "is_valid_dag": true,
         "max_depth": 0
@@ -30,15 +37,19 @@
       "cross_workflow_edges": [],
       "blast_radius": {
         "betweenness_centrality": {
+          "browser-tests": 0.0,
           "build": 0.0
         },
         "pagerank": {
-          "build": 1.0
+          "browser-tests": 0.5,
+          "build": 0.5
         },
         "downstream_impact": {
+          "browser-tests": [],
           "build": []
         },
         "critical_nodes": [
+          "browser-tests",
           "build"
         ],
         "max_blast_radius": 0
@@ -53,6 +64,17 @@
           "file_source": ".github/workflows/maven.yml",
           "start_line": 16,
           "end_line": 112,
+          "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
+        },
+        {
+          "rule_id": "ATRUSS-PIPE-012",
+          "type": "NO_TIMEOUT",
+          "severity": "LOW",
+          "message": "Job 'browser-tests' omits 'timeout-minutes', risking 360-minute hung runners.",
+          "entity_type": "PIPELINE",
+          "file_source": ".github/workflows/maven.yml",
+          "start_line": 116,
+          "end_line": 145,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         }
       ]

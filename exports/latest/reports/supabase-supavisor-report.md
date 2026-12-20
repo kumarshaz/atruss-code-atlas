@@ -6,7 +6,7 @@ description: Arc42 and Pipeline report for supabase/supavisor
 # Repository Architecture Analysis: supabase/supavisor
 
 ## Metadata
-- **SHA**: `edeeeab43b658b120e37619ca30874c792513bf1`
+- **SHA**: `8429150bee4ccb8b5518e45cd3a4f5a8f63b117d`
 - **Primary Ecosystem**: Elixir
 
 ## Quality Metrics
@@ -16,24 +16,24 @@ description: Arc42 and Pipeline report for supabase/supavisor
 - **component_count**: 254
 - **dead_code_count**: 1
 - **dead_code_symbols**: 1 entry(ies)
-- **duplication_pct**: 3.99
+- **duplication_pct**: 3.97
 - **file_complexities**: 4 entry(ies)
-- **files_analyzed**: 365
+- **files_analyzed**: 367
 - **fitness_passed**: True
 - **fitness_violation_count**: 0
 - **framework**: Phoenix
 - **import_edges**: 18 entry(ies)
-- **loc**: 55303
+- **loc**: 55611
 - **max_cognitive_complexity**: 23
 - **max_cyclomatic_complexity**: 16
-- **sloc**: 43120
-- **test_file_count**: 161
+- **sloc**: 43348
+- **test_file_count**: 164
 
 # Architecture: supabase/supavisor
 
 ## Context
 - **Repository**: `supabase/supavisor`
-- **SHA**: `edeeeab43b658b120e37619ca30874c792513bf1`
+- **SHA**: `8429150bee4ccb8b5518e45cd3a4f5a8f63b117d`
 - **Ecosystem**: Elixir
 - **Framework**: Phoenix
 
@@ -164,27 +164,29 @@ Showing top 60 representative components out of 254 across 7 module group(s):
 
 ## 6-Dimension Repository Scorecard
 
-- **Overall Grade**: `F` (56.65/100)
-- **Technical Debt Score**: 43.35
-- **Estimated Remediation Effort**: 84.39h
+- **Overall Grade**: `F` (56.66/100)
+- **Technical Debt Score**: 43.34
+- **Estimated Remediation Effort**: 86.88h
 
 | Dimension | Grade | Score | Weight | Details |
 | :--- | :---: | :---: | :---: | :--- |
-| Code Quality | `A` | 90.52 | 0.20 | avg_cc=2.73, max_cc=16, duplication=3.99%, dead_code=1 |
+| Code Quality | `A` | 90.55 | 0.20 | avg_cc=2.73, max_cc=16, duplication=3.97%, dead_code=1 |
 | Dependency Health | `A` | 96.50 | 0.15 | dependencies=143, outdated=0, vulnerable=10, has_lockfile=True |
 | Maintainability | `A` | 90.50 | 0.15 | avg_cognitive=2.67, max_cognitive=23, fitness_violations=0, oversized_files=1 |
-| Pipeline Health | `F` | 0.00 | 0.15 | workflows=7, operational_antipatterns=21, parallel_branches=True |
-| Security | `F` | 0.00 | 0.20 | vulnerabilities=31, secrets=9, pipeline_security_findings=4 |
+| Pipeline Health | `F` | 0.00 | 0.15 | workflows=8, operational_antipatterns=22, parallel_branches=True |
+| Security | `F` | 0.00 | 0.20 | vulnerabilities=33, secrets=9, pipeline_security_findings=4 |
 | Test Coverage | `C` | 70.00 | 0.15 | coverage=unavailable, ci_test_job=True, test_files_detected=True |
 
 ## Supply Chain Dependencies, Vulnerabilities & Secrets
 
-- **Dependencies Parsed**: 143 | **Vulnerabilities**: 31 | **Secrets**: 9
+- **Dependencies Parsed**: 143 | **Vulnerabilities**: 33 | **Secrets**: 9
 
 ### Known Vulnerabilities (OSV)
 - **[MEDIUM] `EEF-CVE-2026-121807`** `phoenix` `1.7.25` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `EEF-CVE-2026-126334`** `phoenix_live_view` `1.0` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `EEF-CVE-2026-134902`** `mint` `1.9.3` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `EEF-CVE-2026-134907`** `phoenix_live_view` `1.0` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `EEF-CVE-2026-139965`** `postgrex` `0.22.1` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `EEF-CVE-2026-140329`** `mint` `1.9.3` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `EEF-CVE-2026-143856`** `mint` `1.9.3` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `EEF-CVE-2026-144442`** `phoenix_live_view` `1.0` (fixed: `none`, UNREACHABLE_DORMANT)
@@ -268,7 +270,7 @@ flowchart LR
     classDef atlasJob fill:#171c22,stroke:#8d9199,stroke-width:1px,color:#dfe3eb
     classDef atlasTarget fill:#005227,stroke:#8bd99b,stroke-width:1.5px,color:#a7f6b6
     subgraph code_modules["Code Modules"]
-        mod_3da5ef28_eeba_4ccf_81a8_5b8a188f1305["3da5ef28-eeba-4ccf-81a8-5b8a188f1305"]:::atlasCategory
+        mod_260b95a8_9419_46db_9a76_0d09c2b99729["260b95a8-9419-46db-9a76-0d09c2b99729"]:::atlasCategory
         mod_native["native"]:::atlasCategory
         mod_priv_jit["priv/jit"]:::atlasCategory
         mod_priv_jit_jit_api_service["priv/jit/jit_api_service"]:::atlasCategory
@@ -294,11 +296,11 @@ flowchart LR
         job_publish_docker_yml_build_image["publish_docker.yml#build_image"]:::atlasJob
         job_publish_docker_yml_settings["publish_docker.yml#settings"]:::atlasJob
     end
-    mod_3da5ef28_eeba_4ccf_81a8_5b8a188f1305 -->|BUILT_BY| job_publish_docker_yml_build_image
-    mod_3da5ef28_eeba_4ccf_81a8_5b8a188f1305 -->|PACKAGED_BY| art_Dockerfile
-    mod_3da5ef28_eeba_4ccf_81a8_5b8a188f1305 -->|PACKAGED_BY| art_docker_compose_db_yml
-    mod_3da5ef28_eeba_4ccf_81a8_5b8a188f1305 -->|PACKAGED_BY| art_docker_compose_jit_yml
-    mod_3da5ef28_eeba_4ccf_81a8_5b8a188f1305 -->|PACKAGED_BY| art_docker_compose_yml
+    mod_260b95a8_9419_46db_9a76_0d09c2b99729 -->|BUILT_BY| job_publish_docker_yml_build_image
+    mod_260b95a8_9419_46db_9a76_0d09c2b99729 -->|PACKAGED_BY| art_Dockerfile
+    mod_260b95a8_9419_46db_9a76_0d09c2b99729 -->|PACKAGED_BY| art_docker_compose_db_yml
+    mod_260b95a8_9419_46db_9a76_0d09c2b99729 -->|PACKAGED_BY| art_docker_compose_jit_yml
+    mod_260b95a8_9419_46db_9a76_0d09c2b99729 -->|PACKAGED_BY| art_docker_compose_yml
     mod_native -->|PACKAGED_BY| art_Dockerfile
     mod_priv_jit -->|PACKAGED_BY| art_docker_compose_jit_yml
     mod_priv_jit -->|PACKAGED_BY| art_priv_jit_Dockerfile_builder
@@ -320,11 +322,11 @@ flowchart LR
     art_docker_compose_db_yml -->|BUILT_BY| job_elixir_yml_tests
 ```
 
-- `3da5ef28-eeba-4ccf-81a8-5b8a188f1305` (code_module) --[BUILT_BY]--> `publish_docker.yml#build_image` (ci_job)
-- `3da5ef28-eeba-4ccf-81a8-5b8a188f1305` (code_module) --[PACKAGED_BY]--> `Dockerfile` (container)
-- `3da5ef28-eeba-4ccf-81a8-5b8a188f1305` (code_module) --[PACKAGED_BY]--> `docker-compose.db.yml` (container)
-- `3da5ef28-eeba-4ccf-81a8-5b8a188f1305` (code_module) --[PACKAGED_BY]--> `docker-compose.jit.yml` (container)
-- `3da5ef28-eeba-4ccf-81a8-5b8a188f1305` (code_module) --[PACKAGED_BY]--> `docker-compose.yml` (container)
+- `260b95a8-9419-46db-9a76-0d09c2b99729` (code_module) --[BUILT_BY]--> `publish_docker.yml#build_image` (ci_job)
+- `260b95a8-9419-46db-9a76-0d09c2b99729` (code_module) --[PACKAGED_BY]--> `Dockerfile` (container)
+- `260b95a8-9419-46db-9a76-0d09c2b99729` (code_module) --[PACKAGED_BY]--> `docker-compose.db.yml` (container)
+- `260b95a8-9419-46db-9a76-0d09c2b99729` (code_module) --[PACKAGED_BY]--> `docker-compose.jit.yml` (container)
+- `260b95a8-9419-46db-9a76-0d09c2b99729` (code_module) --[PACKAGED_BY]--> `docker-compose.yml` (container)
 - `native` (code_module) --[PACKAGED_BY]--> `Dockerfile` (container)
 - `priv/jit` (code_module) --[PACKAGED_BY]--> `docker-compose.jit.yml` (container)
 - `priv/jit` (code_module) --[PACKAGED_BY]--> `priv/jit/Dockerfile.builder` (container)
@@ -358,8 +360,8 @@ graph TD;
   classDef atlasTarget fill:#005227,stroke:#8bd99b,stroke-width:1.5px,color:#a7f6b6
   classDef atlasAlert fill:#93000a,stroke:#ffb4ab,stroke-width:1.5px,color:#ffdad6
   classDef atlasMore fill:#252a31,stroke:#8d9199,stroke-dasharray:4 4,color:#c3c6cf
-  pipeline_root(["supabase/supavisor (7 workflows)"]):::atlasRoot
-  subgraph sg_grp_0_Release___Deploy["Release & Deploy (4 workflows · 7 jobs)"]
+  pipeline_root(["supabase/supavisor (8 workflows)"]):::atlasRoot
+  subgraph sg_grp_0_Release___Deploy["Release & Deploy (5 workflows · 8 jobs)"]
     direction TB
     subgraph sg_wf_0_Dispatch_base_artifact_build["Dispatch base artifact build (1 jobs)"]
       direction TB
@@ -382,18 +384,25 @@ graph TD;
       wf_2_Publish_docs --> job_2_deploy
     end
     pipeline_root --> wf_2_Publish_docs
-    subgraph sg_wf_5_Release_on_Dockerhub["Release on Dockerhub (4 jobs)"]
+    subgraph sg_wf_4_Forward_port_release_branch_to_main["Forward-port release branch to main (1 jobs)"]
       direction TB
-      wf_5_Release_on_Dockerhub(["Trigger: Release on Dockerhub"]):::atlasWorkflow
-      job_5_settings["settings"]:::atlasJob
-      job_5_build_image["build_image"]:::atlasJob
-      job_5_merge_manifest["merge_manifest"]:::atlasJob
-      wf_5_Release_on_Dockerhub --> job_5_settings
-      job_5_settings --> job_5_build_image
-      job_5_settings --> job_5_merge_manifest
-      job_5_build_image --> job_5_merge_manifest
+      wf_4_Forward_port_release_branch_to_main(["Trigger: Forward-port release branch to main"]):::atlasWorkflow
+      job_4_forward_port["forward-port"]:::atlasJob
+      wf_4_Forward_port_release_branch_to_main --> job_4_forward_port
     end
-    pipeline_root --> wf_5_Release_on_Dockerhub
+    pipeline_root --> wf_4_Forward_port_release_branch_to_main
+    subgraph sg_wf_6_Release_on_Dockerhub["Release on Dockerhub (4 jobs)"]
+      direction TB
+      wf_6_Release_on_Dockerhub(["Trigger: Release on Dockerhub"]):::atlasWorkflow
+      job_6_settings["settings"]:::atlasJob
+      job_6_build_image["build_image"]:::atlasJob
+      job_6_merge_manifest["merge_manifest"]:::atlasJob
+      wf_6_Release_on_Dockerhub --> job_6_settings
+      job_6_settings --> job_6_build_image
+      job_6_settings --> job_6_merge_manifest
+      job_6_build_image --> job_6_merge_manifest
+    end
+    pipeline_root --> wf_6_Release_on_Dockerhub
   end
   subgraph sg_grp_1_CI___Verification["CI & Verification (1 workflows · 7 jobs)"]
     direction TB
@@ -411,26 +420,26 @@ graph TD;
   end
   subgraph sg_grp_2_Scheduled___Manual["Scheduled & Manual (1 workflows · 1 jobs)"]
     direction TB
-    subgraph sg_wf_4_Mirror_Image["Mirror Image (1 jobs)"]
+    subgraph sg_wf_5_Mirror_Image["Mirror Image (1 jobs)"]
       direction TB
-      wf_4_Mirror_Image(["Trigger: Mirror Image"]):::atlasWorkflow
-      job_4_mirror["mirror"]:::atlasJob
-      wf_4_Mirror_Image --> job_4_mirror
+      wf_5_Mirror_Image(["Trigger: Mirror Image"]):::atlasWorkflow
+      job_5_mirror["mirror"]:::atlasJob
+      wf_5_Mirror_Image --> job_5_mirror
     end
-    pipeline_root --> wf_4_Mirror_Image
+    pipeline_root --> wf_5_Mirror_Image
   end
   subgraph sg_grp_3_Security___Governance["Security & Governance (1 workflows · 3 jobs)"]
     direction TB
-    subgraph sg_wf_6_Security_checks["Security checks (3 jobs)"]
+    subgraph sg_wf_7_Security_checks["Security checks (3 jobs)"]
       direction TB
-      wf_6_Security_checks(["Trigger: Security checks"]):::atlasWorkflow
-      job_6_deps["deps"]:::atlasJob
-      job_6_audit["audit"]:::atlasJob
-      job_6_sobelow["sobelow"]:::atlasJob
-      wf_6_Security_checks --> job_6_deps
-      job_6_deps --> job_6_audit
-      job_6_deps --> job_6_sobelow
+      wf_7_Security_checks(["Trigger: Security checks"]):::atlasWorkflow
+      job_7_deps["deps"]:::atlasJob
+      job_7_audit["audit"]:::atlasJob
+      job_7_sobelow["sobelow"]:::atlasJob
+      wf_7_Security_checks --> job_7_deps
+      job_7_deps --> job_7_audit
+      job_7_deps --> job_7_sobelow
     end
-    pipeline_root --> wf_6_Security_checks
+    pipeline_root --> wf_7_Security_checks
   end
 ```

@@ -151,7 +151,7 @@ Showing top 60 representative components out of 251 across 10 module group(s):
 
 - **Overall Grade**: `F` (45.66/100)
 - **Technical Debt Score**: 54.34
-- **Estimated Remediation Effort**: 852.08h
+- **Estimated Remediation Effort**: 854.08h
 
 | Dimension | Grade | Score | Weight | Details |
 | :--- | :---: | :---: | :---: | :--- |
@@ -159,7 +159,7 @@ Showing top 60 representative components out of 251 across 10 module group(s):
 | Dependency Health | `A` | 96.97 | 0.15 | dependencies=99, outdated=0, vulnerable=6, has_lockfile=True |
 | Maintainability | `F` | 36.31 | 0.15 | avg_cognitive=5.23, max_cognitive=1760, fitness_violations=3, oversized_files=7 |
 | Pipeline Health | `D` | 65.00 | 0.15 | workflows=1, operational_antipatterns=3, parallel_branches=False |
-| Security | `F` | 0.00 | 0.20 | vulnerabilities=23, secrets=379, pipeline_security_findings=2 |
+| Security | `F` | 0.00 | 0.20 | vulnerabilities=25, secrets=379, pipeline_security_findings=2 |
 | Test Coverage | `C` | 70.00 | 0.15 | coverage=unavailable, ci_test_job=True, test_files_detected=True |
 
 ## Architecture Fitness & Workspace Boundaries
@@ -170,7 +170,7 @@ Showing top 60 representative components out of 251 across 10 module group(s):
 
 ## Supply Chain Dependencies, Vulnerabilities & Secrets
 
-- **Dependencies Parsed**: 99 | **Vulnerabilities**: 23 | **Secrets**: 379
+- **Dependencies Parsed**: 99 | **Vulnerabilities**: 25 | **Secrets**: 379
 
 ### Known Vulnerabilities (OSV)
 - **[MEDIUM] `GHSA-4w7w-66w2-5vf9`** `vite` `8.0.0` (fixed: `none`, REACHABLE_FROM_RUNTIME)
@@ -182,6 +182,8 @@ Showing top 60 representative components out of 251 across 10 module group(s):
 - **[MEDIUM] `GHSA-9jrq-w75r-8gcw`** `vite` `8.2.1` (fixed: `none`, REACHABLE_FROM_RUNTIME)
 - **[MEDIUM] `GHSA-9jrq-w75r-8gcw`** `vite` `8.0.0` (fixed: `none`, REACHABLE_FROM_RUNTIME)
 - **[MEDIUM] `GHSA-fx2h-pf6j-xcff`** `vite` `8.0.0` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-p4f5-76q4-ffq7`** `vite` `8.2.1` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-p4f5-76q4-ffq7`** `vite` `8.0.0` (fixed: `none`, REACHABLE_FROM_RUNTIME)
 - **[MEDIUM] `GHSA-p9ff-h696-f583`** `vite` `8.0.0` (fixed: `none`, REACHABLE_FROM_RUNTIME)
 - **[MEDIUM] `GHSA-q7pp-wcgr-pffx`** `github.com/disintegration/imaging` `1.6.2` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-r825-w8mm-5pxw`** `vite` `8.2.1` (fixed: `none`, REACHABLE_FROM_RUNTIME)

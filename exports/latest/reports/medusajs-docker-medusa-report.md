@@ -83,9 +83,9 @@ flowchart LR
     classDef atlasJob fill:#171c22,stroke:#8d9199,stroke-width:1px,color:#dfe3eb
     classDef atlasTarget fill:#005227,stroke:#8bd99b,stroke-width:1.5px,color:#a7f6b6
     subgraph code_modules["Code Modules"]
-        mod_67f08c17_5f41_47b8_a308_c0da300d4e1d["67f08c17-5f41-47b8-a308-c0da300d4e1d"]:::atlasCategory
         mod_admin["admin"]:::atlasCategory
         mod_backend["backend"]:::atlasCategory
+        mod_dafe32fe_41b7_4d70_bb9e_f746b6b85941["dafe32fe-41b7-4d70-bb9e-f746b6b85941"]:::atlasCategory
         mod_storefront["storefront"]:::atlasCategory
     end
     subgraph build_artifacts["Build Artifacts / Containers"]
@@ -99,9 +99,6 @@ flowchart LR
         art_storefront_Dockerfile["storefront/Dockerfile"]:::atlasWorkflow
         art_storefront_Dockerfile_prod["storefront/Dockerfile.prod"]:::atlasWorkflow
     end
-    mod_67f08c17_5f41_47b8_a308_c0da300d4e1d -->|PACKAGED_BY| art_docker_compose_override_yml
-    mod_67f08c17_5f41_47b8_a308_c0da300d4e1d -->|PACKAGED_BY| art_docker_compose_prod_yml
-    mod_67f08c17_5f41_47b8_a308_c0da300d4e1d -->|PACKAGED_BY| art_docker_compose_yml
     mod_admin -->|PACKAGED_BY| art_admin_Dockerfile
     mod_admin -->|PACKAGED_BY| art_admin_Dockerfile_prod
     mod_admin -->|PACKAGED_BY| art_docker_compose_override_yml
@@ -112,6 +109,9 @@ flowchart LR
     mod_backend -->|PACKAGED_BY| art_docker_compose_override_yml
     mod_backend -->|PACKAGED_BY| art_docker_compose_prod_yml
     mod_backend -->|PACKAGED_BY| art_docker_compose_yml
+    mod_dafe32fe_41b7_4d70_bb9e_f746b6b85941 -->|PACKAGED_BY| art_docker_compose_override_yml
+    mod_dafe32fe_41b7_4d70_bb9e_f746b6b85941 -->|PACKAGED_BY| art_docker_compose_prod_yml
+    mod_dafe32fe_41b7_4d70_bb9e_f746b6b85941 -->|PACKAGED_BY| art_docker_compose_yml
     mod_storefront -->|PACKAGED_BY| art_docker_compose_override_yml
     mod_storefront -->|PACKAGED_BY| art_docker_compose_prod_yml
     mod_storefront -->|PACKAGED_BY| art_docker_compose_yml
@@ -119,9 +119,6 @@ flowchart LR
     mod_storefront -->|PACKAGED_BY| art_storefront_Dockerfile_prod
 ```
 
-- `67f08c17-5f41-47b8-a308-c0da300d4e1d` (code_module) --[PACKAGED_BY]--> `docker-compose.override.yml` (container)
-- `67f08c17-5f41-47b8-a308-c0da300d4e1d` (code_module) --[PACKAGED_BY]--> `docker-compose.prod.yml` (container)
-- `67f08c17-5f41-47b8-a308-c0da300d4e1d` (code_module) --[PACKAGED_BY]--> `docker-compose.yml` (container)
 - `admin` (code_module) --[PACKAGED_BY]--> `admin/Dockerfile` (container)
 - `admin` (code_module) --[PACKAGED_BY]--> `admin/Dockerfile.prod` (container)
 - `admin` (code_module) --[PACKAGED_BY]--> `docker-compose.override.yml` (container)
@@ -132,6 +129,9 @@ flowchart LR
 - `backend` (code_module) --[PACKAGED_BY]--> `docker-compose.override.yml` (container)
 - `backend` (code_module) --[PACKAGED_BY]--> `docker-compose.prod.yml` (container)
 - `backend` (code_module) --[PACKAGED_BY]--> `docker-compose.yml` (container)
+- `dafe32fe-41b7-4d70-bb9e-f746b6b85941` (code_module) --[PACKAGED_BY]--> `docker-compose.override.yml` (container)
+- `dafe32fe-41b7-4d70-bb9e-f746b6b85941` (code_module) --[PACKAGED_BY]--> `docker-compose.prod.yml` (container)
+- `dafe32fe-41b7-4d70-bb9e-f746b6b85941` (code_module) --[PACKAGED_BY]--> `docker-compose.yml` (container)
 - `storefront` (code_module) --[PACKAGED_BY]--> `docker-compose.override.yml` (container)
 - `storefront` (code_module) --[PACKAGED_BY]--> `docker-compose.prod.yml` (container)
 - `storefront` (code_module) --[PACKAGED_BY]--> `docker-compose.yml` (container)

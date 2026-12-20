@@ -6,34 +6,34 @@ description: Arc42 and Pipeline report for zulip/zulipbot
 # Repository Architecture Analysis: zulip/zulipbot
 
 ## Metadata
-- **SHA**: `879b79e0f9ebc2a17898c7d162dec96fcd986b41`
+- **SHA**: `a65ed2420a10c5f1331cc182670a10c52e671c07`
 - **Primary Ecosystem**: JavaScript/TypeScript
 
 ## Quality Metrics
 - **ast_engine**: tree-sitter
-- **avg_cognitive_complexity**: 3.29
-- **avg_cyclomatic_complexity**: 3.77
+- **avg_cognitive_complexity**: 3.31
+- **avg_cyclomatic_complexity**: 3.78
 - **component_count**: 2
 - **dead_code_count**: 0
 - **dead_code_symbols**: 0 entry(ies)
-- **duplication_pct**: 76.99
+- **duplication_pct**: 77.31
 - **file_complexities**: 25 entry(ies)
 - **files_analyzed**: 38
 - **fitness_passed**: False
 - **fitness_violation_count**: 2
 - **framework**: Express / Node API
 - **import_edges**: 100 entry(ies)
-- **loc**: 4872
+- **loc**: 4966
 - **max_cognitive_complexity**: 27
 - **max_cyclomatic_complexity**: 19
-- **sloc**: 4052
+- **sloc**: 4135
 - **test_file_count**: 12
 
 # Architecture: zulip/zulipbot
 
 ## Context
 - **Repository**: `zulip/zulipbot`
-- **SHA**: `879b79e0f9ebc2a17898c7d162dec96fcd986b41`
+- **SHA**: `a65ed2420a10c5f1331cc182670a10c52e671c07`
 - **Ecosystem**: JavaScript/TypeScript
 - **Framework**: Express / Node API
 
@@ -59,22 +59,22 @@ graph TD;
 
 ## 6-Dimension Repository Scorecard
 
-- **Overall Grade**: `C` (74.21/100)
-- **Technical Debt Score**: 25.79
-- **Estimated Remediation Effort**: 31.85h
+- **Overall Grade**: `C` (74.20/100)
+- **Technical Debt Score**: 25.80
+- **Estimated Remediation Effort**: 31.91h
 
 | Dimension | Grade | Score | Weight | Details |
 | :--- | :---: | :---: | :---: | :--- |
-| Code Quality | `D` | 65.92 | 0.20 | avg_cc=3.77, max_cc=19, duplication=76.99%, dead_code=0 |
+| Code Quality | `D` | 65.88 | 0.20 | avg_cc=3.78, max_cc=19, duplication=77.31%, dead_code=0 |
 | Dependency Health | `B` | 85.00 | 0.15 | dependencies=20, outdated=0, vulnerable=0, has_lockfile=False |
-| Maintainability | `C` | 72.50 | 0.15 | avg_cognitive=3.29, max_cognitive=27, fitness_violations=2, oversized_files=1 |
+| Maintainability | `C` | 72.50 | 0.15 | avg_cognitive=3.31, max_cognitive=27, fitness_violations=2, oversized_files=1 |
 | Pipeline Health | `A` | 94.00 | 0.15 | workflows=2, operational_antipatterns=2, parallel_branches=False |
 | Security | `D` | 64.00 | 0.20 | vulnerabilities=0, secrets=0, pipeline_security_findings=3 |
 | Test Coverage | `C` | 70.00 | 0.15 | coverage=unavailable, ci_test_job=True, test_files_detected=True |
 
 ## Architecture Fitness & Workspace Boundaries
 
-- **[MEDIUM] `ATRUSS-ARCH-005` (COMPLEXITY_THRESHOLD)**: Repository duplication_pct (76.99) exceeds policy threshold (15.0).
+- **[MEDIUM] `ATRUSS-ARCH-005` (COMPLEXITY_THRESHOLD)**: Repository duplication_pct (77.31) exceeds policy threshold (15.0).
 - **[MEDIUM] `ATRUSS-ARCH-005` (COMPLEXITY_THRESHOLD)**: Repository max_cognitive_complexity (27.0) exceeds policy threshold (25.0).
 
 ## Supply Chain Dependencies, Vulnerabilities & Secrets
@@ -93,14 +93,14 @@ graph TD;
 - `@typescript/native` `7.0.2` (npm, `package.json`)
 - `eslint` `10.14.0` (npm, `package.json`)
 - `eslint-config-prettier` `10.1.8` (npm, `package.json`)
-- `eslint-config-xo` `7.0.0` (npm, `package.json`)
+- `eslint-config-xo` `9.0.0` (npm, `package.json`)
 - `express` `5.3.0` (npm, `package.json`)
 - `lodash` `4.18.1` (npm, `package.json`)
 - `nock` `15.0.6` (npm, `package.json`)
 - `partial-mock` `1.1.0` (npm, `package.json`)
 - `prettier` `3.9.10` (npm, `package.json`)
-- `ts-extras` `2.0.0` (npm, `package.json`)
-- `type-fest` `5.10.0` (npm, `package.json`)
+- `ts-extras` `3.0.0` (npm, `package.json`)
+- `type-fest` `6.0.3` (npm, `package.json`)
 - `typescript` `6.0.2` (npm, `package.json`)
 
 ## Section 7: Code-to-Cloud Deployment Traceability
@@ -113,18 +113,18 @@ flowchart LR
     classDef atlasJob fill:#171c22,stroke:#8d9199,stroke-width:1px,color:#dfe3eb
     classDef atlasTarget fill:#005227,stroke:#8bd99b,stroke-width:1.5px,color:#a7f6b6
     subgraph code_modules["Code Modules"]
-        mod_0bfa8971_d94d_4675_af24_8ec1cb4bd615["0bfa8971-d94d-4675-af24-8ec1cb4bd615"]:::atlasCategory
+        mod_9b7b211c_ad72_475d_90cd_c8f82ab5e101["9b7b211c-ad72-475d-90cd-c8f82ab5e101"]:::atlasCategory
     end
     subgraph ci_jobs["CI/CD Jobs"]
         job_node_js_yml_build["node.js.yml#build"]:::atlasJob
         job_zizmor_yml_zizmor["zizmor.yml#zizmor"]:::atlasJob
     end
-    mod_0bfa8971_d94d_4675_af24_8ec1cb4bd615 -->|BUILT_BY| job_node_js_yml_build
-    mod_0bfa8971_d94d_4675_af24_8ec1cb4bd615 -->|BUILT_BY| job_zizmor_yml_zizmor
+    mod_9b7b211c_ad72_475d_90cd_c8f82ab5e101 -->|BUILT_BY| job_node_js_yml_build
+    mod_9b7b211c_ad72_475d_90cd_c8f82ab5e101 -->|BUILT_BY| job_zizmor_yml_zizmor
 ```
 
-- `0bfa8971-d94d-4675-af24-8ec1cb4bd615` (code_module) --[BUILT_BY]--> `node.js.yml#build` (ci_job)
-- `0bfa8971-d94d-4675-af24-8ec1cb4bd615` (code_module) --[BUILT_BY]--> `zizmor.yml#zizmor` (ci_job)
+- `9b7b211c-ad72-475d-90cd-c8f82ab5e101` (code_module) --[BUILT_BY]--> `node.js.yml#build` (ci_job)
+- `9b7b211c-ad72-475d-90cd-c8f82ab5e101` (code_module) --[BUILT_BY]--> `zizmor.yml#zizmor` (ci_job)
 
 
 ## CI/CD Pipeline Topology

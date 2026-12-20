@@ -1,8 +1,8 @@
 {
   "org": "PostHog",
   "repository": "duckgres",
-  "sha": "7f25d9b937099c129a03fcae4b67092f00824561",
-  "analyzed_at": "2026-12-13T22:37:44Z",
+  "sha": "0db9dd679c92273c289e4f3b333222f9892b86f4",
+  "analyzed_at": "2026-12-20T13:14:05Z",
   "workflows": [
     {
       "id": "_image-build.yml",
@@ -699,7 +699,7 @@
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/container-image-worker-cd.yml",
           "start_line": 57,
-          "end_line": 267,
+          "end_line": 272,
           "remediation": "Add a 'needs:' dependency on a test or verification job before executing deployment steps."
         },
         {
@@ -709,8 +709,8 @@
           "message": "HIGH: Job 'manifest' performs deployment without an upstream test job in its 'needs:' chain.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/container-image-worker-cd.yml",
-          "start_line": 268,
-          "end_line": 336,
+          "start_line": 273,
+          "end_line": 341,
           "remediation": "Add a 'needs:' dependency on a test or verification job before executing deployment steps."
         },
         {
@@ -721,7 +721,7 @@
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/container-image-worker-cd.yml",
           "start_line": 36,
-          "end_line": 336,
+          "end_line": 341,
           "remediation": "Parallelize independent jobs such as linting, unit testing, and security scanning to reduce pipeline cycle time."
         },
         {
@@ -754,7 +754,7 @@
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/container-image-worker-cd.yml",
           "start_line": 57,
-          "end_line": 267,
+          "end_line": 272,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         },
         {
@@ -764,8 +764,8 @@
           "message": "Job 'manifest' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/container-image-worker-cd.yml",
-          "start_line": 268,
-          "end_line": 336,
+          "start_line": 273,
+          "end_line": 341,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         }
       ]

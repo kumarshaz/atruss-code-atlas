@@ -1,18 +1,18 @@
 {
   "repository": "mattermost/mattermost-plugin-jira",
-  "sha": "602bb49cdef97eb51381cd345d2556c472e11d85",
+  "sha": "f828b4a1c480c4a8d2707ac37896d56d44f878cd",
   "ecosystem": "JavaScript/TypeScript",
   "metrics": {
-    "files_analyzed": 138,
-    "loc": 16441,
-    "sloc": 13184,
+    "files_analyzed": 150,
+    "loc": 18069,
+    "sloc": 14299,
     "component_count": 16,
-    "avg_cyclomatic_complexity": 2.81,
-    "max_cyclomatic_complexity": 37,
+    "avg_cyclomatic_complexity": 2.78,
+    "max_cyclomatic_complexity": 40,
     "ast_engine": "tree-sitter",
-    "avg_cognitive_complexity": 2.18,
-    "max_cognitive_complexity": 54,
-    "duplication_pct": 74.65,
+    "avg_cognitive_complexity": 2.12,
+    "max_cognitive_complexity": 56,
+    "duplication_pct": 73.94,
     "dead_code_count": 0,
     "dead_code_symbols": [],
     "file_complexities": [
@@ -30,9 +30,15 @@
       },
       {
         "file": "webapp/src/components/jira_field.jsx",
-        "loc": 324,
-        "cyclomatic": 54,
-        "cognitive": 68
+        "loc": 375,
+        "cyclomatic": 67,
+        "cognitive": 80
+      },
+      {
+        "file": "e2e/playwright/support/upgrade.ts",
+        "loc": 353,
+        "cyclomatic": 59,
+        "cognitive": 65
       },
       {
         "file": "webapp/src/components/modals/channel_subscriptions/edit_channel_subscription.tsx",
@@ -41,16 +47,16 @@
         "cognitive": 48
       },
       {
+        "file": "e2e/playwright/fake-jira/server.ts",
+        "loc": 444,
+        "cyclomatic": 73,
+        "cognitive": 41
+      },
+      {
         "file": "webapp/src/plugin.tsx",
         "loc": 160,
         "cyclomatic": 16,
         "cognitive": 37
-      },
-      {
-        "file": "e2e/playwright/fake-jira/server.ts",
-        "loc": 412,
-        "cyclomatic": 65,
-        "cognitive": 35
       },
       {
         "file": "webapp/src/reducers/index.ts",
@@ -126,7 +132,7 @@
       },
       {
         "file": "e2e/playwright/support/plugin.ts",
-        "loc": 87,
+        "loc": 92,
         "cyclomatic": 10,
         "cognitive": 11
       },
@@ -150,7 +156,7 @@
       },
       {
         "file": "webapp/src/components/modals/create_issue/create_issue_form.tsx",
-        "loc": 379,
+        "loc": 382,
         "cyclomatic": 35,
         "cognitive": 9
       },
@@ -158,12 +164,6 @@
         "file": "webapp/src/components/modals/channel_subscriptions/channel_subscriptions.tsx",
         "loc": 121,
         "cyclomatic": 13,
-        "cognitive": 9
-      },
-      {
-        "file": "webapp/src/components/modal.tsx",
-        "loc": 66,
-        "cyclomatic": 10,
         "cognitive": 9
       }
     ],
@@ -197,6 +197,26 @@
         "source_file": ".cursor/fake-jira.ts",
         "target_symbol": "startFakeJira",
         "confidence": 1.0
+      },
+      {
+        "source_file": "e2e/playwright/fake-jira/atlassian/gateway.mjs",
+        "target_symbol": "env",
+        "confidence": 0.8
+      },
+      {
+        "source_file": "e2e/playwright/fake-jira/atlassian/gateway.mjs",
+        "target_symbol": "fs",
+        "confidence": 0.5
+      },
+      {
+        "source_file": "e2e/playwright/fake-jira/atlassian/gateway.mjs",
+        "target_symbol": "http",
+        "confidence": 0.5
+      },
+      {
+        "source_file": "e2e/playwright/fake-jira/atlassian/gateway.mjs",
+        "target_symbol": "https",
+        "confidence": 0.5
       },
       {
         "source_file": "e2e/playwright/fake-jira/contract/update_specs.mjs",
@@ -325,6 +345,16 @@
       },
       {
         "source_file": "e2e/playwright/fake-jira/server.ts",
+        "target_symbol": "fakeAdminAPIToken",
+        "confidence": 1.0
+      },
+      {
+        "source_file": "e2e/playwright/fake-jira/server.ts",
+        "target_symbol": "fieldList",
+        "confidence": 1.0
+      },
+      {
+        "source_file": "e2e/playwright/fake-jira/server.ts",
         "target_symbol": "find",
         "confidence": 0.8
       },
@@ -341,6 +371,11 @@
       {
         "source_file": "e2e/playwright/fake-jira/server.ts",
         "target_symbol": "issueTransitions",
+        "confidence": 1.0
+      },
+      {
+        "source_file": "e2e/playwright/fake-jira/server.ts",
+        "target_symbol": "issueWatchers",
         "confidence": 1.0
       },
       {
@@ -449,6 +484,11 @@
         "confidence": 1.0
       },
       {
+        "source_file": "e2e/playwright/global_setup.ts",
+        "target_symbol": "upgradeFrom",
+        "confidence": 1.0
+      },
+      {
         "source_file": "e2e/playwright/playwright.config.ts",
         "target_symbol": "FailureScreenshotOptions",
         "confidence": 1.0
@@ -486,6 +526,11 @@
       {
         "source_file": "e2e/playwright/playwright.config.ts",
         "target_symbol": "mattermostURL",
+        "confidence": 1.0
+      },
+      {
+        "source_file": "e2e/playwright/playwright.config.ts",
+        "target_symbol": "upgradeFrom",
         "confidence": 1.0
       },
       {
@@ -622,54 +667,9 @@
         "source_file": "e2e/playwright/real-cloud/parity.spec.ts",
         "target_symbol": "validateResponse",
         "confidence": 0.8
-      },
-      {
-        "source_file": "e2e/playwright/real-jira/atlassian.ts",
-        "target_symbol": "BrowserContext",
-        "confidence": 0.5
-      },
-      {
-        "source_file": "e2e/playwright/real-jira/atlassian.ts",
-        "target_symbol": "JiraAccount",
-        "confidence": 1.0
-      },
-      {
-        "source_file": "e2e/playwright/real-jira/atlassian.ts",
-        "target_symbol": "Page",
-        "confidence": 0.5
-      },
-      {
-        "source_file": "e2e/playwright/real-jira/atlassian.ts",
-        "target_symbol": "completeSignIn",
-        "confidence": 1.0
-      },
-      {
-        "source_file": "e2e/playwright/real-jira/atlassian.ts",
-        "target_symbol": "createIssue",
-        "confidence": 0.8
-      },
-      {
-        "source_file": "e2e/playwright/real-jira/atlassian.ts",
-        "target_symbol": "expect",
-        "confidence": 0.5
-      },
-      {
-        "source_file": "e2e/playwright/real-jira/atlassian.ts",
-        "target_symbol": "fs",
-        "confidence": 0.5
-      },
-      {
-        "source_file": "e2e/playwright/real-jira/atlassian.ts",
-        "target_symbol": "myself",
-        "confidence": 0.8
-      },
-      {
-        "source_file": "e2e/playwright/real-jira/atlassian.ts",
-        "target_symbol": "project",
-        "confidence": 0.8
       }
     ],
-    "test_file_count": 83,
+    "test_file_count": 91,
     "framework": "React (Vite)",
     "fitness_passed": false,
     "fitness_violation_count": 3
@@ -858,13 +858,123 @@
       }
     },
     {
+      "id": "e2e-upgrade.yml",
+      "path": ".github/workflows/e2e-upgrade.yml",
+      "name": "e2e-upgrade",
+      "triggers": [
+        "pull_request",
+        "schedule",
+        "workflow_dispatch"
+      ],
+      "jobs": {
+        "upgrade": {
+          "name": "Upgrade from ${{ matrix.from }}",
+          "runs-on": "ubuntu-latest",
+          "timeout-minutes": 30,
+          "continue-on-error": true,
+          "strategy": {
+            "fail-fast": false,
+            "matrix": {
+              "from": "${{ fromJSON(inputs.from && format('[\"{0}\"]', inputs.from) || '[\"latest\", \"v5.0.0\"]') }}"
+            }
+          },
+          "env": {
+            "CI": true,
+            "MM_IMAGE": "mattermost/mattermost-enterprise-edition:release-12.0",
+            "COMPOSE_FILE": "docker-compose.yml:docker-compose.upgrade.yml"
+          },
+          "steps": [
+            {
+              "uses": "actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+              "with": {
+                "fetch-depth": 0,
+                "persist-credentials": false
+              }
+            },
+            {
+              "uses": "./.github/actions/e2e-setup",
+              "with": {
+                "build": "e2e-dist",
+                "browser": true,
+                "stack": true
+              }
+            },
+            {
+              "name": "Type-check e2e",
+              "working-directory": "e2e/playwright",
+              "run": "npm run tsc"
+            },
+            {
+              "name": "Run the upgrade tests",
+              "working-directory": "e2e/playwright",
+              "env": {
+                "E2E_UPGRADE_FROM": "${{ matrix.from }}",
+                "GH_TOKEN": "${{ github.token }}"
+              },
+              "run": "npm test"
+            },
+            {
+              "name": "Collect container logs",
+              "if": "failure()",
+              "working-directory": "e2e/playwright",
+              "run": "mkdir -p results\ndocker compose ps -a > results/containers.txt\ndocker compose logs --no-color > results/containers.log 2>&1 || true\n"
+            },
+            {
+              "uses": "actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9",
+              "if": "failure() || cancelled()",
+              "with": {
+                "name": "e2e-upgrade-${{ matrix.from }}-${{ github.run_attempt }}",
+                "path": "e2e/playwright/results\ne2e/playwright/playwright-report\n",
+                "retention-days": 14
+              }
+            }
+          ]
+        }
+      },
+      "job_nodes": [
+        {
+          "id": "upgrade",
+          "name": "Upgrade from ${{ matrix.from }}",
+          "runner": "ubuntu-latest",
+          "steps_count": 6,
+          "needs": [],
+          "environment": null
+        }
+      ],
+      "dag_metrics": {
+        "node_count": 1,
+        "edge_count": 0,
+        "is_valid_dag": true,
+        "max_depth": 0
+      },
+      "findings": [],
+      "anti_patterns": [],
+      "cross_workflow_edges": [],
+      "blast_radius": {
+        "betweenness_centrality": {
+          "upgrade": 0.0
+        },
+        "pagerank": {
+          "upgrade": 1.0
+        },
+        "downstream_impact": {
+          "upgrade": []
+        },
+        "critical_nodes": [
+          "upgrade"
+        ],
+        "max_blast_radius": 0
+      }
+    },
+    {
       "id": "e2e.yml",
       "path": ".github/workflows/e2e.yml",
       "name": "e2e",
       "triggers": [
         "schedule",
         "push",
-        "pull_request"
+        "pull_request",
+        "workflow_dispatch"
       ],
       "jobs": {
         "playwright": {
@@ -979,7 +1089,7 @@
         },
         "contract-drift": {
           "name": "fake-jira contract drift",
-          "if": "github.event_name == 'schedule'",
+          "if": "github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'",
           "runs-on": "ubuntu-latest",
           "timeout-minutes": 5,
           "steps": [
@@ -1001,12 +1111,13 @@
         },
         "real-cloud-parity": {
           "name": "fake-jira parity with real Jira Cloud",
-          "if": "github.event_name == 'schedule' && vars.JIRA_REAL_CLOUD_ENABLED == 'true'",
+          "if": "(github.event_name == 'schedule' || github.event_name == 'workflow_dispatch') && vars.JIRA_REAL_CLOUD_ENABLED == 'true'",
           "runs-on": "ubuntu-latest",
           "timeout-minutes": 10,
           "concurrency": {
             "group": "jira-cloud-test-accounts",
-            "cancel-in-progress": false
+            "cancel-in-progress": false,
+            "queue": "max"
           },
           "steps": [
             {
@@ -1035,12 +1146,13 @@
         },
         "real-jira": {
           "name": "playwright (real Jira Cloud)",
-          "if": "github.event_name == 'schedule' && vars.JIRA_REAL_E2E_ENABLED == 'true'",
+          "if": "(github.event_name == 'schedule' || github.event_name == 'workflow_dispatch') && vars.JIRA_REAL_E2E_ENABLED == 'true'",
           "runs-on": "ubuntu-latest",
           "timeout-minutes": 20,
           "concurrency": {
             "group": "jira-cloud-test-accounts",
-            "cancel-in-progress": false
+            "cancel-in-progress": false,
+            "queue": "max"
           },
           "env": {
             "CI": true,
@@ -1278,52 +1390,52 @@
     }
   ],
   "scorecard": {
-    "overall_score": 56.61,
+    "overall_score": 56.55,
     "overall_grade": "F",
-    "technical_debt_score": 43.39,
-    "remediation_hours": 75.28,
+    "technical_debt_score": 43.45,
+    "remediation_hours": 86.15,
     "dimensions": {
       "code_quality": {
         "name": "Code Quality",
         "score": 50.0,
         "grade": "F",
         "weight": 0.2,
-        "details": "avg_cc=2.81, max_cc=37, duplication=74.65%, dead_code=0"
+        "details": "avg_cc=2.78, max_cc=40, duplication=73.94%, dead_code=0"
       },
       "security": {
         "name": "Security",
         "score": 0.0,
         "grade": "F",
         "weight": 0.2,
-        "details": "vulnerabilities=40, secrets=0, pipeline_security_findings=0"
+        "details": "vulnerabilities=51, secrets=0, pipeline_security_findings=0"
       },
       "maintainability": {
         "name": "Maintainability",
         "score": 42.0,
         "grade": "F",
         "weight": 0.15,
-        "details": "avg_cognitive=2.18, max_cognitive=54, fitness_violations=3, oversized_files=3"
+        "details": "avg_cognitive=2.12, max_cognitive=56, fitness_violations=3, oversized_files=3"
       },
       "test_coverage": {
         "name": "Test Coverage",
         "score": 70.0,
         "grade": "C",
         "weight": 0.15,
-        "details": "coverage=unavailable, ci_test_job=False, test_files_detected=True"
+        "details": "coverage=unavailable, ci_test_job=True, test_files_detected=True"
       },
       "dependency_health": {
         "name": "Dependency Health",
-        "score": 98.73,
+        "score": 98.31,
         "grade": "A",
         "weight": 0.15,
-        "details": "dependencies=1298, outdated=0, vulnerable=33, has_lockfile=True"
+        "details": "dependencies=1298, outdated=0, vulnerable=44, has_lockfile=True"
       },
       "pipeline_health": {
         "name": "Pipeline Health",
         "score": 100.0,
         "grade": "A",
         "weight": 0.15,
-        "details": "workflows=3, operational_antipatterns=1, parallel_branches=True"
+        "details": "workflows=4, operational_antipatterns=1, parallel_branches=True"
       }
     }
   },
@@ -4380,7 +4492,9 @@
       "license": "ISC",
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "GHSA-rfgr-cjwv-66j6"
+      ]
     },
     {
       "name": "@babel/code-frame",
@@ -8056,7 +8170,9 @@
       "license": "ISC",
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "GHSA-rfgr-cjwv-66j6"
+      ]
     },
     {
       "name": "@typescript-eslint/parser",
@@ -8134,7 +8250,9 @@
       "license": "ISC",
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "GHSA-rfgr-cjwv-66j6"
+      ]
     },
     {
       "name": "@typescript-eslint/utils",
@@ -8160,7 +8278,9 @@
       "license": "ISC",
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "GHSA-rfgr-cjwv-66j6"
+      ]
     },
     {
       "name": "@typescript-eslint/visitor-keys",
@@ -9724,7 +9844,9 @@
       "license": "ISC",
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "GHSA-rfgr-cjwv-66j6"
+      ]
     },
     {
       "name": "css.escape",
@@ -10348,7 +10470,9 @@
       "license": "ISC",
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "GHSA-rfgr-cjwv-66j6"
+      ]
     },
     {
       "name": "eslint-module-utils",
@@ -12534,7 +12658,9 @@
       "license": "ISC",
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "GHSA-rfgr-cjwv-66j6"
+      ]
     },
     {
       "name": "istanbul-lib-report",
@@ -13183,7 +13309,9 @@
       "license": "ISC",
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "GHSA-rfgr-cjwv-66j6"
+      ]
     },
     {
       "name": "convert-source-map",
@@ -13209,7 +13337,9 @@
       "license": "ISC",
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "GHSA-rfgr-cjwv-66j6"
+      ]
     },
     {
       "name": "jest-util",
@@ -13680,7 +13810,9 @@
       "license": "ISC",
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "GHSA-rfgr-cjwv-66j6"
+      ]
     },
     {
       "name": "makeerror",
@@ -15610,7 +15742,9 @@
       "license": "ISC",
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "GHSA-rfgr-cjwv-66j6"
+      ]
     },
     {
       "name": "serialize-error",
@@ -18468,6 +18602,19 @@
       "line": 70
     },
     {
+      "id": "GHSA-rfgr-cjwv-66j6",
+      "package": "semver",
+      "purl": "pkg:npm/semver@5.7.2",
+      "installed_version": "5.7.2",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "webapp/package-lock.json",
+      "line": 208
+    },
+    {
       "id": "GHSA-4x5r-pxfx-6jf8",
       "package": "@babel/core",
       "purl": "pkg:npm/%40babel/core@7.26.0",
@@ -18546,6 +18693,45 @@
       "line": 2970
     },
     {
+      "id": "GHSA-rfgr-cjwv-66j6",
+      "package": "semver",
+      "purl": "pkg:npm/semver@7.8.5",
+      "installed_version": "7.8.5",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "webapp/package-lock.json",
+      "line": 4232
+    },
+    {
+      "id": "GHSA-rfgr-cjwv-66j6",
+      "package": "semver",
+      "purl": "pkg:npm/semver@7.8.5",
+      "installed_version": "7.8.5",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "webapp/package-lock.json",
+      "line": 4361
+    },
+    {
+      "id": "GHSA-rfgr-cjwv-66j6",
+      "package": "semver",
+      "purl": "pkg:npm/semver@7.8.5",
+      "installed_version": "7.8.5",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "webapp/package-lock.json",
+      "line": 4401
+    },
+    {
       "id": "GHSA-2g4f-4pwh-qvx6",
       "package": "ajv",
       "purl": "pkg:npm/ajv@6.12.6",
@@ -18572,6 +18758,32 @@
       "line": 5003
     },
     {
+      "id": "GHSA-rfgr-cjwv-66j6",
+      "package": "semver",
+      "purl": "pkg:npm/semver@7.7.2",
+      "installed_version": "7.7.2",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "webapp/package-lock.json",
+      "line": 5889
+    },
+    {
+      "id": "GHSA-rfgr-cjwv-66j6",
+      "package": "semver",
+      "purl": "pkg:npm/semver@5.7.2",
+      "installed_version": "5.7.2",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "webapp/package-lock.json",
+      "line": 6546
+    },
+    {
       "id": "GHSA-c6wh-w8c3-cv3g",
       "package": "glob",
       "purl": "pkg:npm/glob@7.2.3",
@@ -18585,6 +18797,19 @@
       "line": 7474
     },
     {
+      "id": "GHSA-rfgr-cjwv-66j6",
+      "package": "semver",
+      "purl": "pkg:npm/semver@7.8.5",
+      "installed_version": "7.8.5",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "webapp/package-lock.json",
+      "line": 8504
+    },
+    {
       "id": "GHSA-3g3m-2fjr-6pw4",
       "package": "glob",
       "purl": "pkg:npm/glob@10.5.0",
@@ -18687,6 +18912,32 @@
       "reachability": "UNREACHABLE_DORMANT",
       "manifest_file": "webapp/package-lock.json",
       "line": 9283
+    },
+    {
+      "id": "GHSA-rfgr-cjwv-66j6",
+      "package": "semver",
+      "purl": "pkg:npm/semver@6.3.1",
+      "installed_version": "6.3.1",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "webapp/package-lock.json",
+      "line": 9390
+    },
+    {
+      "id": "GHSA-rfgr-cjwv-66j6",
+      "package": "semver",
+      "purl": "pkg:npm/semver@7.8.5",
+      "installed_version": "7.8.5",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "webapp/package-lock.json",
+      "line": 9407
     },
     {
       "id": "GHSA-r5fr-rjxr-66jc",
@@ -18713,6 +18964,19 @@
       "reachability": "UNREACHABLE_DORMANT",
       "manifest_file": "webapp/package-lock.json",
       "line": 9745
+    },
+    {
+      "id": "GHSA-rfgr-cjwv-66j6",
+      "package": "semver",
+      "purl": "pkg:npm/semver@7.8.5",
+      "installed_version": "7.8.5",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "webapp/package-lock.json",
+      "line": 9818
     },
     {
       "id": "GHSA-4p3w-j4w9-5jqw",
@@ -18752,6 +19016,19 @@
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "webapp/package-lock.json",
       "line": 11589
+    },
+    {
+      "id": "GHSA-rfgr-cjwv-66j6",
+      "package": "semver",
+      "purl": "pkg:npm/semver@6.3.1",
+      "installed_version": "6.3.1",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "webapp/package-lock.json",
+      "line": 11620
     },
     {
       "id": "GHSA-w5hq-g745-h8pq",
@@ -18799,7 +19076,7 @@
       "rule_id": "ATRUSS-ARCH-005",
       "type": "COMPLEXITY_THRESHOLD",
       "severity": "MEDIUM",
-      "message": "Repository duplication_pct (74.65) exceeds policy threshold (15.0).",
+      "message": "Repository duplication_pct (73.94) exceeds policy threshold (15.0).",
       "source_component": "webapp/src/utils/jira_issue_metadata.tsx",
       "target_component": "duplication_pct",
       "source_layer": "REPOSITORY",
@@ -18812,7 +19089,7 @@
       "rule_id": "ATRUSS-ARCH-005",
       "type": "COMPLEXITY_THRESHOLD",
       "severity": "MEDIUM",
-      "message": "Repository max_cognitive_complexity (54.0) exceeds policy threshold (25.0).",
+      "message": "Repository max_cognitive_complexity (56.0) exceeds policy threshold (25.0).",
       "source_component": "webapp/src/utils/jira_issue_metadata.tsx",
       "target_component": "max_cognitive_complexity",
       "source_layer": "REPOSITORY",
@@ -18825,7 +19102,7 @@
       "rule_id": "ATRUSS-ARCH-005",
       "type": "COMPLEXITY_THRESHOLD",
       "severity": "MEDIUM",
-      "message": "Repository max_cyclomatic_complexity (37.0) exceeds policy threshold (20.0).",
+      "message": "Repository max_cyclomatic_complexity (40.0) exceeds policy threshold (20.0).",
       "source_component": "webapp/src/utils/jira_issue_metadata.tsx",
       "target_component": "max_cyclomatic_complexity",
       "source_layer": "REPOSITORY",
@@ -18844,11 +19121,18 @@
       "relationship": "PACKAGED_BY"
     },
     {
-      "source": "c7449974-32f9-4ded-92a4-408d438557d4",
+      "source": "0416306f-6e56-4cbb-bf36-9aeb19d6baa4",
       "source_type": "code_module",
       "target": "docker-compose.yml",
       "target_type": "container",
       "relationship": "PACKAGED_BY"
+    },
+    {
+      "source": "e2e/playwright",
+      "source_type": "code_module",
+      "target": "e2e-upgrade.yml#upgrade",
+      "target_type": "ci_job",
+      "relationship": "BUILT_BY"
     },
     {
       "source": "e2e/playwright",
@@ -18895,9 +19179,65 @@
     {
       "source": "e2e/playwright",
       "source_type": "code_module",
+      "target": "e2e/playwright/docker-compose.upgrade.yml",
+      "target_type": "container",
+      "relationship": "PACKAGED_BY"
+    },
+    {
+      "source": "e2e/playwright",
+      "source_type": "code_module",
       "target": "e2e/playwright/docker-compose.yml",
       "target_type": "container",
       "relationship": "PACKAGED_BY"
+    },
+    {
+      "source": "e2e/playwright/docker-compose.upgrade.yml",
+      "source_type": "container",
+      "target": "e2e-upgrade.yml#upgrade",
+      "target_type": "ci_job",
+      "relationship": "BUILT_BY"
+    },
+    {
+      "source": "e2e/playwright/docker-compose.upgrade.yml",
+      "source_type": "container",
+      "target": "e2e.yml#contract-drift",
+      "target_type": "ci_job",
+      "relationship": "BUILT_BY"
+    },
+    {
+      "source": "e2e/playwright/docker-compose.upgrade.yml",
+      "source_type": "container",
+      "target": "e2e.yml#playwright",
+      "target_type": "ci_job",
+      "relationship": "BUILT_BY"
+    },
+    {
+      "source": "e2e/playwright/docker-compose.upgrade.yml",
+      "source_type": "container",
+      "target": "e2e.yml#real-cloud-parity",
+      "target_type": "ci_job",
+      "relationship": "BUILT_BY"
+    },
+    {
+      "source": "e2e/playwright/docker-compose.upgrade.yml",
+      "source_type": "container",
+      "target": "e2e.yml#real-jira",
+      "target_type": "ci_job",
+      "relationship": "BUILT_BY"
+    },
+    {
+      "source": "e2e/playwright/docker-compose.upgrade.yml",
+      "source_type": "container",
+      "target": "e2e.yml#visual",
+      "target_type": "ci_job",
+      "relationship": "BUILT_BY"
+    },
+    {
+      "source": "e2e/playwright/docker-compose.yml",
+      "source_type": "container",
+      "target": "e2e-upgrade.yml#upgrade",
+      "target_type": "ci_job",
+      "relationship": "BUILT_BY"
     },
     {
       "source": "e2e/playwright/docker-compose.yml",

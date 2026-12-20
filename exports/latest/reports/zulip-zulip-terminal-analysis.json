@@ -1,18 +1,18 @@
 {
   "repository": "zulip/zulip-terminal",
-  "sha": "5578ed83a63f867385b252326cdd0aa942152ed5",
+  "sha": "262087dada61e1fecd4d44ff4c7ca35059e62be4",
   "ecosystem": "Python",
   "metrics": {
     "files_analyzed": 69,
-    "loc": 34327,
-    "sloc": 29684,
+    "loc": 34382,
+    "sloc": 29730,
     "component_count": 0,
-    "avg_cyclomatic_complexity": 2.45,
+    "avg_cyclomatic_complexity": 2.44,
     "max_cyclomatic_complexity": 61,
     "ast_engine": "tree-sitter",
     "avg_cognitive_complexity": 2.37,
     "max_cognitive_complexity": 142,
-    "duplication_pct": 80.66,
+    "duplication_pct": 80.67,
     "dead_code_count": 1,
     "dead_code_symbols": [
       {
@@ -24,9 +24,9 @@
     "file_complexities": [
       {
         "file": "zulipterminal/model.py",
-        "loc": 2178,
-        "cyclomatic": 317,
-        "cognitive": 563
+        "loc": 2181,
+        "cyclomatic": 318,
+        "cognitive": 564
       },
       {
         "file": "zulipterminal/ui_tools/views.py",
@@ -59,16 +59,16 @@
         "cognitive": 83
       },
       {
-        "file": "zulipterminal/ui_tools/buttons.py",
-        "loc": 702,
-        "cyclomatic": 64,
+        "file": "tests/model/test_model.py",
+        "loc": 5048,
+        "cyclomatic": 61,
         "cognitive": 75
       },
       {
-        "file": "tests/model/test_model.py",
-        "loc": 5043,
-        "cyclomatic": 61,
-        "cognitive": 75
+        "file": "zulipterminal/ui_tools/buttons.py",
+        "loc": 711,
+        "cyclomatic": 62,
+        "cognitive": 73
       },
       {
         "file": "zulipterminal/widget.py",
@@ -699,7 +699,7 @@
             "contents": "read",
             "security-events": "write"
           },
-          "runs-on": "ubuntu-24.04",
+          "runs-on": "ubuntu-latest",
           "steps": [
             {
               "name": "Checkout repository",
@@ -712,7 +712,7 @@
               "name": "Set up Python",
               "uses": "actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0",
               "with": {
-                "python-version": "3.9"
+                "python-version": "3.13"
               }
             },
             {
@@ -738,7 +738,7 @@
         {
           "id": "analyse",
           "name": "Analyse",
-          "runner": "ubuntu-24.04",
+          "runner": "ubuntu-latest",
           "steps_count": 5,
           "needs": [],
           "environment": null
@@ -830,7 +830,7 @@
       ],
       "jobs": {
         "mypy": {
-          "runs-on": "ubuntu-24.04",
+          "runs-on": "ubuntu-latest",
           "name": "Lint - Type consistency (mypy)",
           "steps": [
             {
@@ -858,7 +858,7 @@
           ]
         },
         "ruff": {
-          "runs-on": "ubuntu-24.04",
+          "runs-on": "ubuntu-latest",
           "name": "Lint - PEP8 & more (ruff)",
           "steps": [
             {
@@ -886,7 +886,7 @@
           ]
         },
         "isort": {
-          "runs-on": "ubuntu-24.04",
+          "runs-on": "ubuntu-latest",
           "name": "Lint - Import order (isort)",
           "steps": [
             {
@@ -914,7 +914,7 @@
           ]
         },
         "black": {
-          "runs-on": "ubuntu-24.04",
+          "runs-on": "ubuntu-latest",
           "name": "Lint - Code format (black)",
           "steps": [
             {
@@ -942,7 +942,7 @@
           ]
         },
         "spellcheck": {
-          "runs-on": "ubuntu-24.04",
+          "runs-on": "ubuntu-latest",
           "name": "Lint - Spellcheck (codespell, typos)",
           "steps": [
             {
@@ -970,7 +970,7 @@
           ]
         },
         "hotkeys": {
-          "runs-on": "ubuntu-24.04",
+          "runs-on": "ubuntu-latest",
           "name": "Lint - Hotkeys & docs sync (lint-hotkeys)",
           "steps": [
             {
@@ -998,7 +998,7 @@
           ]
         },
         "docstrings": {
-          "runs-on": "ubuntu-24.04",
+          "runs-on": "ubuntu-latest",
           "name": "Lint - Docstrings & docs sync (lint-docstring)",
           "steps": [
             {
@@ -1026,7 +1026,7 @@
           ]
         },
         "gitlint": {
-          "runs-on": "ubuntu-24.04",
+          "runs-on": "ubuntu-latest",
           "name": "Lint - Commit text format (gitlint)",
           "steps": [
             {
@@ -1066,8 +1066,8 @@
           ]
         },
         "base_pytest": {
-          "runs-on": "ubuntu-22.04",
-          "name": "Install & test - CPython 3.7 (ubuntu), codecov",
+          "runs-on": "ubuntu-latest",
+          "name": "Install & test - CPython 3.11 (ubuntu), codecov",
           "steps": [
             {
               "uses": "actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
@@ -1079,7 +1079,7 @@
               "name": "Install Python version",
               "uses": "actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0",
               "with": {
-                "python-version": 3.7,
+                "python-version": 3.11,
                 "cache": "pip",
                 "cache-dependency-path": "setup.py"
               }
@@ -1114,7 +1114,7 @@
           ]
         },
         "isolated-commits": {
-          "runs-on": "ubuntu-24.04",
+          "runs-on": "ubuntu-latest",
           "name": "Ensure isolated PR commits",
           "needs": [
             "mypy",
@@ -1170,57 +1170,39 @@
             "matrix": {
               "env": [
                 {
-                  "PYTHON": 3.8,
-                  "OS": "ubuntu-24.04",
-                  "NAME": "CPython 3.8 (ubuntu)",
+                  "PYTHON": "3.12",
+                  "OS": "ubuntu-latest",
+                  "NAME": "CPython 3.12 (ubuntu)",
                   "EXPECT": "Linux"
                 },
                 {
-                  "PYTHON": 3.9,
-                  "OS": "ubuntu-24.04",
-                  "NAME": "CPython 3.9 (ubuntu)",
+                  "PYTHON": "3.13",
+                  "OS": "ubuntu-latest",
+                  "NAME": "CPython 3.13 (ubuntu)",
                   "EXPECT": "Linux"
                 },
                 {
-                  "PYTHON": "3.10",
-                  "OS": "ubuntu-24.04",
-                  "NAME": "CPython 3.10 (ubuntu)",
+                  "PYTHON": "pypy-3.11",
+                  "OS": "ubuntu-latest",
+                  "NAME": "PyPy 3.11 (ubuntu)",
                   "EXPECT": "Linux"
                 },
                 {
-                  "PYTHON": "3.11",
-                  "OS": "ubuntu-24.04",
-                  "NAME": "CPython 3.11 (ubuntu)",
-                  "EXPECT": "Linux"
-                },
-                {
-                  "PYTHON": "pypy-3.7",
-                  "OS": "ubuntu-24.04",
-                  "NAME": "PyPy 3.7 (ubuntu)",
-                  "EXPECT": "Linux"
-                },
-                {
-                  "PYTHON": "pypy-3.8",
-                  "OS": "ubuntu-24.04",
-                  "NAME": "PyPy 3.8 (ubuntu)",
-                  "EXPECT": "Linux"
-                },
-                {
-                  "PYTHON": "pypy-3.9",
-                  "OS": "ubuntu-24.04",
-                  "NAME": "PyPy 3.9 (ubuntu)",
-                  "EXPECT": "Linux"
-                },
-                {
-                  "PYTHON": "pypy-3.10",
-                  "OS": "ubuntu-24.04",
-                  "NAME": "PyPy 3.10 (ubuntu)",
+                  "PYTHON": "pypy-3.12",
+                  "OS": "ubuntu-latest",
+                  "NAME": "PyPy 3.12 (ubuntu)",
                   "EXPECT": "Linux"
                 },
                 {
                   "PYTHON": "3.11",
                   "OS": "macos-latest",
                   "NAME": "CPython 3.11 (macos)",
+                  "EXPECT": "MacOS"
+                },
+                {
+                  "PYTHON": "3.13",
+                  "OS": "macos-latest",
+                  "NAME": "CPython 3.13 (macos)",
                   "EXPECT": "MacOS"
                 }
               ]
@@ -1288,7 +1270,7 @@
         {
           "id": "mypy",
           "name": "Lint - Type consistency (mypy)",
-          "runner": "ubuntu-24.04",
+          "runner": "ubuntu-latest",
           "steps_count": 4,
           "needs": [],
           "environment": null
@@ -1296,7 +1278,7 @@
         {
           "id": "ruff",
           "name": "Lint - PEP8 & more (ruff)",
-          "runner": "ubuntu-24.04",
+          "runner": "ubuntu-latest",
           "steps_count": 4,
           "needs": [],
           "environment": null
@@ -1304,7 +1286,7 @@
         {
           "id": "isort",
           "name": "Lint - Import order (isort)",
-          "runner": "ubuntu-24.04",
+          "runner": "ubuntu-latest",
           "steps_count": 4,
           "needs": [],
           "environment": null
@@ -1312,7 +1294,7 @@
         {
           "id": "black",
           "name": "Lint - Code format (black)",
-          "runner": "ubuntu-24.04",
+          "runner": "ubuntu-latest",
           "steps_count": 4,
           "needs": [],
           "environment": null
@@ -1320,7 +1302,7 @@
         {
           "id": "spellcheck",
           "name": "Lint - Spellcheck (codespell, typos)",
-          "runner": "ubuntu-24.04",
+          "runner": "ubuntu-latest",
           "steps_count": 4,
           "needs": [],
           "environment": null
@@ -1328,7 +1310,7 @@
         {
           "id": "hotkeys",
           "name": "Lint - Hotkeys & docs sync (lint-hotkeys)",
-          "runner": "ubuntu-24.04",
+          "runner": "ubuntu-latest",
           "steps_count": 4,
           "needs": [],
           "environment": null
@@ -1336,7 +1318,7 @@
         {
           "id": "docstrings",
           "name": "Lint - Docstrings & docs sync (lint-docstring)",
-          "runner": "ubuntu-24.04",
+          "runner": "ubuntu-latest",
           "steps_count": 4,
           "needs": [],
           "environment": null
@@ -1344,15 +1326,15 @@
         {
           "id": "gitlint",
           "name": "Lint - Commit text format (gitlint)",
-          "runner": "ubuntu-24.04",
+          "runner": "ubuntu-latest",
           "steps_count": 5,
           "needs": [],
           "environment": null
         },
         {
           "id": "base_pytest",
-          "name": "Install & test - CPython 3.7 (ubuntu), codecov",
-          "runner": "ubuntu-22.04",
+          "name": "Install & test - CPython 3.11 (ubuntu), codecov",
+          "runner": "ubuntu-latest",
           "steps_count": 8,
           "needs": [],
           "environment": null
@@ -1360,7 +1342,7 @@
         {
           "id": "isolated-commits",
           "name": "Ensure isolated PR commits",
-          "runner": "ubuntu-24.04",
+          "runner": "ubuntu-latest",
           "steps_count": 3,
           "needs": [
             "mypy",
@@ -1568,7 +1550,7 @@
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/lint-and-test.yml",
           "start_line": 232,
-          "end_line": 279,
+          "end_line": 276,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         }
       ],
@@ -1669,7 +1651,7 @@
         "score": 48.0,
         "grade": "F",
         "weight": 0.2,
-        "details": "avg_cc=2.45, max_cc=61, duplication=80.66%, dead_code=1"
+        "details": "avg_cc=2.44, max_cc=61, duplication=80.67%, dead_code=1"
       },
       "security": {
         "name": "Security",
@@ -1716,7 +1698,7 @@
       "rule_id": "ATRUSS-ARCH-005",
       "type": "COMPLEXITY_THRESHOLD",
       "severity": "MEDIUM",
-      "message": "Repository duplication_pct (80.66) exceeds policy threshold (15.0).",
+      "message": "Repository duplication_pct (80.67) exceeds policy threshold (15.0).",
       "source_component": "zulipterminal/model.py",
       "target_component": "duplication_pct",
       "source_layer": "REPOSITORY",

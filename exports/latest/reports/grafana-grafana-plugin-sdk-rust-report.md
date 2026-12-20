@@ -6,7 +6,7 @@ description: Arc42 and Pipeline report for grafana/grafana-plugin-sdk-rust
 # Repository Architecture Analysis: grafana/grafana-plugin-sdk-rust
 
 ## Metadata
-- **SHA**: `cc0fd3cdb95ea442ef5555bdcc16f57517b3fe33`
+- **SHA**: `06103494f40fa800eb974363729806f6d336746b`
 - **Primary Ecosystem**: Rust
 
 ## Quality Metrics
@@ -33,7 +33,7 @@ description: Arc42 and Pipeline report for grafana/grafana-plugin-sdk-rust
 
 ## Context
 - **Repository**: `grafana/grafana-plugin-sdk-rust`
-- **SHA**: `cc0fd3cdb95ea442ef5555bdcc16f57517b3fe33`
+- **SHA**: `06103494f40fa800eb974363729806f6d336746b`
 - **Ecosystem**: Rust
 - **Framework**: Rust Cargo
 
@@ -145,7 +145,7 @@ graph TD;
 - `futures-util` `0.3.28` (cargo, `crates/grafana-plugin-sdk/Cargo.toml`)
 - `grafana-plugin-sdk-macros` `0.5.0` (cargo, `crates/grafana-plugin-sdk/Cargo.toml`)
 - `http` `1.0.0` (cargo, `crates/grafana-plugin-sdk/Cargo.toml`)
-- `itertools` `0.15.0` (cargo, `crates/grafana-plugin-sdk/Cargo.toml`)
+- `itertools` `0.16.0` (cargo, `crates/grafana-plugin-sdk/Cargo.toml`)
 - `num-traits` `0.2.15` (cargo, `crates/grafana-plugin-sdk/Cargo.toml`)
 - `proc-macro2` `1.0.60` (cargo, `crates/grafana-plugin-sdk-macros/Cargo.toml`)
 - `prost` `0.14.1` (cargo, `crates/grafana-plugin-sdk/Cargo.toml`)

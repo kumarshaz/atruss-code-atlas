@@ -1,8 +1,8 @@
 {
   "org": "PostHog",
   "repository": "posthog-python",
-  "sha": "30cc055e00ca06e9c942cfd3d75da174c760cf44",
-  "analyzed_at": "2026-12-13T22:37:41Z",
+  "sha": "7e9009942691e233c381c35992b2de3d56d9ea3c",
+  "analyzed_at": "2026-12-20T13:14:02Z",
   "workflows": [
     {
       "id": "benchmark-report.yml",
@@ -571,6 +571,17 @@
       },
       "anti_patterns": [
         {
+          "rule_id": "ATRUSS-PIPE-001",
+          "type": "NO_TEST_GATE",
+          "severity": "CRITICAL",
+          "message": "CRITICAL: Job 'generate-references' performs deployment without upstream test gates ('needs:' block is empty).",
+          "entity_type": "PIPELINE",
+          "file_source": ".github/workflows/generate-references.yml",
+          "start_line": 11,
+          "end_line": 69,
+          "remediation": "Add a 'needs:' dependency on a test or verification job before executing deployment steps."
+        },
+        {
           "rule_id": "ATRUSS-PIPE-012",
           "type": "NO_TIMEOUT",
           "severity": "LOW",
@@ -578,7 +589,7 @@
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/generate-references.yml",
           "start_line": 11,
-          "end_line": 65,
+          "end_line": 69,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         }
       ]
@@ -773,13 +784,6 @@
           ]
         },
         {
-          "id": "dry-run-testpypi",
-          "name": "Dry-run publish to TestPyPI (provider)",
-          "runner": "ubuntu-latest",
-          "steps_count": 9,
-          "needs": []
-        },
-        {
           "id": "notify-released",
           "name": "Notify Slack - Released",
           "runner": "ubuntu-latest",
@@ -803,7 +807,7 @@
         }
       ],
       "dag_metrics": {
-        "node_count": 8,
+        "node_count": 7,
         "edge_count": 13,
         "is_valid_dag": true,
         "max_depth": 4
@@ -819,23 +823,21 @@
       "blast_radius": {
         "betweenness_centrality": {
           "check-changesets": 0.0,
-          "dry-run-testpypi": 0.0,
-          "notify-approval-needed": 0.035714,
+          "notify-approval-needed": 0.05,
           "notify-rejected": 0.0,
           "notify-released": 0.0,
           "preserve-slack-thread": 0.0,
           "publish": 0.0,
-          "version-bump": 0.011905
+          "version-bump": 0.016667
         },
         "pagerank": {
-          "check-changesets": 0.079152,
-          "dry-run-testpypi": 0.079152,
-          "notify-approval-needed": 0.095972,
-          "notify-rejected": 0.127282,
-          "notify-released": 0.266587,
-          "preserve-slack-thread": 0.095467,
-          "publish": 0.144101,
-          "version-bump": 0.112287
+          "check-changesets": 0.085955,
+          "notify-approval-needed": 0.104221,
+          "notify-rejected": 0.138222,
+          "notify-released": 0.289502,
+          "preserve-slack-thread": 0.103673,
+          "publish": 0.156488,
+          "version-bump": 0.121939
         },
         "downstream_impact": {
           "check-changesets": [
@@ -846,7 +848,6 @@
             "publish",
             "version-bump"
           ],
-          "dry-run-testpypi": [],
           "notify-approval-needed": [
             "notify-rejected",
             "notify-released",
@@ -870,26 +871,14 @@
           "notify-released",
           "publish",
           "notify-approval-needed",
-          "notify-rejected",
           "version-bump",
+          "notify-rejected",
           "preserve-slack-thread",
-          "check-changesets",
-          "dry-run-testpypi"
+          "check-changesets"
         ],
         "max_blast_radius": 6
       },
       "anti_patterns": [
-        {
-          "rule_id": "ATRUSS-PIPE-001",
-          "type": "NO_TEST_GATE",
-          "severity": "CRITICAL",
-          "message": "CRITICAL: Job 'dry-run-testpypi' performs deployment without upstream test gates ('needs:' block is empty).",
-          "entity_type": "PIPELINE",
-          "file_source": ".github/workflows/release.yml",
-          "start_line": 499,
-          "end_line": 553,
-          "remediation": "Add a 'needs:' dependency on a test or verification job before executing deployment steps."
-        },
         {
           "rule_id": "ATRUSS-PIPE-012",
           "type": "NO_TIMEOUT",
@@ -909,7 +898,7 @@
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/release.yml",
           "start_line": 81,
-          "end_line": 291,
+          "end_line": 292,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         },
         {
@@ -919,19 +908,8 @@
           "message": "Job 'publish' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/release.yml",
-          "start_line": 301,
-          "end_line": 490,
-          "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
-        },
-        {
-          "rule_id": "ATRUSS-PIPE-012",
-          "type": "NO_TIMEOUT",
-          "severity": "LOW",
-          "message": "Job 'dry-run-testpypi' omits 'timeout-minutes', risking 360-minute hung runners.",
-          "entity_type": "PIPELINE",
-          "file_source": ".github/workflows/release.yml",
-          "start_line": 499,
-          "end_line": 553,
+          "start_line": 302,
+          "end_line": 491,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         },
         {
@@ -941,8 +919,8 @@
           "message": "Job 'notify-released' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/release.yml",
-          "start_line": 555,
-          "end_line": 571,
+          "start_line": 492,
+          "end_line": 508,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         },
         {
@@ -952,8 +930,8 @@
           "message": "Job 'notify-rejected' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/release.yml",
-          "start_line": 573,
-          "end_line": 616,
+          "start_line": 510,
+          "end_line": 553,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         }
       ]

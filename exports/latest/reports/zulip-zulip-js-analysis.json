@@ -791,10 +791,10 @@
     }
   ],
   "scorecard": {
-    "overall_score": 67.9,
+    "overall_score": 67.86,
     "overall_grade": "D",
-    "technical_debt_score": 32.1,
-    "remediation_hours": 82.15,
+    "technical_debt_score": 32.14,
+    "remediation_hours": 84.16,
     "dimensions": {
       "code_quality": {
         "name": "Code Quality",
@@ -808,7 +808,7 @@
         "score": 0.0,
         "grade": "F",
         "weight": 0.2,
-        "details": "vulnerabilities=54, secrets=0, pipeline_security_findings=0"
+        "details": "vulnerabilities=56, secrets=0, pipeline_security_findings=0"
       },
       "maintainability": {
         "name": "Maintainability",
@@ -826,10 +826,10 @@
       },
       "dependency_health": {
         "name": "Dependency Health",
-        "score": 97.64,
+        "score": 97.43,
         "grade": "A",
         "weight": 0.15,
-        "details": "dependencies=487, outdated=0, vulnerable=23, has_lockfile=True"
+        "details": "dependencies=487, outdated=0, vulnerable=25, has_lockfile=True"
       },
       "pipeline_health": {
         "name": "Pipeline Health",
@@ -5249,7 +5249,9 @@
       "license": "ISC",
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "GHSA-rfgr-cjwv-66j6"
+      ]
     },
     {
       "name": "mime-db",
@@ -6158,7 +6160,9 @@
       "license": "ISC",
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "GHSA-rfgr-cjwv-66j6"
+      ]
     },
     {
       "name": "serialize-javascript",
@@ -7629,6 +7633,19 @@
       "line": 4590
     },
     {
+      "id": "GHSA-rfgr-cjwv-66j6",
+      "package": "semver",
+      "purl": "pkg:npm/semver@5.7.2",
+      "installed_version": "5.7.2",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "package-lock.json",
+      "line": 4895
+    },
+    {
       "id": "GHSA-23c5-xmqv-rm74",
       "package": "minimatch",
       "purl": "pkg:npm/minimatch@3.1.2",
@@ -7876,6 +7893,19 @@
       "line": 5407
     },
     {
+      "id": "GHSA-rfgr-cjwv-66j6",
+      "package": "semver",
+      "purl": "pkg:npm/semver@6.3.1",
+      "installed_version": "6.3.1",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "package-lock.json",
+      "line": 5803
+    },
+    {
       "id": "GHSA-5c6j-r48x-rmvq",
       "package": "serialize-javascript",
       "purl": "pkg:npm/serialize-javascript@6.0.2",
@@ -7972,7 +8002,7 @@
   ],
   "code_to_cloud_edges": [
     {
-      "source": "d75ac80f-7508-48a6-9b63-b88c18ce8e0a",
+      "source": "70db83d2-603c-41af-a476-69bca8307690",
       "source_type": "code_module",
       "target": "node.js.yml#build",
       "target_type": "ci_job",

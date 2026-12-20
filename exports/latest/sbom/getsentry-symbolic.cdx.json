@@ -2,7 +2,7 @@
   "$schema": "http://cyclonedx.org/schema/bom-1.6.schema.json",
   "bomFormat": "CycloneDX",
   "specVersion": "1.6",
-  "serialNumber": "urn:uuid:8029f967-6da8-4b98-a8de-8ddfd64f6542",
+  "serialNumber": "urn:uuid:64733611-c693-496f-beed-32b1ad69a9b6",
   "version": 1,
   "metadata": {
     "tools": {
@@ -16,9 +16,9 @@
     },
     "component": {
       "type": "application",
-      "bom-ref": "pkg:github/getsentry/symbolic@1e532548dc7a04f32ac3633511f3068e8c23c371",
+      "bom-ref": "pkg:github/getsentry/symbolic@19f23ae3587ab2bc6cea179099030ca25758cdea",
       "name": "getsentry/symbolic",
-      "version": "1e532548dc7a04f32ac3633511f3068e8c23c371"
+      "version": "19f23ae3587ab2bc6cea179099030ca25758cdea"
     }
   },
   "components": [
@@ -46,10 +46,10 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:cargo/addr2line@14.0.0-alpha.6",
+      "bom-ref": "pkg:cargo/addr2line@14.0.0-alpha.9",
       "name": "addr2line",
-      "version": "14.0.0-alpha.6",
-      "purl": "pkg:cargo/addr2line@14.0.0-alpha.6",
+      "version": "14.0.0-alpha.9",
+      "purl": "pkg:cargo/addr2line@14.0.0-alpha.9",
       "scope": "optional",
       "properties": [
         {
@@ -1685,10 +1685,10 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:cargo/debuginfo_debug@14.0.0-alpha.6",
+      "bom-ref": "pkg:cargo/debuginfo_debug@14.0.0-alpha.9",
       "name": "debuginfo_debug",
-      "version": "14.0.0-alpha.6",
-      "purl": "pkg:cargo/debuginfo_debug@14.0.0-alpha.6",
+      "version": "14.0.0-alpha.9",
+      "purl": "pkg:cargo/debuginfo_debug@14.0.0-alpha.9",
       "scope": "optional",
       "properties": [
         {
@@ -1751,10 +1751,10 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:cargo/dump_cfi@14.0.0-alpha.6",
+      "bom-ref": "pkg:cargo/dump_cfi@14.0.0-alpha.9",
       "name": "dump_cfi",
-      "version": "14.0.0-alpha.6",
-      "purl": "pkg:cargo/dump_cfi@14.0.0-alpha.6",
+      "version": "14.0.0-alpha.9",
+      "purl": "pkg:cargo/dump_cfi@14.0.0-alpha.9",
       "scope": "optional",
       "properties": [
         {
@@ -1773,10 +1773,10 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:cargo/dump_sources@14.0.0-alpha.6",
+      "bom-ref": "pkg:cargo/dump_sources@14.0.0-alpha.9",
       "name": "dump_sources",
-      "version": "14.0.0-alpha.6",
-      "purl": "pkg:cargo/dump_sources@14.0.0-alpha.6",
+      "version": "14.0.0-alpha.9",
+      "purl": "pkg:cargo/dump_sources@14.0.0-alpha.9",
       "scope": "optional",
       "properties": [
         {
@@ -2421,7 +2421,7 @@
         },
         {
           "name": "atruss:manifest_files",
-          "value": "symbolic-debuginfo/Cargo.toml"
+          "value": "symbolic-debuginfo-common/Cargo.toml,symbolic-debuginfo-inspect/Cargo.toml,symbolic-debuginfo/Cargo.toml"
         }
       ]
     },
@@ -3869,10 +3869,10 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:cargo/minidump_stackwalk@14.0.0-alpha.6",
+      "bom-ref": "pkg:cargo/minidump_stackwalk@14.0.0-alpha.9",
       "name": "minidump_stackwalk",
-      "version": "14.0.0-alpha.6",
-      "purl": "pkg:cargo/minidump_stackwalk@14.0.0-alpha.6",
+      "version": "14.0.0-alpha.9",
+      "purl": "pkg:cargo/minidump_stackwalk@14.0.0-alpha.9",
       "scope": "optional",
       "properties": [
         {
@@ -4263,10 +4263,10 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:cargo/object_debug@14.0.0-alpha.6",
+      "bom-ref": "pkg:cargo/object_debug@14.0.0-alpha.9",
       "name": "object_debug",
-      "version": "14.0.0-alpha.6",
-      "purl": "pkg:cargo/object_debug@14.0.0-alpha.6",
+      "version": "14.0.0-alpha.9",
+      "purl": "pkg:cargo/object_debug@14.0.0-alpha.9",
       "scope": "optional",
       "properties": [
         {
@@ -4498,6 +4498,27 @@
         {
           "name": "atruss:manifest_files",
           "value": "Cargo.lock"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:cargo/pdb2",
+      "name": "pdb2",
+      "purl": "pkg:cargo/pdb2",
+      "scope": "required",
+      "properties": [
+        {
+          "name": "atruss:ecosystem",
+          "value": "cargo"
+        },
+        {
+          "name": "atruss:is_direct",
+          "value": "true"
+        },
+        {
+          "name": "atruss:manifest_files",
+          "value": "symbolic-debuginfo-common/Cargo.toml,symbolic-debuginfo-inspect/Cargo.toml"
         }
       ]
     },
@@ -5417,7 +5438,7 @@
         },
         {
           "name": "atruss:manifest_files",
-          "value": "symbolic-debuginfo/Cargo.toml,symbolic-unreal/Cargo.toml"
+          "value": "symbolic-unreal/Cargo.toml"
         }
       ]
     },
@@ -5745,7 +5766,7 @@
         },
         {
           "name": "atruss:manifest_files",
-          "value": "symbolic-debuginfo/Cargo.toml,symbolic-unreal/Cargo.toml"
+          "value": "symbolic-debuginfo-inspect/Cargo.toml,symbolic-debuginfo/Cargo.toml,symbolic-unreal/Cargo.toml"
         }
       ]
     },
@@ -5817,10 +5838,53 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:cargo/semver@1.0.24",
+      "bom-ref": "pkg:cargo/semver@1.0.28",
       "name": "semver",
-      "version": "1.0.24",
-      "purl": "pkg:cargo/semver@1.0.24",
+      "version": "1.0.28",
+      "purl": "pkg:cargo/semver@1.0.28",
+      "scope": "optional",
+      "properties": [
+        {
+          "name": "atruss:ecosystem",
+          "value": "cargo"
+        },
+        {
+          "name": "atruss:is_direct",
+          "value": "false"
+        },
+        {
+          "name": "atruss:manifest_files",
+          "value": "Cargo.lock"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:cargo/send_wrapper",
+      "name": "send_wrapper",
+      "purl": "pkg:cargo/send_wrapper",
+      "scope": "required",
+      "properties": [
+        {
+          "name": "atruss:ecosystem",
+          "value": "cargo"
+        },
+        {
+          "name": "atruss:is_direct",
+          "value": "true"
+        },
+        {
+          "name": "atruss:manifest_files",
+          "value": "symbolic-debuginfo-inspect/Cargo.toml"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:cargo/send_wrapper@0.6.0",
+      "name": "send_wrapper",
+      "version": "0.6.0",
+      "purl": "pkg:cargo/send_wrapper@0.6.0",
       "scope": "optional",
       "properties": [
         {
@@ -5876,7 +5940,7 @@
         },
         {
           "name": "atruss:manifest_files",
-          "value": "symbolic-common/Cargo.toml,symbolic-debuginfo/Cargo.toml,symbolic-ppdb/Cargo.toml,symbolic-unreal/Cargo.toml,symbolic-wasm/Cargo.toml"
+          "value": "symbolic-common/Cargo.toml,symbolic-debuginfo-common/Cargo.toml,symbolic-debuginfo/Cargo.toml,symbolic-ppdb/Cargo.toml,symbolic-unreal/Cargo.toml,symbolic-wasm/Cargo.toml"
         }
       ]
     },
@@ -5963,7 +6027,7 @@
         },
         {
           "name": "atruss:manifest_files",
-          "value": "symbolic-debuginfo/Cargo.toml,symbolic-il2cpp/Cargo.toml,symbolic-ppdb/Cargo.toml"
+          "value": "symbolic-debuginfo-common/Cargo.toml,symbolic-debuginfo/Cargo.toml,symbolic-il2cpp/Cargo.toml,symbolic-ppdb/Cargo.toml"
         }
       ]
     },
@@ -6356,7 +6420,7 @@
         },
         {
           "name": "atruss:manifest_files",
-          "value": "symbolic-cabi/Cargo.toml,symbolic-sourcemapcache/Cargo.toml"
+          "value": "symbolic-cabi/Cargo.toml,symbolic-debuginfo/Cargo.toml,symbolic-sourcemapcache/Cargo.toml"
         }
       ]
     },
@@ -6384,10 +6448,10 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:cargo/sourcemapcache_debug@14.0.0-alpha.6",
+      "bom-ref": "pkg:cargo/sourcemapcache_debug@14.0.0-alpha.9",
       "name": "sourcemapcache_debug",
-      "version": "14.0.0-alpha.6",
-      "purl": "pkg:cargo/sourcemapcache_debug@14.0.0-alpha.6",
+      "version": "14.0.0-alpha.9",
+      "purl": "pkg:cargo/sourcemapcache_debug@14.0.0-alpha.9",
       "scope": "optional",
       "properties": [
         {
@@ -6779,10 +6843,10 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:cargo/symbolic-cabi@14.0.0-alpha.6",
+      "bom-ref": "pkg:cargo/symbolic-cabi@14.0.0-alpha.9",
       "name": "symbolic-cabi",
-      "version": "14.0.0-alpha.6",
-      "purl": "pkg:cargo/symbolic-cabi@14.0.0-alpha.6",
+      "version": "14.0.0-alpha.9",
+      "purl": "pkg:cargo/symbolic-cabi@14.0.0-alpha.9",
       "scope": "optional",
       "properties": [
         {
@@ -6801,10 +6865,10 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:cargo/symbolic-cfi@14.0.0-alpha.6",
+      "bom-ref": "pkg:cargo/symbolic-cfi@14.0.0-alpha.9",
       "name": "symbolic-cfi",
-      "version": "14.0.0-alpha.6",
-      "purl": "pkg:cargo/symbolic-cfi@14.0.0-alpha.6",
+      "version": "14.0.0-alpha.9",
+      "purl": "pkg:cargo/symbolic-cfi@14.0.0-alpha.9",
       "scope": "required",
       "properties": [
         {
@@ -6844,10 +6908,10 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:cargo/symbolic-common@14.0.0-alpha.6",
+      "bom-ref": "pkg:cargo/symbolic-common@14.0.0-alpha.9",
       "name": "symbolic-common",
-      "version": "14.0.0-alpha.6",
-      "purl": "pkg:cargo/symbolic-common@14.0.0-alpha.6",
+      "version": "14.0.0-alpha.9",
+      "purl": "pkg:cargo/symbolic-common@14.0.0-alpha.9",
       "scope": "required",
       "properties": [
         {
@@ -6860,7 +6924,7 @@
         },
         {
           "name": "atruss:manifest_files",
-          "value": "Cargo.lock,symbolic-cfi/Cargo.toml,symbolic-debuginfo/Cargo.toml,symbolic-demangle/Cargo.toml,symbolic-il2cpp/Cargo.toml,symbolic-ppdb/Cargo.toml,symbolic-sourcemapcache/Cargo.toml,symbolic-symcache/Cargo.toml,symbolic-wasm/Cargo.toml,symbolic/Cargo.toml"
+          "value": "Cargo.lock,symbolic-cfi/Cargo.toml,symbolic-debuginfo-common/Cargo.toml,symbolic-debuginfo-inspect/Cargo.toml,symbolic-debuginfo/Cargo.toml,symbolic-demangle/Cargo.toml,symbolic-il2cpp/Cargo.toml,symbolic-ppdb/Cargo.toml,symbolic-sourcemapcache/Cargo.toml,symbolic-symcache/Cargo.toml,symbolic-wasm/Cargo.toml,symbolic/Cargo.toml"
         }
       ]
     },
@@ -6881,16 +6945,60 @@
         },
         {
           "name": "atruss:manifest_files",
-          "value": "symbolic-debuginfo/fuzz/Cargo.toml,symbolic-ppdb/Cargo.toml,symbolic-symcache/fuzz/Cargo.toml"
+          "value": "symbolic-debuginfo-inspect/Cargo.toml,symbolic-debuginfo/fuzz/Cargo.toml,symbolic-ppdb/Cargo.toml,symbolic-symcache/Cargo.toml,symbolic-symcache/fuzz/Cargo.toml"
         }
       ]
     },
     {
       "type": "library",
-      "bom-ref": "pkg:cargo/symbolic-debuginfo@14.0.0-alpha.6",
+      "bom-ref": "pkg:cargo/symbolic-debuginfo-common@14.0.0-alpha.9",
+      "name": "symbolic-debuginfo-common",
+      "version": "14.0.0-alpha.9",
+      "purl": "pkg:cargo/symbolic-debuginfo-common@14.0.0-alpha.9",
+      "scope": "required",
+      "properties": [
+        {
+          "name": "atruss:ecosystem",
+          "value": "cargo"
+        },
+        {
+          "name": "atruss:is_direct",
+          "value": "true"
+        },
+        {
+          "name": "atruss:manifest_files",
+          "value": "Cargo.lock,symbolic-debuginfo-inspect/Cargo.toml,symbolic-debuginfo/Cargo.toml,symbolic-ppdb/Cargo.toml"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:cargo/symbolic-debuginfo-inspect@14.0.0-alpha.9",
+      "name": "symbolic-debuginfo-inspect",
+      "version": "14.0.0-alpha.9",
+      "purl": "pkg:cargo/symbolic-debuginfo-inspect@14.0.0-alpha.9",
+      "scope": "optional",
+      "properties": [
+        {
+          "name": "atruss:ecosystem",
+          "value": "cargo"
+        },
+        {
+          "name": "atruss:is_direct",
+          "value": "false"
+        },
+        {
+          "name": "atruss:manifest_files",
+          "value": "Cargo.lock"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:cargo/symbolic-debuginfo@14.0.0-alpha.9",
       "name": "symbolic-debuginfo",
-      "version": "14.0.0-alpha.6",
-      "purl": "pkg:cargo/symbolic-debuginfo@14.0.0-alpha.6",
+      "version": "14.0.0-alpha.9",
+      "purl": "pkg:cargo/symbolic-debuginfo@14.0.0-alpha.9",
       "scope": "required",
       "properties": [
         {
@@ -6930,10 +7038,10 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:cargo/symbolic-demangle@14.0.0-alpha.6",
+      "bom-ref": "pkg:cargo/symbolic-demangle@14.0.0-alpha.9",
       "name": "symbolic-demangle",
-      "version": "14.0.0-alpha.6",
-      "purl": "pkg:cargo/symbolic-demangle@14.0.0-alpha.6",
+      "version": "14.0.0-alpha.9",
+      "purl": "pkg:cargo/symbolic-demangle@14.0.0-alpha.9",
       "scope": "required",
       "properties": [
         {
@@ -6952,10 +7060,10 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:cargo/symbolic-il2cpp@14.0.0-alpha.6",
+      "bom-ref": "pkg:cargo/symbolic-il2cpp@14.0.0-alpha.9",
       "name": "symbolic-il2cpp",
-      "version": "14.0.0-alpha.6",
-      "purl": "pkg:cargo/symbolic-il2cpp@14.0.0-alpha.6",
+      "version": "14.0.0-alpha.9",
+      "purl": "pkg:cargo/symbolic-il2cpp@14.0.0-alpha.9",
       "scope": "required",
       "properties": [
         {
@@ -6995,10 +7103,10 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:cargo/symbolic-ppdb@14.0.0-alpha.6",
+      "bom-ref": "pkg:cargo/symbolic-ppdb@14.0.0-alpha.9",
       "name": "symbolic-ppdb",
-      "version": "14.0.0-alpha.6",
-      "purl": "pkg:cargo/symbolic-ppdb@14.0.0-alpha.6",
+      "version": "14.0.0-alpha.9",
+      "purl": "pkg:cargo/symbolic-ppdb@14.0.0-alpha.9",
       "scope": "required",
       "properties": [
         {
@@ -7038,10 +7146,10 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:cargo/symbolic-sourcemapcache@14.0.0-alpha.6",
+      "bom-ref": "pkg:cargo/symbolic-sourcemapcache@14.0.0-alpha.9",
       "name": "symbolic-sourcemapcache",
-      "version": "14.0.0-alpha.6",
-      "purl": "pkg:cargo/symbolic-sourcemapcache@14.0.0-alpha.6",
+      "version": "14.0.0-alpha.9",
+      "purl": "pkg:cargo/symbolic-sourcemapcache@14.0.0-alpha.9",
       "scope": "required",
       "properties": [
         {
@@ -7081,10 +7189,10 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:cargo/symbolic-symcache@14.0.0-alpha.6",
+      "bom-ref": "pkg:cargo/symbolic-symcache@14.0.0-alpha.9",
       "name": "symbolic-symcache",
-      "version": "14.0.0-alpha.6",
-      "purl": "pkg:cargo/symbolic-symcache@14.0.0-alpha.6",
+      "version": "14.0.0-alpha.9",
+      "purl": "pkg:cargo/symbolic-symcache@14.0.0-alpha.9",
       "scope": "required",
       "properties": [
         {
@@ -7118,16 +7226,16 @@
         },
         {
           "name": "atruss:manifest_files",
-          "value": "symbolic-cfi/Cargo.toml,symbolic-common/Cargo.toml,symbolic-debuginfo/Cargo.toml,symbolic-il2cpp/Cargo.toml,symbolic-ppdb/Cargo.toml,symbolic-sourcemapcache/Cargo.toml,symbolic-symcache/Cargo.toml,symbolic-unreal/Cargo.toml"
+          "value": "symbolic-cfi/Cargo.toml,symbolic-common/Cargo.toml,symbolic-debuginfo-inspect/Cargo.toml,symbolic-debuginfo/Cargo.toml,symbolic-il2cpp/Cargo.toml,symbolic-ppdb/Cargo.toml,symbolic-sourcemapcache/Cargo.toml,symbolic-symcache/Cargo.toml,symbolic-unreal/Cargo.toml"
         }
       ]
     },
     {
       "type": "library",
-      "bom-ref": "pkg:cargo/symbolic-testutils@14.0.0-alpha.6",
+      "bom-ref": "pkg:cargo/symbolic-testutils@14.0.0-alpha.9",
       "name": "symbolic-testutils",
-      "version": "14.0.0-alpha.6",
-      "purl": "pkg:cargo/symbolic-testutils@14.0.0-alpha.6",
+      "version": "14.0.0-alpha.9",
+      "purl": "pkg:cargo/symbolic-testutils@14.0.0-alpha.9",
       "scope": "optional",
       "properties": [
         {
@@ -7167,10 +7275,10 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:cargo/symbolic-unreal@14.0.0-alpha.6",
+      "bom-ref": "pkg:cargo/symbolic-unreal@14.0.0-alpha.9",
       "name": "symbolic-unreal",
-      "version": "14.0.0-alpha.6",
-      "purl": "pkg:cargo/symbolic-unreal@14.0.0-alpha.6",
+      "version": "14.0.0-alpha.9",
+      "purl": "pkg:cargo/symbolic-unreal@14.0.0-alpha.9",
       "scope": "required",
       "properties": [
         {
@@ -7189,10 +7297,10 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:cargo/symbolic-wasm@14.0.0-alpha.6",
+      "bom-ref": "pkg:cargo/symbolic-wasm@14.0.0-alpha.9",
       "name": "symbolic-wasm",
-      "version": "14.0.0-alpha.6",
-      "purl": "pkg:cargo/symbolic-wasm@14.0.0-alpha.6",
+      "version": "14.0.0-alpha.9",
+      "purl": "pkg:cargo/symbolic-wasm@14.0.0-alpha.9",
       "scope": "optional",
       "properties": [
         {
@@ -7211,10 +7319,10 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:cargo/symbolic@14.0.0-alpha.6",
+      "bom-ref": "pkg:cargo/symbolic@14.0.0-alpha.9",
       "name": "symbolic",
-      "version": "14.0.0-alpha.6",
-      "purl": "pkg:cargo/symbolic@14.0.0-alpha.6",
+      "version": "14.0.0-alpha.9",
+      "purl": "pkg:cargo/symbolic@14.0.0-alpha.9",
       "scope": "required",
       "properties": [
         {
@@ -7233,10 +7341,10 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:cargo/symcache_debug@14.0.0-alpha.6",
+      "bom-ref": "pkg:cargo/symcache_debug@14.0.0-alpha.9",
       "name": "symcache_debug",
-      "version": "14.0.0-alpha.6",
-      "purl": "pkg:cargo/symcache_debug@14.0.0-alpha.6",
+      "version": "14.0.0-alpha.9",
+      "purl": "pkg:cargo/symcache_debug@14.0.0-alpha.9",
       "scope": "optional",
       "properties": [
         {
@@ -7975,10 +8083,10 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:cargo/unreal_engine_crash@14.0.0-alpha.6",
+      "bom-ref": "pkg:cargo/unreal_engine_crash@14.0.0-alpha.9",
       "name": "unreal_engine_crash",
-      "version": "14.0.0-alpha.6",
-      "purl": "pkg:cargo/unreal_engine_crash@14.0.0-alpha.6",
+      "version": "14.0.0-alpha.9",
+      "purl": "pkg:cargo/unreal_engine_crash@14.0.0-alpha.9",
       "scope": "optional",
       "properties": [
         {
@@ -9508,28 +9616,6 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:cargo/zopfli@0.8.4",
-      "name": "zopfli",
-      "version": "0.8.4",
-      "purl": "pkg:cargo/zopfli@0.8.4",
-      "scope": "optional",
-      "properties": [
-        {
-          "name": "atruss:ecosystem",
-          "value": "cargo"
-        },
-        {
-          "name": "atruss:is_direct",
-          "value": "false"
-        },
-        {
-          "name": "atruss:manifest_files",
-          "value": "Cargo.lock"
-        }
-      ]
-    },
-    {
-      "type": "library",
       "bom-ref": "pkg:cargo/zstd",
       "name": "zstd",
       "purl": "pkg:cargo/zstd",
@@ -9640,7 +9726,7 @@
   ],
   "dependencies": [
     {
-      "ref": "pkg:github/getsentry/symbolic@1e532548dc7a04f32ac3633511f3068e8c23c371",
+      "ref": "pkg:github/getsentry/symbolic@19f23ae3587ab2bc6cea179099030ca25758cdea",
       "dependsOn": [
         "pkg:cargo/anyhow",
         "pkg:cargo/anylog",
@@ -9673,34 +9759,37 @@
         "pkg:cargo/nom-supreme",
         "pkg:cargo/parking_lot",
         "pkg:cargo/pdb-addr2line",
+        "pkg:cargo/pdb2",
         "pkg:cargo/percent-encoding",
         "pkg:cargo/quick-xml",
         "pkg:cargo/regex",
         "pkg:cargo/rustc-demangle",
         "pkg:cargo/scroll",
+        "pkg:cargo/send_wrapper",
         "pkg:cargo/serde",
         "pkg:cargo/serde_json",
         "pkg:cargo/smallvec",
         "pkg:cargo/sourcemap",
         "pkg:cargo/srcsrv@0.2",
         "pkg:cargo/stable_deref_trait",
-        "pkg:cargo/symbolic-cfi@14.0.0-alpha.6",
+        "pkg:cargo/symbolic-cfi@14.0.0-alpha.9",
         "pkg:cargo/symbolic-common",
-        "pkg:cargo/symbolic-common@14.0.0-alpha.6",
+        "pkg:cargo/symbolic-common@14.0.0-alpha.9",
         "pkg:cargo/symbolic-debuginfo",
-        "pkg:cargo/symbolic-debuginfo@14.0.0-alpha.6",
+        "pkg:cargo/symbolic-debuginfo-common@14.0.0-alpha.9",
+        "pkg:cargo/symbolic-debuginfo@14.0.0-alpha.9",
         "pkg:cargo/symbolic-demangle",
-        "pkg:cargo/symbolic-demangle@14.0.0-alpha.6",
-        "pkg:cargo/symbolic-il2cpp@14.0.0-alpha.6",
+        "pkg:cargo/symbolic-demangle@14.0.0-alpha.9",
+        "pkg:cargo/symbolic-il2cpp@14.0.0-alpha.9",
         "pkg:cargo/symbolic-ppdb",
-        "pkg:cargo/symbolic-ppdb@14.0.0-alpha.6",
+        "pkg:cargo/symbolic-ppdb@14.0.0-alpha.9",
         "pkg:cargo/symbolic-sourcemapcache",
-        "pkg:cargo/symbolic-sourcemapcache@14.0.0-alpha.6",
+        "pkg:cargo/symbolic-sourcemapcache@14.0.0-alpha.9",
         "pkg:cargo/symbolic-symcache",
-        "pkg:cargo/symbolic-symcache@14.0.0-alpha.6",
+        "pkg:cargo/symbolic-symcache@14.0.0-alpha.9",
         "pkg:cargo/symbolic-unreal",
-        "pkg:cargo/symbolic-unreal@14.0.0-alpha.6",
-        "pkg:cargo/symbolic@14.0.0-alpha.6",
+        "pkg:cargo/symbolic-unreal@14.0.0-alpha.9",
+        "pkg:cargo/symbolic@14.0.0-alpha.9",
         "pkg:cargo/tempfile",
         "pkg:cargo/thiserror",
         "pkg:cargo/time",
@@ -9722,7 +9811,7 @@
       "dependsOn": []
     },
     {
-      "ref": "pkg:cargo/addr2line@14.0.0-alpha.6",
+      "ref": "pkg:cargo/addr2line@14.0.0-alpha.9",
       "dependsOn": []
     },
     {
@@ -10022,7 +10111,7 @@
       "dependsOn": []
     },
     {
-      "ref": "pkg:cargo/debuginfo_debug@14.0.0-alpha.6",
+      "ref": "pkg:cargo/debuginfo_debug@14.0.0-alpha.9",
       "dependsOn": []
     },
     {
@@ -10034,11 +10123,11 @@
       "dependsOn": []
     },
     {
-      "ref": "pkg:cargo/dump_cfi@14.0.0-alpha.6",
+      "ref": "pkg:cargo/dump_cfi@14.0.0-alpha.9",
       "dependsOn": []
     },
     {
-      "ref": "pkg:cargo/dump_sources@14.0.0-alpha.6",
+      "ref": "pkg:cargo/dump_sources@14.0.0-alpha.9",
       "dependsOn": []
     },
     {
@@ -10422,7 +10511,7 @@
       "dependsOn": []
     },
     {
-      "ref": "pkg:cargo/minidump_stackwalk@14.0.0-alpha.6",
+      "ref": "pkg:cargo/minidump_stackwalk@14.0.0-alpha.9",
       "dependsOn": []
     },
     {
@@ -10494,7 +10583,7 @@
       "dependsOn": []
     },
     {
-      "ref": "pkg:cargo/object_debug@14.0.0-alpha.6",
+      "ref": "pkg:cargo/object_debug@14.0.0-alpha.9",
       "dependsOn": []
     },
     {
@@ -10535,6 +10624,10 @@
     },
     {
       "ref": "pkg:cargo/pdb-addr2line@0.12.1",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:cargo/pdb2",
       "dependsOn": []
     },
     {
@@ -10778,7 +10871,15 @@
       "dependsOn": []
     },
     {
-      "ref": "pkg:cargo/semver@1.0.24",
+      "ref": "pkg:cargo/semver@1.0.28",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:cargo/send_wrapper",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:cargo/send_wrapper@0.6.0",
       "dependsOn": []
     },
     {
@@ -10882,7 +10983,7 @@
       "dependsOn": []
     },
     {
-      "ref": "pkg:cargo/sourcemapcache_debug@14.0.0-alpha.6",
+      "ref": "pkg:cargo/sourcemapcache_debug@14.0.0-alpha.9",
       "dependsOn": []
     },
     {
@@ -10954,11 +11055,11 @@
       "dependsOn": []
     },
     {
-      "ref": "pkg:cargo/symbolic-cabi@14.0.0-alpha.6",
+      "ref": "pkg:cargo/symbolic-cabi@14.0.0-alpha.9",
       "dependsOn": []
     },
     {
-      "ref": "pkg:cargo/symbolic-cfi@14.0.0-alpha.6",
+      "ref": "pkg:cargo/symbolic-cfi@14.0.0-alpha.9",
       "dependsOn": []
     },
     {
@@ -10966,7 +11067,7 @@
       "dependsOn": []
     },
     {
-      "ref": "pkg:cargo/symbolic-common@14.0.0-alpha.6",
+      "ref": "pkg:cargo/symbolic-common@14.0.0-alpha.9",
       "dependsOn": []
     },
     {
@@ -10974,7 +11075,15 @@
       "dependsOn": []
     },
     {
-      "ref": "pkg:cargo/symbolic-debuginfo@14.0.0-alpha.6",
+      "ref": "pkg:cargo/symbolic-debuginfo-common@14.0.0-alpha.9",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:cargo/symbolic-debuginfo-inspect@14.0.0-alpha.9",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:cargo/symbolic-debuginfo@14.0.0-alpha.9",
       "dependsOn": []
     },
     {
@@ -10982,11 +11091,11 @@
       "dependsOn": []
     },
     {
-      "ref": "pkg:cargo/symbolic-demangle@14.0.0-alpha.6",
+      "ref": "pkg:cargo/symbolic-demangle@14.0.0-alpha.9",
       "dependsOn": []
     },
     {
-      "ref": "pkg:cargo/symbolic-il2cpp@14.0.0-alpha.6",
+      "ref": "pkg:cargo/symbolic-il2cpp@14.0.0-alpha.9",
       "dependsOn": []
     },
     {
@@ -10994,7 +11103,7 @@
       "dependsOn": []
     },
     {
-      "ref": "pkg:cargo/symbolic-ppdb@14.0.0-alpha.6",
+      "ref": "pkg:cargo/symbolic-ppdb@14.0.0-alpha.9",
       "dependsOn": []
     },
     {
@@ -11002,7 +11111,7 @@
       "dependsOn": []
     },
     {
-      "ref": "pkg:cargo/symbolic-sourcemapcache@14.0.0-alpha.6",
+      "ref": "pkg:cargo/symbolic-sourcemapcache@14.0.0-alpha.9",
       "dependsOn": []
     },
     {
@@ -11010,7 +11119,7 @@
       "dependsOn": []
     },
     {
-      "ref": "pkg:cargo/symbolic-symcache@14.0.0-alpha.6",
+      "ref": "pkg:cargo/symbolic-symcache@14.0.0-alpha.9",
       "dependsOn": []
     },
     {
@@ -11018,7 +11127,7 @@
       "dependsOn": []
     },
     {
-      "ref": "pkg:cargo/symbolic-testutils@14.0.0-alpha.6",
+      "ref": "pkg:cargo/symbolic-testutils@14.0.0-alpha.9",
       "dependsOn": []
     },
     {
@@ -11026,19 +11135,19 @@
       "dependsOn": []
     },
     {
-      "ref": "pkg:cargo/symbolic-unreal@14.0.0-alpha.6",
+      "ref": "pkg:cargo/symbolic-unreal@14.0.0-alpha.9",
       "dependsOn": []
     },
     {
-      "ref": "pkg:cargo/symbolic-wasm@14.0.0-alpha.6",
+      "ref": "pkg:cargo/symbolic-wasm@14.0.0-alpha.9",
       "dependsOn": []
     },
     {
-      "ref": "pkg:cargo/symbolic@14.0.0-alpha.6",
+      "ref": "pkg:cargo/symbolic@14.0.0-alpha.9",
       "dependsOn": []
     },
     {
-      "ref": "pkg:cargo/symcache_debug@14.0.0-alpha.6",
+      "ref": "pkg:cargo/symcache_debug@14.0.0-alpha.9",
       "dependsOn": []
     },
     {
@@ -11174,7 +11283,7 @@
       "dependsOn": []
     },
     {
-      "ref": "pkg:cargo/unreal_engine_crash@14.0.0-alpha.6",
+      "ref": "pkg:cargo/unreal_engine_crash@14.0.0-alpha.9",
       "dependsOn": []
     },
     {
@@ -11451,10 +11560,6 @@
     },
     {
       "ref": "pkg:cargo/zmij@1.0.17",
-      "dependsOn": []
-    },
-    {
-      "ref": "pkg:cargo/zopfli@0.8.4",
       "dependsOn": []
     },
     {
@@ -11973,7 +12078,7 @@
         },
         {
           "name": "atruss:manifest_file",
-          "value": "symbolic-debuginfo/Cargo.toml"
+          "value": "symbolic-unreal/Cargo.toml"
         }
       ]
     },
@@ -12585,7 +12690,7 @@
         },
         {
           "name": "atruss:manifest_file",
-          "value": "symbolic-debuginfo/Cargo.toml"
+          "value": "symbolic-unreal/Cargo.toml"
         }
       ]
     },
@@ -13677,7 +13782,7 @@
         },
         {
           "name": "atruss:manifest_file",
-          "value": "symbolic-debuginfo/Cargo.toml"
+          "value": "symbolic-debuginfo-common/Cargo.toml"
         }
       ]
     },
@@ -13737,7 +13842,7 @@
         },
         {
           "name": "atruss:manifest_file",
-          "value": "symbolic-debuginfo/Cargo.toml"
+          "value": "symbolic-debuginfo-common/Cargo.toml"
         }
       ]
     },
@@ -13797,7 +13902,7 @@
         },
         {
           "name": "atruss:manifest_file",
-          "value": "symbolic-debuginfo/Cargo.toml"
+          "value": "symbolic-debuginfo-common/Cargo.toml"
         }
       ]
     },

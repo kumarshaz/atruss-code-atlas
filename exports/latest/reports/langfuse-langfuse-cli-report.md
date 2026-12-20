@@ -6,7 +6,7 @@ description: Arc42 and Pipeline report for langfuse/langfuse-cli
 # Repository Architecture Analysis: langfuse/langfuse-cli
 
 ## Metadata
-- **SHA**: `c19b795e8c6dff792d9d9c8020e8603006f6ce5c`
+- **SHA**: `b9fd7f3324f0273edbc9c44fa851979ca3701827`
 - **Primary Ecosystem**: JavaScript/TypeScript
 
 ## Quality Metrics
@@ -33,7 +33,7 @@ description: Arc42 and Pipeline report for langfuse/langfuse-cli
 
 ## Context
 - **Repository**: `langfuse/langfuse-cli`
-- **SHA**: `c19b795e8c6dff792d9d9c8020e8603006f6ce5c`
+- **SHA**: `b9fd7f3324f0273edbc9c44fa851979ca3701827`
 - **Ecosystem**: JavaScript/TypeScript
 - **Framework**: TypeScript
 
@@ -104,7 +104,7 @@ flowchart LR
     classDef atlasJob fill:#171c22,stroke:#8d9199,stroke-width:1px,color:#dfe3eb
     classDef atlasTarget fill:#005227,stroke:#8bd99b,stroke-width:1.5px,color:#a7f6b6
     subgraph code_modules["Code Modules"]
-        mod_ae092018_0d17_40b8_94c6_a7646e03db1a["ae092018-0d17-40b8-94c6-a7646e03db1a"]:::atlasCategory
+        mod_5baaafbf_e249_4953_a514_3f63668173c3["5baaafbf-e249-4953-a514-3f63668173c3"]:::atlasCategory
     end
     subgraph ci_jobs["CI/CD Jobs"]
         job_beta_release_yml_beta_version["beta-release.yml#beta-version"]:::atlasJob
@@ -120,22 +120,22 @@ flowchart LR
     end
     job_beta_release_yml_publish -->|DEPLOYS_TO| env_npm_publish_beta
     job_release_yml_publish -->|DEPLOYS_TO| env_npm_publish
-    mod_ae092018_0d17_40b8_94c6_a7646e03db1a -->|BUILT_BY| job_beta_release_yml_beta_version
-    mod_ae092018_0d17_40b8_94c6_a7646e03db1a -->|BUILT_BY| job_ci_yml_conformance
-    mod_ae092018_0d17_40b8_94c6_a7646e03db1a -->|BUILT_BY| job_zizmor_yml_zizmor
-    mod_ae092018_0d17_40b8_94c6_a7646e03db1a -->|DEPLOYED_BY| job_beta_release_yml_preparation
-    mod_ae092018_0d17_40b8_94c6_a7646e03db1a -->|DEPLOYED_BY| job_beta_release_yml_publish
-    mod_ae092018_0d17_40b8_94c6_a7646e03db1a -->|DEPLOYED_BY| job_release_yml_publish
+    mod_5baaafbf_e249_4953_a514_3f63668173c3 -->|BUILT_BY| job_beta_release_yml_beta_version
+    mod_5baaafbf_e249_4953_a514_3f63668173c3 -->|BUILT_BY| job_ci_yml_conformance
+    mod_5baaafbf_e249_4953_a514_3f63668173c3 -->|BUILT_BY| job_zizmor_yml_zizmor
+    mod_5baaafbf_e249_4953_a514_3f63668173c3 -->|DEPLOYED_BY| job_beta_release_yml_preparation
+    mod_5baaafbf_e249_4953_a514_3f63668173c3 -->|DEPLOYED_BY| job_beta_release_yml_publish
+    mod_5baaafbf_e249_4953_a514_3f63668173c3 -->|DEPLOYED_BY| job_release_yml_publish
 ```
 
 - `beta-release.yml#publish` (ci_job) --[DEPLOYS_TO]--> `npm-publish-beta` (environment)
 - `release.yml#publish` (ci_job) --[DEPLOYS_TO]--> `npm-publish` (environment)
-- `ae092018-0d17-40b8-94c6-a7646e03db1a` (code_module) --[BUILT_BY]--> `beta-release.yml#beta-version` (ci_job)
-- `ae092018-0d17-40b8-94c6-a7646e03db1a` (code_module) --[BUILT_BY]--> `ci.yml#conformance` (ci_job)
-- `ae092018-0d17-40b8-94c6-a7646e03db1a` (code_module) --[BUILT_BY]--> `zizmor.yml#zizmor` (ci_job)
-- `ae092018-0d17-40b8-94c6-a7646e03db1a` (code_module) --[DEPLOYED_BY]--> `beta-release.yml#preparation` (ci_job)
-- `ae092018-0d17-40b8-94c6-a7646e03db1a` (code_module) --[DEPLOYED_BY]--> `beta-release.yml#publish` (ci_job)
-- `ae092018-0d17-40b8-94c6-a7646e03db1a` (code_module) --[DEPLOYED_BY]--> `release.yml#publish` (ci_job)
+- `5baaafbf-e249-4953-a514-3f63668173c3` (code_module) --[BUILT_BY]--> `beta-release.yml#beta-version` (ci_job)
+- `5baaafbf-e249-4953-a514-3f63668173c3` (code_module) --[BUILT_BY]--> `ci.yml#conformance` (ci_job)
+- `5baaafbf-e249-4953-a514-3f63668173c3` (code_module) --[BUILT_BY]--> `zizmor.yml#zizmor` (ci_job)
+- `5baaafbf-e249-4953-a514-3f63668173c3` (code_module) --[DEPLOYED_BY]--> `beta-release.yml#preparation` (ci_job)
+- `5baaafbf-e249-4953-a514-3f63668173c3` (code_module) --[DEPLOYED_BY]--> `beta-release.yml#publish` (ci_job)
+- `5baaafbf-e249-4953-a514-3f63668173c3` (code_module) --[DEPLOYED_BY]--> `release.yml#publish` (ci_job)
 
 
 ## CI/CD Pipeline Topology

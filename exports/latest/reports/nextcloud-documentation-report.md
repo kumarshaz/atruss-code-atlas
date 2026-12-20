@@ -6,7 +6,7 @@ description: Arc42 and Pipeline report for nextcloud/documentation
 # Repository Architecture Analysis: nextcloud/documentation
 
 ## Metadata
-- **SHA**: `d302ecfdc8f118c38c0623b0ec0e230c548e3db9`
+- **SHA**: `38e9cfb55beac3551edfe178ab104b9a57550f70`
 - **Primary Ecosystem**: Python
 
 ## Quality Metrics
@@ -68,7 +68,7 @@ description: Arc42 and Pipeline report for nextcloud/documentation
 - `certifi` `2026.11.20` (PyPI, `requirements.txt`)
 - `charset-normalizer` `3.5.3` (PyPI, `requirements.txt`)
 - `docutils` `0.21.2` (PyPI, `requirements.txt`)
-- `idna` `3.20` (PyPI, `requirements.txt`)
+- `idna` `3.21` (PyPI, `requirements.txt`)
 - `imagesize` `2.0.1` (PyPI, `requirements.txt`)
 - `importlib-metadata` `10.2.0` (PyPI, `requirements.txt`)
 - `packaging` `26.4` (PyPI, `requirements.txt`)
@@ -76,7 +76,7 @@ description: Arc42 and Pipeline report for nextcloud/documentation
 - `requests` `2.34.2` (PyPI, `requirements.txt`)
 - `rst2pdf` `0.105` (PyPI, `requirements.txt`)
 - `smartypants` `2.0.2` (PyPI, `requirements.txt`)
-- `snowballstemmer` `3.1.1` (PyPI, `requirements.txt`)
+- `snowballstemmer` `3.2.1` (PyPI, `requirements.txt`)
 - `sphinx-copybutton` `0.5.2` (PyPI, `requirements.txt`)
 - `sphinx-lint` `1.0.2` (PyPI, `requirements.txt`)
 - `sphinx-notfound-page` `1.1.0` (PyPI, `requirements.txt`)

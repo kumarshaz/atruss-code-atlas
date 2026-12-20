@@ -1,11 +1,11 @@
 {
   "repository": "grafana/gcx",
-  "sha": "3c3563b0f2216b7157f14761d68daf8fe9a48a67",
+  "sha": "bf6c26b0ea59771917ce87c4e425eb7b89c0a559",
   "ecosystem": "Go",
   "metrics": {
-    "files_analyzed": 2265,
-    "loc": 497243,
-    "sloc": 407327,
+    "files_analyzed": 2325,
+    "loc": 517055,
+    "sloc": 424138,
     "component_count": 250,
     "avg_cyclomatic_complexity": 0.0,
     "max_cyclomatic_complexity": 0,
@@ -17,7 +17,7 @@
     "dead_code_symbols": [],
     "file_complexities": [],
     "import_edges": [],
-    "test_file_count": 1165,
+    "test_file_count": 1198,
     "framework": "Go Service",
     "fitness_passed": true,
     "fitness_violation_count": 0
@@ -1785,6 +1785,12 @@
       "line": 1
     },
     {
+      "name": "argument_errors_test",
+      "type": "module",
+      "file": "cmd/gcx/argument_errors_test.go",
+      "line": 1
+    },
+    {
       "name": "gcsettings",
       "type": "module",
       "file": "cmd/gcx/gcsettings.go",
@@ -2232,6 +2238,18 @@
       "name": "command_test",
       "type": "module",
       "file": "cmd/gcx/ext/command_test.go",
+      "line": 1
+    },
+    {
+      "name": "access_policies",
+      "type": "module",
+      "file": "cmd/gcx/fail/access_policies.go",
+      "line": 1
+    },
+    {
+      "name": "access_policies_test",
+      "type": "module",
+      "file": "cmd/gcx/fail/access_policies_test.go",
       "line": 1
     },
     {
@@ -3201,6 +3219,12 @@
       "line": 1
     },
     {
+      "name": "serve_internal_test",
+      "type": "module",
+      "file": "cmd/gcx/resources/serve_internal_test.go",
+      "line": 1
+    },
+    {
       "name": "skip_reasons_test",
       "type": "module",
       "file": "cmd/gcx/resources/skip_reasons_test.go",
@@ -3246,30 +3270,6 @@
       "name": "cloud_orgs_errors_test",
       "type": "module",
       "file": "cmd/gcx/root/cloud_orgs_errors_test.go",
-      "line": 1
-    },
-    {
-      "name": "command",
-      "type": "module",
-      "file": "cmd/gcx/root/command.go",
-      "line": 1
-    },
-    {
-      "name": "command_test",
-      "type": "module",
-      "file": "cmd/gcx/root/command_test.go",
-      "line": 1
-    },
-    {
-      "name": "commandoperations_test",
-      "type": "module",
-      "file": "cmd/gcx/root/commandoperations_test.go",
-      "line": 1
-    },
-    {
-      "name": "consistency_test",
-      "type": "module",
-      "file": "cmd/gcx/root/consistency_test.go",
       "line": 1
     }
   ],
@@ -6283,21 +6283,21 @@
   "fitness_violations": [],
   "code_to_cloud_edges": [
     {
-      "source": "31b63571-983a-4dc8-9d2b-8472bace3162",
+      "source": "714ee553-951b-486e-a24f-2c8a3aa4d13f",
       "source_type": "code_module",
       "target": "publish-gcx-wasm.yaml#precompile",
       "target_type": "ci_job",
       "relationship": "BUILT_BY"
     },
     {
-      "source": "31b63571-983a-4dc8-9d2b-8472bace3162",
+      "source": "714ee553-951b-486e-a24f-2c8a3aa4d13f",
       "source_type": "code_module",
       "target": "Dockerfile",
       "target_type": "container",
       "relationship": "PACKAGED_BY"
     },
     {
-      "source": "31b63571-983a-4dc8-9d2b-8472bace3162",
+      "source": "714ee553-951b-486e-a24f-2c8a3aa4d13f",
       "source_type": "code_module",
       "target": "docker-compose.yml",
       "target_type": "container",

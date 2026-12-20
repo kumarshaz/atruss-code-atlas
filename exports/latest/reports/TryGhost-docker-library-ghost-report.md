@@ -6,7 +6,7 @@ description: Arc42 and Pipeline report for TryGhost/docker-library-ghost
 # Repository Architecture Analysis: TryGhost/docker-library-ghost
 
 ## Metadata
-- **SHA**: `58b650535bf689a0bba78d42e5679987ac386555`
+- **SHA**: `ecef7c6dccadd1658135b7056ca0721142e14a6b`
 - **Primary Ecosystem**: Container / Helm / IaC
 
 ## Quality Metrics
@@ -32,7 +32,7 @@ description: Arc42 and Pipeline report for TryGhost/docker-library-ghost
 
 ## Context
 - **Repository**: `TryGhost/docker-library-ghost`
-- **SHA**: `58b650535bf689a0bba78d42e5679987ac386555`
+- **SHA**: `ecef7c6dccadd1658135b7056ca0721142e14a6b`
 - **Ecosystem**: Container / Helm / IaC
 - **Framework**: Container
 
@@ -85,11 +85,11 @@ flowchart LR
     classDef atlasJob fill:#171c22,stroke:#8d9199,stroke-width:1px,color:#dfe3eb
     classDef atlasTarget fill:#005227,stroke:#8bd99b,stroke-width:1.5px,color:#a7f6b6
     subgraph code_modules["Code Modules"]
+        mod_55e35993_2f71_4f24_9e26_ccb701039568["55e35993-2f71-4f24-9e26-ccb701039568"]:::atlasCategory
         mod_6_next_alpine3_24["6-next/alpine3.24"]:::atlasCategory
         mod_6_next_trixie["6-next/trixie"]:::atlasCategory
         mod_6_alpine3_24["6/alpine3.24"]:::atlasCategory
         mod_6_bookworm["6/bookworm"]:::atlasCategory
-        mod_db9fc9fb_c7af_441f_83c6_9021dafe1b75["db9fc9fb-c7af-441f-83c6-9021dafe1b75"]:::atlasCategory
     end
     subgraph build_artifacts["Build Artifacts / Containers"]
         art_6_next_alpine3_24_Dockerfile["6-next/alpine3.24/Dockerfile"]:::atlasWorkflow
@@ -98,6 +98,7 @@ flowchart LR
         art_6_bookworm_Dockerfile["6/bookworm/Dockerfile"]:::atlasWorkflow
         art_Dockerfile_template["Dockerfile.template"]:::atlasWorkflow
     end
+    mod_55e35993_2f71_4f24_9e26_ccb701039568 -->|PACKAGED_BY| art_Dockerfile_template
     mod_6_next_alpine3_24 -->|PACKAGED_BY| art_6_next_alpine3_24_Dockerfile
     mod_6_next_alpine3_24 -->|PACKAGED_BY| art_6_alpine3_24_Dockerfile
     mod_6_next_trixie -->|PACKAGED_BY| art_6_next_trixie_Dockerfile
@@ -105,9 +106,9 @@ flowchart LR
     mod_6_alpine3_24 -->|PACKAGED_BY| art_6_alpine3_24_Dockerfile
     mod_6_bookworm -->|PACKAGED_BY| art_6_bookworm_Dockerfile
     mod_6_bookworm -->|PACKAGED_BY| art_Dockerfile_template
-    mod_db9fc9fb_c7af_441f_83c6_9021dafe1b75 -->|PACKAGED_BY| art_Dockerfile_template
 ```
 
+- `55e35993-2f71-4f24-9e26-ccb701039568` (code_module) --[PACKAGED_BY]--> `Dockerfile.template` (container)
 - `6-next/alpine3.24` (code_module) --[PACKAGED_BY]--> `6-next/alpine3.24/Dockerfile` (container)
 - `6-next/alpine3.24` (code_module) --[PACKAGED_BY]--> `6/alpine3.24/Dockerfile` (container)
 - `6-next/trixie` (code_module) --[PACKAGED_BY]--> `6-next/trixie/Dockerfile` (container)
@@ -115,7 +116,6 @@ flowchart LR
 - `6/alpine3.24` (code_module) --[PACKAGED_BY]--> `6/alpine3.24/Dockerfile` (container)
 - `6/bookworm` (code_module) --[PACKAGED_BY]--> `6/bookworm/Dockerfile` (container)
 - `6/bookworm` (code_module) --[PACKAGED_BY]--> `Dockerfile.template` (container)
-- `db9fc9fb-c7af-441f-83c6-9021dafe1b75` (code_module) --[PACKAGED_BY]--> `Dockerfile.template` (container)
 
 
 ## CI/CD Pipeline Topology

@@ -6,7 +6,7 @@ description: Arc42 and Pipeline report for discourse/wp-discourse
 # Repository Architecture Analysis: discourse/wp-discourse
 
 ## Metadata
-- **SHA**: `d42ef4f216fbee05a49eea2a218393ad4e87c63f`
+- **SHA**: `c69a8bea73f6324b45fc5dd343fbc184bc52d188`
 - **Primary Ecosystem**: PHP
 
 ## Quality Metrics
@@ -16,24 +16,24 @@ description: Arc42 and Pipeline report for discourse/wp-discourse
 - **component_count**: 95
 - **dead_code_count**: 10
 - **dead_code_symbols**: 10 entry(ies)
-- **duplication_pct**: 4.71
+- **duplication_pct**: 4.63
 - **file_complexities**: 5 entry(ies)
 - **files_analyzed**: 97
 - **fitness_passed**: True
 - **fitness_violation_count**: 0
 - **framework**: PHP Composer
 - **import_edges**: 13 entry(ies)
-- **loc**: 23145
+- **loc**: 23536
 - **max_cognitive_complexity**: 10
 - **max_cyclomatic_complexity**: 9
-- **sloc**: 14043
+- **sloc**: 14310
 - **test_file_count**: 36
 
 # Architecture: discourse/wp-discourse
 
 ## Context
 - **Repository**: `discourse/wp-discourse`
-- **SHA**: `d42ef4f216fbee05a49eea2a218393ad4e87c63f`
+- **SHA**: `c69a8bea73f6324b45fc5dd343fbc184bc52d188`
 - **Ecosystem**: PHP
 - **Framework**: PHP Composer
 
@@ -175,22 +175,22 @@ Showing top 60 representative components out of 95 across 7 module group(s):
 
 ## 6-Dimension Repository Scorecard
 
-- **Overall Grade**: `D` (66.53/100)
-- **Technical Debt Score**: 33.47
-- **Estimated Remediation Effort**: 68.81h
+- **Overall Grade**: `D` (66.49/100)
+- **Technical Debt Score**: 33.51
+- **Estimated Remediation Effort**: 69.80h
 
 | Dimension | Grade | Score | Weight | Details |
 | :--- | :---: | :---: | :---: | :--- |
-| Code Quality | `C` | 72.94 | 0.20 | avg_cc=1.80, max_cc=9, duplication=4.71%, dead_code=10 |
-| Dependency Health | `A` | 99.30 | 0.15 | dependencies=2660, outdated=0, vulnerable=37, has_lockfile=True |
+| Code Quality | `C` | 73.06 | 0.20 | avg_cc=1.80, max_cc=9, duplication=4.63%, dead_code=10 |
+| Dependency Health | `A` | 98.85 | 0.15 | dependencies=2660, outdated=0, vulnerable=61, has_lockfile=True |
 | Maintainability | `A` | 95.00 | 0.15 | avg_cognitive=1.16, max_cognitive=10, fitness_violations=0, oversized_files=1 |
 | Pipeline Health | `B` | 82.00 | 0.15 | workflows=4, operational_antipatterns=5, parallel_branches=False |
-| Security | `F` | 0.00 | 0.20 | vulnerabilities=35, secrets=0, pipeline_security_findings=11 |
+| Security | `F` | 0.00 | 0.20 | vulnerabilities=36, secrets=0, pipeline_security_findings=11 |
 | Test Coverage | `C` | 70.00 | 0.15 | coverage=unavailable, ci_test_job=True, test_files_detected=True |
 
 ## Supply Chain Dependencies, Vulnerabilities & Secrets
 
-- **Dependencies Parsed**: 2660 | **Vulnerabilities**: 35 | **Secrets**: 0
+- **Dependencies Parsed**: 2660 | **Vulnerabilities**: 36 | **Secrets**: 0
 
 ### Known Vulnerabilities (OSV)
 - **[MEDIUM] `GHSA-2xp8-p559-r942`** `css-what` `6.2.2` (fixed: `none`, UNREACHABLE_DORMANT)
@@ -226,11 +226,12 @@ Showing top 60 representative components out of 95 across 7 module group(s):
 - **[MEDIUM] `GHSA-mhfv-8rc9-w38c`** `squizlabs/php_codesniffer` `` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-qxr8-q827-836c`** `glob` `14.0.4` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-qxr8-q827-836c`** `glob` `14.0.4` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-rfgr-cjwv-66j6`** `semver` `7.5.2` (fixed: `none`, REACHABLE_FROM_CI)
 - **[MEDIUM] `GHSA-w3gc-668g-rf8f`** `cross-spawn` `7.0.6` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-w3gc-668g-rf8f`** `cross-spawn` `7.0.6` (fixed: `none`, UNREACHABLE_DORMANT)
 
 ### Inventory Sample
-- `composer/installers` `1.0` (composer, `composer.json`)
+- `composer/installers` `2.4` (composer, `composer.json`)
 - `@wordpress/scripts` `37.1.0` (npm, `admin/discourse-sidebar/package-lock.json`)
 - `@wordpress/scripts` `37.1.0` (npm, `admin/discourse-sidebar/package.json`)
 - `@wordpress/scripts` `37.1.0` (npm, `blocks/comments/package-lock.json`)

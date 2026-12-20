@@ -6,34 +6,34 @@ description: Arc42 and Pipeline report for getsentry/sentry-laravel
 # Repository Architecture Analysis: getsentry/sentry-laravel
 
 ## Metadata
-- **SHA**: `468fd2a8553ce708384bb054229fd0592937e38f`
+- **SHA**: `de0256e3614bd294c05c68fb9953e1aa90723611`
 - **Primary Ecosystem**: PHP
 
 ## Quality Metrics
 - **ast_engine**: fallback
 - **avg_cognitive_complexity**: 0.0
 - **avg_cyclomatic_complexity**: 0.0
-- **component_count**: 141
+- **component_count**: 143
 - **dead_code_count**: 0
 - **dead_code_symbols**: 0 entry(ies)
 - **duplication_pct**: 0.0
 - **file_complexities**: 0 entry(ies)
-- **files_analyzed**: 141
+- **files_analyzed**: 143
 - **fitness_passed**: True
 - **fitness_violation_count**: 0
 - **framework**: Laravel
 - **import_edges**: 0 entry(ies)
-- **loc**: 19349
+- **loc**: 21002
 - **max_cognitive_complexity**: 0
 - **max_cyclomatic_complexity**: 0
-- **sloc**: 13445
-- **test_file_count**: 66
+- **sloc**: 14651
+- **test_file_count**: 67
 
 # Architecture: getsentry/sentry-laravel
 
 ## Context
 - **Repository**: `getsentry/sentry-laravel`
-- **SHA**: `468fd2a8553ce708384bb054229fd0592937e38f`
+- **SHA**: `de0256e3614bd294c05c68fb9953e1aa90723611`
 - **Ecosystem**: PHP
 - **Framework**: Laravel
 
@@ -49,11 +49,11 @@ graph TD;
   classDef atlasTarget fill:#005227,stroke:#8bd99b,stroke-width:1.5px,color:#a7f6b6
   classDef atlasAlert fill:#93000a,stroke:#ffb4ab,stroke-width:1.5px,color:#ffdad6
   classDef atlasMore fill:#252a31,stroke:#8d9199,stroke-dasharray:4 4,color:#c3c6cf
-    repo_root(["getsentry/sentry-laravel (141 components)"]):::atlasRoot
-    subgraph sg_dir_0_src["src (72)"]
+    repo_root(["getsentry/sentry-laravel (143 components)"]):::atlasRoot
+    subgraph sg_dir_0_src["src (73)"]
       direction TB
-      dir_0_src["src (72)"]:::atlasCategory
-      sub_0_0_Sentry_Laravel_Features["Sentry/Laravel/Features (35)"]:::atlasWorkflow
+      dir_0_src["src (73)"]:::atlasCategory
+      sub_0_0_Sentry_Laravel_Features["Sentry/Laravel/Features (36)"]:::atlasWorkflow
       dir_0_src --> sub_0_0_Sentry_Laravel_Features
       sub_0_1_Sentry_Laravel_Tracing["Sentry/Laravel/Tracing (10)"]:::atlasWorkflow
       dir_0_src --> sub_0_1_Sentry_Laravel_Tracing
@@ -63,10 +63,10 @@ graph TD;
       dir_0_src --> sub_0_more
     end
     repo_root --> dir_0_src
-    subgraph sg_dir_1_test["test (66)"]
+    subgraph sg_dir_1_test["test (67)"]
       direction TB
-      dir_1_test["test (66)"]:::atlasCategory
-      sub_1_0_Sentry["Sentry (59)"]:::atlasWorkflow
+      dir_1_test["test (67)"]:::atlasCategory
+      sub_1_0_Sentry["Sentry (60)"]:::atlasWorkflow
       dir_1_test --> sub_1_0_Sentry
       sub_1_1_stubs["stubs (6)"]:::atlasWorkflow
       dir_1_test --> sub_1_1_stubs
@@ -84,10 +84,10 @@ graph TD;
 
 ## Component Details
 
-Showing top 60 representative components out of 141 across 5 module group(s):
+Showing top 60 representative components out of 143 across 5 module group(s):
 
-- **Module `src`** (72 components — module: 72)
-- **Module `test`** (66 components — module: 66)
+- **Module `src`** (73 components — module: 73)
+- **Module `test`** (67 components — module: 67)
 - **Module `(root)`** (1 components — module: 1)
 - **Module `config`** (1 components — module: 1)
 - **Module `scripts`** (1 components — module: 1)
@@ -95,6 +95,8 @@ Showing top 60 representative components out of 141 across 5 module group(s):
 - **.php-cs-fixer** (`.php-cs-fixer.php`): module
 - **AboutCommandIntegration** (`src/Sentry/Laravel/Console/AboutCommandIntegration.php`): module
 - **AboutCommandIntegrationTest** (`test/Sentry/Console/AboutCommandIntegrationTest.php`): module
+- **AgentHintIntegration** (`src/Sentry/Laravel/Features/AgentHintIntegration.php`): module
+- **AgentHintTest** (`test/Sentry/AgentHintTest.php`): module
 - **AiConversationTracker** (`src/Sentry/Laravel/Features/Ai/AiConversationTracker.php`): module
 - **AiDataSanitizer** (`src/Sentry/Laravel/Features/Ai/AiDataSanitizer.php`): module
 - **AiDataSanitizerTest** (`test/Sentry/Features/Ai/AiDataSanitizerTest.php`): module
@@ -150,8 +152,6 @@ Showing top 60 representative components out of 141 across 5 module group(s):
 - **HttpClientIntegrationTest** (`test/Sentry/Features/HttpClientIntegrationTest.php`): module
 - **HttpClientOriginFixture** (`test/stubs/app/HttpClientOriginFixture.php`): module
 - **HttpRequestIntegration** (`src/Sentry/Laravel/Features/Ai/HttpRequestIntegration.php`): module
-- **Integration** (`src/Sentry/Laravel/Features/Storage/Integration.php`): module
-- **Integration** (`src/Sentry/Laravel/Integration.php`): module
 
 ## 6-Dimension Repository Scorecard
 
@@ -217,7 +217,7 @@ Showing top 60 representative components out of 141 across 5 module group(s):
 ### Inventory Sample
 - `illuminate/support` `6.0` (composer, `composer.json`)
 - `nyholm/psr7` `1.0` (composer, `composer.json`)
-- `sentry/sentry` `4.38.0` (composer, `composer.json`)
+- `sentry/sentry` `4.40.0` (composer, `composer.json`)
 - `symfony/psr-http-message-bridge` `1.0` (composer, `composer.json`)
 - `friendsofphp/php-cs-fixer` `3.11` (composer, `composer.json`)
 - `guzzlehttp/guzzle` `7.2` (composer, `composer.json`)
@@ -242,7 +242,7 @@ flowchart LR
     classDef atlasJob fill:#171c22,stroke:#8d9199,stroke-width:1px,color:#dfe3eb
     classDef atlasTarget fill:#005227,stroke:#8bd99b,stroke-width:1.5px,color:#a7f6b6
     subgraph code_modules["Code Modules"]
-        mod_0e787829_29d2_42a6_bd8e_8dfddb93d81c["0e787829-29d2-42a6-bd8e-8dfddb93d81c"]:::atlasCategory
+        mod_50321157_a6ff_4aec_8586_82cd62122425["50321157-a6ff-4aec-8586-82cd62122425"]:::atlasCategory
     end
     subgraph ci_jobs["CI/CD Jobs"]
         job_ci_yaml_phpunit["ci.yaml#phpunit"]:::atlasJob
@@ -252,20 +252,20 @@ flowchart LR
         job_pr_classifiers_yml_classify["pr-classifiers.yml#classify"]:::atlasJob
         job_publish_release_yaml_release["publish-release.yaml#release"]:::atlasJob
     end
-    mod_0e787829_29d2_42a6_bd8e_8dfddb93d81c -->|BUILT_BY| job_ci_yaml_phpunit
-    mod_0e787829_29d2_42a6_bd8e_8dfddb93d81c -->|BUILT_BY| job_ci_yaml_phpunit_legacy
-    mod_0e787829_29d2_42a6_bd8e_8dfddb93d81c -->|BUILT_BY| job_cs_yaml_php_cs_fixer
-    mod_0e787829_29d2_42a6_bd8e_8dfddb93d81c -->|BUILT_BY| job_cs_yaml_phpstan
-    mod_0e787829_29d2_42a6_bd8e_8dfddb93d81c -->|BUILT_BY| job_pr_classifiers_yml_classify
-    mod_0e787829_29d2_42a6_bd8e_8dfddb93d81c -->|DEPLOYED_BY| job_publish_release_yaml_release
+    mod_50321157_a6ff_4aec_8586_82cd62122425 -->|BUILT_BY| job_ci_yaml_phpunit
+    mod_50321157_a6ff_4aec_8586_82cd62122425 -->|BUILT_BY| job_ci_yaml_phpunit_legacy
+    mod_50321157_a6ff_4aec_8586_82cd62122425 -->|BUILT_BY| job_cs_yaml_php_cs_fixer
+    mod_50321157_a6ff_4aec_8586_82cd62122425 -->|BUILT_BY| job_cs_yaml_phpstan
+    mod_50321157_a6ff_4aec_8586_82cd62122425 -->|BUILT_BY| job_pr_classifiers_yml_classify
+    mod_50321157_a6ff_4aec_8586_82cd62122425 -->|DEPLOYED_BY| job_publish_release_yaml_release
 ```
 
-- `0e787829-29d2-42a6-bd8e-8dfddb93d81c` (code_module) --[BUILT_BY]--> `ci.yaml#phpunit` (ci_job)
-- `0e787829-29d2-42a6-bd8e-8dfddb93d81c` (code_module) --[BUILT_BY]--> `ci.yaml#phpunit-legacy` (ci_job)
-- `0e787829-29d2-42a6-bd8e-8dfddb93d81c` (code_module) --[BUILT_BY]--> `cs.yaml#php-cs-fixer` (ci_job)
-- `0e787829-29d2-42a6-bd8e-8dfddb93d81c` (code_module) --[BUILT_BY]--> `cs.yaml#phpstan` (ci_job)
-- `0e787829-29d2-42a6-bd8e-8dfddb93d81c` (code_module) --[BUILT_BY]--> `pr-classifiers.yml#classify` (ci_job)
-- `0e787829-29d2-42a6-bd8e-8dfddb93d81c` (code_module) --[DEPLOYED_BY]--> `publish-release.yaml#release` (ci_job)
+- `50321157-a6ff-4aec-8586-82cd62122425` (code_module) --[BUILT_BY]--> `ci.yaml#phpunit` (ci_job)
+- `50321157-a6ff-4aec-8586-82cd62122425` (code_module) --[BUILT_BY]--> `ci.yaml#phpunit-legacy` (ci_job)
+- `50321157-a6ff-4aec-8586-82cd62122425` (code_module) --[BUILT_BY]--> `cs.yaml#php-cs-fixer` (ci_job)
+- `50321157-a6ff-4aec-8586-82cd62122425` (code_module) --[BUILT_BY]--> `cs.yaml#phpstan` (ci_job)
+- `50321157-a6ff-4aec-8586-82cd62122425` (code_module) --[BUILT_BY]--> `pr-classifiers.yml#classify` (ci_job)
+- `50321157-a6ff-4aec-8586-82cd62122425` (code_module) --[DEPLOYED_BY]--> `publish-release.yaml#release` (ci_job)
 
 
 ## CI/CD Pipeline Topology

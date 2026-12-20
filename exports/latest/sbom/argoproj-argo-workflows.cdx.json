@@ -2,7 +2,7 @@
   "$schema": "http://cyclonedx.org/schema/bom-1.6.schema.json",
   "bomFormat": "CycloneDX",
   "specVersion": "1.6",
-  "serialNumber": "urn:uuid:da365c75-266d-4e3b-91f7-328b62d43ec0",
+  "serialNumber": "urn:uuid:be950e7a-b644-4e30-a37c-e2ff30ebc00c",
   "version": 1,
   "metadata": {
     "tools": {
@@ -16,12 +16,34 @@
     },
     "component": {
       "type": "application",
-      "bom-ref": "pkg:github/argoproj/argo-workflows@84d494489c5124e3a72f721d9cbffad908525169",
+      "bom-ref": "pkg:github/argoproj/argo-workflows@4ee94f32f0279ce125c8731d982f2d46c886bb1b",
       "name": "argoproj/argo-workflows",
-      "version": "84d494489c5124e3a72f721d9cbffad908525169"
+      "version": "4ee94f32f0279ce125c8731d982f2d46c886bb1b"
     }
   },
   "components": [
+    {
+      "type": "library",
+      "bom-ref": "pkg:golang/cel.dev/cel-go@0.33.4",
+      "name": "cel.dev/cel-go",
+      "version": "0.33.4",
+      "purl": "pkg:golang/cel.dev/cel-go@0.33.4",
+      "scope": "optional",
+      "properties": [
+        {
+          "name": "atruss:ecosystem",
+          "value": "golang"
+        },
+        {
+          "name": "atruss:is_direct",
+          "value": "false"
+        },
+        {
+          "name": "atruss:manifest_files",
+          "value": "go.mod"
+        }
+      ]
+    },
     {
       "type": "library",
       "bom-ref": "pkg:golang/cel.dev/expr@0.25.3",
@@ -68,10 +90,10 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:golang/cloud.google.com/go/auth@0.24.4",
+      "bom-ref": "pkg:golang/cloud.google.com/go/auth@0.24.7",
       "name": "cloud.google.com/go/auth",
-      "version": "0.24.4",
-      "purl": "pkg:golang/cloud.google.com/go/auth@0.24.4",
+      "version": "0.24.7",
+      "purl": "pkg:golang/cloud.google.com/go/auth@0.24.7",
       "scope": "optional",
       "properties": [
         {
@@ -156,10 +178,10 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:golang/cloud.google.com/go/storage@1.71.1",
+      "bom-ref": "pkg:golang/cloud.google.com/go/storage@1.72.0",
       "name": "cloud.google.com/go/storage",
-      "version": "1.71.1",
-      "purl": "pkg:golang/cloud.google.com/go/storage@1.71.1",
+      "version": "1.72.0",
+      "purl": "pkg:golang/cloud.google.com/go/storage@1.72.0",
       "scope": "required",
       "properties": [
         {
@@ -772,10 +794,10 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:golang/github.com/aliyun/credentials-go@1.4.14",
+      "bom-ref": "pkg:golang/github.com/aliyun/credentials-go@1.4.15",
       "name": "github.com/aliyun/credentials-go",
-      "version": "1.4.14",
-      "purl": "pkg:golang/github.com/aliyun/credentials-go@1.4.14",
+      "version": "1.4.15",
+      "purl": "pkg:golang/github.com/aliyun/credentials-go@1.4.15",
       "scope": "required",
       "properties": [
         {
@@ -860,10 +882,10 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:golang/github.com/argoproj/argo-events@1.9.13",
+      "bom-ref": "pkg:golang/github.com/argoproj/argo-events@1.9.14",
       "name": "github.com/argoproj/argo-events",
-      "version": "1.9.13",
-      "purl": "pkg:golang/github.com/argoproj/argo-events@1.9.13",
+      "version": "1.9.14",
+      "purl": "pkg:golang/github.com/argoproj/argo-events@1.9.14",
       "scope": "required",
       "properties": [
         {
@@ -882,10 +904,10 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:golang/github.com/argoproj/argo-workflows/v4@4.1.7",
+      "bom-ref": "pkg:golang/github.com/argoproj/argo-workflows/v4@4.1.8",
       "name": "github.com/argoproj/argo-workflows/v4",
-      "version": "4.1.7",
-      "purl": "pkg:golang/github.com/argoproj/argo-workflows/v4@4.1.7",
+      "version": "4.1.8",
+      "purl": "pkg:golang/github.com/argoproj/argo-workflows/v4@4.1.8",
       "scope": "required",
       "properties": [
         {
@@ -970,32 +992,10 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:golang/github.com/aws/aws-sdk-go-v2/config@1.33.29",
+      "bom-ref": "pkg:golang/github.com/aws/aws-sdk-go-v2/config@1.34.2",
       "name": "github.com/aws/aws-sdk-go-v2/config",
-      "version": "1.33.29",
-      "purl": "pkg:golang/github.com/aws/aws-sdk-go-v2/config@1.33.29",
-      "scope": "optional",
-      "properties": [
-        {
-          "name": "atruss:ecosystem",
-          "value": "golang"
-        },
-        {
-          "name": "atruss:is_direct",
-          "value": "false"
-        },
-        {
-          "name": "atruss:manifest_files",
-          "value": "sdks/go/grpc-client/go.mod"
-        }
-      ]
-    },
-    {
-      "type": "library",
-      "bom-ref": "pkg:golang/github.com/aws/aws-sdk-go-v2/config@1.33.30",
-      "name": "github.com/aws/aws-sdk-go-v2/config",
-      "version": "1.33.30",
-      "purl": "pkg:golang/github.com/aws/aws-sdk-go-v2/config@1.33.30",
+      "version": "1.34.2",
+      "purl": "pkg:golang/github.com/aws/aws-sdk-go-v2/config@1.34.2",
       "scope": "required",
       "properties": [
         {
@@ -1008,38 +1008,16 @@
         },
         {
           "name": "atruss:manifest_files",
-          "value": "go.mod"
+          "value": "go.mod,sdks/go/grpc-client/go.mod"
         }
       ]
     },
     {
       "type": "library",
-      "bom-ref": "pkg:golang/github.com/aws/aws-sdk-go-v2/credentials@1.21.10",
+      "bom-ref": "pkg:golang/github.com/aws/aws-sdk-go-v2/credentials@1.22.2",
       "name": "github.com/aws/aws-sdk-go-v2/credentials",
-      "version": "1.21.10",
-      "purl": "pkg:golang/github.com/aws/aws-sdk-go-v2/credentials@1.21.10",
-      "scope": "optional",
-      "properties": [
-        {
-          "name": "atruss:ecosystem",
-          "value": "golang"
-        },
-        {
-          "name": "atruss:is_direct",
-          "value": "false"
-        },
-        {
-          "name": "atruss:manifest_files",
-          "value": "sdks/go/grpc-client/go.mod"
-        }
-      ]
-    },
-    {
-      "type": "library",
-      "bom-ref": "pkg:golang/github.com/aws/aws-sdk-go-v2/credentials@1.21.11",
-      "name": "github.com/aws/aws-sdk-go-v2/credentials",
-      "version": "1.21.11",
-      "purl": "pkg:golang/github.com/aws/aws-sdk-go-v2/credentials@1.21.11",
+      "version": "1.22.2",
+      "purl": "pkg:golang/github.com/aws/aws-sdk-go-v2/credentials@1.22.2",
       "scope": "required",
       "properties": [
         {
@@ -1052,16 +1030,16 @@
         },
         {
           "name": "atruss:manifest_files",
-          "value": "go.mod"
+          "value": "go.mod,sdks/go/grpc-client/go.mod"
         }
       ]
     },
     {
       "type": "library",
-      "bom-ref": "pkg:golang/github.com/aws/aws-sdk-go-v2/feature/ec2/imds@1.20.13",
+      "bom-ref": "pkg:golang/github.com/aws/aws-sdk-go-v2/feature/ec2/imds@1.20.16",
       "name": "github.com/aws/aws-sdk-go-v2/feature/ec2/imds",
-      "version": "1.20.13",
-      "purl": "pkg:golang/github.com/aws/aws-sdk-go-v2/feature/ec2/imds@1.20.13",
+      "version": "1.20.16",
+      "purl": "pkg:golang/github.com/aws/aws-sdk-go-v2/feature/ec2/imds@1.20.16",
       "scope": "optional",
       "properties": [
         {
@@ -1080,10 +1058,10 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:golang/github.com/aws/aws-sdk-go-v2/feature/rds/auth@1.7.16",
+      "bom-ref": "pkg:golang/github.com/aws/aws-sdk-go-v2/feature/rds/auth@1.7.19",
       "name": "github.com/aws/aws-sdk-go-v2/feature/rds/auth",
-      "version": "1.7.16",
-      "purl": "pkg:golang/github.com/aws/aws-sdk-go-v2/feature/rds/auth@1.7.16",
+      "version": "1.7.19",
+      "purl": "pkg:golang/github.com/aws/aws-sdk-go-v2/feature/rds/auth@1.7.19",
       "scope": "required",
       "properties": [
         {
@@ -1102,10 +1080,10 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:golang/github.com/aws/aws-sdk-go-v2/internal/configsources@1.5.16",
+      "bom-ref": "pkg:golang/github.com/aws/aws-sdk-go-v2/internal/configsources@1.5.19",
       "name": "github.com/aws/aws-sdk-go-v2/internal/configsources",
-      "version": "1.5.16",
-      "purl": "pkg:golang/github.com/aws/aws-sdk-go-v2/internal/configsources@1.5.16",
+      "version": "1.5.19",
+      "purl": "pkg:golang/github.com/aws/aws-sdk-go-v2/internal/configsources@1.5.19",
       "scope": "optional",
       "properties": [
         {
@@ -1124,10 +1102,10 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:golang/github.com/aws/aws-sdk-go-v2/internal/endpoints/v2@2.8.16",
+      "bom-ref": "pkg:golang/github.com/aws/aws-sdk-go-v2/internal/endpoints/v2@2.8.19",
       "name": "github.com/aws/aws-sdk-go-v2/internal/endpoints/v2",
-      "version": "2.8.16",
-      "purl": "pkg:golang/github.com/aws/aws-sdk-go-v2/internal/endpoints/v2@2.8.16",
+      "version": "2.8.19",
+      "purl": "pkg:golang/github.com/aws/aws-sdk-go-v2/internal/endpoints/v2@2.8.19",
       "scope": "optional",
       "properties": [
         {
@@ -1146,10 +1124,10 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:golang/github.com/aws/aws-sdk-go-v2/internal/v4a@1.5.16",
+      "bom-ref": "pkg:golang/github.com/aws/aws-sdk-go-v2/internal/v4a@1.5.19",
       "name": "github.com/aws/aws-sdk-go-v2/internal/v4a",
-      "version": "1.5.16",
-      "purl": "pkg:golang/github.com/aws/aws-sdk-go-v2/internal/v4a@1.5.16",
+      "version": "1.5.19",
+      "purl": "pkg:golang/github.com/aws/aws-sdk-go-v2/internal/v4a@1.5.19",
       "scope": "optional",
       "properties": [
         {
@@ -1190,10 +1168,10 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:golang/github.com/aws/aws-sdk-go-v2/service/ecr@1.55.3",
+      "bom-ref": "pkg:golang/github.com/aws/aws-sdk-go-v2/service/ecr@1.67.6",
       "name": "github.com/aws/aws-sdk-go-v2/service/ecr",
-      "version": "1.55.3",
-      "purl": "pkg:golang/github.com/aws/aws-sdk-go-v2/service/ecr@1.55.3",
+      "version": "1.67.6",
+      "purl": "pkg:golang/github.com/aws/aws-sdk-go-v2/service/ecr@1.67.6",
       "scope": "optional",
       "properties": [
         {
@@ -1212,10 +1190,10 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:golang/github.com/aws/aws-sdk-go-v2/service/ecrpublic@1.38.10",
+      "bom-ref": "pkg:golang/github.com/aws/aws-sdk-go-v2/service/ecrpublic@1.47.12",
       "name": "github.com/aws/aws-sdk-go-v2/service/ecrpublic",
-      "version": "1.38.10",
-      "purl": "pkg:golang/github.com/aws/aws-sdk-go-v2/service/ecrpublic@1.38.10",
+      "version": "1.47.12",
+      "purl": "pkg:golang/github.com/aws/aws-sdk-go-v2/service/ecrpublic@1.47.12",
       "scope": "optional",
       "properties": [
         {
@@ -1234,10 +1212,10 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:golang/github.com/aws/aws-sdk-go-v2/service/internal/accept-encoding@1.13.28",
+      "bom-ref": "pkg:golang/github.com/aws/aws-sdk-go-v2/service/internal/accept-encoding@1.13.31",
       "name": "github.com/aws/aws-sdk-go-v2/service/internal/accept-encoding",
-      "version": "1.13.28",
-      "purl": "pkg:golang/github.com/aws/aws-sdk-go-v2/service/internal/accept-encoding@1.13.28",
+      "version": "1.13.31",
+      "purl": "pkg:golang/github.com/aws/aws-sdk-go-v2/service/internal/accept-encoding@1.13.31",
       "scope": "optional",
       "properties": [
         {
@@ -1300,10 +1278,10 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:golang/github.com/aws/aws-sdk-go-v2/service/internal/presigned-url@1.14.16",
+      "bom-ref": "pkg:golang/github.com/aws/aws-sdk-go-v2/service/internal/presigned-url@1.14.19",
       "name": "github.com/aws/aws-sdk-go-v2/service/internal/presigned-url",
-      "version": "1.14.16",
-      "purl": "pkg:golang/github.com/aws/aws-sdk-go-v2/service/internal/presigned-url@1.14.16",
+      "version": "1.14.19",
+      "purl": "pkg:golang/github.com/aws/aws-sdk-go-v2/service/internal/presigned-url@1.14.19",
       "scope": "optional",
       "properties": [
         {
@@ -1366,10 +1344,10 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:golang/github.com/aws/aws-sdk-go-v2/service/signin@1.15.0",
+      "bom-ref": "pkg:golang/github.com/aws/aws-sdk-go-v2/service/signin@1.16.2",
       "name": "github.com/aws/aws-sdk-go-v2/service/signin",
-      "version": "1.15.0",
-      "purl": "pkg:golang/github.com/aws/aws-sdk-go-v2/service/signin@1.15.0",
+      "version": "1.16.2",
+      "purl": "pkg:golang/github.com/aws/aws-sdk-go-v2/service/signin@1.16.2",
       "scope": "optional",
       "properties": [
         {
@@ -1432,10 +1410,10 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:golang/github.com/aws/aws-sdk-go-v2/service/sso@1.40.0",
+      "bom-ref": "pkg:golang/github.com/aws/aws-sdk-go-v2/service/sso@1.41.2",
       "name": "github.com/aws/aws-sdk-go-v2/service/sso",
-      "version": "1.40.0",
-      "purl": "pkg:golang/github.com/aws/aws-sdk-go-v2/service/sso@1.40.0",
+      "version": "1.41.2",
+      "purl": "pkg:golang/github.com/aws/aws-sdk-go-v2/service/sso@1.41.2",
       "scope": "optional",
       "properties": [
         {
@@ -1454,10 +1432,10 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:golang/github.com/aws/aws-sdk-go-v2/service/ssooidc@1.45.0",
+      "bom-ref": "pkg:golang/github.com/aws/aws-sdk-go-v2/service/ssooidc@1.46.2",
       "name": "github.com/aws/aws-sdk-go-v2/service/ssooidc",
-      "version": "1.45.0",
-      "purl": "pkg:golang/github.com/aws/aws-sdk-go-v2/service/ssooidc@1.45.0",
+      "version": "1.46.2",
+      "purl": "pkg:golang/github.com/aws/aws-sdk-go-v2/service/ssooidc@1.46.2",
       "scope": "optional",
       "properties": [
         {
@@ -1476,32 +1454,10 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:golang/github.com/aws/aws-sdk-go-v2/service/sts@1.56.0",
+      "bom-ref": "pkg:golang/github.com/aws/aws-sdk-go-v2/service/sts@1.57.2",
       "name": "github.com/aws/aws-sdk-go-v2/service/sts",
-      "version": "1.56.0",
-      "purl": "pkg:golang/github.com/aws/aws-sdk-go-v2/service/sts@1.56.0",
-      "scope": "optional",
-      "properties": [
-        {
-          "name": "atruss:ecosystem",
-          "value": "golang"
-        },
-        {
-          "name": "atruss:is_direct",
-          "value": "false"
-        },
-        {
-          "name": "atruss:manifest_files",
-          "value": "sdks/go/grpc-client/go.mod"
-        }
-      ]
-    },
-    {
-      "type": "library",
-      "bom-ref": "pkg:golang/github.com/aws/aws-sdk-go-v2/service/sts@1.56.1",
-      "name": "github.com/aws/aws-sdk-go-v2/service/sts",
-      "version": "1.56.1",
-      "purl": "pkg:golang/github.com/aws/aws-sdk-go-v2/service/sts@1.56.1",
+      "version": "1.57.2",
+      "purl": "pkg:golang/github.com/aws/aws-sdk-go-v2/service/sts@1.57.2",
       "scope": "required",
       "properties": [
         {
@@ -1514,16 +1470,16 @@
         },
         {
           "name": "atruss:manifest_files",
-          "value": "go.mod"
+          "value": "go.mod,sdks/go/grpc-client/go.mod"
         }
       ]
     },
     {
       "type": "library",
-      "bom-ref": "pkg:golang/github.com/aws/aws-sdk-go-v2@1.49.1",
+      "bom-ref": "pkg:golang/github.com/aws/aws-sdk-go-v2@1.51.1",
       "name": "github.com/aws/aws-sdk-go-v2",
-      "version": "1.49.1",
-      "purl": "pkg:golang/github.com/aws/aws-sdk-go-v2@1.49.1",
+      "version": "1.51.1",
+      "purl": "pkg:golang/github.com/aws/aws-sdk-go-v2@1.51.1",
       "scope": "optional",
       "properties": [
         {
@@ -1542,10 +1498,10 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:golang/github.com/aws/smithy-go@1.29.0",
+      "bom-ref": "pkg:golang/github.com/aws/smithy-go@1.31.2",
       "name": "github.com/aws/smithy-go",
-      "version": "1.29.0",
-      "purl": "pkg:golang/github.com/aws/smithy-go@1.29.0",
+      "version": "1.31.2",
+      "purl": "pkg:golang/github.com/aws/smithy-go@1.31.2",
       "scope": "optional",
       "properties": [
         {
@@ -1564,10 +1520,10 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:golang/github.com/awslabs/amazon-ecr-credential-helper/ecr-login@0.12.0",
+      "bom-ref": "pkg:golang/github.com/awslabs/amazon-ecr-credential-helper/ecr-login@0.13.0",
       "name": "github.com/awslabs/amazon-ecr-credential-helper/ecr-login",
-      "version": "0.12.0",
-      "purl": "pkg:golang/github.com/awslabs/amazon-ecr-credential-helper/ecr-login@0.12.0",
+      "version": "0.13.0",
+      "purl": "pkg:golang/github.com/awslabs/amazon-ecr-credential-helper/ecr-login@0.13.0",
       "scope": "optional",
       "properties": [
         {
@@ -1828,28 +1784,6 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:golang/github.com/colinmarc/hdfs/v2@2.11.0",
-      "name": "github.com/colinmarc/hdfs/v2",
-      "version": "2.11.0",
-      "purl": "pkg:golang/github.com/colinmarc/hdfs/v2@2.11.0",
-      "scope": "optional",
-      "properties": [
-        {
-          "name": "atruss:ecosystem",
-          "value": "golang"
-        },
-        {
-          "name": "atruss:is_direct",
-          "value": "false"
-        },
-        {
-          "name": "atruss:manifest_files",
-          "value": "sdks/go/grpc-client/go.mod"
-        }
-      ]
-    },
-    {
-      "type": "library",
       "bom-ref": "pkg:golang/github.com/colinmarc/hdfs/v2@2.12.0",
       "name": "github.com/colinmarc/hdfs/v2",
       "version": "2.12.0",
@@ -1866,7 +1800,7 @@
         },
         {
           "name": "atruss:manifest_files",
-          "value": "go.mod"
+          "value": "go.mod,sdks/go/grpc-client/go.mod"
         }
       ]
     },
@@ -2114,10 +2048,10 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:golang/github.com/docker/cli@29.7.2+incompatible",
+      "bom-ref": "pkg:golang/github.com/docker/cli@29.10.2+incompatible",
       "name": "github.com/docker/cli",
-      "version": "29.7.2+incompatible",
-      "purl": "pkg:golang/github.com/docker/cli@29.7.2+incompatible",
+      "version": "29.10.2+incompatible",
+      "purl": "pkg:golang/github.com/docker/cli@29.10.2+incompatible",
       "scope": "optional",
       "properties": [
         {
@@ -2136,10 +2070,10 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:golang/github.com/docker/docker-credential-helpers@0.9.5",
+      "bom-ref": "pkg:golang/github.com/docker/docker-credential-helpers@0.9.13",
       "name": "github.com/docker/docker-credential-helpers",
-      "version": "0.9.5",
-      "purl": "pkg:golang/github.com/docker/docker-credential-helpers@0.9.5",
+      "version": "0.9.13",
+      "purl": "pkg:golang/github.com/docker/docker-credential-helpers@0.9.13",
       "scope": "optional",
       "properties": [
         {
@@ -2268,28 +2202,6 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:golang/github.com/emicklei/go-restful/v3@3.13.0",
-      "name": "github.com/emicklei/go-restful/v3",
-      "version": "3.13.0",
-      "purl": "pkg:golang/github.com/emicklei/go-restful/v3@3.13.0",
-      "scope": "optional",
-      "properties": [
-        {
-          "name": "atruss:ecosystem",
-          "value": "golang"
-        },
-        {
-          "name": "atruss:is_direct",
-          "value": "false"
-        },
-        {
-          "name": "atruss:manifest_files",
-          "value": "go.mod,sdks/go/alternate_auth/go.mod,sdks/go/basic-workflow/go.mod,sdks/go/grpc-client/go.mod,sdks/go/watch-workflow/go.mod,sdks/go/workflow-template/go.mod"
-        }
-      ]
-    },
-    {
-      "type": "library",
       "bom-ref": "pkg:golang/github.com/emirpasic/gods@1.18.1",
       "name": "github.com/emirpasic/gods",
       "version": "1.18.1",
@@ -2312,10 +2224,10 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:golang/github.com/envoyproxy/go-control-plane/envoy@1.39.1-0.20260819172001-e6e3fd93e4be",
+      "bom-ref": "pkg:golang/github.com/envoyproxy/go-control-plane/envoy@1.40.1-0.20261014170222-9c4befd3c419",
       "name": "github.com/envoyproxy/go-control-plane/envoy",
-      "version": "1.39.1-0.20260819172001-e6e3fd93e4be",
-      "purl": "pkg:golang/github.com/envoyproxy/go-control-plane/envoy@1.39.1-0.20260819172001-e6e3fd93e4be",
+      "version": "1.40.1-0.20261014170222-9c4befd3c419",
+      "purl": "pkg:golang/github.com/envoyproxy/go-control-plane/envoy@1.40.1-0.20261014170222-9c4befd3c419",
       "scope": "optional",
       "properties": [
         {
@@ -2422,28 +2334,6 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:golang/github.com/expr-lang/expr@1.18.1",
-      "name": "github.com/expr-lang/expr",
-      "version": "1.18.1",
-      "purl": "pkg:golang/github.com/expr-lang/expr@1.18.1",
-      "scope": "optional",
-      "properties": [
-        {
-          "name": "atruss:ecosystem",
-          "value": "golang"
-        },
-        {
-          "name": "atruss:is_direct",
-          "value": "false"
-        },
-        {
-          "name": "atruss:manifest_files",
-          "value": "sdks/go/grpc-client/go.mod"
-        }
-      ]
-    },
-    {
-      "type": "library",
       "bom-ref": "pkg:golang/github.com/expr-lang/expr@1.18.2",
       "name": "github.com/expr-lang/expr",
       "version": "1.18.2",
@@ -2460,7 +2350,7 @@
         },
         {
           "name": "atruss:manifest_files",
-          "value": "go.mod"
+          "value": "go.mod,sdks/go/grpc-client/go.mod"
         }
       ]
     },
@@ -2576,10 +2466,10 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:golang/github.com/fxamacker/cbor/v2@2.9.1",
+      "bom-ref": "pkg:golang/github.com/fxamacker/cbor/v2@2.9.4",
       "name": "github.com/fxamacker/cbor/v2",
-      "version": "2.9.1",
-      "purl": "pkg:golang/github.com/fxamacker/cbor/v2@2.9.1",
+      "version": "2.9.4",
+      "purl": "pkg:golang/github.com/fxamacker/cbor/v2@2.9.4",
       "scope": "optional",
       "properties": [
         {
@@ -2598,10 +2488,10 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:golang/github.com/gaganhr94/docker-credential-acr@1.0.2",
+      "bom-ref": "pkg:golang/github.com/gaganhr94/docker-credential-acr@1.0.3",
       "name": "github.com/gaganhr94/docker-credential-acr",
-      "version": "1.0.2",
-      "purl": "pkg:golang/github.com/gaganhr94/docker-credential-acr@1.0.2",
+      "version": "1.0.3",
+      "purl": "pkg:golang/github.com/gaganhr94/docker-credential-acr@1.0.3",
       "scope": "optional",
       "properties": [
         {
@@ -2708,10 +2598,10 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:golang/github.com/go-git/go-git/v5@5.19.4",
+      "bom-ref": "pkg:golang/github.com/go-git/go-git/v5@5.19.5",
       "name": "github.com/go-git/go-git/v5",
-      "version": "5.19.4",
-      "purl": "pkg:golang/github.com/go-git/go-git/v5@5.19.4",
+      "version": "5.19.5",
+      "purl": "pkg:golang/github.com/go-git/go-git/v5@5.19.5",
       "scope": "required",
       "properties": [
         {
@@ -2818,10 +2708,10 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:golang/github.com/go-openapi/jsonpointer@1.0.3",
+      "bom-ref": "pkg:golang/github.com/go-openapi/jsonpointer@1.0.4",
       "name": "github.com/go-openapi/jsonpointer",
-      "version": "1.0.3",
-      "purl": "pkg:golang/github.com/go-openapi/jsonpointer@1.0.3",
+      "version": "1.0.4",
+      "purl": "pkg:golang/github.com/go-openapi/jsonpointer@1.0.4",
       "scope": "optional",
       "properties": [
         {
@@ -2840,10 +2730,10 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:golang/github.com/go-openapi/jsonreference@1.0.3",
+      "bom-ref": "pkg:golang/github.com/go-openapi/jsonreference@1.0.4",
       "name": "github.com/go-openapi/jsonreference",
-      "version": "1.0.3",
-      "purl": "pkg:golang/github.com/go-openapi/jsonreference@1.0.3",
+      "version": "1.0.4",
+      "purl": "pkg:golang/github.com/go-openapi/jsonreference@1.0.4",
       "scope": "required",
       "properties": [
         {
@@ -2862,54 +2752,10 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:golang/github.com/go-openapi/swag/cmdutils@0.29.2",
-      "name": "github.com/go-openapi/swag/cmdutils",
-      "version": "0.29.2",
-      "purl": "pkg:golang/github.com/go-openapi/swag/cmdutils@0.29.2",
-      "scope": "optional",
-      "properties": [
-        {
-          "name": "atruss:ecosystem",
-          "value": "golang"
-        },
-        {
-          "name": "atruss:is_direct",
-          "value": "false"
-        },
-        {
-          "name": "atruss:manifest_files",
-          "value": "go.mod,sdks/go/alternate_auth/go.mod,sdks/go/basic-workflow/go.mod,sdks/go/grpc-client/go.mod,sdks/go/watch-workflow/go.mod,sdks/go/workflow-template/go.mod"
-        }
-      ]
-    },
-    {
-      "type": "library",
       "bom-ref": "pkg:golang/github.com/go-openapi/swag/conv@0.29.2",
       "name": "github.com/go-openapi/swag/conv",
       "version": "0.29.2",
       "purl": "pkg:golang/github.com/go-openapi/swag/conv@0.29.2",
-      "scope": "optional",
-      "properties": [
-        {
-          "name": "atruss:ecosystem",
-          "value": "golang"
-        },
-        {
-          "name": "atruss:is_direct",
-          "value": "false"
-        },
-        {
-          "name": "atruss:manifest_files",
-          "value": "go.mod,sdks/go/alternate_auth/go.mod,sdks/go/basic-workflow/go.mod,sdks/go/grpc-client/go.mod,sdks/go/watch-workflow/go.mod,sdks/go/workflow-template/go.mod"
-        }
-      ]
-    },
-    {
-      "type": "library",
-      "bom-ref": "pkg:golang/github.com/go-openapi/swag/fileutils@0.29.2",
-      "name": "github.com/go-openapi/swag/fileutils",
-      "version": "0.29.2",
-      "purl": "pkg:golang/github.com/go-openapi/swag/fileutils@0.29.2",
       "scope": "optional",
       "properties": [
         {
@@ -2950,72 +2796,6 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:golang/github.com/go-openapi/swag/loading@0.29.2",
-      "name": "github.com/go-openapi/swag/loading",
-      "version": "0.29.2",
-      "purl": "pkg:golang/github.com/go-openapi/swag/loading@0.29.2",
-      "scope": "optional",
-      "properties": [
-        {
-          "name": "atruss:ecosystem",
-          "value": "golang"
-        },
-        {
-          "name": "atruss:is_direct",
-          "value": "false"
-        },
-        {
-          "name": "atruss:manifest_files",
-          "value": "go.mod,sdks/go/alternate_auth/go.mod,sdks/go/basic-workflow/go.mod,sdks/go/grpc-client/go.mod,sdks/go/watch-workflow/go.mod,sdks/go/workflow-template/go.mod"
-        }
-      ]
-    },
-    {
-      "type": "library",
-      "bom-ref": "pkg:golang/github.com/go-openapi/swag/mangling@0.29.2",
-      "name": "github.com/go-openapi/swag/mangling",
-      "version": "0.29.2",
-      "purl": "pkg:golang/github.com/go-openapi/swag/mangling@0.29.2",
-      "scope": "optional",
-      "properties": [
-        {
-          "name": "atruss:ecosystem",
-          "value": "golang"
-        },
-        {
-          "name": "atruss:is_direct",
-          "value": "false"
-        },
-        {
-          "name": "atruss:manifest_files",
-          "value": "go.mod,sdks/go/alternate_auth/go.mod,sdks/go/basic-workflow/go.mod,sdks/go/grpc-client/go.mod,sdks/go/watch-workflow/go.mod,sdks/go/workflow-template/go.mod"
-        }
-      ]
-    },
-    {
-      "type": "library",
-      "bom-ref": "pkg:golang/github.com/go-openapi/swag/netutils@0.29.2",
-      "name": "github.com/go-openapi/swag/netutils",
-      "version": "0.29.2",
-      "purl": "pkg:golang/github.com/go-openapi/swag/netutils@0.29.2",
-      "scope": "optional",
-      "properties": [
-        {
-          "name": "atruss:ecosystem",
-          "value": "golang"
-        },
-        {
-          "name": "atruss:is_direct",
-          "value": "false"
-        },
-        {
-          "name": "atruss:manifest_files",
-          "value": "go.mod,sdks/go/alternate_auth/go.mod,sdks/go/basic-workflow/go.mod,sdks/go/grpc-client/go.mod,sdks/go/watch-workflow/go.mod,sdks/go/workflow-template/go.mod"
-        }
-      ]
-    },
-    {
-      "type": "library",
       "bom-ref": "pkg:golang/github.com/go-openapi/swag/pools@0.29.2",
       "name": "github.com/go-openapi/swag/pools",
       "version": "0.29.2",
@@ -3038,76 +2818,10 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:golang/github.com/go-openapi/swag/stringutils@0.29.2",
-      "name": "github.com/go-openapi/swag/stringutils",
-      "version": "0.29.2",
-      "purl": "pkg:golang/github.com/go-openapi/swag/stringutils@0.29.2",
-      "scope": "optional",
-      "properties": [
-        {
-          "name": "atruss:ecosystem",
-          "value": "golang"
-        },
-        {
-          "name": "atruss:is_direct",
-          "value": "false"
-        },
-        {
-          "name": "atruss:manifest_files",
-          "value": "go.mod,sdks/go/alternate_auth/go.mod,sdks/go/basic-workflow/go.mod,sdks/go/grpc-client/go.mod,sdks/go/watch-workflow/go.mod,sdks/go/workflow-template/go.mod"
-        }
-      ]
-    },
-    {
-      "type": "library",
       "bom-ref": "pkg:golang/github.com/go-openapi/swag/typeutils@0.29.2",
       "name": "github.com/go-openapi/swag/typeutils",
       "version": "0.29.2",
       "purl": "pkg:golang/github.com/go-openapi/swag/typeutils@0.29.2",
-      "scope": "optional",
-      "properties": [
-        {
-          "name": "atruss:ecosystem",
-          "value": "golang"
-        },
-        {
-          "name": "atruss:is_direct",
-          "value": "false"
-        },
-        {
-          "name": "atruss:manifest_files",
-          "value": "go.mod,sdks/go/alternate_auth/go.mod,sdks/go/basic-workflow/go.mod,sdks/go/grpc-client/go.mod,sdks/go/watch-workflow/go.mod,sdks/go/workflow-template/go.mod"
-        }
-      ]
-    },
-    {
-      "type": "library",
-      "bom-ref": "pkg:golang/github.com/go-openapi/swag/yamlutils@0.29.2",
-      "name": "github.com/go-openapi/swag/yamlutils",
-      "version": "0.29.2",
-      "purl": "pkg:golang/github.com/go-openapi/swag/yamlutils@0.29.2",
-      "scope": "optional",
-      "properties": [
-        {
-          "name": "atruss:ecosystem",
-          "value": "golang"
-        },
-        {
-          "name": "atruss:is_direct",
-          "value": "false"
-        },
-        {
-          "name": "atruss:manifest_files",
-          "value": "go.mod,sdks/go/alternate_auth/go.mod,sdks/go/basic-workflow/go.mod,sdks/go/grpc-client/go.mod,sdks/go/watch-workflow/go.mod,sdks/go/workflow-template/go.mod"
-        }
-      ]
-    },
-    {
-      "type": "library",
-      "bom-ref": "pkg:golang/github.com/go-openapi/swag@0.29.2",
-      "name": "github.com/go-openapi/swag",
-      "version": "0.29.2",
-      "purl": "pkg:golang/github.com/go-openapi/swag@0.29.2",
       "scope": "optional",
       "properties": [
         {
@@ -3324,28 +3038,6 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:golang/github.com/google/cel-go@0.30.0",
-      "name": "github.com/google/cel-go",
-      "version": "0.30.0",
-      "purl": "pkg:golang/github.com/google/cel-go@0.30.0",
-      "scope": "optional",
-      "properties": [
-        {
-          "name": "atruss:ecosystem",
-          "value": "golang"
-        },
-        {
-          "name": "atruss:is_direct",
-          "value": "false"
-        },
-        {
-          "name": "atruss:manifest_files",
-          "value": "go.mod"
-        }
-      ]
-    },
-    {
-      "type": "library",
       "bom-ref": "pkg:golang/github.com/google/flatbuffers@25.12.19+incompatible",
       "name": "github.com/google/flatbuffers",
       "version": "25.12.19+incompatible",
@@ -3368,10 +3060,10 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:golang/github.com/google/gnostic-models@0.7.0",
+      "bom-ref": "pkg:golang/github.com/google/gnostic-models@0.7.1",
       "name": "github.com/google/gnostic-models",
-      "version": "0.7.0",
-      "purl": "pkg:golang/github.com/google/gnostic-models@0.7.0",
+      "version": "0.7.1",
+      "purl": "pkg:golang/github.com/google/gnostic-models@0.7.1",
       "scope": "optional",
       "properties": [
         {
@@ -3390,10 +3082,10 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:golang/github.com/google/go-containerregistry/pkg/authn/k8schain@0.0.0-20260416183851-f80cb9a75083",
+      "bom-ref": "pkg:golang/github.com/google/go-containerregistry/pkg/authn/k8schain@0.0.0-20261217202643-febfccb78789",
       "name": "github.com/google/go-containerregistry/pkg/authn/k8schain",
-      "version": "0.0.0-20260416183851-f80cb9a75083",
-      "purl": "pkg:golang/github.com/google/go-containerregistry/pkg/authn/k8schain@0.0.0-20260416183851-f80cb9a75083",
+      "version": "0.0.0-20261217202643-febfccb78789",
+      "purl": "pkg:golang/github.com/google/go-containerregistry/pkg/authn/k8schain@0.0.0-20261217202643-febfccb78789",
       "scope": "required",
       "properties": [
         {
@@ -3522,10 +3214,10 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:golang/github.com/googleapis/enterprise-certificate-proxy@0.3.25",
+      "bom-ref": "pkg:golang/github.com/googleapis/enterprise-certificate-proxy@0.3.26",
       "name": "github.com/googleapis/enterprise-certificate-proxy",
-      "version": "0.3.25",
-      "purl": "pkg:golang/github.com/googleapis/enterprise-certificate-proxy@0.3.25",
+      "version": "0.3.26",
+      "purl": "pkg:golang/github.com/googleapis/enterprise-certificate-proxy@0.3.26",
       "scope": "optional",
       "properties": [
         {
@@ -3544,10 +3236,10 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:golang/github.com/googleapis/gax-go/v2@2.27.0",
+      "bom-ref": "pkg:golang/github.com/googleapis/gax-go/v2@2.27.1",
       "name": "github.com/googleapis/gax-go/v2",
-      "version": "2.27.0",
-      "purl": "pkg:golang/github.com/googleapis/gax-go/v2@2.27.0",
+      "version": "2.27.1",
+      "purl": "pkg:golang/github.com/googleapis/gax-go/v2@2.27.1",
       "scope": "optional",
       "properties": [
         {
@@ -3632,10 +3324,10 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:golang/github.com/grpc-ecosystem/grpc-gateway/v2@2.34.0",
+      "bom-ref": "pkg:golang/github.com/grpc-ecosystem/grpc-gateway/v2@2.35.0",
       "name": "github.com/grpc-ecosystem/grpc-gateway/v2",
-      "version": "2.34.0",
-      "purl": "pkg:golang/github.com/grpc-ecosystem/grpc-gateway/v2@2.34.0",
+      "version": "2.35.0",
+      "purl": "pkg:golang/github.com/grpc-ecosystem/grpc-gateway/v2@2.35.0",
       "scope": "required",
       "properties": [
         {
@@ -3742,10 +3434,10 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:golang/github.com/itchyny/gojq@0.12.20",
+      "bom-ref": "pkg:golang/github.com/itchyny/gojq@0.12.21",
       "name": "github.com/itchyny/gojq",
-      "version": "0.12.20",
-      "purl": "pkg:golang/github.com/itchyny/gojq@0.12.20",
+      "version": "0.12.21",
+      "purl": "pkg:golang/github.com/itchyny/gojq@0.12.21",
       "scope": "required",
       "properties": [
         {
@@ -4066,7 +3758,7 @@
         },
         {
           "name": "atruss:manifest_files",
-          "value": "go.mod,sdks/go/alternate_auth/go.mod,sdks/go/basic-workflow/go.mod,sdks/go/grpc-client/go.mod,sdks/go/watch-workflow/go.mod,sdks/go/workflow-template/go.mod"
+          "value": "go.mod"
         }
       ]
     },
@@ -4116,10 +3808,10 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:golang/github.com/klauspost/compress@1.20.5",
+      "bom-ref": "pkg:golang/github.com/klauspost/compress@1.21.0",
       "name": "github.com/klauspost/compress",
-      "version": "1.20.5",
-      "purl": "pkg:golang/github.com/klauspost/compress@1.20.5",
+      "version": "1.21.0",
+      "purl": "pkg:golang/github.com/klauspost/compress@1.21.0",
       "scope": "required",
       "properties": [
         {
@@ -4182,10 +3874,10 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:golang/github.com/klauspost/pgzip@1.3.0",
+      "bom-ref": "pkg:golang/github.com/klauspost/pgzip@1.3.1",
       "name": "github.com/klauspost/pgzip",
-      "version": "1.3.0",
-      "purl": "pkg:golang/github.com/klauspost/pgzip@1.3.0",
+      "version": "1.3.1",
+      "purl": "pkg:golang/github.com/klauspost/pgzip@1.3.1",
       "scope": "required",
       "properties": [
         {
@@ -4792,7 +4484,7 @@
         },
         {
           "name": "atruss:manifest_files",
-          "value": "go.mod,sdks/go/alternate_auth/go.mod,sdks/go/basic-workflow/go.mod,sdks/go/grpc-client/go.mod,sdks/go/watch-workflow/go.mod,sdks/go/workflow-template/go.mod"
+          "value": "go.mod"
         }
       ]
     },
@@ -4814,7 +4506,7 @@
         },
         {
           "name": "atruss:manifest_files",
-          "value": "go.mod,sdks/go/alternate_auth/go.mod,sdks/go/basic-workflow/go.mod,sdks/go/grpc-client/go.mod,sdks/go/watch-workflow/go.mod,sdks/go/workflow-template/go.mod"
+          "value": "go.mod"
         }
       ]
     },
@@ -5128,10 +4820,10 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:golang/github.com/peterbourgon/diskv@2.0.1+incompatible",
-      "name": "github.com/peterbourgon/diskv",
-      "version": "2.0.1+incompatible",
-      "purl": "pkg:golang/github.com/peterbourgon/diskv@2.0.1+incompatible",
+      "bom-ref": "pkg:golang/github.com/peterbourgon/diskv/v3@3.0.1",
+      "name": "github.com/peterbourgon/diskv/v3",
+      "version": "3.0.1",
+      "purl": "pkg:golang/github.com/peterbourgon/diskv/v3@3.0.1",
       "scope": "optional",
       "properties": [
         {
@@ -5854,10 +5546,10 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:golang/github.com/spiffe/go-spiffe/v2@2.8.1",
+      "bom-ref": "pkg:golang/github.com/spiffe/go-spiffe/v2@2.8.2",
       "name": "github.com/spiffe/go-spiffe/v2",
-      "version": "2.8.1",
-      "purl": "pkg:golang/github.com/spiffe/go-spiffe/v2@2.8.1",
+      "version": "2.8.2",
+      "purl": "pkg:golang/github.com/spiffe/go-spiffe/v2@2.8.2",
       "scope": "optional",
       "properties": [
         {
@@ -6140,32 +5832,10 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:golang/github.com/upper/db/v4@4.19.4",
+      "bom-ref": "pkg:golang/github.com/upper/db/v4@4.19.8",
       "name": "github.com/upper/db/v4",
-      "version": "4.19.4",
-      "purl": "pkg:golang/github.com/upper/db/v4@4.19.4",
-      "scope": "optional",
-      "properties": [
-        {
-          "name": "atruss:ecosystem",
-          "value": "golang"
-        },
-        {
-          "name": "atruss:is_direct",
-          "value": "false"
-        },
-        {
-          "name": "atruss:manifest_files",
-          "value": "sdks/go/grpc-client/go.mod"
-        }
-      ]
-    },
-    {
-      "type": "library",
-      "bom-ref": "pkg:golang/github.com/upper/db/v4@4.19.5",
-      "name": "github.com/upper/db/v4",
-      "version": "4.19.5",
-      "purl": "pkg:golang/github.com/upper/db/v4@4.19.5",
+      "version": "4.19.8",
+      "purl": "pkg:golang/github.com/upper/db/v4@4.19.8",
       "scope": "required",
       "properties": [
         {
@@ -6178,7 +5848,7 @@
         },
         {
           "name": "atruss:manifest_files",
-          "value": "go.mod"
+          "value": "go.mod,sdks/go/grpc-client/go.mod"
         }
       ]
     },
@@ -7064,10 +6734,10 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:golang/golang.org/x/crypto@0.61.0",
+      "bom-ref": "pkg:golang/golang.org/x/crypto@0.62.0",
       "name": "golang.org/x/crypto",
-      "version": "0.61.0",
-      "purl": "pkg:golang/golang.org/x/crypto@0.61.0",
+      "version": "0.62.0",
+      "purl": "pkg:golang/golang.org/x/crypto@0.62.0",
       "scope": "required",
       "properties": [
         {
@@ -7108,10 +6778,10 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:golang/golang.org/x/net@0.64.0",
+      "bom-ref": "pkg:golang/golang.org/x/net@0.65.0",
       "name": "golang.org/x/net",
-      "version": "0.64.0",
-      "purl": "pkg:golang/golang.org/x/net@0.64.0",
+      "version": "0.65.0",
+      "purl": "pkg:golang/golang.org/x/net@0.65.0",
       "scope": "optional",
       "properties": [
         {
@@ -7262,10 +6932,10 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:golang/google.golang.org/api@0.317.0",
+      "bom-ref": "pkg:golang/google.golang.org/api@0.319.0",
       "name": "google.golang.org/api",
-      "version": "0.317.0",
-      "purl": "pkg:golang/google.golang.org/api@0.317.0",
+      "version": "0.319.0",
+      "purl": "pkg:golang/google.golang.org/api@0.319.0",
       "scope": "required",
       "properties": [
         {
@@ -7284,10 +6954,10 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:golang/google.golang.org/genproto/googleapis/api@0.0.0-20261208174415-ec42e8b014cb",
+      "bom-ref": "pkg:golang/google.golang.org/genproto/googleapis/api@0.0.0-20261214173527-5f09e1c32006",
       "name": "google.golang.org/genproto/googleapis/api",
-      "version": "0.0.0-20261208174415-ec42e8b014cb",
-      "purl": "pkg:golang/google.golang.org/genproto/googleapis/api@0.0.0-20261208174415-ec42e8b014cb",
+      "version": "0.0.0-20261214173527-5f09e1c32006",
+      "purl": "pkg:golang/google.golang.org/genproto/googleapis/api@0.0.0-20261214173527-5f09e1c32006",
       "scope": "required",
       "properties": [
         {
@@ -7306,10 +6976,10 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:golang/google.golang.org/genproto/googleapis/rpc@0.0.0-20261202194610-22e8acf14972",
+      "bom-ref": "pkg:golang/google.golang.org/genproto/googleapis/rpc@0.0.0-20261208174415-ec42e8b014cb",
       "name": "google.golang.org/genproto/googleapis/rpc",
-      "version": "0.0.0-20261202194610-22e8acf14972",
-      "purl": "pkg:golang/google.golang.org/genproto/googleapis/rpc@0.0.0-20261202194610-22e8acf14972",
+      "version": "0.0.0-20261208174415-ec42e8b014cb",
+      "purl": "pkg:golang/google.golang.org/genproto/googleapis/rpc@0.0.0-20261208174415-ec42e8b014cb",
       "scope": "optional",
       "properties": [
         {
@@ -7328,10 +6998,10 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:golang/google.golang.org/genproto@0.0.0-20261012220534-4341edf3f941",
+      "bom-ref": "pkg:golang/google.golang.org/genproto@0.0.0-20261123191846-1e707ab9fbc2",
       "name": "google.golang.org/genproto",
-      "version": "0.0.0-20261012220534-4341edf3f941",
-      "purl": "pkg:golang/google.golang.org/genproto@0.0.0-20261012220534-4341edf3f941",
+      "version": "0.0.0-20261123191846-1e707ab9fbc2",
+      "purl": "pkg:golang/google.golang.org/genproto@0.0.0-20261123191846-1e707ab9fbc2",
       "scope": "optional",
       "properties": [
         {
@@ -7350,10 +7020,10 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:golang/google.golang.org/grpc@1.85.1",
+      "bom-ref": "pkg:golang/google.golang.org/grpc@1.86.0",
       "name": "google.golang.org/grpc",
-      "version": "1.85.1",
-      "purl": "pkg:golang/google.golang.org/grpc@1.85.1",
+      "version": "1.86.0",
+      "purl": "pkg:golang/google.golang.org/grpc@1.86.0",
       "scope": "required",
       "properties": [
         {
@@ -7482,10 +7152,10 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:golang/k8s.io/api@0.37.2",
+      "bom-ref": "pkg:golang/k8s.io/api@0.38.0",
       "name": "k8s.io/api",
-      "version": "0.37.2",
-      "purl": "pkg:golang/k8s.io/api@0.37.2",
+      "version": "0.38.0",
+      "purl": "pkg:golang/k8s.io/api@0.38.0",
       "scope": "required",
       "properties": [
         {
@@ -7504,10 +7174,32 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:golang/k8s.io/apiextensions-apiserver@0.37.2",
+      "bom-ref": "pkg:golang/k8s.io/apiextensions-api@0.38.0",
+      "name": "k8s.io/apiextensions-api",
+      "version": "0.38.0",
+      "purl": "pkg:golang/k8s.io/apiextensions-api@0.38.0",
+      "scope": "optional",
+      "properties": [
+        {
+          "name": "atruss:ecosystem",
+          "value": "golang"
+        },
+        {
+          "name": "atruss:is_direct",
+          "value": "false"
+        },
+        {
+          "name": "atruss:manifest_files",
+          "value": "go.mod"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:golang/k8s.io/apiextensions-apiserver@0.38.0",
       "name": "k8s.io/apiextensions-apiserver",
-      "version": "0.37.2",
-      "purl": "pkg:golang/k8s.io/apiextensions-apiserver@0.37.2",
+      "version": "0.38.0",
+      "purl": "pkg:golang/k8s.io/apiextensions-apiserver@0.38.0",
       "scope": "required",
       "properties": [
         {
@@ -7526,10 +7218,10 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:golang/k8s.io/apimachinery@0.37.2",
+      "bom-ref": "pkg:golang/k8s.io/apimachinery@0.38.0",
       "name": "k8s.io/apimachinery",
-      "version": "0.37.2",
-      "purl": "pkg:golang/k8s.io/apimachinery@0.37.2",
+      "version": "0.38.0",
+      "purl": "pkg:golang/k8s.io/apimachinery@0.38.0",
       "scope": "required",
       "properties": [
         {
@@ -7548,10 +7240,10 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:golang/k8s.io/apiserver@0.37.2",
+      "bom-ref": "pkg:golang/k8s.io/apiserver@0.38.0",
       "name": "k8s.io/apiserver",
-      "version": "0.37.2",
-      "purl": "pkg:golang/k8s.io/apiserver@0.37.2",
+      "version": "0.38.0",
+      "purl": "pkg:golang/k8s.io/apiserver@0.38.0",
       "scope": "optional",
       "properties": [
         {
@@ -7570,10 +7262,10 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:golang/k8s.io/cli-runtime@0.37.2",
+      "bom-ref": "pkg:golang/k8s.io/cli-runtime@0.38.0",
       "name": "k8s.io/cli-runtime",
-      "version": "0.37.2",
-      "purl": "pkg:golang/k8s.io/cli-runtime@0.37.2",
+      "version": "0.38.0",
+      "purl": "pkg:golang/k8s.io/cli-runtime@0.38.0",
       "scope": "required",
       "properties": [
         {
@@ -7592,10 +7284,10 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:golang/k8s.io/client-go@0.37.2",
+      "bom-ref": "pkg:golang/k8s.io/client-go@0.38.0",
       "name": "k8s.io/client-go",
-      "version": "0.37.2",
-      "purl": "pkg:golang/k8s.io/client-go@0.37.2",
+      "version": "0.38.0",
+      "purl": "pkg:golang/k8s.io/client-go@0.38.0",
       "scope": "required",
       "properties": [
         {
@@ -7614,10 +7306,10 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:golang/k8s.io/component-base@0.37.2",
+      "bom-ref": "pkg:golang/k8s.io/component-base@0.38.0",
       "name": "k8s.io/component-base",
-      "version": "0.37.2",
-      "purl": "pkg:golang/k8s.io/component-base@0.37.2",
+      "version": "0.38.0",
+      "purl": "pkg:golang/k8s.io/component-base@0.38.0",
       "scope": "optional",
       "properties": [
         {
@@ -7636,10 +7328,10 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:golang/k8s.io/component-helpers@0.37.2",
+      "bom-ref": "pkg:golang/k8s.io/component-helpers@0.38.0",
       "name": "k8s.io/component-helpers",
-      "version": "0.37.2",
-      "purl": "pkg:golang/k8s.io/component-helpers@0.37.2",
+      "version": "0.38.0",
+      "purl": "pkg:golang/k8s.io/component-helpers@0.38.0",
       "scope": "optional",
       "properties": [
         {
@@ -7702,10 +7394,10 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:golang/k8s.io/kube-openapi@0.0.0-20260821135717-be32def86098",
+      "bom-ref": "pkg:golang/k8s.io/kube-openapi@0.0.0-20261014044854-ca3452a79603",
       "name": "k8s.io/kube-openapi",
-      "version": "0.0.0-20260821135717-be32def86098",
-      "purl": "pkg:golang/k8s.io/kube-openapi@0.0.0-20260821135717-be32def86098",
+      "version": "0.0.0-20261014044854-ca3452a79603",
+      "purl": "pkg:golang/k8s.io/kube-openapi@0.0.0-20261014044854-ca3452a79603",
       "scope": "required",
       "properties": [
         {
@@ -7724,10 +7416,10 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:golang/k8s.io/kubectl@0.37.2",
+      "bom-ref": "pkg:golang/k8s.io/kubectl@0.38.0",
       "name": "k8s.io/kubectl",
-      "version": "0.37.2",
-      "purl": "pkg:golang/k8s.io/kubectl@0.37.2",
+      "version": "0.38.0",
+      "purl": "pkg:golang/k8s.io/kubectl@0.38.0",
       "scope": "required",
       "properties": [
         {
@@ -7746,10 +7438,10 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:golang/k8s.io/metrics@0.37.2",
+      "bom-ref": "pkg:golang/k8s.io/metrics@0.38.0",
       "name": "k8s.io/metrics",
-      "version": "0.37.2",
-      "purl": "pkg:golang/k8s.io/metrics@0.37.2",
+      "version": "0.38.0",
+      "purl": "pkg:golang/k8s.io/metrics@0.38.0",
       "scope": "optional",
       "properties": [
         {
@@ -7768,10 +7460,10 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:golang/k8s.io/streaming@0.37.2",
+      "bom-ref": "pkg:golang/k8s.io/streaming@0.38.0",
       "name": "k8s.io/streaming",
-      "version": "0.37.2",
-      "purl": "pkg:golang/k8s.io/streaming@0.37.2",
+      "version": "0.38.0",
+      "purl": "pkg:golang/k8s.io/streaming@0.38.0",
       "scope": "optional",
       "properties": [
         {
@@ -7944,10 +7636,10 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:golang/sigs.k8s.io/kustomize/api@0.21.1",
+      "bom-ref": "pkg:golang/sigs.k8s.io/kustomize/api@0.21.3",
       "name": "sigs.k8s.io/kustomize/api",
-      "version": "0.21.1",
-      "purl": "pkg:golang/sigs.k8s.io/kustomize/api@0.21.1",
+      "version": "0.21.3",
+      "purl": "pkg:golang/sigs.k8s.io/kustomize/api@0.21.3",
       "scope": "optional",
       "properties": [
         {
@@ -7966,10 +7658,10 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:golang/sigs.k8s.io/kustomize/kustomize/v5@5.8.1",
+      "bom-ref": "pkg:golang/sigs.k8s.io/kustomize/kustomize/v5@5.8.3",
       "name": "sigs.k8s.io/kustomize/kustomize/v5",
-      "version": "5.8.1",
-      "purl": "pkg:golang/sigs.k8s.io/kustomize/kustomize/v5@5.8.1",
+      "version": "5.8.3",
+      "purl": "pkg:golang/sigs.k8s.io/kustomize/kustomize/v5@5.8.3",
       "scope": "optional",
       "properties": [
         {
@@ -7988,10 +7680,10 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:golang/sigs.k8s.io/kustomize/kyaml@0.21.1",
+      "bom-ref": "pkg:golang/sigs.k8s.io/kustomize/kyaml@0.21.3",
       "name": "sigs.k8s.io/kustomize/kyaml",
-      "version": "0.21.1",
-      "purl": "pkg:golang/sigs.k8s.io/kustomize/kyaml@0.21.1",
+      "version": "0.21.3",
+      "purl": "pkg:golang/sigs.k8s.io/kustomize/kyaml@0.21.3",
       "scope": "optional",
       "properties": [
         {
@@ -8032,10 +7724,10 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:golang/sigs.k8s.io/structured-merge-diff/v6@6.4.2",
-      "name": "sigs.k8s.io/structured-merge-diff/v6",
-      "version": "6.4.2",
-      "purl": "pkg:golang/sigs.k8s.io/structured-merge-diff/v6@6.4.2",
+      "bom-ref": "pkg:golang/sigs.k8s.io/structured-merge-diff/v7@7.0.1",
+      "name": "sigs.k8s.io/structured-merge-diff/v7",
+      "version": "7.0.1",
+      "purl": "pkg:golang/sigs.k8s.io/structured-merge-diff/v7@7.0.1",
       "scope": "optional",
       "properties": [
         {
@@ -9387,10 +9079,10 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:npm/react-markdown@8.0.7",
+      "bom-ref": "pkg:npm/react-markdown@10.1.0",
       "name": "react-markdown",
-      "version": "8.0.7",
-      "purl": "pkg:npm/react-markdown@8.0.7",
+      "version": "10.1.0",
+      "purl": "pkg:npm/react-markdown@10.1.0",
       "scope": "required",
       "properties": [
         {
@@ -9826,10 +9518,10 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:npm/webpack-dev-server@5.0.0",
+      "bom-ref": "pkg:npm/webpack-dev-server@6.0.0",
       "name": "webpack-dev-server",
-      "version": "5.0.0",
-      "purl": "pkg:npm/webpack-dev-server@5.0.0",
+      "version": "6.0.0",
+      "purl": "pkg:npm/webpack-dev-server@6.0.0",
       "scope": "required",
       "properties": [
         {
@@ -10022,9 +9714,9 @@
   ],
   "dependencies": [
     {
-      "ref": "pkg:github/argoproj/argo-workflows@84d494489c5124e3a72f721d9cbffad908525169",
+      "ref": "pkg:github/argoproj/argo-workflows@4ee94f32f0279ce125c8731d982f2d46c886bb1b",
       "dependsOn": [
-        "pkg:golang/cloud.google.com/go/storage@1.71.1",
+        "pkg:golang/cloud.google.com/go/storage@1.72.0",
         "pkg:golang/github.com/Azure/azure-sdk-for-go/sdk/azcore@1.24.1",
         "pkg:golang/github.com/Azure/azure-sdk-for-go/sdk/azidentity@1.15.0",
         "pkg:golang/github.com/Azure/azure-sdk-for-go/sdk/storage/azblob@1.8.4",
@@ -10034,15 +9726,15 @@
         "pkg:golang/github.com/XSAM/otelsql@0.44.0",
         "pkg:golang/github.com/alibabacloud-go/tea@1.5.4",
         "pkg:golang/github.com/aliyun/aliyun-oss-go-sdk@3.0.2+incompatible",
-        "pkg:golang/github.com/aliyun/credentials-go@1.4.14",
+        "pkg:golang/github.com/aliyun/credentials-go@1.4.15",
         "pkg:golang/github.com/andybalholm/brotli@1.3.0",
-        "pkg:golang/github.com/argoproj/argo-events@1.9.13",
-        "pkg:golang/github.com/argoproj/argo-workflows/v4@4.1.7",
+        "pkg:golang/github.com/argoproj/argo-events@1.9.14",
+        "pkg:golang/github.com/argoproj/argo-workflows/v4@4.1.8",
         "pkg:golang/github.com/argoproj/pkg@0.13.7-0.20250123033407-65f2d4777bfd",
-        "pkg:golang/github.com/aws/aws-sdk-go-v2/config@1.33.30",
-        "pkg:golang/github.com/aws/aws-sdk-go-v2/credentials@1.21.11",
-        "pkg:golang/github.com/aws/aws-sdk-go-v2/feature/rds/auth@1.7.16",
-        "pkg:golang/github.com/aws/aws-sdk-go-v2/service/sts@1.56.1",
+        "pkg:golang/github.com/aws/aws-sdk-go-v2/config@1.34.2",
+        "pkg:golang/github.com/aws/aws-sdk-go-v2/credentials@1.22.2",
+        "pkg:golang/github.com/aws/aws-sdk-go-v2/feature/rds/auth@1.7.19",
+        "pkg:golang/github.com/aws/aws-sdk-go-v2/service/sts@1.57.2",
         "pkg:golang/github.com/blushft/go-diagrams@0.0.0-20250322201119-d91ac4ca5de4",
         "pkg:golang/github.com/colinmarc/hdfs/v2@2.12.0",
         "pkg:golang/github.com/coreos/go-oidc/v3@3.22.0",
@@ -10054,22 +9746,22 @@
         "pkg:golang/github.com/expr-lang/expr@1.18.2",
         "pkg:golang/github.com/fsnotify/fsnotify@1.10.1",
         "pkg:golang/github.com/gavv/httpexpect/v2@2.17.0",
-        "pkg:golang/github.com/go-git/go-git/v5@5.19.4",
+        "pkg:golang/github.com/go-git/go-git/v5@5.19.5",
         "pkg:golang/github.com/go-jose/go-jose/v4@4.1.9",
         "pkg:golang/github.com/go-logr/logr@1.4.4",
-        "pkg:golang/github.com/go-openapi/jsonreference@1.0.3",
+        "pkg:golang/github.com/go-openapi/jsonreference@1.0.4",
         "pkg:golang/github.com/go-playground/webhooks/v6@6.4.0",
         "pkg:golang/github.com/go-sql-driver/mysql@1.11.0",
-        "pkg:golang/github.com/google/go-containerregistry/pkg/authn/k8schain@0.0.0-20260416183851-f80cb9a75083",
+        "pkg:golang/github.com/google/go-containerregistry/pkg/authn/k8schain@0.0.0-20261217202643-febfccb78789",
         "pkg:golang/github.com/google/go-containerregistry@0.22.1",
         "pkg:golang/github.com/google/uuid@1.6.0",
         "pkg:golang/github.com/gorilla/handlers@1.5.2",
         "pkg:golang/github.com/grpc-ecosystem/go-grpc-prometheus@1.2.0",
-        "pkg:golang/github.com/grpc-ecosystem/grpc-gateway/v2@2.34.0",
-        "pkg:golang/github.com/itchyny/gojq@0.12.20",
+        "pkg:golang/github.com/grpc-ecosystem/grpc-gateway/v2@2.35.0",
+        "pkg:golang/github.com/itchyny/gojq@0.12.21",
         "pkg:golang/github.com/jcmturner/gokrb5/v8@8.4.4",
-        "pkg:golang/github.com/klauspost/compress@1.20.5",
-        "pkg:golang/github.com/klauspost/pgzip@1.3.0",
+        "pkg:golang/github.com/klauspost/compress@1.21.0",
+        "pkg:golang/github.com/klauspost/pgzip@1.3.1",
         "pkg:golang/github.com/lib/pq@1.12.3",
         "pkg:golang/github.com/minio/minio-go/v7@7.4.1",
         "pkg:golang/github.com/moby/moby/api@1.57.1",
@@ -10091,7 +9783,7 @@
         "pkg:golang/github.com/testcontainers/testcontainers-go/modules/postgres@0.45.0",
         "pkg:golang/github.com/testcontainers/testcontainers-go@0.45.0",
         "pkg:golang/github.com/tidwall/gjson@1.21.3",
-        "pkg:golang/github.com/upper/db/v4@4.19.5",
+        "pkg:golang/github.com/upper/db/v4@4.19.8",
         "pkg:golang/github.com/valyala/fasttemplate@1.2.2",
         "pkg:golang/go.opentelemetry.io/contrib/instrumentation/github.com/aws/aws-sdk-go-v2/otelaws@0.73.0",
         "pkg:golang/go.opentelemetry.io/contrib/instrumentation/google.golang.org/grpc/otelgrpc@0.73.0",
@@ -10110,25 +9802,25 @@
         "pkg:golang/go.opentelemetry.io/otel@1.48.0",
         "pkg:golang/go.uber.org/mock@0.6.0",
         "pkg:golang/go.yaml.in/yaml/v4@4.0.0",
-        "pkg:golang/golang.org/x/crypto@0.61.0",
+        "pkg:golang/golang.org/x/crypto@0.62.0",
         "pkg:golang/golang.org/x/oauth2@0.38.0",
         "pkg:golang/golang.org/x/sync@0.25.0",
         "pkg:golang/golang.org/x/sys@0.51.0",
         "pkg:golang/golang.org/x/term@0.49.0",
         "pkg:golang/golang.org/x/time@0.16.0",
-        "pkg:golang/google.golang.org/api@0.317.0",
-        "pkg:golang/google.golang.org/genproto/googleapis/api@0.0.0-20261208174415-ec42e8b014cb",
-        "pkg:golang/google.golang.org/grpc@1.85.1",
+        "pkg:golang/google.golang.org/api@0.319.0",
+        "pkg:golang/google.golang.org/genproto/googleapis/api@0.0.0-20261214173527-5f09e1c32006",
+        "pkg:golang/google.golang.org/grpc@1.86.0",
         "pkg:golang/google.golang.org/protobuf@1.36.12",
-        "pkg:golang/k8s.io/api@0.37.2",
-        "pkg:golang/k8s.io/apiextensions-apiserver@0.37.2",
-        "pkg:golang/k8s.io/apimachinery@0.37.2",
-        "pkg:golang/k8s.io/cli-runtime@0.37.2",
-        "pkg:golang/k8s.io/client-go@0.37.2",
+        "pkg:golang/k8s.io/api@0.38.0",
+        "pkg:golang/k8s.io/apiextensions-apiserver@0.38.0",
+        "pkg:golang/k8s.io/apimachinery@0.38.0",
+        "pkg:golang/k8s.io/cli-runtime@0.38.0",
+        "pkg:golang/k8s.io/client-go@0.38.0",
         "pkg:golang/k8s.io/gengo@0.0.0-20261201014101-14b0fe469b16",
         "pkg:golang/k8s.io/klog/v2@2.140.0",
-        "pkg:golang/k8s.io/kube-openapi@0.0.0-20260821135717-be32def86098",
-        "pkg:golang/k8s.io/kubectl@0.37.2",
+        "pkg:golang/k8s.io/kube-openapi@0.0.0-20261014044854-ca3452a79603",
+        "pkg:golang/k8s.io/kubectl@0.38.0",
         "pkg:golang/k8s.io/utils@0.0.0-20261209134722-0fdc4ec4e9cd",
         "pkg:golang/sigs.k8s.io/json@0.0.0-20260909141634-11ed52e25bc5",
         "pkg:golang/sigs.k8s.io/yaml@1.6.0",
@@ -10191,7 +9883,7 @@
         "pkg:npm/react-chartjs-2@2.11.2",
         "pkg:npm/react-datepicker@4.25.0",
         "pkg:npm/react-dom@18.3.1",
-        "pkg:npm/react-markdown@8.0.7",
+        "pkg:npm/react-markdown@10.1.0",
         "pkg:npm/react-monaco-editor@0.50.1",
         "pkg:npm/react-router-dom@4.2.2",
         "pkg:npm/react-router@4.3.1",
@@ -10209,7 +9901,7 @@
         "pkg:npm/typescript@6.0.0",
         "pkg:npm/typescript@6.0.3",
         "pkg:npm/webpack-cli@5.1.4",
-        "pkg:npm/webpack-dev-server@5.0.0",
+        "pkg:npm/webpack-dev-server@6.0.0",
         "pkg:npm/webpack@5.104.0",
         "pkg:npm/xterm@5.0.0",
         "pkg:npm/yaml@2.8.3",
@@ -10221,6 +9913,10 @@
       ]
     },
     {
+      "ref": "pkg:golang/cel.dev/cel-go@0.33.4",
+      "dependsOn": []
+    },
+    {
       "ref": "pkg:golang/cel.dev/expr@0.25.3",
       "dependsOn": []
     },
@@ -10229,7 +9925,7 @@
       "dependsOn": []
     },
     {
-      "ref": "pkg:golang/cloud.google.com/go/auth@0.24.4",
+      "ref": "pkg:golang/cloud.google.com/go/auth@0.24.7",
       "dependsOn": []
     },
     {
@@ -10245,7 +9941,7 @@
       "dependsOn": []
     },
     {
-      "ref": "pkg:golang/cloud.google.com/go/storage@1.71.1",
+      "ref": "pkg:golang/cloud.google.com/go/storage@1.72.0",
       "dependsOn": []
     },
     {
@@ -10357,7 +10053,7 @@
       "dependsOn": []
     },
     {
-      "ref": "pkg:golang/github.com/aliyun/credentials-go@1.4.14",
+      "ref": "pkg:golang/github.com/aliyun/credentials-go@1.4.15",
       "dependsOn": []
     },
     {
@@ -10373,11 +10069,11 @@
       "dependsOn": []
     },
     {
-      "ref": "pkg:golang/github.com/argoproj/argo-events@1.9.13",
+      "ref": "pkg:golang/github.com/argoproj/argo-events@1.9.14",
       "dependsOn": []
     },
     {
-      "ref": "pkg:golang/github.com/argoproj/argo-workflows/v4@4.1.7",
+      "ref": "pkg:golang/github.com/argoproj/argo-workflows/v4@4.1.8",
       "dependsOn": []
     },
     {
@@ -10393,39 +10089,31 @@
       "dependsOn": []
     },
     {
-      "ref": "pkg:golang/github.com/aws/aws-sdk-go-v2/config@1.33.29",
+      "ref": "pkg:golang/github.com/aws/aws-sdk-go-v2/config@1.34.2",
       "dependsOn": []
     },
     {
-      "ref": "pkg:golang/github.com/aws/aws-sdk-go-v2/config@1.33.30",
+      "ref": "pkg:golang/github.com/aws/aws-sdk-go-v2/credentials@1.22.2",
       "dependsOn": []
     },
     {
-      "ref": "pkg:golang/github.com/aws/aws-sdk-go-v2/credentials@1.21.10",
+      "ref": "pkg:golang/github.com/aws/aws-sdk-go-v2/feature/ec2/imds@1.20.16",
       "dependsOn": []
     },
     {
-      "ref": "pkg:golang/github.com/aws/aws-sdk-go-v2/credentials@1.21.11",
+      "ref": "pkg:golang/github.com/aws/aws-sdk-go-v2/feature/rds/auth@1.7.19",
       "dependsOn": []
     },
     {
-      "ref": "pkg:golang/github.com/aws/aws-sdk-go-v2/feature/ec2/imds@1.20.13",
+      "ref": "pkg:golang/github.com/aws/aws-sdk-go-v2/internal/configsources@1.5.19",
       "dependsOn": []
     },
     {
-      "ref": "pkg:golang/github.com/aws/aws-sdk-go-v2/feature/rds/auth@1.7.16",
+      "ref": "pkg:golang/github.com/aws/aws-sdk-go-v2/internal/endpoints/v2@2.8.19",
       "dependsOn": []
     },
     {
-      "ref": "pkg:golang/github.com/aws/aws-sdk-go-v2/internal/configsources@1.5.16",
-      "dependsOn": []
-    },
-    {
-      "ref": "pkg:golang/github.com/aws/aws-sdk-go-v2/internal/endpoints/v2@2.8.16",
-      "dependsOn": []
-    },
-    {
-      "ref": "pkg:golang/github.com/aws/aws-sdk-go-v2/internal/v4a@1.5.16",
+      "ref": "pkg:golang/github.com/aws/aws-sdk-go-v2/internal/v4a@1.5.19",
       "dependsOn": []
     },
     {
@@ -10433,15 +10121,15 @@
       "dependsOn": []
     },
     {
-      "ref": "pkg:golang/github.com/aws/aws-sdk-go-v2/service/ecr@1.55.3",
+      "ref": "pkg:golang/github.com/aws/aws-sdk-go-v2/service/ecr@1.67.6",
       "dependsOn": []
     },
     {
-      "ref": "pkg:golang/github.com/aws/aws-sdk-go-v2/service/ecrpublic@1.38.10",
+      "ref": "pkg:golang/github.com/aws/aws-sdk-go-v2/service/ecrpublic@1.47.12",
       "dependsOn": []
     },
     {
-      "ref": "pkg:golang/github.com/aws/aws-sdk-go-v2/service/internal/accept-encoding@1.13.28",
+      "ref": "pkg:golang/github.com/aws/aws-sdk-go-v2/service/internal/accept-encoding@1.13.31",
       "dependsOn": []
     },
     {
@@ -10453,7 +10141,7 @@
       "dependsOn": []
     },
     {
-      "ref": "pkg:golang/github.com/aws/aws-sdk-go-v2/service/internal/presigned-url@1.14.16",
+      "ref": "pkg:golang/github.com/aws/aws-sdk-go-v2/service/internal/presigned-url@1.14.19",
       "dependsOn": []
     },
     {
@@ -10465,7 +10153,7 @@
       "dependsOn": []
     },
     {
-      "ref": "pkg:golang/github.com/aws/aws-sdk-go-v2/service/signin@1.15.0",
+      "ref": "pkg:golang/github.com/aws/aws-sdk-go-v2/service/signin@1.16.2",
       "dependsOn": []
     },
     {
@@ -10477,31 +10165,27 @@
       "dependsOn": []
     },
     {
-      "ref": "pkg:golang/github.com/aws/aws-sdk-go-v2/service/sso@1.40.0",
+      "ref": "pkg:golang/github.com/aws/aws-sdk-go-v2/service/sso@1.41.2",
       "dependsOn": []
     },
     {
-      "ref": "pkg:golang/github.com/aws/aws-sdk-go-v2/service/ssooidc@1.45.0",
+      "ref": "pkg:golang/github.com/aws/aws-sdk-go-v2/service/ssooidc@1.46.2",
       "dependsOn": []
     },
     {
-      "ref": "pkg:golang/github.com/aws/aws-sdk-go-v2/service/sts@1.56.0",
+      "ref": "pkg:golang/github.com/aws/aws-sdk-go-v2/service/sts@1.57.2",
       "dependsOn": []
     },
     {
-      "ref": "pkg:golang/github.com/aws/aws-sdk-go-v2/service/sts@1.56.1",
+      "ref": "pkg:golang/github.com/aws/aws-sdk-go-v2@1.51.1",
       "dependsOn": []
     },
     {
-      "ref": "pkg:golang/github.com/aws/aws-sdk-go-v2@1.49.1",
+      "ref": "pkg:golang/github.com/aws/smithy-go@1.31.2",
       "dependsOn": []
     },
     {
-      "ref": "pkg:golang/github.com/aws/smithy-go@1.29.0",
-      "dependsOn": []
-    },
-    {
-      "ref": "pkg:golang/github.com/awslabs/amazon-ecr-credential-helper/ecr-login@0.12.0",
+      "ref": "pkg:golang/github.com/awslabs/amazon-ecr-credential-helper/ecr-login@0.13.0",
       "dependsOn": []
     },
     {
@@ -10546,10 +10230,6 @@
     },
     {
       "ref": "pkg:golang/github.com/cncf/xds/go@0.0.0-20260202195803-dba9d589def2",
-      "dependsOn": []
-    },
-    {
-      "ref": "pkg:golang/github.com/colinmarc/hdfs/v2@2.11.0",
       "dependsOn": []
     },
     {
@@ -10601,11 +10281,11 @@
       "dependsOn": []
     },
     {
-      "ref": "pkg:golang/github.com/docker/cli@29.7.2+incompatible",
+      "ref": "pkg:golang/github.com/docker/cli@29.10.2+incompatible",
       "dependsOn": []
     },
     {
-      "ref": "pkg:golang/github.com/docker/docker-credential-helpers@0.9.5",
+      "ref": "pkg:golang/github.com/docker/docker-credential-helpers@0.9.13",
       "dependsOn": []
     },
     {
@@ -10629,15 +10309,11 @@
       "dependsOn": []
     },
     {
-      "ref": "pkg:golang/github.com/emicklei/go-restful/v3@3.13.0",
-      "dependsOn": []
-    },
-    {
       "ref": "pkg:golang/github.com/emirpasic/gods@1.18.1",
       "dependsOn": []
     },
     {
-      "ref": "pkg:golang/github.com/envoyproxy/go-control-plane/envoy@1.39.1-0.20260819172001-e6e3fd93e4be",
+      "ref": "pkg:golang/github.com/envoyproxy/go-control-plane/envoy@1.40.1-0.20261014170222-9c4befd3c419",
       "dependsOn": []
     },
     {
@@ -10654,10 +10330,6 @@
     },
     {
       "ref": "pkg:golang/github.com/exponent-io/jsonpath@0.0.0-20210407135951-1de76d718b3f",
-      "dependsOn": []
-    },
-    {
-      "ref": "pkg:golang/github.com/expr-lang/expr@1.18.1",
       "dependsOn": []
     },
     {
@@ -10685,11 +10357,11 @@
       "dependsOn": []
     },
     {
-      "ref": "pkg:golang/github.com/fxamacker/cbor/v2@2.9.1",
+      "ref": "pkg:golang/github.com/fxamacker/cbor/v2@2.9.4",
       "dependsOn": []
     },
     {
-      "ref": "pkg:golang/github.com/gaganhr94/docker-credential-acr@1.0.2",
+      "ref": "pkg:golang/github.com/gaganhr94/docker-credential-acr@1.0.3",
       "dependsOn": []
     },
     {
@@ -10709,7 +10381,7 @@
       "dependsOn": []
     },
     {
-      "ref": "pkg:golang/github.com/go-git/go-git/v5@5.19.4",
+      "ref": "pkg:golang/github.com/go-git/go-git/v5@5.19.5",
       "dependsOn": []
     },
     {
@@ -10729,15 +10401,11 @@
       "dependsOn": []
     },
     {
-      "ref": "pkg:golang/github.com/go-openapi/jsonpointer@1.0.3",
+      "ref": "pkg:golang/github.com/go-openapi/jsonpointer@1.0.4",
       "dependsOn": []
     },
     {
-      "ref": "pkg:golang/github.com/go-openapi/jsonreference@1.0.3",
-      "dependsOn": []
-    },
-    {
-      "ref": "pkg:golang/github.com/go-openapi/swag/cmdutils@0.29.2",
+      "ref": "pkg:golang/github.com/go-openapi/jsonreference@1.0.4",
       "dependsOn": []
     },
     {
@@ -10745,23 +10413,7 @@
       "dependsOn": []
     },
     {
-      "ref": "pkg:golang/github.com/go-openapi/swag/fileutils@0.29.2",
-      "dependsOn": []
-    },
-    {
       "ref": "pkg:golang/github.com/go-openapi/swag/jsonutils@0.29.2",
-      "dependsOn": []
-    },
-    {
-      "ref": "pkg:golang/github.com/go-openapi/swag/loading@0.29.2",
-      "dependsOn": []
-    },
-    {
-      "ref": "pkg:golang/github.com/go-openapi/swag/mangling@0.29.2",
-      "dependsOn": []
-    },
-    {
-      "ref": "pkg:golang/github.com/go-openapi/swag/netutils@0.29.2",
       "dependsOn": []
     },
     {
@@ -10769,19 +10421,7 @@
       "dependsOn": []
     },
     {
-      "ref": "pkg:golang/github.com/go-openapi/swag/stringutils@0.29.2",
-      "dependsOn": []
-    },
-    {
       "ref": "pkg:golang/github.com/go-openapi/swag/typeutils@0.29.2",
-      "dependsOn": []
-    },
-    {
-      "ref": "pkg:golang/github.com/go-openapi/swag/yamlutils@0.29.2",
-      "dependsOn": []
-    },
-    {
-      "ref": "pkg:golang/github.com/go-openapi/swag@0.29.2",
       "dependsOn": []
     },
     {
@@ -10821,19 +10461,15 @@
       "dependsOn": []
     },
     {
-      "ref": "pkg:golang/github.com/google/cel-go@0.30.0",
-      "dependsOn": []
-    },
-    {
       "ref": "pkg:golang/github.com/google/flatbuffers@25.12.19+incompatible",
       "dependsOn": []
     },
     {
-      "ref": "pkg:golang/github.com/google/gnostic-models@0.7.0",
+      "ref": "pkg:golang/github.com/google/gnostic-models@0.7.1",
       "dependsOn": []
     },
     {
-      "ref": "pkg:golang/github.com/google/go-containerregistry/pkg/authn/k8schain@0.0.0-20260416183851-f80cb9a75083",
+      "ref": "pkg:golang/github.com/google/go-containerregistry/pkg/authn/k8schain@0.0.0-20261217202643-febfccb78789",
       "dependsOn": []
     },
     {
@@ -10857,11 +10493,11 @@
       "dependsOn": []
     },
     {
-      "ref": "pkg:golang/github.com/googleapis/enterprise-certificate-proxy@0.3.25",
+      "ref": "pkg:golang/github.com/googleapis/enterprise-certificate-proxy@0.3.26",
       "dependsOn": []
     },
     {
-      "ref": "pkg:golang/github.com/googleapis/gax-go/v2@2.27.0",
+      "ref": "pkg:golang/github.com/googleapis/gax-go/v2@2.27.1",
       "dependsOn": []
     },
     {
@@ -10877,7 +10513,7 @@
       "dependsOn": []
     },
     {
-      "ref": "pkg:golang/github.com/grpc-ecosystem/grpc-gateway/v2@2.34.0",
+      "ref": "pkg:golang/github.com/grpc-ecosystem/grpc-gateway/v2@2.35.0",
       "dependsOn": []
     },
     {
@@ -10897,7 +10533,7 @@
       "dependsOn": []
     },
     {
-      "ref": "pkg:golang/github.com/itchyny/gojq@0.12.20",
+      "ref": "pkg:golang/github.com/itchyny/gojq@0.12.21",
       "dependsOn": []
     },
     {
@@ -10965,7 +10601,7 @@
       "dependsOn": []
     },
     {
-      "ref": "pkg:golang/github.com/klauspost/compress@1.20.5",
+      "ref": "pkg:golang/github.com/klauspost/compress@1.21.0",
       "dependsOn": []
     },
     {
@@ -10977,7 +10613,7 @@
       "dependsOn": []
     },
     {
-      "ref": "pkg:golang/github.com/klauspost/pgzip@1.3.0",
+      "ref": "pkg:golang/github.com/klauspost/pgzip@1.3.1",
       "dependsOn": []
     },
     {
@@ -11149,7 +10785,7 @@
       "dependsOn": []
     },
     {
-      "ref": "pkg:golang/github.com/peterbourgon/diskv@2.0.1+incompatible",
+      "ref": "pkg:golang/github.com/peterbourgon/diskv/v3@3.0.1",
       "dependsOn": []
     },
     {
@@ -11281,7 +10917,7 @@
       "dependsOn": []
     },
     {
-      "ref": "pkg:golang/github.com/spiffe/go-spiffe/v2@2.8.1",
+      "ref": "pkg:golang/github.com/spiffe/go-spiffe/v2@2.8.2",
       "dependsOn": []
     },
     {
@@ -11333,11 +10969,7 @@
       "dependsOn": []
     },
     {
-      "ref": "pkg:golang/github.com/upper/db/v4@4.19.4",
-      "dependsOn": []
-    },
-    {
-      "ref": "pkg:golang/github.com/upper/db/v4@4.19.5",
+      "ref": "pkg:golang/github.com/upper/db/v4@4.19.8",
       "dependsOn": []
     },
     {
@@ -11501,7 +11133,7 @@
       "dependsOn": []
     },
     {
-      "ref": "pkg:golang/golang.org/x/crypto@0.61.0",
+      "ref": "pkg:golang/golang.org/x/crypto@0.62.0",
       "dependsOn": []
     },
     {
@@ -11509,7 +11141,7 @@
       "dependsOn": []
     },
     {
-      "ref": "pkg:golang/golang.org/x/net@0.64.0",
+      "ref": "pkg:golang/golang.org/x/net@0.65.0",
       "dependsOn": []
     },
     {
@@ -11537,23 +11169,23 @@
       "dependsOn": []
     },
     {
-      "ref": "pkg:golang/google.golang.org/api@0.317.0",
+      "ref": "pkg:golang/google.golang.org/api@0.319.0",
       "dependsOn": []
     },
     {
-      "ref": "pkg:golang/google.golang.org/genproto/googleapis/api@0.0.0-20261208174415-ec42e8b014cb",
+      "ref": "pkg:golang/google.golang.org/genproto/googleapis/api@0.0.0-20261214173527-5f09e1c32006",
       "dependsOn": []
     },
     {
-      "ref": "pkg:golang/google.golang.org/genproto/googleapis/rpc@0.0.0-20261202194610-22e8acf14972",
+      "ref": "pkg:golang/google.golang.org/genproto/googleapis/rpc@0.0.0-20261208174415-ec42e8b014cb",
       "dependsOn": []
     },
     {
-      "ref": "pkg:golang/google.golang.org/genproto@0.0.0-20261012220534-4341edf3f941",
+      "ref": "pkg:golang/google.golang.org/genproto@0.0.0-20261123191846-1e707ab9fbc2",
       "dependsOn": []
     },
     {
-      "ref": "pkg:golang/google.golang.org/grpc@1.85.1",
+      "ref": "pkg:golang/google.golang.org/grpc@1.86.0",
       "dependsOn": []
     },
     {
@@ -11577,35 +11209,39 @@
       "dependsOn": []
     },
     {
-      "ref": "pkg:golang/k8s.io/api@0.37.2",
+      "ref": "pkg:golang/k8s.io/api@0.38.0",
       "dependsOn": []
     },
     {
-      "ref": "pkg:golang/k8s.io/apiextensions-apiserver@0.37.2",
+      "ref": "pkg:golang/k8s.io/apiextensions-api@0.38.0",
       "dependsOn": []
     },
     {
-      "ref": "pkg:golang/k8s.io/apimachinery@0.37.2",
+      "ref": "pkg:golang/k8s.io/apiextensions-apiserver@0.38.0",
       "dependsOn": []
     },
     {
-      "ref": "pkg:golang/k8s.io/apiserver@0.37.2",
+      "ref": "pkg:golang/k8s.io/apimachinery@0.38.0",
       "dependsOn": []
     },
     {
-      "ref": "pkg:golang/k8s.io/cli-runtime@0.37.2",
+      "ref": "pkg:golang/k8s.io/apiserver@0.38.0",
       "dependsOn": []
     },
     {
-      "ref": "pkg:golang/k8s.io/client-go@0.37.2",
+      "ref": "pkg:golang/k8s.io/cli-runtime@0.38.0",
       "dependsOn": []
     },
     {
-      "ref": "pkg:golang/k8s.io/component-base@0.37.2",
+      "ref": "pkg:golang/k8s.io/client-go@0.38.0",
       "dependsOn": []
     },
     {
-      "ref": "pkg:golang/k8s.io/component-helpers@0.37.2",
+      "ref": "pkg:golang/k8s.io/component-base@0.38.0",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:golang/k8s.io/component-helpers@0.38.0",
       "dependsOn": []
     },
     {
@@ -11617,19 +11253,19 @@
       "dependsOn": []
     },
     {
-      "ref": "pkg:golang/k8s.io/kube-openapi@0.0.0-20260821135717-be32def86098",
+      "ref": "pkg:golang/k8s.io/kube-openapi@0.0.0-20261014044854-ca3452a79603",
       "dependsOn": []
     },
     {
-      "ref": "pkg:golang/k8s.io/kubectl@0.37.2",
+      "ref": "pkg:golang/k8s.io/kubectl@0.38.0",
       "dependsOn": []
     },
     {
-      "ref": "pkg:golang/k8s.io/metrics@0.37.2",
+      "ref": "pkg:golang/k8s.io/metrics@0.38.0",
       "dependsOn": []
     },
     {
-      "ref": "pkg:golang/k8s.io/streaming@0.37.2",
+      "ref": "pkg:golang/k8s.io/streaming@0.38.0",
       "dependsOn": []
     },
     {
@@ -11661,15 +11297,15 @@
       "dependsOn": []
     },
     {
-      "ref": "pkg:golang/sigs.k8s.io/kustomize/api@0.21.1",
+      "ref": "pkg:golang/sigs.k8s.io/kustomize/api@0.21.3",
       "dependsOn": []
     },
     {
-      "ref": "pkg:golang/sigs.k8s.io/kustomize/kustomize/v5@5.8.1",
+      "ref": "pkg:golang/sigs.k8s.io/kustomize/kustomize/v5@5.8.3",
       "dependsOn": []
     },
     {
-      "ref": "pkg:golang/sigs.k8s.io/kustomize/kyaml@0.21.1",
+      "ref": "pkg:golang/sigs.k8s.io/kustomize/kyaml@0.21.3",
       "dependsOn": []
     },
     {
@@ -11677,7 +11313,7 @@
       "dependsOn": []
     },
     {
-      "ref": "pkg:golang/sigs.k8s.io/structured-merge-diff/v6@6.4.2",
+      "ref": "pkg:golang/sigs.k8s.io/structured-merge-diff/v7@7.0.1",
       "dependsOn": []
     },
     {
@@ -11921,7 +11557,7 @@
       "dependsOn": []
     },
     {
-      "ref": "pkg:npm/react-markdown@8.0.7",
+      "ref": "pkg:npm/react-markdown@10.1.0",
       "dependsOn": []
     },
     {
@@ -11997,7 +11633,7 @@
       "dependsOn": []
     },
     {
-      "ref": "pkg:npm/webpack-dev-server@5.0.0",
+      "ref": "pkg:npm/webpack-dev-server@6.0.0",
       "dependsOn": []
     },
     {
@@ -12051,39 +11687,6 @@
           "versions": [
             {
               "version": "2.30.1",
-              "status": "affected"
-            }
-          ]
-        }
-      ],
-      "properties": [
-        {
-          "name": "atruss:reachability",
-          "value": "UNREACHABLE_DORMANT"
-        },
-        {
-          "name": "atruss:manifest_file",
-          "value": "ui/package.json"
-        }
-      ]
-    },
-    {
-      "id": "GHSA-4v9v-hfq4-rm2v",
-      "source": {
-        "name": "OSV",
-        "url": "https://osv.dev/vulnerability/GHSA-4v9v-hfq4-rm2v"
-      },
-      "ratings": [
-        {
-          "severity": "medium"
-        }
-      ],
-      "affects": [
-        {
-          "ref": "pkg:npm/webpack-dev-server@5.0.0",
-          "versions": [
-            {
-              "version": "5.0.0",
               "status": "affected"
             }
           ]
@@ -12161,39 +11764,6 @@
       ]
     },
     {
-      "id": "GHSA-79cf-xcqc-c78w",
-      "source": {
-        "name": "OSV",
-        "url": "https://osv.dev/vulnerability/GHSA-79cf-xcqc-c78w"
-      },
-      "ratings": [
-        {
-          "severity": "medium"
-        }
-      ],
-      "affects": [
-        {
-          "ref": "pkg:npm/webpack-dev-server@5.0.0",
-          "versions": [
-            {
-              "version": "5.0.0",
-              "status": "affected"
-            }
-          ]
-        }
-      ],
-      "properties": [
-        {
-          "name": "atruss:reachability",
-          "value": "UNREACHABLE_DORMANT"
-        },
-        {
-          "name": "atruss:manifest_file",
-          "value": "ui/package.json"
-        }
-      ]
-    },
-    {
       "id": "GHSA-8fgc-7cc6-rx7x",
       "source": {
         "name": "OSV",
@@ -12227,39 +11797,6 @@
       ]
     },
     {
-      "id": "GHSA-9jgg-88mc-972h",
-      "source": {
-        "name": "OSV",
-        "url": "https://osv.dev/vulnerability/GHSA-9jgg-88mc-972h"
-      },
-      "ratings": [
-        {
-          "severity": "medium"
-        }
-      ],
-      "affects": [
-        {
-          "ref": "pkg:npm/webpack-dev-server@5.0.0",
-          "versions": [
-            {
-              "version": "5.0.0",
-              "status": "affected"
-            }
-          ]
-        }
-      ],
-      "properties": [
-        {
-          "name": "atruss:reachability",
-          "value": "UNREACHABLE_DORMANT"
-        },
-        {
-          "name": "atruss:manifest_file",
-          "value": "ui/package.json"
-        }
-      ]
-    },
-    {
       "id": "GHSA-9xwg-3r6f-jcx2",
       "source": {
         "name": "OSV",
@@ -12283,39 +11820,6 @@
         {
           "name": "atruss:manifest_file",
           "value": "docs/requirements.txt"
-        }
-      ]
-    },
-    {
-      "id": "GHSA-f5vj-f2hx-8m93",
-      "source": {
-        "name": "OSV",
-        "url": "https://osv.dev/vulnerability/GHSA-f5vj-f2hx-8m93"
-      },
-      "ratings": [
-        {
-          "severity": "medium"
-        }
-      ],
-      "affects": [
-        {
-          "ref": "pkg:npm/webpack-dev-server@5.0.0",
-          "versions": [
-            {
-              "version": "5.0.0",
-              "status": "affected"
-            }
-          ]
-        }
-      ],
-      "properties": [
-        {
-          "name": "atruss:reachability",
-          "value": "UNREACHABLE_DORMANT"
-        },
-        {
-          "name": "atruss:manifest_file",
-          "value": "ui/package.json"
         }
       ]
     },
@@ -12370,72 +11874,6 @@
         {
           "name": "atruss:manifest_file",
           "value": "docs/requirements.txt"
-        }
-      ]
-    },
-    {
-      "id": "GHSA-m28w-2pqf-7qgj",
-      "source": {
-        "name": "OSV",
-        "url": "https://osv.dev/vulnerability/GHSA-m28w-2pqf-7qgj"
-      },
-      "ratings": [
-        {
-          "severity": "medium"
-        }
-      ],
-      "affects": [
-        {
-          "ref": "pkg:npm/webpack-dev-server@5.0.0",
-          "versions": [
-            {
-              "version": "5.0.0",
-              "status": "affected"
-            }
-          ]
-        }
-      ],
-      "properties": [
-        {
-          "name": "atruss:reachability",
-          "value": "UNREACHABLE_DORMANT"
-        },
-        {
-          "name": "atruss:manifest_file",
-          "value": "ui/package.json"
-        }
-      ]
-    },
-    {
-      "id": "GHSA-mx8g-39q3-5c79",
-      "source": {
-        "name": "OSV",
-        "url": "https://osv.dev/vulnerability/GHSA-mx8g-39q3-5c79"
-      },
-      "ratings": [
-        {
-          "severity": "medium"
-        }
-      ],
-      "affects": [
-        {
-          "ref": "pkg:npm/webpack-dev-server@5.0.0",
-          "versions": [
-            {
-              "version": "5.0.0",
-              "status": "affected"
-            }
-          ]
-        }
-      ],
-      "properties": [
-        {
-          "name": "atruss:reachability",
-          "value": "UNREACHABLE_DORMANT"
-        },
-        {
-          "name": "atruss:manifest_file",
-          "value": "ui/package.json"
         }
       ]
     },

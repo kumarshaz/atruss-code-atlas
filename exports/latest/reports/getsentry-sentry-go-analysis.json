@@ -1,11 +1,11 @@
 {
   "repository": "getsentry/sentry-go",
-  "sha": "a50ca0c304f6fc1c5fe772f81742410e188ead28",
+  "sha": "85987ef0d1390c5807445347900af378759089e2",
   "ecosystem": "Go",
   "metrics": {
     "files_analyzed": 232,
-    "loc": 49267,
-    "sloc": 40599,
+    "loc": 49124,
+    "sloc": 40542,
     "component_count": 232,
     "avg_cyclomatic_complexity": 0.0,
     "max_cyclomatic_complexity": 0,
@@ -17,7 +17,7 @@
     "dead_code_symbols": [],
     "file_complexities": [],
     "import_edges": [],
-    "test_file_count": 91,
+    "test_file_count": 94,
     "framework": "Go Gin / Echo / Fiber",
     "fitness_passed": true,
     "fitness_violation_count": 0
@@ -557,15 +557,9 @@
   ],
   "architecture_components": [
     {
-      "name": "baggage",
+      "name": "capture_external_test",
       "type": "module",
-      "file": "baggage.go",
-      "line": 1
-    },
-    {
-      "name": "baggage_test",
-      "type": "module",
-      "file": "baggage_test.go",
+      "file": "capture_external_test.go",
       "line": 1
     },
     {
@@ -647,18 +641,6 @@
       "line": 1
     },
     {
-      "name": "dsn",
-      "type": "module",
-      "file": "dsn.go",
-      "line": 1
-    },
-    {
-      "name": "dsn_test",
-      "type": "module",
-      "file": "dsn_test.go",
-      "line": 1
-    },
-    {
       "name": "dynamic_sampling_context",
       "type": "module",
       "file": "dynamic_sampling_context.go",
@@ -695,6 +677,12 @@
       "line": 1
     },
     {
+      "name": "export_test",
+      "type": "module",
+      "file": "export_test.go",
+      "line": 1
+    },
+    {
       "name": "helpers_test",
       "type": "module",
       "file": "helpers_test.go",
@@ -722,6 +710,18 @@
       "name": "interfaces_test",
       "type": "module",
       "file": "interfaces_test.go",
+      "line": 1
+    },
+    {
+      "name": "localhost",
+      "type": "module",
+      "file": "localhost.go",
+      "line": 1
+    },
+    {
+      "name": "localhost_external_test",
+      "type": "module",
+      "file": "localhost_external_test.go",
       "line": 1
     },
     {
@@ -767,27 +767,9 @@
       "line": 1
     },
     {
-      "name": "mock_transport",
+      "name": "mock_transport_test",
       "type": "module",
-      "file": "mock_transport.go",
-      "line": 1
-    },
-    {
-      "name": "mocks",
-      "type": "module",
-      "file": "mocks.go",
-      "line": 1
-    },
-    {
-      "name": "option",
-      "type": "module",
-      "file": "option.go",
-      "line": 1
-    },
-    {
-      "name": "option_test",
-      "type": "module",
-      "file": "option_test.go",
+      "file": "mock_transport_test.go",
       "line": 1
     },
     {
@@ -869,6 +851,12 @@
       "line": 1
     },
     {
+      "name": "stacktrace_binary_test",
+      "type": "module",
+      "file": "stacktrace_binary_test.go",
+      "line": 1
+    },
+    {
       "name": "stacktrace_external_test",
       "type": "module",
       "file": "stacktrace_external_test.go",
@@ -890,12 +878,6 @@
       "name": "traces_sampler",
       "type": "module",
       "file": "traces_sampler.go",
-      "line": 1
-    },
-    {
-      "name": "traces_sampler_test",
-      "type": "module",
-      "file": "traces_sampler_test.go",
       "line": 1
     },
     {
@@ -974,12 +956,6 @@
       "name": "main",
       "type": "module",
       "file": "_examples/flush/main.go",
-      "line": 1
-    },
-    {
-      "name": "main",
-      "type": "module",
-      "file": "_examples/flush-with-context/main.go",
       "line": 1
     },
     {
@@ -1325,6 +1301,12 @@
       "line": 1
     },
     {
+      "name": "transport_test",
+      "type": "module",
+      "file": "internal/debug/transport_test.go",
+      "line": 1
+    },
+    {
       "name": "log",
       "type": "module",
       "file": "internal/debuglog/log.go",
@@ -1457,9 +1439,9 @@
       "line": 1
     },
     {
-      "name": "attachments_regression_test",
+      "name": "transport",
       "type": "module",
-      "file": "internal/telemetry/attachments_regression_test.go",
+      "file": "internal/sentrytest/transport.go",
       "line": 1
     },
     {
@@ -1592,6 +1574,18 @@
       "name": "mocks",
       "type": "module",
       "file": "internal/testutils/mocks.go",
+      "line": 1
+    },
+    {
+      "name": "baggage",
+      "type": "module",
+      "file": "internal/traceutils/baggage.go",
+      "line": 1
+    },
+    {
+      "name": "baggage_test",
+      "type": "module",
+      "file": "internal/traceutils/baggage_test.go",
       "line": 1
     },
     {
@@ -1925,6 +1919,12 @@
       "line": 1
     },
     {
+      "name": "mock_log_entry_test",
+      "type": "module",
+      "file": "zap/mock_log_entry_test.go",
+      "line": 1
+    },
+    {
       "name": "sentryzap",
       "type": "module",
       "file": "zap/sentryzap.go",
@@ -1950,10 +1950,10 @@
     }
   ],
   "scorecard": {
-    "overall_score": 68.6,
-    "overall_grade": "D",
-    "technical_debt_score": 31.4,
-    "remediation_hours": 45.35,
+    "overall_score": 86.06,
+    "overall_grade": "B",
+    "technical_debt_score": 13.94,
+    "remediation_hours": 8.98,
     "dimensions": {
       "code_quality": {
         "name": "Code Quality",
@@ -1964,10 +1964,10 @@
       },
       "security": {
         "name": "Security",
-        "score": 0.0,
-        "grade": "F",
+        "score": 86.0,
+        "grade": "B",
         "weight": 0.2,
-        "details": "vulnerabilities=34, secrets=0, pipeline_security_findings=0"
+        "details": "vulnerabilities=2, secrets=0, pipeline_security_findings=0"
       },
       "maintainability": {
         "name": "Maintainability",
@@ -1985,10 +1985,10 @@
       },
       "dependency_health": {
         "name": "Dependency Health",
-        "score": 83.02,
+        "score": 84.7,
         "grade": "B",
         "weight": 0.15,
-        "details": "dependencies=328, outdated=0, vulnerable=13, has_lockfile=False"
+        "details": "dependencies=328, outdated=0, vulnerable=2, has_lockfile=False"
       },
       "pipeline_health": {
         "name": "Pipeline Health",
@@ -2002,9 +2002,9 @@
   "dependencies": [
     {
       "name": "github.com/getsentry/sentry-go",
-      "version": "1.0.0-alpha.1",
+      "version": "1.0.0-beta.2",
       "ecosystem": "golang",
-      "purl": "pkg:golang/github.com/getsentry/sentry-go@1.0.0-alpha.1",
+      "purl": "pkg:golang/github.com/getsentry/sentry-go@1.0.0-beta.2",
       "manifest_file": "cron/go.mod",
       "line": 8,
       "is_direct": true,
@@ -2067,9 +2067,9 @@
     },
     {
       "name": "github.com/getsentry/sentry-go",
-      "version": "1.0.0-alpha.1",
+      "version": "1.0.0-beta.2",
       "ecosystem": "golang",
-      "purl": "pkg:golang/github.com/getsentry/sentry-go@1.0.0-alpha.1",
+      "purl": "pkg:golang/github.com/getsentry/sentry-go@1.0.0-beta.2",
       "manifest_file": "crosstest/go.mod",
       "line": 22,
       "is_direct": true,
@@ -2080,9 +2080,9 @@
     },
     {
       "name": "github.com/getsentry/sentry-go/echo",
-      "version": "1.0.0-alpha.1",
+      "version": "1.0.0-beta.2",
       "ecosystem": "golang",
-      "purl": "pkg:golang/github.com/getsentry/sentry-go/echo@1.0.0-alpha.1",
+      "purl": "pkg:golang/github.com/getsentry/sentry-go/echo@1.0.0-beta.2",
       "manifest_file": "crosstest/go.mod",
       "line": 23,
       "is_direct": true,
@@ -2093,9 +2093,9 @@
     },
     {
       "name": "github.com/getsentry/sentry-go/fasthttp",
-      "version": "1.0.0-alpha.1",
+      "version": "1.0.0-beta.2",
       "ecosystem": "golang",
-      "purl": "pkg:golang/github.com/getsentry/sentry-go/fasthttp@1.0.0-alpha.1",
+      "purl": "pkg:golang/github.com/getsentry/sentry-go/fasthttp@1.0.0-beta.2",
       "manifest_file": "crosstest/go.mod",
       "line": 24,
       "is_direct": true,
@@ -2106,9 +2106,9 @@
     },
     {
       "name": "github.com/getsentry/sentry-go/fiber",
-      "version": "1.0.0-alpha.1",
+      "version": "1.0.0-beta.2",
       "ecosystem": "golang",
-      "purl": "pkg:golang/github.com/getsentry/sentry-go/fiber@1.0.0-alpha.1",
+      "purl": "pkg:golang/github.com/getsentry/sentry-go/fiber@1.0.0-beta.2",
       "manifest_file": "crosstest/go.mod",
       "line": 25,
       "is_direct": true,
@@ -2119,9 +2119,9 @@
     },
     {
       "name": "github.com/getsentry/sentry-go/fiberv3",
-      "version": "1.0.0-alpha.1",
+      "version": "1.0.0-beta.2",
       "ecosystem": "golang",
-      "purl": "pkg:golang/github.com/getsentry/sentry-go/fiberv3@1.0.0-alpha.1",
+      "purl": "pkg:golang/github.com/getsentry/sentry-go/fiberv3@1.0.0-beta.2",
       "manifest_file": "crosstest/go.mod",
       "line": 26,
       "is_direct": true,
@@ -2132,9 +2132,9 @@
     },
     {
       "name": "github.com/getsentry/sentry-go/gin",
-      "version": "1.0.0-alpha.1",
+      "version": "1.0.0-beta.2",
       "ecosystem": "golang",
-      "purl": "pkg:golang/github.com/getsentry/sentry-go/gin@1.0.0-alpha.1",
+      "purl": "pkg:golang/github.com/getsentry/sentry-go/gin@1.0.0-beta.2",
       "manifest_file": "crosstest/go.mod",
       "line": 27,
       "is_direct": true,
@@ -2145,9 +2145,9 @@
     },
     {
       "name": "github.com/getsentry/sentry-go/grpc",
-      "version": "1.0.0-alpha.1",
+      "version": "1.0.0-beta.2",
       "ecosystem": "golang",
-      "purl": "pkg:golang/github.com/getsentry/sentry-go/grpc@1.0.0-alpha.1",
+      "purl": "pkg:golang/github.com/getsentry/sentry-go/grpc@1.0.0-beta.2",
       "manifest_file": "crosstest/go.mod",
       "line": 28,
       "is_direct": true,
@@ -2158,9 +2158,9 @@
     },
     {
       "name": "github.com/getsentry/sentry-go/iris",
-      "version": "1.0.0-alpha.1",
+      "version": "1.0.0-beta.2",
       "ecosystem": "golang",
-      "purl": "pkg:golang/github.com/getsentry/sentry-go/iris@1.0.0-alpha.1",
+      "purl": "pkg:golang/github.com/getsentry/sentry-go/iris@1.0.0-beta.2",
       "manifest_file": "crosstest/go.mod",
       "line": 29,
       "is_direct": true,
@@ -2171,9 +2171,9 @@
     },
     {
       "name": "github.com/getsentry/sentry-go/logrus",
-      "version": "1.0.0-alpha.1",
+      "version": "1.0.0-beta.2",
       "ecosystem": "golang",
-      "purl": "pkg:golang/github.com/getsentry/sentry-go/logrus@1.0.0-alpha.1",
+      "purl": "pkg:golang/github.com/getsentry/sentry-go/logrus@1.0.0-beta.2",
       "manifest_file": "crosstest/go.mod",
       "line": 30,
       "is_direct": true,
@@ -2184,9 +2184,9 @@
     },
     {
       "name": "github.com/getsentry/sentry-go/negroni",
-      "version": "1.0.0-alpha.1",
+      "version": "1.0.0-beta.2",
       "ecosystem": "golang",
-      "purl": "pkg:golang/github.com/getsentry/sentry-go/negroni@1.0.0-alpha.1",
+      "purl": "pkg:golang/github.com/getsentry/sentry-go/negroni@1.0.0-beta.2",
       "manifest_file": "crosstest/go.mod",
       "line": 31,
       "is_direct": true,
@@ -2197,9 +2197,9 @@
     },
     {
       "name": "github.com/getsentry/sentry-go/otel",
-      "version": "1.0.0-alpha.1",
+      "version": "1.0.0-beta.2",
       "ecosystem": "golang",
-      "purl": "pkg:golang/github.com/getsentry/sentry-go/otel@1.0.0-alpha.1",
+      "purl": "pkg:golang/github.com/getsentry/sentry-go/otel@1.0.0-beta.2",
       "manifest_file": "crosstest/go.mod",
       "line": 32,
       "is_direct": true,
@@ -2210,9 +2210,9 @@
     },
     {
       "name": "github.com/getsentry/sentry-go/slog",
-      "version": "1.0.0-alpha.1",
+      "version": "1.0.0-beta.2",
       "ecosystem": "golang",
-      "purl": "pkg:golang/github.com/getsentry/sentry-go/slog@1.0.0-alpha.1",
+      "purl": "pkg:golang/github.com/getsentry/sentry-go/slog@1.0.0-beta.2",
       "manifest_file": "crosstest/go.mod",
       "line": 33,
       "is_direct": true,
@@ -2223,9 +2223,9 @@
     },
     {
       "name": "github.com/getsentry/sentry-go/zap",
-      "version": "1.0.0-alpha.1",
+      "version": "1.0.0-beta.2",
       "ecosystem": "golang",
-      "purl": "pkg:golang/github.com/getsentry/sentry-go/zap@1.0.0-alpha.1",
+      "purl": "pkg:golang/github.com/getsentry/sentry-go/zap@1.0.0-beta.2",
       "manifest_file": "crosstest/go.mod",
       "line": 34,
       "is_direct": true,
@@ -3187,18 +3187,16 @@
     },
     {
       "name": "golang.org/x/crypto",
-      "version": "0.57.0",
+      "version": "0.60.0",
       "ecosystem": "golang",
-      "purl": "pkg:golang/golang.org/x/crypto@0.57.0",
+      "purl": "pkg:golang/golang.org/x/crypto@0.60.0",
       "manifest_file": "crosstest/go.mod",
       "line": 111,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": [
-        "GO-2026-5932"
-      ]
+      "vulnerability_ids": []
     },
     {
       "name": "golang.org/x/exp",
@@ -3215,27 +3213,22 @@
     },
     {
       "name": "golang.org/x/net",
-      "version": "0.60.0",
+      "version": "0.64.0",
       "ecosystem": "golang",
-      "purl": "pkg:golang/golang.org/x/net@0.60.0",
+      "purl": "pkg:golang/golang.org/x/net@0.64.0",
       "manifest_file": "crosstest/go.mod",
       "line": 113,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": [
-        "GO-2026-6860",
-        "GO-2026-6866",
-        "GO-2026-7051",
-        "GO-2026-7052"
-      ]
+      "vulnerability_ids": []
     },
     {
       "name": "golang.org/x/sys",
-      "version": "0.48.0",
+      "version": "0.50.0",
       "ecosystem": "golang",
-      "purl": "pkg:golang/golang.org/x/sys@0.48.0",
+      "purl": "pkg:golang/golang.org/x/sys@0.50.0",
       "manifest_file": "crosstest/go.mod",
       "line": 114,
       "is_direct": false,
@@ -3246,9 +3239,9 @@
     },
     {
       "name": "golang.org/x/text",
-      "version": "0.42.0",
+      "version": "0.44.0",
       "ecosystem": "golang",
-      "purl": "pkg:golang/golang.org/x/text@0.42.0",
+      "purl": "pkg:golang/golang.org/x/text@0.44.0",
       "manifest_file": "crosstest/go.mod",
       "line": 115,
       "is_direct": false,
@@ -3324,9 +3317,9 @@
     },
     {
       "name": "github.com/getsentry/sentry-go",
-      "version": "1.0.0-alpha.1",
+      "version": "1.0.0-beta.2",
       "ecosystem": "golang",
-      "purl": "pkg:golang/github.com/getsentry/sentry-go@1.0.0-alpha.1",
+      "purl": "pkg:golang/github.com/getsentry/sentry-go@1.0.0-beta.2",
       "manifest_file": "echo/go.mod",
       "line": 8,
       "is_direct": true,
@@ -3363,27 +3356,22 @@
     },
     {
       "name": "golang.org/x/net",
-      "version": "0.60.0",
+      "version": "0.64.0",
       "ecosystem": "golang",
-      "purl": "pkg:golang/golang.org/x/net@0.60.0",
+      "purl": "pkg:golang/golang.org/x/net@0.64.0",
       "manifest_file": "echo/go.mod",
       "line": 13,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": [
-        "GO-2026-6860",
-        "GO-2026-6866",
-        "GO-2026-7051",
-        "GO-2026-7052"
-      ]
+      "vulnerability_ids": []
     },
     {
       "name": "github.com/getsentry/sentry-go",
-      "version": "1.0.0-alpha.1",
+      "version": "1.0.0-beta.2",
       "ecosystem": "golang",
-      "purl": "pkg:golang/github.com/getsentry/sentry-go@1.0.0-alpha.1",
+      "purl": "pkg:golang/github.com/getsentry/sentry-go@1.0.0-beta.2",
       "manifest_file": "fasthttp/go.mod",
       "line": 8,
       "is_direct": true,
@@ -3485,9 +3473,9 @@
     },
     {
       "name": "github.com/getsentry/sentry-go",
-      "version": "1.0.0-alpha.1",
+      "version": "1.0.0-beta.2",
       "ecosystem": "golang",
-      "purl": "pkg:golang/github.com/getsentry/sentry-go@1.0.0-alpha.1",
+      "purl": "pkg:golang/github.com/getsentry/sentry-go@1.0.0-beta.2",
       "manifest_file": "fiber/go.mod",
       "line": 8,
       "is_direct": true,
@@ -3680,9 +3668,9 @@
     },
     {
       "name": "github.com/getsentry/sentry-go",
-      "version": "1.0.0-alpha.1",
+      "version": "1.0.0-beta.2",
       "ecosystem": "golang",
-      "purl": "pkg:golang/github.com/getsentry/sentry-go@1.0.0-alpha.1",
+      "purl": "pkg:golang/github.com/getsentry/sentry-go@1.0.0-beta.2",
       "manifest_file": "fiberv3/go.mod",
       "line": 8,
       "is_direct": true,
@@ -3864,42 +3852,35 @@
     },
     {
       "name": "golang.org/x/crypto",
-      "version": "0.57.0",
+      "version": "0.60.0",
       "ecosystem": "golang",
-      "purl": "pkg:golang/golang.org/x/crypto@0.57.0",
+      "purl": "pkg:golang/golang.org/x/crypto@0.60.0",
       "manifest_file": "fiberv3/go.mod",
       "line": 25,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": [
-        "GO-2026-5932"
-      ]
+      "vulnerability_ids": []
     },
     {
       "name": "golang.org/x/net",
-      "version": "0.60.0",
+      "version": "0.64.0",
       "ecosystem": "golang",
-      "purl": "pkg:golang/golang.org/x/net@0.60.0",
+      "purl": "pkg:golang/golang.org/x/net@0.64.0",
       "manifest_file": "fiberv3/go.mod",
       "line": 26,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": [
-        "GO-2026-6860",
-        "GO-2026-6866",
-        "GO-2026-7051",
-        "GO-2026-7052"
-      ]
+      "vulnerability_ids": []
     },
     {
       "name": "golang.org/x/sys",
-      "version": "0.48.0",
+      "version": "0.50.0",
       "ecosystem": "golang",
-      "purl": "pkg:golang/golang.org/x/sys@0.48.0",
+      "purl": "pkg:golang/golang.org/x/sys@0.50.0",
       "manifest_file": "fiberv3/go.mod",
       "line": 27,
       "is_direct": false,
@@ -3910,9 +3891,9 @@
     },
     {
       "name": "golang.org/x/text",
-      "version": "0.42.0",
+      "version": "0.44.0",
       "ecosystem": "golang",
-      "purl": "pkg:golang/golang.org/x/text@0.42.0",
+      "purl": "pkg:golang/golang.org/x/text@0.44.0",
       "manifest_file": "fiberv3/go.mod",
       "line": 28,
       "is_direct": false,
@@ -3923,9 +3904,9 @@
     },
     {
       "name": "github.com/getsentry/sentry-go",
-      "version": "1.0.0-alpha.1",
+      "version": "1.0.0-beta.2",
       "ecosystem": "golang",
-      "purl": "pkg:golang/github.com/getsentry/sentry-go@1.0.0-alpha.1",
+      "purl": "pkg:golang/github.com/getsentry/sentry-go@1.0.0-beta.2",
       "manifest_file": "gin/go.mod",
       "line": 8,
       "is_direct": true,
@@ -4222,42 +4203,35 @@
     },
     {
       "name": "golang.org/x/crypto",
-      "version": "0.57.0",
+      "version": "0.60.0",
       "ecosystem": "golang",
-      "purl": "pkg:golang/golang.org/x/crypto@0.57.0",
+      "purl": "pkg:golang/golang.org/x/crypto@0.60.0",
       "manifest_file": "gin/go.mod",
       "line": 34,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": [
-        "GO-2026-5932"
-      ]
+      "vulnerability_ids": []
     },
     {
       "name": "golang.org/x/net",
-      "version": "0.60.0",
+      "version": "0.64.0",
       "ecosystem": "golang",
-      "purl": "pkg:golang/golang.org/x/net@0.60.0",
+      "purl": "pkg:golang/golang.org/x/net@0.64.0",
       "manifest_file": "gin/go.mod",
       "line": 35,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": [
-        "GO-2026-6860",
-        "GO-2026-6866",
-        "GO-2026-7051",
-        "GO-2026-7052"
-      ]
+      "vulnerability_ids": []
     },
     {
       "name": "golang.org/x/sys",
-      "version": "0.48.0",
+      "version": "0.50.0",
       "ecosystem": "golang",
-      "purl": "pkg:golang/golang.org/x/sys@0.48.0",
+      "purl": "pkg:golang/golang.org/x/sys@0.50.0",
       "manifest_file": "gin/go.mod",
       "line": 36,
       "is_direct": false,
@@ -4268,9 +4242,9 @@
     },
     {
       "name": "golang.org/x/text",
-      "version": "0.42.0",
+      "version": "0.44.0",
       "ecosystem": "golang",
-      "purl": "pkg:golang/golang.org/x/text@0.42.0",
+      "purl": "pkg:golang/golang.org/x/text@0.44.0",
       "manifest_file": "gin/go.mod",
       "line": 37,
       "is_direct": false,
@@ -4411,9 +4385,9 @@
     },
     {
       "name": "github.com/getsentry/sentry-go",
-      "version": "1.0.0-alpha.1",
+      "version": "1.0.0-beta.2",
       "ecosystem": "golang",
-      "purl": "pkg:golang/github.com/getsentry/sentry-go@1.0.0-alpha.1",
+      "purl": "pkg:golang/github.com/getsentry/sentry-go@1.0.0-beta.2",
       "manifest_file": "grpc/go.mod",
       "line": 8,
       "is_direct": true,
@@ -4502,27 +4476,22 @@
     },
     {
       "name": "golang.org/x/net",
-      "version": "0.60.0",
+      "version": "0.64.0",
       "ecosystem": "golang",
-      "purl": "pkg:golang/golang.org/x/net@0.60.0",
+      "purl": "pkg:golang/golang.org/x/net@0.64.0",
       "manifest_file": "grpc/go.mod",
       "line": 18,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": [
-        "GO-2026-6860",
-        "GO-2026-6866",
-        "GO-2026-7051",
-        "GO-2026-7052"
-      ]
+      "vulnerability_ids": []
     },
     {
       "name": "golang.org/x/sys",
-      "version": "0.48.0",
+      "version": "0.50.0",
       "ecosystem": "golang",
-      "purl": "pkg:golang/golang.org/x/sys@0.48.0",
+      "purl": "pkg:golang/golang.org/x/sys@0.50.0",
       "manifest_file": "grpc/go.mod",
       "line": 19,
       "is_direct": false,
@@ -4533,9 +4502,9 @@
     },
     {
       "name": "golang.org/x/text",
-      "version": "0.42.0",
+      "version": "0.44.0",
       "ecosystem": "golang",
-      "purl": "pkg:golang/golang.org/x/text@0.42.0",
+      "purl": "pkg:golang/golang.org/x/text@0.44.0",
       "manifest_file": "grpc/go.mod",
       "line": 20,
       "is_direct": false,
@@ -4572,9 +4541,9 @@
     },
     {
       "name": "github.com/getsentry/sentry-go",
-      "version": "1.0.0-alpha.1",
+      "version": "1.0.0-beta.2",
       "ecosystem": "golang",
-      "purl": "pkg:golang/github.com/getsentry/sentry-go@1.0.0-alpha.1",
+      "purl": "pkg:golang/github.com/getsentry/sentry-go@1.0.0-beta.2",
       "manifest_file": "iris/go.mod",
       "line": 8,
       "is_direct": true,
@@ -5339,18 +5308,16 @@
     },
     {
       "name": "golang.org/x/crypto",
-      "version": "0.57.0",
+      "version": "0.60.0",
       "ecosystem": "golang",
-      "purl": "pkg:golang/golang.org/x/crypto@0.57.0",
+      "purl": "pkg:golang/golang.org/x/crypto@0.60.0",
       "manifest_file": "iris/go.mod",
       "line": 70,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": [
-        "GO-2026-5932"
-      ]
+      "vulnerability_ids": []
     },
     {
       "name": "golang.org/x/exp",
@@ -5367,27 +5334,22 @@
     },
     {
       "name": "golang.org/x/net",
-      "version": "0.60.0",
+      "version": "0.64.0",
       "ecosystem": "golang",
-      "purl": "pkg:golang/golang.org/x/net@0.60.0",
+      "purl": "pkg:golang/golang.org/x/net@0.64.0",
       "manifest_file": "iris/go.mod",
       "line": 72,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": [
-        "GO-2026-6860",
-        "GO-2026-6866",
-        "GO-2026-7051",
-        "GO-2026-7052"
-      ]
+      "vulnerability_ids": []
     },
     {
       "name": "golang.org/x/sys",
-      "version": "0.48.0",
+      "version": "0.50.0",
       "ecosystem": "golang",
-      "purl": "pkg:golang/golang.org/x/sys@0.48.0",
+      "purl": "pkg:golang/golang.org/x/sys@0.50.0",
       "manifest_file": "iris/go.mod",
       "line": 73,
       "is_direct": false,
@@ -5398,9 +5360,9 @@
     },
     {
       "name": "golang.org/x/text",
-      "version": "0.42.0",
+      "version": "0.44.0",
       "ecosystem": "golang",
-      "purl": "pkg:golang/golang.org/x/text@0.42.0",
+      "purl": "pkg:golang/golang.org/x/text@0.44.0",
       "manifest_file": "iris/go.mod",
       "line": 74,
       "is_direct": false,
@@ -5489,9 +5451,9 @@
     },
     {
       "name": "github.com/getsentry/sentry-go",
-      "version": "1.0.0-alpha.1",
+      "version": "1.0.0-beta.2",
       "ecosystem": "golang",
-      "purl": "pkg:golang/github.com/getsentry/sentry-go@1.0.0-alpha.1",
+      "purl": "pkg:golang/github.com/getsentry/sentry-go@1.0.0-beta.2",
       "manifest_file": "logrus/go.mod",
       "line": 8,
       "is_direct": true,
@@ -5567,9 +5529,9 @@
     },
     {
       "name": "github.com/getsentry/sentry-go",
-      "version": "1.0.0-alpha.1",
+      "version": "1.0.0-beta.2",
       "ecosystem": "golang",
-      "purl": "pkg:golang/github.com/getsentry/sentry-go@1.0.0-alpha.1",
+      "purl": "pkg:golang/github.com/getsentry/sentry-go@1.0.0-beta.2",
       "manifest_file": "negroni/go.mod",
       "line": 8,
       "is_direct": true,
@@ -5606,9 +5568,9 @@
     },
     {
       "name": "github.com/getsentry/sentry-go",
-      "version": "1.0.0-alpha.1",
+      "version": "1.0.0-beta.2",
       "ecosystem": "golang",
-      "purl": "pkg:golang/github.com/getsentry/sentry-go@1.0.0-alpha.1",
+      "purl": "pkg:golang/github.com/getsentry/sentry-go@1.0.0-beta.2",
       "manifest_file": "otel/go.mod",
       "line": 8,
       "is_direct": true,
@@ -5697,9 +5659,9 @@
     },
     {
       "name": "github.com/getsentry/sentry-go",
-      "version": "1.0.0-alpha.1",
+      "version": "1.0.0-beta.2",
       "ecosystem": "golang",
-      "purl": "pkg:golang/github.com/getsentry/sentry-go@1.0.0-alpha.1",
+      "purl": "pkg:golang/github.com/getsentry/sentry-go@1.0.0-beta.2",
       "manifest_file": "otel/otlp/go.mod",
       "line": 8,
       "is_direct": true,
@@ -5905,27 +5867,22 @@
     },
     {
       "name": "golang.org/x/net",
-      "version": "0.60.0",
+      "version": "0.64.0",
       "ecosystem": "golang",
-      "purl": "pkg:golang/golang.org/x/net@0.60.0",
+      "purl": "pkg:golang/golang.org/x/net@0.64.0",
       "manifest_file": "otel/otlp/go.mod",
       "line": 27,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": [
-        "GO-2026-6860",
-        "GO-2026-6866",
-        "GO-2026-7051",
-        "GO-2026-7052"
-      ]
+      "vulnerability_ids": []
     },
     {
       "name": "golang.org/x/sys",
-      "version": "0.48.0",
+      "version": "0.50.0",
       "ecosystem": "golang",
-      "purl": "pkg:golang/golang.org/x/sys@0.48.0",
+      "purl": "pkg:golang/golang.org/x/sys@0.50.0",
       "manifest_file": "otel/otlp/go.mod",
       "line": 28,
       "is_direct": false,
@@ -5936,9 +5893,9 @@
     },
     {
       "name": "golang.org/x/text",
-      "version": "0.42.0",
+      "version": "0.44.0",
       "ecosystem": "golang",
-      "purl": "pkg:golang/golang.org/x/text@0.42.0",
+      "purl": "pkg:golang/golang.org/x/text@0.44.0",
       "manifest_file": "otel/otlp/go.mod",
       "line": 29,
       "is_direct": false,
@@ -6001,9 +5958,9 @@
     },
     {
       "name": "github.com/getsentry/sentry-go",
-      "version": "1.0.0-alpha.1",
+      "version": "1.0.0-beta.2",
       "ecosystem": "golang",
-      "purl": "pkg:golang/github.com/getsentry/sentry-go@1.0.0-alpha.1",
+      "purl": "pkg:golang/github.com/getsentry/sentry-go@1.0.0-beta.2",
       "manifest_file": "slog/go.mod",
       "line": 8,
       "is_direct": true,
@@ -6066,9 +6023,9 @@
     },
     {
       "name": "github.com/getsentry/sentry-go",
-      "version": "1.0.0-alpha.1",
+      "version": "1.0.0-beta.2",
       "ecosystem": "golang",
-      "purl": "pkg:golang/github.com/getsentry/sentry-go@1.0.0-alpha.1",
+      "purl": "pkg:golang/github.com/getsentry/sentry-go@1.0.0-beta.2",
       "manifest_file": "sql/go.mod",
       "line": 9,
       "is_direct": true,
@@ -6118,9 +6075,9 @@
     },
     {
       "name": "github.com/getsentry/sentry-go",
-      "version": "1.0.0-alpha.1",
+      "version": "1.0.0-beta.2",
       "ecosystem": "golang",
-      "purl": "pkg:golang/github.com/getsentry/sentry-go@1.0.0-alpha.1",
+      "purl": "pkg:golang/github.com/getsentry/sentry-go@1.0.0-beta.2",
       "manifest_file": "zap/go.mod",
       "line": 8,
       "is_direct": true,
@@ -6209,9 +6166,9 @@
     },
     {
       "name": "github.com/getsentry/sentry-go",
-      "version": "1.0.0-alpha.1",
+      "version": "1.0.0-beta.2",
       "ecosystem": "golang",
-      "purl": "pkg:golang/github.com/getsentry/sentry-go@1.0.0-alpha.1",
+      "purl": "pkg:golang/github.com/getsentry/sentry-go@1.0.0-beta.2",
       "manifest_file": "zerolog/go.mod",
       "line": 9,
       "is_direct": true,
@@ -6327,123 +6284,6 @@
       "line": 37
     },
     {
-      "id": "GO-2026-5932",
-      "package": "golang.org/x/crypto",
-      "purl": "pkg:golang/golang.org/x/crypto@0.57.0",
-      "installed_version": "0.57.0",
-      "fixed_version": null,
-      "severity": "MEDIUM",
-      "cvss_score": null,
-      "summary": "",
-      "reachability": "UNREACHABLE_DORMANT",
-      "manifest_file": "crosstest/go.mod",
-      "line": 111
-    },
-    {
-      "id": "GO-2026-6860",
-      "package": "golang.org/x/net",
-      "purl": "pkg:golang/golang.org/x/net@0.60.0",
-      "installed_version": "0.60.0",
-      "fixed_version": null,
-      "severity": "MEDIUM",
-      "cvss_score": null,
-      "summary": "",
-      "reachability": "UNREACHABLE_DORMANT",
-      "manifest_file": "crosstest/go.mod",
-      "line": 113
-    },
-    {
-      "id": "GO-2026-6866",
-      "package": "golang.org/x/net",
-      "purl": "pkg:golang/golang.org/x/net@0.60.0",
-      "installed_version": "0.60.0",
-      "fixed_version": null,
-      "severity": "MEDIUM",
-      "cvss_score": null,
-      "summary": "",
-      "reachability": "UNREACHABLE_DORMANT",
-      "manifest_file": "crosstest/go.mod",
-      "line": 113
-    },
-    {
-      "id": "GO-2026-7051",
-      "package": "golang.org/x/net",
-      "purl": "pkg:golang/golang.org/x/net@0.60.0",
-      "installed_version": "0.60.0",
-      "fixed_version": null,
-      "severity": "MEDIUM",
-      "cvss_score": null,
-      "summary": "",
-      "reachability": "UNREACHABLE_DORMANT",
-      "manifest_file": "crosstest/go.mod",
-      "line": 113
-    },
-    {
-      "id": "GO-2026-7052",
-      "package": "golang.org/x/net",
-      "purl": "pkg:golang/golang.org/x/net@0.60.0",
-      "installed_version": "0.60.0",
-      "fixed_version": null,
-      "severity": "MEDIUM",
-      "cvss_score": null,
-      "summary": "",
-      "reachability": "UNREACHABLE_DORMANT",
-      "manifest_file": "crosstest/go.mod",
-      "line": 113
-    },
-    {
-      "id": "GO-2026-6860",
-      "package": "golang.org/x/net",
-      "purl": "pkg:golang/golang.org/x/net@0.60.0",
-      "installed_version": "0.60.0",
-      "fixed_version": null,
-      "severity": "MEDIUM",
-      "cvss_score": null,
-      "summary": "",
-      "reachability": "UNREACHABLE_DORMANT",
-      "manifest_file": "echo/go.mod",
-      "line": 13
-    },
-    {
-      "id": "GO-2026-6866",
-      "package": "golang.org/x/net",
-      "purl": "pkg:golang/golang.org/x/net@0.60.0",
-      "installed_version": "0.60.0",
-      "fixed_version": null,
-      "severity": "MEDIUM",
-      "cvss_score": null,
-      "summary": "",
-      "reachability": "UNREACHABLE_DORMANT",
-      "manifest_file": "echo/go.mod",
-      "line": 13
-    },
-    {
-      "id": "GO-2026-7051",
-      "package": "golang.org/x/net",
-      "purl": "pkg:golang/golang.org/x/net@0.60.0",
-      "installed_version": "0.60.0",
-      "fixed_version": null,
-      "severity": "MEDIUM",
-      "cvss_score": null,
-      "summary": "",
-      "reachability": "UNREACHABLE_DORMANT",
-      "manifest_file": "echo/go.mod",
-      "line": 13
-    },
-    {
-      "id": "GO-2026-7052",
-      "package": "golang.org/x/net",
-      "purl": "pkg:golang/golang.org/x/net@0.60.0",
-      "installed_version": "0.60.0",
-      "fixed_version": null,
-      "severity": "MEDIUM",
-      "cvss_score": null,
-      "summary": "",
-      "reachability": "UNREACHABLE_DORMANT",
-      "manifest_file": "echo/go.mod",
-      "line": 13
-    },
-    {
       "id": "GO-2026-5912",
       "package": "github.com/gofiber/fiber/v3",
       "purl": "pkg:golang/github.com/gofiber/fiber/v3@3.3.0",
@@ -6455,305 +6295,6 @@
       "reachability": "UNREACHABLE_DORMANT",
       "manifest_file": "fiberv3/go.mod",
       "line": 9
-    },
-    {
-      "id": "GO-2026-5932",
-      "package": "golang.org/x/crypto",
-      "purl": "pkg:golang/golang.org/x/crypto@0.57.0",
-      "installed_version": "0.57.0",
-      "fixed_version": null,
-      "severity": "MEDIUM",
-      "cvss_score": null,
-      "summary": "",
-      "reachability": "UNREACHABLE_DORMANT",
-      "manifest_file": "fiberv3/go.mod",
-      "line": 25
-    },
-    {
-      "id": "GO-2026-6860",
-      "package": "golang.org/x/net",
-      "purl": "pkg:golang/golang.org/x/net@0.60.0",
-      "installed_version": "0.60.0",
-      "fixed_version": null,
-      "severity": "MEDIUM",
-      "cvss_score": null,
-      "summary": "",
-      "reachability": "UNREACHABLE_DORMANT",
-      "manifest_file": "fiberv3/go.mod",
-      "line": 26
-    },
-    {
-      "id": "GO-2026-6866",
-      "package": "golang.org/x/net",
-      "purl": "pkg:golang/golang.org/x/net@0.60.0",
-      "installed_version": "0.60.0",
-      "fixed_version": null,
-      "severity": "MEDIUM",
-      "cvss_score": null,
-      "summary": "",
-      "reachability": "UNREACHABLE_DORMANT",
-      "manifest_file": "fiberv3/go.mod",
-      "line": 26
-    },
-    {
-      "id": "GO-2026-7051",
-      "package": "golang.org/x/net",
-      "purl": "pkg:golang/golang.org/x/net@0.60.0",
-      "installed_version": "0.60.0",
-      "fixed_version": null,
-      "severity": "MEDIUM",
-      "cvss_score": null,
-      "summary": "",
-      "reachability": "UNREACHABLE_DORMANT",
-      "manifest_file": "fiberv3/go.mod",
-      "line": 26
-    },
-    {
-      "id": "GO-2026-7052",
-      "package": "golang.org/x/net",
-      "purl": "pkg:golang/golang.org/x/net@0.60.0",
-      "installed_version": "0.60.0",
-      "fixed_version": null,
-      "severity": "MEDIUM",
-      "cvss_score": null,
-      "summary": "",
-      "reachability": "UNREACHABLE_DORMANT",
-      "manifest_file": "fiberv3/go.mod",
-      "line": 26
-    },
-    {
-      "id": "GO-2026-5932",
-      "package": "golang.org/x/crypto",
-      "purl": "pkg:golang/golang.org/x/crypto@0.57.0",
-      "installed_version": "0.57.0",
-      "fixed_version": null,
-      "severity": "MEDIUM",
-      "cvss_score": null,
-      "summary": "",
-      "reachability": "UNREACHABLE_DORMANT",
-      "manifest_file": "gin/go.mod",
-      "line": 34
-    },
-    {
-      "id": "GO-2026-6860",
-      "package": "golang.org/x/net",
-      "purl": "pkg:golang/golang.org/x/net@0.60.0",
-      "installed_version": "0.60.0",
-      "fixed_version": null,
-      "severity": "MEDIUM",
-      "cvss_score": null,
-      "summary": "",
-      "reachability": "UNREACHABLE_DORMANT",
-      "manifest_file": "gin/go.mod",
-      "line": 35
-    },
-    {
-      "id": "GO-2026-6866",
-      "package": "golang.org/x/net",
-      "purl": "pkg:golang/golang.org/x/net@0.60.0",
-      "installed_version": "0.60.0",
-      "fixed_version": null,
-      "severity": "MEDIUM",
-      "cvss_score": null,
-      "summary": "",
-      "reachability": "UNREACHABLE_DORMANT",
-      "manifest_file": "gin/go.mod",
-      "line": 35
-    },
-    {
-      "id": "GO-2026-7051",
-      "package": "golang.org/x/net",
-      "purl": "pkg:golang/golang.org/x/net@0.60.0",
-      "installed_version": "0.60.0",
-      "fixed_version": null,
-      "severity": "MEDIUM",
-      "cvss_score": null,
-      "summary": "",
-      "reachability": "UNREACHABLE_DORMANT",
-      "manifest_file": "gin/go.mod",
-      "line": 35
-    },
-    {
-      "id": "GO-2026-7052",
-      "package": "golang.org/x/net",
-      "purl": "pkg:golang/golang.org/x/net@0.60.0",
-      "installed_version": "0.60.0",
-      "fixed_version": null,
-      "severity": "MEDIUM",
-      "cvss_score": null,
-      "summary": "",
-      "reachability": "UNREACHABLE_DORMANT",
-      "manifest_file": "gin/go.mod",
-      "line": 35
-    },
-    {
-      "id": "GO-2026-6860",
-      "package": "golang.org/x/net",
-      "purl": "pkg:golang/golang.org/x/net@0.60.0",
-      "installed_version": "0.60.0",
-      "fixed_version": null,
-      "severity": "MEDIUM",
-      "cvss_score": null,
-      "summary": "",
-      "reachability": "UNREACHABLE_DORMANT",
-      "manifest_file": "grpc/go.mod",
-      "line": 18
-    },
-    {
-      "id": "GO-2026-6866",
-      "package": "golang.org/x/net",
-      "purl": "pkg:golang/golang.org/x/net@0.60.0",
-      "installed_version": "0.60.0",
-      "fixed_version": null,
-      "severity": "MEDIUM",
-      "cvss_score": null,
-      "summary": "",
-      "reachability": "UNREACHABLE_DORMANT",
-      "manifest_file": "grpc/go.mod",
-      "line": 18
-    },
-    {
-      "id": "GO-2026-7051",
-      "package": "golang.org/x/net",
-      "purl": "pkg:golang/golang.org/x/net@0.60.0",
-      "installed_version": "0.60.0",
-      "fixed_version": null,
-      "severity": "MEDIUM",
-      "cvss_score": null,
-      "summary": "",
-      "reachability": "UNREACHABLE_DORMANT",
-      "manifest_file": "grpc/go.mod",
-      "line": 18
-    },
-    {
-      "id": "GO-2026-7052",
-      "package": "golang.org/x/net",
-      "purl": "pkg:golang/golang.org/x/net@0.60.0",
-      "installed_version": "0.60.0",
-      "fixed_version": null,
-      "severity": "MEDIUM",
-      "cvss_score": null,
-      "summary": "",
-      "reachability": "UNREACHABLE_DORMANT",
-      "manifest_file": "grpc/go.mod",
-      "line": 18
-    },
-    {
-      "id": "GO-2026-5932",
-      "package": "golang.org/x/crypto",
-      "purl": "pkg:golang/golang.org/x/crypto@0.57.0",
-      "installed_version": "0.57.0",
-      "fixed_version": null,
-      "severity": "MEDIUM",
-      "cvss_score": null,
-      "summary": "",
-      "reachability": "UNREACHABLE_DORMANT",
-      "manifest_file": "iris/go.mod",
-      "line": 70
-    },
-    {
-      "id": "GO-2026-6860",
-      "package": "golang.org/x/net",
-      "purl": "pkg:golang/golang.org/x/net@0.60.0",
-      "installed_version": "0.60.0",
-      "fixed_version": null,
-      "severity": "MEDIUM",
-      "cvss_score": null,
-      "summary": "",
-      "reachability": "UNREACHABLE_DORMANT",
-      "manifest_file": "iris/go.mod",
-      "line": 72
-    },
-    {
-      "id": "GO-2026-6866",
-      "package": "golang.org/x/net",
-      "purl": "pkg:golang/golang.org/x/net@0.60.0",
-      "installed_version": "0.60.0",
-      "fixed_version": null,
-      "severity": "MEDIUM",
-      "cvss_score": null,
-      "summary": "",
-      "reachability": "UNREACHABLE_DORMANT",
-      "manifest_file": "iris/go.mod",
-      "line": 72
-    },
-    {
-      "id": "GO-2026-7051",
-      "package": "golang.org/x/net",
-      "purl": "pkg:golang/golang.org/x/net@0.60.0",
-      "installed_version": "0.60.0",
-      "fixed_version": null,
-      "severity": "MEDIUM",
-      "cvss_score": null,
-      "summary": "",
-      "reachability": "UNREACHABLE_DORMANT",
-      "manifest_file": "iris/go.mod",
-      "line": 72
-    },
-    {
-      "id": "GO-2026-7052",
-      "package": "golang.org/x/net",
-      "purl": "pkg:golang/golang.org/x/net@0.60.0",
-      "installed_version": "0.60.0",
-      "fixed_version": null,
-      "severity": "MEDIUM",
-      "cvss_score": null,
-      "summary": "",
-      "reachability": "UNREACHABLE_DORMANT",
-      "manifest_file": "iris/go.mod",
-      "line": 72
-    },
-    {
-      "id": "GO-2026-6860",
-      "package": "golang.org/x/net",
-      "purl": "pkg:golang/golang.org/x/net@0.60.0",
-      "installed_version": "0.60.0",
-      "fixed_version": null,
-      "severity": "MEDIUM",
-      "cvss_score": null,
-      "summary": "",
-      "reachability": "UNREACHABLE_DORMANT",
-      "manifest_file": "otel/otlp/go.mod",
-      "line": 27
-    },
-    {
-      "id": "GO-2026-6866",
-      "package": "golang.org/x/net",
-      "purl": "pkg:golang/golang.org/x/net@0.60.0",
-      "installed_version": "0.60.0",
-      "fixed_version": null,
-      "severity": "MEDIUM",
-      "cvss_score": null,
-      "summary": "",
-      "reachability": "UNREACHABLE_DORMANT",
-      "manifest_file": "otel/otlp/go.mod",
-      "line": 27
-    },
-    {
-      "id": "GO-2026-7051",
-      "package": "golang.org/x/net",
-      "purl": "pkg:golang/golang.org/x/net@0.60.0",
-      "installed_version": "0.60.0",
-      "fixed_version": null,
-      "severity": "MEDIUM",
-      "cvss_score": null,
-      "summary": "",
-      "reachability": "UNREACHABLE_DORMANT",
-      "manifest_file": "otel/otlp/go.mod",
-      "line": 27
-    },
-    {
-      "id": "GO-2026-7052",
-      "package": "golang.org/x/net",
-      "purl": "pkg:golang/golang.org/x/net@0.60.0",
-      "installed_version": "0.60.0",
-      "fixed_version": null,
-      "severity": "MEDIUM",
-      "cvss_score": null,
-      "summary": "",
-      "reachability": "UNREACHABLE_DORMANT",
-      "manifest_file": "otel/otlp/go.mod",
-      "line": 27
     }
   ],
   "secrets": [],

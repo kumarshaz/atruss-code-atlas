@@ -2,7 +2,7 @@
   "$schema": "http://cyclonedx.org/schema/bom-1.6.schema.json",
   "bomFormat": "CycloneDX",
   "specVersion": "1.6",
-  "serialNumber": "urn:uuid:3fa20385-9713-4e51-a6dc-d21245045fe2",
+  "serialNumber": "urn:uuid:cc6e487c-6e7f-4cdd-ab78-17618ac84860",
   "version": 1,
   "metadata": {
     "tools": {
@@ -16,9 +16,9 @@
     },
     "component": {
       "type": "application",
-      "bom-ref": "pkg:github/apache/activemq@c3a65a199bc914606b2c88f370ac19cdd2f21484",
+      "bom-ref": "pkg:github/apache/activemq@1b26966887c8f2dfe393ad349434fc20f0ce99f5",
       "name": "apache/activemq",
-      "version": "c3a65a199bc914606b2c88f370ac19cdd2f21484"
+      "version": "1b26966887c8f2dfe393ad349434fc20f0ce99f5"
     }
   },
   "components": [
@@ -81,7 +81,7 @@
         },
         {
           "name": "atruss:manifest_files",
-          "value": "activemq-console/pom.xml,activemq-http/pom.xml,activemq-jms-pool/pom.xml,activemq-kahadb-store/pom.xml,activemq-mqtt/pom.xml,activemq-opentelemetry/pom.xml,activemq-osgi/pom.xml,activemq-pool/pom.xml,activemq-shiro/pom.xml,activemq-spring/pom.xml,activemq-stomp/pom.xml,activemq-unit-tests/pom.xml,activemq-web-console/pom.xml,activemq-web-demo/pom.xml,activemq-web/pom.xml,assembly/pom.xml"
+          "value": "activemq-console/pom.xml,activemq-http/pom.xml,activemq-jaas-oauth2/pom.xml,activemq-jms-pool/pom.xml,activemq-kahadb-store/pom.xml,activemq-mqtt/pom.xml,activemq-opentelemetry/pom.xml,activemq-osgi/pom.xml,activemq-pool/pom.xml,activemq-prometheus/pom.xml,activemq-shiro/pom.xml,activemq-spring/pom.xml,activemq-stomp/pom.xml,activemq-unit-tests/pom.xml,activemq-web-console/pom.xml,activemq-web-demo/pom.xml,activemq-web/pom.xml,assembly/pom.xml"
         }
       ]
     },
@@ -334,6 +334,27 @@
         {
           "name": "atruss:manifest_files",
           "value": "activemq-spring/pom.xml,activemq-web/pom.xml,assembly/pom.xml"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:maven/${project.groupId}/activemq-prometheus",
+      "name": "${project.groupId}:activemq-prometheus",
+      "purl": "pkg:maven/${project.groupId}/activemq-prometheus",
+      "scope": "required",
+      "properties": [
+        {
+          "name": "atruss:ecosystem",
+          "value": "Maven"
+        },
+        {
+          "name": "atruss:is_direct",
+          "value": "true"
+        },
+        {
+          "name": "atruss:manifest_files",
+          "value": "assembly/pom.xml"
         }
       ]
     },
@@ -1138,6 +1159,69 @@
     },
     {
       "type": "library",
+      "bom-ref": "pkg:maven/io.prometheus/prometheus-metrics-exposition-formats",
+      "name": "io.prometheus:prometheus-metrics-exposition-formats",
+      "purl": "pkg:maven/io.prometheus/prometheus-metrics-exposition-formats",
+      "scope": "required",
+      "properties": [
+        {
+          "name": "atruss:ecosystem",
+          "value": "Maven"
+        },
+        {
+          "name": "atruss:is_direct",
+          "value": "true"
+        },
+        {
+          "name": "atruss:manifest_files",
+          "value": "activemq-prometheus/pom.xml"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:maven/io.prometheus/prometheus-metrics-exposition-textformats",
+      "name": "io.prometheus:prometheus-metrics-exposition-textformats",
+      "purl": "pkg:maven/io.prometheus/prometheus-metrics-exposition-textformats",
+      "scope": "required",
+      "properties": [
+        {
+          "name": "atruss:ecosystem",
+          "value": "Maven"
+        },
+        {
+          "name": "atruss:is_direct",
+          "value": "true"
+        },
+        {
+          "name": "atruss:manifest_files",
+          "value": "activemq-prometheus/pom.xml"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:maven/io.prometheus/prometheus-metrics-model",
+      "name": "io.prometheus:prometheus-metrics-model",
+      "purl": "pkg:maven/io.prometheus/prometheus-metrics-model",
+      "scope": "required",
+      "properties": [
+        {
+          "name": "atruss:ecosystem",
+          "value": "Maven"
+        },
+        {
+          "name": "atruss:is_direct",
+          "value": "true"
+        },
+        {
+          "name": "atruss:manifest_files",
+          "value": "activemq-prometheus/pom.xml"
+        }
+      ]
+    },
+    {
+      "type": "library",
       "bom-ref": "pkg:maven/jakarta.activation/jakarta.activation-api",
       "name": "jakarta.activation:jakarta.activation-api",
       "purl": "pkg:maven/jakarta.activation/jakarta.activation-api",
@@ -1324,7 +1408,7 @@
         },
         {
           "name": "atruss:manifest_files",
-          "value": "activemq-web-console/pom.xml,activemq-web/pom.xml,assembly/pom.xml"
+          "value": "activemq-prometheus/pom.xml,activemq-web-console/pom.xml,activemq-web/pom.xml,assembly/pom.xml"
         }
       ]
     },
@@ -1408,7 +1492,7 @@
         },
         {
           "name": "atruss:manifest_files",
-          "value": "activemq-amqp/pom.xml,activemq-broker/pom.xml,activemq-client/pom.xml,activemq-console/pom.xml,activemq-http/pom.xml,activemq-jaas-oauth2/pom.xml,activemq-jaas/pom.xml,activemq-jdbc-store/pom.xml,activemq-jms-pool/pom.xml,activemq-kahadb-store/pom.xml,activemq-karaf-itest/pom.xml,activemq-karaf/pom.xml,activemq-log4j-appender/pom.xml,activemq-mqtt/pom.xml,activemq-opentelemetry/pom.xml,activemq-openwire-legacy/pom.xml,activemq-pool/pom.xml,activemq-protobuf-test/pom.xml,activemq-protobuf/pom.xml,activemq-ra/pom.xml,activemq-rar/pom.xml,activemq-runtime-config/pom.xml,activemq-shiro/pom.xml,activemq-spring/pom.xml,activemq-stomp/pom.xml,activemq-tooling/activemq-joram-jms-tests/pom.xml,activemq-tooling/activemq-junit/pom.xml,activemq-tooling/activemq-maven-plugin/pom.xml,activemq-tooling/activemq-perf-maven-plugin/pom.xml,activemq-unit-tests/pom.xml,activemq-web-console/pom.xml,activemq-web-demo/pom.xml,activemq-web/pom.xml,assembly/pom.xml"
+          "value": "activemq-amqp/pom.xml,activemq-broker/pom.xml,activemq-client/pom.xml,activemq-console/pom.xml,activemq-http/pom.xml,activemq-jaas-oauth2/pom.xml,activemq-jaas/pom.xml,activemq-jdbc-store/pom.xml,activemq-jms-pool/pom.xml,activemq-kahadb-store/pom.xml,activemq-karaf-itest/pom.xml,activemq-karaf/pom.xml,activemq-log4j-appender/pom.xml,activemq-mqtt/pom.xml,activemq-opentelemetry/pom.xml,activemq-openwire-legacy/pom.xml,activemq-pool/pom.xml,activemq-prometheus/pom.xml,activemq-protobuf-test/pom.xml,activemq-protobuf/pom.xml,activemq-ra/pom.xml,activemq-rar/pom.xml,activemq-runtime-config/pom.xml,activemq-shiro/pom.xml,activemq-spring/pom.xml,activemq-stomp/pom.xml,activemq-tooling/activemq-joram-jms-tests/pom.xml,activemq-tooling/activemq-junit/pom.xml,activemq-tooling/activemq-maven-plugin/pom.xml,activemq-tooling/activemq-perf-maven-plugin/pom.xml,activemq-unit-tests/pom.xml,activemq-web-console/pom.xml,activemq-web-demo/pom.xml,activemq-web/pom.xml,assembly/pom.xml"
         }
       ]
     },
@@ -4319,7 +4403,7 @@
         },
         {
           "name": "atruss:manifest_files",
-          "value": "activemq-amqp/pom.xml,activemq-client/pom.xml,activemq-console/pom.xml,activemq-http/pom.xml,activemq-jaas-oauth2/pom.xml,activemq-jaas/pom.xml,activemq-jms-pool/pom.xml,activemq-karaf-itest/pom.xml,activemq-karaf/pom.xml,activemq-pool/pom.xml,activemq-runtime-config/pom.xml,activemq-spring/pom.xml,activemq-unit-tests/pom.xml,activemq-web-console/pom.xml,assembly/pom.xml"
+          "value": "activemq-amqp/pom.xml,activemq-client/pom.xml,activemq-console/pom.xml,activemq-http/pom.xml,activemq-jaas-oauth2/pom.xml,activemq-jaas/pom.xml,activemq-jms-pool/pom.xml,activemq-karaf-itest/pom.xml,activemq-karaf/pom.xml,activemq-pool/pom.xml,activemq-prometheus/pom.xml,activemq-runtime-config/pom.xml,activemq-spring/pom.xml,activemq-unit-tests/pom.xml,activemq-web-console/pom.xml,assembly/pom.xml"
         }
       ]
     },
@@ -4663,7 +4747,7 @@
   ],
   "dependencies": [
     {
-      "ref": "pkg:github/apache/activemq@c3a65a199bc914606b2c88f370ac19cdd2f21484",
+      "ref": "pkg:github/apache/activemq@1b26966887c8f2dfe393ad349434fc20f0ce99f5",
       "dependsOn": [
         "pkg:maven/${project.groupId}/activemq-all",
         "pkg:maven/${project.groupId}/activemq-amqp",
@@ -4680,6 +4764,7 @@
         "pkg:maven/${project.groupId}/activemq-mqtt",
         "pkg:maven/${project.groupId}/activemq-opentelemetry",
         "pkg:maven/${project.groupId}/activemq-pool",
+        "pkg:maven/${project.groupId}/activemq-prometheus",
         "pkg:maven/${project.groupId}/activemq-ra",
         "pkg:maven/${project.groupId}/activemq-rar",
         "pkg:maven/${project.groupId}/activemq-run",
@@ -4718,6 +4803,9 @@
         "pkg:maven/io.opentelemetry/opentelemetry-context",
         "pkg:maven/io.opentelemetry/opentelemetry-sdk",
         "pkg:maven/io.opentelemetry/opentelemetry-sdk-testing",
+        "pkg:maven/io.prometheus/prometheus-metrics-exposition-formats",
+        "pkg:maven/io.prometheus/prometheus-metrics-exposition-textformats",
+        "pkg:maven/io.prometheus/prometheus-metrics-model",
         "pkg:maven/jakarta.activation/jakarta.activation-api",
         "pkg:maven/jakarta.annotation/jakarta.annotation-api",
         "pkg:maven/jakarta.el/jakarta.el-api@6.0.1",
@@ -4948,6 +5036,10 @@
       "dependsOn": []
     },
     {
+      "ref": "pkg:maven/${project.groupId}/activemq-prometheus",
+      "dependsOn": []
+    },
+    {
       "ref": "pkg:maven/${project.groupId}/activemq-ra",
       "dependsOn": []
     },
@@ -5097,6 +5189,18 @@
     },
     {
       "ref": "pkg:maven/io.opentelemetry/opentelemetry-sdk-testing",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:maven/io.prometheus/prometheus-metrics-exposition-formats",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:maven/io.prometheus/prometheus-metrics-exposition-textformats",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:maven/io.prometheus/prometheus-metrics-model",
       "dependsOn": []
     },
     {

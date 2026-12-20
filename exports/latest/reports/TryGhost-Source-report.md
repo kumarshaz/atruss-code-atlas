@@ -6,7 +6,7 @@ description: Arc42 and Pipeline report for TryGhost/Source
 # Repository Architecture Analysis: TryGhost/Source
 
 ## Metadata
-- **SHA**: `dc1531a3b2c05723084e0471099b7f0389266df0`
+- **SHA**: `97370fd681c670a18361ba76fd322d0ce27c675d`
 - **Primary Ecosystem**: JavaScript/TypeScript
 
 ## Quality Metrics
@@ -32,7 +32,7 @@ description: Arc42 and Pipeline report for TryGhost/Source
 
 ## Context
 - **Repository**: `TryGhost/Source`
-- **SHA**: `dc1531a3b2c05723084e0471099b7f0389266df0`
+- **SHA**: `97370fd681c670a18361ba76fd322d0ce27c675d`
 - **Ecosystem**: JavaScript/TypeScript
 - **Framework**: Unknown
 
@@ -92,8 +92,8 @@ graph TD;
 - `gulp-postcss` `10.0.0` (npm, `package.json`)
 - `gulp-uglify` `3.0.2` (npm, `package.json`)
 - `gulp-zip` `6.1.0` (npm, `package.json`)
-- `inquirer` `15.0.0` (npm, `package.json`)
-- `postcss` `8.5.34` (npm, `package.json`)
+- `inquirer` `16.0.0` (npm, `package.json`)
+- `postcss` `8.5.35` (npm, `package.json`)
 - `pump` `3.0.4` (npm, `package.json`)
 
 ## Section 7: Code-to-Cloud Deployment Traceability
@@ -106,18 +106,18 @@ flowchart LR
     classDef atlasJob fill:#171c22,stroke:#8d9199,stroke-width:1px,color:#dfe3eb
     classDef atlasTarget fill:#005227,stroke:#8bd99b,stroke-width:1.5px,color:#a7f6b6
     subgraph code_modules["Code Modules"]
-        mod_888b1d69_4178_4854_9ba3_4cf6d522fad3["888b1d69-4178-4854-9ba3-4cf6d522fad3"]:::atlasCategory
+        mod_9b4a5da0_0783_4e33_bb6e_d76c278d2c7d["9b4a5da0-0783-4e33-bb6e-d76c278d2c7d"]:::atlasCategory
     end
     subgraph ci_jobs["CI/CD Jobs"]
         job_test_yml_required_checks_pass["test.yml#required-checks-pass"]:::atlasJob
         job_test_yml_test["test.yml#test"]:::atlasJob
     end
-    mod_888b1d69_4178_4854_9ba3_4cf6d522fad3 -->|BUILT_BY| job_test_yml_required_checks_pass
-    mod_888b1d69_4178_4854_9ba3_4cf6d522fad3 -->|BUILT_BY| job_test_yml_test
+    mod_9b4a5da0_0783_4e33_bb6e_d76c278d2c7d -->|BUILT_BY| job_test_yml_required_checks_pass
+    mod_9b4a5da0_0783_4e33_bb6e_d76c278d2c7d -->|BUILT_BY| job_test_yml_test
 ```
 
-- `888b1d69-4178-4854-9ba3-4cf6d522fad3` (code_module) --[BUILT_BY]--> `test.yml#required-checks-pass` (ci_job)
-- `888b1d69-4178-4854-9ba3-4cf6d522fad3` (code_module) --[BUILT_BY]--> `test.yml#test` (ci_job)
+- `9b4a5da0-0783-4e33-bb6e-d76c278d2c7d` (code_module) --[BUILT_BY]--> `test.yml#required-checks-pass` (ci_job)
+- `9b4a5da0-0783-4e33-bb6e-d76c278d2c7d` (code_module) --[BUILT_BY]--> `test.yml#test` (ci_job)
 
 
 ## CI/CD Pipeline Topology

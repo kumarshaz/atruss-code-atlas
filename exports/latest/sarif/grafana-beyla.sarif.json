@@ -105,25 +105,6 @@
               }
             },
             {
-              "id": "ATRUSS-SEC-002",
-              "name": "GITHUB_TOKEN",
-              "shortDescription": {
-                "text": "Potential hardcoded GitHub Personal Access Token detected."
-              },
-              "defaultConfiguration": {
-                "level": "error"
-              },
-              "properties": {
-                "tags": [
-                  "atruss",
-                  "secret"
-                ]
-              },
-              "help": {
-                "text": "Remove hardcoded credential and use secret management."
-              }
-            },
-            {
               "id": "ATRUSS-SEC-005",
               "name": "HIGH_ENTROPY_SECRET",
               "shortDescription": {
@@ -319,6 +300,22 @@
               }
             },
             {
+              "id": "GHSA-rfgr-cjwv-66j6",
+              "name": "VULNERABILITY_GHSA-rfgr-cjwv-66j6",
+              "shortDescription": {
+                "text": "Known vulnerability GHSA-rfgr-cjwv-66j6 affecting semver."
+              },
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "properties": {
+                "tags": [
+                  "atruss",
+                  "vulnerability"
+                ]
+              }
+            },
+            {
               "id": "GHSA-rgw5-rvv9-x895",
               "name": "VULNERABILITY_GHSA-rgw5-rvv9-x895",
               "shortDescription": {
@@ -369,7 +366,7 @@
                 },
                 "region": {
                   "startLine": 13,
-                  "endLine": 424
+                  "endLine": 419
                 }
               }
             }
@@ -395,8 +392,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 176,
-                  "endLine": 185
+                  "startLine": 174,
+                  "endLine": 183
                 }
               }
             }
@@ -422,8 +419,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 265,
-                  "endLine": 274
+                  "startLine": 262,
+                  "endLine": 271
                 }
               }
             }
@@ -449,8 +446,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 359,
-                  "endLine": 368
+                  "startLine": 355,
+                  "endLine": 364
                 }
               }
             }
@@ -466,7 +463,7 @@
           "ruleId": "ATRUSS-PIPE-012",
           "level": "note",
           "message": {
-            "text": "Job 'preflight-obi-adoption' omits 'timeout-minutes', risking 360-minute hung runners."
+            "text": "Job 'update-obi' omits 'timeout-minutes', risking 360-minute hung runners."
           },
           "locations": [
             {
@@ -476,143 +473,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 25,
-                  "endLine": 71
-                }
-              }
-            }
-          ],
-          "properties": {
-            "severity": "LOW",
-            "category": "pipeline",
-            "repository": "grafana/beyla",
-            "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
-          }
-        },
-        {
-          "ruleId": "ATRUSS-PIPE-012",
-          "level": "note",
-          "message": {
-            "text": "Job 'prepare-obi-adoption' omits 'timeout-minutes', risking 360-minute hung runners."
-          },
-          "locations": [
-            {
-              "physicalLocation": {
-                "artifactLocation": {
-                  "uri": ".github/workflows/bot_sync-obi-submodule.yml",
-                  "uriBaseId": "%SRCROOT%"
-                },
-                "region": {
-                  "startLine": 72,
-                  "endLine": 234
-                }
-              }
-            }
-          ],
-          "properties": {
-            "severity": "LOW",
-            "category": "pipeline",
-            "repository": "grafana/beyla",
-            "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
-          }
-        },
-        {
-          "ruleId": "ATRUSS-PIPE-001",
-          "level": "error",
-          "message": {
-            "text": "HIGH: Job 'publish-obi-adoption' performs deployment without an upstream test job in its 'needs:' chain."
-          },
-          "locations": [
-            {
-              "physicalLocation": {
-                "artifactLocation": {
-                  "uri": ".github/workflows/bot_sync-obi-submodule.yml",
-                  "uriBaseId": "%SRCROOT%"
-                },
-                "region": {
-                  "startLine": 236,
-                  "endLine": 369
-                }
-              }
-            }
-          ],
-          "properties": {
-            "severity": "HIGH",
-            "category": "pipeline",
-            "repository": "grafana/beyla",
-            "remediation": "Add a 'needs:' dependency on a test or verification job before executing deployment steps."
-          }
-        },
-        {
-          "ruleId": "ATRUSS-PIPE-012",
-          "level": "note",
-          "message": {
-            "text": "Job 'publish-obi-adoption' omits 'timeout-minutes', risking 360-minute hung runners."
-          },
-          "locations": [
-            {
-              "physicalLocation": {
-                "artifactLocation": {
-                  "uri": ".github/workflows/bot_sync-obi-submodule.yml",
-                  "uriBaseId": "%SRCROOT%"
-                },
-                "region": {
-                  "startLine": 236,
-                  "endLine": 369
-                }
-              }
-            }
-          ],
-          "properties": {
-            "severity": "LOW",
-            "category": "pipeline",
-            "repository": "grafana/beyla",
-            "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
-          }
-        },
-        {
-          "ruleId": "ATRUSS-PIPE-012",
-          "level": "note",
-          "message": {
-            "text": "Job 'reconcile-managed-obi-adoption' omits 'timeout-minutes', risking 360-minute hung runners."
-          },
-          "locations": [
-            {
-              "physicalLocation": {
-                "artifactLocation": {
-                  "uri": ".github/workflows/bot_sync-obi-submodule.yml",
-                  "uriBaseId": "%SRCROOT%"
-                },
-                "region": {
-                  "startLine": 370,
-                  "endLine": 404
-                }
-              }
-            }
-          ],
-          "properties": {
-            "severity": "LOW",
-            "category": "pipeline",
-            "repository": "grafana/beyla",
-            "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
-          }
-        },
-        {
-          "ruleId": "ATRUSS-PIPE-012",
-          "level": "note",
-          "message": {
-            "text": "Job 'writer-disabled-report' omits 'timeout-minutes', risking 360-minute hung runners."
-          },
-          "locations": [
-            {
-              "physicalLocation": {
-                "artifactLocation": {
-                  "uri": ".github/workflows/bot_sync-obi-submodule.yml",
-                  "uriBaseId": "%SRCROOT%"
-                },
-                "region": {
-                  "startLine": 405,
-                  "endLine": 418
+                  "startLine": 16,
+                  "endLine": 95
                 }
               }
             }
@@ -1114,33 +976,6 @@
           "ruleId": "ATRUSS-PIPE-012",
           "level": "note",
           "message": {
-            "text": "Job 'result' omits 'timeout-minutes', risking 360-minute hung runners."
-          },
-          "locations": [
-            {
-              "physicalLocation": {
-                "artifactLocation": {
-                  "uri": ".github/workflows/obi-adoption-repair.yml",
-                  "uriBaseId": "%SRCROOT%"
-                },
-                "region": {
-                  "startLine": 282,
-                  "endLine": 306
-                }
-              }
-            }
-          ],
-          "properties": {
-            "severity": "LOW",
-            "category": "pipeline",
-            "repository": "grafana/beyla",
-            "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
-          }
-        },
-        {
-          "ruleId": "ATRUSS-PIPE-012",
-          "level": "note",
-          "message": {
             "text": "Job 'validate' omits 'timeout-minutes', risking 360-minute hung runners."
           },
           "locations": [
@@ -1529,8 +1364,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 30,
-                  "endLine": 86
+                  "startLine": 32,
+                  "endLine": 88
                 }
               }
             }
@@ -1556,8 +1391,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 87,
-                  "endLine": 148
+                  "startLine": 89,
+                  "endLine": 150
                 }
               }
             }
@@ -1583,8 +1418,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 87,
-                  "endLine": 148
+                  "startLine": 89,
+                  "endLine": 150
                 }
               }
             }
@@ -1610,8 +1445,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 150,
-                  "endLine": 203
+                  "startLine": 152,
+                  "endLine": 205
                 }
               }
             }
@@ -1654,7 +1489,7 @@
           "ruleId": "ATRUSS-PIPE-001",
           "level": "error",
           "message": {
-            "text": "CRITICAL: Job 'obi-adoption-tests' performs deployment without upstream test gates ('needs:' block is empty)."
+            "text": "CRITICAL: Job 'release-reconciliation-tests' performs deployment without upstream test gates ('needs:' block is empty)."
           },
           "locations": [
             {
@@ -1691,8 +1526,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 38,
-                  "endLine": 58
+                  "startLine": 58,
+                  "endLine": 78
                 }
               }
             }
@@ -1745,8 +1580,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 19,
-                  "endLine": 46
+                  "startLine": 21,
+                  "endLine": 48
                 }
               }
             }
@@ -1827,7 +1662,7 @@
                 },
                 "region": {
                   "startLine": 16,
-                  "endLine": 54
+                  "endLine": 58
                 }
               }
             }
@@ -1854,7 +1689,7 @@
                 },
                 "region": {
                   "startLine": 16,
-                  "endLine": 54
+                  "endLine": 58
                 }
               }
             }
@@ -2191,54 +2026,27 @@
           }
         },
         {
-          "ruleId": "ATRUSS-SEC-002",
+          "ruleId": "ATRUSS-SEC-005",
           "level": "error",
           "message": {
-            "text": "Potential hardcoded GitHub Personal Access Token detected. Snippet: b\"2026-11-19T12:00:02Z token=ghp_***REDACTED***\\n\""
+            "text": "High-entropy credential candidate (H=4.68 > 4.5) detected. Snippet: secretLine      = \"GCLO***REDACTED***\""
           },
           "locations": [
             {
               "physicalLocation": {
                 "artifactLocation": {
-                  "uri": "scripts/release-reconciliation/tests/test_obi_adoption_repair.py",
+                  "uri": "sdk/packaging/installer/internal/installer/provisioning_test.go",
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 166,
-                  "endLine": 166
+                  "startLine": 14,
+                  "endLine": 14
                 }
               }
             }
           ],
           "properties": {
-            "severity": "CRITICAL",
-            "category": "secret",
-            "repository": "grafana/beyla",
-            "remediation": "Remove hardcoded credential and use secret management."
-          }
-        },
-        {
-          "ruleId": "ATRUSS-SEC-002",
-          "level": "error",
-          "message": {
-            "text": "Potential hardcoded GitHub Personal Access Token detected. Snippet: any(\"ghp_***REDACTED***\" in line for line in excerpt)"
-          },
-          "locations": [
-            {
-              "physicalLocation": {
-                "artifactLocation": {
-                  "uri": "scripts/release-reconciliation/tests/test_obi_adoption_repair.py",
-                  "uriBaseId": "%SRCROOT%"
-                },
-                "region": {
-                  "startLine": 173,
-                  "endLine": 173
-                }
-              }
-            }
-          ],
-          "properties": {
-            "severity": "CRITICAL",
+            "severity": "HIGH",
             "category": "secret",
             "repository": "grafana/beyla",
             "remediation": "Remove hardcoded credential and use secret management."
@@ -2588,6 +2396,32 @@
           "level": "warning",
           "message": {
             "text": "[GHSA-c2qf-rxjj-qqgw] semver 5.7.1: Vulnerable package semver"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "vendor/github.com/ory/dockertest/v4/package-lock.json",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 455,
+                  "endLine": 455
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "MEDIUM",
+            "category": "vulnerability",
+            "repository": "grafana/beyla"
+          }
+        },
+        {
+          "ruleId": "GHSA-rfgr-cjwv-66j6",
+          "level": "warning",
+          "message": {
+            "text": "[GHSA-rfgr-cjwv-66j6] semver 5.7.1: Vulnerable package semver"
           },
           "locations": [
             {

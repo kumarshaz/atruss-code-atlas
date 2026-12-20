@@ -6,34 +6,34 @@ description: Arc42 and Pipeline report for bitwarden/android
 # Repository Architecture Analysis: bitwarden/android
 
 ## Metadata
-- **SHA**: `de421f91faa241fb729447485f7612a4a7366284`
+- **SHA**: `ee004e17e650d504d6fc01f341dcc3319dcea632`
 - **Primary Ecosystem**: Java
 
 ## Quality Metrics
 - **ast_engine**: tree-sitter
-- **avg_cognitive_complexity**: 2.49
-- **avg_cyclomatic_complexity**: 6.61
+- **avg_cognitive_complexity**: 2.5
+- **avg_cyclomatic_complexity**: 6.62
 - **component_count**: 1
 - **dead_code_count**: 6
 - **dead_code_symbols**: 6 entry(ies)
-- **duplication_pct**: 95.34
+- **duplication_pct**: 95.29
 - **file_complexities**: 25 entry(ies)
-- **files_analyzed**: 2696
+- **files_analyzed**: 2708
 - **fitness_passed**: False
 - **fitness_violation_count**: 3
 - **framework**: Unknown
 - **import_edges**: 100 entry(ies)
-- **loc**: 479870
+- **loc**: 483729
 - **max_cognitive_complexity**: 106
 - **max_cyclomatic_complexity**: 340
-- **sloc**: 391724
-- **test_file_count**: 680
+- **sloc**: 395039
+- **test_file_count**: 684
 
 # Architecture: bitwarden/android
 
 ## Context
 - **Repository**: `bitwarden/android`
-- **SHA**: `de421f91faa241fb729447485f7612a4a7366284`
+- **SHA**: `ee004e17e650d504d6fc01f341dcc3319dcea632`
 - **Ecosystem**: Java
 - **Framework**: Unknown
 
@@ -57,28 +57,28 @@ graph TD;
 
 ## 6-Dimension Repository Scorecard
 
-- **Overall Grade**: `F` (31.37/100)
-- **Technical Debt Score**: 68.63
-- **Estimated Remediation Effort**: 187.23h
+- **Overall Grade**: `F` (31.36/100)
+- **Technical Debt Score**: 68.64
+- **Estimated Remediation Effort**: 189.22h
 
 | Dimension | Grade | Score | Weight | Details |
 | :--- | :---: | :---: | :---: | :--- |
-| Code Quality | `F` | 23.56 | 0.20 | avg_cc=6.61, max_cc=340, duplication=95.34%, dead_code=6 |
+| Code Quality | `F` | 23.52 | 0.20 | avg_cc=6.62, max_cc=340, duplication=95.29%, dead_code=6 |
 | Dependency Health | `C` | 70.71 | 0.15 | dependencies=14, outdated=0, vulnerable=4, has_lockfile=False |
-| Maintainability | `F` | 37.00 | 0.15 | avg_cognitive=2.49, max_cognitive=106, fitness_violations=3, oversized_files=19 |
+| Maintainability | `F` | 37.00 | 0.15 | avg_cognitive=2.50, max_cognitive=106, fitness_violations=3, oversized_files=19 |
 | Pipeline Health | `F` | 0.00 | 0.15 | workflows=22, operational_antipatterns=31, parallel_branches=True |
-| Security | `F` | 0.00 | 0.20 | vulnerabilities=17, secrets=7, pipeline_security_findings=41 |
+| Security | `F` | 0.00 | 0.20 | vulnerabilities=17, secrets=8, pipeline_security_findings=41 |
 | Test Coverage | `C` | 70.00 | 0.15 | coverage=unavailable, ci_test_job=True, test_files_detected=True |
 
 ## Architecture Fitness & Workspace Boundaries
 
-- **[MEDIUM] `ATRUSS-ARCH-005` (COMPLEXITY_THRESHOLD)**: Repository duplication_pct (95.34) exceeds policy threshold (15.0).
+- **[MEDIUM] `ATRUSS-ARCH-005` (COMPLEXITY_THRESHOLD)**: Repository duplication_pct (95.29) exceeds policy threshold (15.0).
 - **[MEDIUM] `ATRUSS-ARCH-005` (COMPLEXITY_THRESHOLD)**: Repository max_cognitive_complexity (106.0) exceeds policy threshold (25.0).
 - **[MEDIUM] `ATRUSS-ARCH-005` (COMPLEXITY_THRESHOLD)**: Repository max_cyclomatic_complexity (340.0) exceeds policy threshold (20.0).
 
 ## Supply Chain Dependencies, Vulnerabilities & Secrets
 
-- **Dependencies Parsed**: 14 | **Vulnerabilities**: 17 | **Secrets**: 7
+- **Dependencies Parsed**: 14 | **Vulnerabilities**: 17 | **Secrets**: 8
 
 ### Known Vulnerabilities (OSV)
 - **[MEDIUM] `GHSA-22jm-h49p-29qw`** `@modelcontextprotocol/sdk` `1.27.1` (fixed: `none`, REACHABLE_FROM_RUNTIME)
@@ -105,7 +105,8 @@ graph TD;
 - **[HIGH] `ATRUSS-SEC-005`** at `app/src/main/kotlin/com/x8bit/bitwarden/data/credentials/manager/CredentialManagerPendingIntentManagerImpl.kt:128` (`private const val CREATE_PASSWORD_ACTION = "com.***REDACTED***"`)
 - **[HIGH] `ATRUSS-SEC-005`** at `app/src/main/kotlin/com/x8bit/bitwarden/data/credentials/manager/CredentialManagerPendingIntentManagerImpl.kt:129` (`private const val GET_PASSWORD_ACTION = "com.***REDACTED***"`)
 - **[HIGH] `ATRUSS-SEC-005`** at `app/src/standardDebug/google-services.json:24` (`"current_key": "AIza***REDACTED***"`)
-- **[HIGH] `ATRUSS-SEC-005`** at `app/src/test/kotlin/com/x8bit/bitwarden/data/platform/datasource/network/ssl/CertificateManagerTest.kt:730` (`keyUri = "cert***REDACTED***",`)
+- **[HIGH] `ATRUSS-SEC-005`** at `app/src/test/kotlin/com/x8bit/bitwarden/data/platform/datasource/network/ssl/CertificateManagerTest.kt:798` (`keyUri = "cert***REDACTED***",`)
+- **[HIGH] `ATRUSS-SEC-005`** at `app/src/test/kotlin/com/x8bit/bitwarden/data/platform/repository/EnvironmentRepositoryTest.kt:396` (`private const val KEY_URI = "cert***REDACTED***"`)
 - **[HIGH] `ATRUSS-SEC-005`** at `authenticator/src/debug/google-services.json:18` (`"current_key": "AIza***REDACTED***"`)
 
 ### Inventory Sample

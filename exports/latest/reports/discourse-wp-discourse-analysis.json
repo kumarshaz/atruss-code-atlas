@@ -1,18 +1,18 @@
 {
   "repository": "discourse/wp-discourse",
-  "sha": "d42ef4f216fbee05a49eea2a218393ad4e87c63f",
+  "sha": "c69a8bea73f6324b45fc5dd343fbc184bc52d188",
   "ecosystem": "PHP",
   "metrics": {
     "files_analyzed": 97,
-    "loc": 23145,
-    "sloc": 14043,
+    "loc": 23536,
+    "sloc": 14310,
     "component_count": 95,
     "avg_cyclomatic_complexity": 1.8,
     "max_cyclomatic_complexity": 9,
     "ast_engine": "tree-sitter",
     "avg_cognitive_complexity": 1.16,
     "max_cognitive_complexity": 10,
-    "duplication_pct": 4.71,
+    "duplication_pct": 4.63,
     "dead_code_count": 10,
     "dead_code_symbols": [
       {
@@ -1293,24 +1293,24 @@
     }
   ],
   "scorecard": {
-    "overall_score": 66.53,
+    "overall_score": 66.49,
     "overall_grade": "D",
-    "technical_debt_score": 33.47,
-    "remediation_hours": 68.81,
+    "technical_debt_score": 33.51,
+    "remediation_hours": 69.8,
     "dimensions": {
       "code_quality": {
         "name": "Code Quality",
-        "score": 72.94,
+        "score": 73.06,
         "grade": "C",
         "weight": 0.2,
-        "details": "avg_cc=1.80, max_cc=9, duplication=4.71%, dead_code=10"
+        "details": "avg_cc=1.80, max_cc=9, duplication=4.63%, dead_code=10"
       },
       "security": {
         "name": "Security",
         "score": 0.0,
         "grade": "F",
         "weight": 0.2,
-        "details": "vulnerabilities=35, secrets=0, pipeline_security_findings=11"
+        "details": "vulnerabilities=36, secrets=0, pipeline_security_findings=11"
       },
       "maintainability": {
         "name": "Maintainability",
@@ -1328,10 +1328,10 @@
       },
       "dependency_health": {
         "name": "Dependency Health",
-        "score": 99.3,
+        "score": 98.85,
         "grade": "A",
         "weight": 0.15,
-        "details": "dependencies=2660, outdated=0, vulnerable=37, has_lockfile=True"
+        "details": "dependencies=2660, outdated=0, vulnerable=61, has_lockfile=True"
       },
       "pipeline_health": {
         "name": "Pipeline Health",
@@ -35806,9 +35806,9 @@
     },
     {
       "name": "composer/installers",
-      "version": "1.0",
+      "version": "2.4",
       "ecosystem": "composer",
-      "purl": "pkg:composer/composer/installers@1.0",
+      "purl": "pkg:composer/composer/installers@2.4",
       "manifest_file": "composer.json",
       "line": 26,
       "is_direct": true,
@@ -35975,7 +35975,9 @@
       "license": "ISC",
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "GHSA-rfgr-cjwv-66j6"
+      ]
     }
   ],
   "vulnerabilities": [
@@ -36433,6 +36435,19 @@
       "reachability": "UNREACHABLE_DORMANT",
       "manifest_file": "composer.json",
       "line": 29
+    },
+    {
+      "id": "GHSA-rfgr-cjwv-66j6",
+      "package": "semver",
+      "purl": "pkg:npm/semver@7.5.2",
+      "installed_version": "7.5.2",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_CI",
+      "manifest_file": "package.json",
+      "line": 8
     }
   ],
   "secrets": [],

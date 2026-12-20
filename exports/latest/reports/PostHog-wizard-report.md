@@ -6,34 +6,34 @@ description: Arc42 and Pipeline report for PostHog/wizard
 # Repository Architecture Analysis: PostHog/wizard
 
 ## Metadata
-- **SHA**: `0d3e19ef1c101829905be48899161400c16c3b4e`
+- **SHA**: `789797b574ee0e9fee306982b63c8588ab0a1e1b`
 - **Primary Ecosystem**: JavaScript/TypeScript
 
 ## Quality Metrics
 - **ast_engine**: tree-sitter
-- **avg_cognitive_complexity**: 2.17
-- **avg_cyclomatic_complexity**: 3.27
-- **component_count**: 370
+- **avg_cognitive_complexity**: 2.12
+- **avg_cyclomatic_complexity**: 3.24
+- **component_count**: 368
 - **dead_code_count**: 11
 - **dead_code_symbols**: 11 entry(ies)
-- **duplication_pct**: 84.14
+- **duplication_pct**: 83.71
 - **file_complexities**: 25 entry(ies)
-- **files_analyzed**: 1260
+- **files_analyzed**: 1245
 - **fitness_passed**: False
 - **fitness_violation_count**: 3
 - **framework**: Next.js
 - **import_edges**: 100 entry(ies)
-- **loc**: 207822
-- **max_cognitive_complexity**: 249
-- **max_cyclomatic_complexity**: 162
-- **sloc**: 169966
-- **test_file_count**: 476
+- **loc**: 198170
+- **max_cognitive_complexity**: 246
+- **max_cyclomatic_complexity**: 158
+- **sloc**: 162305
+- **test_file_count**: 465
 
 # Architecture: PostHog/wizard
 
 ## Context
 - **Repository**: `PostHog/wizard`
-- **SHA**: `0d3e19ef1c101829905be48899161400c16c3b4e`
+- **SHA**: `789797b574ee0e9fee306982b63c8588ab0a1e1b`
 - **Ecosystem**: JavaScript/TypeScript
 - **Framework**: Next.js
 
@@ -49,11 +49,11 @@ graph TD;
   classDef atlasTarget fill:#005227,stroke:#8bd99b,stroke-width:1.5px,color:#a7f6b6
   classDef atlasAlert fill:#93000a,stroke:#ffb4ab,stroke-width:1.5px,color:#ffdad6
   classDef atlasMore fill:#252a31,stroke:#8d9199,stroke-dasharray:4 4,color:#c3c6cf
-    repo_root(["PostHog/wizard (370 components)"]):::atlasRoot
-    subgraph sg_dir_0_src["src (301)"]
+    repo_root(["PostHog/wizard (368 components)"]):::atlasRoot
+    subgraph sg_dir_0_src["src (299)"]
       direction TB
-      dir_0_src["src (301)"]:::atlasCategory
-      sub_0_0_tui["tui (180)"]:::atlasWorkflow
+      dir_0_src["src (299)"]:::atlasCategory
+      sub_0_0_tui["tui (178)"]:::atlasWorkflow
       dir_0_src --> sub_0_0_tui
       sub_0_1_shared["shared (78)"]:::atlasWorkflow
       dir_0_src --> sub_0_1_shared
@@ -82,9 +82,9 @@ graph TD;
 
 ## Component Details
 
-Showing top 60 representative components out of 370 across 4 module group(s):
+Showing top 60 representative components out of 368 across 4 module group(s):
 
-- **Module `src`** (301 components — UI_COMPONENT: 284, SERVICE: 16, MODULE: 1)
+- **Module `src`** (299 components — UI_COMPONENT: 282, SERVICE: 16, MODULE: 1)
 - **Module `e2e-tests`** (62 components — UI_COMPONENT: 50, MODULE: 11, API_ROUTE: 1)
 - **Module `__mocks__`** (6 components — UI_COMPONENT: 6)
 - **Module `(root)`** (1 components — MODULE: 1)
@@ -152,28 +152,28 @@ Showing top 60 representative components out of 370 across 4 module group(s):
 
 ## 6-Dimension Repository Scorecard
 
-- **Overall Grade**: `F` (45.60/100)
-- **Technical Debt Score**: 54.40
-- **Estimated Remediation Effort**: 1705.18h
+- **Overall Grade**: `F` (45.58/100)
+- **Technical Debt Score**: 54.42
+- **Estimated Remediation Effort**: 1745.60h
 
 | Dimension | Grade | Score | Weight | Details |
 | :--- | :---: | :---: | :---: | :--- |
-| Code Quality | `F` | 28.92 | 0.20 | avg_cc=3.27, max_cc=162, duplication=84.14%, dead_code=11 |
-| Dependency Health | `A` | 97.41 | 0.15 | dependencies=6706, outdated=0, vulnerable=347, has_lockfile=True |
-| Maintainability | `F` | 37.00 | 0.15 | avg_cognitive=2.17, max_cognitive=249, fitness_violations=3, oversized_files=16 |
+| Code Quality | `F` | 29.04 | 0.20 | avg_cc=3.24, max_cc=158, duplication=83.71%, dead_code=11 |
+| Dependency Health | `A` | 97.15 | 0.15 | dependencies=6696, outdated=0, vulnerable=382, has_lockfile=True |
+| Maintainability | `F` | 37.00 | 0.15 | avg_cognitive=2.12, max_cognitive=246, fitness_violations=3, oversized_files=15 |
 | Pipeline Health | `D` | 61.00 | 0.15 | workflows=9, operational_antipatterns=5, parallel_branches=True |
-| Security | `F` | 0.00 | 0.20 | vulnerabilities=1599, secrets=15, pipeline_security_findings=6 |
+| Security | `F` | 0.00 | 0.20 | vulnerabilities=1641, secrets=15, pipeline_security_findings=6 |
 | Test Coverage | `C` | 70.00 | 0.15 | coverage=unavailable, ci_test_job=True, test_files_detected=True |
 
 ## Architecture Fitness & Workspace Boundaries
 
-- **[MEDIUM] `ATRUSS-ARCH-005` (COMPLEXITY_THRESHOLD)**: Repository duplication_pct (84.14) exceeds policy threshold (15.0).
-- **[MEDIUM] `ATRUSS-ARCH-005` (COMPLEXITY_THRESHOLD)**: Repository max_cognitive_complexity (249.0) exceeds policy threshold (25.0).
-- **[MEDIUM] `ATRUSS-ARCH-005` (COMPLEXITY_THRESHOLD)**: Repository max_cyclomatic_complexity (162.0) exceeds policy threshold (20.0).
+- **[MEDIUM] `ATRUSS-ARCH-005` (COMPLEXITY_THRESHOLD)**: Repository duplication_pct (83.71) exceeds policy threshold (15.0).
+- **[MEDIUM] `ATRUSS-ARCH-005` (COMPLEXITY_THRESHOLD)**: Repository max_cognitive_complexity (246.0) exceeds policy threshold (25.0).
+- **[MEDIUM] `ATRUSS-ARCH-005` (COMPLEXITY_THRESHOLD)**: Repository max_cyclomatic_complexity (158.0) exceeds policy threshold (20.0).
 
 ## Supply Chain Dependencies, Vulnerabilities & Secrets
 
-- **Dependencies Parsed**: 6706 | **Vulnerabilities**: 1599 | **Secrets**: 15
+- **Dependencies Parsed**: 6696 | **Vulnerabilities**: 1641 | **Secrets**: 15
 
 ### Known Vulnerabilities (OSV)
 - **[MEDIUM] `GHSA-22cc-p3c6-wpvm`** `h3` `1.13.0` (fixed: `none`, UNREACHABLE_DORMANT)
@@ -219,10 +219,10 @@ Showing top 60 representative components out of 370 across 4 module group(s):
 
 ### Secret Findings (Redacted)
 - **[HIGH] `ATRUSS-SEC-005`** at `README.md:223` (`WIZARD_CI_GATEWAY_TOKEN_FILE="$HOM***REDACTED***" \`)
-- **[HIGH] `ATRUSS-SEC-005`** at `README.md:829` (`WIZARD_CI_GATEWAY_TOKEN_FILE="$HOM***REDACTED***" \`)
+- **[HIGH] `ATRUSS-SEC-005`** at `README.md:828` (`WIZARD_CI_GATEWAY_TOKEN_FILE="$HOM***REDACTED***" \`)
 - **[HIGH] `ATRUSS-SEC-005`** at `docs/benchmarking.md:69` (`export WIZARD_CI_GATEWAY_TOKEN_FILE="$HOM***REDACTED***"`)
 - **[HIGH] `ATRUSS-SEC-005`** at `docs/local-dev.md:35` (`export WIZARD_CI_GATEWAY_TOKEN_FILE="$HOM***REDACTED***"`)
-- **[HIGH] `ATRUSS-SEC-005`** at `docs/local-dev.md:307` (`WIZARD_CI_GATEWAY_TOKEN_FILE="$HOM***REDACTED***" \`)
+- **[HIGH] `ATRUSS-SEC-005`** at `docs/local-dev.md:308` (`WIZARD_CI_GATEWAY_TOKEN_FILE="$HOM***REDACTED***" \`)
 - **[HIGH] `ATRUSS-SEC-005`** at `scripts/smoke-test-ci.sh:19` (`#   export WIZARD_CI_GATEWAY_TOKEN_FILE="$HOM***REDACTED***"`)
 - **[CRITICAL] `ATRUSS-SEC-003`** at `src/agent/runner/harness/pi/__tests__/stream-stall.test.ts:528` (`'upstream closed the stream for phx_secret1234567890abcdef and sk-p***REDACTED***',`)
 - **[CRITICAL] `ATRUSS-SEC-003`** at `src/agent/runner/harness/pi/__tests__/stream-stall.test.ts:539` (`/phx_secret1234567890abcdef|sk-p***REDACTED***/,`)
@@ -248,8 +248,6 @@ Showing top 60 representative components out of 370 across 4 module group(s):
 - `logger` `*` (gem, `e2e-tests/test-applications/react-native-test-app/Gemfile`)
 - `mutex_m` `*` (gem, `e2e-tests/test-applications/react-native-test-app/Gemfile`)
 - `xcodeproj` `1.26.0` (gem, `e2e-tests/test-applications/react-native-test-app/Gemfile`)
-- `@anthropic-ai/claude-agent-sdk` `0.3.169` (npm, `package.json`)
-- `@anthropic-ai/claude-agent-sdk` `0.3.169` (npm, `pnpm-lock.yaml`)
 - `@babel/core` `7.25.2` (npm, `e2e-tests/test-applications/expo-test-app/package.json`)
 - `@babel/core` `7.25.2` (npm, `e2e-tests/test-applications/react-native-test-app/package.json`)
 - `@babel/core` `7.28.5` (npm, `e2e-tests/pnpm-lock.yaml`)
@@ -265,7 +263,9 @@ Showing top 60 representative components out of 370 across 4 module group(s):
 - `@babel/preset-env` `7.29.0` (npm, `pnpm-lock.yaml`)
 - `@babel/runtime` `7.25.0` (npm, `e2e-tests/test-applications/react-native-test-app/package.json`)
 - `@babel/runtime` `7.28.4` (npm, `e2e-tests/pnpm-lock.yaml`)
-- ... (+6676 more dependencies)
+- `@babel/types` `7.21.4` (npm, `package.json`)
+- `@babel/types` `7.21.5` (npm, `pnpm-lock.yaml`)
+- ... (+6666 more dependencies)
 
 ## Section 7: Code-to-Cloud Deployment Traceability
 

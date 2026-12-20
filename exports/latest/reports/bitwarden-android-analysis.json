@@ -1,18 +1,18 @@
 {
   "repository": "bitwarden/android",
-  "sha": "de421f91faa241fb729447485f7612a4a7366284",
+  "sha": "ee004e17e650d504d6fc01f341dcc3319dcea632",
   "ecosystem": "Java",
   "metrics": {
-    "files_analyzed": 2696,
-    "loc": 479870,
-    "sloc": 391724,
+    "files_analyzed": 2708,
+    "loc": 483729,
+    "sloc": 395039,
     "component_count": 1,
-    "avg_cyclomatic_complexity": 6.61,
+    "avg_cyclomatic_complexity": 6.62,
     "max_cyclomatic_complexity": 340,
     "ast_engine": "tree-sitter",
-    "avg_cognitive_complexity": 2.49,
+    "avg_cognitive_complexity": 2.5,
     "max_cognitive_complexity": 106,
-    "duplication_pct": 95.34,
+    "duplication_pct": 95.29,
     "dead_code_count": 6,
     "dead_code_symbols": [
       {
@@ -55,25 +55,25 @@
       },
       {
         "file": "app/src/main/kotlin/com/x8bit/bitwarden/ui/vault/feature/addedit/VaultAddEditViewModel.kt",
-        "loc": 4584,
-        "cyclomatic": 322,
-        "cognitive": 102
+        "loc": 4644,
+        "cyclomatic": 324,
+        "cognitive": 104
       },
       {
         "file": "app/src/main/kotlin/com/x8bit/bitwarden/ui/vault/feature/itemlisting/VaultItemListingViewModel.kt",
-        "loc": 4200,
-        "cyclomatic": 286,
-        "cognitive": 85
+        "loc": 4217,
+        "cyclomatic": 288,
+        "cognitive": 87
       },
       {
         "file": "app/src/main/kotlin/com/x8bit/bitwarden/data/autofill/util/ViewNodeExtensions.kt",
-        "loc": 788,
-        "cyclomatic": 218,
-        "cognitive": 79
+        "loc": 796,
+        "cyclomatic": 221,
+        "cognitive": 81
       },
       {
         "file": "app/src/main/kotlin/com/x8bit/bitwarden/data/auth/repository/AuthRepositoryImpl.kt",
-        "loc": 2075,
+        "loc": 2072,
         "cyclomatic": 219,
         "cognitive": 67
       },
@@ -90,16 +90,16 @@
         "cognitive": 54
       },
       {
+        "file": "app/src/main/kotlin/com/x8bit/bitwarden/ui/tools/feature/send/addedit/AddEditSendViewModel.kt",
+        "loc": 1540,
+        "cyclomatic": 149,
+        "cognitive": 53
+      },
+      {
         "file": "app/src/main/kotlin/com/x8bit/bitwarden/data/vault/manager/VaultLockManagerImpl.kt",
         "loc": 807,
         "cyclomatic": 91,
         "cognitive": 52
-      },
-      {
-        "file": "app/src/main/kotlin/com/x8bit/bitwarden/ui/tools/feature/send/addedit/AddEditSendViewModel.kt",
-        "loc": 1546,
-        "cyclomatic": 153,
-        "cognitive": 50
       },
       {
         "file": "app/src/main/kotlin/com/x8bit/bitwarden/data/autofill/parser/AutofillParserImpl.kt",
@@ -109,7 +109,7 @@
       },
       {
         "file": "app/src/main/kotlin/com/x8bit/bitwarden/ui/vault/feature/item/VaultItemViewModel.kt",
-        "loc": 3079,
+        "loc": 3100,
         "cyclomatic": 340,
         "cognitive": 45
       },
@@ -133,7 +133,7 @@
       },
       {
         "file": "app/src/main/kotlin/com/x8bit/bitwarden/ui/vault/feature/itemlisting/util/VaultItemListingDataExtensions.kt",
-        "loc": 675,
+        "loc": 683,
         "cyclomatic": 69,
         "cognitive": 33
       },
@@ -700,7 +700,7 @@
         "confidence": 1.0
       }
     ],
-    "test_file_count": 680,
+    "test_file_count": 684,
     "framework": "Unknown",
     "fitness_passed": false,
     "fitness_violation_count": 3
@@ -4890,31 +4890,31 @@
     }
   ],
   "scorecard": {
-    "overall_score": 31.37,
+    "overall_score": 31.36,
     "overall_grade": "F",
-    "technical_debt_score": 68.63,
-    "remediation_hours": 187.23,
+    "technical_debt_score": 68.64,
+    "remediation_hours": 189.22,
     "dimensions": {
       "code_quality": {
         "name": "Code Quality",
-        "score": 23.56,
+        "score": 23.52,
         "grade": "F",
         "weight": 0.2,
-        "details": "avg_cc=6.61, max_cc=340, duplication=95.34%, dead_code=6"
+        "details": "avg_cc=6.62, max_cc=340, duplication=95.29%, dead_code=6"
       },
       "security": {
         "name": "Security",
         "score": 0.0,
         "grade": "F",
         "weight": 0.2,
-        "details": "vulnerabilities=17, secrets=7, pipeline_security_findings=41"
+        "details": "vulnerabilities=17, secrets=8, pipeline_security_findings=41"
       },
       "maintainability": {
         "name": "Maintainability",
         "score": 37.0,
         "grade": "F",
         "weight": 0.15,
-        "details": "avg_cognitive=2.49, max_cognitive=106, fitness_violations=3, oversized_files=19"
+        "details": "avg_cognitive=2.50, max_cognitive=106, fitness_violations=3, oversized_files=19"
       },
       "test_coverage": {
         "name": "Test Coverage",
@@ -5428,9 +5428,20 @@
       "type": "HIGH_ENTROPY_SECRET",
       "severity": "HIGH",
       "file_source": "app/src/test/kotlin/com/x8bit/bitwarden/data/platform/datasource/network/ssl/CertificateManagerTest.kt",
-      "start_line": 730,
-      "end_line": 730,
+      "start_line": 798,
+      "end_line": 798,
       "redacted_snippet": "keyUri = \"cert***REDACTED***\",",
+      "entropy": 4.5358,
+      "message": "High-entropy credential candidate (H=4.54 > 4.5) detected."
+    },
+    {
+      "rule_id": "ATRUSS-SEC-005",
+      "type": "HIGH_ENTROPY_SECRET",
+      "severity": "HIGH",
+      "file_source": "app/src/test/kotlin/com/x8bit/bitwarden/data/platform/repository/EnvironmentRepositoryTest.kt",
+      "start_line": 396,
+      "end_line": 396,
+      "redacted_snippet": "private const val KEY_URI = \"cert***REDACTED***\"",
       "entropy": 4.5358,
       "message": "High-entropy credential candidate (H=4.54 > 4.5) detected."
     },
@@ -5451,7 +5462,7 @@
       "rule_id": "ATRUSS-ARCH-005",
       "type": "COMPLEXITY_THRESHOLD",
       "severity": "MEDIUM",
-      "message": "Repository duplication_pct (95.34) exceeds policy threshold (15.0).",
+      "message": "Repository duplication_pct (95.29) exceeds policy threshold (15.0).",
       "source_component": "app/src/main/kotlin/com/x8bit/bitwarden/ui/tools/feature/generator/GeneratorViewModel.kt",
       "target_component": "duplication_pct",
       "source_layer": "REPOSITORY",

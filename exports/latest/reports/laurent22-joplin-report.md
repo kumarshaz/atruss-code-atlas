@@ -6,34 +6,34 @@ description: Arc42 and Pipeline report for laurent22/joplin
 # Repository Architecture Analysis: laurent22/joplin
 
 ## Metadata
-- **SHA**: `24c86e8e61fa6523e7a0c9872e7e97b9bb99794e`
+- **SHA**: `1f9aa555ea557f9ea53a850bbbc664974923d5dd`
 - **Primary Ecosystem**: JavaScript/TypeScript
 
 ## Quality Metrics
 - **ast_engine**: tree-sitter
-- **avg_cognitive_complexity**: 2.51
-- **avg_cyclomatic_complexity**: 2.48
+- **avg_cognitive_complexity**: 2.52
+- **avg_cyclomatic_complexity**: 2.49
 - **component_count**: 476
 - **dead_code_count**: 74
 - **dead_code_symbols**: 50 entry(ies)
 - **duplication_pct**: 82.22
 - **file_complexities**: 25 entry(ies)
-- **files_analyzed**: 4075
+- **files_analyzed**: 4087
 - **fitness_passed**: False
 - **fitness_violation_count**: 247
 - **framework**: React (Vite)
 - **import_edges**: 100 entry(ies)
-- **loc**: 511939
-- **max_cognitive_complexity**: 397
+- **loc**: 513595
+- **max_cognitive_complexity**: 400
 - **max_cyclomatic_complexity**: 118
-- **sloc**: 368124
-- **test_file_count**: 2288
+- **sloc**: 369451
+- **test_file_count**: 2294
 
 # Architecture: laurent22/joplin
 
 ## Context
 - **Repository**: `laurent22/joplin`
-- **SHA**: `24c86e8e61fa6523e7a0c9872e7e97b9bb99794e`
+- **SHA**: `1f9aa555ea557f9ea53a850bbbc664974923d5dd`
 - **Ecosystem**: JavaScript/TypeScript
 - **Framework**: React (Vite)
 
@@ -148,15 +148,15 @@ Showing top 60 representative components out of 476 across 4 module group(s):
 
 - **Overall Grade**: `F` (30.69/100)
 - **Technical Debt Score**: 69.31
-- **Estimated Remediation Effort**: 5500.77h
+- **Estimated Remediation Effort**: 5584.77h
 
 | Dimension | Grade | Score | Weight | Details |
 | :--- | :---: | :---: | :---: | :--- |
-| Code Quality | `F` | 30.00 | 0.20 | avg_cc=2.48, max_cc=118, duplication=82.22%, dead_code=74 |
+| Code Quality | `F` | 30.00 | 0.20 | avg_cc=2.49, max_cc=118, duplication=82.22%, dead_code=74 |
 | Dependency Health | `A` | 94.60 | 0.15 | dependencies=16172, outdated=0, vulnerable=1746, has_lockfile=True |
-| Maintainability | `F` | 0.00 | 0.15 | avg_cognitive=2.51, max_cognitive=397, fitness_violations=247, oversized_files=15 |
-| Pipeline Health | `F` | 0.00 | 0.15 | workflows=11, operational_antipatterns=19, parallel_branches=True |
-| Security | `F` | 0.00 | 0.20 | vulnerabilities=4778, secrets=0, pipeline_security_findings=13 |
+| Maintainability | `F` | 0.00 | 0.15 | avg_cognitive=2.52, max_cognitive=400, fitness_violations=247, oversized_files=15 |
+| Pipeline Health | `F` | 0.00 | 0.15 | workflows=13, operational_antipatterns=21, parallel_branches=True |
+| Security | `F` | 0.00 | 0.20 | vulnerabilities=4861, secrets=0, pipeline_security_findings=13 |
 | Test Coverage | `C` | 70.00 | 0.15 | coverage=unavailable, ci_test_job=True, test_files_detected=True |
 
 ## Architecture Fitness & Workspace Boundaries
@@ -235,7 +235,7 @@ Showing top 60 representative components out of 476 across 4 module group(s):
 
 ## Supply Chain Dependencies, Vulnerabilities & Secrets
 
-- **Dependencies Parsed**: 16172 | **Vulnerabilities**: 4778 | **Secrets**: 0
+- **Dependencies Parsed**: 16172 | **Vulnerabilities**: 4861 | **Secrets**: 0
 
 ### Known Vulnerabilities (OSV)
 - **[MEDIUM] `GHSA-22p9-wv53-3rq4`** `linkify-it` `4.0.1` (fixed: `none`, REACHABLE_FROM_RUNTIME)
@@ -324,7 +324,7 @@ flowchart LR
     subgraph code_modules["Code Modules"]
         mod__oss_scanner[".oss-scanner"]:::atlasCategory
         mod_Assets_TinyMCE_JoplinLists_src_main_ts["Assets/TinyMCE/JoplinLists/src/main/ts"]:::atlasCategory
-        mod_e46b9a41_16e8_4526_8b62_e89cfbe6b44e["e46b9a41-16e8-4526-8b62-e89cfbe6b44e"]:::atlasCategory
+        mod_e03efe9e_56f0_4f86_b96d_d4641e5312ea["e03efe9e-56f0-4f86-b96d-d4641e5312ea"]:::atlasCategory
         mod_packages_app_cli["packages/app-cli"]:::atlasCategory
         mod_packages_app_desktop["packages/app-desktop"]:::atlasCategory
         mod_packages_app_mobile["packages/app-mobile"]:::atlasCategory
@@ -376,13 +376,13 @@ flowchart LR
     mod_Assets_TinyMCE_JoplinLists_src_main_ts -->|PACKAGED_BY| art_docker_compose_server_dev_yml
     mod_Assets_TinyMCE_JoplinLists_src_main_ts -->|PACKAGED_BY| art_docker_compose_server_yml
     mod_Assets_TinyMCE_JoplinLists_src_main_ts -->|PACKAGED_BY| art_docker_compose_transcribe_yml
-    mod_e46b9a41_16e8_4526_8b62_e89cfbe6b44e -->|PACKAGED_BY| art_Dockerfile_server
-    mod_e46b9a41_16e8_4526_8b62_e89cfbe6b44e -->|PACKAGED_BY| art_Dockerfile_transcribe
-    mod_e46b9a41_16e8_4526_8b62_e89cfbe6b44e -->|PACKAGED_BY| art_Dockerfile_transcribe_gpu
-    mod_e46b9a41_16e8_4526_8b62_e89cfbe6b44e -->|PACKAGED_BY| art_docker_compose_db_dev_yml
-    mod_e46b9a41_16e8_4526_8b62_e89cfbe6b44e -->|PACKAGED_BY| art_docker_compose_server_dev_yml
-    mod_e46b9a41_16e8_4526_8b62_e89cfbe6b44e -->|PACKAGED_BY| art_docker_compose_server_yml
-    mod_e46b9a41_16e8_4526_8b62_e89cfbe6b44e -->|PACKAGED_BY| art_docker_compose_transcribe_yml
+    mod_e03efe9e_56f0_4f86_b96d_d4641e5312ea -->|PACKAGED_BY| art_Dockerfile_server
+    mod_e03efe9e_56f0_4f86_b96d_d4641e5312ea -->|PACKAGED_BY| art_Dockerfile_transcribe
+    mod_e03efe9e_56f0_4f86_b96d_d4641e5312ea -->|PACKAGED_BY| art_Dockerfile_transcribe_gpu
+    mod_e03efe9e_56f0_4f86_b96d_d4641e5312ea -->|PACKAGED_BY| art_docker_compose_db_dev_yml
+    mod_e03efe9e_56f0_4f86_b96d_d4641e5312ea -->|PACKAGED_BY| art_docker_compose_server_dev_yml
+    mod_e03efe9e_56f0_4f86_b96d_d4641e5312ea -->|PACKAGED_BY| art_docker_compose_server_yml
+    mod_e03efe9e_56f0_4f86_b96d_d4641e5312ea -->|PACKAGED_BY| art_docker_compose_transcribe_yml
     mod_packages_app_cli -->|PACKAGED_BY| art__oss_scanner_Dockerfile
     mod_packages_app_cli -->|PACKAGED_BY| art_Dockerfile_server
     mod_packages_app_cli -->|PACKAGED_BY| art_Dockerfile_transcribe_gpu
@@ -450,13 +450,13 @@ flowchart LR
 - `Assets/TinyMCE/JoplinLists/src/main/ts` (code_module) --[PACKAGED_BY]--> `docker-compose.server-dev.yml` (container)
 - `Assets/TinyMCE/JoplinLists/src/main/ts` (code_module) --[PACKAGED_BY]--> `docker-compose.server.yml` (container)
 - `Assets/TinyMCE/JoplinLists/src/main/ts` (code_module) --[PACKAGED_BY]--> `docker-compose.transcribe.yml` (container)
-- `e46b9a41-16e8-4526-8b62-e89cfbe6b44e` (code_module) --[PACKAGED_BY]--> `Dockerfile.server` (container)
-- `e46b9a41-16e8-4526-8b62-e89cfbe6b44e` (code_module) --[PACKAGED_BY]--> `Dockerfile.transcribe` (container)
-- `e46b9a41-16e8-4526-8b62-e89cfbe6b44e` (code_module) --[PACKAGED_BY]--> `Dockerfile.transcribe.gpu` (container)
-- `e46b9a41-16e8-4526-8b62-e89cfbe6b44e` (code_module) --[PACKAGED_BY]--> `docker-compose.db-dev.yml` (container)
-- `e46b9a41-16e8-4526-8b62-e89cfbe6b44e` (code_module) --[PACKAGED_BY]--> `docker-compose.server-dev.yml` (container)
-- `e46b9a41-16e8-4526-8b62-e89cfbe6b44e` (code_module) --[PACKAGED_BY]--> `docker-compose.server.yml` (container)
-- `e46b9a41-16e8-4526-8b62-e89cfbe6b44e` (code_module) --[PACKAGED_BY]--> `docker-compose.transcribe.yml` (container)
+- `e03efe9e-56f0-4f86-b96d-d4641e5312ea` (code_module) --[PACKAGED_BY]--> `Dockerfile.server` (container)
+- `e03efe9e-56f0-4f86-b96d-d4641e5312ea` (code_module) --[PACKAGED_BY]--> `Dockerfile.transcribe` (container)
+- `e03efe9e-56f0-4f86-b96d-d4641e5312ea` (code_module) --[PACKAGED_BY]--> `Dockerfile.transcribe.gpu` (container)
+- `e03efe9e-56f0-4f86-b96d-d4641e5312ea` (code_module) --[PACKAGED_BY]--> `docker-compose.db-dev.yml` (container)
+- `e03efe9e-56f0-4f86-b96d-d4641e5312ea` (code_module) --[PACKAGED_BY]--> `docker-compose.server-dev.yml` (container)
+- `e03efe9e-56f0-4f86-b96d-d4641e5312ea` (code_module) --[PACKAGED_BY]--> `docker-compose.server.yml` (container)
+- `e03efe9e-56f0-4f86-b96d-d4641e5312ea` (code_module) --[PACKAGED_BY]--> `docker-compose.transcribe.yml` (container)
 - `packages/app-cli` (code_module) --[PACKAGED_BY]--> `.oss-scanner/Dockerfile` (container)
 - `packages/app-cli` (code_module) --[PACKAGED_BY]--> `Dockerfile.server` (container)
 - `packages/app-cli` (code_module) --[PACKAGED_BY]--> `Dockerfile.transcribe.gpu` (container)
@@ -494,8 +494,8 @@ graph TD;
   classDef atlasTarget fill:#005227,stroke:#8bd99b,stroke-width:1.5px,color:#a7f6b6
   classDef atlasAlert fill:#93000a,stroke:#ffb4ab,stroke-width:1.5px,color:#ffdad6
   classDef atlasMore fill:#252a31,stroke:#8d9199,stroke-dasharray:4 4,color:#c3c6cf
-  pipeline_root(["laurent22/joplin (11 workflows)"]):::atlasRoot
-  subgraph sg_grp_0_CI___Verification["CI & Verification (7 workflows · 9 jobs)"]
+  pipeline_root(["laurent22/joplin (13 workflows)"]):::atlasRoot
+  subgraph sg_grp_0_CI___Verification["CI & Verification (8 workflows · 10 jobs)"]
     direction TB
     subgraph sg_wf_2_Build_macOS_M1["Build macOS M1 (1 jobs)"]
       direction TB
@@ -518,51 +518,51 @@ graph TD;
       wf_4_CLA_Assistant --> job_4_CLAAssistant
     end
     pipeline_root --> wf_4_CLA_Assistant
-    subgraph sg_wf_7_Delete_CodeRabbit_PR_Comments["Delete CodeRabbit PR Comments (1 jobs)"]
+    subgraph sg_wf_9_Joplin_Continuous_Integration["Joplin Continuous Integration (2 jobs)"]
       direction TB
-      wf_7_Delete_CodeRabbit_PR_Comments(["Trigger: Delete CodeRabbit PR Comments"]):::atlasWorkflow
-      job_7_delete_coderabbit_comments["delete-coderabbit-comments"]:::atlasJob
-      wf_7_Delete_CodeRabbit_PR_Comments --> job_7_delete_coderabbit_comments
+      wf_9_Joplin_Continuous_Integration(["Trigger: Joplin Continuous Integration"]):::atlasWorkflow
+      job_9_Main["Main"]:::atlasJob
+      job_9_ServerDockerImage["ServerDockerImage"]:::atlasJob
+      wf_9_Joplin_Continuous_Integration --> job_9_Main
+      wf_9_Joplin_Continuous_Integration --> job_9_ServerDockerImage
     end
-    pipeline_root --> wf_7_Delete_CodeRabbit_PR_Comments
-    subgraph sg_wf_8_Joplin_Continuous_Integration["Joplin Continuous Integration (2 jobs)"]
+    pipeline_root --> wf_9_Joplin_Continuous_Integration
+    subgraph sg_wf_12_Joplin_UI_tests["Joplin UI tests (2 jobs)"]
       direction TB
-      wf_8_Joplin_Continuous_Integration(["Trigger: Joplin Continuous Integration"]):::atlasWorkflow
-      job_8_Main["Main"]:::atlasJob
-      job_8_ServerDockerImage["ServerDockerImage"]:::atlasJob
-      wf_8_Joplin_Continuous_Integration --> job_8_Main
-      wf_8_Joplin_Continuous_Integration --> job_8_ServerDockerImage
+      wf_12_Joplin_UI_tests(["Trigger: Joplin UI tests"]):::atlasWorkflow
+      job_12_Main["Main"]:::atlasJob
+      job_12_Mobile["Mobile"]:::atlasJob
+      wf_12_Joplin_UI_tests --> job_12_Main
+      wf_12_Joplin_UI_tests --> job_12_Mobile
     end
-    pipeline_root --> wf_8_Joplin_Continuous_Integration
-    subgraph sg_wf_10_Joplin_UI_tests["Joplin UI tests (2 jobs)"]
-      direction TB
-      wf_10_Joplin_UI_tests(["Trigger: Joplin UI tests"]):::atlasWorkflow
-      job_10_Main["Main"]:::atlasJob
-      job_10_Mobile["Mobile"]:::atlasJob
-      wf_10_Joplin_UI_tests --> job_10_Main
-      wf_10_Joplin_UI_tests --> job_10_Mobile
-    end
-    pipeline_root --> wf_10_Joplin_UI_tests
+    pipeline_root --> wf_12_Joplin_UI_tests
   end
-  subgraph sg_grp_1_Automation___Other["Automation & Other (1 workflows · 1 jobs)"]
+  subgraph sg_grp_1_Automation___Other["Automation & Other (2 workflows · 2 jobs)"]
     direction TB
-    subgraph sg_wf_6_comment_on_failure["comment-on-failure (1 jobs)"]
+    subgraph sg_wf_7_comment_on_failure["comment-on-failure (1 jobs)"]
       direction TB
-      wf_6_comment_on_failure(["Trigger: comment-on-failure"]):::atlasWorkflow
-      job_6_comment_failure["comment-failure"]:::atlasJob
-      wf_6_comment_on_failure --> job_6_comment_failure
+      wf_7_comment_on_failure(["Trigger: comment-on-failure"]):::atlasWorkflow
+      job_7_comment_failure["comment-failure"]:::atlasJob
+      wf_7_comment_on_failure --> job_7_comment_failure
     end
-    pipeline_root --> wf_6_comment_on_failure
+    pipeline_root --> wf_7_comment_on_failure
+    subgraph sg_wf_10_Hide_work_request_comments["Hide work request comments (1 jobs)"]
+      direction TB
+      wf_10_Hide_work_request_comments(["Trigger: Hide work request comments"]):::atlasWorkflow
+      job_10_main["main"]:::atlasJob
+      wf_10_Hide_work_request_comments --> job_10_main
+    end
+    pipeline_root --> wf_10_Hide_work_request_comments
   end
   subgraph sg_grp_2_Release___Deploy["Release & Deploy (1 workflows · 1 jobs)"]
     direction TB
-    subgraph sg_wf_9_Publish_npm_packages["Publish npm packages (1 jobs)"]
+    subgraph sg_wf_11_Publish_npm_packages["Publish npm packages (1 jobs)"]
       direction TB
-      wf_9_Publish_npm_packages(["Trigger: Publish npm packages"]):::atlasWorkflow
-      job_9_Publish["Publish"]:::atlasJob
-      wf_9_Publish_npm_packages --> job_9_Publish
+      wf_11_Publish_npm_packages(["Trigger: Publish npm packages"]):::atlasWorkflow
+      job_11_Publish["Publish"]:::atlasJob
+      wf_11_Publish_npm_packages --> job_11_Publish
     end
-    pipeline_root --> wf_9_Publish_npm_packages
+    pipeline_root --> wf_11_Publish_npm_packages
   end
   subgraph sg_grp_3_Scheduled___Manual["Scheduled & Manual (1 workflows · 1 jobs)"]
     direction TB
@@ -576,14 +576,14 @@ graph TD;
   end
   subgraph sg_grp_4_Security___Governance["Security & Governance (1 workflows · 1 jobs)"]
     direction TB
-    subgraph sg_wf_5_Close_stale_issues["Close stale issues (1 jobs)"]
+    subgraph sg_wf_6_Close_stale_issues["Close stale issues (1 jobs)"]
       direction TB
-      wf_5_Close_stale_issues(["Trigger: Close stale issues"]):::atlasWorkflow
-      job_5_ProcessStaleIssues["ProcessStaleIssues"]:::atlasJob
-      wf_5_Close_stale_issues --> job_5_ProcessStaleIssues
+      wf_6_Close_stale_issues(["Trigger: Close stale issues"]):::atlasWorkflow
+      job_6_ProcessStaleIssues["ProcessStaleIssues"]:::atlasJob
+      wf_6_Close_stale_issues --> job_6_ProcessStaleIssues
     end
-    pipeline_root --> wf_5_Close_stale_issues
+    pipeline_root --> wf_6_Close_stale_issues
   end
-  wf_more["+1 more workflows"]:::atlasMore
+  wf_more["+3 more workflows"]:::atlasMore
   pipeline_root --> wf_more
 ```

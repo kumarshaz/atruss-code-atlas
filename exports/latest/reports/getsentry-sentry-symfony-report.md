@@ -6,34 +6,34 @@ description: Arc42 and Pipeline report for getsentry/sentry-symfony
 # Repository Architecture Analysis: getsentry/sentry-symfony
 
 ## Metadata
-- **SHA**: `ff3377d6938837c5623fc19c247bef3b920ad1e7`
+- **SHA**: `2568367715163cbc65e199a932f71f8227d8414a`
 - **Primary Ecosystem**: PHP
 
 ## Quality Metrics
 - **ast_engine**: fallback
 - **avg_cognitive_complexity**: 0.0
 - **avg_cyclomatic_complexity**: 0.0
-- **component_count**: 234
+- **component_count**: 233
 - **dead_code_count**: 0
 - **dead_code_symbols**: 0 entry(ies)
 - **duplication_pct**: 0.0
 - **file_complexities**: 0 entry(ies)
-- **files_analyzed**: 234
+- **files_analyzed**: 233
 - **fitness_passed**: True
 - **fitness_violation_count**: 0
 - **framework**: Symfony
 - **import_edges**: 0 entry(ies)
-- **loc**: 28105
+- **loc**: 30906
 - **max_cognitive_complexity**: 0
 - **max_cyclomatic_complexity**: 0
-- **sloc**: 19306
-- **test_file_count**: 247
+- **sloc**: 21347
+- **test_file_count**: 244
 
 # Architecture: getsentry/sentry-symfony
 
 ## Context
 - **Repository**: `getsentry/sentry-symfony`
-- **SHA**: `ff3377d6938837c5623fc19c247bef3b920ad1e7`
+- **SHA**: `2568367715163cbc65e199a932f71f8227d8414a`
 - **Ecosystem**: PHP
 - **Framework**: Symfony
 
@@ -49,11 +49,11 @@ graph TD;
   classDef atlasTarget fill:#005227,stroke:#8bd99b,stroke-width:1.5px,color:#a7f6b6
   classDef atlasAlert fill:#93000a,stroke:#ffb4ab,stroke-width:1.5px,color:#ffdad6
   classDef atlasMore fill:#252a31,stroke:#8d9199,stroke-dasharray:4 4,color:#c3c6cf
-    repo_root(["getsentry/sentry-symfony (234 components)"]):::atlasRoot
-    subgraph sg_dir_0_tests["tests (161)"]
+    repo_root(["getsentry/sentry-symfony (233 components)"]):::atlasRoot
+    subgraph sg_dir_0_tests["tests (158)"]
       direction TB
-      dir_0_tests["tests (161)"]:::atlasCategory
-      sub_0_0_End2End["End2End (75)"]:::atlasWorkflow
+      dir_0_tests["tests (158)"]:::atlasCategory
+      sub_0_0_End2End["End2End (72)"]:::atlasWorkflow
       dir_0_tests --> sub_0_0_End2End
       sub_0_1_DependencyInjection["DependencyInjection (39)"]:::atlasWorkflow
       dir_0_tests --> sub_0_1_DependencyInjection
@@ -63,16 +63,16 @@ graph TD;
       dir_0_tests --> sub_0_more
     end
     repo_root --> dir_0_tests
-    subgraph sg_dir_1_src["src (72)"]
+    subgraph sg_dir_1_src["src (74)"]
       direction TB
-      dir_1_src["src (72)"]:::atlasCategory
+      dir_1_src["src (74)"]:::atlasCategory
       sub_1_0_Tracing["Tracing (33)"]:::atlasWorkflow
       dir_1_src --> sub_1_0_Tracing
       sub_1_1_EventListener["EventListener (16)"]:::atlasWorkflow
       dir_1_src --> sub_1_1_EventListener
       sub_1_2_DependencyInjection["DependencyInjection (11)"]:::atlasWorkflow
       dir_1_src --> sub_1_2_DependencyInjection
-      sub_1_more["+6 more submodules (12)"]:::atlasMore
+      sub_1_more["+7 more submodules (14)"]:::atlasMore
       dir_1_src --> sub_1_more
     end
     repo_root --> dir_1_src
@@ -82,10 +82,10 @@ graph TD;
 
 ## Component Details
 
-Showing top 60 representative components out of 234 across 3 module group(s):
+Showing top 60 representative components out of 233 across 3 module group(s):
 
-- **Module `tests`** (161 components — module: 161)
-- **Module `src`** (72 components — module: 72)
+- **Module `tests`** (158 components — module: 158)
+- **Module `src`** (74 components — module: 74)
 - **Module `(root)`** (1 components — module: 1)
 
 - **.php-cs-fixer.dist** (`.php-cs-fixer.dist.php`): module
@@ -105,6 +105,7 @@ Showing top 60 representative components out of 234 across 3 module group(s):
 - **BufferFlushPass** (`src/DependencyInjection/Compiler/BufferFlushPass.php`): module
 - **BufferFlushPassTest** (`tests/DependencyInjection/Compiler/BufferFlushPassTest.php`): module
 - **BufferFlusher** (`src/EventListener/BufferFlusher.php`): module
+- **CacheLoader** (`tests/End2End/App/CacheLoader.php`): module
 - **CacheTracingPass** (`src/DependencyInjection/Compiler/CacheTracingPass.php`): module
 - **CacheTracingPassTest** (`tests/DependencyInjection/Compiler/CacheTracingPassTest.php`): module
 - **CapturedExceptionTracker** (`src/Monolog/CapturedExceptionTracker.php`): module
@@ -147,18 +148,17 @@ Showing top 60 representative components out of 234 across 3 module group(s):
 - **IntegrationsCallbacksEnd2EndTest** (`tests/End2End/IntegrationsCallbacksEnd2EndTest.php`): module
 - **InvokableCallback** (`tests/End2End/Fixtures/InvokableCallback.php`): module
 - **Kernel** (`tests/End2End/App/Kernel.php`): module
-- **KernelEventForwardCompatibilityTrait** (`src/EventListener/KernelEventForwardCompatibilityTrait.php`): module
 
 ## 6-Dimension Repository Scorecard
 
-- **Overall Grade**: `D` (67.12/100)
-- **Technical Debt Score**: 32.88
-- **Estimated Remediation Effort**: 46.72h
+- **Overall Grade**: `D` (67.17/100)
+- **Technical Debt Score**: 32.83
+- **Estimated Remediation Effort**: 46.71h
 
 | Dimension | Grade | Score | Weight | Details |
 | :--- | :---: | :---: | :---: | :--- |
 | Code Quality | `A` | 100.00 | 0.20 | avg_cc=0.00, max_cc=0, duplication=0.00%, dead_code=0 |
-| Dependency Health | `B` | 86.11 | 0.15 | dependencies=36, outdated=0, vulnerable=10, has_lockfile=False |
+| Dependency Health | `B` | 86.49 | 0.15 | dependencies=37, outdated=0, vulnerable=10, has_lockfile=False |
 | Maintainability | `A` | 100.00 | 0.15 | avg_cognitive=0.00, max_cognitive=0, fitness_violations=0, oversized_files=0 |
 | Pipeline Health | `F` | 58.00 | 0.15 | workflows=4, operational_antipatterns=10, parallel_branches=True |
 | Security | `F` | 0.00 | 0.20 | vulnerabilities=25, secrets=0, pipeline_security_findings=4 |
@@ -166,7 +166,7 @@ Showing top 60 representative components out of 234 across 3 module group(s):
 
 ## Supply Chain Dependencies, Vulnerabilities & Secrets
 
-- **Dependencies Parsed**: 36 | **Vulnerabilities**: 25 | **Secrets**: 0
+- **Dependencies Parsed**: 37 | **Vulnerabilities**: 25 | **Secrets**: 0
 
 ### Known Vulnerabilities (OSV)
 - **[MEDIUM] `GHSA-2v3c-qxhr-7vpv`** `symfony/yaml` `4.4.20` (fixed: `none`, UNREACHABLE_DORMANT)
@@ -196,9 +196,9 @@ Showing top 60 representative components out of 234 across 3 module group(s):
 - **[MEDIUM] `GHSA-x6g4-fwcc-jj8w`** `symfony/dom-crawler` `4.4.20` (fixed: `none`, UNREACHABLE_DORMANT)
 
 ### Inventory Sample
+- `composer-runtime-api` `2.0` (composer, `composer.json`)
 - `guzzlehttp/psr7` `*` (composer, `composer.json`)
-- `jean85/pretty-package-versions` `1.5` (composer, `composer.json`)
-- `sentry/sentry` `4.38.0` (composer, `composer.json`)
+- `sentry/sentry` `5.0` (composer, `composer.json`)
 - `symfony/cache-contracts` `1.1` (composer, `composer.json`)
 - `symfony/config` `4.4.20` (composer, `composer.json`)
 - `symfony/console` `4.4.20` (composer, `composer.json`)
@@ -226,7 +226,7 @@ Showing top 60 representative components out of 234 across 3 module group(s):
 - `symfony/messenger` `4.4.20` (composer, `composer.json`)
 - `symfony/monolog-bundle` `3.4` (composer, `composer.json`)
 - `symfony/phpunit-bridge` `5.2.6` (composer, `composer.json`)
-- ... (+6 more dependencies)
+- ... (+7 more dependencies)
 
 ## Section 7: Code-to-Cloud Deployment Traceability
 
@@ -238,7 +238,7 @@ flowchart LR
     classDef atlasJob fill:#171c22,stroke:#8d9199,stroke-width:1px,color:#dfe3eb
     classDef atlasTarget fill:#005227,stroke:#8bd99b,stroke-width:1.5px,color:#a7f6b6
     subgraph code_modules["Code Modules"]
-        mod_a1d5411a_31ad_4300_8de8_be23eeb64a96["a1d5411a-31ad-4300-8de8-be23eeb64a96"]:::atlasCategory
+        mod_95c50aa5_5464_4da0_83c0_ac5542823575["95c50aa5-5464-4da0-83c0-ac5542823575"]:::atlasCategory
     end
     subgraph ci_jobs["CI/CD Jobs"]
         job_pr_classifiers_yml_classify["pr-classifiers.yml#classify"]:::atlasJob
@@ -252,28 +252,28 @@ flowchart LR
         job_tests_yaml_scheduler_symfony_82_tests["tests.yaml#scheduler-symfony-82-tests"]:::atlasJob
         job_tests_yaml_tests["tests.yaml#tests"]:::atlasJob
     end
-    mod_a1d5411a_31ad_4300_8de8_be23eeb64a96 -->|BUILT_BY| job_pr_classifiers_yml_classify
-    mod_a1d5411a_31ad_4300_8de8_be23eeb64a96 -->|BUILT_BY| job_static_analysis_yaml_php_cs_fixer
-    mod_a1d5411a_31ad_4300_8de8_be23eeb64a96 -->|BUILT_BY| job_static_analysis_yaml_phpstan
-    mod_a1d5411a_31ad_4300_8de8_be23eeb64a96 -->|BUILT_BY| job_static_analysis_yaml_psalm
-    mod_a1d5411a_31ad_4300_8de8_be23eeb64a96 -->|BUILT_BY| job_tests_yaml_missing_optional_packages_tests
-    mod_a1d5411a_31ad_4300_8de8_be23eeb64a96 -->|BUILT_BY| job_tests_yaml_runtime_tests_frankenphp
-    mod_a1d5411a_31ad_4300_8de8_be23eeb64a96 -->|BUILT_BY| job_tests_yaml_runtime_tests_roadrunner
-    mod_a1d5411a_31ad_4300_8de8_be23eeb64a96 -->|BUILT_BY| job_tests_yaml_scheduler_symfony_82_tests
-    mod_a1d5411a_31ad_4300_8de8_be23eeb64a96 -->|BUILT_BY| job_tests_yaml_tests
-    mod_a1d5411a_31ad_4300_8de8_be23eeb64a96 -->|DEPLOYED_BY| job_publish_release_yaml_release
+    mod_95c50aa5_5464_4da0_83c0_ac5542823575 -->|BUILT_BY| job_pr_classifiers_yml_classify
+    mod_95c50aa5_5464_4da0_83c0_ac5542823575 -->|BUILT_BY| job_static_analysis_yaml_php_cs_fixer
+    mod_95c50aa5_5464_4da0_83c0_ac5542823575 -->|BUILT_BY| job_static_analysis_yaml_phpstan
+    mod_95c50aa5_5464_4da0_83c0_ac5542823575 -->|BUILT_BY| job_static_analysis_yaml_psalm
+    mod_95c50aa5_5464_4da0_83c0_ac5542823575 -->|BUILT_BY| job_tests_yaml_missing_optional_packages_tests
+    mod_95c50aa5_5464_4da0_83c0_ac5542823575 -->|BUILT_BY| job_tests_yaml_runtime_tests_frankenphp
+    mod_95c50aa5_5464_4da0_83c0_ac5542823575 -->|BUILT_BY| job_tests_yaml_runtime_tests_roadrunner
+    mod_95c50aa5_5464_4da0_83c0_ac5542823575 -->|BUILT_BY| job_tests_yaml_scheduler_symfony_82_tests
+    mod_95c50aa5_5464_4da0_83c0_ac5542823575 -->|BUILT_BY| job_tests_yaml_tests
+    mod_95c50aa5_5464_4da0_83c0_ac5542823575 -->|DEPLOYED_BY| job_publish_release_yaml_release
 ```
 
-- `a1d5411a-31ad-4300-8de8-be23eeb64a96` (code_module) --[BUILT_BY]--> `pr-classifiers.yml#classify` (ci_job)
-- `a1d5411a-31ad-4300-8de8-be23eeb64a96` (code_module) --[BUILT_BY]--> `static-analysis.yaml#php-cs-fixer` (ci_job)
-- `a1d5411a-31ad-4300-8de8-be23eeb64a96` (code_module) --[BUILT_BY]--> `static-analysis.yaml#phpstan` (ci_job)
-- `a1d5411a-31ad-4300-8de8-be23eeb64a96` (code_module) --[BUILT_BY]--> `static-analysis.yaml#psalm` (ci_job)
-- `a1d5411a-31ad-4300-8de8-be23eeb64a96` (code_module) --[BUILT_BY]--> `tests.yaml#missing-optional-packages-tests` (ci_job)
-- `a1d5411a-31ad-4300-8de8-be23eeb64a96` (code_module) --[BUILT_BY]--> `tests.yaml#runtime-tests-frankenphp` (ci_job)
-- `a1d5411a-31ad-4300-8de8-be23eeb64a96` (code_module) --[BUILT_BY]--> `tests.yaml#runtime-tests-roadrunner` (ci_job)
-- `a1d5411a-31ad-4300-8de8-be23eeb64a96` (code_module) --[BUILT_BY]--> `tests.yaml#scheduler-symfony-82-tests` (ci_job)
-- `a1d5411a-31ad-4300-8de8-be23eeb64a96` (code_module) --[BUILT_BY]--> `tests.yaml#tests` (ci_job)
-- `a1d5411a-31ad-4300-8de8-be23eeb64a96` (code_module) --[DEPLOYED_BY]--> `publish-release.yaml#release` (ci_job)
+- `95c50aa5-5464-4da0-83c0-ac5542823575` (code_module) --[BUILT_BY]--> `pr-classifiers.yml#classify` (ci_job)
+- `95c50aa5-5464-4da0-83c0-ac5542823575` (code_module) --[BUILT_BY]--> `static-analysis.yaml#php-cs-fixer` (ci_job)
+- `95c50aa5-5464-4da0-83c0-ac5542823575` (code_module) --[BUILT_BY]--> `static-analysis.yaml#phpstan` (ci_job)
+- `95c50aa5-5464-4da0-83c0-ac5542823575` (code_module) --[BUILT_BY]--> `static-analysis.yaml#psalm` (ci_job)
+- `95c50aa5-5464-4da0-83c0-ac5542823575` (code_module) --[BUILT_BY]--> `tests.yaml#missing-optional-packages-tests` (ci_job)
+- `95c50aa5-5464-4da0-83c0-ac5542823575` (code_module) --[BUILT_BY]--> `tests.yaml#runtime-tests-frankenphp` (ci_job)
+- `95c50aa5-5464-4da0-83c0-ac5542823575` (code_module) --[BUILT_BY]--> `tests.yaml#runtime-tests-roadrunner` (ci_job)
+- `95c50aa5-5464-4da0-83c0-ac5542823575` (code_module) --[BUILT_BY]--> `tests.yaml#scheduler-symfony-82-tests` (ci_job)
+- `95c50aa5-5464-4da0-83c0-ac5542823575` (code_module) --[BUILT_BY]--> `tests.yaml#tests` (ci_job)
+- `95c50aa5-5464-4da0-83c0-ac5542823575` (code_module) --[DEPLOYED_BY]--> `publish-release.yaml#release` (ci_job)
 
 
 ## CI/CD Pipeline Topology

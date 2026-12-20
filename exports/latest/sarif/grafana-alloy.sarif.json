@@ -399,6 +399,22 @@
               }
             },
             {
+              "id": "GHSA-p4f5-76q4-ffq7",
+              "name": "VULNERABILITY_GHSA-p4f5-76q4-ffq7",
+              "shortDescription": {
+                "text": "Known vulnerability GHSA-p4f5-76q4-ffq7 affecting vite."
+              },
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "properties": {
+                "tags": [
+                  "atruss",
+                  "vulnerability"
+                ]
+              }
+            },
+            {
               "id": "GHSA-qhgm-jj2j-75wj",
               "name": "VULNERABILITY_GHSA-qhgm-jj2j-75wj",
               "shortDescription": {
@@ -435,6 +451,22 @@
               "name": "VULNERABILITY_GHSA-qxg6-89mg-rqv8",
               "shortDescription": {
                 "text": "Known vulnerability GHSA-qxg6-89mg-rqv8 affecting @vitest/mocker."
+              },
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "properties": {
+                "tags": [
+                  "atruss",
+                  "vulnerability"
+                ]
+              }
+            },
+            {
+              "id": "GHSA-rfgr-cjwv-66j6",
+              "name": "VULNERABILITY_GHSA-rfgr-cjwv-66j6",
+              "shortDescription": {
+                "text": "Known vulnerability GHSA-rfgr-cjwv-66j6 affecting semver."
               },
               "defaultConfiguration": {
                 "level": "warning"
@@ -547,38 +579,6 @@
               "name": "VULNERABILITY_GO-2026-5115",
               "shortDescription": {
                 "text": "Known vulnerability GO-2026-5115 affecting github.com/grafana/loki/v3."
-              },
-              "defaultConfiguration": {
-                "level": "warning"
-              },
-              "properties": {
-                "tags": [
-                  "atruss",
-                  "vulnerability"
-                ]
-              }
-            },
-            {
-              "id": "GO-2026-7051",
-              "name": "VULNERABILITY_GO-2026-7051",
-              "shortDescription": {
-                "text": "Known vulnerability GO-2026-7051 affecting golang.org/x/net."
-              },
-              "defaultConfiguration": {
-                "level": "warning"
-              },
-              "properties": {
-                "tags": [
-                  "atruss",
-                  "vulnerability"
-                ]
-              }
-            },
-            {
-              "id": "GO-2026-7052",
-              "name": "VULNERABILITY_GO-2026-7052",
-              "shortDescription": {
-                "text": "Known vulnerability GO-2026-7052 affecting golang.org/x/net."
               },
               "defaultConfiguration": {
                 "level": "warning"
@@ -3012,7 +3012,7 @@
                 },
                 "region": {
                   "startLine": 21,
-                  "endLine": 50
+                  "endLine": 51
                 }
               }
             }
@@ -3038,8 +3038,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 51,
-                  "endLine": 58
+                  "startLine": 52,
+                  "endLine": 59
                 }
               }
             }
@@ -3065,8 +3065,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 60,
-                  "endLine": 67
+                  "startLine": 61,
+                  "endLine": 68
                 }
               }
             }
@@ -3092,8 +3092,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 69,
-                  "endLine": 76
+                  "startLine": 70,
+                  "endLine": 77
                 }
               }
             }
@@ -3119,8 +3119,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 78,
-                  "endLine": 85
+                  "startLine": 79,
+                  "endLine": 86
                 }
               }
             }
@@ -3146,8 +3146,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 87,
-                  "endLine": 95
+                  "startLine": 88,
+                  "endLine": 96
                 }
               }
             }
@@ -3173,8 +3173,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 99,
-                  "endLine": 127
+                  "startLine": 100,
+                  "endLine": 128
                 }
               }
             }
@@ -3190,7 +3190,7 @@
           "ruleId": "ATRUSS-PIPE-012",
           "level": "note",
           "message": {
-            "text": "Job 'build_alloy' omits 'timeout-minutes', risking 360-minute hung runners."
+            "text": "Job 'build_alloy_binaries' omits 'timeout-minutes', risking 360-minute hung runners."
           },
           "locations": [
             {
@@ -3200,8 +3200,35 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 129,
-                  "endLine": 175
+                  "startLine": 131,
+                  "endLine": 184
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "LOW",
+            "category": "pipeline",
+            "repository": "grafana/alloy",
+            "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
+          }
+        },
+        {
+          "ruleId": "ATRUSS-PIPE-012",
+          "level": "note",
+          "message": {
+            "text": "Job 'build_alloy_packages' omits 'timeout-minutes', risking 360-minute hung runners."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": ".github/workflows/release-publish-alloy-artifacts.yml",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 186,
+                  "endLine": 236
                 }
               }
             }
@@ -3227,8 +3254,35 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 179,
-                  "endLine": 219
+                  "startLine": 240,
+                  "endLine": 280
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "LOW",
+            "category": "pipeline",
+            "repository": "grafana/alloy",
+            "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
+          }
+        },
+        {
+          "ruleId": "ATRUSS-PIPE-012",
+          "level": "note",
+          "message": {
+            "text": "Job 'build_alloy_windows' omits 'timeout-minutes', risking 360-minute hung runners."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": ".github/workflows/release-publish-alloy-artifacts.yml",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 284,
+                  "endLine": 326
                 }
               }
             }
@@ -3254,8 +3308,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 221,
-                  "endLine": 251
+                  "startLine": 328,
+                  "endLine": 358
                 }
               }
             }
@@ -3281,8 +3335,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 221,
-                  "endLine": 251
+                  "startLine": 328,
+                  "endLine": 358
                 }
               }
             }
@@ -3308,8 +3362,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 253,
-                  "endLine": 291
+                  "startLine": 360,
+                  "endLine": 398
                 }
               }
             }
@@ -3335,8 +3389,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 293,
-                  "endLine": 323
+                  "startLine": 400,
+                  "endLine": 430
                 }
               }
             }
@@ -3362,8 +3416,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 293,
-                  "endLine": 323
+                  "startLine": 400,
+                  "endLine": 430
                 }
               }
             }
@@ -3389,8 +3443,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 325,
-                  "endLine": 362
+                  "startLine": 432,
+                  "endLine": 469
                 }
               }
             }
@@ -3416,8 +3470,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 364,
-                  "endLine": 438
+                  "startLine": 471,
+                  "endLine": 545
                 }
               }
             }
@@ -3443,8 +3497,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 364,
-                  "endLine": 438
+                  "startLine": 471,
+                  "endLine": 545
                 }
               }
             }
@@ -4100,6 +4154,58 @@
           }
         },
         {
+          "ruleId": "GHSA-rfgr-cjwv-66j6",
+          "level": "warning",
+          "message": {
+            "text": "[GHSA-rfgr-cjwv-66j6] semver 5.7.2: Vulnerable package semver"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "build-tools/release-please-runner/package-lock.json",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 1366,
+                  "endLine": 1366
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "MEDIUM",
+            "category": "vulnerability",
+            "repository": "grafana/alloy"
+          }
+        },
+        {
+          "ruleId": "GHSA-rfgr-cjwv-66j6",
+          "level": "warning",
+          "message": {
+            "text": "[GHSA-rfgr-cjwv-66j6] semver 7.8.5: Vulnerable package semver"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "build-tools/release-please-runner/package-lock.json",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 1481,
+                  "endLine": 1481
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "MEDIUM",
+            "category": "vulnerability",
+            "repository": "grafana/alloy"
+          }
+        },
+        {
           "ruleId": "GO-2022-0635",
           "level": "warning",
           "message": {
@@ -4204,58 +4310,6 @@
           }
         },
         {
-          "ruleId": "GO-2026-7051",
-          "level": "warning",
-          "message": {
-            "text": "[GO-2026-7051] golang.org/x/net 0.63.0: Vulnerable package golang.org/x/net"
-          },
-          "locations": [
-            {
-              "physicalLocation": {
-                "artifactLocation": {
-                  "uri": "collector/go.mod",
-                  "uriBaseId": "%SRCROOT%"
-                },
-                "region": {
-                  "startLine": 1079,
-                  "endLine": 1079
-                }
-              }
-            }
-          ],
-          "properties": {
-            "severity": "MEDIUM",
-            "category": "vulnerability",
-            "repository": "grafana/alloy"
-          }
-        },
-        {
-          "ruleId": "GO-2026-7052",
-          "level": "warning",
-          "message": {
-            "text": "[GO-2026-7052] golang.org/x/net 0.63.0: Vulnerable package golang.org/x/net"
-          },
-          "locations": [
-            {
-              "physicalLocation": {
-                "artifactLocation": {
-                  "uri": "collector/go.mod",
-                  "uriBaseId": "%SRCROOT%"
-                },
-                "region": {
-                  "startLine": 1079,
-                  "endLine": 1079
-                }
-              }
-            }
-          ],
-          "properties": {
-            "severity": "MEDIUM",
-            "category": "vulnerability",
-            "repository": "grafana/alloy"
-          }
-        },
-        {
           "ruleId": "GHSA-497x-rrr9-68jp",
           "level": "warning",
           "message": {
@@ -4297,58 +4351,6 @@
                 "region": {
                   "startLine": 80,
                   "endLine": 80
-                }
-              }
-            }
-          ],
-          "properties": {
-            "severity": "MEDIUM",
-            "category": "vulnerability",
-            "repository": "grafana/alloy"
-          }
-        },
-        {
-          "ruleId": "GO-2026-7051",
-          "level": "warning",
-          "message": {
-            "text": "[GO-2026-7051] golang.org/x/net 0.63.0: Vulnerable package golang.org/x/net"
-          },
-          "locations": [
-            {
-              "physicalLocation": {
-                "artifactLocation": {
-                  "uri": "go.mod",
-                  "uriBaseId": "%SRCROOT%"
-                },
-                "region": {
-                  "startLine": 316,
-                  "endLine": 316
-                }
-              }
-            }
-          ],
-          "properties": {
-            "severity": "MEDIUM",
-            "category": "vulnerability",
-            "repository": "grafana/alloy"
-          }
-        },
-        {
-          "ruleId": "GO-2026-7052",
-          "level": "warning",
-          "message": {
-            "text": "[GO-2026-7052] golang.org/x/net 0.63.0: Vulnerable package golang.org/x/net"
-          },
-          "locations": [
-            {
-              "physicalLocation": {
-                "artifactLocation": {
-                  "uri": "go.mod",
-                  "uriBaseId": "%SRCROOT%"
-                },
-                "region": {
-                  "startLine": 316,
-                  "endLine": 316
                 }
               }
             }
@@ -4533,8 +4535,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 75,
-                  "endLine": 125
+                  "startLine": 77,
+                  "endLine": 127
                 }
               }
             }
@@ -4560,8 +4562,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 163,
-                  "endLine": 213
+                  "startLine": 165,
+                  "endLine": 215
                 }
               }
             }
@@ -4587,8 +4589,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 249,
-                  "endLine": 299
+                  "startLine": 251,
+                  "endLine": 301
                 }
               }
             }
@@ -4669,6 +4671,32 @@
                 "region": {
                   "startLine": 2333,
                   "endLine": 2333
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "MEDIUM",
+            "category": "vulnerability",
+            "repository": "grafana/alloy"
+          }
+        },
+        {
+          "ruleId": "GHSA-rfgr-cjwv-66j6",
+          "level": "warning",
+          "message": {
+            "text": "[GHSA-rfgr-cjwv-66j6] semver 7.8.5: Vulnerable package semver"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "internal/web/ui/package-lock.json",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 2349,
+                  "endLine": 2349
                 }
               }
             }
@@ -4799,6 +4827,58 @@
                 "region": {
                   "startLine": 2918,
                   "endLine": 2918
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "MEDIUM",
+            "category": "vulnerability",
+            "repository": "grafana/alloy"
+          }
+        },
+        {
+          "ruleId": "GHSA-rfgr-cjwv-66j6",
+          "level": "warning",
+          "message": {
+            "text": "[GHSA-rfgr-cjwv-66j6] semver 6.3.1: Vulnerable package semver"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "internal/web/ui/package-lock.json",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 4522,
+                  "endLine": 4522
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "MEDIUM",
+            "category": "vulnerability",
+            "repository": "grafana/alloy"
+          }
+        },
+        {
+          "ruleId": "GHSA-p4f5-76q4-ffq7",
+          "level": "warning",
+          "message": {
+            "text": "[GHSA-p4f5-76q4-ffq7] vite 7.3.7: Vulnerable package vite"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "internal/web/ui/package-lock.json",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 4905,
+                  "endLine": 4905
                 }
               }
             }
@@ -5085,6 +5165,32 @@
                 "region": {
                   "startLine": 31,
                   "endLine": 31
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "MEDIUM",
+            "category": "vulnerability",
+            "repository": "grafana/alloy"
+          }
+        },
+        {
+          "ruleId": "GHSA-p4f5-76q4-ffq7",
+          "level": "warning",
+          "message": {
+            "text": "[GHSA-p4f5-76q4-ffq7] vite 7.3.7: Vulnerable package vite"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "internal/web/ui/package.json",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 55,
+                  "endLine": 55
                 }
               }
             }

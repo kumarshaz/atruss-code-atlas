@@ -6,34 +6,34 @@ description: Arc42 and Pipeline report for zulip/zulip
 # Repository Architecture Analysis: zulip/zulip
 
 ## Metadata
-- **SHA**: `15c6f9ae3e2fc900b9dafaa03ff5e1010b4952f7`
+- **SHA**: `195f97894e70bf57735ae278d47d9c2eff813591`
 - **Primary Ecosystem**: Python
 
 ## Quality Metrics
 - **ast_engine**: tree-sitter
-- **avg_cognitive_complexity**: 2.94
-- **avg_cyclomatic_complexity**: 2.71
-- **component_count**: 109
-- **dead_code_count**: 243
+- **avg_cognitive_complexity**: 2.95
+- **avg_cyclomatic_complexity**: 2.73
+- **component_count**: 110
+- **dead_code_count**: 245
 - **dead_code_symbols**: 50 entry(ies)
-- **duplication_pct**: 90.57
+- **duplication_pct**: 90.31
 - **file_complexities**: 25 entry(ies)
-- **files_analyzed**: 2071
+- **files_analyzed**: 2077
 - **fitness_passed**: False
 - **fitness_violation_count**: 11
 - **framework**: Django
 - **import_edges**: 100 entry(ies)
-- **loc**: 439884
+- **loc**: 443099
 - **max_cognitive_complexity**: 959
 - **max_cyclomatic_complexity**: 350
-- **sloc**: 349730
-- **test_file_count**: 2303
+- **sloc**: 352314
+- **test_file_count**: 2308
 
 # Architecture: zulip/zulip
 
 ## Context
 - **Repository**: `zulip/zulip`
-- **SHA**: `15c6f9ae3e2fc900b9dafaa03ff5e1010b4952f7`
+- **SHA**: `195f97894e70bf57735ae278d47d9c2eff813591`
 - **Ecosystem**: Python
 - **Framework**: Django
 
@@ -49,7 +49,7 @@ graph TD;
   classDef atlasTarget fill:#005227,stroke:#8bd99b,stroke-width:1.5px,color:#a7f6b6
   classDef atlasAlert fill:#93000a,stroke:#ffb4ab,stroke-width:1.5px,color:#ffdad6
   classDef atlasMore fill:#252a31,stroke:#8d9199,stroke-dasharray:4 4,color:#c3c6cf
-    repo_root(["zulip/zulip (109 components)"]):::atlasRoot
+    repo_root(["zulip/zulip (110 components)"]):::atlasRoot
     subgraph sg_dir_0_zerver["zerver (88)"]
       direction TB
       dir_0_zerver["zerver (88)"]:::atlasCategory
@@ -63,7 +63,7 @@ graph TD;
       dir_0_zerver --> sub_0_more
     end
     repo_root --> dir_0_zerver
-    dir_1_zilencer["zilencer (9)"]:::atlasCategory
+    dir_1_zilencer["zilencer (10)"]:::atlasCategory
     repo_root --> dir_1_zilencer
     dir_2_corporate["corporate (8)"]:::atlasCategory
     repo_root --> dir_2_corporate
@@ -73,9 +73,9 @@ graph TD;
     repo_root --> dir_4_confirmation
     dir_other_modules["+1 more modules (1)"]:::atlasMore
     repo_root --> dir_other_modules
+    dir_1_zilencer -.->|"25 deps"| sub_0_1_lib
     sub_0_2_views -.->|"24 deps"| sub_0_0_models
-    dir_1_zilencer -.->|"20 deps"| sub_0_1_lib
-    dir_1_zilencer -.->|"19 deps"| sub_0_0_models
+    dir_1_zilencer -.->|"20 deps"| sub_0_0_models
     sub_0_1_lib -.->|"17 deps"| sub_0_0_models
     dir_4_confirmation -.->|"7 deps"| sub_0_0_models
     sub_0_0_models -.->|"6 deps"| dir_4_confirmation
@@ -90,10 +90,10 @@ graph TD;
 
 ## Component Details
 
-Showing top 60 representative components out of 109 across 6 module group(s):
+Showing top 60 representative components out of 110 across 6 module group(s):
 
 - **Module `zerver`** (88 components — DATA_ACCESS_LAYER: 83, SERVICE: 5)
-- **Module `zilencer`** (9 components — DATA_ACCESS_LAYER: 9)
+- **Module `zilencer`** (10 components — DATA_ACCESS_LAYER: 10)
 - **Module `corporate`** (8 components — DATA_ACCESS_LAYER: 8)
 - **Module `analytics`** (2 components — DATA_ACCESS_LAYER: 2)
 - **Module `confirmation`** (1 components — DATA_ACCESS_LAYER: 1)
@@ -102,6 +102,7 @@ Showing top 60 representative components out of 109 across 6 module group(s):
 - **PushRegistration** (`zilencer/views.py`): DATA_ACCESS_LAYER (deps: AdvertiseRealmData, InstallationCountDataForAnalytics, Realm, RealmAuditLogDataForAnalytics, RealmCountDataForAnalytics, RealmDataForAnalytics (+3 more))
 - **RemoteServerNotificationPayload** (`zilencer/views.py`): DATA_ACCESS_LAYER (deps: AdvertiseRealmData, InstallationCountDataForAnalytics, Realm, RealmAuditLogDataForAnalytics, RealmCountDataForAnalytics, RealmDataForAnalytics (+3 more))
 - **SendE2EEPushNotificationPayload** (`zilencer/views.py`): DATA_ACCESS_LAYER (deps: AdvertiseRealmData, InstallationCountDataForAnalytics, Realm, RealmAuditLogDataForAnalytics, RealmCountDataForAnalytics, RealmDataForAnalytics (+3 more))
+- **TestNotificationBasePayload** (`zilencer/views.py`): DATA_ACCESS_LAYER (deps: AdvertiseRealmData, InstallationCountDataForAnalytics, Realm, RealmAuditLogDataForAnalytics, RealmCountDataForAnalytics, RealmDataForAnalytics (+3 more))
 - **TestNotificationPayload** (`zilencer/views.py`): DATA_ACCESS_LAYER (deps: AdvertiseRealmData, InstallationCountDataForAnalytics, Realm, RealmAuditLogDataForAnalytics, RealmCountDataForAnalytics, RealmDataForAnalytics (+3 more))
 - **Confirmation** (`confirmation/models.py`): DATA_ACCESS_LAYER (deps: EmailChangeStatus, MultiuseInvite, PreregistrationRealm, PreregistrationUser, Realm, RealmCreationStatus (+1 more))
 - **AddSubscriptionData** (`zerver/views/streams.py`): DATA_ACCESS_LAYER (deps: ChannelFolder, Stream, Subscription, UserGroup, UserTopic)
@@ -158,21 +159,20 @@ Showing top 60 representative components out of 109 across 6 module group(s):
 - **UserTopic** (`zerver/models/user_topics.py`): DATA_ACCESS_LAYER (deps: Recipient, Stream)
 - **ZulipSponsorshipRequest** (`corporate/models/sponsorships.py`): DATA_ACCESS_LAYER (deps: Customer, Realm)
 - **AdvertiseRealmData** (`zerver/lib/remote_server.py`): DATA_ACCESS_LAYER (deps: Realm)
-- **AlertWord** (`zerver/models/alert_words.py`): DATA_ACCESS_LAYER (deps: Realm)
 
 ## 6-Dimension Repository Scorecard
 
-- **Overall Grade**: `F` (40.08/100)
-- **Technical Debt Score**: 59.92
-- **Estimated Remediation Effort**: 1098.84h
+- **Overall Grade**: `F` (37.81/100)
+- **Technical Debt Score**: 62.19
+- **Estimated Remediation Effort**: 1116.36h
 
 | Dimension | Grade | Score | Weight | Details |
 | :--- | :---: | :---: | :---: | :--- |
-| Code Quality | `F` | 30.00 | 0.20 | avg_cc=2.71, max_cc=350, duplication=90.57%, dead_code=243 |
-| Dependency Health | `A` | 94.18 | 0.15 | dependencies=661, outdated=0, vulnerable=77, has_lockfile=True |
-| Maintainability | `F` | 0.00 | 0.15 | avg_cognitive=2.94, max_cognitive=959, fitness_violations=11, oversized_files=25 |
-| Pipeline Health | `D` | 63.00 | 0.15 | workflows=8, operational_antipatterns=14, parallel_branches=True |
-| Security | `F` | 0.00 | 0.20 | vulnerabilities=936, secrets=0, pipeline_security_findings=0 |
+| Code Quality | `F` | 30.00 | 0.20 | avg_cc=2.73, max_cc=350, duplication=90.31%, dead_code=245 |
+| Dependency Health | `A` | 94.05 | 0.15 | dependencies=664, outdated=0, vulnerable=79, has_lockfile=True |
+| Maintainability | `F` | 0.00 | 0.15 | avg_cognitive=2.95, max_cognitive=959, fitness_violations=11, oversized_files=25 |
+| Pipeline Health | `F` | 48.00 | 0.15 | workflows=11, operational_antipatterns=18, parallel_branches=True |
+| Security | `F` | 0.00 | 0.20 | vulnerabilities=950, secrets=0, pipeline_security_findings=0 |
 | Test Coverage | `C` | 70.00 | 0.15 | coverage=unavailable, ci_test_job=True, test_files_detected=True |
 
 ## Architecture Fitness & Workspace Boundaries
@@ -185,7 +185,7 @@ Showing top 60 representative components out of 109 across 6 module group(s):
 - **[HIGH] `ATRUSS-ARCH-004` (CIRCULAR_DEPENDENCY)**: Circular dependency detected between architectural components. (Confirmation -> RealmReactivationStatus -> Confirmation)
 - **[HIGH] `ATRUSS-ARCH-004` (CIRCULAR_DEPENDENCY)**: Circular dependency detected between architectural components. (Recipient -> Stream -> Recipient)
 - **[HIGH] `ATRUSS-ARCH-004` (CIRCULAR_DEPENDENCY)**: Circular dependency detected between architectural components. (Recipient -> Subscription -> Recipient)
-- **[MEDIUM] `ATRUSS-ARCH-005` (COMPLEXITY_THRESHOLD)**: Repository duplication_pct (90.57) exceeds policy threshold (15.0).
+- **[MEDIUM] `ATRUSS-ARCH-005` (COMPLEXITY_THRESHOLD)**: Repository duplication_pct (90.31) exceeds policy threshold (15.0).
 - **[MEDIUM] `ATRUSS-ARCH-005` (COMPLEXITY_THRESHOLD)**: Repository max_cognitive_complexity (959.0) exceeds policy threshold (25.0).
 - **[MEDIUM] `ATRUSS-ARCH-005` (COMPLEXITY_THRESHOLD)**: Repository max_cyclomatic_complexity (350.0) exceeds policy threshold (20.0).
 
@@ -194,7 +194,7 @@ Showing top 60 representative components out of 109 across 6 module group(s):
 
 ## Supply Chain Dependencies, Vulnerabilities & Secrets
 
-- **Dependencies Parsed**: 661 | **Vulnerabilities**: 936 | **Secrets**: 0
+- **Dependencies Parsed**: 664 | **Vulnerabilities**: 950 | **Secrets**: 0
 
 ### Known Vulnerabilities (OSV)
 - **[MEDIUM] `GHSA-22wc-j8c9-7gxg`** `filelock` `4.1.1` (fixed: `none`, UNREACHABLE_DORMANT)
@@ -250,6 +250,8 @@ Showing top 60 representative components out of 109 across 6 module group(s):
 - `altcha` `2.3.0` (PyPI, `uv.lock`)
 - `annotated-types` `*` (PyPI, `pyproject.toml`)
 - `annotated-types` `0.8.0` (PyPI, `uv.lock`)
+- `anthropic` `*` (PyPI, `pyproject.toml`)
+- `anthropic` `2.3.0` (PyPI, `uv.lock`)
 - `asgiref` `*` (PyPI, `pyproject.toml`)
 - `asgiref` `3.12.1` (PyPI, `uv.lock`)
 - `atpublic` `8.0.1` (PyPI, `uv.lock`)
@@ -267,9 +269,7 @@ Showing top 60 representative components out of 109 across 6 module group(s):
 - `certifi` `*` (PyPI, `pyproject.toml`)
 - `certifi` `2026.10.19` (PyPI, `uv.lock`)
 - `chardet` `*` (PyPI, `pyproject.toml`)
-- `chardet` `7.7.0` (PyPI, `uv.lock`)
-- `codespell` `*` (PyPI, `pyproject.toml`)
-- ... (+631 more dependencies)
+- ... (+634 more dependencies)
 
 ## Section 7: Code-to-Cloud Deployment Traceability
 
@@ -336,8 +336,8 @@ graph TD;
   classDef atlasTarget fill:#005227,stroke:#8bd99b,stroke-width:1.5px,color:#a7f6b6
   classDef atlasAlert fill:#93000a,stroke:#ffb4ab,stroke-width:1.5px,color:#ffdad6
   classDef atlasMore fill:#252a31,stroke:#8d9199,stroke-dasharray:4 4,color:#c3c6cf
-  pipeline_root(["zulip/zulip (8 workflows)"]):::atlasRoot
-  subgraph sg_grp_0_Scheduled___Manual["Scheduled & Manual (4 workflows · 9 jobs)"]
+  pipeline_root(["zulip/zulip (11 workflows)"]):::atlasRoot
+  subgraph sg_grp_0_Scheduled___Manual["Scheduled & Manual (5 workflows · 10 jobs)"]
     direction TB
     subgraph sg_wf_0_API_Documentation_Update_Check["API Documentation Update Check (2 jobs)"]
       direction TB
@@ -355,47 +355,64 @@ graph TD;
       wf_2_Code_scanning --> job_2_CodeQL
     end
     pipeline_root --> wf_2_Code_scanning
-    subgraph sg_wf_3_Zulip_production_suite["Zulip production suite (4 jobs)"]
+    subgraph sg_wf_4_Zulip_production_suite["Zulip production suite (4 jobs)"]
       direction TB
-      wf_3_Zulip_production_suite(["Trigger: Zulip production suite"]):::atlasWorkflow
-      job_3_production_build["production_build"]:::atlasJob
-      job_3_production_install["production_install"]:::atlasJob
-      job_3_production_upgrade["production_upgrade"]:::atlasJob
-      wf_3_Zulip_production_suite --> job_3_production_build
-      job_3_production_build --> job_3_production_install
-      job_3_production_build --> job_3_production_upgrade
+      wf_4_Zulip_production_suite(["Trigger: Zulip production suite"]):::atlasWorkflow
+      job_4_production_build["production_build"]:::atlasJob
+      job_4_production_install["production_install"]:::atlasJob
+      job_4_production_upgrade["production_upgrade"]:::atlasJob
+      wf_4_Zulip_production_suite --> job_4_production_build
+      job_4_production_build --> job_4_production_install
+      job_4_production_build --> job_4_production_upgrade
     end
-    pipeline_root --> wf_3_Zulip_production_suite
-    subgraph sg_wf_6_Zulip_CI["Zulip CI (2 jobs)"]
+    pipeline_root --> wf_4_Zulip_production_suite
+    subgraph sg_wf_9_Zulip_CI["Zulip CI (2 jobs)"]
       direction TB
-      wf_6_Zulip_CI(["Trigger: Zulip CI"]):::atlasWorkflow
-      job_6_tests["tests"]:::atlasJob
-      job_6_required_jobs["required-jobs"]:::atlasJob
-      wf_6_Zulip_CI --> job_6_tests
-      job_6_tests --> job_6_required_jobs
+      wf_9_Zulip_CI(["Trigger: Zulip CI"]):::atlasWorkflow
+      job_9_tests["tests"]:::atlasJob
+      job_9_required_jobs["required-jobs"]:::atlasJob
+      wf_9_Zulip_CI --> job_9_tests
+      job_9_tests --> job_9_required_jobs
     end
-    pipeline_root --> wf_6_Zulip_CI
+    pipeline_root --> wf_9_Zulip_CI
   end
-  subgraph sg_grp_1_Release___Deploy["Release & Deploy (2 workflows · 3 jobs)"]
+  subgraph sg_grp_1_CI___Verification["CI & Verification (2 workflows · 2 jobs)"]
     direction TB
-    subgraph sg_wf_4_Update_one_click_apps["Update one click apps (1 jobs)"]
+    subgraph sg_wf_3_Commit_message_lint["Commit message lint (1 jobs)"]
       direction TB
-      wf_4_Update_one_click_apps(["Trigger: Update one click apps"]):::atlasWorkflow
-      job_4_update_digitalocean_oneclick_app["update-digitalocean-oneclick-app"]:::atlasJob
-      wf_4_Update_one_click_apps --> job_4_update_digitalocean_oneclick_app
+      wf_3_Commit_message_lint(["Trigger: Commit message lint"]):::atlasWorkflow
+      job_3_gitlint["gitlint"]:::atlasJob
+      wf_3_Commit_message_lint --> job_3_gitlint
     end
-    pipeline_root --> wf_4_Update_one_click_apps
-    subgraph sg_wf_7_Notify_of_issues_resolved_in_latest_Zulip_Cloud_deploy["Notify of issues resolved in latest Zulip Cloud deploy (2 jobs)"]
+    pipeline_root --> wf_3_Commit_message_lint
+    subgraph sg_wf_5_Translation_file_changes["Translation file changes (1 jobs)"]
       direction TB
-      wf_7_Notify_of_issues_resolved_in_latest_Zulip_Cloud_deploy(["Trigger: Notify of issues resolved in latest Zulip Cloud deploy"]):::atlasWorkflow
-      job_7_build_messages["build-messages"]:::atlasJob
-      job_7_send_messages["send-messages"]:::atlasJob
-      wf_7_Notify_of_issues_resolved_in_latest_Zulip_Cloud_deploy --> job_7_build_messages
-      job_7_build_messages --> job_7_send_messages
+      wf_5_Translation_file_changes(["Trigger: Translation file changes"]):::atlasWorkflow
+      job_5_warn_about_direct_edits["warn-about-direct-edits"]:::atlasJob
+      wf_5_Translation_file_changes --> job_5_warn_about_direct_edits
     end
-    pipeline_root --> wf_7_Notify_of_issues_resolved_in_latest_Zulip_Cloud_deploy
+    pipeline_root --> wf_5_Translation_file_changes
   end
-  subgraph sg_grp_2_Automation___Other["Automation & Other (1 workflows · 1 jobs)"]
+  subgraph sg_grp_2_Release___Deploy["Release & Deploy (2 workflows · 3 jobs)"]
+    direction TB
+    subgraph sg_wf_7_Update_one_click_apps["Update one click apps (1 jobs)"]
+      direction TB
+      wf_7_Update_one_click_apps(["Trigger: Update one click apps"]):::atlasWorkflow
+      job_7_update_digitalocean_oneclick_app["update-digitalocean-oneclick-app"]:::atlasJob
+      wf_7_Update_one_click_apps --> job_7_update_digitalocean_oneclick_app
+    end
+    pipeline_root --> wf_7_Update_one_click_apps
+    subgraph sg_wf_10_Notify_of_issues_resolved_in_latest_Zulip_Cloud_deploy["Notify of issues resolved in latest Zulip Cloud deploy (2 jobs)"]
+      direction TB
+      wf_10_Notify_of_issues_resolved_in_latest_Zulip_Cloud_deploy(["Trigger: Notify of issues resolved in latest Zulip Cloud deploy"]):::atlasWorkflow
+      job_10_build_messages["build-messages"]:::atlasJob
+      job_10_send_messages["send-messages"]:::atlasJob
+      wf_10_Notify_of_issues_resolved_in_latest_Zulip_Cloud_deploy --> job_10_build_messages
+      job_10_build_messages --> job_10_send_messages
+    end
+    pipeline_root --> wf_10_Notify_of_issues_resolved_in_latest_Zulip_Cloud_deploy
+  end
+  subgraph sg_grp_3_Automation___Other["Automation & Other (1 workflows · 1 jobs)"]
     direction TB
     subgraph sg_wf_1_Auto_add_general_area_label["Auto add general area label (1 jobs)"]
       direction TB
@@ -405,14 +422,16 @@ graph TD;
     end
     pipeline_root --> wf_1_Auto_add_general_area_label
   end
-  subgraph sg_grp_3_Security___Governance["Security & Governance (1 workflows · 1 jobs)"]
+  subgraph sg_grp_4_Security___Governance["Security & Governance (1 workflows · 1 jobs)"]
     direction TB
-    subgraph sg_wf_5_GitHub_Actions_Security_Analysis_with_zizmor["GitHub Actions Security Analysis with zizmor (1 jobs)"]
+    subgraph sg_wf_8_GitHub_Actions_Security_Analysis_with_zizmor["GitHub Actions Security Analysis with zizmor (1 jobs)"]
       direction TB
-      wf_5_GitHub_Actions_Security_Analysis_with_zizmor(["Trigger: GitHub Actions Security Analysis with zizmor"]):::atlasWorkflow
-      job_5_zizmor["zizmor"]:::atlasJob
-      wf_5_GitHub_Actions_Security_Analysis_with_zizmor --> job_5_zizmor
+      wf_8_GitHub_Actions_Security_Analysis_with_zizmor(["Trigger: GitHub Actions Security Analysis with zizmor"]):::atlasWorkflow
+      job_8_zizmor["zizmor"]:::atlasJob
+      wf_8_GitHub_Actions_Security_Analysis_with_zizmor --> job_8_zizmor
     end
-    pipeline_root --> wf_5_GitHub_Actions_Security_Analysis_with_zizmor
+    pipeline_root --> wf_8_GitHub_Actions_Security_Analysis_with_zizmor
   end
+  wf_more["+1 more workflows"]:::atlasMore
+  pipeline_root --> wf_more
 ```

@@ -2592,12 +2592,39 @@
             {
               "physicalLocation": {
                 "artifactLocation": {
+                  "uri": ".github/workflows/verify-pr-ios-spike.yml",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 152,
+                  "endLine": 152
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "MEDIUM",
+            "category": "pipeline",
+            "repository": "getsentry/sentry-react-native",
+            "remediation": "Enable built-in caching on setup-* actions (e.g., cache: 'pip' or 'npm') or add an explicit actions/cache step."
+          }
+        },
+        {
+          "ruleId": "ATRUSS-PIPE-002",
+          "level": "warning",
+          "message": {
+            "text": "MEDIUM: Workflow installs dependencies without 'actions/cache' or setup action caching."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
                   "uri": ".github/workflows/verify-pr-spike.yml",
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 275,
-                  "endLine": 275
+                  "startLine": 281,
+                  "endLine": 281
                 }
               }
             }
@@ -2639,7 +2666,7 @@
           "ruleId": "ATRUSS-ARCH-005",
           "level": "warning",
           "message": {
-            "text": "Repository duplication_pct (83.22) exceeds policy threshold (15.0)."
+            "text": "Repository duplication_pct (83.11) exceeds policy threshold (15.0)."
           },
           "locations": [
             {

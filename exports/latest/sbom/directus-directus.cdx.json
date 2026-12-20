@@ -2,7 +2,7 @@
   "$schema": "http://cyclonedx.org/schema/bom-1.6.schema.json",
   "bomFormat": "CycloneDX",
   "specVersion": "1.6",
-  "serialNumber": "urn:uuid:5f28d12b-0919-4684-8aa5-a7562f4360c7",
+  "serialNumber": "urn:uuid:28af45bf-4f60-4b97-9968-1ac8e7fb0ad4",
   "version": 1,
   "metadata": {
     "tools": {
@@ -16,9 +16,9 @@
     },
     "component": {
       "type": "application",
-      "bom-ref": "pkg:github/directus/directus@d104ddba0400fdc4302f28071a8870dbb25a1ce6",
+      "bom-ref": "pkg:github/directus/directus@0eb92cb17d28074ea2517bae94943eacf831e31c",
       "name": "directus/directus",
-      "version": "d104ddba0400fdc4302f28071a8870dbb25a1ce6"
+      "version": "0eb92cb17d28074ea2517bae94943eacf831e31c"
     }
   },
   "components": [
@@ -1830,9 +1830,30 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:npm/%40modelcontextprotocol/sdk",
-      "name": "@modelcontextprotocol/sdk",
-      "purl": "pkg:npm/%40modelcontextprotocol/sdk",
+      "bom-ref": "pkg:npm/%40modelcontextprotocol/node",
+      "name": "@modelcontextprotocol/node",
+      "purl": "pkg:npm/%40modelcontextprotocol/node",
+      "scope": "required",
+      "properties": [
+        {
+          "name": "atruss:ecosystem",
+          "value": "npm"
+        },
+        {
+          "name": "atruss:is_direct",
+          "value": "true"
+        },
+        {
+          "name": "atruss:manifest_files",
+          "value": "api/package.json"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:npm/%40modelcontextprotocol/server",
+      "name": "@modelcontextprotocol/server",
+      "purl": "pkg:npm/%40modelcontextprotocol/server",
       "scope": "required",
       "properties": [
         {
@@ -7333,7 +7354,7 @@
   ],
   "dependencies": [
     {
-      "ref": "pkg:github/directus/directus@d104ddba0400fdc4302f28071a8870dbb25a1ce6",
+      "ref": "pkg:github/directus/directus@0eb92cb17d28074ea2517bae94943eacf831e31c",
       "dependsOn": [
         "pkg:npm/%40ai-sdk/anthropic",
         "pkg:npm/%40ai-sdk/devtools",
@@ -7421,7 +7442,8 @@
         "pkg:npm/%40mapbox/mapbox-gl-draw",
         "pkg:npm/%40mapbox/mapbox-gl-draw-static-mode",
         "pkg:npm/%40mapbox/mapbox-gl-geocoder",
-        "pkg:npm/%40modelcontextprotocol/sdk",
+        "pkg:npm/%40modelcontextprotocol/node",
+        "pkg:npm/%40modelcontextprotocol/server",
         "pkg:npm/%40netlify/api",
         "pkg:npm/%40ngneat/falso",
         "pkg:npm/%40npm/types",
@@ -8030,7 +8052,11 @@
       "dependsOn": []
     },
     {
-      "ref": "pkg:npm/%40modelcontextprotocol/sdk",
+      "ref": "pkg:npm/%40modelcontextprotocol/node",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:npm/%40modelcontextprotocol/server",
       "dependsOn": []
     },
     {
@@ -9080,33 +9106,6 @@
   ],
   "vulnerabilities": [
     {
-      "id": "GHSA-22jm-h49p-29qw",
-      "source": {
-        "name": "OSV",
-        "url": "https://osv.dev/vulnerability/GHSA-22jm-h49p-29qw"
-      },
-      "ratings": [
-        {
-          "severity": "medium"
-        }
-      ],
-      "affects": [
-        {
-          "ref": "pkg:npm/%40modelcontextprotocol/sdk"
-        }
-      ],
-      "properties": [
-        {
-          "name": "atruss:reachability",
-          "value": "REACHABLE_FROM_RUNTIME"
-        },
-        {
-          "name": "atruss:manifest_file",
-          "value": "api/package.json"
-        }
-      ]
-    },
-    {
       "id": "GHSA-22rr-f3p8-5gf8",
       "source": {
         "name": "OSV",
@@ -9687,33 +9686,6 @@
       "affects": [
         {
           "ref": "pkg:npm/tar"
-        }
-      ],
-      "properties": [
-        {
-          "name": "atruss:reachability",
-          "value": "REACHABLE_FROM_RUNTIME"
-        },
-        {
-          "name": "atruss:manifest_file",
-          "value": "api/package.json"
-        }
-      ]
-    },
-    {
-      "id": "GHSA-345p-7cg4-v4c7",
-      "source": {
-        "name": "OSV",
-        "url": "https://osv.dev/vulnerability/GHSA-345p-7cg4-v4c7"
-      },
-      "ratings": [
-        {
-          "severity": "medium"
-        }
-      ],
-      "affects": [
-        {
-          "ref": "pkg:npm/%40modelcontextprotocol/sdk"
         }
       ],
       "properties": [
@@ -10874,7 +10846,7 @@
       ],
       "affects": [
         {
-          "ref": "pkg:npm/%40modelcontextprotocol/sdk"
+          "ref": "pkg:npm/%40modelcontextprotocol/server"
         }
       ],
       "properties": [
@@ -12536,33 +12508,6 @@
       ]
     },
     {
-      "id": "GHSA-6prh-2h8m-c8cw",
-      "source": {
-        "name": "OSV",
-        "url": "https://osv.dev/vulnerability/GHSA-6prh-2h8m-c8cw"
-      },
-      "ratings": [
-        {
-          "severity": "medium"
-        }
-      ],
-      "affects": [
-        {
-          "ref": "pkg:npm/%40modelcontextprotocol/sdk"
-        }
-      ],
-      "properties": [
-        {
-          "name": "atruss:reachability",
-          "value": "REACHABLE_FROM_RUNTIME"
-        },
-        {
-          "name": "atruss:manifest_file",
-          "value": "api/package.json"
-        }
-      ]
-    },
-    {
       "id": "GHSA-6q22-g298-grjh",
       "source": {
         "name": "OSV",
@@ -12640,33 +12585,6 @@
         {
           "name": "atruss:manifest_file",
           "value": "app/package.json"
-        }
-      ]
-    },
-    {
-      "id": "GHSA-6qxp-vccf-f47h",
-      "source": {
-        "name": "OSV",
-        "url": "https://osv.dev/vulnerability/GHSA-6qxp-vccf-f47h"
-      },
-      "ratings": [
-        {
-          "severity": "medium"
-        }
-      ],
-      "affects": [
-        {
-          "ref": "pkg:npm/%40modelcontextprotocol/sdk"
-        }
-      ],
-      "properties": [
-        {
-          "name": "atruss:reachability",
-          "value": "REACHABLE_FROM_RUNTIME"
-        },
-        {
-          "name": "atruss:manifest_file",
-          "value": "api/package.json"
         }
       ]
     },
@@ -13936,33 +13854,6 @@
         {
           "name": "atruss:manifest_file",
           "value": "packages/cli/package.json"
-        }
-      ]
-    },
-    {
-      "id": "GHSA-8r9q-7v3j-jr4g",
-      "source": {
-        "name": "OSV",
-        "url": "https://osv.dev/vulnerability/GHSA-8r9q-7v3j-jr4g"
-      },
-      "ratings": [
-        {
-          "severity": "medium"
-        }
-      ],
-      "affects": [
-        {
-          "ref": "pkg:npm/%40modelcontextprotocol/sdk"
-        }
-      ],
-      "properties": [
-        {
-          "name": "atruss:reachability",
-          "value": "REACHABLE_FROM_RUNTIME"
-        },
-        {
-          "name": "atruss:manifest_file",
-          "value": "api/package.json"
         }
       ]
     },
@@ -16085,7 +15976,34 @@
       ],
       "affects": [
         {
-          "ref": "pkg:npm/%40modelcontextprotocol/sdk"
+          "ref": "pkg:npm/%40modelcontextprotocol/node"
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "REACHABLE_FROM_RUNTIME"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "api/package.json"
+        }
+      ]
+    },
+    {
+      "id": "GHSA-f897-62hf-6gxq",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/GHSA-f897-62hf-6gxq"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:npm/%40modelcontextprotocol/server"
         }
       ],
       "properties": [
@@ -18017,6 +17935,33 @@
       ]
     },
     {
+      "id": "GHSA-jm63-cq47-j5jp",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/GHSA-jm63-cq47-j5jp"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:npm/%40modelcontextprotocol/server"
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "REACHABLE_FROM_RUNTIME"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "api/package.json"
+        }
+      ]
+    },
+    {
       "id": "GHSA-jmj2-9c5q-vw73",
       "source": {
         "name": "OSV",
@@ -19170,6 +19115,33 @@
         {
           "name": "atruss:reachability",
           "value": "UNREACHABLE_DORMANT"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "app/package.json"
+        }
+      ]
+    },
+    {
+      "id": "GHSA-p4f5-76q4-ffq7",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/GHSA-p4f5-76q4-ffq7"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:npm/vite"
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "REACHABLE_FROM_RUNTIME"
         },
         {
           "name": "atruss:manifest_file",
@@ -20879,6 +20851,33 @@
       ]
     },
     {
+      "id": "GHSA-rfgr-cjwv-66j6",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/GHSA-rfgr-cjwv-66j6"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:npm/semver"
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "REACHABLE_FROM_RUNTIME"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "app/package.json"
+        }
+      ]
+    },
+    {
       "id": "GHSA-rfgv-xxqx-mfg5",
       "source": {
         "name": "OSV",
@@ -21269,7 +21268,7 @@
       ],
       "affects": [
         {
-          "ref": "pkg:npm/%40modelcontextprotocol/sdk"
+          "ref": "pkg:npm/%40modelcontextprotocol/server"
         }
       ],
       "properties": [
@@ -22090,33 +22089,6 @@
         {
           "name": "atruss:manifest_file",
           "value": "app/package.json"
-        }
-      ]
-    },
-    {
-      "id": "GHSA-w48q-cv73-mx4w",
-      "source": {
-        "name": "OSV",
-        "url": "https://osv.dev/vulnerability/GHSA-w48q-cv73-mx4w"
-      },
-      "ratings": [
-        {
-          "severity": "medium"
-        }
-      ],
-      "affects": [
-        {
-          "ref": "pkg:npm/%40modelcontextprotocol/sdk"
-        }
-      ],
-      "properties": [
-        {
-          "name": "atruss:reachability",
-          "value": "REACHABLE_FROM_RUNTIME"
-        },
-        {
-          "name": "atruss:manifest_file",
-          "value": "api/package.json"
         }
       ]
     },

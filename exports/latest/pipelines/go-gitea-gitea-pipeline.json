@@ -1,8 +1,8 @@
 {
   "org": "go-gitea",
   "repository": "gitea",
-  "sha": "dd4b163422088fbb11f1c810889347f0194e67be",
-  "analyzed_at": "2026-12-13T22:37:39Z",
+  "sha": "b32c60f139786dfe50d498f78ea94719f5ede9e1",
+  "analyzed_at": "2026-12-20T13:14:00Z",
   "workflows": [
     {
       "id": "cache-prune.yml",
@@ -75,6 +75,13 @@
           "needs": []
         },
         {
+          "id": "gobuild-windows",
+          "name": "gobuild-windows",
+          "runner": "windows-latest",
+          "steps_count": 4,
+          "needs": []
+        },
+        {
           "id": "lint",
           "name": "lint",
           "runner": "ubuntu-latest",
@@ -102,6 +109,7 @@
           "steps_count": 0,
           "needs": [
             "gobuild",
+            "gobuild-windows",
             "lint",
             "frontend",
             "python"
@@ -109,8 +117,8 @@
         }
       ],
       "dag_metrics": {
-        "node_count": 5,
-        "edge_count": 4,
+        "node_count": 6,
+        "edge_count": 5,
         "is_valid_dag": true,
         "max_depth": 1
       },
@@ -126,22 +134,27 @@
         "betweenness_centrality": {
           "frontend": 0.0,
           "gobuild": 0.0,
+          "gobuild-windows": 0.0,
           "lint": 0.0,
           "prune": 0.0,
           "python": 0.0
         },
         "pagerank": {
-          "frontend": 0.119047,
-          "gobuild": 0.119047,
-          "lint": 0.119047,
-          "prune": 0.52381,
-          "python": 0.119047
+          "frontend": 0.097561,
+          "gobuild": 0.097561,
+          "gobuild-windows": 0.097561,
+          "lint": 0.097561,
+          "prune": 0.512196,
+          "python": 0.097561
         },
         "downstream_impact": {
           "frontend": [
             "prune"
           ],
           "gobuild": [
+            "prune"
+          ],
+          "gobuild-windows": [
             "prune"
           ],
           "lint": [
@@ -156,6 +169,7 @@
           "prune",
           "frontend",
           "gobuild",
+          "gobuild-windows",
           "lint",
           "python"
         ],
@@ -177,11 +191,22 @@
           "rule_id": "ATRUSS-PIPE-012",
           "type": "NO_TIMEOUT",
           "severity": "LOW",
-          "message": "Job 'lint' omits 'timeout-minutes', risking 360-minute hung runners.",
+          "message": "Job 'gobuild-windows' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/cache-seeder.yml",
           "start_line": 50,
-          "end_line": 69,
+          "end_line": 62,
+          "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
+        },
+        {
+          "rule_id": "ATRUSS-PIPE-012",
+          "type": "NO_TIMEOUT",
+          "severity": "LOW",
+          "message": "Job 'lint' omits 'timeout-minutes', risking 360-minute hung runners.",
+          "entity_type": "PIPELINE",
+          "file_source": ".github/workflows/cache-seeder.yml",
+          "start_line": 64,
+          "end_line": 83,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         },
         {
@@ -191,8 +216,8 @@
           "message": "Job 'frontend' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/cache-seeder.yml",
-          "start_line": 71,
-          "end_line": 76,
+          "start_line": 85,
+          "end_line": 90,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         },
         {
@@ -202,8 +227,8 @@
           "message": "Job 'python' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/cache-seeder.yml",
-          "start_line": 78,
-          "end_line": 83,
+          "start_line": 92,
+          "end_line": 97,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         }
       ]
@@ -714,8 +739,8 @@
           "message": "Job 'lint-backend' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/pull-compliance.yml",
-          "start_line": 18,
-          "end_line": 28,
+          "start_line": 19,
+          "end_line": 29,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         },
         {
@@ -725,8 +750,8 @@
           "message": "Job 'lint-on-demand' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/pull-compliance.yml",
-          "start_line": 30,
-          "end_line": 55,
+          "start_line": 31,
+          "end_line": 56,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         },
         {
@@ -736,8 +761,8 @@
           "message": "Job 'checks-backend' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/pull-compliance.yml",
-          "start_line": 57,
-          "end_line": 65,
+          "start_line": 58,
+          "end_line": 66,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         },
         {
@@ -747,8 +772,8 @@
           "message": "Job 'frontend' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/pull-compliance.yml",
-          "start_line": 67,
-          "end_line": 79,
+          "start_line": 68,
+          "end_line": 80,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         },
         {
@@ -758,8 +783,8 @@
           "message": "Job 'backend' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/pull-compliance.yml",
-          "start_line": 81,
-          "end_line": 109,
+          "start_line": 82,
+          "end_line": 110,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         }
       ]
@@ -817,6 +842,24 @@
           ]
         },
         {
+          "id": "test-windows-unit",
+          "name": "test-windows-unit",
+          "runner": "windows-latest",
+          "steps_count": 3,
+          "needs": [
+            "files-changed"
+          ]
+        },
+        {
+          "id": "test-windows-sqlite",
+          "name": "test-windows-sqlite",
+          "runner": "windows-latest",
+          "steps_count": 3,
+          "needs": [
+            "files-changed"
+          ]
+        },
+        {
           "id": "test-mysql",
           "name": "test-mysql",
           "runner": "ubuntu-latest",
@@ -836,8 +879,8 @@
         }
       ],
       "dag_metrics": {
-        "node_count": 7,
-        "edge_count": 6,
+        "node_count": 9,
+        "edge_count": 8,
         "is_valid_dag": true,
         "max_depth": 1
       },
@@ -857,16 +900,20 @@
           "test-pgsql-shard-1": 0.0,
           "test-pgsql-shard-2": 0.0,
           "test-sqlite": 0.0,
-          "test-unit": 0.0
+          "test-unit": 0.0,
+          "test-windows-sqlite": 0.0,
+          "test-windows-unit": 0.0
         },
         "pagerank": {
-          "files-changed": 0.127389,
-          "test-mssql": 0.145435,
-          "test-mysql": 0.145435,
-          "test-pgsql-shard-1": 0.145435,
-          "test-pgsql-shard-2": 0.145435,
-          "test-sqlite": 0.145435,
-          "test-unit": 0.145435
+          "files-changed": 0.101523,
+          "test-mssql": 0.11231,
+          "test-mysql": 0.11231,
+          "test-pgsql-shard-1": 0.11231,
+          "test-pgsql-shard-2": 0.11231,
+          "test-sqlite": 0.11231,
+          "test-unit": 0.11231,
+          "test-windows-sqlite": 0.11231,
+          "test-windows-unit": 0.11231
         },
         "downstream_impact": {
           "files-changed": [
@@ -875,14 +922,18 @@
             "test-pgsql-shard-1",
             "test-pgsql-shard-2",
             "test-sqlite",
-            "test-unit"
+            "test-unit",
+            "test-windows-sqlite",
+            "test-windows-unit"
           ],
           "test-mssql": [],
           "test-mysql": [],
           "test-pgsql-shard-1": [],
           "test-pgsql-shard-2": [],
           "test-sqlite": [],
-          "test-unit": []
+          "test-unit": [],
+          "test-windows-sqlite": [],
+          "test-windows-unit": []
         },
         "critical_nodes": [
           "test-mssql",
@@ -891,9 +942,11 @@
           "test-pgsql-shard-2",
           "test-sqlite",
           "test-unit",
+          "test-windows-sqlite",
+          "test-windows-unit",
           "files-changed"
         ],
-        "max_blast_radius": 6
+        "max_blast_radius": 8
       },
       "anti_patterns": [
         {
@@ -903,8 +956,8 @@
           "message": "Job 'test-sqlite' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/pull-db-tests.yml",
-          "start_line": 89,
-          "end_line": 109,
+          "start_line": 90,
+          "end_line": 110,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         },
         {
@@ -914,8 +967,8 @@
           "message": "Job 'test-unit' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/pull-db-tests.yml",
-          "start_line": 111,
-          "end_line": 167,
+          "start_line": 112,
+          "end_line": 168,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         },
         {
@@ -925,8 +978,8 @@
           "message": "Job 'test-mysql' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/pull-db-tests.yml",
-          "start_line": 169,
-          "end_line": 214,
+          "start_line": 203,
+          "end_line": 248,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         },
         {
@@ -936,8 +989,8 @@
           "message": "Job 'test-mssql' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/pull-db-tests.yml",
-          "start_line": 216,
-          "end_line": 247,
+          "start_line": 250,
+          "end_line": 281,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         }
       ]
@@ -1010,8 +1063,8 @@
           "message": "HIGH: Job 'container' performs deployment without an upstream test job in its 'needs:' chain.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/pull-docker-dryrun.yml",
-          "start_line": 17,
-          "end_line": 39,
+          "start_line": 18,
+          "end_line": 40,
           "remediation": "Add a 'needs:' dependency on a test or verification job before executing deployment steps."
         },
         {
@@ -1021,8 +1074,8 @@
           "message": "Job 'container' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/pull-docker-dryrun.yml",
-          "start_line": 17,
-          "end_line": 39,
+          "start_line": 18,
+          "end_line": 40,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         }
       ]
@@ -1096,8 +1149,8 @@
           "message": "Job 'test-e2e' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/pull-e2e-tests.yml",
-          "start_line": 18,
-          "end_line": 38,
+          "start_line": 19,
+          "end_line": 39,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         }
       ]

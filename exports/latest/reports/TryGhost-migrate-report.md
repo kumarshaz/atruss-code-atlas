@@ -6,34 +6,34 @@ description: Arc42 and Pipeline report for TryGhost/migrate
 # Repository Architecture Analysis: TryGhost/migrate
 
 ## Metadata
-- **SHA**: `49f23862bb6f1543a7846767d8fb8c8efd242897`
+- **SHA**: `e32b2f68c4126d7fb7729f40f7927e234ea2e205`
 - **Primary Ecosystem**: JavaScript/TypeScript
 
 ## Quality Metrics
 - **ast_engine**: tree-sitter
-- **avg_cognitive_complexity**: 4.42
-- **avg_cyclomatic_complexity**: 3.87
+- **avg_cognitive_complexity**: 4.15
+- **avg_cyclomatic_complexity**: 3.7
 - **component_count**: 40
-- **dead_code_count**: 11
-- **dead_code_symbols**: 11 entry(ies)
-- **duplication_pct**: 89.3
+- **dead_code_count**: 10
+- **dead_code_symbols**: 10 entry(ies)
+- **duplication_pct**: 90.05
 - **file_complexities**: 25 entry(ies)
-- **files_analyzed**: 527
+- **files_analyzed**: 566
 - **fitness_passed**: False
 - **fitness_violation_count**: 3
 - **framework**: TypeScript
 - **import_edges**: 100 entry(ies)
-- **loc**: 101793
+- **loc**: 111721
 - **max_cognitive_complexity**: 204
 - **max_cyclomatic_complexity**: 147
-- **sloc**: 85808
-- **test_file_count**: 315
+- **sloc**: 94612
+- **test_file_count**: 338
 
 # Architecture: TryGhost/migrate
 
 ## Context
 - **Repository**: `TryGhost/migrate`
-- **SHA**: `49f23862bb6f1543a7846767d8fb8c8efd242897`
+- **SHA**: `e32b2f68c4126d7fb7729f40f7927e234ea2e205`
 - **Ecosystem**: JavaScript/TypeScript
 - **Framework**: TypeScript
 
@@ -68,7 +68,7 @@ graph TD;
 ```
 
 ## Component Details
-- **a6d185d4-c7ea-49aa-80e1-4e9cd39b6923** (`package.json`): MODULE
+- **1523c8b6-232d-4928-9c55-225f7465b448** (`package.json`): MODULE
 - **@tryghost/listr-smart-renderer** (`packages/listr-smart-renderer/package.json`): MODULE
 - **@tryghost/mg-assetscraper-db** (`packages/mg-assetscraper-db/package.json`): MODULE
 - **@tryghost/mg-beehiiv** (`packages/mg-beehiiv/package.json`): MODULE
@@ -111,22 +111,22 @@ graph TD;
 
 ## 6-Dimension Repository Scorecard
 
-- **Overall Grade**: `F` (44.33/100)
-- **Technical Debt Score**: 55.67
-- **Estimated Remediation Effort**: 160.03h
+- **Overall Grade**: `F` (44.48/100)
+- **Technical Debt Score**: 55.52
+- **Estimated Remediation Effort**: 161.39h
 
 | Dimension | Grade | Score | Weight | Details |
 | :--- | :---: | :---: | :---: | :--- |
-| Code Quality | `F` | 26.52 | 0.20 | avg_cc=3.87, max_cc=147, duplication=89.30%, dead_code=11 |
-| Dependency Health | `B` | 83.16 | 0.15 | dependencies=354, outdated=0, vulnerable=13, has_lockfile=False |
-| Maintainability | `F` | 37.00 | 0.15 | avg_cognitive=4.42, max_cognitive=204, fitness_violations=3, oversized_files=9 |
+| Code Quality | `F` | 27.20 | 0.20 | avg_cc=3.70, max_cc=147, duplication=90.05%, dead_code=10 |
+| Dependency Health | `B` | 83.29 | 0.15 | dependencies=381, outdated=0, vulnerable=13, has_lockfile=False |
+| Maintainability | `F` | 37.00 | 0.15 | avg_cognitive=4.15, max_cognitive=204, fitness_violations=3, oversized_files=10 |
 | Pipeline Health | `C` | 70.00 | 0.15 | workflows=2, operational_antipatterns=5, parallel_branches=True |
 | Security | `F` | 0.00 | 0.20 | vulnerabilities=103, secrets=0, pipeline_security_findings=0 |
 | Test Coverage | `C` | 70.00 | 0.15 | coverage=unavailable, ci_test_job=True, test_files_detected=True |
 
 ## Architecture Fitness & Workspace Boundaries
 
-- **[MEDIUM] `ATRUSS-ARCH-005` (COMPLEXITY_THRESHOLD)**: Repository duplication_pct (89.3) exceeds policy threshold (15.0).
+- **[MEDIUM] `ATRUSS-ARCH-005` (COMPLEXITY_THRESHOLD)**: Repository duplication_pct (90.05) exceeds policy threshold (15.0).
 - **[MEDIUM] `ATRUSS-ARCH-005` (COMPLEXITY_THRESHOLD)**: Repository max_cognitive_complexity (204.0) exceeds policy threshold (25.0).
 - **[MEDIUM] `ATRUSS-ARCH-005` (COMPLEXITY_THRESHOLD)**: Repository max_cyclomatic_complexity (147.0) exceeds policy threshold (20.0).
 
@@ -173,7 +173,7 @@ graph TD;
 
 ## Supply Chain Dependencies, Vulnerabilities & Secrets
 
-- **Dependencies Parsed**: 354 | **Vulnerabilities**: 103 | **Secrets**: 0
+- **Dependencies Parsed**: 381 | **Vulnerabilities**: 103 | **Secrets**: 0
 
 ### Known Vulnerabilities (OSV)
 - **[MEDIUM] `GHSA-253c-mchw-3w2r`** `markdown-it` `` (fixed: `none`, REACHABLE_FROM_RUNTIME)
@@ -218,9 +218,9 @@ graph TD;
 - **[MEDIUM] `GHSA-f88m-g3jw-g9cj`** `sharp` `` (fixed: `none`, REACHABLE_FROM_RUNTIME)
 
 ### Inventory Sample
-- `@inquirer/input` `6.0.0` (npm, `packages/mg-stripe/package.json`)
-- `@inquirer/prompts` `9.0.0` (npm, `packages/mg-stripe/package.json`)
-- `@inquirer/select` `6.0.0` (npm, `packages/mg-stripe/package.json`)
+- `@inquirer/input` `7.0.0` (npm, `packages/mg-stripe/package.json`)
+- `@inquirer/prompts` `10.0.0` (npm, `packages/mg-stripe/package.json`)
+- `@inquirer/select` `7.0.0` (npm, `packages/mg-stripe/package.json`)
 - `@nx/js` `24.1.1` (npm, `package.json`)
 - `@tryghost/admin-api` `*` (npm, `packages/mg-ghost-api/package.json`)
 - `@tryghost/admin-api` `*` (npm, `packages/mg-ghost-authors/package.json`)
@@ -236,6 +236,7 @@ graph TD;
 - `@tryghost/errors` `*` (npm, `packages/mg-html-lexical/package.json`)
 - `@tryghost/errors` `*` (npm, `packages/mg-letterdrop/package.json`)
 - `@tryghost/errors` `*` (npm, `packages/mg-libsyn/package.json`)
+- `@tryghost/errors` `*` (npm, `packages/mg-mailchimp-members/package.json`)
 - `@tryghost/errors` `*` (npm, `packages/mg-medium-members/package.json`)
 - `@tryghost/errors` `*` (npm, `packages/mg-substack-members-csv/package.json`)
 - `@tryghost/errors` `*` (npm, `packages/mg-utils/package.json`)
@@ -247,8 +248,7 @@ graph TD;
 - `@tryghost/kg-default-cards` `*` (npm, `packages/mg-wix-csv/package.json`)
 - `@tryghost/kg-html-to-lexical` `*` (npm, `packages/mg-html-lexical/package.json`)
 - `@tryghost/listr-smart-renderer` `*` (npm, `packages/mg-assetscraper-db/package.json`)
-- `@tryghost/listr-smart-renderer` `*` (npm, `packages/mg-context/package.json`)
-- ... (+324 more dependencies)
+- ... (+351 more dependencies)
 
 
 ## CI/CD Pipeline Topology

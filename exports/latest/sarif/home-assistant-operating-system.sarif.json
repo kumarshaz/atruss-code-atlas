@@ -401,7 +401,7 @@
                 },
                 "region": {
                   "startLine": 285,
-                  "endLine": 524
+                  "endLine": 529
                 }
               }
             }
@@ -427,8 +427,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 326,
-                  "endLine": 326
+                  "startLine": 330,
+                  "endLine": 330
                 }
               }
             }
@@ -444,7 +444,7 @@
           "ruleId": "ATRUSS-PIPE-008",
           "level": "error",
           "message": {
-            "text": "Job 'build' step 16 uses unpinned action 'shogo82148/actions-upload-release-asset@v1.10.7'. Pin to a 40-character commit SHA."
+            "text": "Job 'build' step 17 uses unpinned action 'shogo82148/actions-upload-release-asset@v1.10.7'. Pin to a 40-character commit SHA."
           },
           "locations": [
             {
@@ -454,8 +454,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 411,
-                  "endLine": 411
+                  "startLine": 416,
+                  "endLine": 416
                 }
               }
             }
@@ -481,8 +481,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 525,
-                  "endLine": 531
+                  "startLine": 530,
+                  "endLine": 536
                 }
               }
             }
@@ -508,8 +508,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 533,
-                  "endLine": 593
+                  "startLine": 538,
+                  "endLine": 598
                 }
               }
             }
@@ -535,8 +535,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 555,
-                  "endLine": 555
+                  "startLine": 560,
+                  "endLine": 560
                 }
               }
             }
@@ -562,8 +562,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 586,
-                  "endLine": 586
+                  "startLine": 591,
+                  "endLine": 591
                 }
               }
             }
@@ -589,8 +589,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 594,
-                  "endLine": 607
+                  "startLine": 599,
+                  "endLine": 612
                 }
               }
             }
@@ -616,8 +616,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 609,
-                  "endLine": 651
+                  "startLine": 614,
+                  "endLine": 656
                 }
               }
             }
@@ -643,8 +643,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 609,
-                  "endLine": 651
+                  "startLine": 614,
+                  "endLine": 656
                 }
               }
             }
@@ -670,8 +670,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 609,
-                  "endLine": 651
+                  "startLine": 614,
+                  "endLine": 656
                 }
               }
             }
@@ -697,8 +697,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 623,
-                  "endLine": 623
+                  "startLine": 628,
+                  "endLine": 628
                 }
               }
             }
@@ -724,8 +724,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 630,
-                  "endLine": 630
+                  "startLine": 635,
+                  "endLine": 635
                 }
               }
             }
@@ -751,8 +751,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 639,
-                  "endLine": 639
+                  "startLine": 644,
+                  "endLine": 644
                 }
               }
             }
@@ -1089,6 +1089,33 @@
           }
         },
         {
+          "ruleId": "ATRUSS-PIPE-012",
+          "level": "note",
+          "message": {
+            "text": "Job 'version' omits 'timeout-minutes', risking 360-minute hung runners."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": ".github/workflows/test-pr.yaml",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 15,
+                  "endLine": 27
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "LOW",
+            "category": "pipeline",
+            "repository": "home-assistant/operating-system",
+            "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
+          }
+        },
+        {
           "ruleId": "ATRUSS-PIPE-011",
           "level": "error",
           "message": {
@@ -1200,7 +1227,7 @@
           "ruleId": "ATRUSS-ARCH-005",
           "level": "warning",
           "message": {
-            "text": "Repository duplication_pct (55.02) exceeds policy threshold (15.0)."
+            "text": "Repository duplication_pct (55.08) exceeds policy threshold (15.0)."
           },
           "locations": [
             {

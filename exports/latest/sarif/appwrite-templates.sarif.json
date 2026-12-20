@@ -45,25 +45,6 @@
               }
             },
             {
-              "id": "ATRUSS-PIPE-008",
-              "name": "UNPINNED_ACTION",
-              "shortDescription": {
-                "text": "Third-party GitHub Action is not pinned to a 40-character commit SHA."
-              },
-              "defaultConfiguration": {
-                "level": "error"
-              },
-              "properties": {
-                "tags": [
-                  "atruss",
-                  "pipeline"
-                ]
-              },
-              "help": {
-                "text": "Pin third-party actions to a full 40-character commit SHA (for example, uses: owner/action@<40-hex-sha> # v1.2.3)."
-              }
-            },
-            {
               "id": "ATRUSS-PIPE-012",
               "name": "NO_TIMEOUT",
               "shortDescription": {
@@ -807,6 +788,22 @@
               "name": "VULNERABILITY_GHSA-r53p-7pc4-xj5r",
               "shortDescription": {
                 "text": "Known vulnerability GHSA-r53p-7pc4-xj5r affecting undici."
+              },
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "properties": {
+                "tags": [
+                  "atruss",
+                  "vulnerability"
+                ]
+              }
+            },
+            {
+              "id": "GHSA-rfgr-cjwv-66j6",
+              "name": "VULNERABILITY_GHSA-rfgr-cjwv-66j6",
+              "shortDescription": {
+                "text": "Known vulnerability GHSA-rfgr-cjwv-66j6 affecting semver."
               },
               "defaultConfiguration": {
                 "level": "warning"
@@ -1999,33 +1996,6 @@
           }
         },
         {
-          "ruleId": "ATRUSS-PIPE-008",
-          "level": "error",
-          "message": {
-            "text": "Job 'readme-generator' step 4 uses unpinned action 'stefanzweifel/git-auto-commit-action@v5'. Pin to a 40-character commit SHA."
-          },
-          "locations": [
-            {
-              "physicalLocation": {
-                "artifactLocation": {
-                  "uri": ".github/workflows/markdown-table-workflow.yml",
-                  "uriBaseId": "%SRCROOT%"
-                },
-                "region": {
-                  "startLine": 30,
-                  "endLine": 30
-                }
-              }
-            }
-          ],
-          "properties": {
-            "severity": "HIGH",
-            "category": "pipeline",
-            "repository": "appwrite/templates",
-            "remediation": "Pin third-party actions to a full 40-character commit SHA (for example, uses: owner/action@<40-hex-sha> # v1.2.3)."
-          }
-        },
-        {
           "ruleId": "GHSA-2m5v-pch6-74hx",
           "level": "warning",
           "message": {
@@ -2676,6 +2646,32 @@
           }
         },
         {
+          "ruleId": "GHSA-rfgr-cjwv-66j6",
+          "level": "warning",
+          "message": {
+            "text": "[GHSA-rfgr-cjwv-66j6] semver 7.8.5: Vulnerable package semver"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "node-typescript/whatsapp-with-vonage/package-lock.json",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 213,
+                  "endLine": 213
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "MEDIUM",
+            "category": "vulnerability",
+            "repository": "appwrite/templates"
+          }
+        },
+        {
           "ruleId": "GHSA-2m5v-pch6-74hx",
           "level": "warning",
           "message": {
@@ -6253,6 +6249,32 @@
                 "region": {
                   "startLine": 12,
                   "endLine": 12
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "MEDIUM",
+            "category": "vulnerability",
+            "repository": "appwrite/templates"
+          }
+        },
+        {
+          "ruleId": "GHSA-rfgr-cjwv-66j6",
+          "level": "warning",
+          "message": {
+            "text": "[GHSA-rfgr-cjwv-66j6] semver 7.8.5: Vulnerable package semver"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "node/push-notification-with-fcm/package-lock.json",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 1838,
+                  "endLine": 1838
                 }
               }
             }
@@ -6357,6 +6379,32 @@
                 "region": {
                   "startLine": 12,
                   "endLine": 12
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "MEDIUM",
+            "category": "vulnerability",
+            "repository": "appwrite/templates"
+          }
+        },
+        {
+          "ruleId": "GHSA-rfgr-cjwv-66j6",
+          "level": "warning",
+          "message": {
+            "text": "[GHSA-rfgr-cjwv-66j6] semver 7.8.5: Vulnerable package semver"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "node/whatsapp-with-vonage/package-lock.json",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 171,
+                  "endLine": 171
                 }
               }
             }

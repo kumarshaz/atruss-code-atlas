@@ -6,33 +6,33 @@ description: Arc42 and Pipeline report for supabase/supabase-csharp
 # Repository Architecture Analysis: supabase/supabase-csharp
 
 ## Metadata
-- **SHA**: `f1876451a1abd3d8ebce0198fe69f3a3ae8410e3`
+- **SHA**: `865c603236acbbe2a5bc2b9d82296ad7e47255fc`
 - **Primary Ecosystem**: .NET
 
 ## Quality Metrics
 - **ast_engine**: tree-sitter
 - **avg_cognitive_complexity**: 0.29
-- **avg_cyclomatic_complexity**: 1.3
-- **component_count**: 94
-- **dead_code_count**: 237
+- **avg_cyclomatic_complexity**: 1.29
+- **component_count**: 108
+- **dead_code_count**: 250
 - **dead_code_symbols**: 50 entry(ies)
-- **duplication_pct**: 90.86
+- **duplication_pct**: 91.09
 - **file_complexities**: 25 entry(ies)
-- **files_analyzed**: 1470
+- **files_analyzed**: 1514
 - **fitness_passed**: False
 - **fitness_violation_count**: 7
 - **framework**: ASP.NET Core
 - **import_edges**: 100 entry(ies)
-- **loc**: 123845
+- **loc**: 128698
 - **max_cognitive_complexity**: 37
 - **max_cyclomatic_complexity**: 42
-- **sloc**: 88044
+- **sloc**: 91777
 
 # Architecture: supabase/supabase-csharp
 
 ## Context
 - **Repository**: `supabase/supabase-csharp`
-- **SHA**: `f1876451a1abd3d8ebce0198fe69f3a3ae8410e3`
+- **SHA**: `865c603236acbbe2a5bc2b9d82296ad7e47255fc`
 - **Ecosystem**: .NET
 - **Framework**: ASP.NET Core
 
@@ -48,17 +48,17 @@ graph TD;
   classDef atlasTarget fill:#005227,stroke:#8bd99b,stroke-width:1.5px,color:#a7f6b6
   classDef atlasAlert fill:#93000a,stroke:#ffb4ab,stroke-width:1.5px,color:#ffdad6
   classDef atlasMore fill:#252a31,stroke:#8d9199,stroke-dasharray:4 4,color:#c3c6cf
-    repo_root(["supabase/supabase-csharp (94 components)"]):::atlasRoot
-    subgraph sg_dir_0_packages["packages (52)"]
+    repo_root(["supabase/supabase-csharp (108 components)"]):::atlasRoot
+    subgraph sg_dir_0_packages["packages (66)"]
       direction TB
-      dir_0_packages["packages (52)"]:::atlasCategory
-      sub_0_0_Gotrue["Gotrue (11)"]:::atlasWorkflow
-      dir_0_packages --> sub_0_0_Gotrue
-      sub_0_1_Storage["Storage (10)"]:::atlasWorkflow
-      dir_0_packages --> sub_0_1_Storage
-      sub_0_2_Core["Core (8)"]:::atlasWorkflow
-      dir_0_packages --> sub_0_2_Core
-      sub_0_more["+8 more submodules (23)"]:::atlasMore
+      dir_0_packages["packages (66)"]:::atlasCategory
+      sub_0_0_extensions["extensions (17)"]:::atlasWorkflow
+      dir_0_packages --> sub_0_0_extensions
+      sub_0_1_Gotrue["Gotrue (12)"]:::atlasWorkflow
+      dir_0_packages --> sub_0_1_Gotrue
+      sub_0_2_Storage["Storage (10)"]:::atlasWorkflow
+      dir_0_packages --> sub_0_2_Storage
+      sub_0_more["+8 more submodules (27)"]:::atlasMore
       dir_0_packages --> sub_0_more
     end
     repo_root --> dir_0_packages
@@ -71,26 +71,23 @@ graph TD;
       dir_1_scripts --> sub_1_1_package_smoke_test
     end
     repo_root --> dir_1_scripts
-    sub_0_more -.->|"4 deps"| sub_0_2_Core
-    sub_0_1_Storage -.->|"2 deps"| sub_0_2_Core
-    sub_0_0_Gotrue -.->|"1 dep"| sub_0_2_Core
-    sub_0_0_Gotrue -.->|"1 dep"| sub_0_more
-    sub_0_1_Storage -.->|"1 dep"| sub_0_more
-    sub_0_2_Core -.->|"1 dep"| sub_0_1_Storage
-    sub_0_2_Core -.->|"1 dep"| sub_0_more
-    sub_0_more -.->|"1 dep"| sub_0_0_Gotrue
-    sub_0_more -.->|"1 dep"| sub_0_1_Storage
-    linkStyle 13 stroke:#ba1a1a,stroke-width:2px,stroke-dasharray: 5 5
+    sub_0_2_Storage -.->|"3 deps"| sub_0_more
+    sub_0_0_extensions -.->|"2 deps"| sub_0_more
+    sub_0_1_Gotrue -.->|"2 deps"| sub_0_more
+    sub_0_more -.->|"2 deps"| sub_0_2_Storage
+    sub_0_more -.->|"1 dep"| sub_0_1_Gotrue
+    linkStyle 11 stroke:#ba1a1a,stroke-width:2px,stroke-dasharray: 5 5
 ```
 
 ## Component Details
 
-Showing top 60 representative components out of 94 across 2 module group(s):
+Showing top 60 representative components out of 108 across 2 module group(s):
 
-- **Module `packages`** (52 components — SERVICE: 29, MODULE: 21, DATA_ACCESS_LAYER: 1)
+- **Module `packages`** (66 components — SERVICE: 30, MODULE: 23, API_ROUTE: 12)
 - **Module `scripts`** (42 components — MODULE: 42)
 
 - **Supabase** (`packages/Supabase/Supabase/Supabase.csproj`): MODULE (deps: Core, Functions, Gotrue, Postgrest, Realtime, Storage)
+- **AspNetCore.Authentication.Tests** (`packages/extensions/AspNetCore.Authentication/AspNetCore.Authentication.Tests/AspNetCore.Authentication.Tests.csproj`): MODULE (deps: AspNetCore.Authentication, Supabase.TestSupport)
 - **Core.Tests** (`packages/Core/Core.Tests/Core.Tests.csproj`): MODULE (deps: Core, Supabase.TestSupport)
 - **Functions.Tests** (`packages/Functions/Functions.Tests/Functions.Tests.csproj`): MODULE (deps: Functions, Supabase.TestSupport)
 - **Gotrue.Tests** (`packages/Gotrue/Gotrue.Tests/Gotrue.Tests.csproj`): MODULE (deps: Gotrue, Supabase.TestSupport)
@@ -106,6 +103,7 @@ Showing top 60 representative components out of 94 across 2 module group(s):
 - **App.Tests** (`scripts/quality-gate/fixtures/format-outside-scope-ignored/base/packages/App/App.Tests/App.Tests.csproj`): MODULE (deps: App)
 - **App.Tests** (`scripts/quality-gate/fixtures/smoke-test-sibling-package/base/packages/App/App.Tests/App.Tests.csproj`): MODULE (deps: App)
 - **App.Tests** (`scripts/quality-gate/fixtures/smoke-test-unreferenced-sibling/base/packages/App/App.Tests/App.Tests.csproj`): MODULE (deps: App)
+- **AspNetCore.Authentication** (`packages/extensions/AspNetCore.Authentication/AspNetCore.Authentication/AspNetCore.Authentication.csproj`): MODULE (deps: DependencyInjection)
 - **CapabilityMatrix.Tests** (`packages/CapabilityMatrix/CapabilityMatrix.Tests/CapabilityMatrix.Tests.csproj`): MODULE (deps: CapabilityMatrix)
 - **DependencyInjection** (`packages/extensions/DependencyInjection/DependencyInjection/DependencyInjection.csproj`): MODULE (deps: Supabase)
 - **DependencyInjection.Tests** (`packages/extensions/DependencyInjection/DependencyInjection.Tests/DependencyInjection.Tests.csproj`): MODULE (deps: DependencyInjection)
@@ -135,35 +133,33 @@ Showing top 60 representative components out of 94 across 2 module group(s):
 - **CapturingHandler** (`packages/Core/Core.Tests/Http/TraceContextTests.cs`): SERVICE
 - **Core** (`packages/Core/Core/Core.csproj`): MODULE
 - **CountingHandler** (`packages/extensions/DependencyInjection/DependencyInjection.Tests/SupabaseServiceCollectionExtensionsTests.cs`): SERVICE
+- **DELETE_account** (`packages/extensions/AspNetCore.Authentication/AspNetCore.Authentication/SupabasePolicies.cs`): API_ROUTE
 - **DefaultSupabaseSessionHandler** (`packages/Supabase/Supabase/DefaultSupabaseSessionHandler.cs`): SERVICE
 - **DeferredHandler** (`packages/Gotrue/Gotrue.Tests/Sessions/PoolFreeHostTests.cs`): SERVICE
 - **Dep** (`scripts/quality-gate/fixtures/smoke-test-sibling-package/base/packages/Dep/Dep/Dep.csproj`): MODULE
 - **FailingFirstChunkHandler** (`packages/Storage/Storage.Tests/FileBuckets/ResumableUpload/ResumableUploadRetryContractTests.cs`): SERVICE
-- **GET_todos** (`packages/extensions/DependencyInjection/DependencyInjection/SupabaseServiceCollectionExtensions.cs`): API_ROUTE
-- **HeldChunkHandler** (`packages/Storage/Storage.Tests/FileBuckets/ResumableUpload/ResumableUploadSingleThreadedHostTests.cs`): SERVICE
-- **Inner** (`scripts/quality-gate/fixtures/format-fixture-tree-ignored/base/scripts/quality-gate/fixtures/inner/Inner/Inner.csproj`): MODULE
-- **Other** (`scripts/quality-gate/fixtures/smoke-test-unreferenced-sibling/base/packages/Other/Other/Other.csproj`): MODULE
-- **PackageSmokeTest** (`scripts/package-smoke-test/PackageSmokeTest.csproj`): MODULE
-- **PathRecordingHandler** (`packages/Supabase/Supabase.Tests/CustomHttpClient/SharedHttpClientStackTests.cs`): SERVICE
-- **RecordingHandler** (`packages/Core/Core.Tests/Http/TraceIdExtensionsTests.cs`): SERVICE
-- **RecordingHandler** (`packages/Supabase/Supabase.Tests/CustomHttpClient/SharedHttpClientRequestsTests.cs`): SERVICE
-- **RecordingHandler** (`packages/Supabase/Supabase.Tests/Observability/ClientInfoWiringTests.cs`): SERVICE
-- **Sample** (`scripts/quality-gate/fixtures/_base/Sample/Sample.csproj`): MODULE
-- **Sample** (`scripts/quality-gate/fixtures/fixtures-tree-ignored/overlay/scripts/quality-gate/fixtures/decoy/Sample/Sample.csproj`): MODULE
+- **GET_as-user_{call}** (`packages/extensions/AspNetCore.Authentication/AspNetCore.Authentication.Tests/Support/TestApi.cs`): API_ROUTE
+- **GET_claims** (`packages/extensions/AspNetCore.Authentication/AspNetCore.Authentication.Tests/Support/TestApi.cs`): API_ROUTE
+- **GET_me** (`packages/extensions/AspNetCore.Authentication/AspNetCore.Authentication/SupabaseAuthenticationBuilderExtensions.cs`): API_ROUTE
+- **GET_mfa** (`packages/extensions/AspNetCore.Authentication/AspNetCore.Authentication.Tests/Support/TestApi.cs`): API_ROUTE
+- **GET_non-anonymous** (`packages/extensions/AspNetCore.Authentication/AspNetCore.Authentication.Tests/Support/TestApi.cs`): API_ROUTE
+- **GET_orders** (`packages/extensions/AspNetCore.Authentication/AspNetCore.Authentication/SupabaseClaimsPrincipalExtensions.cs`): API_ROUTE
+- **GET_todos** (`packages/extensions/AspNetCore.Authentication/AspNetCore.Authentication/IUserSupabaseClient.cs`): API_ROUTE
+- **GET_todos** (`packages/extensions/AspNetCore.Authentication/AspNetCore.Authentication/SupabaseUserClientServiceCollectionExtensions.cs`): API_ROUTE
 
 ## 6-Dimension Repository Scorecard
 
-- **Overall Grade**: `F` (32.33/100)
-- **Technical Debt Score**: 67.67
-- **Estimated Remediation Effort**: 212.34h
+- **Overall Grade**: `F` (31.84/100)
+- **Technical Debt Score**: 68.16
+- **Estimated Remediation Effort**: 218.26h
 
 | Dimension | Grade | Score | Weight | Details |
 | :--- | :---: | :---: | :---: | :--- |
-| Code Quality | `F` | 30.00 | 0.20 | avg_cc=1.30, max_cc=42, duplication=90.86%, dead_code=237 |
-| Dependency Health | `B` | 80.50 | 0.15 | dependencies=200, outdated=0, vulnerable=18, has_lockfile=False |
+| Code Quality | `F` | 30.00 | 0.20 | avg_cc=1.29, max_cc=42, duplication=91.09%, dead_code=250 |
+| Dependency Health | `B` | 80.28 | 0.15 | dependencies=212, outdated=0, vulnerable=20, has_lockfile=False |
 | Maintainability | `F` | 0.00 | 0.15 | avg_cognitive=0.29, max_cognitive=37, fitness_violations=7, oversized_files=8 |
-| Pipeline Health | `F` | 25.00 | 0.15 | workflows=5, operational_antipatterns=19, parallel_branches=True |
-| Security | `F` | 0.00 | 0.20 | vulnerabilities=43, secrets=10, pipeline_security_findings=12 |
+| Pipeline Health | `F` | 22.00 | 0.15 | workflows=5, operational_antipatterns=20, parallel_branches=True |
+| Security | `F` | 0.00 | 0.20 | vulnerabilities=45, secrets=10, pipeline_security_findings=12 |
 | Test Coverage | `C` | 70.00 | 0.15 | coverage=unavailable, ci_test_job=True, test_files_detected=True |
 
 ## Architecture Fitness & Workspace Boundaries
@@ -172,13 +168,13 @@ Showing top 60 representative components out of 94 across 2 module group(s):
 - **[HIGH] `ATRUSS-ARCH-004` (CIRCULAR_DEPENDENCY)**: Circular dependency detected between architectural components. (GatedHandler -> UnreachableHandler -> GatedHandler)
 - **[HIGH] `ATRUSS-ARCH-004` (CIRCULAR_DEPENDENCY)**: Circular dependency detected between architectural components. (SlowHandler -> StubHandler -> SlowHandler)
 - **[HIGH] `ATRUSS-ARCH-004` (CIRCULAR_DEPENDENCY)**: Circular dependency detected between architectural components. (SynchronousLogoutHandler -> UnreachableHandler -> SynchronousLogoutHandler)
-- **[MEDIUM] `ATRUSS-ARCH-005` (COMPLEXITY_THRESHOLD)**: Repository duplication_pct (90.86) exceeds policy threshold (15.0).
+- **[MEDIUM] `ATRUSS-ARCH-005` (COMPLEXITY_THRESHOLD)**: Repository duplication_pct (91.09) exceeds policy threshold (15.0).
 - **[MEDIUM] `ATRUSS-ARCH-005` (COMPLEXITY_THRESHOLD)**: Repository max_cognitive_complexity (37.0) exceeds policy threshold (25.0).
 - **[MEDIUM] `ATRUSS-ARCH-005` (COMPLEXITY_THRESHOLD)**: Repository max_cyclomatic_complexity (42.0) exceeds policy threshold (20.0).
 
 ## Supply Chain Dependencies, Vulnerabilities & Secrets
 
-- **Dependencies Parsed**: 200 | **Vulnerabilities**: 43 | **Secrets**: 10
+- **Dependencies Parsed**: 212 | **Vulnerabilities**: 45 | **Secrets**: 10
 
 ### Known Vulnerabilities (OSV)
 - **[MEDIUM] `GHSA-59j7-ghrg-fj52`** `System.IdentityModel.Tokens.Jwt` `` (fixed: `none`, REACHABLE_FROM_RUNTIME)
@@ -208,6 +204,7 @@ Showing top 60 representative components out of 94 across 2 module group(s):
 - **[MEDIUM] `GHSA-hh2w-p6rv-4g7w`** `System.Text.Json` `` (fixed: `none`, REACHABLE_FROM_RUNTIME)
 - **[MEDIUM] `GHSA-hh2w-p6rv-4g7w`** `System.Text.Json` `` (fixed: `none`, REACHABLE_FROM_RUNTIME)
 - **[MEDIUM] `GHSA-hh2w-p6rv-4g7w`** `System.Text.Json` `` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-jhxf-6qff-p2jg`** `Microsoft.Bcl.Cryptography` `` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-jhxf-6qff-p2jg`** `System.Text.Json` `` (fixed: `none`, REACHABLE_FROM_RUNTIME)
 - **[MEDIUM] `GHSA-jhxf-6qff-p2jg`** `System.Text.Json` `` (fixed: `none`, REACHABLE_FROM_RUNTIME)
 - **[MEDIUM] `GHSA-jhxf-6qff-p2jg`** `System.Text.Json` `` (fixed: `none`, REACHABLE_FROM_RUNTIME)
@@ -215,7 +212,6 @@ Showing top 60 representative components out of 94 across 2 module group(s):
 - **[MEDIUM] `GHSA-jhxf-6qff-p2jg`** `System.Text.Json` `` (fixed: `none`, REACHABLE_FROM_RUNTIME)
 - **[MEDIUM] `GHSA-jhxf-6qff-p2jg`** `System.Text.Json` `` (fixed: `none`, REACHABLE_FROM_RUNTIME)
 - **[MEDIUM] `GHSA-m44j-cfrm-g8qc`** `BouncyCastle.Cryptography` `` (fixed: `none`, UNREACHABLE_DORMANT)
-- **[MEDIUM] `GHSA-mr7c-36pq-2g89`** `System.Text.Json` `` (fixed: `none`, REACHABLE_FROM_RUNTIME)
 - **[MEDIUM] `GHSA-mr7c-36pq-2g89`** `System.Text.Json` `` (fixed: `none`, REACHABLE_FROM_RUNTIME)
 - **[MEDIUM] `GHSA-mr7c-36pq-2g89`** `System.Text.Json` `` (fixed: `none`, REACHABLE_FROM_RUNTIME)
 - **[MEDIUM] `GHSA-mr7c-36pq-2g89`** `System.Text.Json` `` (fixed: `none`, REACHABLE_FROM_RUNTIME)
@@ -246,6 +242,7 @@ Showing top 60 representative components out of 94 across 2 module group(s):
 - `FluentAssertions` `*` (NuGet, `packages/Storage/Storage.Tests/Storage.Tests.csproj`)
 - `FluentAssertions` `*` (NuGet, `packages/Supabase/Supabase.Tests/Supabase.Tests.csproj`)
 - `FluentAssertions` `*` (NuGet, `packages/Typegen/Typegen.Tests/Typegen.Tests.csproj`)
+- `FluentAssertions` `*` (NuGet, `packages/extensions/AspNetCore.Authentication/AspNetCore.Authentication.Tests/AspNetCore.Authentication.Tests.csproj`)
 - `FluentAssertions` `*` (NuGet, `packages/extensions/DependencyInjection/DependencyInjection.Tests/DependencyInjection.Tests.csproj`)
 - `MSTest.TestAdapter` `*` (NuGet, `packages/CapabilityMatrix/CapabilityMatrix.Tests/CapabilityMatrix.Tests.csproj`)
 - `MSTest.TestAdapter` `*` (NuGet, `packages/Core/Core.Tests/Core.Tests.csproj`)
@@ -256,6 +253,7 @@ Showing top 60 representative components out of 94 across 2 module group(s):
 - `MSTest.TestAdapter` `*` (NuGet, `packages/Storage/Storage.Tests/Storage.Tests.csproj`)
 - `MSTest.TestAdapter` `*` (NuGet, `packages/Supabase/Supabase.Tests/Supabase.Tests.csproj`)
 - `MSTest.TestAdapter` `*` (NuGet, `packages/Typegen/Typegen.Tests/Typegen.Tests.csproj`)
+- `MSTest.TestAdapter` `*` (NuGet, `packages/extensions/AspNetCore.Authentication/AspNetCore.Authentication.Tests/AspNetCore.Authentication.Tests.csproj`)
 - `MSTest.TestAdapter` `*` (NuGet, `packages/extensions/DependencyInjection/DependencyInjection.Tests/DependencyInjection.Tests.csproj`)
 - `MSTest.TestAdapter` `4.3.3` (NuGet, `scripts/quality-gate/fixtures/_base/Sample.Tests/Sample.Tests.csproj`)
 - `MSTest.TestAdapter` `4.3.3` (NuGet, `scripts/quality-gate/fixtures/build-package-downgrade/overlay/Sample.Tests/Sample.Tests.csproj`)
@@ -263,9 +261,7 @@ Showing top 60 representative components out of 94 across 2 module group(s):
 - `MSTest.TestAdapter` `4.3.3` (NuGet, `scripts/quality-gate/fixtures/format-outside-scope-ignored/base/packages/App/App.Tests/App.Tests.csproj`)
 - `MSTest.TestAdapter` `4.3.3` (NuGet, `scripts/quality-gate/fixtures/format-shared-project-violation/base/Sample.Tests/Sample.Tests.csproj`)
 - `MSTest.TestAdapter` `4.3.3` (NuGet, `scripts/quality-gate/fixtures/format-shared-project/base/Sample.Tests/Sample.Tests.csproj`)
-- `MSTest.TestAdapter` `4.3.3` (NuGet, `scripts/quality-gate/fixtures/frameworks-green/base/Sample.Tests/Sample.Tests.csproj`)
-- `MSTest.TestAdapter` `4.3.3` (NuGet, `scripts/quality-gate/fixtures/frameworks-net8-red/base/Sample.Tests/Sample.Tests.csproj`)
-- ... (+170 more dependencies)
+- ... (+182 more dependencies)
 
 ## Section 7: Code-to-Cloud Deployment Traceability
 
@@ -304,9 +300,9 @@ graph TD;
   classDef atlasAlert fill:#93000a,stroke:#ffb4ab,stroke-width:1.5px,color:#ffdad6
   classDef atlasMore fill:#252a31,stroke:#8d9199,stroke-dasharray:4 4,color:#c3c6cf
   pipeline_root(["supabase/supabase-csharp (5 workflows)"]):::atlasRoot
-  subgraph sg_grp_0_Scheduled___Manual["Scheduled & Manual (3 workflows · 12 jobs)"]
+  subgraph sg_grp_0_Scheduled___Manual["Scheduled & Manual (3 workflows · 13 jobs)"]
     direction TB
-    subgraph sg_wf_0_Build_and_Test["Build and Test (8 jobs)"]
+    subgraph sg_wf_0_Build_and_Test["Build and Test (9 jobs)"]
       direction TB
       wf_0_Build_and_Test(["Trigger: Build and Test"]):::atlasWorkflow
       job_0_changes["changes"]:::atlasJob

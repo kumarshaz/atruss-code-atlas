@@ -6,7 +6,7 @@ description: Arc42 and Pipeline report for grafana/grafana-kiosk
 # Repository Architecture Analysis: grafana/grafana-kiosk
 
 ## Metadata
-- **SHA**: `b66343d2a490d6a04d88ae74382396a96e82eabd`
+- **SHA**: `9788f1719ee17c6d0eec17cf0c97e64d7f4094cd`
 - **Primary Ecosystem**: Go
 
 ## Quality Metrics
@@ -33,7 +33,7 @@ description: Arc42 and Pipeline report for grafana/grafana-kiosk
 
 ## Context
 - **Repository**: `grafana/grafana-kiosk`
-- **SHA**: `b66343d2a490d6a04d88ae74382396a96e82eabd`
+- **SHA**: `9788f1719ee17c6d0eec17cf0c97e64d7f4094cd`
 - **Ecosystem**: Go
 - **Framework**: Go Service
 
@@ -174,7 +174,7 @@ flowchart LR
     classDef atlasJob fill:#171c22,stroke:#8d9199,stroke-width:1px,color:#dfe3eb
     classDef atlasTarget fill:#005227,stroke:#8bd99b,stroke-width:1.5px,color:#a7f6b6
     subgraph code_modules["Code Modules"]
-        mod_05bc9e65_8832_4ccf_a742_0f1b7f8255dc["05bc9e65-8832-4ccf-a742-0f1b7f8255dc"]:::atlasCategory
+        mod_96e57771_951f_4e52_b1e5_ebbb566b36a3["96e57771-951f-4e52-b1e5-ebbb566b36a3"]:::atlasCategory
     end
     subgraph ci_jobs["CI/CD Jobs"]
         job_ci_yml_actionlint["ci.yml#actionlint"]:::atlasJob
@@ -185,22 +185,22 @@ flowchart LR
         job_osv_scanner_pr_yml_scan_pr["osv-scanner-pr.yml#scan-pr"]:::atlasJob
         job_stale_yml_stale["stale.yml#stale"]:::atlasJob
     end
-    mod_05bc9e65_8832_4ccf_a742_0f1b7f8255dc -->|BUILT_BY| job_ci_yml_actionlint
-    mod_05bc9e65_8832_4ccf_a742_0f1b7f8255dc -->|BUILT_BY| job_ci_yml_build
-    mod_05bc9e65_8832_4ccf_a742_0f1b7f8255dc -->|BUILT_BY| job_ci_yml_integration
-    mod_05bc9e65_8832_4ccf_a742_0f1b7f8255dc -->|BUILT_BY| job_cspell_yml_cspell
-    mod_05bc9e65_8832_4ccf_a742_0f1b7f8255dc -->|BUILT_BY| job_markdownlint_yml_markdownlint
-    mod_05bc9e65_8832_4ccf_a742_0f1b7f8255dc -->|BUILT_BY| job_osv_scanner_pr_yml_scan_pr
-    mod_05bc9e65_8832_4ccf_a742_0f1b7f8255dc -->|BUILT_BY| job_stale_yml_stale
+    mod_96e57771_951f_4e52_b1e5_ebbb566b36a3 -->|BUILT_BY| job_ci_yml_actionlint
+    mod_96e57771_951f_4e52_b1e5_ebbb566b36a3 -->|BUILT_BY| job_ci_yml_build
+    mod_96e57771_951f_4e52_b1e5_ebbb566b36a3 -->|BUILT_BY| job_ci_yml_integration
+    mod_96e57771_951f_4e52_b1e5_ebbb566b36a3 -->|BUILT_BY| job_cspell_yml_cspell
+    mod_96e57771_951f_4e52_b1e5_ebbb566b36a3 -->|BUILT_BY| job_markdownlint_yml_markdownlint
+    mod_96e57771_951f_4e52_b1e5_ebbb566b36a3 -->|BUILT_BY| job_osv_scanner_pr_yml_scan_pr
+    mod_96e57771_951f_4e52_b1e5_ebbb566b36a3 -->|BUILT_BY| job_stale_yml_stale
 ```
 
-- `05bc9e65-8832-4ccf-a742-0f1b7f8255dc` (code_module) --[BUILT_BY]--> `ci.yml#actionlint` (ci_job)
-- `05bc9e65-8832-4ccf-a742-0f1b7f8255dc` (code_module) --[BUILT_BY]--> `ci.yml#build` (ci_job)
-- `05bc9e65-8832-4ccf-a742-0f1b7f8255dc` (code_module) --[BUILT_BY]--> `ci.yml#integration` (ci_job)
-- `05bc9e65-8832-4ccf-a742-0f1b7f8255dc` (code_module) --[BUILT_BY]--> `cspell.yml#cspell` (ci_job)
-- `05bc9e65-8832-4ccf-a742-0f1b7f8255dc` (code_module) --[BUILT_BY]--> `markdownlint.yml#markdownlint` (ci_job)
-- `05bc9e65-8832-4ccf-a742-0f1b7f8255dc` (code_module) --[BUILT_BY]--> `osv-scanner-pr.yml#scan-pr` (ci_job)
-- `05bc9e65-8832-4ccf-a742-0f1b7f8255dc` (code_module) --[BUILT_BY]--> `stale.yml#stale` (ci_job)
+- `96e57771-951f-4e52-b1e5-ebbb566b36a3` (code_module) --[BUILT_BY]--> `ci.yml#actionlint` (ci_job)
+- `96e57771-951f-4e52-b1e5-ebbb566b36a3` (code_module) --[BUILT_BY]--> `ci.yml#build` (ci_job)
+- `96e57771-951f-4e52-b1e5-ebbb566b36a3` (code_module) --[BUILT_BY]--> `ci.yml#integration` (ci_job)
+- `96e57771-951f-4e52-b1e5-ebbb566b36a3` (code_module) --[BUILT_BY]--> `cspell.yml#cspell` (ci_job)
+- `96e57771-951f-4e52-b1e5-ebbb566b36a3` (code_module) --[BUILT_BY]--> `markdownlint.yml#markdownlint` (ci_job)
+- `96e57771-951f-4e52-b1e5-ebbb566b36a3` (code_module) --[BUILT_BY]--> `osv-scanner-pr.yml#scan-pr` (ci_job)
+- `96e57771-951f-4e52-b1e5-ebbb566b36a3` (code_module) --[BUILT_BY]--> `stale.yml#stale` (ci_job)
 
 
 ## CI/CD Pipeline Topology

@@ -6,34 +6,34 @@ description: Arc42 and Pipeline report for immich-app/immich
 # Repository Architecture Analysis: immich-app/immich
 
 ## Metadata
-- **SHA**: `a24ee80125fa0450527b52065fc80d4c57e82e19`
+- **SHA**: `57b42822b1d63d013e46cf47fe9d1dcaf47e54af`
 - **Primary Ecosystem**: JavaScript/TypeScript
 
 ## Quality Metrics
 - **ast_engine**: tree-sitter
-- **avg_cognitive_complexity**: 6.7
-- **avg_cyclomatic_complexity**: 7.19
-- **component_count**: 261
-- **dead_code_count**: 238
+- **avg_cognitive_complexity**: 6.79
+- **avg_cyclomatic_complexity**: 7.22
+- **component_count**: 262
+- **dead_code_count**: 236
 - **dead_code_symbols**: 50 entry(ies)
-- **duplication_pct**: 86.39
+- **duplication_pct**: 86.43
 - **file_complexities**: 25 entry(ies)
-- **files_analyzed**: 1405
+- **files_analyzed**: 1410
 - **fitness_passed**: False
 - **fitness_violation_count**: 6
 - **framework**: React (Vite)
 - **import_edges**: 100 entry(ies)
-- **loc**: 219261
+- **loc**: 219898
 - **max_cognitive_complexity**: 142
 - **max_cyclomatic_complexity**: 101
-- **sloc**: 186020
-- **test_file_count**: 657
+- **sloc**: 186572
+- **test_file_count**: 663
 
 # Architecture: immich-app/immich
 
 ## Context
 - **Repository**: `immich-app/immich`
-- **SHA**: `a24ee80125fa0450527b52065fc80d4c57e82e19`
+- **SHA**: `57b42822b1d63d013e46cf47fe9d1dcaf47e54af`
 - **Ecosystem**: JavaScript/TypeScript
 - **Framework**: React (Vite)
 
@@ -49,11 +49,11 @@ graph TD;
   classDef atlasTarget fill:#005227,stroke:#8bd99b,stroke-width:1.5px,color:#a7f6b6
   classDef atlasAlert fill:#93000a,stroke:#ffb4ab,stroke-width:1.5px,color:#ffdad6
   classDef atlasMore fill:#252a31,stroke:#8d9199,stroke-dasharray:4 4,color:#c3c6cf
-    repo_root(["immich-app/immich (261 components)"]):::atlasRoot
-    subgraph sg_dir_0_server["server (185)"]
+    repo_root(["immich-app/immich (262 components)"]):::atlasRoot
+    subgraph sg_dir_0_server["server (186)"]
       direction TB
-      dir_0_server["server (185)"]:::atlasCategory
-      sub_0_0_src["src (184)"]:::atlasWorkflow
+      dir_0_server["server (186)"]:::atlasCategory
+      sub_0_0_src["src (185)"]:::atlasWorkflow
       dir_0_server --> sub_0_0_src
       sub_0_1__module_root_["(module root) (1)"]:::atlasWorkflow
       dir_0_server --> sub_0_1__module_root_
@@ -102,9 +102,9 @@ graph TD;
 
 ## Component Details
 
-Showing top 60 representative components out of 261 across 11 module group(s):
+Showing top 60 representative components out of 262 across 11 module group(s):
 
-- **Module `server`** (185 components — DATA_ACCESS_LAYER: 66, SERVICE: 58, API_ROUTE: 51)
+- **Module `server`** (186 components — DATA_ACCESS_LAYER: 66, SERVICE: 58, API_ROUTE: 52)
 - **Module `native`** (38 components — module: 37, MODULE: 1)
 - **Module `machine-learning`** (10 components — DATA_ACCESS_LAYER: 7, API_ROUTE: 3)
 - **Module `packages`** (9 components — MODULE: 6, SERVICE: 3)
@@ -179,17 +179,17 @@ Showing top 60 representative components out of 261 across 11 module group(s):
 
 ## 6-Dimension Repository Scorecard
 
-- **Overall Grade**: `F` (27.72/100)
-- **Technical Debt Score**: 72.28
-- **Estimated Remediation Effort**: 446.85h
+- **Overall Grade**: `F` (27.65/100)
+- **Technical Debt Score**: 72.35
+- **Estimated Remediation Effort**: 452.37h
 
 | Dimension | Grade | Score | Weight | Details |
 | :--- | :---: | :---: | :---: | :--- |
-| Code Quality | `F` | 13.24 | 0.20 | avg_cc=7.19, max_cc=101, duplication=86.39%, dead_code=238 |
-| Dependency Health | `A` | 97.13 | 0.15 | dependencies=749, outdated=0, vulnerable=43, has_lockfile=True |
-| Maintainability | `F` | 0.00 | 0.15 | avg_cognitive=6.70, max_cognitive=142, fitness_violations=6, oversized_files=21 |
+| Code Quality | `F` | 13.12 | 0.20 | avg_cc=7.22, max_cc=101, duplication=86.43%, dead_code=236 |
+| Dependency Health | `A` | 96.87 | 0.15 | dependencies=750, outdated=0, vulnerable=47, has_lockfile=True |
+| Maintainability | `F` | 0.00 | 0.15 | avg_cognitive=6.79, max_cognitive=142, fitness_violations=6, oversized_files=21 |
 | Pipeline Health | `F` | 0.00 | 0.15 | workflows=27, operational_antipatterns=83, parallel_branches=True |
-| Security | `F` | 0.00 | 0.20 | vulnerabilities=151, secrets=51, pipeline_security_findings=1 |
+| Security | `F` | 0.00 | 0.20 | vulnerabilities=157, secrets=51, pipeline_security_findings=1 |
 | Test Coverage | `C` | 70.00 | 0.15 | coverage=unavailable, ci_test_job=True, test_files_detected=True |
 
 ## Architecture Fitness & Workspace Boundaries
@@ -197,7 +197,7 @@ Showing top 60 representative components out of 261 across 11 module group(s):
 - **[HIGH] `ATRUSS-ARCH-001` (LAYER_VIOLATION)**: API_ROUTE cannot directly import DATA_ACCESS_LAYER when SERVICE components exist. (ping -> PreloadModelData)
 - **[HIGH] `ATRUSS-ARCH-001` (LAYER_VIOLATION)**: API_ROUTE cannot directly import DATA_ACCESS_LAYER when SERVICE components exist. (predict -> PreloadModelData)
 - **[HIGH] `ATRUSS-ARCH-001` (LAYER_VIOLATION)**: API_ROUTE cannot directly import DATA_ACCESS_LAYER when SERVICE components exist. (root -> PreloadModelData)
-- **[MEDIUM] `ATRUSS-ARCH-005` (COMPLEXITY_THRESHOLD)**: Repository duplication_pct (86.39) exceeds policy threshold (15.0).
+- **[MEDIUM] `ATRUSS-ARCH-005` (COMPLEXITY_THRESHOLD)**: Repository duplication_pct (86.43) exceeds policy threshold (15.0).
 - **[MEDIUM] `ATRUSS-ARCH-005` (COMPLEXITY_THRESHOLD)**: Repository max_cognitive_complexity (142.0) exceeds policy threshold (25.0).
 - **[MEDIUM] `ATRUSS-ARCH-005` (COMPLEXITY_THRESHOLD)**: Repository max_cyclomatic_complexity (101.0) exceeds policy threshold (20.0).
 
@@ -216,7 +216,7 @@ Showing top 60 representative components out of 261 across 11 module group(s):
 
 ## Supply Chain Dependencies, Vulnerabilities & Secrets
 
-- **Dependencies Parsed**: 749 | **Vulnerabilities**: 151 | **Secrets**: 51
+- **Dependencies Parsed**: 750 | **Vulnerabilities**: 157 | **Secrets**: 51
 
 ### Known Vulnerabilities (OSV)
 - **[MEDIUM] `GHSA-27r3-jxmh-p828`** `body-parser` `2.2.0` (fixed: `none`, REACHABLE_FROM_RUNTIME)
@@ -303,7 +303,7 @@ Showing top 60 representative components out of 261 across 11 module group(s):
 - **[HIGH] `ATRUSS-SEC-005`** at `i18n/zh_Hans.json:323` (`"oauth_role_claim_description": "根据此声***REDACTED***",`)
 
 ### Inventory Sample
-- `fastapi` `0.165.0` (PyPI, `machine-learning/uv.lock`)
+- `fastapi` `0.166.0` (PyPI, `machine-learning/uv.lock`)
 - `fastapi` `0.95.2` (PyPI, `machine-learning/pyproject.toml`)
 - `gunicorn` `21.1.0` (PyPI, `machine-learning/pyproject.toml`)
 - `gunicorn` `27.0.1` (PyPI, `machine-learning/uv.lock`)
@@ -333,7 +333,7 @@ Showing top 60 representative components out of 261 across 11 module group(s):
 - `nvidia-curand-cu12` `10.3.3.141` (PyPI, `machine-learning/uv.lock`)
 - `onnx` `1.22.0` (PyPI, `machine-learning/pyproject.toml`)
 - `onnx` `1.23.2` (PyPI, `machine-learning/uv.lock`)
-- ... (+719 more dependencies)
+- ... (+720 more dependencies)
 
 ## Section 7: Code-to-Cloud Deployment Traceability
 

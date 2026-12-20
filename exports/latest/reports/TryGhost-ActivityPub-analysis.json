@@ -1,18 +1,18 @@
 {
   "repository": "TryGhost/ActivityPub",
-  "sha": "ecb29f4e4d77af622810855690ea0c1e7e70f526",
+  "sha": "81c5900bd8d29c29c629ec707b255bf0e7e8ec31",
   "ecosystem": "JavaScript/TypeScript",
   "metrics": {
-    "files_analyzed": 314,
-    "loc": 84655,
-    "sloc": 68719,
+    "files_analyzed": 316,
+    "loc": 85746,
+    "sloc": 69615,
     "component_count": 74,
-    "avg_cyclomatic_complexity": 3.18,
+    "avg_cyclomatic_complexity": 3.17,
     "max_cyclomatic_complexity": 45,
     "ast_engine": "tree-sitter",
-    "avg_cognitive_complexity": 2.43,
+    "avg_cognitive_complexity": 2.41,
     "max_cognitive_complexity": 90,
-    "duplication_pct": 90.61,
+    "duplication_pct": 90.47,
     "dead_code_count": 1,
     "dead_code_symbols": [
       {
@@ -24,19 +24,19 @@
     "file_complexities": [
       {
         "file": "src/dispatchers.ts",
-        "loc": 1408,
-        "cyclomatic": 159,
-        "cognitive": 249
+        "loc": 1431,
+        "cyclomatic": 164,
+        "cognitive": 258
       },
       {
         "file": "src/http/api/views/account.posts.view.ts",
-        "loc": 1056,
-        "cyclomatic": 124,
-        "cognitive": 148
+        "loc": 1055,
+        "cyclomatic": 122,
+        "cognitive": 144
       },
       {
         "file": "src/account/account.service.ts",
-        "loc": 1359,
+        "loc": 1362,
         "cyclomatic": 121,
         "cognitive": 131
       },
@@ -48,9 +48,9 @@
       },
       {
         "file": "src/post/post.service.ts",
-        "loc": 600,
-        "cyclomatic": 73,
-        "cognitive": 88
+        "loc": 622,
+        "cyclomatic": 75,
+        "cognitive": 90
       },
       {
         "file": "src/integration/bluesky.service.ts",
@@ -72,8 +72,8 @@
       },
       {
         "file": "src/http/middleware/role-guard.ts",
-        "loc": 441,
-        "cyclomatic": 46,
+        "loc": 450,
+        "cyclomatic": 47,
         "cognitive": 65
       },
       {
@@ -84,13 +84,13 @@
       },
       {
         "file": "src/http/api/views/account.follows.view.ts",
-        "loc": 589,
-        "cyclomatic": 50,
-        "cognitive": 55
+        "loc": 590,
+        "cyclomatic": 51,
+        "cognitive": 53
       },
       {
         "file": "src/post/post.entity.ts",
-        "loc": 749,
+        "loc": 751,
         "cyclomatic": 59,
         "cognitive": 46
       },
@@ -102,7 +102,7 @@
       },
       {
         "file": "src/account/account.repository.knex.ts",
-        "loc": 668,
+        "loc": 661,
         "cyclomatic": 43,
         "cognitive": 41
       },
@@ -120,9 +120,9 @@
       },
       {
         "file": "src/account/utils.ts",
-        "loc": 213,
+        "loc": 216,
         "cyclomatic": 57,
-        "cognitive": 35
+        "cognitive": 36
       },
       {
         "file": "src/mq/gcloud-pubsub-push/error-utils.ts",
@@ -137,16 +137,16 @@
         "cognitive": 35
       },
       {
+        "file": "src/helpers/public-fetch.ts",
+        "loc": 229,
+        "cyclomatic": 28,
+        "cognitive": 32
+      },
+      {
         "file": "src/site/ghost-uuid-ownership.ts",
         "loc": 186,
         "cyclomatic": 26,
         "cognitive": 31
-      },
-      {
-        "file": "src/http/api/views/account.view.ts",
-        "loc": 480,
-        "cyclomatic": 42,
-        "cognitive": 30
       },
       {
         "file": "src/configuration/registrations.ts",
@@ -167,9 +167,9 @@
         "cognitive": 27
       },
       {
-        "file": "src/http/api/webhook.controller.ts",
-        "loc": 245,
-        "cyclomatic": 24,
+        "file": "src/http/api/views/account.view.ts",
+        "loc": 481,
+        "cyclomatic": 42,
         "cognitive": 26
       }
     ],
@@ -352,6 +352,11 @@
       {
         "source_file": "features/step_definitions/content_steps.js",
         "target_symbol": "Given",
+        "confidence": 0.8
+      },
+      {
+        "source_file": "features/step_definitions/content_steps.js",
+        "target_symbol": "noteId",
         "confidence": 0.8
       },
       {
@@ -656,6 +661,11 @@
       },
       {
         "source_file": "features/step_definitions/internal_account_steps.js",
+        "target_symbol": "noteId",
+        "confidence": 0.8
+      },
+      {
+        "source_file": "features/step_definitions/internal_account_steps.js",
         "target_symbol": "sleep",
         "confidence": 0.8
       },
@@ -663,19 +673,9 @@
         "source_file": "features/step_definitions/internal_account_steps.js",
         "target_symbol": "title",
         "confidence": 0.8
-      },
-      {
-        "source_file": "features/step_definitions/internal_account_steps.js",
-        "target_symbol": "update",
-        "confidence": 0.8
-      },
-      {
-        "source_file": "features/step_definitions/internal_account_steps.js",
-        "target_symbol": "waitForAPObjectInFeed",
-        "confidence": 1.0
       }
     ],
-    "test_file_count": 133,
+    "test_file_count": 134,
     "framework": "TypeScript",
     "fitness_passed": false,
     "fitness_violation_count": 3
@@ -3196,14 +3196,14 @@
     "overall_score": 38.26,
     "overall_grade": "F",
     "technical_debt_score": 61.74,
-    "remediation_hours": 99.81,
+    "remediation_hours": 99.78,
     "dimensions": {
       "code_quality": {
         "name": "Code Quality",
-        "score": 47.28,
+        "score": 47.32,
         "grade": "F",
         "weight": 0.2,
-        "details": "avg_cc=3.18, max_cc=45, duplication=90.61%, dead_code=1"
+        "details": "avg_cc=3.17, max_cc=45, duplication=90.47%, dead_code=1"
       },
       "security": {
         "name": "Security",
@@ -3217,7 +3217,7 @@
         "score": 37.0,
         "grade": "F",
         "weight": 0.15,
-        "details": "avg_cognitive=2.43, max_cognitive=90, fitness_violations=3, oversized_files=16"
+        "details": "avg_cognitive=2.41, max_cognitive=90, fitness_violations=3, oversized_files=16"
       },
       "test_coverage": {
         "name": "Test Coverage",
@@ -3231,7 +3231,7 @@
         "score": 85.0,
         "grade": "B",
         "weight": 0.15,
-        "details": "dependencies=52, outdated=0, vulnerable=0, has_lockfile=False"
+        "details": "dependencies=53, outdated=0, vulnerable=0, has_lockfile=False"
       },
       "pipeline_health": {
         "name": "Pipeline Health",
@@ -3570,9 +3570,9 @@
     },
     {
       "name": "@google-cloud/pubsub",
-      "version": "6.4.1",
+      "version": "6.5.0",
       "ecosystem": "npm",
-      "purl": "pkg:npm/%40google-cloud/pubsub@6.4.1",
+      "purl": "pkg:npm/%40google-cloud/pubsub@6.5.0",
       "manifest_file": "package.json",
       "line": 75,
       "is_direct": true,
@@ -3596,9 +3596,9 @@
     },
     {
       "name": "@hono/node-server",
-      "version": "2.1.11",
+      "version": "2.1.12",
       "ecosystem": "npm",
-      "purl": "pkg:npm/%40hono/node-server@2.1.11",
+      "purl": "pkg:npm/%40hono/node-server@2.1.12",
       "manifest_file": "package.json",
       "line": 77,
       "is_direct": true,
@@ -3661,9 +3661,9 @@
     },
     {
       "name": "@sentry/node",
-      "version": "11.23.0",
+      "version": "11.27.0",
       "ecosystem": "npm",
-      "purl": "pkg:npm/%40sentry/node@11.23.0",
+      "purl": "pkg:npm/%40sentry/node@11.27.0",
       "manifest_file": "package.json",
       "line": 82,
       "is_direct": true,
@@ -3674,9 +3674,9 @@
     },
     {
       "name": "awilix",
-      "version": "14.0.1",
+      "version": "14.0.2",
       "ecosystem": "npm",
-      "purl": "pkg:npm/awilix@14.0.1",
+      "purl": "pkg:npm/awilix@14.0.2",
       "manifest_file": "package.json",
       "line": 83,
       "is_direct": true,
@@ -3687,9 +3687,9 @@
     },
     {
       "name": "es-toolkit",
-      "version": "1.53.2",
+      "version": "1.54.0",
       "ecosystem": "npm",
-      "purl": "pkg:npm/es-toolkit@1.53.2",
+      "purl": "pkg:npm/es-toolkit@1.54.0",
       "manifest_file": "package.json",
       "line": 84,
       "is_direct": true,
@@ -3700,9 +3700,9 @@
     },
     {
       "name": "google-auth-library",
-      "version": "11.3.4",
+      "version": "11.4.0",
       "ecosystem": "npm",
-      "purl": "pkg:npm/google-auth-library@11.3.4",
+      "purl": "pkg:npm/google-auth-library@11.4.0",
       "manifest_file": "package.json",
       "line": 85,
       "is_direct": true,
@@ -3713,9 +3713,9 @@
     },
     {
       "name": "hono",
-      "version": "4.13.23",
+      "version": "4.13.27",
       "ecosystem": "npm",
-      "purl": "pkg:npm/hono@4.13.23",
+      "purl": "pkg:npm/hono@4.13.27",
       "manifest_file": "package.json",
       "line": 86,
       "is_direct": true,
@@ -3778,9 +3778,9 @@
     },
     {
       "name": "ky",
-      "version": "2.2.0",
+      "version": "2.3.0",
       "ecosystem": "npm",
-      "purl": "pkg:npm/ky@2.2.0",
+      "purl": "pkg:npm/ky@2.3.0",
       "manifest_file": "package.json",
       "line": 91,
       "is_direct": true,
@@ -3830,9 +3830,9 @@
     },
     {
       "name": "node-html-parser",
-      "version": "9.0.15",
+      "version": "9.0.22",
       "ecosystem": "npm",
-      "purl": "pkg:npm/node-html-parser@9.0.15",
+      "purl": "pkg:npm/node-html-parser@9.0.22",
       "manifest_file": "package.json",
       "line": 95,
       "is_direct": true,
@@ -3881,12 +3881,25 @@
       "vulnerability_ids": []
     },
     {
+      "name": "undici",
+      "version": "8.14.1",
+      "ecosystem": "npm",
+      "purl": "pkg:npm/undici@8.14.1",
+      "manifest_file": "package.json",
+      "line": 99,
+      "is_direct": true,
+      "license": null,
+      "is_outdated": false,
+      "latest_version": null,
+      "vulnerability_ids": []
+    },
+    {
       "name": "uuid",
       "version": "14.0.3",
       "ecosystem": "npm",
       "purl": "pkg:npm/uuid@14.0.3",
       "manifest_file": "package.json",
-      "line": 99,
+      "line": 100,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -3899,7 +3912,7 @@
       "ecosystem": "npm",
       "purl": "pkg:npm/x-forwarded-fetch@0.2.0",
       "manifest_file": "package.json",
-      "line": 100,
+      "line": 101,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -3912,7 +3925,7 @@
       "ecosystem": "npm",
       "purl": "pkg:npm/zod@4.6.7",
       "manifest_file": "package.json",
-      "line": 101,
+      "line": 102,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -3939,7 +3952,7 @@
       "rule_id": "ATRUSS-ARCH-005",
       "type": "COMPLEXITY_THRESHOLD",
       "severity": "MEDIUM",
-      "message": "Repository duplication_pct (90.61) exceeds policy threshold (15.0).",
+      "message": "Repository duplication_pct (90.47) exceeds policy threshold (15.0).",
       "source_component": "src/dispatchers.ts",
       "target_component": "duplication_pct",
       "source_layer": "REPOSITORY",
@@ -4026,21 +4039,21 @@
       "relationship": "DEPLOYS_TO"
     },
     {
-      "source": "2cbe3d06-20e3-4df6-b1e7-a3d5c5f90754",
+      "source": "8d9e711c-cdc7-4105-9310-52fb95203f58",
       "source_type": "code_module",
       "target": "build.yml#build-main-images",
       "target_type": "ci_job",
       "relationship": "BUILT_BY"
     },
     {
-      "source": "2cbe3d06-20e3-4df6-b1e7-a3d5c5f90754",
+      "source": "8d9e711c-cdc7-4105-9310-52fb95203f58",
       "source_type": "code_module",
       "target": "Dockerfile",
       "target_type": "container",
       "relationship": "PACKAGED_BY"
     },
     {
-      "source": "2cbe3d06-20e3-4df6-b1e7-a3d5c5f90754",
+      "source": "8d9e711c-cdc7-4105-9310-52fb95203f58",
       "source_type": "code_module",
       "target": "docker-compose.yml",
       "target_type": "container",

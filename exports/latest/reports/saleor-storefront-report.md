@@ -6,7 +6,7 @@ description: Arc42 and Pipeline report for saleor/storefront
 # Repository Architecture Analysis: saleor/storefront
 
 ## Metadata
-- **SHA**: `61673d282c988ac92ec9a3a2bb55b9588017e41d`
+- **SHA**: `e6d340a5173a0bad79f5105698b6d22a0fa96feb`
 - **Primary Ecosystem**: JavaScript/TypeScript
 
 ## Quality Metrics
@@ -33,7 +33,7 @@ description: Arc42 and Pipeline report for saleor/storefront
 
 ## Context
 - **Repository**: `saleor/storefront`
-- **SHA**: `61673d282c988ac92ec9a3a2bb55b9588017e41d`
+- **SHA**: `e6d340a5173a0bad79f5105698b6d22a0fa96feb`
 - **Ecosystem**: JavaScript/TypeScript
 - **Framework**: Next.js
 
@@ -138,17 +138,17 @@ Showing top 60 representative components out of 313 across 2 module group(s):
 
 ## 6-Dimension Repository Scorecard
 
-- **Overall Grade**: `F` (46.17/100)
-- **Technical Debt Score**: 53.83
-- **Estimated Remediation Effort**: 194.70h
+- **Overall Grade**: `F` (46.16/100)
+- **Technical Debt Score**: 53.84
+- **Estimated Remediation Effort**: 197.70h
 
 | Dimension | Grade | Score | Weight | Details |
 | :--- | :---: | :---: | :---: | :--- |
 | Code Quality | `F` | 26.32 | 0.20 | avg_cc=3.92, max_cc=100, duplication=79.96%, dead_code=27 |
-| Dependency Health | `A` | 97.73 | 0.15 | dependencies=1121, outdated=0, vulnerable=51, has_lockfile=True |
+| Dependency Health | `A` | 97.62 | 0.15 | dependencies=1134, outdated=0, vulnerable=54, has_lockfile=True |
 | Maintainability | `F` | 37.00 | 0.15 | avg_cognitive=3.54, max_cognitive=188, fitness_violations=3, oversized_files=10 |
 | Pipeline Health | `D` | 68.00 | 0.15 | workflows=6, operational_antipatterns=5, parallel_branches=False |
-| Security | `F` | 0.00 | 0.20 | vulnerabilities=126, secrets=3, pipeline_security_findings=2 |
+| Security | `F` | 0.00 | 0.20 | vulnerabilities=129, secrets=3, pipeline_security_findings=2 |
 | Test Coverage | `C` | 70.00 | 0.15 | coverage=unavailable, ci_test_job=True, test_files_detected=True |
 
 ## Architecture Fitness & Workspace Boundaries
@@ -159,7 +159,7 @@ Showing top 60 representative components out of 313 across 2 module group(s):
 
 ## Supply Chain Dependencies, Vulnerabilities & Secrets
 
-- **Dependencies Parsed**: 1121 | **Vulnerabilities**: 126 | **Secrets**: 3
+- **Dependencies Parsed**: 1134 | **Vulnerabilities**: 129 | **Secrets**: 3
 
 ### Known Vulnerabilities (OSV)
 - **[MEDIUM] `GHSA-23c5-xmqv-rm74`** `minimatch` `3.1.2` (fixed: `none`, UNREACHABLE_DORMANT)
@@ -223,10 +223,10 @@ Showing top 60 representative components out of 313 across 2 module group(s):
 - `@graphql-eslint/eslint-plugin` `4.4.0` (npm, `pnpm-lock.yaml`)
 - `@graphql-typed-document-node/core` `3.2.0` (npm, `package.json`)
 - `@graphql-typed-document-node/core` `3.2.0` (npm, `pnpm-lock.yaml`)
-- `@next/env` `16.4.5` (npm, `package.json`)
-- `@next/env` `16.4.5` (npm, `pnpm-lock.yaml`)
-- `@next/playwright` `16.4.5` (npm, `package.json`)
-- `@next/playwright` `16.4.5` (npm, `pnpm-lock.yaml`)
+- `@next/env` `16.5.2` (npm, `package.json`)
+- `@next/env` `16.5.2` (npm, `pnpm-lock.yaml`)
+- `@next/playwright` `16.5.2` (npm, `package.json`)
+- `@next/playwright` `16.5.2` (npm, `pnpm-lock.yaml`)
 - `@parcel/watcher` `2.5.6` (npm, `package.json`)
 - `@parcel/watcher` `2.5.6` (npm, `pnpm-lock.yaml`)
 - `@playwright/test` `1.65.0` (npm, `package.json`)
@@ -239,7 +239,7 @@ Showing top 60 representative components out of 313 across 2 module group(s):
 - `@radix-ui/react-navigation-menu` `1.2.16` (npm, `pnpm-lock.yaml`)
 - `@radix-ui/react-popover` `1.1.15` (npm, `package.json`)
 - `@radix-ui/react-popover` `1.1.15` (npm, `pnpm-lock.yaml`)
-- ... (+1091 more dependencies)
+- ... (+1104 more dependencies)
 
 ## Section 7: Code-to-Cloud Deployment Traceability
 
@@ -251,7 +251,7 @@ flowchart LR
     classDef atlasJob fill:#171c22,stroke:#8d9199,stroke-width:1px,color:#dfe3eb
     classDef atlasTarget fill:#005227,stroke:#8bd99b,stroke-width:1.5px,color:#a7f6b6
     subgraph code_modules["Code Modules"]
-        mod_fea8439b_f05c_49be_93b6_5ee794d1062e["fea8439b-f05c-49be-93b6-5ee794d1062e"]:::atlasCategory
+        mod_cb74329a_b7de_4bf6_bb23_6c9eccbf12bf["cb74329a-b7de-4bf6-bb23-6c9eccbf12bf"]:::atlasCategory
     end
     subgraph build_artifacts["Build Artifacts / Containers"]
         art_Dockerfile["Dockerfile"]:::atlasWorkflow
@@ -265,26 +265,26 @@ flowchart LR
         job_lint_yml_lint["lint.yml#lint"]:::atlasJob
         job_update_types_yml_check_saleor_release["update_types.yml#check_saleor_release"]:::atlasJob
     end
-    mod_fea8439b_f05c_49be_93b6_5ee794d1062e -->|BUILT_BY| job_agent_skills_yml_restore
-    mod_fea8439b_f05c_49be_93b6_5ee794d1062e -->|BUILT_BY| job_build_yml_build
-    mod_fea8439b_f05c_49be_93b6_5ee794d1062e -->|BUILT_BY| job_check_licenses_yaml_default
-    mod_fea8439b_f05c_49be_93b6_5ee794d1062e -->|BUILT_BY| job_e2e_preview_yml_e2e
-    mod_fea8439b_f05c_49be_93b6_5ee794d1062e -->|BUILT_BY| job_lint_yml_lint
-    mod_fea8439b_f05c_49be_93b6_5ee794d1062e -->|DEPLOYED_BY| job_update_types_yml_check_saleor_release
-    mod_fea8439b_f05c_49be_93b6_5ee794d1062e -->|PACKAGED_BY| art_Dockerfile
-    mod_fea8439b_f05c_49be_93b6_5ee794d1062e -->|PACKAGED_BY| art_docker_compose_yml
+    mod_cb74329a_b7de_4bf6_bb23_6c9eccbf12bf -->|BUILT_BY| job_agent_skills_yml_restore
+    mod_cb74329a_b7de_4bf6_bb23_6c9eccbf12bf -->|BUILT_BY| job_build_yml_build
+    mod_cb74329a_b7de_4bf6_bb23_6c9eccbf12bf -->|BUILT_BY| job_check_licenses_yaml_default
+    mod_cb74329a_b7de_4bf6_bb23_6c9eccbf12bf -->|BUILT_BY| job_e2e_preview_yml_e2e
+    mod_cb74329a_b7de_4bf6_bb23_6c9eccbf12bf -->|BUILT_BY| job_lint_yml_lint
+    mod_cb74329a_b7de_4bf6_bb23_6c9eccbf12bf -->|DEPLOYED_BY| job_update_types_yml_check_saleor_release
+    mod_cb74329a_b7de_4bf6_bb23_6c9eccbf12bf -->|PACKAGED_BY| art_Dockerfile
+    mod_cb74329a_b7de_4bf6_bb23_6c9eccbf12bf -->|PACKAGED_BY| art_docker_compose_yml
     art_Dockerfile -->|DEPLOYED_BY| job_update_types_yml_check_saleor_release
     art_docker_compose_yml -->|DEPLOYED_BY| job_update_types_yml_check_saleor_release
 ```
 
-- `fea8439b-f05c-49be-93b6-5ee794d1062e` (code_module) --[BUILT_BY]--> `agent-skills.yml#restore` (ci_job)
-- `fea8439b-f05c-49be-93b6-5ee794d1062e` (code_module) --[BUILT_BY]--> `build.yml#build` (ci_job)
-- `fea8439b-f05c-49be-93b6-5ee794d1062e` (code_module) --[BUILT_BY]--> `check-licenses.yaml#default` (ci_job)
-- `fea8439b-f05c-49be-93b6-5ee794d1062e` (code_module) --[BUILT_BY]--> `e2e-preview.yml#e2e` (ci_job)
-- `fea8439b-f05c-49be-93b6-5ee794d1062e` (code_module) --[BUILT_BY]--> `lint.yml#lint` (ci_job)
-- `fea8439b-f05c-49be-93b6-5ee794d1062e` (code_module) --[DEPLOYED_BY]--> `update_types.yml#check_saleor_release` (ci_job)
-- `fea8439b-f05c-49be-93b6-5ee794d1062e` (code_module) --[PACKAGED_BY]--> `Dockerfile` (container)
-- `fea8439b-f05c-49be-93b6-5ee794d1062e` (code_module) --[PACKAGED_BY]--> `docker-compose.yml` (container)
+- `cb74329a-b7de-4bf6-bb23-6c9eccbf12bf` (code_module) --[BUILT_BY]--> `agent-skills.yml#restore` (ci_job)
+- `cb74329a-b7de-4bf6-bb23-6c9eccbf12bf` (code_module) --[BUILT_BY]--> `build.yml#build` (ci_job)
+- `cb74329a-b7de-4bf6-bb23-6c9eccbf12bf` (code_module) --[BUILT_BY]--> `check-licenses.yaml#default` (ci_job)
+- `cb74329a-b7de-4bf6-bb23-6c9eccbf12bf` (code_module) --[BUILT_BY]--> `e2e-preview.yml#e2e` (ci_job)
+- `cb74329a-b7de-4bf6-bb23-6c9eccbf12bf` (code_module) --[BUILT_BY]--> `lint.yml#lint` (ci_job)
+- `cb74329a-b7de-4bf6-bb23-6c9eccbf12bf` (code_module) --[DEPLOYED_BY]--> `update_types.yml#check_saleor_release` (ci_job)
+- `cb74329a-b7de-4bf6-bb23-6c9eccbf12bf` (code_module) --[PACKAGED_BY]--> `Dockerfile` (container)
+- `cb74329a-b7de-4bf6-bb23-6c9eccbf12bf` (code_module) --[PACKAGED_BY]--> `docker-compose.yml` (container)
 - `Dockerfile` (container) --[DEPLOYED_BY]--> `update_types.yml#check_saleor_release` (ci_job)
 - `docker-compose.yml` (container) --[DEPLOYED_BY]--> `update_types.yml#check_saleor_release` (ci_job)
 

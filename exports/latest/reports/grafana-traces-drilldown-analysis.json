@@ -1,18 +1,18 @@
 {
   "repository": "grafana/traces-drilldown",
-  "sha": "611b0866797c5dacc40dc70fa603841987113a32",
+  "sha": "922cf7baccc8637ab2f2dd449bdedf0e6f9b63ea",
   "ecosystem": "JavaScript/TypeScript",
   "metrics": {
-    "files_analyzed": 226,
-    "loc": 30621,
-    "sloc": 25519,
-    "component_count": 59,
-    "avg_cyclomatic_complexity": 2.96,
+    "files_analyzed": 230,
+    "loc": 31465,
+    "sloc": 26297,
+    "component_count": 60,
+    "avg_cyclomatic_complexity": 2.99,
     "max_cyclomatic_complexity": 62,
     "ast_engine": "tree-sitter",
-    "avg_cognitive_complexity": 2.61,
+    "avg_cognitive_complexity": 2.62,
     "max_cognitive_complexity": 99,
-    "duplication_pct": 76.26,
+    "duplication_pct": 76.34,
     "dead_code_count": 1,
     "dead_code_symbols": [
       {
@@ -54,8 +54,8 @@
       },
       {
         "file": "src/pages/Explore/TraceExploration.tsx",
-        "loc": 716,
-        "cyclomatic": 75,
+        "loc": 731,
+        "cyclomatic": 76,
         "cognitive": 63
       },
       {
@@ -102,7 +102,7 @@
       },
       {
         "file": "src/components/Explore/TracesByService/Tabs/Spans/SpanListScene.tsx",
-        "loc": 281,
+        "loc": 283,
         "cyclomatic": 22,
         "cognitive": 38
       },
@@ -111,6 +111,12 @@
         "loc": 367,
         "cyclomatic": 37,
         "cognitive": 33
+      },
+      {
+        "file": "src/components/Explore/queries/generateMetricsQuery.ts",
+        "loc": 151,
+        "cyclomatic": 31,
+        "cognitive": 32
       },
       {
         "file": "src/utils/links.ts",
@@ -165,12 +171,6 @@
         "loc": 492,
         "cyclomatic": 32,
         "cognitive": 22
-      },
-      {
-        "file": "src/components/Explore/TracesByService/Tabs/Exceptions/accordion/ExceptionAccordion.tsx",
-        "loc": 200,
-        "cyclomatic": 21,
-        "cognitive": 20
       }
     ],
     "import_edges": [
@@ -675,7 +675,7 @@
         "confidence": 0.5
       }
     ],
-    "test_file_count": 62,
+    "test_file_count": 64,
     "framework": "React (Vite)",
     "fitness_passed": false,
     "fitness_violation_count": 4
@@ -1102,7 +1102,7 @@
             {
               "name": "Get vault secrets",
               "id": "vault-secrets",
-              "uses": "grafana/shared-workflows/actions/get-vault-secrets@a53fc80bc30b0a16a262520465db899fa3af08b7",
+              "uses": "grafana/shared-workflows/actions/get-vault-secrets@9db747257befb42b5a69e806d2eb3f722110e0e0",
               "with": {
                 "repo_secrets": "CROWDIN_TOKEN=grafana-frontend-crowdin-token:access_token\n"
               }
@@ -1201,7 +1201,7 @@
             {
               "name": "Get vault secrets",
               "id": "vault-secrets",
-              "uses": "grafana/shared-workflows/actions/get-vault-secrets@a53fc80bc30b0a16a262520465db899fa3af08b7",
+              "uses": "grafana/shared-workflows/actions/get-vault-secrets@9db747257befb42b5a69e806d2eb3f722110e0e0",
               "with": {
                 "repo_secrets": "CROWDIN_TOKEN=grafana-frontend-crowdin-token:access_token\n"
               }
@@ -1294,7 +1294,7 @@
             {
               "name": "Get vault secrets",
               "id": "vault-secrets",
-              "uses": "grafana/shared-workflows/actions/get-vault-secrets@a53fc80bc30b0a16a262520465db899fa3af08b7",
+              "uses": "grafana/shared-workflows/actions/get-vault-secrets@9db747257befb42b5a69e806d2eb3f722110e0e0",
               "with": {
                 "repo_secrets": "CROWDIN_TOKEN=grafana-frontend-crowdin-token:access_token\n"
               }
@@ -1565,6 +1565,68 @@
         },
         "critical_nodes": [
           "check-title"
+        ],
+        "max_blast_radius": 0
+      }
+    },
+    {
+      "id": "refresh-assistant-approvals.yml",
+      "path": ".github/workflows/refresh-assistant-approvals.yml",
+      "name": "Refresh Assistant approvals",
+      "triggers": [
+        "pull_request_review"
+      ],
+      "jobs": {
+        "refresh": {
+          "name": "Refresh Assistant approvals",
+          "permissions": {
+            "actions": "write",
+            "pull-requests": "read"
+          },
+          "uses": "grafana/security-github-actions/.github/workflows/reusable-refresh-bot-pr-approvals.yml@330c2040b84c053a217775042429801717646fd7",
+          "with": {
+            "workflow-paths": "[\".github/workflows/org-required-assistant-approvals.yml\"]"
+          }
+        }
+      },
+      "job_nodes": [
+        {
+          "id": "refresh",
+          "name": "Refresh Assistant approvals",
+          "runner": "unspecified",
+          "steps_count": 0,
+          "needs": [],
+          "environment": null
+        }
+      ],
+      "dag_metrics": {
+        "node_count": 1,
+        "edge_count": 0,
+        "is_valid_dag": true,
+        "max_depth": 0
+      },
+      "findings": [],
+      "anti_patterns": [],
+      "cross_workflow_edges": [
+        {
+          "source_workflow": ".github/workflows/refresh-assistant-approvals.yml",
+          "source_job": "refresh",
+          "target_workflow": "grafana/security-github-actions/.github/workflows/reusable-refresh-bot-pr-approvals.yml",
+          "edge_type": "workflow_call"
+        }
+      ],
+      "blast_radius": {
+        "betweenness_centrality": {
+          "refresh": 0.0
+        },
+        "pagerank": {
+          "refresh": 1.0
+        },
+        "downstream_impact": {
+          "refresh": []
+        },
+        "critical_nodes": [
+          "refresh"
         ],
         "max_blast_radius": 0
       }
@@ -1944,6 +2006,13 @@
       "dependencies": []
     },
     {
+      "name": "AddToNotebookModal",
+      "type": "UI_COMPONENT",
+      "file": "src/components/Explore/actions/AddToNotebookModal.tsx",
+      "ecosystem": "react_ts_js",
+      "dependencies": []
+    },
+    {
       "name": "IncludeExcludeButtons",
       "type": "UI_COMPONENT",
       "file": "src/components/Explore/actions/IncludeExcludeButtons.tsx",
@@ -2227,14 +2296,14 @@
     "overall_score": 48.33,
     "overall_grade": "F",
     "technical_debt_score": 51.67,
-    "remediation_hours": 62.92,
+    "remediation_hours": 62.94,
     "dimensions": {
       "code_quality": {
         "name": "Code Quality",
         "score": 48.0,
         "grade": "F",
         "weight": 0.2,
-        "details": "avg_cc=2.96, max_cc=62, duplication=76.26%, dead_code=1"
+        "details": "avg_cc=2.99, max_cc=62, duplication=76.34%, dead_code=1"
       },
       "security": {
         "name": "Security",
@@ -2248,7 +2317,7 @@
         "score": 25.0,
         "grade": "F",
         "weight": 0.15,
-        "details": "avg_cognitive=2.61, max_cognitive=99, fitness_violations=4, oversized_files=6"
+        "details": "avg_cognitive=2.62, max_cognitive=99, fitness_violations=4, oversized_files=6"
       },
       "test_coverage": {
         "name": "Test Coverage",
@@ -2269,7 +2338,7 @@
         "score": 2.0,
         "grade": "F",
         "weight": 0.15,
-        "details": "workflows=13, operational_antipatterns=10, parallel_branches=False"
+        "details": "workflows=14, operational_antipatterns=10, parallel_branches=False"
       }
     }
   },
@@ -16844,9 +16913,9 @@
     },
     {
       "name": "semver",
-      "version": "7.8.5",
+      "version": "7.8.6",
       "ecosystem": "npm",
-      "purl": "pkg:npm/semver@7.8.5",
+      "purl": "pkg:npm/semver@7.8.6",
       "manifest_file": "pnpm-lock.yaml",
       "line": 4957,
       "is_direct": true,
@@ -19087,7 +19156,7 @@
       "rule_id": "ATRUSS-ARCH-005",
       "type": "COMPLEXITY_THRESHOLD",
       "severity": "MEDIUM",
-      "message": "Repository duplication_pct (76.26) exceeds policy threshold (15.0).",
+      "message": "Repository duplication_pct (76.34) exceeds policy threshold (15.0).",
       "source_component": "src/utils/lezer-traceql-parser.ts",
       "target_component": "duplication_pct",
       "source_layer": "REPOSITORY",
@@ -19146,7 +19215,7 @@
       "relationship": "PACKAGED_BY"
     },
     {
-      "source": "9305b990-3d63-4f8c-8440-d9a687c72c50",
+      "source": "d29a2380-c941-43cf-a8ca-455404529b68",
       "source_type": "code_module",
       "target": ".config/docker-compose-base.yaml",
       "target_type": "container",

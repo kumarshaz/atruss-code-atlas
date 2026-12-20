@@ -772,10 +772,10 @@
     }
   ],
   "scorecard": {
-    "overall_score": 35.86,
+    "overall_score": 35.82,
     "overall_grade": "F",
-    "technical_debt_score": 64.14,
-    "remediation_hours": 186.25,
+    "technical_debt_score": 64.18,
+    "remediation_hours": 188.26,
     "dimensions": {
       "code_quality": {
         "name": "Code Quality",
@@ -789,7 +789,7 @@
         "score": 0.0,
         "grade": "F",
         "weight": 0.2,
-        "details": "vulnerabilities=143, secrets=0, pipeline_security_findings=0"
+        "details": "vulnerabilities=145, secrets=0, pipeline_security_findings=0"
       },
       "maintainability": {
         "name": "Maintainability",
@@ -807,10 +807,10 @@
       },
       "dependency_health": {
         "name": "Dependency Health",
-        "score": 97.44,
+        "score": 97.17,
         "grade": "A",
         "weight": 0.15,
-        "details": "dependencies=566, outdated=0, vulnerable=29, has_lockfile=True"
+        "details": "dependencies=566, outdated=0, vulnerable=32, has_lockfile=True"
       },
       "pipeline_health": {
         "name": "Pipeline Health",
@@ -4309,7 +4309,9 @@
       "license": "ISC",
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "GHSA-rfgr-cjwv-66j6"
+      ]
     },
     {
       "name": "eslint-plugin-jsx-a11y",
@@ -4374,7 +4376,9 @@
       "license": "ISC",
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "GHSA-rfgr-cjwv-66j6"
+      ]
     },
     {
       "name": "eslint-scope",
@@ -9135,6 +9139,32 @@
       "line": 3511
     },
     {
+      "id": "GHSA-rfgr-cjwv-66j6",
+      "package": "semver",
+      "purl": "pkg:npm/semver@6.3.1",
+      "installed_version": "6.3.1",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "package-lock.json",
+      "line": 4222
+    },
+    {
+      "id": "GHSA-rfgr-cjwv-66j6",
+      "package": "semver",
+      "purl": "pkg:npm/semver@6.3.1",
+      "installed_version": "6.3.1",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "package-lock.json",
+      "line": 4326
+    },
+    {
       "id": "GHSA-25h7-pfq9-p65f",
       "package": "flatted",
       "purl": "pkg:npm/flatted@3.3.3",
@@ -10258,14 +10288,14 @@
   ],
   "code_to_cloud_edges": [
     {
-      "source": "e3deebf0-193b-4c0b-b157-fe076f15a65f",
+      "source": "d9deeeb9-82f9-413e-9e6c-c50b510d7828",
       "source_type": "code_module",
       "target": "Dockerfile",
       "target_type": "container",
       "relationship": "PACKAGED_BY"
     },
     {
-      "source": "e3deebf0-193b-4c0b-b157-fe076f15a65f",
+      "source": "d9deeeb9-82f9-413e-9e6c-c50b510d7828",
       "source_type": "code_module",
       "target": "docker-compose.yml",
       "target_type": "container",

@@ -1,6 +1,6 @@
 {
   "repository": "mattermost/mattermost-plugin-starter-template",
-  "sha": "32c0d25f55405d489aeabe4acb13efb0df126174",
+  "sha": "a812869362d1e3198d0fb9eb7f5eba23d8b52e5a",
   "ecosystem": "Go",
   "metrics": {
     "files_analyzed": 30,
@@ -673,7 +673,7 @@
             },
             {
               "name": "Setup node",
-              "uses": "actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1",
+              "uses": "actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce",
               "with": {
                 "node-version-file": ".nvmrc",
                 "cache": "npm",
@@ -815,7 +815,7 @@
             },
             {
               "name": "Initialize CodeQL",
-              "uses": "github/codeql-action/init@0d579ffd059c29b07949a3cce3983f0780820c98",
+              "uses": "github/codeql-action/init@819595899d1cfe1cc8699600736abce75d59edb3",
               "with": {
                 "languages": "${{ matrix.language }}",
                 "build-mode": "${{ matrix.build-mode }}",
@@ -829,7 +829,7 @@
             },
             {
               "name": "Perform CodeQL Analysis",
-              "uses": "github/codeql-action/analyze@0d579ffd059c29b07949a3cce3983f0780820c98",
+              "uses": "github/codeql-action/analyze@819595899d1cfe1cc8699600736abce75d59edb3",
               "with": {
                 "category": "/language:${{ matrix.language }}"
               }
@@ -933,7 +933,7 @@
             },
             {
               "name": "Upload to code-scanning",
-              "uses": "github/codeql-action/upload-sarif@915412ff23e8b7659517e607487dbeae018f2934",
+              "uses": "github/codeql-action/upload-sarif@819595899d1cfe1cc8699600736abce75d59edb3",
               "with": {
                 "sarif_file": "results.sarif"
               }
@@ -1100,10 +1100,10 @@
     }
   ],
   "scorecard": {
-    "overall_score": 67.72,
+    "overall_score": 67.67,
     "overall_grade": "D",
-    "technical_debt_score": 32.28,
-    "remediation_hours": 40.37,
+    "technical_debt_score": 32.33,
+    "remediation_hours": 46.38,
     "dimensions": {
       "code_quality": {
         "name": "Code Quality",
@@ -1117,7 +1117,7 @@
         "score": 0.0,
         "grade": "F",
         "weight": 0.2,
-        "details": "vulnerabilities=21, secrets=0, pipeline_security_findings=0"
+        "details": "vulnerabilities=27, secrets=0, pipeline_security_findings=0"
       },
       "maintainability": {
         "name": "Maintainability",
@@ -1135,10 +1135,10 @@
       },
       "dependency_health": {
         "name": "Dependency Health",
-        "score": 99.11,
+        "score": 98.82,
         "grade": "A",
         "weight": 0.15,
-        "details": "dependencies=1014, outdated=0, vulnerable=18, has_lockfile=True"
+        "details": "dependencies=1014, outdated=0, vulnerable=24, has_lockfile=True"
       },
       "pipeline_health": {
         "name": "Pipeline Health",
@@ -4888,9 +4888,9 @@
     },
     {
       "name": "@mattermost/compass-ui",
-      "version": "0.1.0-alpha.15",
+      "version": "0.1.0-alpha.37",
       "ecosystem": "npm",
-      "purl": "pkg:npm/%40mattermost/compass-ui@0.1.0-alpha.15",
+      "purl": "pkg:npm/%40mattermost/compass-ui@0.1.0-alpha.37",
       "manifest_file": "webapp/package-lock.json",
       "line": 3078,
       "is_direct": true,
@@ -5291,9 +5291,9 @@
     },
     {
       "name": "@testing-library/user-event",
-      "version": "14.6.13",
+      "version": "14.6.15",
       "ecosystem": "npm",
-      "purl": "pkg:npm/%40testing-library/user-event@14.6.13",
+      "purl": "pkg:npm/%40testing-library/user-event@14.6.15",
       "manifest_file": "webapp/package-lock.json",
       "line": 3627,
       "is_direct": true,
@@ -5742,7 +5742,9 @@
       "license": "ISC",
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "GHSA-rfgr-cjwv-66j6"
+      ]
     },
     {
       "name": "@typescript-eslint/utils",
@@ -7202,7 +7204,9 @@
       "license": "ISC",
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "GHSA-rfgr-cjwv-66j6"
+      ]
     },
     {
       "name": "css.escape",
@@ -9653,7 +9657,9 @@
       "license": "ISC",
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "GHSA-rfgr-cjwv-66j6"
+      ]
     },
     {
       "name": "istanbul-lib-report",
@@ -10225,7 +10231,9 @@
       "license": "ISC",
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "GHSA-rfgr-cjwv-66j6"
+      ]
     },
     {
       "name": "jest-util",
@@ -10680,7 +10688,9 @@
       "license": "ISC",
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "GHSA-rfgr-cjwv-66j6"
+      ]
     },
     {
       "name": "math-intrinsics",
@@ -12245,7 +12255,9 @@
       "license": "ISC",
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "GHSA-rfgr-cjwv-66j6"
+      ]
     },
     {
       "name": "serialize-error",
@@ -13963,9 +13975,9 @@
     },
     {
       "name": "@testing-library/user-event",
-      "version": "14.6.13",
+      "version": "14.6.15",
       "ecosystem": "npm",
-      "purl": "pkg:npm/%40testing-library/user-event@14.6.13",
+      "purl": "pkg:npm/%40testing-library/user-event@14.6.15",
       "manifest_file": "webapp/package.json",
       "line": 26,
       "is_direct": true,
@@ -14314,9 +14326,9 @@
     },
     {
       "name": "@mattermost/compass-ui",
-      "version": "0.1.0-alpha.15",
+      "version": "0.1.0-alpha.37",
       "ecosystem": "npm",
-      "purl": "pkg:npm/%40mattermost/compass-ui@0.1.0-alpha.15",
+      "purl": "pkg:npm/%40mattermost/compass-ui@0.1.0-alpha.37",
       "manifest_file": "webapp/package.json",
       "line": 55,
       "is_direct": true,
@@ -14406,6 +14418,19 @@
       "line": 98
     },
     {
+      "id": "GHSA-rfgr-cjwv-66j6",
+      "package": "semver",
+      "purl": "pkg:npm/semver@7.8.5",
+      "installed_version": "7.8.5",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "webapp/package-lock.json",
+      "line": 4053
+    },
+    {
       "id": "GHSA-ghv9-86vm-4v8m",
       "package": "cross-spawn",
       "purl": "pkg:npm/cross-spawn@7.0.6",
@@ -14443,6 +14468,19 @@
       "reachability": "UNREACHABLE_DORMANT",
       "manifest_file": "webapp/package-lock.json",
       "line": 5548
+    },
+    {
+      "id": "GHSA-rfgr-cjwv-66j6",
+      "package": "semver",
+      "purl": "pkg:npm/semver@7.8.5",
+      "installed_version": "7.8.5",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "webapp/package-lock.json",
+      "line": 5599
     },
     {
       "id": "GHSA-3g3m-2fjr-6pw4",
@@ -14510,6 +14548,45 @@
       "line": 7241
     },
     {
+      "id": "GHSA-rfgr-cjwv-66j6",
+      "package": "semver",
+      "purl": "pkg:npm/semver@7.8.5",
+      "installed_version": "7.8.5",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "webapp/package-lock.json",
+      "line": 8212
+    },
+    {
+      "id": "GHSA-rfgr-cjwv-66j6",
+      "package": "semver",
+      "purl": "pkg:npm/semver@7.8.5",
+      "installed_version": "7.8.5",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "webapp/package-lock.json",
+      "line": 9035
+    },
+    {
+      "id": "GHSA-rfgr-cjwv-66j6",
+      "package": "semver",
+      "purl": "pkg:npm/semver@7.8.5",
+      "installed_version": "7.8.5",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "webapp/package-lock.json",
+      "line": 9479
+    },
+    {
       "id": "GHSA-c859-jr93-m5j4",
       "package": "minimatch",
       "purl": "pkg:npm/minimatch@9.0.9",
@@ -14547,6 +14624,19 @@
       "reachability": "UNREACHABLE_DORMANT",
       "manifest_file": "webapp/package-lock.json",
       "line": 10928
+    },
+    {
+      "id": "GHSA-rfgr-cjwv-66j6",
+      "package": "semver",
+      "purl": "pkg:npm/semver@6.3.1",
+      "installed_version": "6.3.1",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "webapp/package-lock.json",
+      "line": 11146
     },
     {
       "id": "GHSA-3g3m-2fjr-6pw4",

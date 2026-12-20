@@ -174,7 +174,7 @@ flowchart LR
     classDef atlasTarget fill:#005227,stroke:#8bd99b,stroke-width:1.5px,color:#a7f6b6
     subgraph code_modules["Code Modules"]
         mod__config[".config"]:::atlasCategory
-        mod_a9caea96_8795_4c8f_806d_6f2e03798798["a9caea96-8795-4c8f-806d-6f2e03798798"]:::atlasCategory
+        mod_576610fd_0d5e_4e1e_950c_4ec152487c26["576610fd-0d5e-4e1e-950c-4ec152487c26"]:::atlasCategory
     end
     subgraph build_artifacts["Build Artifacts / Containers"]
         art__config_Dockerfile[".config/Dockerfile"]:::atlasWorkflow
@@ -184,15 +184,15 @@ flowchart LR
     mod__config -->|PACKAGED_BY| art__config_Dockerfile
     mod__config -->|PACKAGED_BY| art__config_docker_compose_base_yaml
     mod__config -->|PACKAGED_BY| art_docker_compose_yaml
-    mod_a9caea96_8795_4c8f_806d_6f2e03798798 -->|PACKAGED_BY| art__config_docker_compose_base_yaml
-    mod_a9caea96_8795_4c8f_806d_6f2e03798798 -->|PACKAGED_BY| art_docker_compose_yaml
+    mod_576610fd_0d5e_4e1e_950c_4ec152487c26 -->|PACKAGED_BY| art__config_docker_compose_base_yaml
+    mod_576610fd_0d5e_4e1e_950c_4ec152487c26 -->|PACKAGED_BY| art_docker_compose_yaml
 ```
 
 - `.config` (code_module) --[PACKAGED_BY]--> `.config/Dockerfile` (container)
 - `.config` (code_module) --[PACKAGED_BY]--> `.config/docker-compose-base.yaml` (container)
 - `.config` (code_module) --[PACKAGED_BY]--> `docker-compose.yaml` (container)
-- `a9caea96-8795-4c8f-806d-6f2e03798798` (code_module) --[PACKAGED_BY]--> `.config/docker-compose-base.yaml` (container)
-- `a9caea96-8795-4c8f-806d-6f2e03798798` (code_module) --[PACKAGED_BY]--> `docker-compose.yaml` (container)
+- `576610fd-0d5e-4e1e-950c-4ec152487c26` (code_module) --[PACKAGED_BY]--> `.config/docker-compose-base.yaml` (container)
+- `576610fd-0d5e-4e1e-950c-4ec152487c26` (code_module) --[PACKAGED_BY]--> `docker-compose.yaml` (container)
 
 
 ## CI/CD Pipeline Topology

@@ -82,17 +82,17 @@ graph TD;
 
 ## 6-Dimension Repository Scorecard
 
-- **Overall Grade**: `F` (57.31/100)
-- **Technical Debt Score**: 42.69
-- **Estimated Remediation Effort**: 70.77h
+- **Overall Grade**: `F` (57.25/100)
+- **Technical Debt Score**: 42.75
+- **Estimated Remediation Effort**: 81.79h
 
 | Dimension | Grade | Score | Weight | Details |
 | :--- | :---: | :---: | :---: | :--- |
 | Code Quality | `F` | 45.64 | 0.20 | avg_cc=3.59, max_cc=62, duplication=64.26%, dead_code=1 |
-| Dependency Health | `A` | 99.24 | 0.15 | dependencies=1313, outdated=0, vulnerable=20, has_lockfile=True |
+| Dependency Health | `A` | 98.82 | 0.15 | dependencies=1313, outdated=0, vulnerable=31, has_lockfile=True |
 | Maintainability | `F` | 52.00 | 0.15 | avg_cognitive=3.24, max_cognitive=98, fitness_violations=3, oversized_files=1 |
 | Pipeline Health | `A` | 100.00 | 0.15 | workflows=3, operational_antipatterns=0, parallel_branches=True |
-| Security | `F` | 0.00 | 0.20 | vulnerabilities=41, secrets=0, pipeline_security_findings=0 |
+| Security | `F` | 0.00 | 0.20 | vulnerabilities=52, secrets=0, pipeline_security_findings=0 |
 | Test Coverage | `C` | 70.00 | 0.15 | coverage=unavailable, ci_test_job=True, test_files_detected=True |
 
 ## Architecture Fitness & Workspace Boundaries
@@ -103,7 +103,7 @@ graph TD;
 
 ## Supply Chain Dependencies, Vulnerabilities & Secrets
 
-- **Dependencies Parsed**: 1313 | **Vulnerabilities**: 41 | **Secrets**: 0
+- **Dependencies Parsed**: 1313 | **Vulnerabilities**: 52 | **Secrets**: 0
 
 ### Known Vulnerabilities (OSV)
 - **[MEDIUM] `GHSA-37g9-w4hg-h9qr`** `ws` `8.22.1` (fixed: `none`, UNREACHABLE_DORMANT)
@@ -124,6 +124,17 @@ graph TD;
 - **[MEDIUM] `GHSA-m6qr-m48x-3xhh`** `cross-spawn` `7.0.6` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-m6qr-m48x-3xhh`** `cross-spawn` `7.0.6` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-r4jh-29pc-gfqr`** `basic-ftp` `5.3.1` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-rfgr-cjwv-66j6`** `semver` `7.8.5` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-rfgr-cjwv-66j6`** `semver` `7.8.5` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-rfgr-cjwv-66j6`** `semver` `7.8.5` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-rfgr-cjwv-66j6`** `semver` `7.8.5` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-rfgr-cjwv-66j6`** `semver` `7.8.5` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-rfgr-cjwv-66j6`** `semver` `5.7.2` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-rfgr-cjwv-66j6`** `semver` `7.8.5` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-rfgr-cjwv-66j6`** `semver` `7.8.5` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-rfgr-cjwv-66j6`** `semver` `5.7.2` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-rfgr-cjwv-66j6`** `semver` `7.8.5` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-rfgr-cjwv-66j6`** `semver` `6.3.1` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-w3gc-668g-rf8f`** `cross-spawn` `7.0.6` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-w3gc-668g-rf8f`** `cross-spawn` `7.0.6` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-w3rx-r6r6-pgpr`** `image-size` `1.2.1` (fixed: `none`, UNREACHABLE_DORMANT)
@@ -135,17 +146,6 @@ graph TD;
 - **[MEDIUM] `GO-2026-6355`** `golang.org/x/crypto` `0.55.0` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GO-2026-6603`** `golang.org/x/net` `0.58.0` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GO-2026-6610`** `golang.org/x/net` `0.58.0` (fixed: `none`, UNREACHABLE_DORMANT)
-- **[MEDIUM] `GO-2026-6611`** `golang.org/x/net` `0.58.0` (fixed: `none`, UNREACHABLE_DORMANT)
-- **[MEDIUM] `GO-2026-6612`** `golang.org/x/net` `0.58.0` (fixed: `none`, UNREACHABLE_DORMANT)
-- **[MEDIUM] `GO-2026-6617`** `golang.org/x/net` `0.58.0` (fixed: `none`, UNREACHABLE_DORMANT)
-- **[MEDIUM] `GO-2026-6814`** `github.com/beevik/etree` `1.6.0` (fixed: `none`, UNREACHABLE_DORMANT)
-- **[MEDIUM] `GO-2026-6815`** `github.com/beevik/etree` `1.6.0` (fixed: `none`, UNREACHABLE_DORMANT)
-- **[MEDIUM] `GO-2026-6816`** `github.com/beevik/etree` `1.6.0` (fixed: `none`, UNREACHABLE_DORMANT)
-- **[MEDIUM] `GO-2026-6817`** `github.com/beevik/etree` `1.6.0` (fixed: `none`, UNREACHABLE_DORMANT)
-- **[MEDIUM] `GO-2026-6821`** `github.com/russellhaering/goxmldsig` `1.6.0` (fixed: `none`, UNREACHABLE_DORMANT)
-- **[MEDIUM] `GO-2026-6860`** `golang.org/x/net` `0.58.0` (fixed: `none`, UNREACHABLE_DORMANT)
-- **[MEDIUM] `GO-2026-6866`** `golang.org/x/net` `0.58.0` (fixed: `none`, UNREACHABLE_DORMANT)
-- **[MEDIUM] `GO-2026-7051`** `golang.org/x/net` `0.58.0` (fixed: `none`, UNREACHABLE_DORMANT)
 
 ### Inventory Sample
 - `github.com/mattermost/mattermost-plugin-mscalendar` `1.7.0` (golang, `go.mod`)
@@ -191,7 +191,7 @@ flowchart LR
     classDef atlasTarget fill:#005227,stroke:#8bd99b,stroke-width:1.5px,color:#a7f6b6
     subgraph code_modules["Code Modules"]
         mod__cursor[".cursor"]:::atlasCategory
-        mod_2ed60f69_f4c5_4c58_90f8_d6e3fa8ef1f3["2ed60f69-f4c5-4c58-90f8-d6e3fa8ef1f3"]:::atlasCategory
+        mod_5840efc7_99fc_4dbb_b9f3_5d7fa550d5c9["5840efc7-99fc-4dbb-b9f3-5d7fa550d5c9"]:::atlasCategory
         mod_e2e_playwright["e2e/playwright"]:::atlasCategory
         mod_e2e_playwright_fake_google["e2e/playwright/fake-google"]:::atlasCategory
     end
@@ -206,8 +206,8 @@ flowchart LR
         job_e2e_yml_visual["e2e.yml#visual"]:::atlasJob
     end
     mod__cursor -->|PACKAGED_BY| art__cursor_Dockerfile
-    mod_2ed60f69_f4c5_4c58_90f8_d6e3fa8ef1f3 -->|BUILT_BY| job_e2e_yml_fake_google
-    mod_2ed60f69_f4c5_4c58_90f8_d6e3fa8ef1f3 -->|BUILT_BY| job_e2e_yml_visual
+    mod_5840efc7_99fc_4dbb_b9f3_5d7fa550d5c9 -->|BUILT_BY| job_e2e_yml_fake_google
+    mod_5840efc7_99fc_4dbb_b9f3_5d7fa550d5c9 -->|BUILT_BY| job_e2e_yml_visual
     mod_e2e_playwright -->|BUILT_BY| job_e2e_contract_drift_yml_check
     mod_e2e_playwright -->|BUILT_BY| job_e2e_yml_fake_google
     mod_e2e_playwright -->|BUILT_BY| job_e2e_yml_visual
@@ -222,8 +222,8 @@ flowchart LR
 ```
 
 - `.cursor` (code_module) --[PACKAGED_BY]--> `.cursor/Dockerfile` (container)
-- `2ed60f69-f4c5-4c58-90f8-d6e3fa8ef1f3` (code_module) --[BUILT_BY]--> `e2e.yml#fake-google` (ci_job)
-- `2ed60f69-f4c5-4c58-90f8-d6e3fa8ef1f3` (code_module) --[BUILT_BY]--> `e2e.yml#visual` (ci_job)
+- `5840efc7-99fc-4dbb-b9f3-5d7fa550d5c9` (code_module) --[BUILT_BY]--> `e2e.yml#fake-google` (ci_job)
+- `5840efc7-99fc-4dbb-b9f3-5d7fa550d5c9` (code_module) --[BUILT_BY]--> `e2e.yml#visual` (ci_job)
 - `e2e/playwright` (code_module) --[BUILT_BY]--> `e2e-contract-drift.yml#check` (ci_job)
 - `e2e/playwright` (code_module) --[BUILT_BY]--> `e2e.yml#fake-google` (ci_job)
 - `e2e/playwright` (code_module) --[BUILT_BY]--> `e2e.yml#visual` (ci_job)

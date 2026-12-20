@@ -6,7 +6,7 @@ description: Arc42 and Pipeline report for plausible/website
 # Repository Architecture Analysis: plausible/website
 
 ## Metadata
-- **SHA**: `2f8c7744c677c4c462efe6fa00b97234641b62f8`
+- **SHA**: `64714c1d9ffe3666f97dca3502dafedc3365d4b7`
 - **Primary Ecosystem**: Ruby
 
 ## Quality Metrics
@@ -32,7 +32,7 @@ description: Arc42 and Pipeline report for plausible/website
 
 ## Context
 - **Repository**: `plausible/website`
-- **SHA**: `2f8c7744c677c4c462efe6fa00b97234641b62f8`
+- **SHA**: `64714c1d9ffe3666f97dca3502dafedc3365d4b7`
 - **Ecosystem**: Ruby
 - **Framework**: Ruby
 
@@ -158,7 +158,7 @@ flowchart LR
     classDef atlasJob fill:#171c22,stroke:#8d9199,stroke-width:1px,color:#dfe3eb
     classDef atlasTarget fill:#005227,stroke:#8bd99b,stroke-width:1.5px,color:#a7f6b6
     subgraph code_modules["Code Modules"]
-        mod_b4b0053b_aa25_4825_869d_c0535b8ae944["b4b0053b-aa25-4825-869d-c0535b8ae944"]:::atlasCategory
+        mod_8c8d1ef0_76b4_482b_abc1_1531dd2d6c9a["8c8d1ef0-76b4-482b-abc1-1531dd2d6c9a"]:::atlasCategory
     end
     subgraph build_artifacts["Build Artifacts / Containers"]
         art_Dockerfile["Dockerfile"]:::atlasWorkflow
@@ -174,11 +174,11 @@ flowchart LR
     end
     job_jekyll_yml_deploy -->|DEPLOYS_TO| env_production
     job_jekyll_yml_upload -->|DEPLOYS_TO| env_production
-    mod_b4b0053b_aa25_4825_869d_c0535b8ae944 -->|BUILT_BY| job_jekyll_yml_build
-    mod_b4b0053b_aa25_4825_869d_c0535b8ae944 -->|DEPLOYED_BY| job_jekyll_yml_deploy
-    mod_b4b0053b_aa25_4825_869d_c0535b8ae944 -->|DEPLOYED_BY| job_jekyll_yml_upload
-    mod_b4b0053b_aa25_4825_869d_c0535b8ae944 -->|PACKAGED_BY| art_Dockerfile
-    mod_b4b0053b_aa25_4825_869d_c0535b8ae944 -->|PACKAGED_BY| art_docker_compose_yml
+    mod_8c8d1ef0_76b4_482b_abc1_1531dd2d6c9a -->|BUILT_BY| job_jekyll_yml_build
+    mod_8c8d1ef0_76b4_482b_abc1_1531dd2d6c9a -->|DEPLOYED_BY| job_jekyll_yml_deploy
+    mod_8c8d1ef0_76b4_482b_abc1_1531dd2d6c9a -->|DEPLOYED_BY| job_jekyll_yml_upload
+    mod_8c8d1ef0_76b4_482b_abc1_1531dd2d6c9a -->|PACKAGED_BY| art_Dockerfile
+    mod_8c8d1ef0_76b4_482b_abc1_1531dd2d6c9a -->|PACKAGED_BY| art_docker_compose_yml
     art_Dockerfile -->|DEPLOYED_BY| job_jekyll_yml_deploy
     art_Dockerfile -->|DEPLOYED_BY| job_jekyll_yml_upload
     art_docker_compose_yml -->|DEPLOYED_BY| job_jekyll_yml_deploy
@@ -187,11 +187,11 @@ flowchart LR
 
 - `jekyll.yml#deploy` (ci_job) --[DEPLOYS_TO]--> `production` (environment)
 - `jekyll.yml#upload` (ci_job) --[DEPLOYS_TO]--> `production` (environment)
-- `b4b0053b-aa25-4825-869d-c0535b8ae944` (code_module) --[BUILT_BY]--> `jekyll.yml#build` (ci_job)
-- `b4b0053b-aa25-4825-869d-c0535b8ae944` (code_module) --[DEPLOYED_BY]--> `jekyll.yml#deploy` (ci_job)
-- `b4b0053b-aa25-4825-869d-c0535b8ae944` (code_module) --[DEPLOYED_BY]--> `jekyll.yml#upload` (ci_job)
-- `b4b0053b-aa25-4825-869d-c0535b8ae944` (code_module) --[PACKAGED_BY]--> `Dockerfile` (container)
-- `b4b0053b-aa25-4825-869d-c0535b8ae944` (code_module) --[PACKAGED_BY]--> `docker-compose.yml` (container)
+- `8c8d1ef0-76b4-482b-abc1-1531dd2d6c9a` (code_module) --[BUILT_BY]--> `jekyll.yml#build` (ci_job)
+- `8c8d1ef0-76b4-482b-abc1-1531dd2d6c9a` (code_module) --[DEPLOYED_BY]--> `jekyll.yml#deploy` (ci_job)
+- `8c8d1ef0-76b4-482b-abc1-1531dd2d6c9a` (code_module) --[DEPLOYED_BY]--> `jekyll.yml#upload` (ci_job)
+- `8c8d1ef0-76b4-482b-abc1-1531dd2d6c9a` (code_module) --[PACKAGED_BY]--> `Dockerfile` (container)
+- `8c8d1ef0-76b4-482b-abc1-1531dd2d6c9a` (code_module) --[PACKAGED_BY]--> `docker-compose.yml` (container)
 - `Dockerfile` (container) --[DEPLOYED_BY]--> `jekyll.yml#deploy` (ci_job)
 - `Dockerfile` (container) --[DEPLOYED_BY]--> `jekyll.yml#upload` (ci_job)
 - `docker-compose.yml` (container) --[DEPLOYED_BY]--> `jekyll.yml#deploy` (ci_job)

@@ -1,8 +1,8 @@
 {
   "org": "mattermost",
   "repository": "mattermost-plugin-jira",
-  "sha": "602bb49cdef97eb51381cd345d2556c472e11d85",
-  "analyzed_at": "2026-12-13T22:37:46Z",
+  "sha": "f828b4a1c480c4a8d2707ac37896d56d44f878cd",
+  "analyzed_at": "2026-12-20T13:14:07Z",
   "workflows": [
     {
       "id": "ci.yml",
@@ -125,13 +125,56 @@
       ]
     },
     {
+      "id": "e2e-upgrade.yml",
+      "path": ".github/workflows/e2e-upgrade.yml",
+      "name": "e2e-upgrade",
+      "triggers": [
+        "pull_request",
+        "schedule",
+        "workflow_dispatch"
+      ],
+      "jobs": [
+        {
+          "id": "upgrade",
+          "name": "Upgrade from ${{ matrix.from }}",
+          "runner": "ubuntu-latest",
+          "steps_count": 6,
+          "needs": []
+        }
+      ],
+      "dag_metrics": {
+        "node_count": 1,
+        "edge_count": 0,
+        "is_valid_dag": true,
+        "max_depth": 0
+      },
+      "cross_workflow_edges": [],
+      "blast_radius": {
+        "betweenness_centrality": {
+          "upgrade": 0.0
+        },
+        "pagerank": {
+          "upgrade": 1.0
+        },
+        "downstream_impact": {
+          "upgrade": []
+        },
+        "critical_nodes": [
+          "upgrade"
+        ],
+        "max_blast_radius": 0
+      },
+      "anti_patterns": []
+    },
+    {
       "id": "e2e.yml",
       "path": ".github/workflows/e2e.yml",
       "name": "e2e",
       "triggers": [
         "schedule",
         "push",
-        "pull_request"
+        "pull_request",
+        "workflow_dispatch"
       ],
       "jobs": [
         {

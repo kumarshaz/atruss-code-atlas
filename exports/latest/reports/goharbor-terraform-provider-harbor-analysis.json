@@ -1,12 +1,12 @@
 {
   "repository": "goharbor/terraform-provider-harbor",
-  "sha": "68455b209ec955b7abae5445625fff7b74d788ca",
+  "sha": "6134bb8e2e95b515d9a69e86ee1ae02ed4ae3d5b",
   "ecosystem": "Go",
   "metrics": {
-    "files_analyzed": 103,
-    "loc": 11565,
-    "sloc": 9959,
-    "component_count": 103,
+    "files_analyzed": 119,
+    "loc": 13859,
+    "sloc": 11960,
+    "component_count": 119,
     "avg_cyclomatic_complexity": 0.0,
     "max_cyclomatic_complexity": 0,
     "ast_engine": "fallback",
@@ -17,7 +17,7 @@
     "dead_code_symbols": [],
     "file_complexities": [],
     "import_edges": [],
-    "test_file_count": 34,
+    "test_file_count": 44,
     "framework": "Go Service",
     "fitness_passed": true,
     "fitness_violation_count": 0
@@ -43,7 +43,7 @@
             },
             {
               "name": "Set up Go",
-              "uses": "actions/setup-go@b7ad1dad31e06c5925ef5d2fc7ad053ef454303e",
+              "uses": "actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5",
               "with": {
                 "go-version-file": "go.mod",
                 "cache": true
@@ -51,7 +51,7 @@
             },
             {
               "name": "Initialize CodeQL",
-              "uses": "github/codeql-action/init@v4.39.1",
+              "uses": "github/codeql-action/init@v4.39.5",
               "with": {
                 "languages": "go"
               }
@@ -62,7 +62,7 @@
             },
             {
               "name": "Perform CodeQL Analysis",
-              "uses": "github/codeql-action/analyze@v4.39.1",
+              "uses": "github/codeql-action/analyze@v4.39.5",
               "with": {
                 "category": "/language:go"
               }
@@ -87,8 +87,8 @@
         "max_depth": 0
       },
       "findings": [
-        "[HIGH] UNPINNED_ACTION: Job 'analyze' step 3 uses unpinned action 'github/codeql-action/init@v4.39.1'. Pin to a 40-character commit SHA.",
-        "[HIGH] UNPINNED_ACTION: Job 'analyze' step 5 uses unpinned action 'github/codeql-action/analyze@v4.39.1'. Pin to a 40-character commit SHA.",
+        "[HIGH] UNPINNED_ACTION: Job 'analyze' step 3 uses unpinned action 'github/codeql-action/init@v4.39.5'. Pin to a 40-character commit SHA.",
+        "[HIGH] UNPINNED_ACTION: Job 'analyze' step 5 uses unpinned action 'github/codeql-action/analyze@v4.39.5'. Pin to a 40-character commit SHA.",
         "[LOW] NO_TIMEOUT: Job 'analyze' omits 'timeout-minutes', risking 360-minute hung runners."
       ],
       "anti_patterns": [
@@ -96,7 +96,7 @@
           "rule_id": "ATRUSS-PIPE-008",
           "type": "UNPINNED_ACTION",
           "severity": "HIGH",
-          "message": "Job 'analyze' step 3 uses unpinned action 'github/codeql-action/init@v4.39.1'. Pin to a 40-character commit SHA.",
+          "message": "Job 'analyze' step 3 uses unpinned action 'github/codeql-action/init@v4.39.5'. Pin to a 40-character commit SHA.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/codeql.yml",
           "start_line": 32,
@@ -107,7 +107,7 @@
           "rule_id": "ATRUSS-PIPE-008",
           "type": "UNPINNED_ACTION",
           "severity": "HIGH",
-          "message": "Job 'analyze' step 5 uses unpinned action 'github/codeql-action/analyze@v4.39.1'. Pin to a 40-character commit SHA.",
+          "message": "Job 'analyze' step 5 uses unpinned action 'github/codeql-action/analyze@v4.39.5'. Pin to a 40-character commit SHA.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/codeql.yml",
           "start_line": 40,
@@ -167,7 +167,7 @@
             },
             {
               "name": "Set up Go",
-              "uses": "actions/setup-go@b7ad1dad31e06c5925ef5d2fc7ad053ef454303e",
+              "uses": "actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5",
               "with": {
                 "go-version-file": "go.mod",
                 "cache": true
@@ -286,7 +286,7 @@
             },
             {
               "name": "Run analysis",
-              "uses": "ossf/scorecard-action@fa7117db83c52d787ae5a89f350999701505d78e",
+              "uses": "ossf/scorecard-action@23f22cd43608bae7a1f1fa2603d7314dee9538a5",
               "with": {
                 "results_file": "results.sarif",
                 "results_format": "sarif",
@@ -304,7 +304,7 @@
             },
             {
               "name": "Upload to code-scanning",
-              "uses": "github/codeql-action/upload-sarif@v4.39.1",
+              "uses": "github/codeql-action/upload-sarif@v4.39.5",
               "with": {
                 "sarif_file": "results.sarif"
               }
@@ -329,7 +329,7 @@
         "max_depth": 0
       },
       "findings": [
-        "[HIGH] UNPINNED_ACTION: Job 'analysis' step 4 uses unpinned action 'github/codeql-action/upload-sarif@v4.39.1'. Pin to a 40-character commit SHA.",
+        "[HIGH] UNPINNED_ACTION: Job 'analysis' step 4 uses unpinned action 'github/codeql-action/upload-sarif@v4.39.5'. Pin to a 40-character commit SHA.",
         "[LOW] NO_TIMEOUT: Job 'analysis' omits 'timeout-minutes', risking 360-minute hung runners."
       ],
       "anti_patterns": [
@@ -337,7 +337,7 @@
           "rule_id": "ATRUSS-PIPE-008",
           "type": "UNPINNED_ACTION",
           "severity": "HIGH",
-          "message": "Job 'analysis' step 4 uses unpinned action 'github/codeql-action/upload-sarif@v4.39.1'. Pin to a 40-character commit SHA.",
+          "message": "Job 'analysis' step 4 uses unpinned action 'github/codeql-action/upload-sarif@v4.39.5'. Pin to a 40-character commit SHA.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/scorecard.yml",
           "start_line": 76,
@@ -393,7 +393,7 @@
             },
             {
               "name": "Set up Go",
-              "uses": "actions/setup-go@b7ad1dad31e06c5925ef5d2fc7ad053ef454303e",
+              "uses": "actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5",
               "with": {
                 "go-version-file": "go.mod",
                 "cache": true
@@ -417,7 +417,7 @@
               "uses": "actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1"
             },
             {
-              "uses": "actions/setup-go@b7ad1dad31e06c5925ef5d2fc7ad053ef454303e",
+              "uses": "actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5",
               "with": {
                 "go-version-file": "go.mod",
                 "cache": true
@@ -448,14 +448,14 @@
             "fail-fast": false,
             "matrix": {
               "terraform": [
-                "1.14.*",
-                "1.13.*",
-                "1.12.*"
+                "1.17.*",
+                "1.16.*",
+                "1.15.*"
               ],
               "harbor": [
+                "1.20.*",
                 "1.19.*",
-                "1.18.*",
-                "1.17.*"
+                "1.18.*"
               ]
             }
           },
@@ -466,24 +466,20 @@
             },
             {
               "name": "Create kind cluster",
-              "uses": "helm/kind-action@1544676c07bb3570fcb70166beaa07c4528fd4aa",
+              "uses": "helm/kind-action@ea822c7bf1874f08e5a491df991c228edffc3376",
               "with": {
-                "version": "v0.27.0",
-                "node_image": "kindest/node:v1.32.2",
-                "cluster_name": "kind-cluster-v1.32.2",
+                "version": "v0.33.0",
+                "node_image": "kindest/node:v1.37.0@sha256:a1ed56cfb0e7b93589bdf97c8cd566405a265939e3620fc4f5de89adff580ae5",
+                "cluster_name": "harbor-ci",
                 "config": "kind-cluster.yaml"
               }
-            },
-            {
-              "name": "Install Nginx ingress controller",
-              "run": "kubectl apply -f https://raw.githubusercontent.com/kubernetes/ingress-nginx/controller-v1.10.0/deploy/static/provider/kind/deploy.yaml\nkubectl wait --namespace ingress-nginx --for=condition=ready pod --selector=app.kubernetes.io/component=controller --timeout=120s\n"
             },
             {
               "name": "Install OpenLDAP test container",
               "run": "docker run -d --name openldap -p 389:389 -p 636:636 ghcr.io/abcdesktopio/docker-test-openldap:4.3\nwhile [[ \"$(docker ps --filter name=openldap --format '{{.Status}}')\" != \"Up\"* ]]; do\n  sleep 1\ndone\n# Connect OpenLDAP to the kind network so Harbor pods can reach it\ndocker network connect kind openldap\n# Get the OpenLDAP IP on the kind network\nOPENLDAP_IP=$(docker inspect -f '{{.NetworkSettings.Networks.kind.IPAddress}}' openldap)\necho \"OPENLDAP_IP=${OPENLDAP_IP}\" >> $GITHUB_ENV\necho \"HARBOR_LDAP_URL=ldap://${OPENLDAP_IP}:389\" >> $GITHUB_ENV\necho \"OpenLDAP IP on kind network: ${OPENLDAP_IP}\"\n"
             },
             {
-              "uses": "azure/setup-helm@9bc31f4ebc9c6b171d7bfbaa5d006ae7abdb4310",
+              "uses": "azure/setup-helm@2f5e7bc67f1f9972ab16657bb795f36d8f04de0e",
               "with": {
                 "version": "latest"
               },
@@ -491,7 +487,7 @@
             },
             {
               "name": "Install Harbor Helm chart",
-              "run": "helm repo add harbor https://helm.goharbor.io\nhelm install my-release \\\n  --set harborAdminPassword=\"$HARBOR_PASSWORD\" \\\n  --set expose.tls.enabled=\"false\" \\\n  --set expose.ingress.hosts.core=\"harbor.local\" \\\n  --set expose.ingress.hosts.notary=\"harbor.local\" \\\n  harbor/harbor --version ${{ matrix.harbor }}\n\n# get harbor app version\nhelm pull harbor/harbor --version ${{ matrix.harbor }} --untar --untardir helm\nHARBOR_APP_VERSION=$(cat helm/harbor/Chart.yaml | grep appVersion: | awk '{print $2}')\necho \"HARBOR_APP_VERSION=${HARBOR_APP_VERSION}\" >> $GITHUB_ENV\n"
+              "run": "helm repo add harbor https://helm.goharbor.io\nhelm install my-release \\\n  --set harborAdminPassword=\"$HARBOR_PASSWORD\" \\\n  --set expose.type=nodePort \\\n  --set expose.tls.enabled=\"false\" \\\n  --set expose.nodePort.ports.http.nodePort=30002 \\\n  --set externalURL=\"$HARBOR_URL\" \\\n  harbor/harbor --version ${{ matrix.harbor }}\n\n# get harbor app version\nhelm pull harbor/harbor --version ${{ matrix.harbor }} --untar --untardir helm\nHARBOR_APP_VERSION=$(cat helm/harbor/Chart.yaml | grep appVersion: | awk '{print $2}')\necho \"HARBOR_APP_VERSION=${HARBOR_APP_VERSION}\" >> $GITHUB_ENV\n"
             },
             {
               "name": "Set /etc/hosts",
@@ -503,7 +499,7 @@
             },
             {
               "name": "Set up Go",
-              "uses": "actions/setup-go@b7ad1dad31e06c5925ef5d2fc7ad053ef454303e",
+              "uses": "actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5",
               "with": {
                 "go-version-file": "go.mod",
                 "cache": true
@@ -524,7 +520,7 @@
             {
               "name": "TF acceptance tests",
               "timeout-minutes": 10,
-              "run": "export HARBOR_VERSION=${{ matrix.harbor }}\nexport TERRAFORM_VERSION=${{ matrix.terraform }}\nexport HARBOR_APP_VERSION=${{ env.HARBOR_APP_VERSION }}\ngo test -v -cover -timeout 30m ./provider/"
+              "run": "export HARBOR_VERSION=${{ matrix.harbor }}\nexport TERRAFORM_VERSION=${{ matrix.terraform }}\nexport HARBOR_APP_VERSION=${{ env.HARBOR_APP_VERSION }}\ngo test -v -cover -timeout 30m ./provider/\n"
             }
           ]
         }
@@ -550,7 +546,7 @@
           "id": "test",
           "name": "Matrix Test",
           "runner": "ubuntu-latest",
-          "steps_count": 12,
+          "steps_count": 11,
           "needs": [
             "build"
           ],
@@ -566,8 +562,8 @@
       "findings": [
         "[MEDIUM] NO_ARTIFACT_HANDOFF: Workflow has build and deploy stages without artifact handoff (upload-artifact / container push).",
         "[CRITICAL] HARDCODED_SECRET: Potential hardcoded credential in job 'test' env 'HARBOR_PASSWORD'. Use GitHub Secrets instead.",
-        "[CRITICAL] TEMPLATE_INJECTION: Job 'test' step 4 interpolates untrusted event context or writes untrusted data to $GITHUB_ENV/$GITHUB_PATH.",
-        "[CRITICAL] TEMPLATE_INJECTION: Job 'test' step 6 interpolates untrusted event context or writes untrusted data to $GITHUB_ENV/$GITHUB_PATH.",
+        "[CRITICAL] TEMPLATE_INJECTION: Job 'test' step 3 interpolates untrusted event context or writes untrusted data to $GITHUB_ENV/$GITHUB_PATH.",
+        "[CRITICAL] TEMPLATE_INJECTION: Job 'test' step 5 interpolates untrusted event context or writes untrusted data to $GITHUB_ENV/$GITHUB_PATH.",
         "[LOW] NO_TIMEOUT: Job 'generate' omits 'timeout-minutes', risking 360-minute hung runners."
       ],
       "anti_patterns": [
@@ -578,7 +574,7 @@
           "message": "Workflow has build and deploy stages without artifact handoff (upload-artifact / container push).",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/test.yml",
-          "start_line": 70,
+          "start_line": 74,
           "end_line": 189,
           "remediation": "Publish immutable build outputs with actions/upload-artifact or push signed container images before deploying."
         },
@@ -589,29 +585,29 @@
           "message": "Potential hardcoded credential in job 'test' env 'HARBOR_PASSWORD'. Use GitHub Secrets instead.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/test.yml",
-          "start_line": 79,
-          "end_line": 79,
+          "start_line": 83,
+          "end_line": 83,
           "remediation": "Remove literal secret values and reference encrypted GitHub Secrets via ${{ secrets.SECRET_NAME }} or OIDC federation."
         },
         {
           "rule_id": "ATRUSS-PIPE-009",
           "type": "TEMPLATE_INJECTION",
           "severity": "CRITICAL",
-          "message": "Job 'test' step 4 interpolates untrusted event context or writes untrusted data to $GITHUB_ENV/$GITHUB_PATH.",
+          "message": "Job 'test' step 3 interpolates untrusted event context or writes untrusted data to $GITHUB_ENV/$GITHUB_PATH.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/test.yml",
-          "start_line": 112,
-          "end_line": 124,
+          "start_line": 111,
+          "end_line": 123,
           "remediation": "Pass untrusted GitHub context values through intermediate step 'env:' variables, quote shell expansions, and avoid writing untrusted data to $GITHUB_ENV or $GITHUB_PATH."
         },
         {
           "rule_id": "ATRUSS-PIPE-009",
           "type": "TEMPLATE_INJECTION",
           "severity": "CRITICAL",
-          "message": "Job 'test' step 6 interpolates untrusted event context or writes untrusted data to $GITHUB_ENV/$GITHUB_PATH.",
+          "message": "Job 'test' step 5 interpolates untrusted event context or writes untrusted data to $GITHUB_ENV/$GITHUB_PATH.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/test.yml",
-          "start_line": 131,
+          "start_line": 130,
           "end_line": 144,
           "remediation": "Pass untrusted GitHub context values through intermediate step 'env:' variables, quote shell expansions, and avoid writing untrusted data to $GITHUB_ENV or $GITHUB_PATH."
         },
@@ -622,8 +618,8 @@
           "message": "Job 'generate' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/test.yml",
-          "start_line": 55,
-          "end_line": 68,
+          "start_line": 59,
+          "end_line": 72,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         }
       ],
@@ -777,6 +773,18 @@
       "line": 1
     },
     {
+      "name": "roles",
+      "type": "module",
+      "file": "client/roles.go",
+      "line": 1
+    },
+    {
+      "name": "scanner",
+      "type": "module",
+      "file": "client/scanner.go",
+      "line": 1
+    },
+    {
       "name": "system",
       "type": "module",
       "file": "client/system.go",
@@ -897,6 +905,12 @@
       "line": 1
     },
     {
+      "name": "roles",
+      "type": "module",
+      "file": "models/roles.go",
+      "line": 1
+    },
+    {
       "name": "system",
       "type": "module",
       "file": "models/system.go",
@@ -975,9 +989,39 @@
       "line": 1
     },
     {
+      "name": "data_scanner",
+      "type": "module",
+      "file": "provider/data_scanner.go",
+      "line": 1
+    },
+    {
+      "name": "data_scanner_test",
+      "type": "module",
+      "file": "provider/data_scanner_test.go",
+      "line": 1
+    },
+    {
+      "name": "data_scanner_unit_test",
+      "type": "module",
+      "file": "provider/data_scanner_unit_test.go",
+      "line": 1
+    },
+    {
+      "name": "data_source_name_lookup_test",
+      "type": "module",
+      "file": "provider/data_source_name_lookup_test.go",
+      "line": 1
+    },
+    {
       "name": "data_users",
       "type": "module",
       "file": "provider/data_users.go",
+      "line": 1
+    },
+    {
+      "name": "data_users_test",
+      "type": "module",
+      "file": "provider/data_users_test.go",
       "line": 1
     },
     {
@@ -990,6 +1034,12 @@
       "name": "provider_test",
       "type": "module",
       "file": "provider/provider_test.go",
+      "line": 1
+    },
+    {
+      "name": "provider_unit_test",
+      "type": "module",
+      "file": "provider/provider_unit_test.go",
       "line": 1
     },
     {
@@ -1197,6 +1247,12 @@
       "line": 1
     },
     {
+      "name": "resource_registry_unit_test",
+      "type": "module",
+      "file": "provider/resource_registry_unit_test.go",
+      "line": 1
+    },
+    {
       "name": "resource_replication",
       "type": "module",
       "file": "provider/resource_replication.go",
@@ -1236,6 +1292,42 @@
       "name": "resource_robot_account_test",
       "type": "module",
       "file": "provider/resource_robot_account_test.go",
+      "line": 1
+    },
+    {
+      "name": "resource_roles",
+      "type": "module",
+      "file": "provider/resource_roles.go",
+      "line": 1
+    },
+    {
+      "name": "resource_roles_test",
+      "type": "module",
+      "file": "provider/resource_roles_test.go",
+      "line": 1
+    },
+    {
+      "name": "resource_roles_unit_test",
+      "type": "module",
+      "file": "provider/resource_roles_unit_test.go",
+      "line": 1
+    },
+    {
+      "name": "resource_scanner",
+      "type": "module",
+      "file": "provider/resource_scanner.go",
+      "line": 1
+    },
+    {
+      "name": "resource_scanner_test",
+      "type": "module",
+      "file": "provider/resource_scanner_test.go",
+      "line": 1
+    },
+    {
+      "name": "resource_scanner_unit_test",
+      "type": "module",
+      "file": "provider/resource_scanner_unit_test.go",
       "line": 1
     },
     {
@@ -2052,42 +2144,42 @@
       "relationship": "DEPLOYS_TO"
     },
     {
-      "source": "5510b305-5f87-4c94-988d-3c48a1e0c24a",
+      "source": "f4f15563-2dab-4e39-b8e7-deff905a6ef3",
       "source_type": "code_module",
       "target": "codeql.yml#analyze",
       "target_type": "ci_job",
       "relationship": "BUILT_BY"
     },
     {
-      "source": "5510b305-5f87-4c94-988d-3c48a1e0c24a",
+      "source": "f4f15563-2dab-4e39-b8e7-deff905a6ef3",
       "source_type": "code_module",
       "target": "scorecard.yml#analysis",
       "target_type": "ci_job",
       "relationship": "BUILT_BY"
     },
     {
-      "source": "5510b305-5f87-4c94-988d-3c48a1e0c24a",
+      "source": "f4f15563-2dab-4e39-b8e7-deff905a6ef3",
       "source_type": "code_module",
       "target": "test.yml#build",
       "target_type": "ci_job",
       "relationship": "BUILT_BY"
     },
     {
-      "source": "5510b305-5f87-4c94-988d-3c48a1e0c24a",
+      "source": "f4f15563-2dab-4e39-b8e7-deff905a6ef3",
       "source_type": "code_module",
       "target": "test.yml#generate",
       "target_type": "ci_job",
       "relationship": "BUILT_BY"
     },
     {
-      "source": "5510b305-5f87-4c94-988d-3c48a1e0c24a",
+      "source": "f4f15563-2dab-4e39-b8e7-deff905a6ef3",
       "source_type": "code_module",
       "target": "release.yml#goreleaser",
       "target_type": "ci_job",
       "relationship": "DEPLOYED_BY"
     },
     {
-      "source": "5510b305-5f87-4c94-988d-3c48a1e0c24a",
+      "source": "f4f15563-2dab-4e39-b8e7-deff905a6ef3",
       "source_type": "code_module",
       "target": "test.yml#test",
       "target_type": "ci_job",

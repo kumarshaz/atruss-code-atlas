@@ -6,7 +6,7 @@ description: Arc42 and Pipeline report for zulip/docker-zulip
 # Repository Architecture Analysis: zulip/docker-zulip
 
 ## Metadata
-- **SHA**: `a47d2e4eb471bb7bde3b6772c0afd65e2008ee7f`
+- **SHA**: `c6f3587e674ad6cc463e2563612ae8c774cfeb36`
 - **Primary Ecosystem**: JavaScript/TypeScript
 
 ## Quality Metrics
@@ -33,7 +33,7 @@ description: Arc42 and Pipeline report for zulip/docker-zulip
 
 ## Context
 - **Repository**: `zulip/docker-zulip`
-- **SHA**: `a47d2e4eb471bb7bde3b6772c0afd65e2008ee7f`
+- **SHA**: `c6f3587e674ad6cc463e2563612ae8c774cfeb36`
 - **Ecosystem**: JavaScript/TypeScript
 - **Framework**: Unknown
 
@@ -49,7 +49,7 @@ graph TD;
   classDef atlasTarget fill:#005227,stroke:#8bd99b,stroke-width:1.5px,color:#a7f6b6
   classDef atlasAlert fill:#93000a,stroke:#ffb4ab,stroke-width:1.5px,color:#ffdad6
   classDef atlasMore fill:#252a31,stroke:#8d9199,stroke-dasharray:4 4,color:#c3c6cf
-    n_878de902_a8e0_4a76_b260_fb5153b67253["878de902-a8e0-4a76-b260-fb5153b67253 : MODULE"]:::atlasJob
+    n_50585743_ccc3_47be_9911_7064eacdc521["50585743-ccc3-47be-9911-7064eacdc521 : MODULE"]:::atlasJob
     compose["compose : module"]:::atlasJob
     self_signed["self-signed : module"]:::atlasJob
     with_loadbalancer_ips["with-loadbalancer-ips : module"]:::atlasJob
@@ -65,7 +65,7 @@ graph TD;
     repo_root --> low_memory
     repo_root --> multiprocess
     repo_root --> multithreaded
-    repo_root --> n_878de902_a8e0_4a76_b260_fb5153b67253
+    repo_root --> n_50585743_ccc3_47be_9911_7064eacdc521
     repo_root --> new_hostname
     repo_root --> no_envs
     repo_root --> self_signed
@@ -73,7 +73,7 @@ graph TD;
 ```
 
 ## Component Details
-- **878de902-a8e0-4a76-b260-fb5153b67253** (`package.json`): MODULE
+- **50585743-ccc3-47be-9911-7064eacdc521** (`package.json`): MODULE
 - **compose** (`ci/backup-restore/compose.yaml`): module
 - **compose** (`ci/backup-restore-volume/compose.yaml`): module
 - **compose** (`ci/basic/compose.yaml`): module
@@ -97,14 +97,14 @@ graph TD;
 
 - **Overall Grade**: `F` (56.33/100)
 - **Technical Debt Score**: 43.67
-- **Estimated Remediation Effort**: 67.92h
+- **Estimated Remediation Effort**: 70.42h
 
 | Dimension | Grade | Score | Weight | Details |
 | :--- | :---: | :---: | :---: | :--- |
 | Code Quality | `B` | 84.86 | 0.20 | avg_cc=1.50, max_cc=2, duplication=8.76%, dead_code=1 |
 | Dependency Health | `A` | 92.39 | 0.15 | dependencies=46, outdated=0, vulnerable=7, has_lockfile=True |
 | Maintainability | `A` | 100.00 | 0.15 | avg_cognitive=0.50, max_cognitive=1, fitness_violations=0, oversized_files=0 |
-| Pipeline Health | `F` | 0.00 | 0.15 | workflows=7, operational_antipatterns=22, parallel_branches=True |
+| Pipeline Health | `F` | 0.00 | 0.15 | workflows=8, operational_antipatterns=24, parallel_branches=True |
 | Security | `F` | 0.00 | 0.20 | vulnerabilities=32, secrets=0, pipeline_security_findings=3 |
 | Test Coverage | `C` | 70.00 | 0.15 | coverage=unavailable, ci_test_job=True, test_files_detected=True |
 
@@ -121,7 +121,7 @@ graph TD;
 - **[MEDIUM] `GHSA-82w8-qh3p-5jfq`** `starlette` `0.52.1` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-86qp-5c8j-p5mr`** `starlette` `0.52.1` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-8988-9cw3-xx77`** `urllib3` `2.6.3` (fixed: `none`, UNREACHABLE_DORMANT)
-- **[MEDIUM] `GHSA-gc5v-m9x4-r6x2`** `requests` `2.32.5` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-gc5v-m9x4-r6x2`** `requests` `2.32.5` (fixed: `none`, REACHABLE_FROM_CI)
 - **[MEDIUM] `GHSA-gh4c-6fx4-qh6g`** `urllib3` `2.6.3` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-jp82-jpqv-5vv3`** `starlette` `0.52.1` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-mf9v-mfxr-j63j`** `urllib3` `2.6.3` (fixed: `none`, UNREACHABLE_DORMANT)
@@ -133,7 +133,7 @@ graph TD;
 - **[MEDIUM] `PYSEC-2026-142`** `urllib3` `2.6.3` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `PYSEC-2026-161`** `starlette` `0.52.1` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `PYSEC-2026-215`** `idna` `3.11` (fixed: `none`, UNREACHABLE_DORMANT)
-- **[MEDIUM] `PYSEC-2026-2275`** `requests` `2.32.5` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `PYSEC-2026-2275`** `requests` `2.32.5` (fixed: `none`, REACHABLE_FROM_CI)
 - **[MEDIUM] `PYSEC-2026-2280`** `starlette` `0.52.1` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `PYSEC-2026-2281`** `starlette` `0.52.1` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `PYSEC-2026-248`** `starlette` `0.52.1` (fixed: `none`, UNREACHABLE_DORMANT)
@@ -189,13 +189,14 @@ flowchart LR
     classDef atlasJob fill:#171c22,stroke:#8d9199,stroke-width:1px,color:#dfe3eb
     classDef atlasTarget fill:#005227,stroke:#8bd99b,stroke-width:1.5px,color:#a7f6b6
     subgraph code_modules["Code Modules"]
-        mod_878de902_a8e0_4a76_b260_fb5153b67253["878de902-a8e0-4a76-b260-fb5153b67253"]:::atlasCategory
+        mod_50585743_ccc3_47be_9911_7064eacdc521["50585743-ccc3-47be-9911-7064eacdc521"]:::atlasCategory
         mod_ci_certbot["ci/certbot"]:::atlasCategory
         mod_ci_config["ci/config"]:::atlasCategory
         mod_ci_memory["ci/memory"]:::atlasCategory
         mod_ci_settings["ci/settings"]:::atlasCategory
         mod_docs["docs"]:::atlasCategory
         mod_helm_zulip["helm/zulip"]:::atlasCategory
+        mod_postgresql["postgresql"]:::atlasCategory
     end
     subgraph build_artifacts["Build Artifacts / Containers"]
         art__github_workflows_dockerfile_yaml[".github/workflows/dockerfile.yaml"]:::atlasWorkflow
@@ -232,6 +233,7 @@ flowchart LR
         art_helm_zulip_tests_statefulset_test_yaml["helm/zulip/tests/statefulset_test.yaml"]:::atlasWorkflow
         art_helm_zulip_tests_subchart_propagation_test_yaml["helm/zulip/tests/subchart_propagation_test.yaml"]:::atlasWorkflow
         art_helm_zulip_values_yaml["helm/zulip/values.yaml"]:::atlasWorkflow
+        art_postgresql_Dockerfile["postgresql/Dockerfile"]:::atlasWorkflow
     end
     subgraph ci_jobs["CI/CD Jobs"]
         job_dockerfile_build_yaml_build["dockerfile-build.yaml#build"]:::atlasJob
@@ -239,7 +241,9 @@ flowchart LR
         job_dockerfile_yaml_helm_docs["dockerfile.yaml#helm-docs"]:::atlasJob
         job_dockerfile_yaml_helm_lint["dockerfile.yaml#helm-lint"]:::atlasJob
         job_dockerfile_yaml_helm_test["dockerfile.yaml#helm-test"]:::atlasJob
+        job_dockerfile_yaml_lint["dockerfile.yaml#lint"]:::atlasJob
         job_helm_push_yaml_push["helm-push.yaml#push"]:::atlasJob
+        job_postgresql_build_yaml_build["postgresql-build.yaml#build"]:::atlasJob
     end
     subgraph runtime_envs["Runtime Environments"]
         env_azure["azure"]:::atlasTarget
@@ -250,11 +254,12 @@ flowchart LR
     job_dockerfile_yaml_helm_test -->|DEPLOYS_TO| env_azure
     job_dockerfile_yaml_helm_test -->|DEPLOYS_TO| env_kubernetes
     job_helm_push_yaml_push -->|DEPLOYS_TO| env_kubernetes
-    mod_878de902_a8e0_4a76_b260_fb5153b67253 -->|BUILT_BY| job_dockerfile_build_yaml_build
-    mod_878de902_a8e0_4a76_b260_fb5153b67253 -->|BUILT_BY| job_dockerfile_yaml_build
-    mod_878de902_a8e0_4a76_b260_fb5153b67253 -->|PACKAGED_BY| art_Dockerfile
+    mod_50585743_ccc3_47be_9911_7064eacdc521 -->|BUILT_BY| job_dockerfile_build_yaml_build
+    mod_50585743_ccc3_47be_9911_7064eacdc521 -->|BUILT_BY| job_dockerfile_yaml_build
+    mod_50585743_ccc3_47be_9911_7064eacdc521 -->|PACKAGED_BY| art_Dockerfile
     mod_ci_certbot -->|PACKAGED_BY| art_Dockerfile
     mod_ci_config -->|PACKAGED_BY| art__github_workflows_dockerfile_yaml
+    mod_ci_config -->|PACKAGED_BY| art_postgresql_Dockerfile
     mod_ci_config -->|PACKAGED_BY| art_helm_zulip_ci_external_services_values_yaml
     mod_ci_config -->|PACKAGED_BY| art_helm_zulip_ci_extra_objects_values_yaml
     mod_ci_config -->|PACKAGED_BY| art_helm_zulip_ci_persistence_values_yaml
@@ -278,6 +283,7 @@ flowchart LR
     mod_helm_zulip -->|DEPLOYED_BY| job_dockerfile_yaml_helm_test
     mod_helm_zulip -->|PACKAGED_BY| art__github_workflows_dockerfile_yaml
     mod_helm_zulip -->|PACKAGED_BY| art_Dockerfile
+    mod_helm_zulip -->|PACKAGED_BY| art_postgresql_Dockerfile
     mod_helm_zulip -->|PACKAGED_BY| art_helm_zulip_Chart_yaml
     mod_helm_zulip -->|PACKAGED_BY| art_helm_zulip_ci_certificates_values_yaml
     mod_helm_zulip -->|PACKAGED_BY| art_helm_zulip_ci_existing_pvc_values_yaml
@@ -310,9 +316,53 @@ flowchart LR
     mod_helm_zulip -->|PACKAGED_BY| art_helm_zulip_tests_statefulset_test_yaml
     mod_helm_zulip -->|PACKAGED_BY| art_helm_zulip_tests_subchart_propagation_test_yaml
     mod_helm_zulip -->|PACKAGED_BY| art_helm_zulip_values_yaml
+    mod_postgresql -->|BUILT_BY| job_dockerfile_yaml_lint
+    mod_postgresql -->|BUILT_BY| job_postgresql_build_yaml_build
+    mod_postgresql -->|PACKAGED_BY| art__github_workflows_dockerfile_yaml
+    mod_postgresql -->|PACKAGED_BY| art_Dockerfile
+    mod_postgresql -->|PACKAGED_BY| art_postgresql_Dockerfile
+    mod_postgresql -->|PACKAGED_BY| art_helm_zulip_Chart_yaml
+    mod_postgresql -->|PACKAGED_BY| art_helm_zulip_ci_certificates_values_yaml
+    mod_postgresql -->|PACKAGED_BY| art_helm_zulip_ci_existing_pvc_values_yaml
+    mod_postgresql -->|PACKAGED_BY| art_helm_zulip_ci_existing_secrets_values_yaml
+    mod_postgresql -->|PACKAGED_BY| art_helm_zulip_ci_external_services_values_yaml
+    mod_postgresql -->|PACKAGED_BY| art_helm_zulip_ci_external_valuefrom_values_yaml
+    mod_postgresql -->|PACKAGED_BY| art_helm_zulip_ci_extra_objects_values_yaml
+    mod_postgresql -->|PACKAGED_BY| art_helm_zulip_ci_ingress_values_yaml
+    mod_postgresql -->|PACKAGED_BY| art_helm_zulip_ci_loadbalancer_values_yaml
+    mod_postgresql -->|PACKAGED_BY| art_helm_zulip_ci_metadata_values_yaml
+    mod_postgresql -->|PACKAGED_BY| art_helm_zulip_ci_persistence_values_yaml
+    mod_postgresql -->|PACKAGED_BY| art_helm_zulip_ci_post_setup_values_yaml
+    mod_postgresql -->|PACKAGED_BY| art_helm_zulip_ci_serviceaccount_values_yaml
+    mod_postgresql -->|PACKAGED_BY| art_helm_zulip_ci_sidecar_values_yaml
+    mod_postgresql -->|PACKAGED_BY| art_helm_zulip_ci_simple_values_yaml
+    mod_postgresql -->|PACKAGED_BY| art_helm_zulip_ci_valuefrom_values_yaml
+    mod_postgresql -->|PACKAGED_BY| art_helm_zulip_tests_subchart_propagation_test_yaml
+    mod_postgresql -->|PACKAGED_BY| art_helm_zulip_values_yaml
     art_Dockerfile -->|BUILT_BY| job_dockerfile_build_yaml_build
     art_Dockerfile -->|BUILT_BY| job_dockerfile_yaml_build
+    art_Dockerfile -->|BUILT_BY| job_postgresql_build_yaml_build
     art_Dockerfile -->|PACKAGED_BY| art_helm_zulip_values_yaml
+    art_postgresql_Dockerfile -->|BUILT_BY| job_dockerfile_yaml_lint
+    art_postgresql_Dockerfile -->|BUILT_BY| job_postgresql_build_yaml_build
+    art_postgresql_Dockerfile -->|PACKAGED_BY| art_helm_zulip_Chart_yaml
+    art_postgresql_Dockerfile -->|PACKAGED_BY| art_helm_zulip_ci_certificates_values_yaml
+    art_postgresql_Dockerfile -->|PACKAGED_BY| art_helm_zulip_ci_existing_pvc_values_yaml
+    art_postgresql_Dockerfile -->|PACKAGED_BY| art_helm_zulip_ci_existing_secrets_values_yaml
+    art_postgresql_Dockerfile -->|PACKAGED_BY| art_helm_zulip_ci_external_services_values_yaml
+    art_postgresql_Dockerfile -->|PACKAGED_BY| art_helm_zulip_ci_external_valuefrom_values_yaml
+    art_postgresql_Dockerfile -->|PACKAGED_BY| art_helm_zulip_ci_extra_objects_values_yaml
+    art_postgresql_Dockerfile -->|PACKAGED_BY| art_helm_zulip_ci_ingress_values_yaml
+    art_postgresql_Dockerfile -->|PACKAGED_BY| art_helm_zulip_ci_loadbalancer_values_yaml
+    art_postgresql_Dockerfile -->|PACKAGED_BY| art_helm_zulip_ci_metadata_values_yaml
+    art_postgresql_Dockerfile -->|PACKAGED_BY| art_helm_zulip_ci_persistence_values_yaml
+    art_postgresql_Dockerfile -->|PACKAGED_BY| art_helm_zulip_ci_post_setup_values_yaml
+    art_postgresql_Dockerfile -->|PACKAGED_BY| art_helm_zulip_ci_serviceaccount_values_yaml
+    art_postgresql_Dockerfile -->|PACKAGED_BY| art_helm_zulip_ci_sidecar_values_yaml
+    art_postgresql_Dockerfile -->|PACKAGED_BY| art_helm_zulip_ci_simple_values_yaml
+    art_postgresql_Dockerfile -->|PACKAGED_BY| art_helm_zulip_ci_valuefrom_values_yaml
+    art_postgresql_Dockerfile -->|PACKAGED_BY| art_helm_zulip_tests_subchart_propagation_test_yaml
+    art_postgresql_Dockerfile -->|PACKAGED_BY| art_helm_zulip_values_yaml
     art_helm_zulip_Chart_yaml -->|BUILT_BY| job_dockerfile_yaml_helm_docs
     art_helm_zulip_Chart_yaml -->|BUILT_BY| job_helm_push_yaml_push
     art_helm_zulip_Chart_yaml -->|DEPLOYED_BY| job_dockerfile_yaml_helm_lint
@@ -358,11 +408,12 @@ flowchart LR
 - `dockerfile.yaml#helm-test` (ci_job) --[DEPLOYS_TO]--> `azure` (environment)
 - `dockerfile.yaml#helm-test` (ci_job) --[DEPLOYS_TO]--> `kubernetes` (environment)
 - `helm-push.yaml#push` (ci_job) --[DEPLOYS_TO]--> `kubernetes` (environment)
-- `878de902-a8e0-4a76-b260-fb5153b67253` (code_module) --[BUILT_BY]--> `dockerfile-build.yaml#build` (ci_job)
-- `878de902-a8e0-4a76-b260-fb5153b67253` (code_module) --[BUILT_BY]--> `dockerfile.yaml#build` (ci_job)
-- `878de902-a8e0-4a76-b260-fb5153b67253` (code_module) --[PACKAGED_BY]--> `Dockerfile` (container)
+- `50585743-ccc3-47be-9911-7064eacdc521` (code_module) --[BUILT_BY]--> `dockerfile-build.yaml#build` (ci_job)
+- `50585743-ccc3-47be-9911-7064eacdc521` (code_module) --[BUILT_BY]--> `dockerfile.yaml#build` (ci_job)
+- `50585743-ccc3-47be-9911-7064eacdc521` (code_module) --[PACKAGED_BY]--> `Dockerfile` (container)
 - `ci/certbot` (code_module) --[PACKAGED_BY]--> `Dockerfile` (container)
 - `ci/config` (code_module) --[PACKAGED_BY]--> `.github/workflows/dockerfile.yaml` (container)
+- `ci/config` (code_module) --[PACKAGED_BY]--> `postgresql/Dockerfile` (container)
 - `ci/config` (code_module) --[PACKAGED_BY]--> `helm/zulip/ci/external-services-values.yaml` (iac)
 - `ci/config` (code_module) --[PACKAGED_BY]--> `helm/zulip/ci/extra-objects-values.yaml` (iac)
 - `ci/config` (code_module) --[PACKAGED_BY]--> `helm/zulip/ci/persistence-values.yaml` (iac)
@@ -386,13 +437,12 @@ flowchart LR
 - `helm/zulip` (code_module) --[DEPLOYED_BY]--> `dockerfile.yaml#helm-test` (ci_job)
 - `helm/zulip` (code_module) --[PACKAGED_BY]--> `.github/workflows/dockerfile.yaml` (container)
 - `helm/zulip` (code_module) --[PACKAGED_BY]--> `Dockerfile` (container)
+- `helm/zulip` (code_module) --[PACKAGED_BY]--> `postgresql/Dockerfile` (container)
 - `helm/zulip` (code_module) --[PACKAGED_BY]--> `helm/zulip/Chart.yaml` (iac)
 - `helm/zulip` (code_module) --[PACKAGED_BY]--> `helm/zulip/ci/certificates-values.yaml` (iac)
 - `helm/zulip` (code_module) --[PACKAGED_BY]--> `helm/zulip/ci/existing-pvc-values.yaml` (iac)
 - `helm/zulip` (code_module) --[PACKAGED_BY]--> `helm/zulip/ci/existing-secrets-values.yaml` (iac)
 - `helm/zulip` (code_module) --[PACKAGED_BY]--> `helm/zulip/ci/external-services-values.yaml` (iac)
-- `helm/zulip` (code_module) --[PACKAGED_BY]--> `helm/zulip/ci/external-valuefrom-values.yaml` (iac)
-- `helm/zulip` (code_module) --[PACKAGED_BY]--> `helm/zulip/ci/extra-objects-values.yaml` (iac)
 
 
 ## CI/CD Pipeline Topology
@@ -407,7 +457,7 @@ graph TD;
   classDef atlasTarget fill:#005227,stroke:#8bd99b,stroke-width:1.5px,color:#a7f6b6
   classDef atlasAlert fill:#93000a,stroke:#ffb4ab,stroke-width:1.5px,color:#ffdad6
   classDef atlasMore fill:#252a31,stroke:#8d9199,stroke-dasharray:4 4,color:#c3c6cf
-  pipeline_root(["zulip/docker-zulip (7 workflows)"]):::atlasRoot
+  pipeline_root(["zulip/docker-zulip (8 workflows)"]):::atlasRoot
   subgraph sg_grp_0_CI___Verification["CI & Verification (6 workflows · 14 jobs)"]
     direction TB
     subgraph sg_wf_0_Build_and_push_images_to_ghcr_io_zulip_zulip_server["Build and push images to ghcr.io/zulip/zulip-server (3 jobs)"]
@@ -439,36 +489,46 @@ graph TD;
       wf_2_Push_Helm_chart_to_ghcr_io_zulip_helm_charts_zulip --> job_2_push
     end
     pipeline_root --> wf_2_Push_Helm_chart_to_ghcr_io_zulip_helm_charts_zulip
-    subgraph sg_wf_3_Lint_markdown_files_prettier["Lint markdown files prettier (1 jobs)"]
+    subgraph sg_wf_4_Lint_markdown_files_prettier["Lint markdown files prettier (1 jobs)"]
       direction TB
-      wf_3_Lint_markdown_files_prettier(["Trigger: Lint markdown files prettier"]):::atlasWorkflow
-      job_3_prettier["prettier"]:::atlasJob
-      wf_3_Lint_markdown_files_prettier --> job_3_prettier
+      wf_4_Lint_markdown_files_prettier(["Trigger: Lint markdown files prettier"]):::atlasWorkflow
+      job_4_prettier["prettier"]:::atlasJob
+      wf_4_Lint_markdown_files_prettier --> job_4_prettier
     end
-    pipeline_root --> wf_3_Lint_markdown_files_prettier
-    subgraph sg_wf_4_Shell_check_and_lint["Shell check and lint (1 jobs)"]
+    pipeline_root --> wf_4_Lint_markdown_files_prettier
+    subgraph sg_wf_5_Shell_check_and_lint["Shell check and lint (1 jobs)"]
       direction TB
-      wf_4_Shell_check_and_lint(["Trigger: Shell check and lint"]):::atlasWorkflow
-      job_4_shellcheck["shellcheck"]:::atlasJob
-      wf_4_Shell_check_and_lint --> job_4_shellcheck
+      wf_5_Shell_check_and_lint(["Trigger: Shell check and lint"]):::atlasWorkflow
+      job_5_shellcheck["shellcheck"]:::atlasJob
+      wf_5_Shell_check_and_lint --> job_5_shellcheck
     end
-    pipeline_root --> wf_4_Shell_check_and_lint
-    subgraph sg_wf_5_Spelling["Spelling (1 jobs)"]
+    pipeline_root --> wf_5_Shell_check_and_lint
+    subgraph sg_wf_6_Spelling["Spelling (1 jobs)"]
       direction TB
-      wf_5_Spelling(["Trigger: Spelling"]):::atlasWorkflow
-      job_5_spelling["spelling"]:::atlasJob
-      wf_5_Spelling --> job_5_spelling
+      wf_6_Spelling(["Trigger: Spelling"]):::atlasWorkflow
+      job_6_spelling["spelling"]:::atlasJob
+      wf_6_Spelling --> job_6_spelling
     end
-    pipeline_root --> wf_5_Spelling
+    pipeline_root --> wf_6_Spelling
   end
-  subgraph sg_grp_1_Security___Governance["Security & Governance (1 workflows · 1 jobs)"]
+  subgraph sg_grp_1_Scheduled___Manual["Scheduled & Manual (1 workflows · 1 jobs)"]
     direction TB
-    subgraph sg_wf_6_GitHub_Actions_Security_Analysis_with_zizmor["GitHub Actions Security Analysis with zizmor (1 jobs)"]
+    subgraph sg_wf_3_Build_and_push_images_to_ghcr_io_zulip_zulip_postgresql["Build and push images to ghcr.io/zulip/zulip-postgresql (1 jobs)"]
       direction TB
-      wf_6_GitHub_Actions_Security_Analysis_with_zizmor(["Trigger: GitHub Actions Security Analysis with zizmor"]):::atlasWorkflow
-      job_6_zizmor["zizmor"]:::atlasJob
-      wf_6_GitHub_Actions_Security_Analysis_with_zizmor --> job_6_zizmor
+      wf_3_Build_and_push_images_to_ghcr_io_zulip_zulip_postgresql(["Trigger: Build and push images to ghcr.io/zulip/zulip-postgresql"]):::atlasWorkflow
+      job_3_build["build"]:::atlasJob
+      wf_3_Build_and_push_images_to_ghcr_io_zulip_zulip_postgresql --> job_3_build
     end
-    pipeline_root --> wf_6_GitHub_Actions_Security_Analysis_with_zizmor
+    pipeline_root --> wf_3_Build_and_push_images_to_ghcr_io_zulip_zulip_postgresql
+  end
+  subgraph sg_grp_2_Security___Governance["Security & Governance (1 workflows · 1 jobs)"]
+    direction TB
+    subgraph sg_wf_7_GitHub_Actions_Security_Analysis_with_zizmor["GitHub Actions Security Analysis with zizmor (1 jobs)"]
+      direction TB
+      wf_7_GitHub_Actions_Security_Analysis_with_zizmor(["Trigger: GitHub Actions Security Analysis with zizmor"]):::atlasWorkflow
+      job_7_zizmor["zizmor"]:::atlasJob
+      wf_7_GitHub_Actions_Security_Analysis_with_zizmor --> job_7_zizmor
+    end
+    pipeline_root --> wf_7_GitHub_Actions_Security_Analysis_with_zizmor
   end
 ```

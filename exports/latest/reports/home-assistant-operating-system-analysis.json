@@ -1,18 +1,18 @@
 {
   "repository": "home-assistant/operating-system",
-  "sha": "4198602b8e0208a2554bde3e106b6f3b1d4ea3ef",
+  "sha": "a43060f01944c2ffe3086c29e3535c30fc70bbd8",
   "ecosystem": "Python",
   "metrics": {
     "files_analyzed": 8,
-    "loc": 8094,
-    "sloc": 5118,
+    "loc": 8098,
+    "sloc": 5120,
     "component_count": 0,
-    "avg_cyclomatic_complexity": 4.51,
+    "avg_cyclomatic_complexity": 4.52,
     "max_cyclomatic_complexity": 45,
     "ast_engine": "tree-sitter",
-    "avg_cognitive_complexity": 6.41,
+    "avg_cognitive_complexity": 6.42,
     "max_cognitive_complexity": 89,
-    "duplication_pct": 55.02,
+    "duplication_pct": 55.08,
     "dead_code_count": 1,
     "dead_code_symbols": [
       {
@@ -54,9 +54,9 @@
       },
       {
         "file": "tests/qemu_shell_strategy.py",
-        "loc": 67,
-        "cyclomatic": 10,
-        "cognitive": 10
+        "loc": 71,
+        "cyclomatic": 11,
+        "cognitive": 12
       },
       {
         "file": "tests/smoke_test/test_basic.py",
@@ -870,6 +870,10 @@
               }
             },
             {
+              "name": "Fetch commit history",
+              "run": "git fetch --quiet --unshallow --filter=blob:none origin"
+            },
+            {
               "name": "Setup Python version ${{ env.PYTHON_VERSION }}",
               "if": "${{ github.event_name != 'release' }}",
               "uses": "actions/setup-python@v7.1.0",
@@ -909,7 +913,7 @@
             },
             {
               "name": "Free space on build drive",
-              "run": "# Inspired by https://github.com/easimon/maximize-build-space/blob/v7/action.yml\ndf -h\nsudo rm -rf /usr/local/lib/android/sdk/ndk\nsudo rm -rf /opt/hostedtoolcache/CodeQL\nsudo mkdir /mnt/cache\nsudo mkdir /mnt/output\nWORKSPACE_OWNER=\"$(stat -c '%U:%G' \"${GITHUB_WORKSPACE}\")\"\n# output directory is symlinked for easier access from workspace\n# but for build container it must be mounted as a volume\nsudo ln -sf /mnt/output \"${GITHUB_WORKSPACE}/output\"\nsudo chown -R \"${WORKSPACE_OWNER}\" /mnt/cache\nsudo chown -R \"${WORKSPACE_OWNER}\" /mnt/output\ndf -h\n"
+              "run": "# Inspired by https://github.com/easimon/maximize-build-space/blob/v7/action.yml\ndf -h\nsudo rm -rf /usr/local/lib/android/sdk/ndk\nsudo rm -rf /opt/hostedtoolcache/CodeQL\nsudo mkdir /mnt/cache\nsudo mkdir /mnt/output\nWORKSPACE_OWNER=\"$(stat -c '%U:%G' \"${GITHUB_WORKSPACE}\")\"\nsudo chown -R \"${WORKSPACE_OWNER}\" /mnt/cache\nsudo chown -R \"${WORKSPACE_OWNER}\" /mnt/output\n# Bind mount the output directory because Buildroot resolves symlinks\n# and the build path must be /build/output for reproducible builds\nmkdir \"${GITHUB_WORKSPACE}/output\"\nsudo mount --bind /mnt/output \"${GITHUB_WORKSPACE}/output\"\ndf -h\n"
             },
             {
               "name": "Restore cache: object files",
@@ -1251,7 +1255,7 @@
           "id": "build",
           "name": "Build for ${{ matrix.board.id }}",
           "runner": "ubuntu-22.04",
-          "steps_count": 26,
+          "steps_count": 27,
           "needs": [
             "prepare"
           ],
@@ -1316,7 +1320,7 @@
         "[HIGH] UNPINNED_ACTION: Job 'prepare' step 10 uses unpinned action 'docker/setup-buildx-action@v4.4.1'. Pin to a 40-character commit SHA.",
         "[HIGH] UNPINNED_ACTION: Job 'prepare' step 11 uses unpinned action 'docker/login-action@v4.8.0'. Pin to a 40-character commit SHA.",
         "[HIGH] UNPINNED_ACTION: Job 'prepare' step 12 uses unpinned action 'docker/build-push-action@v7.4.0'. Pin to a 40-character commit SHA.",
-        "[HIGH] UNPINNED_ACTION: Job 'build' step 16 uses unpinned action 'shogo82148/actions-upload-release-asset@v1.10.7'. Pin to a 40-character commit SHA.",
+        "[HIGH] UNPINNED_ACTION: Job 'build' step 17 uses unpinned action 'shogo82148/actions-upload-release-asset@v1.10.7'. Pin to a 40-character commit SHA.",
         "[HIGH] UNPINNED_ACTION: Job 'sign' step 3 uses unpinned action 'sigstore/cosign-installer@v4.1.4'. Pin to a 40-character commit SHA.",
         "[HIGH] UNPINNED_ACTION: Job 'sign' step 8 uses unpinned action 'shogo82148/actions-upload-release-asset@v1.10.7'. Pin to a 40-character commit SHA.",
         "[HIGH] UNPINNED_ACTION: Job 'bump_version' step 2 uses unpinned action 'home-assistant/actions/helpers/git-init@2026.11.0'. Pin to a 40-character commit SHA.",
@@ -1349,8 +1353,8 @@
           "message": "HIGH: Job 'bump_version' performs deployment without an upstream test job in its 'needs:' chain.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/build.yaml",
-          "start_line": 609,
-          "end_line": 651,
+          "start_line": 614,
+          "end_line": 656,
           "remediation": "Add a 'needs:' dependency on a test or verification job before executing deployment steps."
         },
         {
@@ -1390,11 +1394,11 @@
           "rule_id": "ATRUSS-PIPE-008",
           "type": "UNPINNED_ACTION",
           "severity": "HIGH",
-          "message": "Job 'build' step 16 uses unpinned action 'shogo82148/actions-upload-release-asset@v1.10.7'. Pin to a 40-character commit SHA.",
+          "message": "Job 'build' step 17 uses unpinned action 'shogo82148/actions-upload-release-asset@v1.10.7'. Pin to a 40-character commit SHA.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/build.yaml",
-          "start_line": 411,
-          "end_line": 411,
+          "start_line": 416,
+          "end_line": 416,
           "remediation": "Pin third-party actions to a full 40-character commit SHA (for example, uses: owner/action@<40-hex-sha> # v1.2.3)."
         },
         {
@@ -1404,8 +1408,8 @@
           "message": "Job 'sign' step 3 uses unpinned action 'sigstore/cosign-installer@v4.1.4'. Pin to a 40-character commit SHA.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/build.yaml",
-          "start_line": 555,
-          "end_line": 555,
+          "start_line": 560,
+          "end_line": 560,
           "remediation": "Pin third-party actions to a full 40-character commit SHA (for example, uses: owner/action@<40-hex-sha> # v1.2.3)."
         },
         {
@@ -1415,8 +1419,8 @@
           "message": "Job 'sign' step 8 uses unpinned action 'shogo82148/actions-upload-release-asset@v1.10.7'. Pin to a 40-character commit SHA.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/build.yaml",
-          "start_line": 586,
-          "end_line": 586,
+          "start_line": 591,
+          "end_line": 591,
           "remediation": "Pin third-party actions to a full 40-character commit SHA (for example, uses: owner/action@<40-hex-sha> # v1.2.3)."
         },
         {
@@ -1426,8 +1430,8 @@
           "message": "Job 'bump_version' step 2 uses unpinned action 'home-assistant/actions/helpers/git-init@2026.11.0'. Pin to a 40-character commit SHA.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/build.yaml",
-          "start_line": 623,
-          "end_line": 623,
+          "start_line": 628,
+          "end_line": 628,
           "remediation": "Pin third-party actions to a full 40-character commit SHA (for example, uses: owner/action@<40-hex-sha> # v1.2.3)."
         },
         {
@@ -1437,8 +1441,8 @@
           "message": "Job 'bump_version' step 3 uses unpinned action 'home-assistant/actions/helpers/version-push@2026.11.0'. Pin to a 40-character commit SHA.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/build.yaml",
-          "start_line": 630,
-          "end_line": 630,
+          "start_line": 635,
+          "end_line": 635,
           "remediation": "Pin third-party actions to a full 40-character commit SHA (for example, uses: owner/action@<40-hex-sha> # v1.2.3)."
         },
         {
@@ -1448,8 +1452,8 @@
           "message": "Job 'bump_version' step 4 uses unpinned action 'home-assistant/actions/helpers/version-push@2026.11.0'. Pin to a 40-character commit SHA.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/build.yaml",
-          "start_line": 639,
-          "end_line": 639,
+          "start_line": 644,
+          "end_line": 644,
           "remediation": "Pin third-party actions to a full 40-character commit SHA (for example, uses: owner/action@<40-hex-sha> # v1.2.3)."
         },
         {
@@ -1459,8 +1463,8 @@
           "message": "Job 'test' omits least-privilege 'permissions:' or sets write-all.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/build.yaml",
-          "start_line": 525,
-          "end_line": 531,
+          "start_line": 530,
+          "end_line": 536,
           "remediation": "Declare explicit least-privilege 'permissions:' (for example, contents: read) at the workflow or job level."
         },
         {
@@ -1470,8 +1474,8 @@
           "message": "Job 'update_index' omits least-privilege 'permissions:' or sets write-all.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/build.yaml",
-          "start_line": 594,
-          "end_line": 607,
+          "start_line": 599,
+          "end_line": 612,
           "remediation": "Declare explicit least-privilege 'permissions:' (for example, contents: read) at the workflow or job level."
         },
         {
@@ -1481,8 +1485,8 @@
           "message": "Job 'bump_version' omits least-privilege 'permissions:' or sets write-all.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/build.yaml",
-          "start_line": 609,
-          "end_line": 651,
+          "start_line": 614,
+          "end_line": 656,
           "remediation": "Declare explicit least-privilege 'permissions:' (for example, contents: read) at the workflow or job level."
         },
         {
@@ -1504,7 +1508,7 @@
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/build.yaml",
           "start_line": 285,
-          "end_line": 524,
+          "end_line": 529,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         },
         {
@@ -1514,8 +1518,8 @@
           "message": "Job 'sign' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/build.yaml",
-          "start_line": 533,
-          "end_line": 593,
+          "start_line": 538,
+          "end_line": 598,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         },
         {
@@ -1525,8 +1529,8 @@
           "message": "Job 'bump_version' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/build.yaml",
-          "start_line": 609,
-          "end_line": 651,
+          "start_line": 614,
+          "end_line": 656,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         }
       ],
@@ -2079,6 +2083,111 @@
       }
     },
     {
+      "id": "test-pr.yaml",
+      "path": ".github/workflows/test-pr.yaml",
+      "name": "OS test (PR)",
+      "triggers": [
+        "pull_request"
+      ],
+      "jobs": {
+        "version": {
+          "name": "Get latest dev version",
+          "if": "startsWith(github.event.pull_request.head.ref, 'renovate/')",
+          "runs-on": "ubuntu-22.04",
+          "outputs": {
+            "version": "${{ steps.version.outputs.version }}"
+          },
+          "steps": [
+            {
+              "name": "Get OVA version from the dev channel",
+              "id": "version",
+              "run": "version=$(curl -fsSL https://version.home-assistant.io/dev.json | jq -er '.hassos.ova')\necho \"version=${version}\" >> \"$GITHUB_OUTPUT\"\n"
+            }
+          ]
+        },
+        "test": {
+          "name": "Test OS image",
+          "needs": "version",
+          "uses": "./.github/workflows/test.yaml",
+          "with": {
+            "use-artifact": false,
+            "version": "${{ needs.version.outputs.version }}"
+          }
+        }
+      },
+      "job_nodes": [
+        {
+          "id": "version",
+          "name": "Get latest dev version",
+          "runner": "ubuntu-22.04",
+          "steps_count": 1,
+          "needs": [],
+          "environment": null
+        },
+        {
+          "id": "test",
+          "name": "Test OS image",
+          "runner": "unspecified",
+          "steps_count": 0,
+          "needs": [
+            "version"
+          ],
+          "environment": null
+        }
+      ],
+      "dag_metrics": {
+        "node_count": 2,
+        "edge_count": 1,
+        "is_valid_dag": true,
+        "max_depth": 1
+      },
+      "findings": [
+        "[LOW] NO_TIMEOUT: Job 'version' omits 'timeout-minutes', risking 360-minute hung runners."
+      ],
+      "anti_patterns": [
+        {
+          "rule_id": "ATRUSS-PIPE-012",
+          "type": "NO_TIMEOUT",
+          "severity": "LOW",
+          "message": "Job 'version' omits 'timeout-minutes', risking 360-minute hung runners.",
+          "entity_type": "PIPELINE",
+          "file_source": ".github/workflows/test-pr.yaml",
+          "start_line": 15,
+          "end_line": 27,
+          "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
+        }
+      ],
+      "cross_workflow_edges": [
+        {
+          "source_workflow": ".github/workflows/test-pr.yaml",
+          "source_job": "test",
+          "target_workflow": ".github/workflows/test.yaml",
+          "edge_type": "workflow_call"
+        }
+      ],
+      "blast_radius": {
+        "betweenness_centrality": {
+          "test": 0.0,
+          "version": 0.0
+        },
+        "pagerank": {
+          "test": 0.649123,
+          "version": 0.350877
+        },
+        "downstream_impact": {
+          "test": [],
+          "version": [
+            "test"
+          ]
+        },
+        "critical_nodes": [
+          "test",
+          "version"
+        ],
+        "max_blast_radius": 1
+      }
+    },
+    {
       "id": "test.yaml",
       "path": ".github/workflows/test.yaml",
       "name": "Test HAOS image",
@@ -2117,7 +2226,7 @@
             {
               "name": "Download HAOS image",
               "if": "${{ !inputs.use-artifact }}",
-              "run": "curl -sfL -o haos.qcow2.xz  https://os-artifacts.home-assistant.io/${{github.event.inputs.version}}/haos_ova-${{github.event.inputs.version}}.qcow2.xz\n"
+              "run": "curl -sfL -o haos.qcow2.xz  https://os-artifacts.home-assistant.io/${{ inputs.version }}/haos_ova-${{ inputs.version }}.qcow2.xz\n"
             },
             {
               "name": "Get OS image artifact",
@@ -2258,17 +2367,17 @@
   ],
   "architecture_components": [],
   "scorecard": {
-    "overall_score": 39.56,
+    "overall_score": 39.09,
     "overall_grade": "F",
-    "technical_debt_score": 60.44,
-    "remediation_hours": 79.36,
+    "technical_debt_score": 60.91,
+    "remediation_hours": 79.99,
     "dimensions": {
       "code_quality": {
         "name": "Code Quality",
-        "score": 41.96,
+        "score": 41.92,
         "grade": "F",
         "weight": 0.2,
-        "details": "avg_cc=4.51, max_cc=45, duplication=55.02%, dead_code=1"
+        "details": "avg_cc=4.52, max_cc=45, duplication=55.08%, dead_code=1"
       },
       "security": {
         "name": "Security",
@@ -2279,10 +2388,10 @@
       },
       "maintainability": {
         "name": "Maintainability",
-        "score": 47.77,
+        "score": 47.74,
         "grade": "F",
         "weight": 0.15,
-        "details": "avg_cognitive=6.41, max_cognitive=89, fitness_violations=3, oversized_files=1"
+        "details": "avg_cognitive=6.42, max_cognitive=89, fitness_violations=3, oversized_files=1"
       },
       "test_coverage": {
         "name": "Test Coverage",
@@ -2300,19 +2409,19 @@
       },
       "pipeline_health": {
         "name": "Pipeline Health",
-        "score": 5.0,
+        "score": 2.0,
         "grade": "F",
         "weight": 0.15,
-        "details": "workflows=10, operational_antipatterns=17, parallel_branches=True"
+        "details": "workflows=11, operational_antipatterns=18, parallel_branches=True"
       }
     }
   },
   "dependencies": [
     {
       "name": "labgrid",
-      "version": "26.0.1",
+      "version": "26.1",
       "ecosystem": "PyPI",
-      "purl": "pkg:pypi/labgrid@26.0.1",
+      "purl": "pkg:pypi/labgrid@26.1",
       "manifest_file": "tests/requirements.txt",
       "line": 1,
       "is_direct": true,
@@ -2355,8 +2464,8 @@
       "type": "PRIVATE_KEY",
       "severity": "CRITICAL",
       "file_source": ".github/workflows/build.yaml",
-      "start_line": 326,
-      "end_line": 326,
+      "start_line": 330,
+      "end_line": 330,
       "redacted_snippet": "-----BEGIN ... PRIVATE KEY----- [REDACTED]",
       "entropy": 4.2659,
       "message": "Private key material header detected."
@@ -2367,7 +2476,7 @@
       "rule_id": "ATRUSS-ARCH-005",
       "type": "COMPLEXITY_THRESHOLD",
       "severity": "MEDIUM",
-      "message": "Repository duplication_pct (55.02) exceeds policy threshold (15.0).",
+      "message": "Repository duplication_pct (55.08) exceeds policy threshold (15.0).",
       "source_component": "buildroot-external/scripts/kconfiglib.py",
       "target_component": "duplication_pct",
       "source_layer": "REPOSITORY",
@@ -2433,21 +2542,21 @@
       "relationship": "DEPLOYS_TO"
     },
     {
-      "source": "a69f4d3b-ed45-436f-ae88-b9ffbfb0340f",
+      "source": "8921a89e-740a-4a40-94a2-fd89a97578a7",
       "source_type": "code_module",
       "target": "build.yaml#prepare",
       "target_type": "ci_job",
       "relationship": "BUILT_BY"
     },
     {
-      "source": "a69f4d3b-ed45-436f-ae88-b9ffbfb0340f",
+      "source": "8921a89e-740a-4a40-94a2-fd89a97578a7",
       "source_type": "code_module",
       "target": "pr-checks.yml#linters",
       "target_type": "ci_job",
       "relationship": "BUILT_BY"
     },
     {
-      "source": "a69f4d3b-ed45-436f-ae88-b9ffbfb0340f",
+      "source": "8921a89e-740a-4a40-94a2-fd89a97578a7",
       "source_type": "code_module",
       "target": "Dockerfile",
       "target_type": "container",

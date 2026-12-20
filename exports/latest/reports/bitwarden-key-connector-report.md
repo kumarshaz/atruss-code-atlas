@@ -16,7 +16,7 @@ description: Arc42 and Pipeline report for bitwarden/key-connector
 - **component_count**: 31
 - **dead_code_count**: 16
 - **dead_code_symbols**: 16 entry(ies)
-- **duplication_pct**: 80.0
+- **duplication_pct**: 80.02
 - **file_complexities**: 25 entry(ies)
 - **files_analyzed**: 81
 - **fitness_passed**: False
@@ -111,11 +111,11 @@ graph TD;
 
 - **Overall Grade**: `F` (44.30/100)
 - **Technical Debt Score**: 55.70
-- **Estimated Remediation Effort**: 125.42h
+- **Estimated Remediation Effort**: 125.43h
 
 | Dimension | Grade | Score | Weight | Details |
 | :--- | :---: | :---: | :---: | :--- |
-| Code Quality | `F` | 55.00 | 0.20 | avg_cc=1.33, max_cc=13, duplication=80.00%, dead_code=16 |
+| Code Quality | `F` | 55.00 | 0.20 | avg_cc=1.33, max_cc=13, duplication=80.02%, dead_code=16 |
 | Dependency Health | `B` | 85.00 | 0.15 | dependencies=32, outdated=0, vulnerable=0, has_lockfile=False |
 | Maintainability | `F` | 0.00 | 0.15 | avg_cognitive=0.38, max_cognitive=16, fitness_violations=22, oversized_files=1 |
 | Pipeline Health | `D` | 67.00 | 0.15 | workflows=6, operational_antipatterns=7, parallel_branches=False |
@@ -145,7 +145,7 @@ graph TD;
 - **[HIGH] `ATRUSS-ARCH-004` (CIRCULAR_DEPENDENCY)**: Circular dependency detected between architectural components. (PostgreSqlDatabaseContextFactory -> SqliteDatabaseContextFactory -> PostgreSqlDatabaseContextFactory)
 - **[HIGH] `ATRUSS-ARCH-004` (CIRCULAR_DEPENDENCY)**: Circular dependency detected between architectural components. (PostgreSqlDatabaseContextFactory -> SqliteDatabaseContextFactory -> SqlServerDatabaseContextFactory -> PostgreSqlDatabaseContextFactory)
 - **[HIGH] `ATRUSS-ARCH-004` (CIRCULAR_DEPENDENCY)**: Circular dependency detected between architectural components. (SqlServerDatabaseContextFactory -> SqliteDatabaseContextFactory -> SqlServerDatabaseContextFactory)
-- **[MEDIUM] `ATRUSS-ARCH-005` (COMPLEXITY_THRESHOLD)**: Repository duplication_pct (80.0) exceeds policy threshold (15.0).
+- **[MEDIUM] `ATRUSS-ARCH-005` (COMPLEXITY_THRESHOLD)**: Repository duplication_pct (80.02) exceeds policy threshold (15.0).
 
 ## Supply Chain Dependencies, Vulnerabilities & Secrets
 

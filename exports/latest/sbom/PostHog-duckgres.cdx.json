@@ -2,7 +2,7 @@
   "$schema": "http://cyclonedx.org/schema/bom-1.6.schema.json",
   "bomFormat": "CycloneDX",
   "specVersion": "1.6",
-  "serialNumber": "urn:uuid:3ba940eb-e0a0-40c0-8a81-62dee332f19d",
+  "serialNumber": "urn:uuid:379d1ac7-5bdd-45e4-b1f9-74011c6d1405",
   "version": 1,
   "metadata": {
     "tools": {
@@ -16,9 +16,9 @@
     },
     "component": {
       "type": "application",
-      "bom-ref": "pkg:github/PostHog/duckgres@7f25d9b937099c129a03fcae4b67092f00824561",
+      "bom-ref": "pkg:github/PostHog/duckgres@0db9dd679c92273c289e4f3b333222f9892b86f4",
       "name": "PostHog/duckgres",
-      "version": "7f25d9b937099c129a03fcae4b67092f00824561"
+      "version": "0db9dd679c92273c289e4f3b333222f9892b86f4"
     }
   },
   "components": [
@@ -20470,7 +20470,7 @@
   ],
   "dependencies": [
     {
-      "ref": "pkg:github/PostHog/duckgres@7f25d9b937099c129a03fcae4b67092f00824561",
+      "ref": "pkg:github/PostHog/duckgres@0db9dd679c92273c289e4f3b333222f9892b86f4",
       "dependsOn": [
         "pkg:cargo/native-tls@0.2",
         "pkg:cargo/postgres-native-tls@0.5",
@@ -25065,6 +25065,39 @@
       ]
     },
     {
+      "id": "GHSA-p4f5-76q4-ffq7",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/GHSA-p4f5-76q4-ffq7"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:npm/vite@6.4.3",
+          "versions": [
+            {
+              "version": "6.4.3",
+              "status": "affected"
+            }
+          ]
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "REACHABLE_FROM_RUNTIME"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "controlplane/admin/ui/package-lock.json"
+        }
+      ]
+    },
+    {
       "id": "GHSA-q2hr-2g5m-vwhr",
       "source": {
         "name": "OSV",
@@ -25519,6 +25552,72 @@
         {
           "name": "atruss:reachability",
           "value": "REACHABLE_FROM_RUNTIME"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "controlplane/admin/ui/package-lock.json"
+        }
+      ]
+    },
+    {
+      "id": "GHSA-rfgr-cjwv-66j6",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/GHSA-rfgr-cjwv-66j6"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:npm/semver@6.3.1",
+          "versions": [
+            {
+              "version": "6.3.1",
+              "status": "affected"
+            }
+          ]
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "UNREACHABLE_DORMANT"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "controlplane/admin/ui/package-lock.json"
+        }
+      ]
+    },
+    {
+      "id": "GHSA-rfgr-cjwv-66j6",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/GHSA-rfgr-cjwv-66j6"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:npm/semver@7.8.5",
+          "versions": [
+            {
+              "version": "7.8.5",
+              "status": "affected"
+            }
+          ]
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "UNREACHABLE_DORMANT"
         },
         {
           "name": "atruss:manifest_file",

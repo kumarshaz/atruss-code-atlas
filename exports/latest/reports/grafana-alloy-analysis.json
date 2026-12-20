@@ -1,18 +1,18 @@
 {
   "repository": "grafana/alloy",
-  "sha": "79ab8a65e2bd0bd7f0198b07b0b490ebecbe7174",
+  "sha": "cf7134e1f803181155fea9dd3a640f389f241538",
   "ecosystem": "Go",
   "metrics": {
-    "files_analyzed": 2365,
-    "loc": 442430,
-    "sloc": 355975,
-    "component_count": 349,
+    "files_analyzed": 2390,
+    "loc": 447384,
+    "sloc": 359985,
+    "component_count": 352,
     "avg_cyclomatic_complexity": 3.42,
     "max_cyclomatic_complexity": 21,
     "ast_engine": "tree-sitter",
     "avg_cognitive_complexity": 3.67,
     "max_cognitive_complexity": 39,
-    "duplication_pct": 0.54,
+    "duplication_pct": 0.53,
     "dead_code_count": 0,
     "dead_code_symbols": [],
     "file_complexities": [
@@ -669,7 +669,7 @@
         "confidence": 1.0
       }
     ],
-    "test_file_count": 1202,
+    "test_file_count": 1232,
     "framework": "Go Service",
     "fitness_passed": false,
     "fitness_violation_count": 2
@@ -7089,7 +7089,7 @@
                 "REF_NAME": "${{ github.ref_name }}",
                 "DRY_RUN": "${{ inputs.dry_run }}"
               },
-              "run": "if [[ \"$REF_TYPE\" != \"tag\" ]]; then\n  echo \"::error::This workflow must be run from a tag, not a branch. Change the ref to a release tag (e.g., v1.14.0).\"\n  exit 1\nfi\nif [[ \"$REF_NAME\" != v* ]]; then\n  echo \"::error::Tag must start with 'v' (e.g., v1.14.0). Got: $REF_NAME\"\n  exit 1\nfi\nif [[ \"$DRY_RUN\" == \"true\" ]]; then\n  echo \"Dry run enabled for $REF_NAME. The following would run:\"\n  echo \"  - Publish Linux container images\"\n  echo \"  - Publish Windows container image\"\n  echo \"  - Build macOS binaries on a native macOS runner\"\n  echo \"  - Build and sign Windows executables and installer\"\n  echo \"  - Upload release artifacts to GitHub\"\n  echo \"  - Submit WinGet manifest\"\n  echo \"::error::Set dry_run to false to publish.\"\n  exit 1\nfi\n"
+              "run": "if [[ \"$REF_TYPE\" != \"tag\" ]]; then\n  echo \"::error::This workflow must be run from a tag, not a branch. Change the ref to a release tag (e.g., v1.14.0).\"\n  exit 1\nfi\nif [[ \"$REF_NAME\" != v* ]]; then\n  echo \"::error::Tag must start with 'v' (e.g., v1.14.0). Got: $REF_NAME\"\n  exit 1\nfi\nif [[ \"$DRY_RUN\" == \"true\" ]]; then\n  echo \"Dry run enabled for $REF_NAME. The following would run:\"\n  echo \"  - Publish Linux container images\"\n  echo \"  - Publish Windows container image\"\n  echo \"  - Build Linux and FreeBSD binaries and Linux packages\"\n  echo \"  - Build macOS binaries on a native macOS runner\"\n  echo \"  - Build and sign Windows executables and installer\"\n  echo \"  - Upload release artifacts to GitHub\"\n  echo \"  - Submit WinGet manifest\"\n  echo \"::error::Set dry_run to false to publish.\"\n  exit 1\nfi\n"
             }
           ]
         },
@@ -7186,8 +7186,8 @@
             }
           ]
         },
-        "build_alloy": {
-          "name": "Build Alloy",
+        "build_alloy_binaries": {
+          "name": "Build Alloy (${{ matrix.target }})",
           "container": "grafana/alloy-build-image:v0.1.40@sha256:475ef033a339fd7974a9772965d1fddbaf7288aa71e8d95ce0ee7280a2dbd501",
           "runs-on": {
             "labels": "github-hosted-ubuntu-x64-large"
@@ -7195,6 +7195,20 @@
           "needs": [
             "build_ui"
           ],
+          "strategy": {
+            "fail-fast": true,
+            "matrix": {
+              "target": [
+                "linux-amd64",
+                "linux-arm64",
+                "linux-ppc64le",
+                "linux-s390x",
+                "freebsd-amd64",
+                "boringcrypto-linux-amd64",
+                "boringcrypto-linux-arm64"
+              ]
+            }
+          },
           "steps": [
             {
               "name": "Checkout code",
@@ -7218,26 +7232,77 @@
             },
             {
               "name": "Build",
-              "run": "RELEASE_BUILD=1 SKIP_CODE_GENERATION=1 SKIP_UI_BUILD=1 make -j4 dist\n",
+              "run": "make \"dist/alloy-${MATRIX_TARGET}\"\n",
               "env": {
+                "RELEASE_BUILD": "1",
+                "SKIP_CODE_GENERATION": "1",
+                "SKIP_UI_BUILD": "1",
+                "MATRIX_TARGET": "${{ matrix.target }}",
                 "VERSION": "${{ env.RELEASE_TAG }}"
               }
             },
             {
-              "name": "Publish dist",
+              "name": "Publish binary",
               "uses": "actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a",
               "with": {
-                "name": "dist",
-                "path": "./dist",
+                "name": "dist-${{ matrix.target }}",
+                "path": "./dist/alloy-${{ matrix.target }}",
                 "if-no-files-found": "error"
+              }
+            }
+          ]
+        },
+        "build_alloy_packages": {
+          "name": "Build Alloy DEB and RPM packages",
+          "container": "grafana/alloy-build-image:v0.1.40@sha256:475ef033a339fd7974a9772965d1fddbaf7288aa71e8d95ce0ee7280a2dbd501",
+          "runs-on": {
+            "labels": "github-hosted-ubuntu-x64-large"
+          },
+          "needs": [
+            "build_alloy_binaries"
+          ],
+          "steps": [
+            {
+              "name": "Checkout code",
+              "uses": "actions/checkout@df4cb1c069e1874edd31b4311f1884172cec0e10",
+              "with": {
+                "ref": "${{ env.RELEASE_TAG }}",
+                "persist-credentials": false
               }
             },
             {
-              "name": "Publish unsigned Windows executables",
+              "name": "Set ownership",
+              "run": "# This is to fix Git not liking owner of the checkout directory\nchown -R $(id -u):$(id -g) $PWD\n"
+            },
+            {
+              "name": "Download Linux binaries",
+              "uses": "actions/download-artifact@3e5f45b2cfb9172054b4087a40e8e0b5a5461e7c",
+              "with": {
+                "pattern": "dist-linux-*",
+                "path": "dist",
+                "merge-multiple": true
+              }
+            },
+            {
+              "name": "Restore executable bits",
+              "run": "chmod +x dist/alloy-linux-*"
+            },
+            {
+              "name": "Build packages",
+              "run": "make -o dist/alloy-linux-amd64 -o dist/alloy-linux-arm64 -o dist/alloy-linux-ppc64le -o dist/alloy-linux-s390x -j4 dist-alloy-packages\n",
+              "env": {
+                "RELEASE_BUILD": "1",
+                "SKIP_CODE_GENERATION": "1",
+                "SKIP_UI_BUILD": "1",
+                "VERSION": "${{ env.RELEASE_TAG }}"
+              }
+            },
+            {
+              "name": "Publish packages",
               "uses": "actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a",
               "with": {
-                "name": "windows-executables",
-                "path": "./dist/alloy-windows-amd64.exe\n./dist.temp/alloy-service-windows-amd64.exe\n",
+                "name": "dist-packages",
+                "path": "./dist/*.deb\n./dist/*.rpm\n",
                 "if-no-files-found": "error"
               }
             }
@@ -7294,6 +7359,57 @@
             }
           ]
         },
+        "build_alloy_windows": {
+          "name": "Build Alloy for Windows",
+          "container": "grafana/alloy-build-image:v0.1.40@sha256:475ef033a339fd7974a9772965d1fddbaf7288aa71e8d95ce0ee7280a2dbd501",
+          "runs-on": {
+            "labels": "github-hosted-ubuntu-x64-large"
+          },
+          "needs": [
+            "build_ui"
+          ],
+          "steps": [
+            {
+              "name": "Checkout code",
+              "uses": "actions/checkout@df4cb1c069e1874edd31b4311f1884172cec0e10",
+              "with": {
+                "ref": "${{ env.RELEASE_TAG }}",
+                "persist-credentials": false
+              }
+            },
+            {
+              "name": "Set ownership",
+              "run": "# This is to fix Git not liking owner of the checkout directory\nchown -R $(id -u):$(id -g) $PWD\n"
+            },
+            {
+              "name": "Download UI assets",
+              "uses": "actions/download-artifact@3e5f45b2cfb9172054b4087a40e8e0b5a5461e7c",
+              "with": {
+                "name": "ui-dist",
+                "path": "./internal/web/ui/dist"
+              }
+            },
+            {
+              "name": "Build",
+              "run": "make dist/alloy-windows-amd64.exe dist.temp/alloy-service-windows-amd64.exe\n",
+              "env": {
+                "RELEASE_BUILD": "1",
+                "SKIP_CODE_GENERATION": "1",
+                "SKIP_UI_BUILD": "1",
+                "VERSION": "${{ env.RELEASE_TAG }}"
+              }
+            },
+            {
+              "name": "Publish unsigned Windows executables",
+              "uses": "actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a",
+              "with": {
+                "name": "windows-executables",
+                "path": "./dist/alloy-windows-amd64.exe\n./dist.temp/alloy-service-windows-amd64.exe\n",
+                "if-no-files-found": "error"
+              }
+            }
+          ]
+        },
         "sign_alloy_windows": {
           "name": "Sign Alloy executables for Windows",
           "runs-on": "windows-2025",
@@ -7301,7 +7417,7 @@
             "name": "azure-trusted-signing"
           },
           "needs": [
-            "build_alloy"
+            "build_alloy_windows"
           ],
           "permissions": {
             "contents": "read",
@@ -7472,6 +7588,8 @@
             "labels": "github-hosted-ubuntu-x64-large"
           },
           "needs": [
+            "build_alloy_binaries",
+            "build_alloy_packages",
             "build_alloy_darwin",
             "sign_alloy_windows_installer",
             "export_sbom"
@@ -7505,16 +7623,9 @@
               "name": "Download dist",
               "uses": "actions/download-artifact@3e5f45b2cfb9172054b4087a40e8e0b5a5461e7c",
               "with": {
-                "name": "dist",
-                "path": "dist"
-              }
-            },
-            {
-              "name": "Download macOS binaries",
-              "uses": "actions/download-artifact@3e5f45b2cfb9172054b4087a40e8e0b5a5461e7c",
-              "with": {
-                "name": "dist-darwin",
-                "path": "dist"
+                "pattern": "dist-*",
+                "path": "dist",
+                "merge-multiple": true
               }
             },
             {
@@ -7629,12 +7740,22 @@
           "environment": null
         },
         {
-          "id": "build_alloy",
-          "name": "Build Alloy",
+          "id": "build_alloy_binaries",
+          "name": "Build Alloy (${{ matrix.target }})",
+          "runner": "labels:github-hosted-ubuntu-x64-large",
+          "steps_count": 5,
+          "needs": [
+            "build_ui"
+          ],
+          "environment": null
+        },
+        {
+          "id": "build_alloy_packages",
+          "name": "Build Alloy DEB and RPM packages",
           "runner": "labels:github-hosted-ubuntu-x64-large",
           "steps_count": 6,
           "needs": [
-            "build_ui"
+            "build_alloy_binaries"
           ],
           "environment": null
         },
@@ -7649,12 +7770,22 @@
           "environment": null
         },
         {
+          "id": "build_alloy_windows",
+          "name": "Build Alloy for Windows",
+          "runner": "labels:github-hosted-ubuntu-x64-large",
+          "steps_count": 5,
+          "needs": [
+            "build_ui"
+          ],
+          "environment": null
+        },
+        {
           "id": "sign_alloy_windows",
           "name": "Sign Alloy executables for Windows",
           "runner": "windows-2025",
           "steps_count": 2,
           "needs": [
-            "build_alloy"
+            "build_alloy_windows"
           ],
           "environment": "azure-trusted-signing"
         },
@@ -7692,8 +7823,10 @@
           "id": "upload_release_artifacts",
           "name": "Upload release artifacts",
           "runner": "labels:github-hosted-ubuntu-x64-large",
-          "steps_count": 10,
+          "steps_count": 9,
           "needs": [
+            "build_alloy_binaries",
+            "build_alloy_packages",
             "build_alloy_darwin",
             "sign_alloy_windows_installer",
             "export_sbom"
@@ -7702,8 +7835,8 @@
         }
       ],
       "dag_metrics": {
-        "node_count": 14,
-        "edge_count": 15,
+        "node_count": 16,
+        "edge_count": 19,
         "is_valid_dag": true,
         "max_depth": 6
       },
@@ -7718,8 +7851,10 @@
         "[HIGH] NO_TEST_GATE: HIGH: Job 'upload_release_artifacts' performs deployment without an upstream test job in its 'needs:' chain.",
         "[LOW] NO_TIMEOUT: Job 'validate' omits 'timeout-minutes', risking 360-minute hung runners.",
         "[LOW] NO_TIMEOUT: Job 'build_ui' omits 'timeout-minutes', risking 360-minute hung runners.",
-        "[LOW] NO_TIMEOUT: Job 'build_alloy' omits 'timeout-minutes', risking 360-minute hung runners.",
+        "[LOW] NO_TIMEOUT: Job 'build_alloy_binaries' omits 'timeout-minutes', risking 360-minute hung runners.",
+        "[LOW] NO_TIMEOUT: Job 'build_alloy_packages' omits 'timeout-minutes', risking 360-minute hung runners.",
         "[LOW] NO_TIMEOUT: Job 'build_alloy_darwin' omits 'timeout-minutes', risking 360-minute hung runners.",
+        "[LOW] NO_TIMEOUT: Job 'build_alloy_windows' omits 'timeout-minutes', risking 360-minute hung runners.",
         "[LOW] NO_TIMEOUT: Job 'sign_alloy_windows' omits 'timeout-minutes', risking 360-minute hung runners.",
         "[LOW] NO_TIMEOUT: Job 'build_alloy_windows_installer' omits 'timeout-minutes', risking 360-minute hung runners.",
         "[LOW] NO_TIMEOUT: Job 'sign_alloy_windows_installer' omits 'timeout-minutes', risking 360-minute hung runners.",
@@ -7734,8 +7869,8 @@
           "message": "HIGH: Job 'publish_linux_container' performs deployment without an upstream test job in its 'needs:' chain.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/release-publish-alloy-artifacts.yml",
-          "start_line": 51,
-          "end_line": 58,
+          "start_line": 52,
+          "end_line": 59,
           "remediation": "Add a 'needs:' dependency on a test or verification job before executing deployment steps."
         },
         {
@@ -7745,8 +7880,8 @@
           "message": "HIGH: Job 'publish_linux_boringcrypto_container' performs deployment without an upstream test job in its 'needs:' chain.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/release-publish-alloy-artifacts.yml",
-          "start_line": 60,
-          "end_line": 67,
+          "start_line": 61,
+          "end_line": 68,
           "remediation": "Add a 'needs:' dependency on a test or verification job before executing deployment steps."
         },
         {
@@ -7756,8 +7891,8 @@
           "message": "HIGH: Job 'publish_linux_distroless_container' performs deployment without an upstream test job in its 'needs:' chain.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/release-publish-alloy-artifacts.yml",
-          "start_line": 69,
-          "end_line": 76,
+          "start_line": 70,
+          "end_line": 77,
           "remediation": "Add a 'needs:' dependency on a test or verification job before executing deployment steps."
         },
         {
@@ -7767,8 +7902,8 @@
           "message": "HIGH: Job 'publish_linux_boringcrypto_distroless_container' performs deployment without an upstream test job in its 'needs:' chain.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/release-publish-alloy-artifacts.yml",
-          "start_line": 78,
-          "end_line": 85,
+          "start_line": 79,
+          "end_line": 86,
           "remediation": "Add a 'needs:' dependency on a test or verification job before executing deployment steps."
         },
         {
@@ -7778,8 +7913,8 @@
           "message": "HIGH: Job 'publish_windows_container' performs deployment without an upstream test job in its 'needs:' chain.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/release-publish-alloy-artifacts.yml",
-          "start_line": 87,
-          "end_line": 95,
+          "start_line": 88,
+          "end_line": 96,
           "remediation": "Add a 'needs:' dependency on a test or verification job before executing deployment steps."
         },
         {
@@ -7789,8 +7924,8 @@
           "message": "HIGH: Job 'sign_alloy_windows' performs deployment without an upstream test job in its 'needs:' chain.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/release-publish-alloy-artifacts.yml",
-          "start_line": 221,
-          "end_line": 251,
+          "start_line": 328,
+          "end_line": 358,
           "remediation": "Add a 'needs:' dependency on a test or verification job before executing deployment steps."
         },
         {
@@ -7800,8 +7935,8 @@
           "message": "HIGH: Job 'sign_alloy_windows_installer' performs deployment without an upstream test job in its 'needs:' chain.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/release-publish-alloy-artifacts.yml",
-          "start_line": 293,
-          "end_line": 323,
+          "start_line": 400,
+          "end_line": 430,
           "remediation": "Add a 'needs:' dependency on a test or verification job before executing deployment steps."
         },
         {
@@ -7811,8 +7946,8 @@
           "message": "HIGH: Job 'upload_release_artifacts' performs deployment without an upstream test job in its 'needs:' chain.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/release-publish-alloy-artifacts.yml",
-          "start_line": 364,
-          "end_line": 438,
+          "start_line": 471,
+          "end_line": 545,
           "remediation": "Add a 'needs:' dependency on a test or verification job before executing deployment steps."
         },
         {
@@ -7823,7 +7958,7 @@
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/release-publish-alloy-artifacts.yml",
           "start_line": 21,
-          "end_line": 50,
+          "end_line": 51,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         },
         {
@@ -7833,19 +7968,30 @@
           "message": "Job 'build_ui' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/release-publish-alloy-artifacts.yml",
-          "start_line": 99,
-          "end_line": 127,
+          "start_line": 100,
+          "end_line": 128,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         },
         {
           "rule_id": "ATRUSS-PIPE-012",
           "type": "NO_TIMEOUT",
           "severity": "LOW",
-          "message": "Job 'build_alloy' omits 'timeout-minutes', risking 360-minute hung runners.",
+          "message": "Job 'build_alloy_binaries' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/release-publish-alloy-artifacts.yml",
-          "start_line": 129,
-          "end_line": 175,
+          "start_line": 131,
+          "end_line": 184,
+          "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
+        },
+        {
+          "rule_id": "ATRUSS-PIPE-012",
+          "type": "NO_TIMEOUT",
+          "severity": "LOW",
+          "message": "Job 'build_alloy_packages' omits 'timeout-minutes', risking 360-minute hung runners.",
+          "entity_type": "PIPELINE",
+          "file_source": ".github/workflows/release-publish-alloy-artifacts.yml",
+          "start_line": 186,
+          "end_line": 236,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         },
         {
@@ -7855,8 +8001,19 @@
           "message": "Job 'build_alloy_darwin' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/release-publish-alloy-artifacts.yml",
-          "start_line": 179,
-          "end_line": 219,
+          "start_line": 240,
+          "end_line": 280,
+          "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
+        },
+        {
+          "rule_id": "ATRUSS-PIPE-012",
+          "type": "NO_TIMEOUT",
+          "severity": "LOW",
+          "message": "Job 'build_alloy_windows' omits 'timeout-minutes', risking 360-minute hung runners.",
+          "entity_type": "PIPELINE",
+          "file_source": ".github/workflows/release-publish-alloy-artifacts.yml",
+          "start_line": 284,
+          "end_line": 326,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         },
         {
@@ -7866,8 +8023,8 @@
           "message": "Job 'sign_alloy_windows' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/release-publish-alloy-artifacts.yml",
-          "start_line": 221,
-          "end_line": 251,
+          "start_line": 328,
+          "end_line": 358,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         },
         {
@@ -7877,8 +8034,8 @@
           "message": "Job 'build_alloy_windows_installer' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/release-publish-alloy-artifacts.yml",
-          "start_line": 253,
-          "end_line": 291,
+          "start_line": 360,
+          "end_line": 398,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         },
         {
@@ -7888,8 +8045,8 @@
           "message": "Job 'sign_alloy_windows_installer' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/release-publish-alloy-artifacts.yml",
-          "start_line": 293,
-          "end_line": 323,
+          "start_line": 400,
+          "end_line": 430,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         },
         {
@@ -7899,8 +8056,8 @@
           "message": "Job 'export_sbom' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/release-publish-alloy-artifacts.yml",
-          "start_line": 325,
-          "end_line": 362,
+          "start_line": 432,
+          "end_line": 469,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         },
         {
@@ -7910,8 +8067,8 @@
           "message": "Job 'upload_release_artifacts' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/release-publish-alloy-artifacts.yml",
-          "start_line": 364,
-          "end_line": 438,
+          "start_line": 471,
+          "end_line": 545,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         }
       ],
@@ -7949,45 +8106,56 @@
       ],
       "blast_radius": {
         "betweenness_centrality": {
-          "build_alloy": 0.038462,
-          "build_alloy_darwin": 0.00641,
-          "build_alloy_windows_installer": 0.038462,
-          "build_ui": 0.032051,
-          "export_sbom": 0.00641,
+          "build_alloy_binaries": 0.011905,
+          "build_alloy_darwin": 0.002381,
+          "build_alloy_packages": 0.0,
+          "build_alloy_windows": 0.028571,
+          "build_alloy_windows_installer": 0.028571,
+          "build_ui": 0.033333,
+          "export_sbom": 0.004762,
           "publish_linux_boringcrypto_container": 0.0,
           "publish_linux_boringcrypto_distroless_container": 0.0,
           "publish_linux_container": 0.0,
           "publish_linux_distroless_container": 0.0,
           "publish_windows_container": 0.0,
-          "sign_alloy_windows": 0.044872,
-          "sign_alloy_windows_installer": 0.019231,
+          "sign_alloy_windows": 0.033333,
+          "sign_alloy_windows_installer": 0.014286,
           "upload_release_artifacts": 0.0,
           "validate": 0.0
         },
         "pagerank": {
-          "build_alloy": 0.055469,
-          "build_alloy_darwin": 0.055469,
-          "build_alloy_windows_installer": 0.109573,
-          "build_ui": 0.042127,
-          "export_sbom": 0.042127,
-          "publish_linux_boringcrypto_container": 0.042127,
-          "publish_linux_boringcrypto_distroless_container": 0.042127,
-          "publish_linux_container": 0.042127,
-          "publish_linux_distroless_container": 0.042127,
-          "publish_windows_container": 0.042127,
-          "sign_alloy_windows": 0.084714,
-          "sign_alloy_windows_installer": 0.130703,
-          "upload_release_artifacts": 0.231619,
-          "validate": 0.037565
+          "build_alloy_binaries": 0.043204,
+          "build_alloy_darwin": 0.043204,
+          "build_alloy_packages": 0.051148,
+          "build_alloy_windows": 0.043204,
+          "build_alloy_windows_installer": 0.091868,
+          "build_ui": 0.036767,
+          "export_sbom": 0.036767,
+          "publish_linux_boringcrypto_container": 0.036767,
+          "publish_linux_boringcrypto_distroless_container": 0.036767,
+          "publish_linux_container": 0.036767,
+          "publish_linux_distroless_container": 0.036767,
+          "publish_windows_container": 0.036767,
+          "sign_alloy_windows": 0.069509,
+          "sign_alloy_windows_installer": 0.11087,
+          "upload_release_artifacts": 0.256837,
+          "validate": 0.032786
         },
         "downstream_impact": {
-          "build_alloy": [
-            "build_alloy_windows_installer",
-            "sign_alloy_windows",
-            "sign_alloy_windows_installer",
+          "build_alloy_binaries": [
+            "build_alloy_packages",
             "upload_release_artifacts"
           ],
           "build_alloy_darwin": [
+            "upload_release_artifacts"
+          ],
+          "build_alloy_packages": [
+            "upload_release_artifacts"
+          ],
+          "build_alloy_windows": [
+            "build_alloy_windows_installer",
+            "sign_alloy_windows",
+            "sign_alloy_windows_installer",
             "upload_release_artifacts"
           ],
           "build_alloy_windows_installer": [
@@ -7995,8 +8163,10 @@
             "upload_release_artifacts"
           ],
           "build_ui": [
-            "build_alloy",
+            "build_alloy_binaries",
             "build_alloy_darwin",
+            "build_alloy_packages",
+            "build_alloy_windows",
             "build_alloy_windows_installer",
             "sign_alloy_windows",
             "sign_alloy_windows_installer",
@@ -8020,8 +8190,10 @@
           ],
           "upload_release_artifacts": [],
           "validate": [
-            "build_alloy",
+            "build_alloy_binaries",
             "build_alloy_darwin",
+            "build_alloy_packages",
+            "build_alloy_windows",
             "build_alloy_windows_installer",
             "build_ui",
             "export_sbom",
@@ -8040,8 +8212,10 @@
           "sign_alloy_windows_installer",
           "build_alloy_windows_installer",
           "sign_alloy_windows",
-          "build_alloy",
+          "build_alloy_windows",
           "build_ui",
+          "build_alloy_binaries",
+          "build_alloy_packages",
           "build_alloy_darwin",
           "export_sbom",
           "publish_linux_boringcrypto_container",
@@ -8051,7 +8225,7 @@
           "publish_windows_container",
           "validate"
         ],
-        "max_blast_radius": 13
+        "max_blast_radius": 15
       }
     },
     {
@@ -10188,6 +10362,12 @@
     {
       "name": "k8s_test",
       "type": "module",
+      "file": "integration-tests/k8s/tests/mimir-rules-kubernetes/k8s_test.go",
+      "line": 1
+    },
+    {
+      "name": "k8s_test",
+      "type": "module",
       "file": "integration-tests/k8s/tests/otelcol-default-engine/k8s_test.go",
       "line": 1
     },
@@ -10243,6 +10423,12 @@
       "name": "k8s_test",
       "type": "module",
       "file": "integration-tests/k8s/tests/prometheus-operator/k8s_test.go",
+      "line": 1
+    },
+    {
+      "name": "k8s_test",
+      "type": "module",
+      "file": "integration-tests/k8s/tests/prometheus-operator-clustering/k8s_test.go",
       "line": 1
     },
     {
@@ -10519,6 +10705,66 @@
       "name": "main",
       "type": "module",
       "file": "internal/cmd/alloylint/main.go",
+      "line": 1
+    },
+    {
+      "name": "componentpath",
+      "type": "module",
+      "file": "internal/cmd/alloylint/internal/componentpath/componentpath.go",
+      "line": 1
+    },
+    {
+      "name": "componentpath_test",
+      "type": "module",
+      "file": "internal/cmd/alloylint/internal/componentpath/componentpath_test.go",
+      "line": 1
+    },
+    {
+      "name": "component",
+      "type": "module",
+      "file": "internal/cmd/alloylint/internal/componentpath/testdata/src/github.com/grafana/alloy/internal/component/component.go",
+      "line": 1
+    },
+    {
+      "name": "common",
+      "type": "module",
+      "file": "internal/cmd/alloylint/internal/componentpath/testdata/src/github.com/grafana/alloy/internal/component/common/common.go",
+      "line": 1
+    },
+    {
+      "name": "aws",
+      "type": "module",
+      "file": "internal/cmd/alloylint/internal/componentpath/testdata/src/github.com/grafana/alloy/internal/component/discovery/aws/aws.go",
+      "line": 1
+    },
+    {
+      "name": "process",
+      "type": "module",
+      "file": "internal/cmd/alloylint/internal/componentpath/testdata/src/github.com/grafana/alloy/internal/component/loki/process/process.go",
+      "line": 1
+    },
+    {
+      "name": "write",
+      "type": "module",
+      "file": "internal/cmd/alloylint/internal/componentpath/testdata/src/github.com/grafana/alloy/internal/component/loki/write/write.go",
+      "line": 1
+    },
+    {
+      "name": "write_stub",
+      "type": "module",
+      "file": "internal/cmd/alloylint/internal/componentpath/testdata/src/github.com/grafana/alloy/internal/component/loki/write/write_stub.go",
+      "line": 1
+    },
+    {
+      "name": "write_test",
+      "type": "module",
+      "file": "internal/cmd/alloylint/internal/componentpath/testdata/src/github.com/grafana/alloy/internal/component/loki/write/write_test.go",
+      "line": 1
+    },
+    {
+      "name": "scrape",
+      "type": "module",
+      "file": "internal/cmd/alloylint/internal/componentpath/testdata/src/github.com/grafana/alloy/internal/component/prometheus/scrape/scrape.go",
       "line": 1
     },
     {
@@ -11026,78 +11272,6 @@
       "line": 1
     },
     {
-      "name": "entry_handler_test",
-      "type": "module",
-      "file": "internal/component/common/loki/entry_handler_test.go",
-      "line": 1
-    },
-    {
-      "name": "entry_test",
-      "type": "module",
-      "file": "internal/component/common/loki/entry_test.go",
-      "line": 1
-    },
-    {
-      "name": "fanout",
-      "type": "module",
-      "file": "internal/component/common/loki/fanout.go",
-      "line": 1
-    },
-    {
-      "name": "fanout_v2",
-      "type": "module",
-      "file": "internal/component/common/loki/fanout_v2.go",
-      "line": 1
-    },
-    {
-      "name": "fanout_v2_test",
-      "type": "module",
-      "file": "internal/component/common/loki/fanout_v2_test.go",
-      "line": 1
-    },
-    {
-      "name": "receiver",
-      "type": "module",
-      "file": "internal/component/common/loki/receiver.go",
-      "line": 1
-    },
-    {
-      "name": "receiver_v2",
-      "type": "module",
-      "file": "internal/component/common/loki/receiver_v2.go",
-      "line": 1
-    },
-    {
-      "name": "batch",
-      "type": "module",
-      "file": "internal/component/common/loki/client/batch.go",
-      "line": 1
-    },
-    {
-      "name": "batch_test",
-      "type": "module",
-      "file": "internal/component/common/loki/client/batch_test.go",
-      "line": 1
-    },
-    {
-      "name": "config",
-      "type": "module",
-      "file": "internal/component/common/loki/client/config.go",
-      "line": 1
-    },
-    {
-      "name": "consumer",
-      "type": "module",
-      "file": "internal/component/common/loki/client/consumer.go",
-      "line": 1
-    },
-    {
-      "name": "consumer_fanout",
-      "type": "module",
-      "file": "internal/component/common/loki/client/consumer_fanout.go",
-      "line": 1
-    },
-    {
       "name": "@grafana/alloy-release-please-runner",
       "type": "MODULE",
       "file": "build-tools/release-please-runner/package.json",
@@ -11435,6 +11609,12 @@
       "line": 1
     },
     {
+      "name": "extra-ports-nodeport-values",
+      "type": "module",
+      "file": "operations/helm/charts/alloy/ci/extra-ports-nodeport-values.yaml",
+      "line": 1
+    },
+    {
       "name": "extra-ports-values",
       "type": "module",
       "file": "operations/helm/charts/alloy/ci/extra-ports-values.yaml",
@@ -11513,9 +11693,21 @@
       "line": 1
     },
     {
+      "name": "rbac-cluster-rules-only-values",
+      "type": "module",
+      "file": "operations/helm/charts/alloy/ci/rbac-cluster-rules-only-values.yaml",
+      "line": 1
+    },
+    {
       "name": "rbac-empty-rules-values",
       "type": "module",
       "file": "operations/helm/charts/alloy/ci/rbac-empty-rules-values.yaml",
+      "line": 1
+    },
+    {
+      "name": "rbac-rules-only-values",
+      "type": "module",
+      "file": "operations/helm/charts/alloy/ci/rbac-rules-only-values.yaml",
       "line": 1
     },
     {
@@ -11703,21 +11895,21 @@
     "overall_score": 52.61,
     "overall_grade": "F",
     "technical_debt_score": 47.39,
-    "remediation_hours": 183.46,
+    "remediation_hours": 186.45,
     "dimensions": {
       "code_quality": {
         "name": "Code Quality",
-        "score": 88.51,
+        "score": 88.53,
         "grade": "B",
         "weight": 0.2,
-        "details": "avg_cc=3.42, max_cc=21, duplication=0.54%, dead_code=0"
+        "details": "avg_cc=3.42, max_cc=21, duplication=0.53%, dead_code=0"
       },
       "security": {
         "name": "Security",
         "score": 0.0,
         "grade": "F",
         "weight": 0.2,
-        "details": "vulnerabilities=35, secrets=8, pipeline_security_findings=5"
+        "details": "vulnerabilities=37, secrets=8, pipeline_security_findings=5"
       },
       "maintainability": {
         "name": "Maintainability",
@@ -11735,17 +11927,17 @@
       },
       "dependency_health": {
         "name": "Dependency Health",
-        "score": 99.75,
+        "score": 99.68,
         "grade": "A",
         "weight": 0.15,
-        "details": "dependencies=2819, outdated=0, vulnerable=14, has_lockfile=True"
+        "details": "dependencies=2820, outdated=0, vulnerable=18, has_lockfile=True"
       },
       "pipeline_health": {
         "name": "Pipeline Health",
         "score": 0.0,
         "grade": "F",
         "weight": 0.15,
-        "details": "workflows=62, operational_antipatterns=120, parallel_branches=True"
+        "details": "workflows=62, operational_antipatterns=122, parallel_branches=True"
       }
     }
   },
@@ -13419,7 +13611,9 @@
       "license": "ISC",
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "GHSA-rfgr-cjwv-66j6"
+      ]
     },
     {
       "name": "type-fest",
@@ -13510,7 +13704,9 @@
       "license": "ISC",
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "GHSA-rfgr-cjwv-66j6"
+      ]
     },
     {
       "name": "source-map",
@@ -13930,9 +14126,9 @@
     },
     {
       "name": "github.com/grafana/alloy",
-      "version": "1.22.0",
+      "version": "1.23.0",
       "ecosystem": "golang",
-      "purl": "pkg:golang/github.com/grafana/alloy@1.22.0",
+      "purl": "pkg:golang/github.com/grafana/alloy@1.23.0",
       "manifest_file": "collector/go.mod",
       "line": 8,
       "is_direct": true,
@@ -17807,9 +18003,9 @@
     },
     {
       "name": "github.com/aws/aws-sdk-go-v2",
-      "version": "1.48.0",
+      "version": "1.48.2",
       "ecosystem": "golang",
-      "purl": "pkg:golang/github.com/aws/aws-sdk-go-v2@1.48.0",
+      "purl": "pkg:golang/github.com/aws/aws-sdk-go-v2@1.48.2",
       "manifest_file": "collector/go.mod",
       "line": 309,
       "is_direct": false,
@@ -17820,9 +18016,9 @@
     },
     {
       "name": "github.com/aws/aws-sdk-go-v2/aws/protocol/eventstream",
-      "version": "1.7.27",
+      "version": "1.7.29",
       "ecosystem": "golang",
-      "purl": "pkg:golang/github.com/aws/aws-sdk-go-v2/aws/protocol/eventstream@1.7.27",
+      "purl": "pkg:golang/github.com/aws/aws-sdk-go-v2/aws/protocol/eventstream@1.7.29",
       "manifest_file": "collector/go.mod",
       "line": 310,
       "is_direct": false,
@@ -17833,9 +18029,9 @@
     },
     {
       "name": "github.com/aws/aws-sdk-go-v2/config",
-      "version": "1.33.21",
+      "version": "1.33.23",
       "ecosystem": "golang",
-      "purl": "pkg:golang/github.com/aws/aws-sdk-go-v2/config@1.33.21",
+      "purl": "pkg:golang/github.com/aws/aws-sdk-go-v2/config@1.33.23",
       "manifest_file": "collector/go.mod",
       "line": 311,
       "is_direct": false,
@@ -17846,9 +18042,9 @@
     },
     {
       "name": "github.com/aws/aws-sdk-go-v2/credentials",
-      "version": "1.21.3",
+      "version": "1.21.5",
       "ecosystem": "golang",
-      "purl": "pkg:golang/github.com/aws/aws-sdk-go-v2/credentials@1.21.3",
+      "purl": "pkg:golang/github.com/aws/aws-sdk-go-v2/credentials@1.21.5",
       "manifest_file": "collector/go.mod",
       "line": 312,
       "is_direct": false,
@@ -17859,9 +18055,9 @@
     },
     {
       "name": "github.com/aws/aws-sdk-go-v2/feature/ec2/imds",
-      "version": "1.20.9",
+      "version": "1.20.11",
       "ecosystem": "golang",
-      "purl": "pkg:golang/github.com/aws/aws-sdk-go-v2/feature/ec2/imds@1.20.9",
+      "purl": "pkg:golang/github.com/aws/aws-sdk-go-v2/feature/ec2/imds@1.20.11",
       "manifest_file": "collector/go.mod",
       "line": 313,
       "is_direct": false,
@@ -17898,9 +18094,9 @@
     },
     {
       "name": "github.com/aws/aws-sdk-go-v2/internal/configsources",
-      "version": "1.5.12",
+      "version": "1.5.14",
       "ecosystem": "golang",
-      "purl": "pkg:golang/github.com/aws/aws-sdk-go-v2/internal/configsources@1.5.12",
+      "purl": "pkg:golang/github.com/aws/aws-sdk-go-v2/internal/configsources@1.5.14",
       "manifest_file": "collector/go.mod",
       "line": 316,
       "is_direct": false,
@@ -17911,9 +18107,9 @@
     },
     {
       "name": "github.com/aws/aws-sdk-go-v2/internal/endpoints/v2",
-      "version": "2.8.12",
+      "version": "2.8.14",
       "ecosystem": "golang",
-      "purl": "pkg:golang/github.com/aws/aws-sdk-go-v2/internal/endpoints/v2@2.8.12",
+      "purl": "pkg:golang/github.com/aws/aws-sdk-go-v2/internal/endpoints/v2@2.8.14",
       "manifest_file": "collector/go.mod",
       "line": 317,
       "is_direct": false,
@@ -17924,9 +18120,9 @@
     },
     {
       "name": "github.com/aws/aws-sdk-go-v2/internal/v4a",
-      "version": "1.5.12",
+      "version": "1.5.14",
       "ecosystem": "golang",
-      "purl": "pkg:golang/github.com/aws/aws-sdk-go-v2/internal/v4a@1.5.12",
+      "purl": "pkg:golang/github.com/aws/aws-sdk-go-v2/internal/v4a@1.5.14",
       "manifest_file": "collector/go.mod",
       "line": 318,
       "is_direct": false,
@@ -17937,9 +18133,9 @@
     },
     {
       "name": "github.com/aws/aws-sdk-go-v2/service/amp",
-      "version": "1.42.5",
+      "version": "1.55.7",
       "ecosystem": "golang",
-      "purl": "pkg:golang/github.com/aws/aws-sdk-go-v2/service/amp@1.42.5",
+      "purl": "pkg:golang/github.com/aws/aws-sdk-go-v2/service/amp@1.55.7",
       "manifest_file": "collector/go.mod",
       "line": 319,
       "is_direct": false,
@@ -17950,9 +18146,9 @@
     },
     {
       "name": "github.com/aws/aws-sdk-go-v2/service/apigateway",
-      "version": "1.38.4",
+      "version": "1.53.2",
       "ecosystem": "golang",
-      "purl": "pkg:golang/github.com/aws/aws-sdk-go-v2/service/apigateway@1.38.4",
+      "purl": "pkg:golang/github.com/aws/aws-sdk-go-v2/service/apigateway@1.53.2",
       "manifest_file": "collector/go.mod",
       "line": 320,
       "is_direct": false,
@@ -17963,9 +18159,9 @@
     },
     {
       "name": "github.com/aws/aws-sdk-go-v2/service/apigatewayv2",
-      "version": "1.33.5",
+      "version": "1.46.11",
       "ecosystem": "golang",
-      "purl": "pkg:golang/github.com/aws/aws-sdk-go-v2/service/apigatewayv2@1.33.5",
+      "purl": "pkg:golang/github.com/aws/aws-sdk-go-v2/service/apigatewayv2@1.46.11",
       "manifest_file": "collector/go.mod",
       "line": 321,
       "is_direct": false,
@@ -17976,9 +18172,9 @@
     },
     {
       "name": "github.com/aws/aws-sdk-go-v2/service/autoscaling",
-      "version": "1.63.0",
+      "version": "1.82.2",
       "ecosystem": "golang",
-      "purl": "pkg:golang/github.com/aws/aws-sdk-go-v2/service/autoscaling@1.63.0",
+      "purl": "pkg:golang/github.com/aws/aws-sdk-go-v2/service/autoscaling@1.82.2",
       "manifest_file": "collector/go.mod",
       "line": 322,
       "is_direct": false,
@@ -17989,9 +18185,9 @@
     },
     {
       "name": "github.com/aws/aws-sdk-go-v2/service/cloudwatch",
-      "version": "1.76.0",
+      "version": "1.77.0",
       "ecosystem": "golang",
-      "purl": "pkg:golang/github.com/aws/aws-sdk-go-v2/service/cloudwatch@1.76.0",
+      "purl": "pkg:golang/github.com/aws/aws-sdk-go-v2/service/cloudwatch@1.77.0",
       "manifest_file": "collector/go.mod",
       "line": 323,
       "is_direct": false,
@@ -18015,9 +18211,9 @@
     },
     {
       "name": "github.com/aws/aws-sdk-go-v2/service/databasemigrationservice",
-      "version": "1.61.5",
+      "version": "1.75.11",
       "ecosystem": "golang",
-      "purl": "pkg:golang/github.com/aws/aws-sdk-go-v2/service/databasemigrationservice@1.61.5",
+      "purl": "pkg:golang/github.com/aws/aws-sdk-go-v2/service/databasemigrationservice@1.75.11",
       "manifest_file": "collector/go.mod",
       "line": 325,
       "is_direct": false,
@@ -18028,9 +18224,9 @@
     },
     {
       "name": "github.com/aws/aws-sdk-go-v2/service/dynamodb",
-      "version": "1.56.2",
+      "version": "1.74.3",
       "ecosystem": "golang",
-      "purl": "pkg:golang/github.com/aws/aws-sdk-go-v2/service/dynamodb@1.56.2",
+      "purl": "pkg:golang/github.com/aws/aws-sdk-go-v2/service/dynamodb@1.74.3",
       "manifest_file": "collector/go.mod",
       "line": 326,
       "is_direct": false,
@@ -18041,9 +18237,9 @@
     },
     {
       "name": "github.com/aws/aws-sdk-go-v2/service/ec2",
-      "version": "1.347.0",
+      "version": "1.351.0",
       "ecosystem": "golang",
-      "purl": "pkg:golang/github.com/aws/aws-sdk-go-v2/service/ec2@1.347.0",
+      "purl": "pkg:golang/github.com/aws/aws-sdk-go-v2/service/ec2@1.351.0",
       "manifest_file": "collector/go.mod",
       "line": 327,
       "is_direct": false,
@@ -18067,9 +18263,9 @@
     },
     {
       "name": "github.com/aws/aws-sdk-go-v2/service/elasticache",
-      "version": "1.63.3",
+      "version": "1.66.2",
       "ecosystem": "golang",
-      "purl": "pkg:golang/github.com/aws/aws-sdk-go-v2/service/elasticache@1.63.3",
+      "purl": "pkg:golang/github.com/aws/aws-sdk-go-v2/service/elasticache@1.66.2",
       "manifest_file": "collector/go.mod",
       "line": 329,
       "is_direct": false,
@@ -18080,9 +18276,9 @@
     },
     {
       "name": "github.com/aws/aws-sdk-go-v2/service/iam",
-      "version": "1.53.2",
+      "version": "1.68.2",
       "ecosystem": "golang",
-      "purl": "pkg:golang/github.com/aws/aws-sdk-go-v2/service/iam@1.53.2",
+      "purl": "pkg:golang/github.com/aws/aws-sdk-go-v2/service/iam@1.68.2",
       "manifest_file": "collector/go.mod",
       "line": 330,
       "is_direct": false,
@@ -18093,9 +18289,9 @@
     },
     {
       "name": "github.com/aws/aws-sdk-go-v2/service/internal/accept-encoding",
-      "version": "1.13.25",
+      "version": "1.13.27",
       "ecosystem": "golang",
-      "purl": "pkg:golang/github.com/aws/aws-sdk-go-v2/service/internal/accept-encoding@1.13.25",
+      "purl": "pkg:golang/github.com/aws/aws-sdk-go-v2/service/internal/accept-encoding@1.13.27",
       "manifest_file": "collector/go.mod",
       "line": 331,
       "is_direct": false,
@@ -18119,9 +18315,9 @@
     },
     {
       "name": "github.com/aws/aws-sdk-go-v2/service/internal/endpoint-discovery",
-      "version": "1.11.20",
+      "version": "1.13.14",
       "ecosystem": "golang",
-      "purl": "pkg:golang/github.com/aws/aws-sdk-go-v2/service/internal/endpoint-discovery@1.11.20",
+      "purl": "pkg:golang/github.com/aws/aws-sdk-go-v2/service/internal/endpoint-discovery@1.13.14",
       "manifest_file": "collector/go.mod",
       "line": 333,
       "is_direct": false,
@@ -18132,9 +18328,9 @@
     },
     {
       "name": "github.com/aws/aws-sdk-go-v2/service/internal/presigned-url",
-      "version": "1.14.12",
+      "version": "1.14.14",
       "ecosystem": "golang",
-      "purl": "pkg:golang/github.com/aws/aws-sdk-go-v2/service/internal/presigned-url@1.14.12",
+      "purl": "pkg:golang/github.com/aws/aws-sdk-go-v2/service/internal/presigned-url@1.14.14",
       "manifest_file": "collector/go.mod",
       "line": 334,
       "is_direct": false,
@@ -18171,9 +18367,9 @@
     },
     {
       "name": "github.com/aws/aws-sdk-go-v2/service/lambda",
-      "version": "1.88.5",
+      "version": "1.118.2",
       "ecosystem": "golang",
-      "purl": "pkg:golang/github.com/aws/aws-sdk-go-v2/service/lambda@1.88.5",
+      "purl": "pkg:golang/github.com/aws/aws-sdk-go-v2/service/lambda@1.118.2",
       "manifest_file": "collector/go.mod",
       "line": 337,
       "is_direct": false,
@@ -18197,9 +18393,9 @@
     },
     {
       "name": "github.com/aws/aws-sdk-go-v2/service/rds",
-      "version": "1.130.3",
+      "version": "1.135.0",
       "ecosystem": "golang",
-      "purl": "pkg:golang/github.com/aws/aws-sdk-go-v2/service/rds@1.130.3",
+      "purl": "pkg:golang/github.com/aws/aws-sdk-go-v2/service/rds@1.135.0",
       "manifest_file": "collector/go.mod",
       "line": 339,
       "is_direct": false,
@@ -18210,9 +18406,9 @@
     },
     {
       "name": "github.com/aws/aws-sdk-go-v2/service/resourcegroupstaggingapi",
-      "version": "1.31.6",
+      "version": "1.42.2",
       "ecosystem": "golang",
-      "purl": "pkg:golang/github.com/aws/aws-sdk-go-v2/service/resourcegroupstaggingapi@1.31.6",
+      "purl": "pkg:golang/github.com/aws/aws-sdk-go-v2/service/resourcegroupstaggingapi@1.42.2",
       "manifest_file": "collector/go.mod",
       "line": 340,
       "is_direct": false,
@@ -18262,9 +18458,9 @@
     },
     {
       "name": "github.com/aws/aws-sdk-go-v2/service/shield",
-      "version": "1.34.17",
+      "version": "1.44.2",
       "ecosystem": "golang",
-      "purl": "pkg:golang/github.com/aws/aws-sdk-go-v2/service/shield@1.34.17",
+      "purl": "pkg:golang/github.com/aws/aws-sdk-go-v2/service/shield@1.44.2",
       "manifest_file": "collector/go.mod",
       "line": 344,
       "is_direct": false,
@@ -18275,9 +18471,9 @@
     },
     {
       "name": "github.com/aws/aws-sdk-go-v2/service/signin",
-      "version": "1.14.0",
+      "version": "1.14.2",
       "ecosystem": "golang",
-      "purl": "pkg:golang/github.com/aws/aws-sdk-go-v2/service/signin@1.14.0",
+      "purl": "pkg:golang/github.com/aws/aws-sdk-go-v2/service/signin@1.14.2",
       "manifest_file": "collector/go.mod",
       "line": 345,
       "is_direct": false,
@@ -18301,9 +18497,9 @@
     },
     {
       "name": "github.com/aws/aws-sdk-go-v2/service/sso",
-      "version": "1.39.5",
+      "version": "1.39.7",
       "ecosystem": "golang",
-      "purl": "pkg:golang/github.com/aws/aws-sdk-go-v2/service/sso@1.39.5",
+      "purl": "pkg:golang/github.com/aws/aws-sdk-go-v2/service/sso@1.39.7",
       "manifest_file": "collector/go.mod",
       "line": 347,
       "is_direct": false,
@@ -18314,9 +18510,9 @@
     },
     {
       "name": "github.com/aws/aws-sdk-go-v2/service/ssooidc",
-      "version": "1.44.5",
+      "version": "1.44.7",
       "ecosystem": "golang",
-      "purl": "pkg:golang/github.com/aws/aws-sdk-go-v2/service/ssooidc@1.44.5",
+      "purl": "pkg:golang/github.com/aws/aws-sdk-go-v2/service/ssooidc@1.44.7",
       "manifest_file": "collector/go.mod",
       "line": 348,
       "is_direct": false,
@@ -18327,9 +18523,9 @@
     },
     {
       "name": "github.com/aws/aws-sdk-go-v2/service/storagegateway",
-      "version": "1.43.10",
+      "version": "1.52.14",
       "ecosystem": "golang",
-      "purl": "pkg:golang/github.com/aws/aws-sdk-go-v2/service/storagegateway@1.43.10",
+      "purl": "pkg:golang/github.com/aws/aws-sdk-go-v2/service/storagegateway@1.52.14",
       "manifest_file": "collector/go.mod",
       "line": 349,
       "is_direct": false,
@@ -18340,9 +18536,9 @@
     },
     {
       "name": "github.com/aws/aws-sdk-go-v2/service/sts",
-      "version": "1.53.0",
+      "version": "1.53.2",
       "ecosystem": "golang",
-      "purl": "pkg:golang/github.com/aws/aws-sdk-go-v2/service/sts@1.53.0",
+      "purl": "pkg:golang/github.com/aws/aws-sdk-go-v2/service/sts@1.53.2",
       "manifest_file": "collector/go.mod",
       "line": 350,
       "is_direct": false,
@@ -18353,9 +18549,9 @@
     },
     {
       "name": "github.com/aws/smithy-go",
-      "version": "1.28.9",
+      "version": "1.28.11",
       "ecosystem": "golang",
-      "purl": "pkg:golang/github.com/aws/smithy-go@1.28.9",
+      "purl": "pkg:golang/github.com/aws/smithy-go@1.28.11",
       "manifest_file": "collector/go.mod",
       "line": 351,
       "is_direct": false,
@@ -20680,9 +20876,9 @@
     },
     {
       "name": "github.com/grafana/alloy/syntax",
-      "version": "0.1.3",
+      "version": "0.1.4",
       "ecosystem": "golang",
-      "purl": "pkg:golang/github.com/grafana/alloy/syntax@0.1.3",
+      "purl": "pkg:golang/github.com/grafana/alloy/syntax@0.1.4",
       "manifest_file": "collector/go.mod",
       "line": 530,
       "is_direct": false,
@@ -20693,9 +20889,9 @@
     },
     {
       "name": "github.com/grafana/ckit",
-      "version": "0.0.0-20261125111442-36139162a68a",
+      "version": "0.0.0-20261214110310-df7f892aff94",
       "ecosystem": "golang",
-      "purl": "pkg:golang/github.com/grafana/ckit@0.0.0-20261125111442-36139162a68a",
+      "purl": "pkg:golang/github.com/grafana/ckit@0.0.0-20261214110310-df7f892aff94",
       "manifest_file": "collector/go.mod",
       "line": 531,
       "is_direct": false,
@@ -24401,9 +24597,9 @@
     },
     {
       "name": "github.com/prometheus-community/yet-another-cloudwatch-exporter",
-      "version": "0.64.0",
+      "version": "0.69.0",
       "ecosystem": "golang",
-      "purl": "pkg:golang/github.com/prometheus-community/yet-another-cloudwatch-exporter@0.64.0",
+      "purl": "pkg:golang/github.com/prometheus-community/yet-another-cloudwatch-exporter@0.69.0",
       "manifest_file": "collector/go.mod",
       "line": 816,
       "is_direct": false,
@@ -27768,9 +27964,9 @@
     },
     {
       "name": "golang.org/x/crypto",
-      "version": "0.59.0",
+      "version": "0.60.0",
       "ecosystem": "golang",
-      "purl": "pkg:golang/golang.org/x/crypto@0.59.0",
+      "purl": "pkg:golang/golang.org/x/crypto@0.60.0",
       "manifest_file": "collector/go.mod",
       "line": 1075,
       "is_direct": false,
@@ -27820,19 +28016,16 @@
     },
     {
       "name": "golang.org/x/net",
-      "version": "0.63.0",
+      "version": "0.64.0",
       "ecosystem": "golang",
-      "purl": "pkg:golang/golang.org/x/net@0.63.0",
+      "purl": "pkg:golang/golang.org/x/net@0.64.0",
       "manifest_file": "collector/go.mod",
       "line": 1079,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": [
-        "GO-2026-7051",
-        "GO-2026-7052"
-      ]
+      "vulnerability_ids": []
     },
     {
       "name": "golang.org/x/oauth2",
@@ -28616,9 +28809,9 @@
     },
     {
       "name": "github.com/aws/aws-sdk-go-v2",
-      "version": "1.48.0",
+      "version": "1.48.2",
       "ecosystem": "golang",
-      "purl": "pkg:golang/github.com/aws/aws-sdk-go-v2@1.48.0",
+      "purl": "pkg:golang/github.com/aws/aws-sdk-go-v2@1.48.2",
       "manifest_file": "go.mod",
       "line": 28,
       "is_direct": true,
@@ -28629,9 +28822,9 @@
     },
     {
       "name": "github.com/aws/aws-sdk-go-v2/config",
-      "version": "1.33.21",
+      "version": "1.33.23",
       "ecosystem": "golang",
-      "purl": "pkg:golang/github.com/aws/aws-sdk-go-v2/config@1.33.21",
+      "purl": "pkg:golang/github.com/aws/aws-sdk-go-v2/config@1.33.23",
       "manifest_file": "go.mod",
       "line": 29,
       "is_direct": true,
@@ -28642,9 +28835,9 @@
     },
     {
       "name": "github.com/aws/aws-sdk-go-v2/feature/ec2/imds",
-      "version": "1.20.9",
+      "version": "1.20.11",
       "ecosystem": "golang",
-      "purl": "pkg:golang/github.com/aws/aws-sdk-go-v2/feature/ec2/imds@1.20.9",
+      "purl": "pkg:golang/github.com/aws/aws-sdk-go-v2/feature/ec2/imds@1.20.11",
       "manifest_file": "go.mod",
       "line": 30,
       "is_direct": true,
@@ -29162,9 +29355,9 @@
     },
     {
       "name": "github.com/grafana/alloy/syntax",
-      "version": "0.1.3",
+      "version": "0.1.4",
       "ecosystem": "golang",
-      "purl": "pkg:golang/github.com/grafana/alloy/syntax@0.1.3",
+      "purl": "pkg:golang/github.com/grafana/alloy/syntax@0.1.4",
       "manifest_file": "go.mod",
       "line": 70,
       "is_direct": true,
@@ -29175,9 +29368,9 @@
     },
     {
       "name": "github.com/grafana/ckit",
-      "version": "0.0.0-20261125111442-36139162a68a",
+      "version": "0.0.0-20261214110310-df7f892aff94",
       "ecosystem": "golang",
-      "purl": "pkg:golang/github.com/grafana/ckit@0.0.0-20261125111442-36139162a68a",
+      "purl": "pkg:golang/github.com/grafana/ckit@0.0.0-20261214110310-df7f892aff94",
       "manifest_file": "go.mod",
       "line": 71,
       "is_direct": true,
@@ -30946,9 +31139,9 @@
     },
     {
       "name": "github.com/prometheus-community/yet-another-cloudwatch-exporter",
-      "version": "0.64.0",
+      "version": "0.69.0",
       "ecosystem": "golang",
-      "purl": "pkg:golang/github.com/prometheus-community/yet-another-cloudwatch-exporter@0.64.0",
+      "purl": "pkg:golang/github.com/prometheus-community/yet-another-cloudwatch-exporter@0.69.0",
       "manifest_file": "go.mod",
       "line": 207,
       "is_direct": true,
@@ -32324,9 +32517,9 @@
     },
     {
       "name": "golang.org/x/crypto",
-      "version": "0.59.0",
+      "version": "0.60.0",
       "ecosystem": "golang",
-      "purl": "pkg:golang/golang.org/x/crypto@0.59.0",
+      "purl": "pkg:golang/golang.org/x/crypto@0.60.0",
       "manifest_file": "go.mod",
       "line": 313,
       "is_direct": true,
@@ -32363,19 +32556,16 @@
     },
     {
       "name": "golang.org/x/net",
-      "version": "0.63.0",
+      "version": "0.64.0",
       "ecosystem": "golang",
-      "purl": "pkg:golang/golang.org/x/net@0.63.0",
+      "purl": "pkg:golang/golang.org/x/net@0.64.0",
       "manifest_file": "go.mod",
       "line": 316,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": [
-        "GO-2026-7051",
-        "GO-2026-7052"
-      ]
+      "vulnerability_ids": []
     },
     {
       "name": "golang.org/x/oauth2",
@@ -35047,9 +35237,9 @@
     },
     {
       "name": "github.com/aws/aws-sdk-go-v2/aws/protocol/eventstream",
-      "version": "1.7.27",
+      "version": "1.7.29",
       "ecosystem": "golang",
-      "purl": "pkg:golang/github.com/aws/aws-sdk-go-v2/aws/protocol/eventstream@1.7.27",
+      "purl": "pkg:golang/github.com/aws/aws-sdk-go-v2/aws/protocol/eventstream@1.7.29",
       "manifest_file": "go.mod",
       "line": 525,
       "is_direct": false,
@@ -35060,9 +35250,9 @@
     },
     {
       "name": "github.com/aws/aws-sdk-go-v2/credentials",
-      "version": "1.21.3",
+      "version": "1.21.5",
       "ecosystem": "golang",
-      "purl": "pkg:golang/github.com/aws/aws-sdk-go-v2/credentials@1.21.3",
+      "purl": "pkg:golang/github.com/aws/aws-sdk-go-v2/credentials@1.21.5",
       "manifest_file": "go.mod",
       "line": 526,
       "is_direct": false,
@@ -35099,9 +35289,9 @@
     },
     {
       "name": "github.com/aws/aws-sdk-go-v2/internal/configsources",
-      "version": "1.5.12",
+      "version": "1.5.14",
       "ecosystem": "golang",
-      "purl": "pkg:golang/github.com/aws/aws-sdk-go-v2/internal/configsources@1.5.12",
+      "purl": "pkg:golang/github.com/aws/aws-sdk-go-v2/internal/configsources@1.5.14",
       "manifest_file": "go.mod",
       "line": 529,
       "is_direct": false,
@@ -35112,9 +35302,9 @@
     },
     {
       "name": "github.com/aws/aws-sdk-go-v2/internal/endpoints/v2",
-      "version": "2.8.12",
+      "version": "2.8.14",
       "ecosystem": "golang",
-      "purl": "pkg:golang/github.com/aws/aws-sdk-go-v2/internal/endpoints/v2@2.8.12",
+      "purl": "pkg:golang/github.com/aws/aws-sdk-go-v2/internal/endpoints/v2@2.8.14",
       "manifest_file": "go.mod",
       "line": 530,
       "is_direct": false,
@@ -35125,9 +35315,9 @@
     },
     {
       "name": "github.com/aws/aws-sdk-go-v2/internal/v4a",
-      "version": "1.5.12",
+      "version": "1.5.14",
       "ecosystem": "golang",
-      "purl": "pkg:golang/github.com/aws/aws-sdk-go-v2/internal/v4a@1.5.12",
+      "purl": "pkg:golang/github.com/aws/aws-sdk-go-v2/internal/v4a@1.5.14",
       "manifest_file": "go.mod",
       "line": 531,
       "is_direct": false,
@@ -35138,9 +35328,9 @@
     },
     {
       "name": "github.com/aws/aws-sdk-go-v2/service/amp",
-      "version": "1.42.5",
+      "version": "1.55.7",
       "ecosystem": "golang",
-      "purl": "pkg:golang/github.com/aws/aws-sdk-go-v2/service/amp@1.42.5",
+      "purl": "pkg:golang/github.com/aws/aws-sdk-go-v2/service/amp@1.55.7",
       "manifest_file": "go.mod",
       "line": 532,
       "is_direct": false,
@@ -35151,9 +35341,9 @@
     },
     {
       "name": "github.com/aws/aws-sdk-go-v2/service/apigateway",
-      "version": "1.38.4",
+      "version": "1.53.2",
       "ecosystem": "golang",
-      "purl": "pkg:golang/github.com/aws/aws-sdk-go-v2/service/apigateway@1.38.4",
+      "purl": "pkg:golang/github.com/aws/aws-sdk-go-v2/service/apigateway@1.53.2",
       "manifest_file": "go.mod",
       "line": 533,
       "is_direct": false,
@@ -35164,9 +35354,9 @@
     },
     {
       "name": "github.com/aws/aws-sdk-go-v2/service/apigatewayv2",
-      "version": "1.33.5",
+      "version": "1.46.11",
       "ecosystem": "golang",
-      "purl": "pkg:golang/github.com/aws/aws-sdk-go-v2/service/apigatewayv2@1.33.5",
+      "purl": "pkg:golang/github.com/aws/aws-sdk-go-v2/service/apigatewayv2@1.46.11",
       "manifest_file": "go.mod",
       "line": 534,
       "is_direct": false,
@@ -35177,9 +35367,9 @@
     },
     {
       "name": "github.com/aws/aws-sdk-go-v2/service/autoscaling",
-      "version": "1.63.0",
+      "version": "1.82.2",
       "ecosystem": "golang",
-      "purl": "pkg:golang/github.com/aws/aws-sdk-go-v2/service/autoscaling@1.63.0",
+      "purl": "pkg:golang/github.com/aws/aws-sdk-go-v2/service/autoscaling@1.82.2",
       "manifest_file": "go.mod",
       "line": 535,
       "is_direct": false,
@@ -35190,9 +35380,9 @@
     },
     {
       "name": "github.com/aws/aws-sdk-go-v2/service/cloudwatch",
-      "version": "1.76.0",
+      "version": "1.77.0",
       "ecosystem": "golang",
-      "purl": "pkg:golang/github.com/aws/aws-sdk-go-v2/service/cloudwatch@1.76.0",
+      "purl": "pkg:golang/github.com/aws/aws-sdk-go-v2/service/cloudwatch@1.77.0",
       "manifest_file": "go.mod",
       "line": 536,
       "is_direct": false,
@@ -35216,9 +35406,9 @@
     },
     {
       "name": "github.com/aws/aws-sdk-go-v2/service/databasemigrationservice",
-      "version": "1.61.5",
+      "version": "1.75.11",
       "ecosystem": "golang",
-      "purl": "pkg:golang/github.com/aws/aws-sdk-go-v2/service/databasemigrationservice@1.61.5",
+      "purl": "pkg:golang/github.com/aws/aws-sdk-go-v2/service/databasemigrationservice@1.75.11",
       "manifest_file": "go.mod",
       "line": 538,
       "is_direct": false,
@@ -35229,9 +35419,9 @@
     },
     {
       "name": "github.com/aws/aws-sdk-go-v2/service/dynamodb",
-      "version": "1.56.2",
+      "version": "1.74.3",
       "ecosystem": "golang",
-      "purl": "pkg:golang/github.com/aws/aws-sdk-go-v2/service/dynamodb@1.56.2",
+      "purl": "pkg:golang/github.com/aws/aws-sdk-go-v2/service/dynamodb@1.74.3",
       "manifest_file": "go.mod",
       "line": 539,
       "is_direct": false,
@@ -35242,9 +35432,9 @@
     },
     {
       "name": "github.com/aws/aws-sdk-go-v2/service/ec2",
-      "version": "1.347.0",
+      "version": "1.351.0",
       "ecosystem": "golang",
-      "purl": "pkg:golang/github.com/aws/aws-sdk-go-v2/service/ec2@1.347.0",
+      "purl": "pkg:golang/github.com/aws/aws-sdk-go-v2/service/ec2@1.351.0",
       "manifest_file": "go.mod",
       "line": 540,
       "is_direct": false,
@@ -35268,9 +35458,9 @@
     },
     {
       "name": "github.com/aws/aws-sdk-go-v2/service/elasticache",
-      "version": "1.63.3",
+      "version": "1.66.2",
       "ecosystem": "golang",
-      "purl": "pkg:golang/github.com/aws/aws-sdk-go-v2/service/elasticache@1.63.3",
+      "purl": "pkg:golang/github.com/aws/aws-sdk-go-v2/service/elasticache@1.66.2",
       "manifest_file": "go.mod",
       "line": 542,
       "is_direct": false,
@@ -35281,9 +35471,9 @@
     },
     {
       "name": "github.com/aws/aws-sdk-go-v2/service/iam",
-      "version": "1.53.2",
+      "version": "1.68.2",
       "ecosystem": "golang",
-      "purl": "pkg:golang/github.com/aws/aws-sdk-go-v2/service/iam@1.53.2",
+      "purl": "pkg:golang/github.com/aws/aws-sdk-go-v2/service/iam@1.68.2",
       "manifest_file": "go.mod",
       "line": 543,
       "is_direct": false,
@@ -35294,9 +35484,9 @@
     },
     {
       "name": "github.com/aws/aws-sdk-go-v2/service/internal/accept-encoding",
-      "version": "1.13.25",
+      "version": "1.13.27",
       "ecosystem": "golang",
-      "purl": "pkg:golang/github.com/aws/aws-sdk-go-v2/service/internal/accept-encoding@1.13.25",
+      "purl": "pkg:golang/github.com/aws/aws-sdk-go-v2/service/internal/accept-encoding@1.13.27",
       "manifest_file": "go.mod",
       "line": 544,
       "is_direct": false,
@@ -35320,9 +35510,9 @@
     },
     {
       "name": "github.com/aws/aws-sdk-go-v2/service/internal/endpoint-discovery",
-      "version": "1.11.20",
+      "version": "1.13.14",
       "ecosystem": "golang",
-      "purl": "pkg:golang/github.com/aws/aws-sdk-go-v2/service/internal/endpoint-discovery@1.11.20",
+      "purl": "pkg:golang/github.com/aws/aws-sdk-go-v2/service/internal/endpoint-discovery@1.13.14",
       "manifest_file": "go.mod",
       "line": 546,
       "is_direct": false,
@@ -35333,9 +35523,9 @@
     },
     {
       "name": "github.com/aws/aws-sdk-go-v2/service/internal/presigned-url",
-      "version": "1.14.12",
+      "version": "1.14.14",
       "ecosystem": "golang",
-      "purl": "pkg:golang/github.com/aws/aws-sdk-go-v2/service/internal/presigned-url@1.14.12",
+      "purl": "pkg:golang/github.com/aws/aws-sdk-go-v2/service/internal/presigned-url@1.14.14",
       "manifest_file": "go.mod",
       "line": 547,
       "is_direct": false,
@@ -35372,9 +35562,9 @@
     },
     {
       "name": "github.com/aws/aws-sdk-go-v2/service/lambda",
-      "version": "1.88.5",
+      "version": "1.118.2",
       "ecosystem": "golang",
-      "purl": "pkg:golang/github.com/aws/aws-sdk-go-v2/service/lambda@1.88.5",
+      "purl": "pkg:golang/github.com/aws/aws-sdk-go-v2/service/lambda@1.118.2",
       "manifest_file": "go.mod",
       "line": 550,
       "is_direct": false,
@@ -35398,9 +35588,9 @@
     },
     {
       "name": "github.com/aws/aws-sdk-go-v2/service/rds",
-      "version": "1.130.3",
+      "version": "1.135.0",
       "ecosystem": "golang",
-      "purl": "pkg:golang/github.com/aws/aws-sdk-go-v2/service/rds@1.130.3",
+      "purl": "pkg:golang/github.com/aws/aws-sdk-go-v2/service/rds@1.135.0",
       "manifest_file": "go.mod",
       "line": 552,
       "is_direct": false,
@@ -35411,9 +35601,9 @@
     },
     {
       "name": "github.com/aws/aws-sdk-go-v2/service/resourcegroupstaggingapi",
-      "version": "1.31.6",
+      "version": "1.42.2",
       "ecosystem": "golang",
-      "purl": "pkg:golang/github.com/aws/aws-sdk-go-v2/service/resourcegroupstaggingapi@1.31.6",
+      "purl": "pkg:golang/github.com/aws/aws-sdk-go-v2/service/resourcegroupstaggingapi@1.42.2",
       "manifest_file": "go.mod",
       "line": 553,
       "is_direct": false,
@@ -35437,9 +35627,9 @@
     },
     {
       "name": "github.com/aws/aws-sdk-go-v2/service/shield",
-      "version": "1.34.17",
+      "version": "1.44.2",
       "ecosystem": "golang",
-      "purl": "pkg:golang/github.com/aws/aws-sdk-go-v2/service/shield@1.34.17",
+      "purl": "pkg:golang/github.com/aws/aws-sdk-go-v2/service/shield@1.44.2",
       "manifest_file": "go.mod",
       "line": 555,
       "is_direct": false,
@@ -35450,9 +35640,9 @@
     },
     {
       "name": "github.com/aws/aws-sdk-go-v2/service/signin",
-      "version": "1.14.0",
+      "version": "1.14.2",
       "ecosystem": "golang",
-      "purl": "pkg:golang/github.com/aws/aws-sdk-go-v2/service/signin@1.14.0",
+      "purl": "pkg:golang/github.com/aws/aws-sdk-go-v2/service/signin@1.14.2",
       "manifest_file": "go.mod",
       "line": 556,
       "is_direct": false,
@@ -35476,9 +35666,9 @@
     },
     {
       "name": "github.com/aws/aws-sdk-go-v2/service/sso",
-      "version": "1.39.5",
+      "version": "1.39.7",
       "ecosystem": "golang",
-      "purl": "pkg:golang/github.com/aws/aws-sdk-go-v2/service/sso@1.39.5",
+      "purl": "pkg:golang/github.com/aws/aws-sdk-go-v2/service/sso@1.39.7",
       "manifest_file": "go.mod",
       "line": 558,
       "is_direct": false,
@@ -35489,9 +35679,9 @@
     },
     {
       "name": "github.com/aws/aws-sdk-go-v2/service/ssooidc",
-      "version": "1.44.5",
+      "version": "1.44.7",
       "ecosystem": "golang",
-      "purl": "pkg:golang/github.com/aws/aws-sdk-go-v2/service/ssooidc@1.44.5",
+      "purl": "pkg:golang/github.com/aws/aws-sdk-go-v2/service/ssooidc@1.44.7",
       "manifest_file": "go.mod",
       "line": 559,
       "is_direct": false,
@@ -35502,9 +35692,9 @@
     },
     {
       "name": "github.com/aws/aws-sdk-go-v2/service/storagegateway",
-      "version": "1.43.10",
+      "version": "1.52.14",
       "ecosystem": "golang",
-      "purl": "pkg:golang/github.com/aws/aws-sdk-go-v2/service/storagegateway@1.43.10",
+      "purl": "pkg:golang/github.com/aws/aws-sdk-go-v2/service/storagegateway@1.52.14",
       "manifest_file": "go.mod",
       "line": 560,
       "is_direct": false,
@@ -35515,9 +35705,9 @@
     },
     {
       "name": "github.com/aws/aws-sdk-go-v2/service/sts",
-      "version": "1.53.0",
+      "version": "1.53.2",
       "ecosystem": "golang",
-      "purl": "pkg:golang/github.com/aws/aws-sdk-go-v2/service/sts@1.53.0",
+      "purl": "pkg:golang/github.com/aws/aws-sdk-go-v2/service/sts@1.53.2",
       "manifest_file": "go.mod",
       "line": 561,
       "is_direct": false,
@@ -35528,9 +35718,9 @@
     },
     {
       "name": "github.com/aws/smithy-go",
-      "version": "1.28.9",
+      "version": "1.28.11",
       "ecosystem": "golang",
-      "purl": "pkg:golang/github.com/aws/smithy-go@1.28.9",
+      "purl": "pkg:golang/github.com/aws/smithy-go@1.28.11",
       "manifest_file": "go.mod",
       "line": 562,
       "is_direct": false,
@@ -44887,7 +45077,9 @@
       "license": "ISC",
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "GHSA-rfgr-cjwv-66j6"
+      ]
     },
     {
       "name": "@typescript-eslint/utils",
@@ -47104,7 +47296,9 @@
       "license": "ISC",
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "GHSA-rfgr-cjwv-66j6"
+      ]
     },
     {
       "name": "set-cookie-parser",
@@ -47533,7 +47727,9 @@
       "license": "MIT",
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "GHSA-p4f5-76q4-ffq7"
+      ]
     },
     {
       "name": "vitest",
@@ -48052,7 +48248,9 @@
       "license": "MIT",
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "GHSA-p4f5-76q4-ffq7"
+      ]
     },
     {
       "name": "vitest",
@@ -48211,10 +48409,10 @@
       "vulnerability_ids": []
     },
     {
-      "name": "github.com/openai/openai-go/v3",
-      "version": "3.39.0",
+      "name": "github.com/openai/openai-go/v4",
+      "version": "4.7.0",
       "ecosystem": "golang",
-      "purl": "pkg:golang/github.com/openai/openai-go/v3@3.39.0",
+      "purl": "pkg:golang/github.com/openai/openai-go/v4@4.7.0",
       "manifest_file": "tools/go.mod",
       "line": 7,
       "is_direct": true,
@@ -48315,12 +48513,25 @@
       "vulnerability_ids": []
     },
     {
+      "name": "github.com/coder/websocket",
+      "version": "1.8.15",
+      "ecosystem": "golang",
+      "purl": "pkg:golang/github.com/coder/websocket@1.8.15",
+      "manifest_file": "tools/go.mod",
+      "line": 18,
+      "is_direct": false,
+      "license": null,
+      "is_outdated": false,
+      "latest_version": null,
+      "vulnerability_ids": []
+    },
+    {
       "name": "github.com/davecgh/go-spew",
       "version": "1.1.1",
       "ecosystem": "golang",
       "purl": "pkg:golang/github.com/davecgh/go-spew@1.1.1",
       "manifest_file": "tools/go.mod",
-      "line": 18,
+      "line": 19,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -48333,7 +48544,7 @@
       "ecosystem": "golang",
       "purl": "pkg:golang/github.com/google/go-cmp@0.7.0",
       "manifest_file": "tools/go.mod",
-      "line": 19,
+      "line": 20,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -48346,7 +48557,7 @@
       "ecosystem": "golang",
       "purl": "pkg:golang/github.com/google/go-querystring@1.1.0",
       "manifest_file": "tools/go.mod",
-      "line": 20,
+      "line": 21,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -48359,7 +48570,7 @@
       "ecosystem": "golang",
       "purl": "pkg:golang/github.com/inconshreveable/mousetrap@1.1.0",
       "manifest_file": "tools/go.mod",
-      "line": 21,
+      "line": 22,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -48372,7 +48583,7 @@
       "ecosystem": "golang",
       "purl": "pkg:golang/github.com/pmezard/go-difflib@1.0.0",
       "manifest_file": "tools/go.mod",
-      "line": 22,
+      "line": 23,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -48385,7 +48596,7 @@
       "ecosystem": "golang",
       "purl": "pkg:golang/github.com/spf13/pflag@1.0.9",
       "manifest_file": "tools/go.mod",
-      "line": 23,
+      "line": 24,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -48394,11 +48605,11 @@
     },
     {
       "name": "github.com/tidwall/gjson",
-      "version": "1.18.0",
+      "version": "1.20.7",
       "ecosystem": "golang",
-      "purl": "pkg:golang/github.com/tidwall/gjson@1.18.0",
+      "purl": "pkg:golang/github.com/tidwall/gjson@1.20.7",
       "manifest_file": "tools/go.mod",
-      "line": 24,
+      "line": 25,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -48411,19 +48622,6 @@
       "ecosystem": "golang",
       "purl": "pkg:golang/github.com/tidwall/match@1.1.1",
       "manifest_file": "tools/go.mod",
-      "line": 25,
-      "is_direct": false,
-      "license": null,
-      "is_outdated": false,
-      "latest_version": null,
-      "vulnerability_ids": []
-    },
-    {
-      "name": "github.com/tidwall/pretty",
-      "version": "1.2.1",
-      "ecosystem": "golang",
-      "purl": "pkg:golang/github.com/tidwall/pretty@1.2.1",
-      "manifest_file": "tools/go.mod",
       "line": 26,
       "is_direct": false,
       "license": null,
@@ -48432,12 +48630,25 @@
       "vulnerability_ids": []
     },
     {
-      "name": "github.com/tidwall/sjson",
-      "version": "1.2.5",
+      "name": "github.com/tidwall/pretty",
+      "version": "1.3.0",
       "ecosystem": "golang",
-      "purl": "pkg:golang/github.com/tidwall/sjson@1.2.5",
+      "purl": "pkg:golang/github.com/tidwall/pretty@1.3.0",
       "manifest_file": "tools/go.mod",
       "line": 27,
+      "is_direct": false,
+      "license": null,
+      "is_outdated": false,
+      "latest_version": null,
+      "vulnerability_ids": []
+    },
+    {
+      "name": "github.com/tidwall/sjson",
+      "version": "1.2.7",
+      "ecosystem": "golang",
+      "purl": "pkg:golang/github.com/tidwall/sjson@1.2.7",
+      "manifest_file": "tools/go.mod",
+      "line": 28,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -48512,6 +48723,32 @@
       "line": 1112
     },
     {
+      "id": "GHSA-rfgr-cjwv-66j6",
+      "package": "semver",
+      "purl": "pkg:npm/semver@5.7.2",
+      "installed_version": "5.7.2",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "build-tools/release-please-runner/package-lock.json",
+      "line": 1366
+    },
+    {
+      "id": "GHSA-rfgr-cjwv-66j6",
+      "package": "semver",
+      "purl": "pkg:npm/semver@7.8.5",
+      "installed_version": "7.8.5",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "build-tools/release-please-runner/package-lock.json",
+      "line": 1481
+    },
+    {
       "id": "GO-2022-0635",
       "package": "github.com/aws/aws-sdk-go",
       "purl": "pkg:golang/github.com/aws/aws-sdk-go@1.55.8",
@@ -48564,32 +48801,6 @@
       "line": 544
     },
     {
-      "id": "GO-2026-7051",
-      "package": "golang.org/x/net",
-      "purl": "pkg:golang/golang.org/x/net@0.63.0",
-      "installed_version": "0.63.0",
-      "fixed_version": null,
-      "severity": "MEDIUM",
-      "cvss_score": null,
-      "summary": "",
-      "reachability": "UNREACHABLE_DORMANT",
-      "manifest_file": "collector/go.mod",
-      "line": 1079
-    },
-    {
-      "id": "GO-2026-7052",
-      "package": "golang.org/x/net",
-      "purl": "pkg:golang/golang.org/x/net@0.63.0",
-      "installed_version": "0.63.0",
-      "fixed_version": null,
-      "severity": "MEDIUM",
-      "cvss_score": null,
-      "summary": "",
-      "reachability": "UNREACHABLE_DORMANT",
-      "manifest_file": "collector/go.mod",
-      "line": 1079
-    },
-    {
       "id": "GHSA-497x-rrr9-68jp",
       "package": "github.com/grafana/loki/v3",
       "purl": "pkg:golang/github.com/grafana/loki/v3@3.0.0-20260915071729-5cf8c23a258d",
@@ -48614,32 +48825,6 @@
       "reachability": "UNREACHABLE_DORMANT",
       "manifest_file": "go.mod",
       "line": 80
-    },
-    {
-      "id": "GO-2026-7051",
-      "package": "golang.org/x/net",
-      "purl": "pkg:golang/golang.org/x/net@0.63.0",
-      "installed_version": "0.63.0",
-      "fixed_version": null,
-      "severity": "MEDIUM",
-      "cvss_score": null,
-      "summary": "",
-      "reachability": "UNREACHABLE_DORMANT",
-      "manifest_file": "go.mod",
-      "line": 316
-    },
-    {
-      "id": "GO-2026-7052",
-      "package": "golang.org/x/net",
-      "purl": "pkg:golang/golang.org/x/net@0.63.0",
-      "installed_version": "0.63.0",
-      "fixed_version": null,
-      "severity": "MEDIUM",
-      "cvss_score": null,
-      "summary": "",
-      "reachability": "UNREACHABLE_DORMANT",
-      "manifest_file": "go.mod",
-      "line": 316
     },
     {
       "id": "GO-2022-0635",
@@ -48692,6 +48877,19 @@
       "reachability": "UNREACHABLE_DORMANT",
       "manifest_file": "internal/web/ui/package-lock.json",
       "line": 2333
+    },
+    {
+      "id": "GHSA-rfgr-cjwv-66j6",
+      "package": "semver",
+      "purl": "pkg:npm/semver@7.8.5",
+      "installed_version": "7.8.5",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "internal/web/ui/package-lock.json",
+      "line": 2349
     },
     {
       "id": "GHSA-qxg6-89mg-rqv8",
@@ -48757,6 +48955,32 @@
       "reachability": "UNREACHABLE_DORMANT",
       "manifest_file": "internal/web/ui/package-lock.json",
       "line": 2918
+    },
+    {
+      "id": "GHSA-rfgr-cjwv-66j6",
+      "package": "semver",
+      "purl": "pkg:npm/semver@6.3.1",
+      "installed_version": "6.3.1",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "internal/web/ui/package-lock.json",
+      "line": 4522
+    },
+    {
+      "id": "GHSA-p4f5-76q4-ffq7",
+      "package": "vite",
+      "purl": "pkg:npm/vite@7.3.7",
+      "installed_version": "7.3.7",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "internal/web/ui/package-lock.json",
+      "line": 4905
     },
     {
       "id": "GHSA-2rq8-3rm6-2w8f",
@@ -48900,6 +49124,19 @@
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "internal/web/ui/package.json",
       "line": 31
+    },
+    {
+      "id": "GHSA-p4f5-76q4-ffq7",
+      "package": "vite",
+      "purl": "pkg:npm/vite@7.3.7",
+      "installed_version": "7.3.7",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "internal/web/ui/package.json",
+      "line": 55
     }
   ],
   "secrets": [
@@ -48952,8 +49189,8 @@
       "type": "PRIVATE_KEY",
       "severity": "CRITICAL",
       "file_source": "internal/component/loki/source/syslog/internal/syslogtarget/syslogtarget_test.go",
-      "start_line": 75,
-      "end_line": 125,
+      "start_line": 77,
+      "end_line": 127,
       "redacted_snippet": "-----BEGIN ... PRIVATE KEY----- [REDACTED]",
       "entropy": 3.3823,
       "message": "Private key material header detected."
@@ -48963,8 +49200,8 @@
       "type": "PRIVATE_KEY",
       "severity": "CRITICAL",
       "file_source": "internal/component/loki/source/syslog/internal/syslogtarget/syslogtarget_test.go",
-      "start_line": 163,
-      "end_line": 213,
+      "start_line": 165,
+      "end_line": 215,
       "redacted_snippet": "-----BEGIN ... PRIVATE KEY----- [REDACTED]",
       "entropy": 3.3823,
       "message": "Private key material header detected."
@@ -48974,8 +49211,8 @@
       "type": "PRIVATE_KEY",
       "severity": "CRITICAL",
       "file_source": "internal/component/loki/source/syslog/internal/syslogtarget/syslogtarget_test.go",
-      "start_line": 249,
-      "end_line": 299,
+      "start_line": 251,
+      "end_line": 301,
       "redacted_snippet": "-----BEGIN ... PRIVATE KEY----- [REDACTED]",
       "entropy": 3.3823,
       "message": "Private key material header detected."
@@ -49106,41 +49343,6 @@
       "relationship": "DEPLOYS_TO"
     },
     {
-      "source": "81a9be6e-f484-490e-8810-7cc815a52284",
-      "source_type": "code_module",
-      "target": "docker-images.yml#linux",
-      "target_type": "ci_job",
-      "relationship": "BUILT_BY"
-    },
-    {
-      "source": "81a9be6e-f484-490e-8810-7cc815a52284",
-      "source_type": "code_module",
-      "target": "docker-images.yml#windows",
-      "target_type": "ci_job",
-      "relationship": "BUILT_BY"
-    },
-    {
-      "source": "81a9be6e-f484-490e-8810-7cc815a52284",
-      "source_type": "code_module",
-      "target": "Dockerfile",
-      "target_type": "container",
-      "relationship": "PACKAGED_BY"
-    },
-    {
-      "source": "81a9be6e-f484-490e-8810-7cc815a52284",
-      "source_type": "code_module",
-      "target": "Dockerfile.chisel",
-      "target_type": "container",
-      "relationship": "PACKAGED_BY"
-    },
-    {
-      "source": "81a9be6e-f484-490e-8810-7cc815a52284",
-      "source_type": "code_module",
-      "target": "Dockerfile.windows",
-      "target_type": "container",
-      "relationship": "PACKAGED_BY"
-    },
-    {
       "source": "build-tools/build-image",
       "source_type": "code_module",
       "target": "check-linux-build-image.yml#check-linux-build-image",
@@ -49263,6 +49465,41 @@
       "source": "docs/developer/updating-otel/k6-trace-gen",
       "source_type": "code_module",
       "target": "docs/developer/updating-otel/k6-trace-gen/docker-compose.yaml",
+      "target_type": "container",
+      "relationship": "PACKAGED_BY"
+    },
+    {
+      "source": "ee655e1c-aca7-49a0-a784-bf3a44b1a83a",
+      "source_type": "code_module",
+      "target": "docker-images.yml#linux",
+      "target_type": "ci_job",
+      "relationship": "BUILT_BY"
+    },
+    {
+      "source": "ee655e1c-aca7-49a0-a784-bf3a44b1a83a",
+      "source_type": "code_module",
+      "target": "docker-images.yml#windows",
+      "target_type": "ci_job",
+      "relationship": "BUILT_BY"
+    },
+    {
+      "source": "ee655e1c-aca7-49a0-a784-bf3a44b1a83a",
+      "source_type": "code_module",
+      "target": "Dockerfile",
+      "target_type": "container",
+      "relationship": "PACKAGED_BY"
+    },
+    {
+      "source": "ee655e1c-aca7-49a0-a784-bf3a44b1a83a",
+      "source_type": "code_module",
+      "target": "Dockerfile.chisel",
+      "target_type": "container",
+      "relationship": "PACKAGED_BY"
+    },
+    {
+      "source": "ee655e1c-aca7-49a0-a784-bf3a44b1a83a",
+      "source_type": "code_module",
+      "target": "Dockerfile.windows",
       "target_type": "container",
       "relationship": "PACKAGED_BY"
     },
@@ -49417,6 +49654,13 @@
       "source": "integration-tests/k8s/fixtures/prom-gen",
       "source_type": "code_module",
       "target": "integration-tests/k8s/deps/manifests/prom-gen.yaml",
+      "target_type": "iac",
+      "relationship": "PACKAGED_BY"
+    },
+    {
+      "source": "integration-tests/k8s/fixtures/prom-gen",
+      "source_type": "code_module",
+      "target": "integration-tests/k8s/tests/prometheus-operator-clustering/config/workloads.yaml",
       "target_type": "iac",
       "relationship": "PACKAGED_BY"
     },
@@ -49773,6 +50017,20 @@
     {
       "source": "operations/helm/charts/alloy",
       "source_type": "code_module",
+      "target": "integration-tests/k8s/tests/mimir-rules-kubernetes/config/alloy-values.yaml",
+      "target_type": "iac",
+      "relationship": "PACKAGED_BY"
+    },
+    {
+      "source": "operations/helm/charts/alloy",
+      "source_type": "code_module",
+      "target": "integration-tests/k8s/tests/mimir-rules-kubernetes/config/workloads.yaml",
+      "target_type": "iac",
+      "relationship": "PACKAGED_BY"
+    },
+    {
+      "source": "operations/helm/charts/alloy",
+      "source_type": "code_module",
       "target": "integration-tests/k8s/tests/otelcol-default-engine/config/alloy-values.yaml",
       "target_type": "iac",
       "relationship": "PACKAGED_BY"
@@ -49830,6 +50088,20 @@
       "source": "operations/helm/charts/alloy",
       "source_type": "code_module",
       "target": "integration-tests/k8s/tests/prometheus-exporter-unix/config/alloy-values.yaml",
+      "target_type": "iac",
+      "relationship": "PACKAGED_BY"
+    },
+    {
+      "source": "operations/helm/charts/alloy",
+      "source_type": "code_module",
+      "target": "integration-tests/k8s/tests/prometheus-operator-clustering/config/alloy-values.yaml",
+      "target_type": "iac",
+      "relationship": "PACKAGED_BY"
+    },
+    {
+      "source": "operations/helm/charts/alloy",
+      "source_type": "code_module",
+      "target": "integration-tests/k8s/tests/prometheus-operator-clustering/config/workloads.yaml",
       "target_type": "iac",
       "relationship": "PACKAGED_BY"
     },
@@ -50103,6 +50375,13 @@
       "source": "integration-tests/k8s/fixtures/prom-gen/Dockerfile",
       "source_type": "container",
       "target": "integration-tests/k8s/deps/manifests/prom-gen.yaml",
+      "target_type": "iac",
+      "relationship": "PACKAGED_BY"
+    },
+    {
+      "source": "integration-tests/k8s/fixtures/prom-gen/Dockerfile",
+      "source_type": "container",
+      "target": "integration-tests/k8s/tests/prometheus-operator-clustering/config/workloads.yaml",
       "target_type": "iac",
       "relationship": "PACKAGED_BY"
     },

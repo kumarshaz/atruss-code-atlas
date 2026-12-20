@@ -1,6 +1,6 @@
 {
   "repository": "grafana/unused",
-  "sha": "d6623e1b87ce58d35fdd15e59a455d7f93053b7a",
+  "sha": "bc00d1ac2aa88ab2dd0d56099c04172e2d5786e0",
   "ecosystem": "Go",
   "metrics": {
     "files_analyzed": 50,
@@ -511,10 +511,10 @@
     }
   ],
   "scorecard": {
-    "overall_score": 86.45,
+    "overall_score": 89.35,
     "overall_grade": "B",
-    "technical_debt_score": 13.55,
-    "remediation_hours": 8.39,
+    "technical_debt_score": 10.65,
+    "remediation_hours": 5.66,
     "dimensions": {
       "code_quality": {
         "name": "Code Quality",
@@ -525,10 +525,10 @@
       },
       "security": {
         "name": "Security",
-        "score": 86.0,
-        "grade": "B",
+        "score": 100.0,
+        "grade": "A",
         "weight": 0.2,
-        "details": "vulnerabilities=2, secrets=0, pipeline_security_findings=0"
+        "details": "vulnerabilities=0, secrets=0, pipeline_security_findings=0"
       },
       "maintainability": {
         "name": "Maintainability",
@@ -546,10 +546,10 @@
       },
       "dependency_health": {
         "name": "Dependency Health",
-        "score": 84.35,
+        "score": 85.0,
         "grade": "B",
         "weight": 0.15,
-        "details": "dependencies=77, outdated=0, vulnerable=1, has_lockfile=False"
+        "details": "dependencies=77, outdated=0, vulnerable=0, has_lockfile=False"
       },
       "pipeline_health": {
         "name": "Pipeline Health",
@@ -615,9 +615,9 @@
     },
     {
       "name": "github.com/Azure/azure-sdk-for-go/sdk/resourcemanager/compute/armcompute/v9",
-      "version": "9.0.0",
+      "version": "9.0.1",
       "ecosystem": "golang",
-      "purl": "pkg:golang/github.com/Azure/azure-sdk-for-go/sdk/resourcemanager/compute/armcompute/v9@9.0.0",
+      "purl": "pkg:golang/github.com/Azure/azure-sdk-for-go/sdk/resourcemanager/compute/armcompute/v9@9.0.1",
       "manifest_file": "go.mod",
       "line": 12,
       "is_direct": true,
@@ -797,9 +797,9 @@
     },
     {
       "name": "github.com/Azure/azure-sdk-for-go/sdk/azcore",
-      "version": "1.23.3",
+      "version": "1.24.0",
       "ecosystem": "golang",
-      "purl": "pkg:golang/github.com/Azure/azure-sdk-for-go/sdk/azcore@1.23.3",
+      "purl": "pkg:golang/github.com/Azure/azure-sdk-for-go/sdk/azcore@1.24.0",
       "manifest_file": "go.mod",
       "line": 29,
       "is_direct": false,
@@ -1460,9 +1460,9 @@
     },
     {
       "name": "golang.org/x/crypto",
-      "version": "0.59.0",
+      "version": "0.60.0",
       "ecosystem": "golang",
-      "purl": "pkg:golang/golang.org/x/crypto@0.59.0",
+      "purl": "pkg:golang/golang.org/x/crypto@0.60.0",
       "manifest_file": "go.mod",
       "line": 80,
       "is_direct": false,
@@ -1473,19 +1473,16 @@
     },
     {
       "name": "golang.org/x/net",
-      "version": "0.63.0",
+      "version": "0.64.0",
       "ecosystem": "golang",
-      "purl": "pkg:golang/golang.org/x/net@0.63.0",
+      "purl": "pkg:golang/golang.org/x/net@0.64.0",
       "manifest_file": "go.mod",
       "line": 81,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": [
-        "GO-2026-7051",
-        "GO-2026-7052"
-      ]
+      "vulnerability_ids": []
     },
     {
       "name": "golang.org/x/oauth2",
@@ -1566,53 +1563,26 @@
       "vulnerability_ids": []
     }
   ],
-  "vulnerabilities": [
-    {
-      "id": "GO-2026-7051",
-      "package": "golang.org/x/net",
-      "purl": "pkg:golang/golang.org/x/net@0.63.0",
-      "installed_version": "0.63.0",
-      "fixed_version": null,
-      "severity": "MEDIUM",
-      "cvss_score": null,
-      "summary": "",
-      "reachability": "UNREACHABLE_DORMANT",
-      "manifest_file": "go.mod",
-      "line": 81
-    },
-    {
-      "id": "GO-2026-7052",
-      "package": "golang.org/x/net",
-      "purl": "pkg:golang/golang.org/x/net@0.63.0",
-      "installed_version": "0.63.0",
-      "fixed_version": null,
-      "severity": "MEDIUM",
-      "cvss_score": null,
-      "summary": "",
-      "reachability": "UNREACHABLE_DORMANT",
-      "manifest_file": "go.mod",
-      "line": 81
-    }
-  ],
+  "vulnerabilities": [],
   "secrets": [],
   "fitness_violations": [],
   "code_to_cloud_edges": [
     {
-      "source": "20da4fa0-2a5c-44c1-8669-6189a801c792",
+      "source": "986b692d-2d77-4b0d-9f9d-a4b9bf4f3cc2",
       "source_type": "code_module",
       "target": "go.yml#build",
       "target_type": "ci_job",
       "relationship": "BUILT_BY"
     },
     {
-      "source": "20da4fa0-2a5c-44c1-8669-6189a801c792",
+      "source": "986b692d-2d77-4b0d-9f9d-a4b9bf4f3cc2",
       "source_type": "code_module",
       "target": "publish.yml#publish",
       "target_type": "ci_job",
       "relationship": "DEPLOYED_BY"
     },
     {
-      "source": "20da4fa0-2a5c-44c1-8669-6189a801c792",
+      "source": "986b692d-2d77-4b0d-9f9d-a4b9bf4f3cc2",
       "source_type": "code_module",
       "target": "Dockerfile.exporter",
       "target_type": "container",

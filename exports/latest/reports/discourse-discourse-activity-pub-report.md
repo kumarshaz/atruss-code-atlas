@@ -6,7 +6,7 @@ description: Arc42 and Pipeline report for discourse/discourse-activity-pub
 # Repository Architecture Analysis: discourse/discourse-activity-pub
 
 ## Metadata
-- **SHA**: `6eb217f4399161d8236cf8c316b81ce272dd25d5`
+- **SHA**: `b1d767b0131e4f7abf45c2734590a2a1a33fe87c`
 - **Primary Ecosystem**: Ruby
 
 ## Quality Metrics
@@ -23,17 +23,17 @@ description: Arc42 and Pipeline report for discourse/discourse-activity-pub
 - **fitness_violation_count**: 0
 - **framework**: Ruby on Rails
 - **import_edges**: 0 entry(ies)
-- **loc**: 30716
+- **loc**: 30703
 - **max_cognitive_complexity**: 0
 - **max_cyclomatic_complexity**: 0
-- **sloc**: 25752
+- **sloc**: 25742
 - **test_file_count**: 19
 
 # Architecture: discourse/discourse-activity-pub
 
 ## Context
 - **Repository**: `discourse/discourse-activity-pub`
-- **SHA**: `6eb217f4399161d8236cf8c316b81ce272dd25d5`
+- **SHA**: `b1d767b0131e4f7abf45c2734590a2a1a33fe87c`
 - **Ecosystem**: Ruby
 - **Framework**: Ruby on Rails
 
@@ -171,22 +171,22 @@ Showing top 60 representative components out of 250 across 6 module group(s):
 
 ## 6-Dimension Repository Scorecard
 
-- **Overall Grade**: `C` (75.28/100)
-- **Technical Debt Score**: 24.72
-- **Estimated Remediation Effort**: 53.18h
+- **Overall Grade**: `C` (75.25/100)
+- **Technical Debt Score**: 24.75
+- **Estimated Remediation Effort**: 55.19h
 
 | Dimension | Grade | Score | Weight | Details |
 | :--- | :---: | :---: | :---: | :--- |
 | Code Quality | `A` | 100.00 | 0.20 | avg_cc=0.00, max_cc=0, duplication=0.00%, dead_code=0 |
-| Dependency Health | `A` | 98.53 | 0.15 | dependencies=477, outdated=0, vulnerable=14, has_lockfile=True |
+| Dependency Health | `A` | 98.32 | 0.15 | dependencies=477, outdated=0, vulnerable=16, has_lockfile=True |
 | Maintainability | `A` | 100.00 | 0.15 | avg_cognitive=0.00, max_cognitive=0, fitness_violations=0, oversized_files=0 |
 | Pipeline Health | `A` | 100.00 | 0.15 | workflows=2, operational_antipatterns=0, parallel_branches=False |
-| Security | `F` | 0.00 | 0.20 | vulnerabilities=44, secrets=0, pipeline_security_findings=2 |
+| Security | `F` | 0.00 | 0.20 | vulnerabilities=46, secrets=0, pipeline_security_findings=2 |
 | Test Coverage | `C` | 70.00 | 0.15 | coverage=unavailable, ci_test_job=False, test_files_detected=True |
 
 ## Supply Chain Dependencies, Vulnerabilities & Secrets
 
-- **Dependencies Parsed**: 477 | **Vulnerabilities**: 44 | **Secrets**: 0
+- **Dependencies Parsed**: 477 | **Vulnerabilities**: 46 | **Secrets**: 0
 
 ### Known Vulnerabilities (OSV)
 - **[MEDIUM] `GHSA-2883-xcg3-v3hh`** `js-yaml` `4.1.1` (fixed: `none`, UNREACHABLE_DORMANT)
@@ -222,13 +222,13 @@ Showing top 60 representative components out of 250 across 6 module group(s):
 - **[MEDIUM] `GHSA-qw65-cvwx-89v3`** `fast-uri` `3.1.0` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-qx2v-qp2m-jg93`** `postcss` `8.5.8` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-r28c-9q8g-f849`** `postcss` `8.5.8` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-rfgr-cjwv-66j6`** `semver` `6.3.1` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-rfgr-cjwv-66j6`** `semver` `7.7.4` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-rgw5-rvv9-x895`** `brace-expansion` `1.1.12` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-rj75-hqrm-r3gf`** `postcss-selector-parser` `7.1.1` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-v2hh-gcrm-f6hx`** `fast-uri` `3.1.0` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-v39h-62p7-jpjc`** `fast-uri` `3.1.0` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-w3gc-668g-rf8f`** `cross-spawn` `7.0.6` (fixed: `none`, UNREACHABLE_DORMANT)
-- **[MEDIUM] `GHSA-w5vr-8v7q-w6rv`** `baseline-browser-mapping` `2.10.10` (fixed: `none`, UNREACHABLE_DORMANT)
-- **[MEDIUM] `GHSA-w74x-v6f9-j3xg`** `fast-uri` `3.1.0` (fixed: `none`, UNREACHABLE_DORMANT)
 
 ### Inventory Sample
 - `rubocop-discourse` `*` (gem, `Gemfile`)
@@ -273,18 +273,18 @@ flowchart LR
     classDef atlasJob fill:#171c22,stroke:#8d9199,stroke-width:1px,color:#dfe3eb
     classDef atlasTarget fill:#005227,stroke:#8bd99b,stroke-width:1.5px,color:#a7f6b6
     subgraph code_modules["Code Modules"]
-        mod_3ac918eb_ca92_4662_86e4_847189fedb60["3ac918eb-ca92-4662-86e4-847189fedb60"]:::atlasCategory
+        mod_8227b02c_e698_45db_8d31_779b8ea0487d["8227b02c-e698-45db-8d31-779b8ea0487d"]:::atlasCategory
     end
     subgraph ci_jobs["CI/CD Jobs"]
         job_d_compat_branch_yml_ci["d-compat-branch.yml#ci"]:::atlasJob
         job_discourse_plugin_yml_ci["discourse-plugin.yml#ci"]:::atlasJob
     end
-    mod_3ac918eb_ca92_4662_86e4_847189fedb60 -->|BUILT_BY| job_d_compat_branch_yml_ci
-    mod_3ac918eb_ca92_4662_86e4_847189fedb60 -->|BUILT_BY| job_discourse_plugin_yml_ci
+    mod_8227b02c_e698_45db_8d31_779b8ea0487d -->|BUILT_BY| job_d_compat_branch_yml_ci
+    mod_8227b02c_e698_45db_8d31_779b8ea0487d -->|BUILT_BY| job_discourse_plugin_yml_ci
 ```
 
-- `3ac918eb-ca92-4662-86e4-847189fedb60` (code_module) --[BUILT_BY]--> `d-compat-branch.yml#ci` (ci_job)
-- `3ac918eb-ca92-4662-86e4-847189fedb60` (code_module) --[BUILT_BY]--> `discourse-plugin.yml#ci` (ci_job)
+- `8227b02c-e698-45db-8d31-779b8ea0487d` (code_module) --[BUILT_BY]--> `d-compat-branch.yml#ci` (ci_job)
+- `8227b02c-e698-45db-8d31-779b8ea0487d` (code_module) --[BUILT_BY]--> `discourse-plugin.yml#ci` (ci_job)
 
 
 ## CI/CD Pipeline Topology

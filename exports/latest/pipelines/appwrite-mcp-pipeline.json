@@ -1,8 +1,8 @@
 {
   "org": "appwrite",
   "repository": "mcp",
-  "sha": "b585fe4a3ae369b057357d17c067c80902120f2b",
-  "analyzed_at": "2026-12-13T22:37:47Z",
+  "sha": "60b2231a4c48deee813859e4cd1869f842eaff09",
+  "analyzed_at": "2026-12-20T13:14:08Z",
   "workflows": [
     {
       "id": "ci.yml",
@@ -13,6 +13,13 @@
         "push"
       ],
       "jobs": [
+        {
+          "id": "workflows",
+          "name": "Workflow checks",
+          "runner": "ubuntu-latest",
+          "steps_count": 3,
+          "needs": []
+        },
         {
           "id": "tests",
           "name": "Tests",
@@ -43,7 +50,7 @@
         }
       ],
       "dag_metrics": {
-        "node_count": 4,
+        "node_count": 5,
         "edge_count": 0,
         "is_valid_dag": true,
         "max_depth": 0
@@ -54,25 +61,29 @@
           "coverage": 0.0,
           "dependencies": 0.0,
           "docker": 0.0,
-          "tests": 0.0
+          "tests": 0.0,
+          "workflows": 0.0
         },
         "pagerank": {
-          "coverage": 0.25,
-          "dependencies": 0.25,
-          "docker": 0.25,
-          "tests": 0.25
+          "coverage": 0.2,
+          "dependencies": 0.2,
+          "docker": 0.2,
+          "tests": 0.2,
+          "workflows": 0.2
         },
         "downstream_impact": {
           "coverage": [],
           "dependencies": [],
           "docker": [],
-          "tests": []
+          "tests": [],
+          "workflows": []
         },
         "critical_nodes": [
           "coverage",
           "dependencies",
           "docker",
-          "tests"
+          "tests",
+          "workflows"
         ],
         "max_blast_radius": 0
       },
@@ -81,11 +92,22 @@
           "rule_id": "ATRUSS-PIPE-012",
           "type": "NO_TIMEOUT",
           "severity": "LOW",
+          "message": "Job 'workflows' omits 'timeout-minutes', risking 360-minute hung runners.",
+          "entity_type": "PIPELINE",
+          "file_source": ".github/workflows/ci.yml",
+          "start_line": 19,
+          "end_line": 29,
+          "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
+        },
+        {
+          "rule_id": "ATRUSS-PIPE-012",
+          "type": "NO_TIMEOUT",
+          "severity": "LOW",
           "message": "Job 'tests' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/ci.yml",
-          "start_line": 9,
-          "end_line": 45,
+          "start_line": 31,
+          "end_line": 82,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         },
         {
@@ -95,8 +117,8 @@
           "message": "Job 'dependencies' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/ci.yml",
-          "start_line": 46,
-          "end_line": 55,
+          "start_line": 83,
+          "end_line": 98,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         },
         {
@@ -106,8 +128,8 @@
           "message": "Job 'coverage' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/ci.yml",
-          "start_line": 56,
-          "end_line": 74,
+          "start_line": 100,
+          "end_line": 126,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         },
         {
@@ -117,8 +139,8 @@
           "message": "Job 'docker' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/ci.yml",
-          "start_line": 75,
-          "end_line": 80,
+          "start_line": 127,
+          "end_line": 133,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         }
       ]
@@ -303,7 +325,7 @@
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/publish.yml",
           "start_line": 78,
-          "end_line": 97,
+          "end_line": 104,
           "remediation": "Add a 'needs:' dependency on a test or verification job before executing deployment steps."
         },
         {
@@ -313,8 +335,8 @@
           "message": "HIGH: Job 'publish-mcp-registry' performs deployment without an upstream test job in its 'needs:' chain.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/publish.yml",
-          "start_line": 99,
-          "end_line": 136,
+          "start_line": 105,
+          "end_line": 142,
           "remediation": "Add a 'needs:' dependency on a test or verification job before executing deployment steps."
         },
         {
@@ -336,7 +358,7 @@
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/publish.yml",
           "start_line": 16,
-          "end_line": 136,
+          "end_line": 142,
           "remediation": "Parallelize independent jobs such as linting, unit testing, and security scanning to reduce pipeline cycle time."
         },
         {
@@ -358,7 +380,7 @@
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/publish.yml",
           "start_line": 78,
-          "end_line": 97,
+          "end_line": 104,
           "remediation": "Declare explicit least-privilege 'permissions:' (for example, contents: read) at the workflow or job level."
         },
         {
@@ -380,7 +402,7 @@
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/publish.yml",
           "start_line": 78,
-          "end_line": 97,
+          "end_line": 104,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         },
         {
@@ -390,8 +412,8 @@
           "message": "Job 'publish-mcp-registry' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/publish.yml",
-          "start_line": 99,
-          "end_line": 136,
+          "start_line": 105,
+          "end_line": 142,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         },
         {

@@ -1,8 +1,8 @@
 {
   "org": "harness",
   "repository": "mcp-server",
-  "sha": "0dfaa5ec0f66ce90a03b01e7879879624c787a2e",
-  "analyzed_at": "2026-12-13T22:37:46Z",
+  "sha": "5261d46666e5281b078a50ce14e3dcd79c3ccb9c",
+  "analyzed_at": "2026-12-20T13:14:07Z",
   "workflows": [
     {
       "id": "ci.yml",
@@ -17,7 +17,7 @@
           "id": "build-and-test",
           "name": "build-and-test",
           "runner": "ubuntu-latest",
-          "steps_count": 11,
+          "steps_count": 12,
           "needs": []
         },
         {
@@ -91,8 +91,8 @@
           "message": "CRITICAL: Job 'container-build' performs deployment without upstream test gates ('needs:' block is empty).",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/ci.yml",
-          "start_line": 90,
-          "end_line": 145,
+          "start_line": 101,
+          "end_line": 156,
           "remediation": "Add a 'needs:' dependency on a test or verification job before executing deployment steps."
         },
         {
@@ -113,8 +113,8 @@
           "message": "Job 'smoke-test' step 2 uses unpinned action 'pnpm/action-setup@v4'. Pin to a 40-character commit SHA.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/ci.yml",
-          "start_line": 55,
-          "end_line": 55,
+          "start_line": 65,
+          "end_line": 65,
           "remediation": "Pin third-party actions to a full 40-character commit SHA (for example, uses: owner/action@<40-hex-sha> # v1.2.3)."
         },
         {
@@ -124,8 +124,8 @@
           "message": "Job 'pack-smoke-test' step 2 uses unpinned action 'pnpm/action-setup@v4'. Pin to a 40-character commit SHA.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/ci.yml",
-          "start_line": 81,
-          "end_line": 81,
+          "start_line": 92,
+          "end_line": 92,
           "remediation": "Pin third-party actions to a full 40-character commit SHA (for example, uses: owner/action@<40-hex-sha> # v1.2.3)."
         },
         {
@@ -135,8 +135,8 @@
           "message": "Job 'container-build' step 2 uses unpinned action 'docker/setup-buildx-action@v4'. Pin to a 40-character commit SHA.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/ci.yml",
-          "start_line": 94,
-          "end_line": 94,
+          "start_line": 105,
+          "end_line": 105,
           "remediation": "Pin third-party actions to a full 40-character commit SHA (for example, uses: owner/action@<40-hex-sha> # v1.2.3)."
         },
         {
@@ -146,8 +146,8 @@
           "message": "Job 'container-build' step 3 uses unpinned action 'docker/build-push-action@v7'. Pin to a 40-character commit SHA.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/ci.yml",
-          "start_line": 96,
-          "end_line": 96,
+          "start_line": 107,
+          "end_line": 107,
           "remediation": "Pin third-party actions to a full 40-character commit SHA (for example, uses: owner/action@<40-hex-sha> # v1.2.3)."
         },
         {
@@ -169,7 +169,7 @@
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/ci.yml",
           "start_line": 10,
-          "end_line": 29,
+          "end_line": 30,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         },
         {
@@ -179,8 +179,8 @@
           "message": "Job 'smoke-test' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/ci.yml",
-          "start_line": 31,
-          "end_line": 66,
+          "start_line": 32,
+          "end_line": 77,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         },
         {
@@ -190,8 +190,8 @@
           "message": "Job 'pack-smoke-test' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/ci.yml",
-          "start_line": 68,
-          "end_line": 88,
+          "start_line": 79,
+          "end_line": 99,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         },
         {
@@ -201,8 +201,8 @@
           "message": "Job 'container-build' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/ci.yml",
-          "start_line": 90,
-          "end_line": 145,
+          "start_line": 101,
+          "end_line": 156,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         }
       ]

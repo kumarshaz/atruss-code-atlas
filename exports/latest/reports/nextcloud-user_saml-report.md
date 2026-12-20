@@ -6,34 +6,34 @@ description: Arc42 and Pipeline report for nextcloud/user_saml
 # Repository Architecture Analysis: nextcloud/user_saml
 
 ## Metadata
-- **SHA**: `2e4d08ed3898ad5b01ee09664af24bbcfc1635b3`
+- **SHA**: `8d16984b129843209517c056d083a9069157f078`
 - **Primary Ecosystem**: PHP
 
 ## Quality Metrics
 - **ast_engine**: fallback
 - **avg_cognitive_complexity**: 0.0
 - **avg_cyclomatic_complexity**: 0.0
-- **component_count**: 96
+- **component_count**: 101
 - **dead_code_count**: 0
 - **dead_code_symbols**: 0 entry(ies)
 - **duplication_pct**: 0.0
 - **file_complexities**: 0 entry(ies)
-- **files_analyzed**: 96
+- **files_analyzed**: 101
 - **fitness_passed**: True
 - **fitness_violation_count**: 0
 - **framework**: PHP Composer
 - **import_edges**: 0 entry(ies)
-- **loc**: 12570
+- **loc**: 12916
 - **max_cognitive_complexity**: 0
 - **max_cyclomatic_complexity**: 0
-- **sloc**: 8787
-- **test_file_count**: 39
+- **sloc**: 9055
+- **test_file_count**: 42
 
 # Architecture: nextcloud/user_saml
 
 ## Context
 - **Repository**: `nextcloud/user_saml`
-- **SHA**: `2e4d08ed3898ad5b01ee09664af24bbcfc1635b3`
+- **SHA**: `8d16984b129843209517c056d083a9069157f078`
 - **Ecosystem**: PHP
 - **Framework**: PHP Composer
 
@@ -49,7 +49,7 @@ graph TD;
   classDef atlasTarget fill:#005227,stroke:#8bd99b,stroke-width:1.5px,color:#a7f6b6
   classDef atlasAlert fill:#93000a,stroke:#ffb4ab,stroke-width:1.5px,color:#ffdad6
   classDef atlasMore fill:#252a31,stroke:#8d9199,stroke-dasharray:4 4,color:#c3c6cf
-    repo_root(["nextcloud/user_saml (96 components)"]):::atlasRoot
+    repo_root(["nextcloud/user_saml (101 components)"]):::atlasRoot
     subgraph sg_dir_0_lib["lib (56)"]
       direction TB
       dir_0_lib["lib (56)"]:::atlasCategory
@@ -63,10 +63,10 @@ graph TD;
       dir_0_lib --> sub_0_more
     end
     repo_root --> dir_0_lib
-    subgraph sg_dir_1_tests["tests (31)"]
+    subgraph sg_dir_1_tests["tests (34)"]
       direction TB
-      dir_1_tests["tests (31)"]:::atlasCategory
-      sub_1_0_unit["unit (19)"]:::atlasWorkflow
+      dir_1_tests["tests (34)"]:::atlasCategory
+      sub_1_0_unit["unit (22)"]:::atlasWorkflow
       dir_1_tests --> sub_1_0_unit
       sub_1_1_stubs["stubs (11)"]:::atlasWorkflow
       dir_1_tests --> sub_1_1_stubs
@@ -76,7 +76,7 @@ graph TD;
     repo_root --> dir_1_tests
     dir_2_templates["templates (6)"]:::atlasCategory
     repo_root --> dir_2_templates
-    dir_3__root_["(root) (2)"]:::atlasCategory
+    dir_3__root_["(root) (4)"]:::atlasCategory
     repo_root --> dir_3__root_
     dir_4_appinfo["appinfo (1)"]:::atlasCategory
     repo_root --> dir_4_appinfo
@@ -84,12 +84,12 @@ graph TD;
 
 ## Component Details
 
-Showing top 60 representative components out of 96 across 5 module group(s):
+Showing top 60 representative components out of 101 across 5 module group(s):
 
 - **Module `lib`** (56 components — module: 56)
-- **Module `tests`** (31 components — module: 31)
+- **Module `tests`** (34 components — module: 34)
 - **Module `templates`** (6 components — module: 6)
-- **Module `(root)`** (2 components — module: 2)
+- **Module `(root)`** (4 components — module: 4)
 - **Module `appinfo`** (1 components — module: 1)
 
 - **.php-cs-fixer.dist** (`.php-cs-fixer.dist.php`): module
@@ -100,6 +100,7 @@ Showing top 60 representative components out of 96 across 5 module group(s):
 - **Application** (`lib/AppInfo/Application.php`): module
 - **ApplicationTest** (`tests/unit/AppInfo/ApplicationTest.php`): module
 - **AuditLogger** (`lib/AuditLog/AuditLogger.php`): module
+- **AuditLoggerTest** (`tests/unit/AuditLog/AuditLoggerTest.php`): module
 - **CleanSessionData** (`lib/Jobs/CleanSessionData.php`): module
 - **CleanupRemovedConfig** (`lib/Migration/CleanupRemovedConfig.php`): module
 - **ConfigCreate** (`lib/Command/ConfigCreate.php`): module
@@ -123,6 +124,7 @@ Showing top 60 representative components out of 96 across 5 module group(s):
 - **GroupMigration** (`lib/Service/GroupMigration.php`): module
 - **GroupMigrationCopyIncomplete** (`lib/Command/GroupMigrationCopyIncomplete.php`): module
 - **GroupMigrationManual** (`lib/Command/GroupMigrationManual.php`): module
+- **GroupMigrationTest** (`tests/unit/Service/GroupMigrationTest.php`): module
 - **GroupNotFoundException** (`lib/Exceptions/GroupNotFoundException.php`): module
 - **LoadAdditionalScriptsListener** (`lib/Listener/LoadAdditionalScriptsListener.php`): module
 - **LoginEventListener** (`lib/Listener/LoginEventListener.php`): module
@@ -150,27 +152,25 @@ Showing top 60 representative components out of 96 across 5 module group(s):
 - **SessionService** (`lib/Service/SessionService.php`): module
 - **SettingsController** (`lib/Controller/SettingsController.php`): module
 - **SystemReportSection** (`lib/Support/SystemReportSection.php`): module
-- **SystemReportSectionTest** (`tests/unit/Support/SystemReportSectionTest.php`): module
-- **TXmlHelper** (`lib/Helper/TXmlHelper.php`): module
 
 ## 6-Dimension Repository Scorecard
 
-- **Overall Grade**: `D` (60.43/100)
-- **Technical Debt Score**: 39.57
-- **Estimated Remediation Effort**: 79.39h
+- **Overall Grade**: `D` (60.35/100)
+- **Technical Debt Score**: 39.65
+- **Estimated Remediation Effort**: 89.91h
 
 | Dimension | Grade | Score | Weight | Details |
 | :--- | :---: | :---: | :---: | :--- |
 | Code Quality | `A` | 100.00 | 0.20 | avg_cc=0.00, max_cc=0, duplication=0.00%, dead_code=0 |
-| Dependency Health | `A` | 99.56 | 0.15 | dependencies=908, outdated=0, vulnerable=8, has_lockfile=True |
+| Dependency Health | `A` | 99.01 | 0.15 | dependencies=909, outdated=0, vulnerable=18, has_lockfile=True |
 | Maintainability | `A` | 100.00 | 0.15 | avg_cognitive=0.00, max_cognitive=0, fitness_violations=0, oversized_files=0 |
-| Pipeline Health | `F` | 0.00 | 0.15 | workflows=15, operational_antipatterns=43, parallel_branches=True |
-| Security | `F` | 0.00 | 0.20 | vulnerabilities=12, secrets=9, pipeline_security_findings=7 |
+| Pipeline Health | `F` | 0.00 | 0.15 | workflows=16, operational_antipatterns=44, parallel_branches=True |
+| Security | `F` | 0.00 | 0.20 | vulnerabilities=22, secrets=9, pipeline_security_findings=7 |
 | Test Coverage | `C` | 70.00 | 0.15 | coverage=unavailable, ci_test_job=True, test_files_detected=True |
 
 ## Supply Chain Dependencies, Vulnerabilities & Secrets
 
-- **Dependencies Parsed**: 908 | **Vulnerabilities**: 12 | **Secrets**: 9
+- **Dependencies Parsed**: 909 | **Vulnerabilities**: 22 | **Secrets**: 9
 
 ### Known Vulnerabilities (OSV)
 - **[MEDIUM] `GHSA-2x45-7fc3-mxwq`** `firebase/php-jwt` `7.0` (fixed: `none`, UNREACHABLE_DORMANT)
@@ -185,6 +185,16 @@ Showing top 60 representative components out of 96 across 5 module group(s):
 - **[MEDIUM] `GHSA-g3hv-75wg-m249`** `minimatch` `9.0.9` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-g3hv-75wg-m249`** `minimatch` `10.2.4` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-g3hv-75wg-m249`** `minimatch` `9.0.9` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-rfgr-cjwv-66j6`** `semver` `7.5.4` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-rfgr-cjwv-66j6`** `semver` `7.7.4` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-rfgr-cjwv-66j6`** `semver` `7.7.4` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-rfgr-cjwv-66j6`** `semver` `7.5.4` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-rfgr-cjwv-66j6`** `semver` `7.7.4` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-rfgr-cjwv-66j6`** `semver` `7.7.4` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-rfgr-cjwv-66j6`** `semver` `7.7.4` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-rfgr-cjwv-66j6`** `semver` `7.7.4` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-rfgr-cjwv-66j6`** `semver` `7.7.4` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-rfgr-cjwv-66j6`** `semver` `7.7.4` (fixed: `none`, UNREACHABLE_DORMANT)
 
 ### Secret Findings (Redacted)
 - **[CRITICAL] `ATRUSS-SEC-004`** at `tests/integration/features/Shibboleth.feature:13` (`-----BEGIN ... PRIVATE KEY----- [REDACTED]`)
@@ -198,7 +208,9 @@ Showing top 60 representative components out of 96 across 5 module group(s):
 - **[CRITICAL] `ATRUSS-SEC-004`** at `tests/integration/features/Shibboleth.feature:598` (`-----BEGIN ... PRIVATE KEY----- [REDACTED]`)
 
 ### Inventory Sample
+- `bamarni/composer-bin-plugin` `1.8` (composer, `composer.json`)
 - `firebase/php-jwt` `7.0` (composer, `composer.json`)
+- `humbug/php-scoper` `0.18.7` (composer, `vendor-bin/php-scoper/composer.json`)
 - `onelogin/php-saml` `4.2` (composer, `composer.json`)
 - `@nextcloud/axios` `2.5.2` (npm, `package-lock.json`)
 - `@nextcloud/axios` `2.5.2` (npm, `package.json`)
@@ -226,9 +238,7 @@ Showing top 60 representative components out of 96 across 5 module group(s):
 - `@vue/compiler-sfc` `3.5.44` (npm, `package-lock.json`)
 - `@vue/tsconfig` `0.8.1` (npm, `package-lock.json`)
 - `@vue/tsconfig` `0.8.1` (npm, `package.json`)
-- `ts-node` `10.9.2` (npm, `package-lock.json`)
-- `ts-node` `10.9.2` (npm, `package.json`)
-- ... (+878 more dependencies)
+- ... (+879 more dependencies)
 
 
 ## CI/CD Pipeline Topology
@@ -243,90 +253,94 @@ graph TD;
   classDef atlasTarget fill:#005227,stroke:#8bd99b,stroke-width:1.5px,color:#a7f6b6
   classDef atlasAlert fill:#93000a,stroke:#ffb4ab,stroke-width:1.5px,color:#ffdad6
   classDef atlasMore fill:#252a31,stroke:#8d9199,stroke-dasharray:4 4,color:#c3c6cf
-  pipeline_root(["nextcloud/user_saml (15 workflows)"]):::atlasRoot
+  pipeline_root(["nextcloud/user_saml (16 workflows)"]):::atlasRoot
   subgraph sg_grp_0_CI___Verification["CI & Verification (11 workflows · 31 jobs)"]
     direction TB
-    subgraph sg_wf_2_Integration_tests["Integration tests (3 jobs)"]
+    subgraph sg_wf_3_Integration_tests["Integration tests (3 jobs)"]
       direction TB
-      wf_2_Integration_tests(["Trigger: Integration tests"]):::atlasWorkflow
-      job_2_changes["changes"]:::atlasJob
-      job_2_integration["integration"]:::atlasJob
-      job_2_summary["summary"]:::atlasJob
-      wf_2_Integration_tests --> job_2_changes
-      wf_2_Integration_tests --> job_2_integration
-      job_2_changes --> job_2_summary
-      job_2_integration --> job_2_summary
+      wf_3_Integration_tests(["Trigger: Integration tests"]):::atlasWorkflow
+      job_3_changes["changes"]:::atlasJob
+      job_3_integration["integration"]:::atlasJob
+      job_3_summary["summary"]:::atlasJob
+      wf_3_Integration_tests --> job_3_changes
+      wf_3_Integration_tests --> job_3_integration
+      job_3_changes --> job_3_summary
+      job_3_integration --> job_3_summary
     end
-    pipeline_root --> wf_2_Integration_tests
-    subgraph sg_wf_5_Lint_php["Lint php (3 jobs)"]
+    pipeline_root --> wf_3_Integration_tests
+    subgraph sg_wf_8_PHPUnit_MySQL["PHPUnit MySQL (4 jobs)"]
       direction TB
-      wf_5_Lint_php(["Trigger: Lint php"]):::atlasWorkflow
-      job_5_matrix["matrix"]:::atlasJob
-      job_5_php_lint["php-lint"]:::atlasJob
-      job_5_summary["summary"]:::atlasJob
-      wf_5_Lint_php --> job_5_matrix
-      job_5_matrix --> job_5_php_lint
-      job_5_php_lint --> job_5_summary
-    end
-    pipeline_root --> wf_5_Lint_php
-    subgraph sg_wf_7_PHPUnit_MySQL["PHPUnit MySQL (4 jobs)"]
-      direction TB
-      wf_7_PHPUnit_MySQL(["Trigger: PHPUnit MySQL"]):::atlasWorkflow
-      job_7_matrix["matrix"]:::atlasJob
-      job_7_changes["changes"]:::atlasJob
-      job_7_phpunit_mysql["phpunit-mysql"]:::atlasJob
-      wf_7_PHPUnit_MySQL --> job_7_matrix
-      wf_7_PHPUnit_MySQL --> job_7_changes
-      job_7_changes --> job_7_phpunit_mysql
-      job_7_matrix --> job_7_phpunit_mysql
-    end
-    pipeline_root --> wf_7_PHPUnit_MySQL
-    subgraph sg_wf_8_PHPUnit_OCI["PHPUnit OCI (4 jobs)"]
-      direction TB
-      wf_8_PHPUnit_OCI(["Trigger: PHPUnit OCI"]):::atlasWorkflow
+      wf_8_PHPUnit_MySQL(["Trigger: PHPUnit MySQL"]):::atlasWorkflow
       job_8_matrix["matrix"]:::atlasJob
       job_8_changes["changes"]:::atlasJob
-      job_8_phpunit_oci["phpunit-oci"]:::atlasJob
-      wf_8_PHPUnit_OCI --> job_8_matrix
-      wf_8_PHPUnit_OCI --> job_8_changes
-      job_8_changes --> job_8_phpunit_oci
-      job_8_matrix --> job_8_phpunit_oci
+      job_8_phpunit_mysql["phpunit-mysql"]:::atlasJob
+      wf_8_PHPUnit_MySQL --> job_8_matrix
+      wf_8_PHPUnit_MySQL --> job_8_changes
+      job_8_changes --> job_8_phpunit_mysql
+      job_8_matrix --> job_8_phpunit_mysql
     end
-    pipeline_root --> wf_8_PHPUnit_OCI
-    subgraph sg_wf_9_PHPUnit_PostgreSQL["PHPUnit PostgreSQL (4 jobs)"]
+    pipeline_root --> wf_8_PHPUnit_MySQL
+    subgraph sg_wf_9_PHPUnit_OCI["PHPUnit OCI (4 jobs)"]
       direction TB
-      wf_9_PHPUnit_PostgreSQL(["Trigger: PHPUnit PostgreSQL"]):::atlasWorkflow
+      wf_9_PHPUnit_OCI(["Trigger: PHPUnit OCI"]):::atlasWorkflow
       job_9_matrix["matrix"]:::atlasJob
       job_9_changes["changes"]:::atlasJob
-      job_9_phpunit_pgsql["phpunit-pgsql"]:::atlasJob
-      wf_9_PHPUnit_PostgreSQL --> job_9_matrix
-      wf_9_PHPUnit_PostgreSQL --> job_9_changes
-      job_9_changes --> job_9_phpunit_pgsql
-      job_9_matrix --> job_9_phpunit_pgsql
+      job_9_phpunit_oci["phpunit-oci"]:::atlasJob
+      wf_9_PHPUnit_OCI --> job_9_matrix
+      wf_9_PHPUnit_OCI --> job_9_changes
+      job_9_changes --> job_9_phpunit_oci
+      job_9_matrix --> job_9_phpunit_oci
     end
-    pipeline_root --> wf_9_PHPUnit_PostgreSQL
-    subgraph sg_wf_10_PHPUnit_SQLite["PHPUnit SQLite (4 jobs)"]
+    pipeline_root --> wf_9_PHPUnit_OCI
+    subgraph sg_wf_10_PHPUnit_PostgreSQL["PHPUnit PostgreSQL (4 jobs)"]
       direction TB
-      wf_10_PHPUnit_SQLite(["Trigger: PHPUnit SQLite"]):::atlasWorkflow
+      wf_10_PHPUnit_PostgreSQL(["Trigger: PHPUnit PostgreSQL"]):::atlasWorkflow
       job_10_matrix["matrix"]:::atlasJob
-      wf_10_PHPUnit_SQLite --> job_10_matrix
+      job_10_changes["changes"]:::atlasJob
+      job_10_phpunit_pgsql["phpunit-pgsql"]:::atlasJob
+      wf_10_PHPUnit_PostgreSQL --> job_10_matrix
+      wf_10_PHPUnit_PostgreSQL --> job_10_changes
+      job_10_changes --> job_10_phpunit_pgsql
+      job_10_matrix --> job_10_phpunit_pgsql
     end
-    pipeline_root --> wf_10_PHPUnit_SQLite
+    pipeline_root --> wf_10_PHPUnit_PostgreSQL
+    subgraph sg_wf_11_PHPUnit_SQLite["PHPUnit SQLite (4 jobs)"]
+      direction TB
+      wf_11_PHPUnit_SQLite(["Trigger: PHPUnit SQLite"]):::atlasWorkflow
+      job_11_matrix["matrix"]:::atlasJob
+      job_11_changes["changes"]:::atlasJob
+      job_11_phpunit_sqlite["phpunit-sqlite"]:::atlasJob
+      wf_11_PHPUnit_SQLite --> job_11_matrix
+      wf_11_PHPUnit_SQLite --> job_11_changes
+      job_11_changes --> job_11_phpunit_sqlite
+      job_11_matrix --> job_11_phpunit_sqlite
+    end
+    pipeline_root --> wf_11_PHPUnit_SQLite
   end
   subgraph sg_grp_1_Release___Deploy["Release & Deploy (2 workflows · 2 jobs)"]
     direction TB
-    wf_0_Build_and_publish_app_release["Build and publish app release (1 jobs)"]:::atlasWorkflow
+    subgraph sg_wf_0_Build_and_publish_app_release["Build and publish app release (1 jobs)"]
+      direction TB
+      wf_0_Build_and_publish_app_release(["Trigger: Build and publish app release"]):::atlasWorkflow
+      job_0_build_and_publish["build_and_publish"]:::atlasJob
+      wf_0_Build_and_publish_app_release --> job_0_build_and_publish
+    end
     pipeline_root --> wf_0_Build_and_publish_app_release
-    wf_13_Notify_release_relay_on_release["Notify release-relay on release (1 jobs)"]:::atlasWorkflow
-    pipeline_root --> wf_13_Notify_release_relay_on_release
+    wf_14_Notify_release_relay_on_release["Notify release-relay on release (1 jobs)"]:::atlasWorkflow
+    pipeline_root --> wf_14_Notify_release_relay_on_release
   end
   subgraph sg_grp_2_Scheduled___Manual["Scheduled & Manual (2 workflows · 4 jobs)"]
     direction TB
-    wf_1_Samba_Kerberos_SSO["Samba Kerberos SSO (3 jobs)"]:::atlasWorkflow
-    pipeline_root --> wf_1_Samba_Kerberos_SSO
-    wf_11_Ask_for_feedback_on_PRs["Ask for feedback on PRs (1 jobs)"]:::atlasWorkflow
-    pipeline_root --> wf_11_Ask_for_feedback_on_PRs
+    wf_2_Samba_Kerberos_SSO["Samba Kerberos SSO (3 jobs)"]:::atlasWorkflow
+    pipeline_root --> wf_2_Samba_Kerberos_SSO
+    wf_12_Ask_for_feedback_on_PRs["Ask for feedback on PRs (1 jobs)"]:::atlasWorkflow
+    pipeline_root --> wf_12_Ask_for_feedback_on_PRs
   end
-  wf_more["+5 more workflows"]:::atlasMore
+  subgraph sg_grp_3_Security___Governance["Security & Governance (1 workflows · 1 jobs)"]
+    direction TB
+    wf_1_Block_migrations_on_stable_branches["Block migrations on stable branches (1 jobs)"]:::atlasWorkflow
+    pipeline_root --> wf_1_Block_migrations_on_stable_branches
+  end
+  wf_more["+6 more workflows"]:::atlasMore
   pipeline_root --> wf_more
 ```

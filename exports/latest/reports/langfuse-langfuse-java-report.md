@@ -119,21 +119,21 @@ flowchart LR
     classDef atlasJob fill:#171c22,stroke:#8d9199,stroke-width:1px,color:#dfe3eb
     classDef atlasTarget fill:#005227,stroke:#8bd99b,stroke-width:1.5px,color:#a7f6b6
     subgraph code_modules["Code Modules"]
-        mod_204281fd_0499_49a8_964a_982519f4ff0c["204281fd-0499-49a8-964a-982519f4ff0c"]:::atlasCategory
+        mod_65e6467a_51c2_4f8c_87fc_f2287d22653b["65e6467a-51c2-4f8c-87fc-f2287d22653b"]:::atlasCategory
     end
     subgraph ci_jobs["CI/CD Jobs"]
         job_build_yml_build["build.yml#build"]:::atlasJob
         job_deploy_yml_publish["deploy.yml#publish"]:::atlasJob
         job_zizmor_yml_zizmor["zizmor.yml#zizmor"]:::atlasJob
     end
-    mod_204281fd_0499_49a8_964a_982519f4ff0c -->|BUILT_BY| job_build_yml_build
-    mod_204281fd_0499_49a8_964a_982519f4ff0c -->|BUILT_BY| job_zizmor_yml_zizmor
-    mod_204281fd_0499_49a8_964a_982519f4ff0c -->|DEPLOYED_BY| job_deploy_yml_publish
+    mod_65e6467a_51c2_4f8c_87fc_f2287d22653b -->|BUILT_BY| job_build_yml_build
+    mod_65e6467a_51c2_4f8c_87fc_f2287d22653b -->|BUILT_BY| job_zizmor_yml_zizmor
+    mod_65e6467a_51c2_4f8c_87fc_f2287d22653b -->|DEPLOYED_BY| job_deploy_yml_publish
 ```
 
-- `204281fd-0499-49a8-964a-982519f4ff0c` (code_module) --[BUILT_BY]--> `build.yml#build` (ci_job)
-- `204281fd-0499-49a8-964a-982519f4ff0c` (code_module) --[BUILT_BY]--> `zizmor.yml#zizmor` (ci_job)
-- `204281fd-0499-49a8-964a-982519f4ff0c` (code_module) --[DEPLOYED_BY]--> `deploy.yml#publish` (ci_job)
+- `65e6467a-51c2-4f8c-87fc-f2287d22653b` (code_module) --[BUILT_BY]--> `build.yml#build` (ci_job)
+- `65e6467a-51c2-4f8c-87fc-f2287d22653b` (code_module) --[BUILT_BY]--> `zizmor.yml#zizmor` (ci_job)
+- `65e6467a-51c2-4f8c-87fc-f2287d22653b` (code_module) --[DEPLOYED_BY]--> `deploy.yml#publish` (ci_job)
 
 
 ## CI/CD Pipeline Topology

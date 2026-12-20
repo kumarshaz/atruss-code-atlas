@@ -59,7 +59,7 @@ graph TD;
 
 - **Overall Grade**: `F` (47.75/100)
 - **Technical Debt Score**: 52.25
-- **Estimated Remediation Effort**: 62.84h
+- **Estimated Remediation Effort**: 64.84h
 
 | Dimension | Grade | Score | Weight | Details |
 | :--- | :---: | :---: | :---: | :--- |
@@ -67,7 +67,7 @@ graph TD;
 | Dependency Health | `B` | 80.00 | 0.15 | dependencies=40, outdated=0, vulnerable=4, has_lockfile=False |
 | Maintainability | `F` | 42.00 | 0.15 | avg_cognitive=3.00, max_cognitive=69, fitness_violations=3, oversized_files=3 |
 | Pipeline Health | `D` | 63.00 | 0.15 | workflows=4, operational_antipatterns=7, parallel_branches=True |
-| Security | `F` | 0.00 | 0.20 | vulnerabilities=8, secrets=0, pipeline_security_findings=9 |
+| Security | `F` | 0.00 | 0.20 | vulnerabilities=10, secrets=0, pipeline_security_findings=9 |
 | Test Coverage | `C` | 70.00 | 0.15 | coverage=unavailable, ci_test_job=False, test_files_detected=True |
 
 ## Architecture Fitness & Workspace Boundaries
@@ -78,7 +78,7 @@ graph TD;
 
 ## Supply Chain Dependencies, Vulnerabilities & Secrets
 
-- **Dependencies Parsed**: 40 | **Vulnerabilities**: 8 | **Secrets**: 0
+- **Dependencies Parsed**: 40 | **Vulnerabilities**: 10 | **Secrets**: 0
 
 ### Known Vulnerabilities (OSV)
 - **[MEDIUM] `GHSA-587h-7wmj-h5pm`** `vite` `8.1.0` (fixed: `none`, UNREACHABLE_DORMANT)
@@ -86,8 +86,10 @@ graph TD;
 - **[MEDIUM] `GHSA-9jrq-w75r-8gcw`** `vite` `8.1.0` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-c2qf-rxjj-qqgw`** `semver` `7.3.5` (fixed: `none`, REACHABLE_FROM_RUNTIME)
 - **[MEDIUM] `GHSA-mrhx-c7xc-m3w5`** `zod` `4.1.5` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-p4f5-76q4-ffq7`** `vite` `8.1.0` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-pxpf-v376-7xx5`** `@yaireo/tagify` `4.5.0` (fixed: `none`, REACHABLE_FROM_RUNTIME)
 - **[MEDIUM] `GHSA-r825-w8mm-5pxw`** `vite` `8.1.0` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-rfgr-cjwv-66j6`** `semver` `7.3.5` (fixed: `none`, REACHABLE_FROM_RUNTIME)
 - **[MEDIUM] `GHSA-rq7h-c2jc-7f22`** `vite` `8.1.0` (fixed: `none`, UNREACHABLE_DORMANT)
 
 ### Inventory Sample
@@ -133,7 +135,7 @@ flowchart LR
     classDef atlasJob fill:#171c22,stroke:#8d9199,stroke-width:1px,color:#dfe3eb
     classDef atlasTarget fill:#005227,stroke:#8bd99b,stroke-width:1.5px,color:#a7f6b6
     subgraph code_modules["Code Modules"]
-        mod_c7514fbd_cff1_4245_b6c7_e99b869eee20["c7514fbd-cff1-4245-b6c7-e99b869eee20"]:::atlasCategory
+        mod_bf06b10e_2112_4de2_9c14_ba63a54f39ef["bf06b10e-2112-4de2-9c14-ba63a54f39ef"]:::atlasCategory
     end
     subgraph ci_jobs["CI/CD Jobs"]
         job_codeql_yml_analyze["codeql.yml#analyze"]:::atlasJob
@@ -152,25 +154,25 @@ flowchart LR
     job_release_yml_macos -->|DEPLOYS_TO| env_release_macos
     job_release_yml_windows -->|DEPLOYS_TO| env_azure
     job_release_yml_windows -->|DEPLOYS_TO| env_release_windows
-    mod_c7514fbd_cff1_4245_b6c7_e99b869eee20 -->|BUILT_BY| job_codeql_yml_analyze
-    mod_c7514fbd_cff1_4245_b6c7_e99b869eee20 -->|BUILT_BY| job_node_js_yml_build
-    mod_c7514fbd_cff1_4245_b6c7_e99b869eee20 -->|BUILT_BY| job_release_yml_linux
-    mod_c7514fbd_cff1_4245_b6c7_e99b869eee20 -->|BUILT_BY| job_release_yml_prepare
-    mod_c7514fbd_cff1_4245_b6c7_e99b869eee20 -->|BUILT_BY| job_zizmor_yml_zizmor
-    mod_c7514fbd_cff1_4245_b6c7_e99b869eee20 -->|DEPLOYED_BY| job_release_yml_macos
-    mod_c7514fbd_cff1_4245_b6c7_e99b869eee20 -->|DEPLOYED_BY| job_release_yml_windows
+    mod_bf06b10e_2112_4de2_9c14_ba63a54f39ef -->|BUILT_BY| job_codeql_yml_analyze
+    mod_bf06b10e_2112_4de2_9c14_ba63a54f39ef -->|BUILT_BY| job_node_js_yml_build
+    mod_bf06b10e_2112_4de2_9c14_ba63a54f39ef -->|BUILT_BY| job_release_yml_linux
+    mod_bf06b10e_2112_4de2_9c14_ba63a54f39ef -->|BUILT_BY| job_release_yml_prepare
+    mod_bf06b10e_2112_4de2_9c14_ba63a54f39ef -->|BUILT_BY| job_zizmor_yml_zizmor
+    mod_bf06b10e_2112_4de2_9c14_ba63a54f39ef -->|DEPLOYED_BY| job_release_yml_macos
+    mod_bf06b10e_2112_4de2_9c14_ba63a54f39ef -->|DEPLOYED_BY| job_release_yml_windows
 ```
 
 - `release.yml#macos` (ci_job) --[DEPLOYS_TO]--> `release-macos` (environment)
 - `release.yml#windows` (ci_job) --[DEPLOYS_TO]--> `azure` (environment)
 - `release.yml#windows` (ci_job) --[DEPLOYS_TO]--> `release-windows` (environment)
-- `c7514fbd-cff1-4245-b6c7-e99b869eee20` (code_module) --[BUILT_BY]--> `codeql.yml#analyze` (ci_job)
-- `c7514fbd-cff1-4245-b6c7-e99b869eee20` (code_module) --[BUILT_BY]--> `node.js.yml#build` (ci_job)
-- `c7514fbd-cff1-4245-b6c7-e99b869eee20` (code_module) --[BUILT_BY]--> `release.yml#linux` (ci_job)
-- `c7514fbd-cff1-4245-b6c7-e99b869eee20` (code_module) --[BUILT_BY]--> `release.yml#prepare` (ci_job)
-- `c7514fbd-cff1-4245-b6c7-e99b869eee20` (code_module) --[BUILT_BY]--> `zizmor.yml#zizmor` (ci_job)
-- `c7514fbd-cff1-4245-b6c7-e99b869eee20` (code_module) --[DEPLOYED_BY]--> `release.yml#macos` (ci_job)
-- `c7514fbd-cff1-4245-b6c7-e99b869eee20` (code_module) --[DEPLOYED_BY]--> `release.yml#windows` (ci_job)
+- `bf06b10e-2112-4de2-9c14-ba63a54f39ef` (code_module) --[BUILT_BY]--> `codeql.yml#analyze` (ci_job)
+- `bf06b10e-2112-4de2-9c14-ba63a54f39ef` (code_module) --[BUILT_BY]--> `node.js.yml#build` (ci_job)
+- `bf06b10e-2112-4de2-9c14-ba63a54f39ef` (code_module) --[BUILT_BY]--> `release.yml#linux` (ci_job)
+- `bf06b10e-2112-4de2-9c14-ba63a54f39ef` (code_module) --[BUILT_BY]--> `release.yml#prepare` (ci_job)
+- `bf06b10e-2112-4de2-9c14-ba63a54f39ef` (code_module) --[BUILT_BY]--> `zizmor.yml#zizmor` (ci_job)
+- `bf06b10e-2112-4de2-9c14-ba63a54f39ef` (code_module) --[DEPLOYED_BY]--> `release.yml#macos` (ci_job)
+- `bf06b10e-2112-4de2-9c14-ba63a54f39ef` (code_module) --[DEPLOYED_BY]--> `release.yml#windows` (ci_job)
 
 
 ## CI/CD Pipeline Topology

@@ -6,34 +6,34 @@ description: Arc42 and Pipeline report for argoproj/argo-ui
 # Repository Architecture Analysis: argoproj/argo-ui
 
 ## Metadata
-- **SHA**: `b179d542ad350b0727ad03c2fe393f5b708f7ea8`
+- **SHA**: `5ba1b3343c486ea7ee0feb07fa7cd5f493391af0`
 - **Primary Ecosystem**: JavaScript/TypeScript
 
 ## Quality Metrics
 - **ast_engine**: tree-sitter
-- **avg_cognitive_complexity**: 3.58
-- **avg_cyclomatic_complexity**: 3.15
+- **avg_cognitive_complexity**: 3.53
+- **avg_cyclomatic_complexity**: 3.11
 - **component_count**: 102
 - **dead_code_count**: 2
 - **dead_code_symbols**: 2 entry(ies)
-- **duplication_pct**: 61.66
+- **duplication_pct**: 62.18
 - **file_complexities**: 25 entry(ies)
 - **files_analyzed**: 107
 - **fitness_passed**: False
 - **fitness_violation_count**: 3
 - **framework**: React (Vite)
 - **import_edges**: 100 entry(ies)
-- **loc**: 7393
+- **loc**: 7558
 - **max_cognitive_complexity**: 100
 - **max_cyclomatic_complexity**: 47
-- **sloc**: 6350
+- **sloc**: 6486
 - **test_file_count**: 8
 
 # Architecture: argoproj/argo-ui
 
 ## Context
 - **Repository**: `argoproj/argo-ui`
-- **SHA**: `b179d542ad350b0727ad03c2fe393f5b708f7ea8`
+- **SHA**: `5ba1b3343c486ea7ee0feb07fa7cd5f493391af0`
 - **Ecosystem**: JavaScript/TypeScript
 - **Framework**: React (Vite)
 
@@ -153,28 +153,28 @@ Showing top 60 representative components out of 102 across 4 module group(s):
 
 ## 6-Dimension Repository Scorecard
 
-- **Overall Grade**: `F` (47.24/100)
-- **Technical Debt Score**: 52.76
-- **Estimated Remediation Effort**: 236.02h
+- **Overall Grade**: `F` (47.25/100)
+- **Technical Debt Score**: 52.75
+- **Estimated Remediation Effort**: 239.12h
 
 | Dimension | Grade | Score | Weight | Details |
 | :--- | :---: | :---: | :---: | :--- |
-| Code Quality | `F` | 45.40 | 0.20 | avg_cc=3.15, max_cc=47, duplication=61.66%, dead_code=2 |
-| Dependency Health | `A` | 97.38 | 0.15 | dependencies=1204, outdated=0, vulnerable=63, has_lockfile=True |
-| Maintainability | `F` | 57.00 | 0.15 | avg_cognitive=3.58, max_cognitive=100, fitness_violations=3, oversized_files=0 |
+| Code Quality | `F` | 45.56 | 0.20 | avg_cc=3.11, max_cc=47, duplication=62.18%, dead_code=2 |
+| Dependency Health | `A` | 97.26 | 0.15 | dependencies=1204, outdated=0, vulnerable=66, has_lockfile=True |
+| Maintainability | `F` | 57.00 | 0.15 | avg_cognitive=3.53, max_cognitive=100, fitness_violations=3, oversized_files=0 |
 | Pipeline Health | `F` | 30.00 | 0.15 | workflows=6, operational_antipatterns=10, parallel_branches=False |
-| Security | `F` | 0.00 | 0.20 | vulnerabilities=189, secrets=0, pipeline_security_findings=5 |
+| Security | `F` | 0.00 | 0.20 | vulnerabilities=192, secrets=0, pipeline_security_findings=5 |
 | Test Coverage | `C` | 70.00 | 0.15 | coverage=unavailable, ci_test_job=True, test_files_detected=True |
 
 ## Architecture Fitness & Workspace Boundaries
 
-- **[MEDIUM] `ATRUSS-ARCH-005` (COMPLEXITY_THRESHOLD)**: Repository duplication_pct (61.66) exceeds policy threshold (15.0).
+- **[MEDIUM] `ATRUSS-ARCH-005` (COMPLEXITY_THRESHOLD)**: Repository duplication_pct (62.18) exceeds policy threshold (15.0).
 - **[MEDIUM] `ATRUSS-ARCH-005` (COMPLEXITY_THRESHOLD)**: Repository max_cognitive_complexity (100.0) exceeds policy threshold (25.0).
 - **[MEDIUM] `ATRUSS-ARCH-005` (COMPLEXITY_THRESHOLD)**: Repository max_cyclomatic_complexity (47.0) exceeds policy threshold (20.0).
 
 ## Supply Chain Dependencies, Vulnerabilities & Secrets
 
-- **Dependencies Parsed**: 1204 | **Vulnerabilities**: 189 | **Secrets**: 0
+- **Dependencies Parsed**: 1204 | **Vulnerabilities**: 192 | **Secrets**: 0
 
 ### Known Vulnerabilities (OSV)
 - **[MEDIUM] `GHSA-22jq-vg5j-6vgg`** `ip-address` `10.2.0` (fixed: `none`, UNREACHABLE_DORMANT)
@@ -261,7 +261,7 @@ flowchart LR
     classDef atlasJob fill:#171c22,stroke:#8d9199,stroke-width:1px,color:#dfe3eb
     classDef atlasTarget fill:#005227,stroke:#8bd99b,stroke-width:1.5px,color:#a7f6b6
     subgraph code_modules["Code Modules"]
-        mod_25005b17_1ef2_4b54_812b_d83e60e01a4b["25005b17-1ef2-4b54-812b-d83e60e01a4b"]:::atlasCategory
+        mod_1ccf2eea_e80a_4baa_a6e7_4b5a600e7ca8["1ccf2eea-e80a-4baa-a6e7-4b5a600e7ca8"]:::atlasCategory
     end
     subgraph ci_jobs["CI/CD Jobs"]
         job_build_docs_yml_build_docs["build-docs.yml#build-docs"]:::atlasJob
@@ -271,20 +271,20 @@ flowchart LR
         job_npm_publish_yml_publish["npm-publish.yml#publish"]:::atlasJob
         job_stale_yml_stale["stale.yml#stale"]:::atlasJob
     end
-    mod_25005b17_1ef2_4b54_812b_d83e60e01a4b -->|BUILT_BY| job_build_docs_yml_build_docs
-    mod_25005b17_1ef2_4b54_812b_d83e60e01a4b -->|BUILT_BY| job_build_v1_yml_build
-    mod_25005b17_1ef2_4b54_812b_d83e60e01a4b -->|BUILT_BY| job_dependabot_reviewer_yml_review
-    mod_25005b17_1ef2_4b54_812b_d83e60e01a4b -->|BUILT_BY| job_stale_yml_stale
-    mod_25005b17_1ef2_4b54_812b_d83e60e01a4b -->|DEPLOYED_BY| job_npm_publish_v1_yml_publish
-    mod_25005b17_1ef2_4b54_812b_d83e60e01a4b -->|DEPLOYED_BY| job_npm_publish_yml_publish
+    mod_1ccf2eea_e80a_4baa_a6e7_4b5a600e7ca8 -->|BUILT_BY| job_build_docs_yml_build_docs
+    mod_1ccf2eea_e80a_4baa_a6e7_4b5a600e7ca8 -->|BUILT_BY| job_build_v1_yml_build
+    mod_1ccf2eea_e80a_4baa_a6e7_4b5a600e7ca8 -->|BUILT_BY| job_dependabot_reviewer_yml_review
+    mod_1ccf2eea_e80a_4baa_a6e7_4b5a600e7ca8 -->|BUILT_BY| job_stale_yml_stale
+    mod_1ccf2eea_e80a_4baa_a6e7_4b5a600e7ca8 -->|DEPLOYED_BY| job_npm_publish_v1_yml_publish
+    mod_1ccf2eea_e80a_4baa_a6e7_4b5a600e7ca8 -->|DEPLOYED_BY| job_npm_publish_yml_publish
 ```
 
-- `25005b17-1ef2-4b54-812b-d83e60e01a4b` (code_module) --[BUILT_BY]--> `build-docs.yml#build-docs` (ci_job)
-- `25005b17-1ef2-4b54-812b-d83e60e01a4b` (code_module) --[BUILT_BY]--> `build-v1.yml#build` (ci_job)
-- `25005b17-1ef2-4b54-812b-d83e60e01a4b` (code_module) --[BUILT_BY]--> `dependabot-reviewer.yml#review` (ci_job)
-- `25005b17-1ef2-4b54-812b-d83e60e01a4b` (code_module) --[BUILT_BY]--> `stale.yml#stale` (ci_job)
-- `25005b17-1ef2-4b54-812b-d83e60e01a4b` (code_module) --[DEPLOYED_BY]--> `npm-publish-v1.yml#publish` (ci_job)
-- `25005b17-1ef2-4b54-812b-d83e60e01a4b` (code_module) --[DEPLOYED_BY]--> `npm-publish.yml#publish` (ci_job)
+- `1ccf2eea-e80a-4baa-a6e7-4b5a600e7ca8` (code_module) --[BUILT_BY]--> `build-docs.yml#build-docs` (ci_job)
+- `1ccf2eea-e80a-4baa-a6e7-4b5a600e7ca8` (code_module) --[BUILT_BY]--> `build-v1.yml#build` (ci_job)
+- `1ccf2eea-e80a-4baa-a6e7-4b5a600e7ca8` (code_module) --[BUILT_BY]--> `dependabot-reviewer.yml#review` (ci_job)
+- `1ccf2eea-e80a-4baa-a6e7-4b5a600e7ca8` (code_module) --[BUILT_BY]--> `stale.yml#stale` (ci_job)
+- `1ccf2eea-e80a-4baa-a6e7-4b5a600e7ca8` (code_module) --[DEPLOYED_BY]--> `npm-publish-v1.yml#publish` (ci_job)
+- `1ccf2eea-e80a-4baa-a6e7-4b5a600e7ca8` (code_module) --[DEPLOYED_BY]--> `npm-publish.yml#publish` (ci_job)
 
 
 ## CI/CD Pipeline Topology

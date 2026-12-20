@@ -6,7 +6,7 @@ description: Arc42 and Pipeline report for saleor/saleor-app-template
 # Repository Architecture Analysis: saleor/saleor-app-template
 
 ## Metadata
-- **SHA**: `9c5a2a52c4b392ec3ecfac371331a819e8bb27ed`
+- **SHA**: `508df5001096b4ee332653988d8de1ac51546526`
 - **Primary Ecosystem**: JavaScript/TypeScript
 
 ## Quality Metrics
@@ -32,7 +32,7 @@ description: Arc42 and Pipeline report for saleor/saleor-app-template
 
 ## Context
 - **Repository**: `saleor/saleor-app-template`
-- **SHA**: `9c5a2a52c4b392ec3ecfac371331a819e8bb27ed`
+- **SHA**: `508df5001096b4ee332653988d8de1ac51546526`
 - **Ecosystem**: JavaScript/TypeScript
 - **Framework**: Next.js
 
@@ -90,17 +90,17 @@ graph TD;
 
 ## 6-Dimension Repository Scorecard
 
-- **Overall Grade**: `D` (66.51/100)
-- **Technical Debt Score**: 33.49
-- **Estimated Remediation Effort**: 174.16h
+- **Overall Grade**: `D` (66.49/100)
+- **Technical Debt Score**: 33.51
+- **Estimated Remediation Effort**: 179.17h
 
 | Dimension | Grade | Score | Weight | Details |
 | :--- | :---: | :---: | :---: | :--- |
 | Code Quality | `C` | 72.00 | 0.20 | avg_cc=3.00, max_cc=17, duplication=98.95%, dead_code=0 |
-| Dependency Health | `A` | 97.43 | 0.15 | dependencies=1049, outdated=0, vulnerable=54, has_lockfile=True |
+| Dependency Health | `A` | 97.27 | 0.15 | dependencies=1062, outdated=0, vulnerable=58, has_lockfile=True |
 | Maintainability | `B` | 89.00 | 0.15 | avg_cognitive=2.24, max_cognitive=18, fitness_violations=1, oversized_files=1 |
 | Pipeline Health | `A` | 91.00 | 0.15 | workflows=4, operational_antipatterns=3, parallel_branches=False |
-| Security | `F` | 0.00 | 0.20 | vulnerabilities=140, secrets=0, pipeline_security_findings=1 |
+| Security | `F` | 0.00 | 0.20 | vulnerabilities=145, secrets=0, pipeline_security_findings=1 |
 | Test Coverage | `C` | 70.00 | 0.15 | coverage=unavailable, ci_test_job=True, test_files_detected=False |
 
 ## Architecture Fitness & Workspace Boundaries
@@ -109,7 +109,7 @@ graph TD;
 
 ## Supply Chain Dependencies, Vulnerabilities & Secrets
 
-- **Dependencies Parsed**: 1049 | **Vulnerabilities**: 140 | **Secrets**: 0
+- **Dependencies Parsed**: 1062 | **Vulnerabilities**: 145 | **Secrets**: 0
 
 ### Known Vulnerabilities (OSV)
 - **[MEDIUM] `GHSA-23c5-xmqv-rm74`** `minimatch` `3.1.2` (fixed: `none`, UNREACHABLE_DORMANT)
@@ -184,7 +184,7 @@ graph TD;
 - `@types/node` `18.11.18` (npm, `package.json`)
 - `@types/node` `18.18.3` (npm, `pnpm-lock.yaml`)
 - `@types/react` `18.2.25` (npm, `pnpm-lock.yaml`)
-- ... (+1019 more dependencies)
+- ... (+1032 more dependencies)
 
 ## Section 7: Code-to-Cloud Deployment Traceability
 

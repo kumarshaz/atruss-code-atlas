@@ -1,8 +1,8 @@
 {
   "org": "PostHog",
   "repository": "hoglake",
-  "sha": "8b3f8d2945ef2b267b3dc095338d6d9c72382645",
-  "analyzed_at": "2026-12-13T22:37:48Z",
+  "sha": "c19e2cc4e828582cf6420e91963bb28c225d2ed9",
+  "analyzed_at": "2026-12-20T13:14:08Z",
   "workflows": [
     {
       "id": "bench-image.yml",
@@ -457,7 +457,7 @@
           "id": "fuzz",
           "name": "fuzz",
           "runner": "ubuntu-latest",
-          "steps_count": 6,
+          "steps_count": 9,
           "needs": []
         },
         {
@@ -1047,14 +1047,14 @@
           "id": "live",
           "name": "live",
           "runner": "ubuntu-latest",
-          "steps_count": 5,
+          "steps_count": 8,
           "needs": []
         },
         {
           "id": "live-millrace",
           "name": "live-millrace",
           "runner": "ubuntu-latest",
-          "steps_count": 5,
+          "steps_count": 8,
           "needs": []
         }
       ],
@@ -1411,17 +1411,27 @@
           "steps_count": 1,
           "needs": [
             "changes",
-            "server-test",
+            "server-unit-lint",
+            "server-integration",
             "python-live",
             "hoglite-live",
             "image"
           ]
         },
         {
-          "id": "server-test",
-          "name": "server-test",
+          "id": "server-unit-lint",
+          "name": "server-unit-lint",
           "runner": "ubuntu-latest",
-          "steps_count": 3,
+          "steps_count": 7,
+          "needs": [
+            "changes"
+          ]
+        },
+        {
+          "id": "server-integration",
+          "name": "server-integration",
+          "runner": "ubuntu-latest",
+          "steps_count": 7,
           "needs": [
             "changes"
           ]
@@ -1430,7 +1440,7 @@
           "id": "hoglite-live",
           "name": "hoglite-live",
           "runner": "ubuntu-latest",
-          "steps_count": 6,
+          "steps_count": 9,
           "needs": [
             "changes"
           ]
@@ -1439,7 +1449,7 @@
           "id": "trino-test",
           "name": "trino-test",
           "runner": "ubuntu-24.04-arm",
-          "steps_count": 4,
+          "steps_count": 7,
           "needs": [
             "changes"
           ]
@@ -1464,8 +1474,8 @@
         }
       ],
       "dag_metrics": {
-        "node_count": 8,
-        "edge_count": 11,
+        "node_count": 9,
+        "edge_count": 13,
         "is_valid_dag": true,
         "max_depth": 3
       },
@@ -1484,19 +1494,21 @@
           "hoglite-live": 0.0,
           "image": 0.0,
           "python-live": 0.0,
-          "server-checks": 0.119048,
-          "server-test": 0.0,
+          "server-checks": 0.107143,
+          "server-integration": 0.0,
+          "server-unit-lint": 0.0,
           "trino-test": 0.0
         },
         "pagerank": {
-          "changes": 0.058819,
-          "deploy": 0.309963,
-          "hoglite-live": 0.067151,
-          "image": 0.067151,
-          "python-live": 0.067151,
-          "server-checks": 0.295463,
-          "server-test": 0.067151,
-          "trino-test": 0.067151
+          "changes": 0.050967,
+          "deploy": 0.306029,
+          "hoglite-live": 0.057156,
+          "image": 0.057156,
+          "python-live": 0.057156,
+          "server-checks": 0.300069,
+          "server-integration": 0.057156,
+          "server-unit-lint": 0.057156,
+          "trino-test": 0.057156
         },
         "downstream_impact": {
           "changes": [
@@ -1505,7 +1517,8 @@
             "image",
             "python-live",
             "server-checks",
-            "server-test",
+            "server-integration",
+            "server-unit-lint",
             "trino-test"
           ],
           "deploy": [],
@@ -1524,7 +1537,11 @@
           "server-checks": [
             "deploy"
           ],
-          "server-test": [
+          "server-integration": [
+            "deploy",
+            "server-checks"
+          ],
+          "server-unit-lint": [
             "deploy",
             "server-checks"
           ],
@@ -1536,11 +1553,12 @@
           "hoglite-live",
           "image",
           "python-live",
-          "server-test",
+          "server-integration",
+          "server-unit-lint",
           "trino-test",
           "changes"
         ],
-        "max_blast_radius": 7
+        "max_blast_radius": 8
       },
       "anti_patterns": [
         {
@@ -1550,8 +1568,8 @@
           "message": "HIGH: Job 'image' performs deployment without an upstream test job in its 'needs:' chain.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/server.yml",
-          "start_line": 210,
-          "end_line": 265,
+          "start_line": 414,
+          "end_line": 469,
           "remediation": "Add a 'needs:' dependency on a test or verification job before executing deployment steps."
         },
         {
@@ -1562,7 +1580,7 @@
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/server.yml",
           "start_line": 67,
-          "end_line": 86,
+          "end_line": 88,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         }
       ]

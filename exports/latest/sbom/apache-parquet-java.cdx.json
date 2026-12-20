@@ -2,7 +2,7 @@
   "$schema": "http://cyclonedx.org/schema/bom-1.6.schema.json",
   "bomFormat": "CycloneDX",
   "specVersion": "1.6",
-  "serialNumber": "urn:uuid:80e1461a-d1ec-497e-b7d2-f615480832f6",
+  "serialNumber": "urn:uuid:3e1ab669-ff6f-47a7-84ed-ddc9ce4fe442",
   "version": 1,
   "metadata": {
     "tools": {
@@ -16,9 +16,9 @@
     },
     "component": {
       "type": "application",
-      "bom-ref": "pkg:github/apache/parquet-java@4c21cb6e1c23e2ad31999d5a45053ad044f8427a",
+      "bom-ref": "pkg:github/apache/parquet-java@ff4201876590afcbec8a79937f6bcb595fdb2901",
       "name": "apache/parquet-java",
-      "version": "4c21cb6e1c23e2ad31999d5a45053ad044f8427a"
+      "version": "ff4201876590afcbec8a79937f6bcb595fdb2901"
     }
   },
   "components": [
@@ -150,28 +150,6 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:maven/com.carrotsearch/junit-benchmarks@0.7.2",
-      "name": "com.carrotsearch:junit-benchmarks",
-      "version": "0.7.2",
-      "purl": "pkg:maven/com.carrotsearch/junit-benchmarks@0.7.2",
-      "scope": "required",
-      "properties": [
-        {
-          "name": "atruss:ecosystem",
-          "value": "Maven"
-        },
-        {
-          "name": "atruss:is_direct",
-          "value": "true"
-        },
-        {
-          "name": "atruss:manifest_files",
-          "value": "parquet-column/pom.xml"
-        }
-      ]
-    },
-    {
-      "type": "library",
       "bom-ref": "pkg:maven/com.fasterxml.jackson.core/jackson-core",
       "name": "com.fasterxml.jackson.core:jackson-core",
       "purl": "pkg:maven/com.fasterxml.jackson.core/jackson-core",
@@ -229,7 +207,7 @@
         },
         {
           "name": "atruss:manifest_files",
-          "value": "parquet-cli/pom.xml,parquet-hadoop/pom.xml"
+          "value": "parquet-hadoop/pom.xml"
         }
       ]
     },
@@ -293,7 +271,7 @@
         },
         {
           "name": "atruss:manifest_files",
-          "value": "parquet-avro/pom.xml,parquet-cli/pom.xml,parquet-hadoop/pom.xml,parquet-protobuf/pom.xml,parquet-thrift/pom.xml,parquet-variant/pom.xml"
+          "value": "parquet-avro/pom.xml,parquet-cli/pom.xml,parquet-hadoop/pom.xml,parquet-protobuf/pom.xml,parquet-thrift/pom.xml"
         }
       ]
     },
@@ -409,50 +387,6 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:maven/com.twitter.elephantbird/elephant-bird-core@4.4",
-      "name": "com.twitter.elephantbird:elephant-bird-core",
-      "version": "4.4",
-      "purl": "pkg:maven/com.twitter.elephantbird/elephant-bird-core@4.4",
-      "scope": "required",
-      "properties": [
-        {
-          "name": "atruss:ecosystem",
-          "value": "Maven"
-        },
-        {
-          "name": "atruss:is_direct",
-          "value": "true"
-        },
-        {
-          "name": "atruss:manifest_files",
-          "value": "parquet-protobuf/pom.xml,parquet-thrift/pom.xml"
-        }
-      ]
-    },
-    {
-      "type": "library",
-      "bom-ref": "pkg:maven/commons-io/commons-io@2.22.0",
-      "name": "commons-io:commons-io",
-      "version": "2.22.0",
-      "purl": "pkg:maven/commons-io/commons-io@2.22.0",
-      "scope": "required",
-      "properties": [
-        {
-          "name": "atruss:ecosystem",
-          "value": "Maven"
-        },
-        {
-          "name": "atruss:is_direct",
-          "value": "true"
-        },
-        {
-          "name": "atruss:manifest_files",
-          "value": "parquet-cli/pom.xml,parquet-hadoop/pom.xml"
-        }
-      ]
-    },
-    {
-      "type": "library",
       "bom-ref": "pkg:maven/commons-logging/commons-logging@1.4.0",
       "name": "commons-logging:commons-logging",
       "version": "1.4.0",
@@ -534,7 +468,7 @@
         },
         {
           "name": "atruss:manifest_files",
-          "value": "parquet-avro/pom.xml,parquet-benchmarks/pom.xml,parquet-column/pom.xml,parquet-plugins/parquet-plugins-benchmarks/pom.xml"
+          "value": "parquet-avro/pom.xml,parquet-benchmarks/pom.xml,parquet-column/pom.xml"
         }
       ]
     },
@@ -663,27 +597,6 @@
         {
           "name": "atruss:manifest_files",
           "value": "parquet-avro/pom.xml,parquet-cli/pom.xml"
-        }
-      ]
-    },
-    {
-      "type": "library",
-      "bom-ref": "pkg:maven/org.apache.commons/commons-lang3",
-      "name": "org.apache.commons:commons-lang3",
-      "purl": "pkg:maven/org.apache.commons/commons-lang3",
-      "scope": "required",
-      "properties": [
-        {
-          "name": "atruss:ecosystem",
-          "value": "Maven"
-        },
-        {
-          "name": "atruss:is_direct",
-          "value": "true"
-        },
-        {
-          "name": "atruss:manifest_files",
-          "value": "parquet-column/pom.xml,parquet-hadoop/pom.xml"
         }
       ]
     },
@@ -1091,53 +1004,10 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:maven/org.junit.jupiter/junit-jupiter-migrationsupport",
-      "name": "org.junit.jupiter:junit-jupiter-migrationsupport",
-      "purl": "pkg:maven/org.junit.jupiter/junit-jupiter-migrationsupport",
-      "scope": "required",
-      "properties": [
-        {
-          "name": "atruss:ecosystem",
-          "value": "Maven"
-        },
-        {
-          "name": "atruss:is_direct",
-          "value": "true"
-        },
-        {
-          "name": "atruss:manifest_files",
-          "value": "parquet-column/pom.xml"
-        }
-      ]
-    },
-    {
-      "type": "library",
       "bom-ref": "pkg:maven/org.junit.jupiter/junit-jupiter-params@6.1.3",
       "name": "org.junit.jupiter:junit-jupiter-params",
       "version": "6.1.3",
       "purl": "pkg:maven/org.junit.jupiter/junit-jupiter-params@6.1.3",
-      "scope": "required",
-      "properties": [
-        {
-          "name": "atruss:ecosystem",
-          "value": "Maven"
-        },
-        {
-          "name": "atruss:is_direct",
-          "value": "true"
-        },
-        {
-          "name": "atruss:manifest_files",
-          "value": "pom.xml"
-        }
-      ]
-    },
-    {
-      "type": "library",
-      "bom-ref": "pkg:maven/org.junit.vintage/junit-vintage-engine@6.1.3",
-      "name": "org.junit.vintage:junit-vintage-engine",
-      "version": "6.1.3",
-      "purl": "pkg:maven/org.junit.vintage/junit-vintage-engine@6.1.3",
       "scope": "required",
       "properties": [
         {
@@ -1370,7 +1240,7 @@
   ],
   "dependencies": [
     {
-      "ref": "pkg:github/apache/parquet-java@4c21cb6e1c23e2ad31999d5a45053ad044f8427a",
+      "ref": "pkg:github/apache/parquet-java@ff4201876590afcbec8a79937f6bcb595fdb2901",
       "dependsOn": [
         "pkg:maven/${jackson.datatype.groupId}/jackson-datatype-jsr310",
         "pkg:maven/${jackson.groupId}/jackson-annotations",
@@ -1378,7 +1248,6 @@
         "pkg:maven/${jackson.groupId}/jackson-databind",
         "pkg:maven/com.aayushatharva.brotli4j/brotli4j",
         "pkg:maven/com.beust/jcommander",
-        "pkg:maven/com.carrotsearch/junit-benchmarks@0.7.2",
         "pkg:maven/com.fasterxml.jackson.core/jackson-core",
         "pkg:maven/com.fasterxml.jackson.core/jackson-databind",
         "pkg:maven/com.github.luben/zstd-jni",
@@ -1390,8 +1259,6 @@
         "pkg:maven/com.google.re2j/re2j@1.9",
         "pkg:maven/com.google.truth.extensions/truth-proto-extension@1.4.5",
         "pkg:maven/com.squareup.okhttp3/okhttp-jvm@5.5.1",
-        "pkg:maven/com.twitter.elephantbird/elephant-bird-core@4.4",
-        "pkg:maven/commons-io/commons-io@2.22.0",
         "pkg:maven/commons-logging/commons-logging@1.4.0",
         "pkg:maven/commons-pool/commons-pool@1.6",
         "pkg:maven/io.airlift/aircompressor@2.0.3",
@@ -1402,7 +1269,6 @@
         "pkg:maven/net.sf.opencsv/opencsv",
         "pkg:maven/org.apache.arrow/arrow-vector@20.0.0",
         "pkg:maven/org.apache.avro/avro",
-        "pkg:maven/org.apache.commons/commons-lang3",
         "pkg:maven/org.apache.commons/commons-text",
         "pkg:maven/org.apache.hadoop/hadoop-annotations",
         "pkg:maven/org.apache.hadoop/hadoop-client",
@@ -1422,9 +1288,7 @@
         "pkg:maven/org.assertj/assertj-core@3.27.7",
         "pkg:maven/org.junit.jupiter/junit-jupiter-api@6.1.3",
         "pkg:maven/org.junit.jupiter/junit-jupiter-engine@6.1.3",
-        "pkg:maven/org.junit.jupiter/junit-jupiter-migrationsupport",
         "pkg:maven/org.junit.jupiter/junit-jupiter-params@6.1.3",
-        "pkg:maven/org.junit.vintage/junit-vintage-engine@6.1.3",
         "pkg:maven/org.locationtech.jts/jts-core",
         "pkg:maven/org.mockito/mockito-core",
         "pkg:maven/org.openjdk.jmh/jmh-core@1.37",
@@ -1459,10 +1323,6 @@
     },
     {
       "ref": "pkg:maven/com.beust/jcommander",
-      "dependsOn": []
-    },
-    {
-      "ref": "pkg:maven/com.carrotsearch/junit-benchmarks@0.7.2",
       "dependsOn": []
     },
     {
@@ -1510,14 +1370,6 @@
       "dependsOn": []
     },
     {
-      "ref": "pkg:maven/com.twitter.elephantbird/elephant-bird-core@4.4",
-      "dependsOn": []
-    },
-    {
-      "ref": "pkg:maven/commons-io/commons-io@2.22.0",
-      "dependsOn": []
-    },
-    {
       "ref": "pkg:maven/commons-logging/commons-logging@1.4.0",
       "dependsOn": []
     },
@@ -1555,10 +1407,6 @@
     },
     {
       "ref": "pkg:maven/org.apache.avro/avro",
-      "dependsOn": []
-    },
-    {
-      "ref": "pkg:maven/org.apache.commons/commons-lang3",
       "dependsOn": []
     },
     {
@@ -1638,15 +1486,7 @@
       "dependsOn": []
     },
     {
-      "ref": "pkg:maven/org.junit.jupiter/junit-jupiter-migrationsupport",
-      "dependsOn": []
-    },
-    {
       "ref": "pkg:maven/org.junit.jupiter/junit-jupiter-params@6.1.3",
-      "dependsOn": []
-    },
-    {
-      "ref": "pkg:maven/org.junit.vintage/junit-vintage-engine@6.1.3",
       "dependsOn": []
     },
     {
@@ -3845,33 +3685,6 @@
         {
           "name": "atruss:manifest_file",
           "value": "parquet-jackson/pom.xml"
-        }
-      ]
-    },
-    {
-      "id": "GHSA-j288-q9x7-2f5v",
-      "source": {
-        "name": "OSV",
-        "url": "https://osv.dev/vulnerability/GHSA-j288-q9x7-2f5v"
-      },
-      "ratings": [
-        {
-          "severity": "medium"
-        }
-      ],
-      "affects": [
-        {
-          "ref": "pkg:maven/org.apache.commons/commons-lang3"
-        }
-      ],
-      "properties": [
-        {
-          "name": "atruss:reachability",
-          "value": "REACHABLE_FROM_RUNTIME"
-        },
-        {
-          "name": "atruss:manifest_file",
-          "value": "parquet-column/pom.xml"
         }
       ]
     },

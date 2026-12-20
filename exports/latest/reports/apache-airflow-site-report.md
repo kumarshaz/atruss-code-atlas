@@ -6,7 +6,7 @@ description: Arc42 and Pipeline report for apache/airflow-site
 # Repository Architecture Analysis: apache/airflow-site
 
 ## Metadata
-- **SHA**: `45a1c37750bf73d946c2602b2fdd1cd736b149a6`
+- **SHA**: `1a1c90cfae1d9a9e300154c2fade14c39255b043`
 - **Primary Ecosystem**: JavaScript/TypeScript
 
 ## Quality Metrics
@@ -32,7 +32,7 @@ description: Arc42 and Pipeline report for apache/airflow-site
 
 ## Context
 - **Repository**: `apache/airflow-site`
-- **SHA**: `45a1c37750bf73d946c2602b2fdd1cd736b149a6`
+- **SHA**: `1a1c90cfae1d9a9e300154c2fade14c39255b043`
 - **Ecosystem**: JavaScript/TypeScript
 - **Framework**: Unknown
 
@@ -56,17 +56,17 @@ graph TD;
 
 ## 6-Dimension Repository Scorecard
 
-- **Overall Grade**: `F` (50.03/100)
-- **Technical Debt Score**: 49.97
-- **Estimated Remediation Effort**: 70.99h
+- **Overall Grade**: `F` (50.05/100)
+- **Technical Debt Score**: 49.95
+- **Estimated Remediation Effort**: 63.99h
 
 | Dimension | Grade | Score | Weight | Details |
 | :--- | :---: | :---: | :---: | :--- |
 | Code Quality | `F` | 27.92 | 0.20 | avg_cc=3.52, max_cc=64, duplication=77.49%, dead_code=16 |
-| Dependency Health | `A` | 99.29 | 0.15 | dependencies=1053, outdated=0, vulnerable=15, has_lockfile=True |
+| Dependency Health | `A` | 99.43 | 0.15 | dependencies=1045, outdated=0, vulnerable=12, has_lockfile=True |
 | Maintainability | `F` | 57.00 | 0.15 | avg_cognitive=3.42, max_cognitive=133, fitness_violations=3, oversized_files=0 |
 | Pipeline Health | `C` | 70.00 | 0.15 | workflows=3, operational_antipatterns=6, parallel_branches=False |
-| Security | `F` | 0.00 | 0.20 | vulnerabilities=30, secrets=0, pipeline_security_findings=0 |
+| Security | `F` | 0.00 | 0.20 | vulnerabilities=23, secrets=0, pipeline_security_findings=0 |
 | Test Coverage | `C` | 70.00 | 0.15 | coverage=unavailable, ci_test_job=True, test_files_detected=False |
 
 ## Architecture Fitness & Workspace Boundaries
@@ -77,32 +77,25 @@ graph TD;
 
 ## Supply Chain Dependencies, Vulnerabilities & Secrets
 
-- **Dependencies Parsed**: 1053 | **Vulnerabilities**: 30 | **Secrets**: 0
+- **Dependencies Parsed**: 1045 | **Vulnerabilities**: 23 | **Secrets**: 0
 
 ### Known Vulnerabilities (OSV)
-- **[MEDIUM] `GHSA-27r3-jxmh-p828`** `body-parser` `2.3.0` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-2xp8-p559-r942`** `css-what` `7.0.0` (fixed: `none`, UNREACHABLE_DORMANT)
-- **[MEDIUM] `GHSA-37g9-w4hg-h9qr`** `ws` `8.21.0` (fixed: `none`, UNREACHABLE_DORMANT)
-- **[MEDIUM] `GHSA-3924-r96c-gp9w`** `minimatch` `11.0.9` (fixed: `none`, UNREACHABLE_DORMANT)
-- **[MEDIUM] `GHSA-3924-r96c-gp9w`** `minimatch` `11.0.8` (fixed: `none`, UNREACHABLE_DORMANT)
-- **[MEDIUM] `GHSA-3g3m-2fjr-6pw4`** `glob` `13.0.6` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-4x64-245j-54h4`** `css-what` `7.0.0` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-8988-9cw3-xx77`** `urllib3` `2.6.3` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-9j36-46c5-8qff`** `css-what` `7.0.0` (fixed: `none`, UNREACHABLE_DORMANT)
-- **[MEDIUM] `GHSA-c6wh-w8c3-cv3g`** `glob` `13.0.6` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-c6wh-w8c3-cv3g`** `glob` `7.2.3` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-c6wh-w8c3-cv3g`** `glob` `14.0.4` (fixed: `none`, UNREACHABLE_DORMANT)
-- **[MEDIUM] `GHSA-c859-jr93-m5j4`** `minimatch` `10.2.6` (fixed: `none`, UNREACHABLE_DORMANT)
-- **[MEDIUM] `GHSA-c859-jr93-m5j4`** `minimatch` `11.0.5` (fixed: `none`, UNREACHABLE_DORMANT)
-- **[MEDIUM] `GHSA-cf2h-pxjq-68xw`** `minimatch` `11.0.5` (fixed: `none`, UNREACHABLE_DORMANT)
-- **[MEDIUM] `GHSA-g3hv-75wg-m249`** `minimatch` `10.2.6` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-gc5v-m9x4-r6x2`** `requests` `2.32.4` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-gh4c-6fx4-qh6g`** `urllib3` `2.6.3` (fixed: `none`, UNREACHABLE_DORMANT)
-- **[MEDIUM] `GHSA-hqmv-qgp3-jx75`** `minimatch` `11.0.5` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-mf9v-mfxr-j63j`** `urllib3` `2.6.3` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-qccp-gfcp-xxvc`** `urllib3` `2.6.3` (fixed: `none`, UNREACHABLE_DORMANT)
-- **[MEDIUM] `GHSA-qxr8-q827-836c`** `glob` `13.0.6` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-qxr8-q827-836c`** `glob` `14.0.4` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-rfgr-cjwv-66j6`** `semver` `7.7.4` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-rfgr-cjwv-66j6`** `semver` `5.7.2` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-rfgr-cjwv-66j6`** `semver` `5.7.2` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-rfgr-cjwv-66j6`** `semver` `7.7.4` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-rfgr-cjwv-66j6`** `semver` `6.3.1` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-vxq7-64xx-v4gw`** `urllib3` `2.6.3` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `PYSEC-2026-141`** `urllib3` `2.6.3` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `PYSEC-2026-142`** `urllib3` `2.6.3` (fixed: `none`, UNREACHABLE_DORMANT)
@@ -116,12 +109,12 @@ graph TD;
 - `sphinx` `7.4.7` (PyPI, `sphinx_airflow_theme/uv.lock`)
 - `sphinx` `8.1.3` (PyPI, `sphinx_airflow_theme/uv.lock`)
 - `sphinx` `8.2.3` (PyPI, `sphinx_airflow_theme/uv.lock`)
-- `@babel/core` `8.1.5` (npm, `landing-pages/package-lock.json`)
-- `@babel/core` `8.1.5` (npm, `landing-pages/package.json`)
+- `@babel/core` `8.1.7` (npm, `landing-pages/package-lock.json`)
+- `@babel/core` `8.1.7` (npm, `landing-pages/package.json`)
 - `@babel/preset-env` `8.1.5` (npm, `landing-pages/package-lock.json`)
 - `@babel/preset-env` `8.1.5` (npm, `landing-pages/package.json`)
-- `@babel/register` `8.1.5` (npm, `landing-pages/package-lock.json`)
-- `@babel/register` `8.1.5` (npm, `landing-pages/package.json`)
+- `@babel/register` `8.1.8` (npm, `landing-pages/package-lock.json`)
+- `@babel/register` `8.1.8` (npm, `landing-pages/package.json`)
 - `@eslint/js` `10.0.1` (npm, `landing-pages/package-lock.json`)
 - `@eslint/js` `10.0.1` (npm, `landing-pages/package.json`)
 - `assets-webpack-plugin` `7.1.1` (npm, `landing-pages/package-lock.json`)
@@ -142,7 +135,7 @@ graph TD;
 - `eslint` `10.16.0` (npm, `landing-pages/package.json`)
 - `eslint-plugin-import` `2.32.0` (npm, `landing-pages/package-lock.json`)
 - `eslint-plugin-import` `2.32.0` (npm, `landing-pages/package.json`)
-- ... (+1023 more dependencies)
+- ... (+1015 more dependencies)
 
 ## Section 7: Code-to-Cloud Deployment Traceability
 
@@ -154,7 +147,7 @@ flowchart LR
     classDef atlasJob fill:#171c22,stroke:#8d9199,stroke-width:1px,color:#dfe3eb
     classDef atlasTarget fill:#005227,stroke:#8bd99b,stroke-width:1.5px,color:#a7f6b6
     subgraph code_modules["Code Modules"]
-        mod_e335fdf3_9316_4019_908d_b02bddebc252["e335fdf3-9316-4019-908d-b02bddebc252"]:::atlasCategory
+        mod_17882429_9756_479b_a3a3_6d5f7c5f3b5e["17882429-9756-479b-a3a3-6d5f7c5f3b5e"]:::atlasCategory
         mod_sphinx_airflow_theme["sphinx_airflow_theme"]:::atlasCategory
     end
     subgraph build_artifacts["Build Artifacts / Containers"]
@@ -163,11 +156,11 @@ flowchart LR
     subgraph ci_jobs["CI/CD Jobs"]
         job_build_yml_build["build.yml#build"]:::atlasJob
     end
-    mod_e335fdf3_9316_4019_908d_b02bddebc252 -->|PACKAGED_BY| art_Dockerfile
+    mod_17882429_9756_479b_a3a3_6d5f7c5f3b5e -->|PACKAGED_BY| art_Dockerfile
     mod_sphinx_airflow_theme -->|BUILT_BY| job_build_yml_build
 ```
 
-- `e335fdf3-9316-4019-908d-b02bddebc252` (code_module) --[PACKAGED_BY]--> `Dockerfile` (container)
+- `17882429-9756-479b-a3a3-6d5f7c5f3b5e` (code_module) --[PACKAGED_BY]--> `Dockerfile` (container)
 - `sphinx_airflow_theme` (code_module) --[BUILT_BY]--> `build.yml#build` (ci_job)
 
 

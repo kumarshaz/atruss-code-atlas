@@ -6,34 +6,34 @@ description: Arc42 and Pipeline report for getsentry/symbolic
 # Repository Architecture Analysis: getsentry/symbolic
 
 ## Metadata
-- **SHA**: `1e532548dc7a04f32ac3633511f3068e8c23c371`
+- **SHA**: `19f23ae3587ab2bc6cea179099030ca25758cdea`
 - **Primary Ecosystem**: Rust
 
 ## Quality Metrics
 - **ast_engine**: tree-sitter
 - **avg_cognitive_complexity**: 0.93
 - **avg_cyclomatic_complexity**: 1.52
-- **component_count**: 135
+- **component_count**: 162
 - **dead_code_count**: 4
 - **dead_code_symbols**: 4 entry(ies)
-- **duplication_pct**: 3.24
+- **duplication_pct**: 3.14
 - **file_complexities**: 21 entry(ies)
-- **files_analyzed**: 154
+- **files_analyzed**: 181
 - **fitness_passed**: True
 - **fitness_violation_count**: 0
 - **framework**: Rust Cargo
 - **import_edges**: 100 entry(ies)
-- **loc**: 52368
+- **loc**: 54323
 - **max_cognitive_complexity**: 15
 - **max_cyclomatic_complexity**: 8
-- **sloc**: 35862
-- **test_file_count**: 371
+- **sloc**: 37258
+- **test_file_count**: 376
 
 # Architecture: getsentry/symbolic
 
 ## Context
 - **Repository**: `getsentry/symbolic`
-- **SHA**: `1e532548dc7a04f32ac3633511f3068e8c23c371`
+- **SHA**: `19f23ae3587ab2bc6cea179099030ca25758cdea`
 - **Ecosystem**: Rust
 - **Framework**: Rust Cargo
 
@@ -49,13 +49,13 @@ graph TD;
   classDef atlasTarget fill:#005227,stroke:#8bd99b,stroke-width:1.5px,color:#a7f6b6
   classDef atlasAlert fill:#93000a,stroke:#ffb4ab,stroke-width:1.5px,color:#ffdad6
   classDef atlasMore fill:#252a31,stroke:#8d9199,stroke-dasharray:4 4,color:#c3c6cf
-    repo_root(["getsentry/symbolic (135 components)"]):::atlasRoot
-    subgraph sg_dir_0_symbolic_debuginfo["symbolic-debuginfo (32)"]
+    repo_root(["getsentry/symbolic (162 components)"]):::atlasRoot
+    subgraph sg_dir_0_symbolic_debuginfo["symbolic-debuginfo (35)"]
       direction TB
-      dir_0_symbolic_debuginfo["symbolic-debuginfo (32)"]:::atlasCategory
-      sub_0_0_src["src (27)"]:::atlasWorkflow
+      dir_0_symbolic_debuginfo["symbolic-debuginfo (35)"]:::atlasCategory
+      sub_0_0_src["src (29)"]:::atlasWorkflow
       dir_0_symbolic_debuginfo --> sub_0_0_src
-      sub_0_1_tests["tests (3)"]:::atlasWorkflow
+      sub_0_1_tests["tests (4)"]:::atlasWorkflow
       dir_0_symbolic_debuginfo --> sub_0_1_tests
       sub_0_2_benches["benches (1)"]:::atlasWorkflow
       dir_0_symbolic_debuginfo --> sub_0_2_benches
@@ -63,12 +63,12 @@ graph TD;
       dir_0_symbolic_debuginfo --> sub_0_more
     end
     repo_root --> dir_0_symbolic_debuginfo
-    subgraph sg_dir_1_symbolic_symcache["symbolic-symcache (20)"]
+    subgraph sg_dir_1_symbolic_symcache["symbolic-symcache (21)"]
       direction TB
-      dir_1_symbolic_symcache["symbolic-symcache (20)"]:::atlasCategory
+      dir_1_symbolic_symcache["symbolic-symcache (21)"]:::atlasCategory
       sub_1_0_src["src (14)"]:::atlasWorkflow
       dir_1_symbolic_symcache --> sub_1_0_src
-      sub_1_1_tests["tests (4)"]:::atlasWorkflow
+      sub_1_1_tests["tests (5)"]:::atlasWorkflow
       dir_1_symbolic_symcache --> sub_1_1_tests
       sub_1_2_benches["benches (1)"]:::atlasWorkflow
       dir_1_symbolic_symcache --> sub_1_2_benches
@@ -87,32 +87,39 @@ graph TD;
       dir_2_symbolic_ppdb --> sub_2_2_fuzz
     end
     repo_root --> dir_2_symbolic_ppdb
-    subgraph sg_dir_3_examples["examples (9)"]
+    subgraph sg_dir_3_symbolic_debuginfo_common["symbolic-debuginfo-common (13)"]
       direction TB
-      dir_3_examples["examples (9)"]:::atlasCategory
-      sub_3_0_addr2line["addr2line (1)"]:::atlasWorkflow
-      dir_3_examples --> sub_3_0_addr2line
-      sub_3_1_debuginfo_debug["debuginfo_debug (1)"]:::atlasWorkflow
-      dir_3_examples --> sub_3_1_debuginfo_debug
-      sub_3_2_dump_cfi["dump_cfi (1)"]:::atlasWorkflow
-      dir_3_examples --> sub_3_2_dump_cfi
-      sub_3_more["+6 more submodules (6)"]:::atlasMore
-      dir_3_examples --> sub_3_more
+      dir_3_symbolic_debuginfo_common["symbolic-debuginfo-common (13)"]:::atlasCategory
+      sub_3_0_src["src (11)"]:::atlasWorkflow
+      dir_3_symbolic_debuginfo_common --> sub_3_0_src
+      sub_3_1_src_macho["src/macho (1)"]:::atlasWorkflow
+      dir_3_symbolic_debuginfo_common --> sub_3_1_src_macho
+      sub_3_2_src_pdb["src/pdb (1)"]:::atlasWorkflow
+      dir_3_symbolic_debuginfo_common --> sub_3_2_src_pdb
     end
-    repo_root --> dir_3_examples
-    dir_4_symbolic_cabi["symbolic-cabi (9)"]:::atlasCategory
-    repo_root --> dir_4_symbolic_cabi
-    dir_other_modules["+9 more modules (50)"]:::atlasMore
+    repo_root --> dir_3_symbolic_debuginfo_common
+    subgraph sg_dir_4_symbolic_debuginfo_inspect["symbolic-debuginfo-inspect (10)"]
+      direction TB
+      dir_4_symbolic_debuginfo_inspect["symbolic-debuginfo-inspect (10)"]:::atlasCategory
+      sub_4_0_src["src (7)"]:::atlasWorkflow
+      dir_4_symbolic_debuginfo_inspect --> sub_4_0_src
+      sub_4_1_tests["tests (3)"]:::atlasWorkflow
+      dir_4_symbolic_debuginfo_inspect --> sub_4_1_tests
+    end
+    repo_root --> dir_4_symbolic_debuginfo_inspect
+    dir_other_modules["+11 more modules (68)"]:::atlasMore
     repo_root --> dir_other_modules
 ```
 
 ## Component Details
 
-Showing top 60 representative components out of 135 across 14 module group(s):
+Showing top 60 representative components out of 162 across 16 module group(s):
 
-- **Module `symbolic-debuginfo`** (32 components — module: 32)
-- **Module `symbolic-symcache`** (20 components — module: 20)
+- **Module `symbolic-debuginfo`** (35 components — module: 35)
+- **Module `symbolic-symcache`** (21 components — module: 21)
 - **Module `symbolic-ppdb`** (15 components — module: 15)
+- **Module `symbolic-debuginfo-common`** (13 components — module: 13)
+- **Module `symbolic-debuginfo-inspect`** (10 components — module: 10)
 - **Module `examples`** (9 components — module: 9)
 - **Module `symbolic-cabi`** (9 components — module: 9)
 - **Module `symbolic-common`** (9 components — module: 9)
@@ -120,13 +127,13 @@ Showing top 60 representative components out of 135 across 14 module group(s):
 - **Module `symbolic-wasm`** (9 components — module: 8, MODULE: 1)
 - **Module `symbolic-unreal`** (8 components — module: 8)
 - **Module `symbolic-sourcemapcache`** (6 components — module: 6)
-- **Module `symbolic-il2cpp`** (3 components — module: 3)
-- **Module `symbolic-testutils`** (3 components — module: 2, MODULE: 1)
 
 - **@sentry/symbolic** (`symbolic-wasm/npm/package.json`): MODULE
+- **archive** (`symbolic-debuginfo-inspect/src/archive.rs`): module
 - **bcsymbolmap** (`symbolic-debuginfo/src/macho/bcsymbolmap.rs`): module
 - **bcsymbolmap** (`symbolic-symcache/src/transform/bcsymbolmap.rs`): module
 - **bench_writer** (`symbolic-symcache/benches/bench_writer.rs`): module
+- **breakpad** (`symbolic-debuginfo-common/src/breakpad.rs`): module
 - **breakpad** (`symbolic-debuginfo/src/breakpad.rs`): module
 - **breakpad** (`symbolic-symcache/tests/breakpad.rs`): module
 - **breakpad_parser** (`symbolic-debuginfo/benches/breakpad_parser.rs`): module
@@ -142,6 +149,8 @@ Showing top 60 representative components out of 135 across 14 module group(s):
 - **core** (`symbolic-cabi/src/core.rs`): module
 - **debuginfo** (`symbolic-cabi/src/debuginfo.rs`): module
 - **debuginfo** (`symbolic-wasm/tests/debuginfo.rs`): module
+- **detection** (`symbolic-debuginfo-common/src/detection.rs`): module
+- **elf** (`symbolic-debuginfo-common/src/elf.rs`): module
 - **error** (`symbolic-symcache/src/error.rs`): module
 - **error** (`symbolic-unreal/src/error.rs`): module
 - **from_object** (`symbolic-il2cpp/src/line_mapping/from_object.rs`): module
@@ -162,6 +171,8 @@ Showing top 60 representative components out of 135 across 14 module group(s):
 - **lib** (`symbolic-cabi/src/lib.rs`): module
 - **lib** (`symbolic-cfi/src/lib.rs`): module
 - **lib** (`symbolic-common/src/lib.rs`): module
+- **lib** (`symbolic-debuginfo-common/src/lib.rs`): module
+- **lib** (`symbolic-debuginfo-inspect/src/lib.rs`): module
 - **lib** (`symbolic-debuginfo/src/lib.rs`): module
 - **lib** (`symbolic-demangle/src/lib.rs`): module
 - **lib** (`symbolic-il2cpp/src/lib.rs`): module
@@ -177,26 +188,20 @@ Showing top 60 representative components out of 135 across 14 module group(s):
 - **lookup** (`symbolic-sourcemapcache/src/lookup.rs`): module
 - **lookup** (`symbolic-symcache/src/lookup.rs`): module
 - **lookup** (`symbolic-symcache/src/v9/lookup.rs`): module
-- **main** (`examples/addr2line/src/main.rs`): module
-- **main** (`examples/debuginfo_debug/src/main.rs`): module
-- **main** (`examples/dump_cfi/src/main.rs`): module
-- **main** (`examples/dump_sources/src/main.rs`): module
-- **main** (`examples/minidump_stackwalk/src/main.rs`): module
-- **main** (`examples/object_debug/src/main.rs`): module
 
 ## 6-Dimension Repository Scorecard
 
-- **Overall Grade**: `F` (57.61/100)
-- **Technical Debt Score**: 42.39
-- **Estimated Remediation Effort**: 142.75h
+- **Overall Grade**: `F` (57.66/100)
+- **Technical Debt Score**: 42.34
+- **Estimated Remediation Effort**: 143.71h
 
 | Dimension | Grade | Score | Weight | Details |
 | :--- | :---: | :---: | :---: | :--- |
-| Code Quality | `B` | 87.14 | 0.20 | avg_cc=1.52, max_cc=8, duplication=3.24%, dead_code=4 |
-| Dependency Health | `A` | 95.86 | 0.15 | dependencies=543, outdated=0, vulnerable=45, has_lockfile=True |
+| Code Quality | `B` | 87.29 | 0.20 | avg_cc=1.52, max_cc=8, duplication=3.14%, dead_code=4 |
+| Dependency Health | `A` | 95.99 | 0.15 | dependencies=561, outdated=0, vulnerable=45, has_lockfile=True |
 | Maintainability | `A` | 95.00 | 0.15 | avg_cognitive=0.93, max_cognitive=15, fitness_violations=0, oversized_files=1 |
 | Pipeline Health | `F` | 7.00 | 0.15 | workflows=6, operational_antipatterns=22, parallel_branches=True |
-| Security | `F` | 0.00 | 0.20 | vulnerabilities=103, secrets=0, pipeline_security_findings=9 |
+| Security | `F` | 0.00 | 0.20 | vulnerabilities=104, secrets=0, pipeline_security_findings=9 |
 | Test Coverage | `C` | 70.00 | 0.15 | coverage=unavailable, ci_test_job=True, test_files_detected=True |
 
 ## Architecture Fitness & Workspace Boundaries
@@ -215,10 +220,12 @@ Showing top 60 representative components out of 135 across 14 module group(s):
 - **symbolic-cabi** (`symbolic-cabi`, rust, cargo) -> internal deps: `symbolic`
 - **symbolic-cfi** (`symbolic-cfi`, rust, cargo) -> internal deps: `symbolic-common, symbolic-debuginfo, symbolic-testutils`
 - **symbolic-common** (`symbolic-common`, rust, cargo) -> internal deps: `symbolic-testutils`
-- **symbolic-debuginfo** (`symbolic-debuginfo`, rust, cargo) -> internal deps: `symbolic-common, symbolic-ppdb, symbolic-testutils`
+- **symbolic-debuginfo** (`symbolic-debuginfo`, rust, cargo) -> internal deps: `symbolic-common, symbolic-debuginfo-common, symbolic-ppdb, symbolic-testutils`
+- **symbolic-debuginfo-common** (`symbolic-debuginfo-common`, rust, cargo) -> internal deps: `symbolic-common`
+- **symbolic-debuginfo-inspect** (`symbolic-debuginfo-inspect`, rust, cargo) -> internal deps: `symbolic-common, symbolic-debuginfo, symbolic-debuginfo-common, symbolic-testutils`
 - **symbolic-demangle** (`symbolic-demangle`, rust, cargo) -> internal deps: `symbolic-common`
 - **symbolic-il2cpp** (`symbolic-il2cpp`, rust, cargo) -> internal deps: `symbolic-common, symbolic-debuginfo, symbolic-testutils`
-- **symbolic-ppdb** (`symbolic-ppdb`, rust, cargo) -> internal deps: `symbolic-common, symbolic-debuginfo, symbolic-testutils`
+- **symbolic-ppdb** (`symbolic-ppdb`, rust, cargo) -> internal deps: `symbolic-common, symbolic-debuginfo, symbolic-debuginfo-common, symbolic-testutils`
 - **symbolic-sourcemapcache** (`symbolic-sourcemapcache`, rust, cargo) -> internal deps: `symbolic-common, symbolic-testutils`
 - **symbolic-symcache** (`symbolic-symcache`, rust, cargo) -> internal deps: `symbolic-common, symbolic-debuginfo, symbolic-il2cpp, symbolic-testutils`
 - **symbolic-testutils** (`symbolic-testutils`, rust, cargo)
@@ -227,7 +234,7 @@ Showing top 60 representative components out of 135 across 14 module group(s):
 
 ## Supply Chain Dependencies, Vulnerabilities & Secrets
 
-- **Dependencies Parsed**: 543 | **Vulnerabilities**: 103 | **Secrets**: 0
+- **Dependencies Parsed**: 561 | **Vulnerabilities**: 104 | **Secrets**: 0
 
 ### Known Vulnerabilities (OSV)
 - **[MEDIUM] `GHSA-2grh-hm3w-w7hv`** `tokio` `` (fixed: `none`, UNREACHABLE_DORMANT)
@@ -250,7 +257,6 @@ Showing top 60 representative components out of 135 across 14 module group(s):
 - **[MEDIUM] `GHSA-fg7r-2g4j-5cgr`** `tokio` `` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-hjqx-j4rw-g7xv`** `zip` `` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-m5pq-gvj9-9vr8`** `regex` `` (fixed: `none`, UNREACHABLE_DORMANT)
-- **[MEDIUM] `GHSA-m5pq-gvj9-9vr8`** `regex` `` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-m665-v7pm-7grj`** `zip` `` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-mm7v-vpv8-xfc3`** `smallvec` `` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-q7v9-x93c-xqv3`** `zip` `` (fixed: `none`, UNREACHABLE_DORMANT)
@@ -270,6 +276,7 @@ Showing top 60 representative components out of 135 across 14 module group(s):
 - **[MEDIUM] `RUSTSEC-2019-0009`** `smallvec` `` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `RUSTSEC-2019-0012`** `smallvec` `` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `RUSTSEC-2020-0071`** `time` `` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `RUSTSEC-2020-0159`** `chrono` `` (fixed: `none`, UNREACHABLE_DORMANT)
 
 ### Inventory Sample
 - `Microsoft.SourceLink.GitHub` `1.1.1` (NuGet, `symbolic-testutils/fixtures/ppdb-sourcelink-sample/src/ppdb-sourcelink-sample.csproj`)
@@ -302,7 +309,7 @@ Showing top 60 representative components out of 135 across 14 module group(s):
 - `flate2` `*` (cargo, `symbolic-debuginfo/Cargo.toml`)
 - `flate2` `*` (cargo, `symbolic-ppdb/Cargo.toml`)
 - `flate2` `*` (cargo, `symbolic-unreal/Cargo.toml`)
-- ... (+513 more dependencies)
+- ... (+531 more dependencies)
 
 ## Section 7: Code-to-Cloud Deployment Traceability
 

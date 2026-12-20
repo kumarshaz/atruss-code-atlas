@@ -6,7 +6,7 @@ description: Arc42 and Pipeline report for grafana/grafana
 # Repository Architecture Analysis: grafana/grafana
 
 ## Metadata
-- **SHA**: `bf03b55810bff19ddecbf38e6c0d7f663395cc60`
+- **SHA**: `245bff35ca89776c537c1ed55b659210c4298789`
 - **Primary Ecosystem**: Go
 
 ## Quality Metrics
@@ -18,22 +18,22 @@ description: Arc42 and Pipeline report for grafana/grafana
 - **dead_code_symbols**: 0 entry(ies)
 - **duplication_pct**: 0.01
 - **file_complexities**: 3 entry(ies)
-- **files_analyzed**: 7655
+- **files_analyzed**: 7738
 - **fitness_passed**: True
 - **fitness_violation_count**: 0
 - **framework**: Go Service
 - **import_edges**: 10 entry(ies)
-- **loc**: 1917847
+- **loc**: 1945032
 - **max_cognitive_complexity**: 25
 - **max_cyclomatic_complexity**: 12
-- **sloc**: 1570697
-- **test_file_count**: 6771
+- **sloc**: 1594378
+- **test_file_count**: 6894
 
 # Architecture: grafana/grafana
 
 ## Context
 - **Repository**: `grafana/grafana`
-- **SHA**: `bf03b55810bff19ddecbf38e6c0d7f663395cc60`
+- **SHA**: `245bff35ca89776c537c1ed55b659210c4298789`
 - **Ecosystem**: Go
 - **Framework**: Go Service
 
@@ -146,24 +146,24 @@ Showing top 60 representative components out of 261 across 4 module group(s):
 
 ## 6-Dimension Repository Scorecard
 
-- **Overall Grade**: `F` (56.44/100)
-- **Technical Debt Score**: 43.56
-- **Estimated Remediation Effort**: 627.39h
+- **Overall Grade**: `F` (56.47/100)
+- **Technical Debt Score**: 43.53
+- **Estimated Remediation Effort**: 603.38h
 
 | Dimension | Grade | Score | Weight | Details |
 | :--- | :---: | :---: | :---: | :--- |
 | Code Quality | `A` | 97.98 | 0.20 | avg_cc=3.50, max_cc=12, duplication=0.01%, dead_code=0 |
-| Dependency Health | `B` | 83.10 | 0.15 | dependencies=5633, outdated=0, vulnerable=214, has_lockfile=False |
+| Dependency Health | `B` | 83.35 | 0.15 | dependencies=5562, outdated=0, vulnerable=184, has_lockfile=False |
 | Maintainability | `A` | 92.50 | 0.15 | avg_cognitive=4.88, max_cognitive=25, fitness_violations=0, oversized_files=0 |
-| Pipeline Health | `F` | 0.00 | 0.15 | workflows=107, operational_antipatterns=226, parallel_branches=True |
-| Security | `F` | 0.00 | 0.20 | vulnerabilities=344, secrets=5, pipeline_security_findings=68 |
+| Pipeline Health | `F` | 0.00 | 0.15 | workflows=108, operational_antipatterns=213, parallel_branches=True |
+| Security | `F` | 0.00 | 0.20 | vulnerabilities=337, secrets=5, pipeline_security_findings=61 |
 | Test Coverage | `C` | 70.00 | 0.15 | coverage=unavailable, ci_test_job=True, test_files_detected=True |
 
 ## Architecture Fitness & Workspace Boundaries
 
 ### Workspace Packages
-- **github.com/grafana/grafana** (`.`, go, go) -> internal deps: `github.com/grafana/grafana/apps/advisor, github.com/grafana/grafana/apps/alerting/alertenrichment, github.com/grafana/grafana/apps/alerting/alertrulequality, github.com/grafana/grafana/apps/alerting/notifications, github.com/grafana/grafana/apps/alerting/rules, github.com/grafana/grafana/apps/annotation, github.com/grafana/grafana/apps/collections, github.com/grafana/grafana/apps/correlations, github.com/grafana/grafana/apps/custom, github.com/grafana/grafana/apps/dashboard, github.com/grafana/grafana/apps/dashvalidator, github.com/grafana/grafana/apps/example, github.com/grafana/grafana/apps/folder, github.com/grafana/grafana/apps/iam, github.com/grafana/grafana/apps/live, github.com/grafana/grafana/apps/logsdrilldown, github.com/grafana/grafana/apps/playlist, github.com/grafana/grafana/apps/plugins, github.com/grafana/grafana/apps/preferences, github.com/grafana/grafana/apps/provisioning, github.com/grafana/grafana/apps/quotas, github.com/grafana/grafana/apps/scope, github.com/grafana/grafana/apps/secret, github.com/grafana/grafana/apps/shorturl, github.com/grafana/grafana/apps/userstorage, github.com/grafana/grafana/pkg/apimachinery, github.com/grafana/grafana/pkg/apiserver, github.com/grafana/grafana/pkg/infra/features, github.com/grafana/grafana/pkg/infra/log, github.com/grafana/grafana/pkg/infra/metrics, github.com/grafana/grafana/pkg/infra/slugify, github.com/grafana/grafana/pkg/infra/tracing, github.com/grafana/grafana/pkg/legacyapi, github.com/grafana/grafana/pkg/plugins, github.com/grafana/grafana/pkg/storage/dbproxy, github.com/grafana/grafana/pkg/storage/unified/apistore, github.com/grafana/grafana/pkg/storage/unified/resource/kv, github.com/grafana/grafana/pkg/storage/unified/resourceclient, github.com/grafana/grafana/pkg/storage/unified/resourcepb, github.com/grafana/grafana/pkg/util/sqlite`
-- **github.com/grafana/grafana/apps/advisor** (`apps/advisor`, go, go) -> internal deps: `github.com/grafana/grafana, github.com/grafana/grafana/apps/provisioning, github.com/grafana/grafana/apps/secret, github.com/grafana/grafana/pkg/apimachinery, github.com/grafana/grafana/pkg/apiserver, github.com/grafana/grafana/pkg/infra/features, github.com/grafana/grafana/pkg/infra/log, github.com/grafana/grafana/pkg/infra/metrics, github.com/grafana/grafana/pkg/infra/slugify, github.com/grafana/grafana/pkg/infra/tracing, github.com/grafana/grafana/pkg/plugins, github.com/grafana/grafana/pkg/storage/unified/resourcepb, github.com/grafana/grafana/pkg/util/sqlite`
+- **github.com/grafana/grafana** (`.`, go, go) -> internal deps: `github.com/grafana/grafana/apps/advisor, github.com/grafana/grafana/apps/alerting/alertenrichment, github.com/grafana/grafana/apps/alerting/alertrulequality, github.com/grafana/grafana/apps/alerting/notifications, github.com/grafana/grafana/apps/alerting/rules, github.com/grafana/grafana/apps/annotation, github.com/grafana/grafana/apps/collections, github.com/grafana/grafana/apps/correlations, github.com/grafana/grafana/apps/custom, github.com/grafana/grafana/apps/dashboard, github.com/grafana/grafana/apps/dashvalidator, github.com/grafana/grafana/apps/folder, github.com/grafana/grafana/apps/iam, github.com/grafana/grafana/apps/live, github.com/grafana/grafana/apps/logsdrilldown, github.com/grafana/grafana/apps/playlist, github.com/grafana/grafana/apps/plugins, github.com/grafana/grafana/apps/preferences, github.com/grafana/grafana/apps/provisioning, github.com/grafana/grafana/apps/quotas, github.com/grafana/grafana/apps/scope, github.com/grafana/grafana/apps/secret, github.com/grafana/grafana/apps/shorturl, github.com/grafana/grafana/apps/userstorage, github.com/grafana/grafana/pkg/apimachinery, github.com/grafana/grafana/pkg/apiserver, github.com/grafana/grafana/pkg/infra/features, github.com/grafana/grafana/pkg/infra/log, github.com/grafana/grafana/pkg/infra/metrics, github.com/grafana/grafana/pkg/infra/slugify, github.com/grafana/grafana/pkg/infra/tracing, github.com/grafana/grafana/pkg/legacyapi, github.com/grafana/grafana/pkg/plugins, github.com/grafana/grafana/pkg/storage/dbproxy, github.com/grafana/grafana/pkg/storage/unified/apistore, github.com/grafana/grafana/pkg/storage/unified/resource/kv, github.com/grafana/grafana/pkg/storage/unified/resourceclient, github.com/grafana/grafana/pkg/storage/unified/resourcepb, github.com/grafana/grafana/pkg/util/sqlite`
+- **github.com/grafana/grafana/apps/advisor** (`apps/advisor`, go, go) -> internal deps: `github.com/grafana/grafana, github.com/grafana/grafana/apps/iam, github.com/grafana/grafana/apps/provisioning, github.com/grafana/grafana/apps/secret, github.com/grafana/grafana/pkg/apimachinery, github.com/grafana/grafana/pkg/apiserver, github.com/grafana/grafana/pkg/infra/features, github.com/grafana/grafana/pkg/infra/log, github.com/grafana/grafana/pkg/infra/metrics, github.com/grafana/grafana/pkg/infra/slugify, github.com/grafana/grafana/pkg/infra/tracing, github.com/grafana/grafana/pkg/plugins, github.com/grafana/grafana/pkg/storage/unified/resourcepb, github.com/grafana/grafana/pkg/util/sqlite`
 - **github.com/grafana/grafana/apps/alerting/alertenrichment** (`apps/alerting/alertenrichment`, go, go) -> internal deps: `github.com/grafana/grafana/pkg/apimachinery`
 - **github.com/grafana/grafana/apps/alerting/alertrulequality** (`apps/alerting/alertrulequality`, go, go)
 - **github.com/grafana/grafana/apps/alerting/notifications** (`apps/alerting/notifications`, go, go)
@@ -174,7 +174,6 @@ Showing top 60 representative components out of 261 across 4 module group(s):
 - **github.com/grafana/grafana/apps/custom** (`apps/custom`, go, go)
 - **github.com/grafana/grafana/apps/dashboard** (`apps/dashboard`, go, go) -> internal deps: `github.com/grafana/grafana/pkg/apimachinery`
 - **github.com/grafana/grafana/apps/dashvalidator** (`apps/dashvalidator`, go, go) -> internal deps: `github.com/grafana/grafana/pkg/apimachinery`
-- **github.com/grafana/grafana/apps/example** (`apps/example`, go, go) -> internal deps: `github.com/grafana/grafana/pkg/apimachinery`
 - **github.com/grafana/grafana/apps/folder** (`apps/folder`, go, go) -> internal deps: `github.com/grafana/grafana/pkg/apimachinery`
 - **github.com/grafana/grafana/apps/iam** (`apps/iam`, go, go) -> internal deps: `github.com/grafana/grafana, github.com/grafana/grafana/pkg/apimachinery`
 - **github.com/grafana/grafana/apps/live** (`apps/live`, go, go) -> internal deps: `github.com/grafana/grafana/pkg/apimachinery, github.com/grafana/grafana/pkg/infra/log`
@@ -202,13 +201,13 @@ Showing top 60 representative components out of 261 across 4 module group(s):
 - **github.com/grafana/grafana/pkg/plugins/codegen** (`pkg/plugins/codegen`, go, go) -> internal deps: `github.com/grafana/grafana/pkg/codegen`
 - **github.com/grafana/grafana/pkg/storage/dbproxy** (`pkg/storage/dbproxy`, go, go)
 - **github.com/grafana/grafana/pkg/storage/unified/apistore** (`pkg/storage/unified/apistore`, go, go) -> internal deps: `github.com/grafana/grafana/apps/alerting/alertrulequality, github.com/grafana/grafana/apps/dashboard, github.com/grafana/grafana/apps/folder, github.com/grafana/grafana/apps/provisioning, github.com/grafana/grafana/apps/secret, github.com/grafana/grafana/pkg/apimachinery, github.com/grafana/grafana/pkg/apiserver, github.com/grafana/grafana/pkg/storage/unified/resourceclient, github.com/grafana/grafana/pkg/storage/unified/resourcepb`
+- **github.com/grafana/grafana/pkg/storage/unified/resource/kv** (`pkg/storage/unified/resource/kv`, go, go) -> internal deps: `github.com/grafana/grafana/pkg/util/sqlite`
 
 ## Supply Chain Dependencies, Vulnerabilities & Secrets
 
-- **Dependencies Parsed**: 5633 | **Vulnerabilities**: 344 | **Secrets**: 5
+- **Dependencies Parsed**: 5562 | **Vulnerabilities**: 337 | **Secrets**: 5
 
 ### Known Vulnerabilities (OSV)
-- **[MEDIUM] `GHSA-23vg-4cjm-66q5`** `github.com/getkin/kin-openapi` `0.146.0` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-2g46-22mc-6gwp`** `node-forge` `1.4.0` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-2vgq-wchc-25w7`** `node-forge` `1.4.0` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-3j9m-hcv9-rpj8`** `@grafana/data` `` (fixed: `none`, REACHABLE_FROM_RUNTIME)
@@ -248,6 +247,7 @@ Showing top 60 representative components out of 261 across 4 module group(s):
 - **[MEDIUM] `GHSA-525v-9gp9-w22h`** `node-forge` `1.4.0` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-55q2-fjhq-7xh7`** `dompurify` `3.4.0` (fixed: `none`, REACHABLE_FROM_RUNTIME)
 - **[MEDIUM] `GHSA-5cwg-6vw7-rj6p`** `node-forge` `1.4.0` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-5x38-2vff-x55p`** `node-forge` `1.4.0` (fixed: `none`, UNREACHABLE_DORMANT)
 
 ### Secret Findings (Redacted)
 - **[HIGH] `ATRUSS-SEC-005`** at `.github/workflows/community-release.yml:41` (`GRAFANABOT_FORUM_KEY=comm***REDACTED***`)
@@ -287,7 +287,7 @@ Showing top 60 representative components out of 261 across 4 module group(s):
 - `github.com/Masterminds/semver/v3` `3.5.0` (golang, `go.mod`)
 - `github.com/Masterminds/semver/v3` `3.5.0` (golang, `pkg/plugins/go.mod`)
 - `github.com/Masterminds/sprig/v3` `3.3.0` (golang, `go.mod`)
-- ... (+5603 more dependencies)
+- ... (+5532 more dependencies)
 
 ## Section 7: Code-to-Cloud Deployment Traceability
 
@@ -323,6 +323,7 @@ flowchart LR
         mod_devenv_docker_blocks_elastic_data["devenv/docker/blocks/elastic/data"]:::atlasCategory
         mod_devenv_docker_blocks_elasticstack["devenv/docker/blocks/elasticstack"]:::atlasCategory
         mod_devenv_docker_blocks_etcd["devenv/docker/blocks/etcd"]:::atlasCategory
+        mod_devenv_docker_blocks_gitea["devenv/docker/blocks/gitea"]:::atlasCategory
         mod_devenv_docker_blocks_grafana["devenv/docker/blocks/grafana"]:::atlasCategory
         mod_devenv_docker_blocks_graphite["devenv/docker/blocks/graphite"]:::atlasCategory
         mod_devenv_docker_blocks_graphite1["devenv/docker/blocks/graphite1"]:::atlasCategory
@@ -417,6 +418,7 @@ flowchart LR
         art_devenv_docker_blocks_elastic_docker_compose_yaml["devenv/docker/blocks/elastic/docker-compose.yaml"]:::atlasWorkflow
         art_devenv_docker_blocks_elasticstack_docker_compose_yaml["devenv/docker/blocks/elasticstack/docker-compose.yaml"]:::atlasWorkflow
         art_devenv_docker_blocks_etcd_docker_compose_yaml["devenv/docker/blocks/etcd/docker-compose.yaml"]:::atlasWorkflow
+        art_devenv_docker_blocks_gitea_docker_compose_yaml["devenv/docker/blocks/gitea/docker-compose.yaml"]:::atlasWorkflow
         art_devenv_docker_blocks_grafana_docker_compose_yaml["devenv/docker/blocks/grafana/docker-compose.yaml"]:::atlasWorkflow
         art_devenv_docker_blocks_graphite_docker_compose_yaml["devenv/docker/blocks/graphite/docker-compose.yaml"]:::atlasWorkflow
         art_devenv_docker_blocks_graphite1_docker_compose_yaml["devenv/docker/blocks/graphite1/docker-compose.yaml"]:::atlasWorkflow
@@ -563,6 +565,7 @@ flowchart LR
     mod_devenv_docker_blocks_elastic_data -->|PACKAGED_BY| art_devenv_docker_blocks_elastic_data_Dockerfile
     mod_devenv_docker_blocks_elastic_data -->|PACKAGED_BY| art_devenv_docker_blocks_elastic_docker_compose_yaml
     mod_devenv_docker_blocks_elastic_data -->|PACKAGED_BY| art_devenv_docker_blocks_elasticstack_docker_compose_yaml
+    mod_devenv_docker_blocks_elastic_data -->|PACKAGED_BY| art_devenv_docker_blocks_gitea_docker_compose_yaml
     mod_devenv_docker_blocks_elastic_data -->|PACKAGED_BY| art_devenv_docker_blocks_grafana_docker_compose_yaml
     mod_devenv_docker_blocks_elastic_data -->|PACKAGED_BY| art_devenv_docker_blocks_graphite_docker_compose_yaml
     mod_devenv_docker_blocks_elastic_data -->|PACKAGED_BY| art_devenv_docker_blocks_graphite1_docker_compose_yaml
@@ -591,6 +594,7 @@ flowchart LR
     mod_devenv_docker_blocks_elasticstack -->|PACKAGED_BY| art_devenv_docker_blocks_elasticstack_docker_compose_yaml
     mod_devenv_docker_blocks_etcd -->|PACKAGED_BY| art_devenv_docker_blocks_etcd_docker_compose_yaml
     mod_devenv_docker_blocks_etcd -->|PACKAGED_BY| art_devenv_docker_blocks_sensugo_docker_compose_yaml
+    mod_devenv_docker_blocks_gitea -->|PACKAGED_BY| art_devenv_docker_blocks_gitea_docker_compose_yaml
     mod_devenv_docker_blocks_grafana -->|PACKAGED_BY| art_Dockerfile
     mod_devenv_docker_blocks_grafana -->|PACKAGED_BY| art_devenv_docker_blocks_auth_apache_proxy_docker_compose_yaml
     mod_devenv_docker_blocks_grafana -->|PACKAGED_BY| art_devenv_docker_blocks_auth_apache_proxy_mac_docker_compose_yaml
@@ -661,6 +665,7 @@ flowchart LR
     mod_devenv_docker_blocks_loki_data -->|PACKAGED_BY| art_devenv_docker_blocks_elastic_data_Dockerfile
     mod_devenv_docker_blocks_loki_data -->|PACKAGED_BY| art_devenv_docker_blocks_elastic_docker_compose_yaml
     mod_devenv_docker_blocks_loki_data -->|PACKAGED_BY| art_devenv_docker_blocks_elasticstack_docker_compose_yaml
+    mod_devenv_docker_blocks_loki_data -->|PACKAGED_BY| art_devenv_docker_blocks_gitea_docker_compose_yaml
     mod_devenv_docker_blocks_loki_data -->|PACKAGED_BY| art_devenv_docker_blocks_grafana_docker_compose_yaml
     mod_devenv_docker_blocks_loki_data -->|PACKAGED_BY| art_devenv_docker_blocks_graphite_docker_compose_yaml
     mod_devenv_docker_blocks_loki_data -->|PACKAGED_BY| art_devenv_docker_blocks_graphite1_docker_compose_yaml
@@ -874,77 +879,77 @@ graph TD;
   classDef atlasTarget fill:#005227,stroke:#8bd99b,stroke-width:1.5px,color:#a7f6b6
   classDef atlasAlert fill:#93000a,stroke:#ffb4ab,stroke-width:1.5px,color:#ffdad6
   classDef atlasMore fill:#252a31,stroke:#8d9199,stroke-dasharray:4 4,color:#c3c6cf
-  pipeline_root(["grafana/grafana (107 workflows)"]):::atlasRoot
-  subgraph sg_grp_0_CI___Verification["CI & Verification (51 workflows · 104 jobs)"]
+  pipeline_root(["grafana/grafana (108 workflows)"]):::atlasRoot
+  subgraph sg_grp_0_CI___Verification["CI & Verification (49 workflows · 98 jobs)"]
     direction TB
-    subgraph sg_wf_48_Lint_Frontend["Lint Frontend (12 jobs)"]
+    subgraph sg_wf_49_Lint_Frontend["Lint Frontend (12 jobs)"]
       direction TB
-      wf_48_Lint_Frontend(["Trigger: Lint Frontend"]):::atlasWorkflow
-      job_48_detect_changes["detect-changes"]:::atlasJob
-      job_48_lint_frontend_prettier["lint-frontend-prettier"]:::atlasJob
-      job_48_lint_frontend_prettier_enterprise["lint-frontend-prettier-enterprise"]:::atlasJob
-      wf_48_Lint_Frontend --> job_48_detect_changes
-      job_48_detect_changes --> job_48_lint_frontend_prettier
-      job_48_detect_changes --> job_48_lint_frontend_prettier_enterprise
+      wf_49_Lint_Frontend(["Trigger: Lint Frontend"]):::atlasWorkflow
+      job_49_detect_changes["detect-changes"]:::atlasJob
+      job_49_lint_frontend_prettier["lint-frontend-prettier"]:::atlasJob
+      job_49_lint_frontend_prettier_enterprise["lint-frontend-prettier-enterprise"]:::atlasJob
+      wf_49_Lint_Frontend --> job_49_detect_changes
+      job_49_detect_changes --> job_49_lint_frontend_prettier
+      job_49_detect_changes --> job_49_lint_frontend_prettier_enterprise
     end
-    pipeline_root --> wf_48_Lint_Frontend
-    subgraph sg_wf_70_End_to_end_tests["End-to-end tests (9 jobs)"]
+    pipeline_root --> wf_49_Lint_Frontend
+    subgraph sg_wf_71_End_to_end_tests["End-to-end tests (9 jobs)"]
       direction TB
-      wf_70_End_to_end_tests(["Trigger: End-to-end tests"]):::atlasWorkflow
-      job_70_detect_changes["detect-changes"]:::atlasJob
-      job_70_build_backend["build-backend"]:::atlasJob
-      job_70_build_frontend["build-frontend"]:::atlasJob
-      wf_70_End_to_end_tests --> job_70_detect_changes
-      job_70_detect_changes --> job_70_build_backend
-      job_70_detect_changes --> job_70_build_frontend
+      wf_71_End_to_end_tests(["Trigger: End-to-end tests"]):::atlasWorkflow
+      job_71_detect_changes["detect-changes"]:::atlasJob
+      job_71_build_backend["build-backend"]:::atlasJob
+      job_71_build_frontend["build-frontend"]:::atlasJob
+      wf_71_End_to_end_tests --> job_71_detect_changes
+      job_71_detect_changes --> job_71_build_backend
+      job_71_detect_changes --> job_71_build_frontend
     end
-    pipeline_root --> wf_70_End_to_end_tests
+    pipeline_root --> wf_71_End_to_end_tests
   end
-  subgraph sg_grp_1_Scheduled___Manual["Scheduled & Manual (25 workflows · 40 jobs)"]
+  subgraph sg_grp_1_Scheduled___Manual["Scheduled & Manual (28 workflows · 48 jobs)"]
     direction TB
-    subgraph sg_wf_57_Run_commands_when_issues_are_opened["Run commands when issues are opened (5 jobs)"]
+    subgraph sg_wf_58_Run_commands_when_issues_are_opened["Run commands when issues are opened (5 jobs)"]
       direction TB
-      wf_57_Run_commands_when_issues_are_opened(["Trigger: Run commands when issues are opened"]):::atlasWorkflow
-      job_57_main["main"]:::atlasJob
-      job_57_auto_triage["auto-triage"]:::atlasJob
-      job_57_auto_label_internal_issues["auto-label-internal-issues"]:::atlasJob
-      wf_57_Run_commands_when_issues_are_opened --> job_57_main
-      job_57_main --> job_57_auto_triage
-      job_57_main --> job_57_auto_label_internal_issues
+      wf_58_Run_commands_when_issues_are_opened(["Trigger: Run commands when issues are opened"]):::atlasWorkflow
+      job_58_main["main"]:::atlasJob
+      job_58_auto_triage["auto-triage"]:::atlasJob
+      job_58_auto_label_internal_issues["auto-label-internal-issues"]:::atlasJob
+      wf_58_Run_commands_when_issues_are_opened --> job_58_main
+      job_58_main --> job_58_auto_triage
+      job_58_main --> job_58_auto_label_internal_issues
     end
-    pipeline_root --> wf_57_Run_commands_when_issues_are_opened
-    subgraph sg_wf_63_PR_build_Docker_image["PR build Docker image (7 jobs)"]
+    pipeline_root --> wf_58_Run_commands_when_issues_are_opened
+    subgraph sg_wf_64_PR_build_Docker_image["PR build Docker image (7 jobs)"]
       direction TB
-      wf_63_PR_build_Docker_image(["Trigger: PR build Docker image"]):::atlasWorkflow
-      job_63_detect_changes["detect-changes"]:::atlasJob
-      job_63_build_frontend["build-frontend"]:::atlasJob
-      job_63_build_backend["build-backend"]:::atlasJob
-      wf_63_PR_build_Docker_image --> job_63_detect_changes
-      job_63_detect_changes --> job_63_build_frontend
-      job_63_detect_changes --> job_63_build_backend
+      wf_64_PR_build_Docker_image(["Trigger: PR build Docker image"]):::atlasWorkflow
+      job_64_detect_changes["detect-changes"]:::atlasJob
+      job_64_build_frontend["build-frontend"]:::atlasJob
+      job_64_build_backend["build-backend"]:::atlasJob
+      wf_64_PR_build_Docker_image --> job_64_detect_changes
+      job_64_detect_changes --> job_64_build_frontend
+      job_64_detect_changes --> job_64_build_backend
     end
-    pipeline_root --> wf_63_PR_build_Docker_image
+    pipeline_root --> wf_64_PR_build_Docker_image
   end
   subgraph sg_grp_2_Release___Deploy["Release & Deploy (19 workflows · 75 jobs)"]
     direction TB
-    subgraph sg_wf_87_Build_Release_Packages["Build Release Packages (26 jobs)"]
+    subgraph sg_wf_88_Build_Release_Packages["Build Release Packages (26 jobs)"]
       direction TB
-      wf_87_Build_Release_Packages(["Trigger: Build Release Packages"]):::atlasWorkflow
-      job_87_setup["setup"]:::atlasJob
-      job_87_downstream["downstream"]:::atlasJob
-      job_87_build_frontend["build-frontend"]:::atlasJob
-      wf_87_Build_Release_Packages --> job_87_setup
-      job_87_setup --> job_87_downstream
-      job_87_setup --> job_87_build_frontend
-    end
-    pipeline_root --> wf_87_Build_Release_Packages
-    subgraph sg_wf_88_Post_release["Post-release (11 jobs)"]
-      direction TB
-      wf_88_Post_release(["Trigger: Post-release"]):::atlasWorkflow
+      wf_88_Build_Release_Packages(["Trigger: Build Release Packages"]):::atlasWorkflow
       job_88_setup["setup"]:::atlasJob
-      wf_88_Post_release --> job_88_setup
+      job_88_downstream["downstream"]:::atlasJob
+      job_88_build_frontend["build-frontend"]:::atlasJob
+      wf_88_Build_Release_Packages --> job_88_setup
+      job_88_setup --> job_88_downstream
+      job_88_setup --> job_88_build_frontend
     end
-    pipeline_root --> wf_88_Post_release
+    pipeline_root --> wf_88_Build_Release_Packages
+    subgraph sg_wf_89_Post_release["Post-release (11 jobs)"]
+      direction TB
+      wf_89_Post_release(["Trigger: Post-release"]):::atlasWorkflow
+      job_89_setup["setup"]:::atlasJob
+      wf_89_Post_release --> job_89_setup
+    end
+    pipeline_root --> wf_89_Post_release
   end
   subgraph sg_grp_3_Automation___Other["Automation & Other (8 workflows · 9 jobs)"]
     direction TB
@@ -957,9 +962,9 @@ graph TD;
     direction TB
     wf_23_Create_security_branch["Create security branch (1 jobs)"]:::atlasWorkflow
     pipeline_root --> wf_23_Create_security_branch
-    wf_101_Close_stale_issues_and_PRs["Close stale issues and PRs (1 jobs)"]:::atlasWorkflow
-    pipeline_root --> wf_101_Close_stale_issues_and_PRs
+    wf_102_Close_stale_issues_and_PRs["Close stale issues and PRs (1 jobs)"]:::atlasWorkflow
+    pipeline_root --> wf_102_Close_stale_issues_and_PRs
   end
-  wf_more["+97 more workflows"]:::atlasMore
+  wf_more["+98 more workflows"]:::atlasMore
   pipeline_root --> wf_more
 ```

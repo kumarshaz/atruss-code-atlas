@@ -1484,7 +1484,7 @@
     "overall_score": 47.75,
     "overall_grade": "F",
     "technical_debt_score": 52.25,
-    "remediation_hours": 62.84,
+    "remediation_hours": 64.84,
     "dimensions": {
       "code_quality": {
         "name": "Code Quality",
@@ -1498,7 +1498,7 @@
         "score": 0.0,
         "grade": "F",
         "weight": 0.2,
-        "details": "vulnerabilities=8, secrets=0, pipeline_security_findings=9"
+        "details": "vulnerabilities=10, secrets=0, pipeline_security_findings=9"
       },
       "maintainability": {
         "name": "Maintainability",
@@ -1961,7 +1961,8 @@
       "is_outdated": false,
       "latest_version": null,
       "vulnerability_ids": [
-        "GHSA-c2qf-rxjj-qqgw"
+        "GHSA-c2qf-rxjj-qqgw",
+        "GHSA-rfgr-cjwv-66j6"
       ]
     },
     {
@@ -2031,6 +2032,7 @@
         "GHSA-587h-7wmj-h5pm",
         "GHSA-698v-4r3x-3vcv",
         "GHSA-9jrq-w75r-8gcw",
+        "GHSA-p4f5-76q4-ffq7",
         "GHSA-r825-w8mm-5pxw",
         "GHSA-rq7h-c2jc-7f22"
       ]
@@ -2092,6 +2094,19 @@
       "line": 67
     },
     {
+      "id": "GHSA-rfgr-cjwv-66j6",
+      "package": "semver",
+      "purl": "pkg:npm/semver@7.3.5",
+      "installed_version": "7.3.5",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "package.json",
+      "line": 67
+    },
+    {
       "id": "GHSA-587h-7wmj-h5pm",
       "package": "vite",
       "purl": "pkg:npm/vite@8.1.0",
@@ -2119,6 +2134,19 @@
     },
     {
       "id": "GHSA-9jrq-w75r-8gcw",
+      "package": "vite",
+      "purl": "pkg:npm/vite@8.1.0",
+      "installed_version": "8.1.0",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "package.json",
+      "line": 72
+    },
+    {
+      "id": "GHSA-p4f5-76q4-ffq7",
       "package": "vite",
       "purl": "pkg:npm/vite@8.1.0",
       "installed_version": "8.1.0",
@@ -2235,49 +2263,49 @@
       "relationship": "DEPLOYS_TO"
     },
     {
-      "source": "c7514fbd-cff1-4245-b6c7-e99b869eee20",
+      "source": "bf06b10e-2112-4de2-9c14-ba63a54f39ef",
       "source_type": "code_module",
       "target": "codeql.yml#analyze",
       "target_type": "ci_job",
       "relationship": "BUILT_BY"
     },
     {
-      "source": "c7514fbd-cff1-4245-b6c7-e99b869eee20",
+      "source": "bf06b10e-2112-4de2-9c14-ba63a54f39ef",
       "source_type": "code_module",
       "target": "node.js.yml#build",
       "target_type": "ci_job",
       "relationship": "BUILT_BY"
     },
     {
-      "source": "c7514fbd-cff1-4245-b6c7-e99b869eee20",
+      "source": "bf06b10e-2112-4de2-9c14-ba63a54f39ef",
       "source_type": "code_module",
       "target": "release.yml#linux",
       "target_type": "ci_job",
       "relationship": "BUILT_BY"
     },
     {
-      "source": "c7514fbd-cff1-4245-b6c7-e99b869eee20",
+      "source": "bf06b10e-2112-4de2-9c14-ba63a54f39ef",
       "source_type": "code_module",
       "target": "release.yml#prepare",
       "target_type": "ci_job",
       "relationship": "BUILT_BY"
     },
     {
-      "source": "c7514fbd-cff1-4245-b6c7-e99b869eee20",
+      "source": "bf06b10e-2112-4de2-9c14-ba63a54f39ef",
       "source_type": "code_module",
       "target": "zizmor.yml#zizmor",
       "target_type": "ci_job",
       "relationship": "BUILT_BY"
     },
     {
-      "source": "c7514fbd-cff1-4245-b6c7-e99b869eee20",
+      "source": "bf06b10e-2112-4de2-9c14-ba63a54f39ef",
       "source_type": "code_module",
       "target": "release.yml#macos",
       "target_type": "ci_job",
       "relationship": "DEPLOYED_BY"
     },
     {
-      "source": "c7514fbd-cff1-4245-b6c7-e99b869eee20",
+      "source": "bf06b10e-2112-4de2-9c14-ba63a54f39ef",
       "source_type": "code_module",
       "target": "release.yml#windows",
       "target_type": "ci_job",

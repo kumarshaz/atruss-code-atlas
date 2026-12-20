@@ -2,7 +2,7 @@
   "$schema": "http://cyclonedx.org/schema/bom-1.6.schema.json",
   "bomFormat": "CycloneDX",
   "specVersion": "1.6",
-  "serialNumber": "urn:uuid:9096fca0-38cc-49ba-88e8-20b502036898",
+  "serialNumber": "urn:uuid:a8e93958-a909-436b-b600-e87842289291",
   "version": 1,
   "metadata": {
     "tools": {
@@ -16,9 +16,9 @@
     },
     "component": {
       "type": "application",
-      "bom-ref": "pkg:github/argoproj/argo-rollouts@6ed0041767fd22d9e3e12dd1848a5d4915c5dadc",
+      "bom-ref": "pkg:github/argoproj/argo-rollouts@0c1c2cd923e07bb3b64cd8f3c0d61d8a66198d32",
       "name": "argoproj/argo-rollouts",
-      "version": "6ed0041767fd22d9e3e12dd1848a5d4915c5dadc"
+      "version": "0c1c2cd923e07bb3b64cd8f3c0d61d8a66198d32"
     }
   },
   "components": [
@@ -785,28 +785,6 @@
         {
           "name": "atruss:is_direct",
           "value": "true"
-        },
-        {
-          "name": "atruss:manifest_files",
-          "value": "go.mod"
-        }
-      ]
-    },
-    {
-      "type": "library",
-      "bom-ref": "pkg:golang/github.com/aws/aws-sdk-go@1.55.8",
-      "name": "github.com/aws/aws-sdk-go",
-      "version": "1.55.8",
-      "purl": "pkg:golang/github.com/aws/aws-sdk-go@1.55.8",
-      "scope": "optional",
-      "properties": [
-        {
-          "name": "atruss:ecosystem",
-          "value": "golang"
-        },
-        {
-          "name": "atruss:is_direct",
-          "value": "false"
         },
         {
           "name": "atruss:manifest_files",
@@ -2026,28 +2004,6 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:golang/github.com/jmespath/go-jmespath@0.4.0",
-      "name": "github.com/jmespath/go-jmespath",
-      "version": "0.4.0",
-      "purl": "pkg:golang/github.com/jmespath/go-jmespath@0.4.0",
-      "scope": "optional",
-      "properties": [
-        {
-          "name": "atruss:ecosystem",
-          "value": "golang"
-        },
-        {
-          "name": "atruss:is_direct",
-          "value": "false"
-        },
-        {
-          "name": "atruss:manifest_files",
-          "value": "go.mod"
-        }
-      ]
-    },
-    {
-      "type": "library",
       "bom-ref": "pkg:golang/github.com/josharian/intern@1.0.0",
       "name": "github.com/josharian/intern",
       "version": "1.0.0",
@@ -2906,28 +2862,6 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:golang/github.com/prometheus/common/sigv4@0.1.0",
-      "name": "github.com/prometheus/common/sigv4",
-      "version": "0.1.0",
-      "purl": "pkg:golang/github.com/prometheus/common/sigv4@0.1.0",
-      "scope": "required",
-      "properties": [
-        {
-          "name": "atruss:ecosystem",
-          "value": "golang"
-        },
-        {
-          "name": "atruss:is_direct",
-          "value": "true"
-        },
-        {
-          "name": "atruss:manifest_files",
-          "value": "go.mod"
-        }
-      ]
-    },
-    {
-      "type": "library",
       "bom-ref": "pkg:golang/github.com/prometheus/common@0.73.1",
       "name": "github.com/prometheus/common",
       "version": "0.73.1",
@@ -2963,6 +2897,28 @@
         {
           "name": "atruss:is_direct",
           "value": "false"
+        },
+        {
+          "name": "atruss:manifest_files",
+          "value": "go.mod"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:golang/github.com/prometheus/sigv4@0.5.0",
+      "name": "github.com/prometheus/sigv4",
+      "version": "0.5.0",
+      "purl": "pkg:golang/github.com/prometheus/sigv4@0.5.0",
+      "scope": "required",
+      "properties": [
+        {
+          "name": "atruss:ecosystem",
+          "value": "golang"
+        },
+        {
+          "name": "atruss:is_direct",
+          "value": "true"
         },
         {
           "name": "atruss:manifest_files",
@@ -43364,7 +43320,7 @@
   ],
   "dependencies": [
     {
-      "ref": "pkg:github/argoproj/argo-rollouts@6ed0041767fd22d9e3e12dd1848a5d4915c5dadc",
+      "ref": "pkg:github/argoproj/argo-rollouts@0c1c2cd923e07bb3b64cd8f3c0d61d8a66198d32",
       "dependsOn": [
         "pkg:golang/github.com/argoproj/notifications-engine@0.5.1-0.20260503100631-0cff13b8a717",
         "pkg:golang/github.com/argoproj/pkg@0.13.6",
@@ -43391,8 +43347,8 @@
         "pkg:golang/github.com/newrelic/newrelic-client-go/v2@2.97.5",
         "pkg:golang/github.com/prometheus/client_golang@1.24.0",
         "pkg:golang/github.com/prometheus/client_model@0.6.3",
-        "pkg:golang/github.com/prometheus/common/sigv4@0.1.0",
         "pkg:golang/github.com/prometheus/common@0.73.1",
+        "pkg:golang/github.com/prometheus/sigv4@0.5.0",
         "pkg:golang/github.com/servicemeshinterface/smi-sdk-go@0.5.0",
         "pkg:golang/github.com/sirupsen/logrus@1.10.2",
         "pkg:golang/github.com/soheilhy/cmux@0.1.5",
@@ -43670,10 +43626,6 @@
       "dependsOn": []
     },
     {
-      "ref": "pkg:golang/github.com/aws/aws-sdk-go@1.55.8",
-      "dependsOn": []
-    },
-    {
       "ref": "pkg:golang/github.com/aws/smithy-go@1.28.11",
       "dependsOn": []
     },
@@ -43894,10 +43846,6 @@
       "dependsOn": []
     },
     {
-      "ref": "pkg:golang/github.com/jmespath/go-jmespath@0.4.0",
-      "dependsOn": []
-    },
-    {
       "ref": "pkg:golang/github.com/josharian/intern@1.0.0",
       "dependsOn": []
     },
@@ -44054,15 +44002,15 @@
       "dependsOn": []
     },
     {
-      "ref": "pkg:golang/github.com/prometheus/common/sigv4@0.1.0",
-      "dependsOn": []
-    },
-    {
       "ref": "pkg:golang/github.com/prometheus/common@0.73.1",
       "dependsOn": []
     },
     {
       "ref": "pkg:golang/github.com/prometheus/procfs@0.21.1",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:golang/github.com/prometheus/sigv4@0.5.0",
       "dependsOn": []
     },
     {
@@ -57880,6 +57828,105 @@
       ]
     },
     {
+      "id": "GHSA-rfgr-cjwv-66j6",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/GHSA-rfgr-cjwv-66j6"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:npm/semver@6.3.1",
+          "versions": [
+            {
+              "version": "6.3.1",
+              "status": "affected"
+            }
+          ]
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "REACHABLE_FROM_CI"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "ui/pnpm-lock.yaml"
+        }
+      ]
+    },
+    {
+      "id": "GHSA-rfgr-cjwv-66j6",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/GHSA-rfgr-cjwv-66j6"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:npm/semver@7.0.0",
+          "versions": [
+            {
+              "version": "7.0.0",
+              "status": "affected"
+            }
+          ]
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "REACHABLE_FROM_CI"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "ui/pnpm-lock.yaml"
+        }
+      ]
+    },
+    {
+      "id": "GHSA-rfgr-cjwv-66j6",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/GHSA-rfgr-cjwv-66j6"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:npm/semver@7.5.4",
+          "versions": [
+            {
+              "version": "7.5.4",
+              "status": "affected"
+            }
+          ]
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "REACHABLE_FROM_CI"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "ui/pnpm-lock.yaml"
+        }
+      ]
+    },
+    {
       "id": "GHSA-rgw5-rvv9-x895",
       "source": {
         "name": "OSV",
@@ -59394,72 +59441,6 @@
         {
           "name": "atruss:manifest_file",
           "value": "ui/pnpm-lock.yaml"
-        }
-      ]
-    },
-    {
-      "id": "GO-2022-0635",
-      "source": {
-        "name": "OSV",
-        "url": "https://osv.dev/vulnerability/GO-2022-0635"
-      },
-      "ratings": [
-        {
-          "severity": "medium"
-        }
-      ],
-      "affects": [
-        {
-          "ref": "pkg:golang/github.com/aws/aws-sdk-go@1.55.8",
-          "versions": [
-            {
-              "version": "1.55.8",
-              "status": "affected"
-            }
-          ]
-        }
-      ],
-      "properties": [
-        {
-          "name": "atruss:reachability",
-          "value": "UNREACHABLE_DORMANT"
-        },
-        {
-          "name": "atruss:manifest_file",
-          "value": "go.mod"
-        }
-      ]
-    },
-    {
-      "id": "GO-2022-0646",
-      "source": {
-        "name": "OSV",
-        "url": "https://osv.dev/vulnerability/GO-2022-0646"
-      },
-      "ratings": [
-        {
-          "severity": "medium"
-        }
-      ],
-      "affects": [
-        {
-          "ref": "pkg:golang/github.com/aws/aws-sdk-go@1.55.8",
-          "versions": [
-            {
-              "version": "1.55.8",
-              "status": "affected"
-            }
-          ]
-        }
-      ],
-      "properties": [
-        {
-          "name": "atruss:reachability",
-          "value": "UNREACHABLE_DORMANT"
-        },
-        {
-          "name": "atruss:manifest_file",
-          "value": "go.mod"
         }
       ]
     },

@@ -6,34 +6,34 @@ description: Arc42 and Pipeline report for open-runtimes/open-runtimes
 # Repository Architecture Analysis: open-runtimes/open-runtimes
 
 ## Metadata
-- **SHA**: `fe29778d8a2397820e82829a242cc0b251cbd30c`
+- **SHA**: `6a86600af8af42b541a1ae1f4146b7bcb39e9e8c`
 - **Primary Ecosystem**: JavaScript/TypeScript
 
 ## Quality Metrics
 - **ast_engine**: tree-sitter
-- **avg_cognitive_complexity**: 6.61
-- **avg_cyclomatic_complexity**: 6.84
+- **avg_cognitive_complexity**: 6.52
+- **avg_cyclomatic_complexity**: 6.77
 - **component_count**: 103
 - **dead_code_count**: 2
 - **dead_code_symbols**: 2 entry(ies)
-- **duplication_pct**: 66.08
+- **duplication_pct**: 65.94
 - **file_complexities**: 25 entry(ies)
 - **files_analyzed**: 266
 - **fitness_passed**: False
 - **fitness_violation_count**: 3
 - **framework**: Next.js
 - **import_edges**: 100 entry(ies)
-- **loc**: 17933
-- **max_cognitive_complexity**: 103
-- **max_cyclomatic_complexity**: 69
-- **sloc**: 14878
+- **loc**: 17836
+- **max_cognitive_complexity**: 100
+- **max_cyclomatic_complexity**: 67
+- **sloc**: 14775
 - **test_file_count**: 447
 
 # Architecture: open-runtimes/open-runtimes
 
 ## Context
 - **Repository**: `open-runtimes/open-runtimes`
-- **SHA**: `fe29778d8a2397820e82829a242cc0b251cbd30c`
+- **SHA**: `6a86600af8af42b541a1ae1f4146b7bcb39e9e8c`
 - **Ecosystem**: JavaScript/TypeScript
 - **Framework**: Next.js
 
@@ -151,28 +151,28 @@ Showing top 60 representative components out of 103 across 3 module group(s):
 
 ## 6-Dimension Repository Scorecard
 
-- **Overall Grade**: `F` (48.00/100)
-- **Technical Debt Score**: 52.00
-- **Estimated Remediation Effort**: 3503.22h
+- **Overall Grade**: `F` (48.05/100)
+- **Technical Debt Score**: 51.95
+- **Estimated Remediation Effort**: 3560.18h
 
 | Dimension | Grade | Score | Weight | Details |
 | :--- | :---: | :---: | :---: | :--- |
-| Code Quality | `F` | 30.64 | 0.20 | avg_cc=6.84, max_cc=69, duplication=66.08%, dead_code=2 |
-| Dependency Health | `A` | 95.95 | 0.15 | dependencies=7303, outdated=0, vulnerable=592, has_lockfile=True |
-| Maintainability | `F` | 47.17 | 0.15 | avg_cognitive=6.61, max_cognitive=103, fitness_violations=3, oversized_files=1 |
+| Code Quality | `F` | 30.92 | 0.20 | avg_cc=6.77, max_cc=67, duplication=65.94%, dead_code=2 |
+| Dependency Health | `A` | 95.66 | 0.15 | dependencies=7312, outdated=0, vulnerable=634, has_lockfile=True |
+| Maintainability | `F` | 47.44 | 0.15 | avg_cognitive=6.52, max_cognitive=100, fitness_violations=3, oversized_files=1 |
 | Pipeline Health | `D` | 66.00 | 0.15 | workflows=3, operational_antipatterns=10, parallel_branches=True |
-| Security | `F` | 0.00 | 0.20 | vulnerabilities=3455, secrets=0, pipeline_security_findings=7 |
+| Security | `F` | 0.00 | 0.20 | vulnerabilities=3512, secrets=0, pipeline_security_findings=7 |
 | Test Coverage | `C` | 70.00 | 0.15 | coverage=unavailable, ci_test_job=True, test_files_detected=True |
 
 ## Architecture Fitness & Workspace Boundaries
 
-- **[MEDIUM] `ATRUSS-ARCH-005` (COMPLEXITY_THRESHOLD)**: Repository duplication_pct (66.08) exceeds policy threshold (15.0).
-- **[MEDIUM] `ATRUSS-ARCH-005` (COMPLEXITY_THRESHOLD)**: Repository max_cognitive_complexity (103.0) exceeds policy threshold (25.0).
-- **[MEDIUM] `ATRUSS-ARCH-005` (COMPLEXITY_THRESHOLD)**: Repository max_cyclomatic_complexity (69.0) exceeds policy threshold (20.0).
+- **[MEDIUM] `ATRUSS-ARCH-005` (COMPLEXITY_THRESHOLD)**: Repository duplication_pct (65.94) exceeds policy threshold (15.0).
+- **[MEDIUM] `ATRUSS-ARCH-005` (COMPLEXITY_THRESHOLD)**: Repository max_cognitive_complexity (100.0) exceeds policy threshold (25.0).
+- **[MEDIUM] `ATRUSS-ARCH-005` (COMPLEXITY_THRESHOLD)**: Repository max_cyclomatic_complexity (67.0) exceeds policy threshold (20.0).
 
 ## Supply Chain Dependencies, Vulnerabilities & Secrets
 
-- **Dependencies Parsed**: 7303 | **Vulnerabilities**: 3455 | **Secrets**: 0
+- **Dependencies Parsed**: 7312 | **Vulnerabilities**: 3512 | **Secrets**: 0
 
 ### Known Vulnerabilities (OSV)
 - **[MEDIUM] `GHSA-22cc-p3c6-wpvm`** `h3` `1.15.4` (fixed: `none`, UNREACHABLE_DORMANT)
@@ -222,6 +222,7 @@ Showing top 60 representative components out of 103 across 3 module group(s):
 - `com.fasterxml.jackson.core:jackson-databind` `2.18.11` (Maven, `runtimes/kotlin/versions/1.9/build.gradle`)
 - `com.fasterxml.jackson.core:jackson-databind` `2.18.11` (Maven, `runtimes/kotlin/versions/2.0/build.gradle`)
 - `com.fasterxml.jackson.core:jackson-databind` `2.18.11` (Maven, `runtimes/kotlin/versions/2.3/build.gradle`)
+- `com.fasterxml.jackson.core:jackson-databind` `2.18.11` (Maven, `runtimes/kotlin/versions/2.5/build.gradle`)
 - `com.fasterxml.jackson.core:jackson-databind` `2.18.11` (Maven, `runtimes/kotlin/versions/latest/build.gradle`)
 - `com.google.code.gson:gson` `2.9.0` (Maven, `runtimes/java/versions/11.0/build.gradle`)
 - `com.google.code.gson:gson` `2.9.0` (Maven, `runtimes/java/versions/17.0/build.gradle`)
@@ -229,6 +230,7 @@ Showing top 60 representative components out of 103 across 3 module group(s):
 - `com.google.code.gson:gson` `2.9.0` (Maven, `runtimes/java/versions/21.0/build.gradle`)
 - `com.google.code.gson:gson` `2.9.0` (Maven, `runtimes/java/versions/22/build.gradle`)
 - `com.google.code.gson:gson` `2.9.0` (Maven, `runtimes/java/versions/25/build.gradle`)
+- `com.google.code.gson:gson` `2.9.0` (Maven, `runtimes/java/versions/27/build.gradle`)
 - `com.google.code.gson:gson` `2.9.0` (Maven, `runtimes/java/versions/8.0/build.gradle`)
 - `com.google.code.gson:gson` `2.9.0` (Maven, `runtimes/java/versions/latest/build.gradle`)
 - `com.google.code.gson:gson` `2.9.0` (Maven, `runtimes/kotlin/versions/1.6/build.gradle`)
@@ -236,6 +238,7 @@ Showing top 60 representative components out of 103 across 3 module group(s):
 - `com.google.code.gson:gson` `2.9.0` (Maven, `runtimes/kotlin/versions/1.9/build.gradle`)
 - `com.google.code.gson:gson` `2.9.0` (Maven, `runtimes/kotlin/versions/2.0/build.gradle`)
 - `com.google.code.gson:gson` `2.9.0` (Maven, `runtimes/kotlin/versions/2.3/build.gradle`)
+- `com.google.code.gson:gson` `2.9.0` (Maven, `runtimes/kotlin/versions/2.5/build.gradle`)
 - `com.google.code.gson:gson` `2.9.0` (Maven, `runtimes/kotlin/versions/latest/build.gradle`)
 - `io.javalin:javalin` `4.6.8` (Maven, `runtimes/java/versions/8.0/build.gradle`)
 - `io.javalin:javalin` `4.6.8` (Maven, `runtimes/java/versions/latest/build.gradle`)
@@ -244,10 +247,7 @@ Showing top 60 representative components out of 103 across 3 module group(s):
 - `io.javalin:javalin` `4.6.8` (Maven, `runtimes/kotlin/versions/1.9/build.gradle`)
 - `io.javalin:javalin` `4.6.8` (Maven, `runtimes/kotlin/versions/2.0/build.gradle`)
 - `io.javalin:javalin` `4.6.8` (Maven, `runtimes/kotlin/versions/2.3/build.gradle`)
-- `io.javalin:javalin` `4.6.8` (Maven, `runtimes/kotlin/versions/latest/build.gradle`)
-- `io.javalin:javalin` `6.1.3` (Maven, `runtimes/java/versions/11.0/build.gradle`)
-- `io.javalin:javalin` `6.1.3` (Maven, `runtimes/java/versions/17.0/build.gradle`)
-- ... (+7273 more dependencies)
+- ... (+7282 more dependencies)
 
 ## Section 7: Code-to-Cloud Deployment Traceability
 
@@ -260,7 +260,7 @@ flowchart LR
     classDef atlasTarget fill:#005227,stroke:#8bd99b,stroke-width:1.5px,color:#a7f6b6
     subgraph code_modules["Code Modules"]
         mod__github_workflows_version_audit[".github/workflows/version-audit"]:::atlasCategory
-        mod_b516edfd_557a_472a_98b4_2dc3c4227b3f["b516edfd-557a-472a-98b4-2dc3c4227b3f"]:::atlasCategory
+        mod_5cd7ac8e_e21a_4c2b_b0eb_99d65e87e91d["5cd7ac8e-e21a-4c2b-b0eb-99d65e87e91d"]:::atlasCategory
         mod_runtimes_bun["runtimes/bun"]:::atlasCategory
         mod_runtimes_bun_versions_latest["runtimes/bun/versions/latest"]:::atlasCategory
         mod_runtimes_cpp["runtimes/cpp"]:::atlasCategory
@@ -330,7 +330,7 @@ flowchart LR
         job_version_audit_yml_analyze_runtimes["version-audit.yml#analyze-runtimes"]:::atlasJob
     end
     mod__github_workflows_version_audit -->|BUILT_BY| job_version_audit_yml_analyze_runtimes
-    mod_b516edfd_557a_472a_98b4_2dc3c4227b3f -->|BUILT_BY| job_test_yaml_open_runtimes
+    mod_5cd7ac8e_e21a_4c2b_b0eb_99d65e87e91d -->|BUILT_BY| job_test_yaml_open_runtimes
     mod_runtimes_bun -->|PACKAGED_BY| art_runtimes_bun_Dockerfile
     mod_runtimes_bun -->|PACKAGED_BY| art_runtimes_cpp_Dockerfile
     mod_runtimes_bun -->|PACKAGED_BY| art_runtimes_dart_Dockerfile
@@ -366,8 +366,6 @@ flowchart LR
     mod_runtimes_go_versions_latest_src -->|PACKAGED_BY| art_runtimes_deno_Dockerfile
     mod_runtimes_go_versions_latest_src -->|PACKAGED_BY| art_runtimes_dotnet_Dockerfile
     mod_runtimes_go_versions_latest_src -->|PACKAGED_BY| art_runtimes_go_Dockerfile
-    mod_runtimes_go_versions_latest_src -->|PACKAGED_BY| art_runtimes_java_Dockerfile
-    mod_runtimes_go_versions_latest_src -->|PACKAGED_BY| art_runtimes_kotlin_Dockerfile
     mod_runtimes_go_versions_latest_src -->|PACKAGED_BY| art_runtimes_node_Dockerfile
     mod_runtimes_go_versions_latest_src -->|PACKAGED_BY| art_runtimes_php_Dockerfile
     mod_runtimes_go_versions_latest_src -->|PACKAGED_BY| art_runtimes_rust_Dockerfile
@@ -375,7 +373,6 @@ flowchart LR
     mod_runtimes_java -->|BUILT_BY| job_test_yaml_shell_script_check
     mod_runtimes_java -->|PACKAGED_BY| art_runtimes_deno_Dockerfile
     mod_runtimes_java -->|PACKAGED_BY| art_runtimes_java_Dockerfile
-    mod_runtimes_java -->|PACKAGED_BY| art_runtimes_kotlin_Dockerfile
     mod_runtimes_java_versions_22 -->|PACKAGED_BY| art_runtimes_java_Dockerfile
     mod_runtimes_java_versions_22 -->|PACKAGED_BY| art_runtimes_kotlin_Dockerfile
     mod_runtimes_java_versions_25 -->|PACKAGED_BY| art_runtimes_java_Dockerfile
@@ -409,8 +406,6 @@ flowchart LR
     mod_runtimes_rust_versions_latest_src_function -->|PACKAGED_BY| art_runtimes_deno_Dockerfile
     mod_runtimes_rust_versions_latest_src_function -->|PACKAGED_BY| art_runtimes_dotnet_Dockerfile
     mod_runtimes_rust_versions_latest_src_function -->|PACKAGED_BY| art_runtimes_go_Dockerfile
-    mod_runtimes_rust_versions_latest_src_function -->|PACKAGED_BY| art_runtimes_java_Dockerfile
-    mod_runtimes_rust_versions_latest_src_function -->|PACKAGED_BY| art_runtimes_kotlin_Dockerfile
     mod_runtimes_rust_versions_latest_src_function -->|PACKAGED_BY| art_runtimes_rust_Dockerfile
     mod_runtimes_rust_versions_latest_src_function -->|PACKAGED_BY| art_runtimes_swift_Dockerfile
     mod_runtimes_static -->|PACKAGED_BY| art_runtimes_deno_Dockerfile
@@ -444,7 +439,7 @@ flowchart LR
 ```
 
 - `.github/workflows/version-audit` (code_module) --[BUILT_BY]--> `version-audit.yml#analyze-runtimes` (ci_job)
-- `b516edfd-557a-472a-98b4-2dc3c4227b3f` (code_module) --[BUILT_BY]--> `test.yaml#open-runtimes` (ci_job)
+- `5cd7ac8e-e21a-4c2b-b0eb-99d65e87e91d` (code_module) --[BUILT_BY]--> `test.yaml#open-runtimes` (ci_job)
 - `runtimes/bun` (code_module) --[PACKAGED_BY]--> `runtimes/bun/Dockerfile` (container)
 - `runtimes/bun` (code_module) --[PACKAGED_BY]--> `runtimes/cpp/Dockerfile` (container)
 - `runtimes/bun` (code_module) --[PACKAGED_BY]--> `runtimes/dart/Dockerfile` (container)
@@ -480,9 +475,9 @@ flowchart LR
 - `runtimes/go/versions/latest/src` (code_module) --[PACKAGED_BY]--> `runtimes/deno/Dockerfile` (container)
 - `runtimes/go/versions/latest/src` (code_module) --[PACKAGED_BY]--> `runtimes/dotnet/Dockerfile` (container)
 - `runtimes/go/versions/latest/src` (code_module) --[PACKAGED_BY]--> `runtimes/go/Dockerfile` (container)
-- `runtimes/go/versions/latest/src` (code_module) --[PACKAGED_BY]--> `runtimes/java/Dockerfile` (container)
-- `runtimes/go/versions/latest/src` (code_module) --[PACKAGED_BY]--> `runtimes/kotlin/Dockerfile` (container)
 - `runtimes/go/versions/latest/src` (code_module) --[PACKAGED_BY]--> `runtimes/node/Dockerfile` (container)
+- `runtimes/go/versions/latest/src` (code_module) --[PACKAGED_BY]--> `runtimes/php/Dockerfile` (container)
+- `runtimes/go/versions/latest/src` (code_module) --[PACKAGED_BY]--> `runtimes/rust/Dockerfile` (container)
 
 
 ## CI/CD Pipeline Topology

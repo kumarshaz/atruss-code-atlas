@@ -1,11 +1,11 @@
 {
   "repository": "grafana/loki",
-  "sha": "5e75c5df94590a76c33a282cc2930fd051741c51",
+  "sha": "a501bb0029462be29f8cb2499d9a605d6d905c27",
   "ecosystem": "Go",
   "metrics": {
-    "files_analyzed": 2725,
-    "loc": 856499,
-    "sloc": 699367,
+    "files_analyzed": 2751,
+    "loc": 870249,
+    "sloc": 709887,
     "component_count": 270,
     "avg_cyclomatic_complexity": 0.0,
     "max_cyclomatic_complexity": 0,
@@ -17,7 +17,7 @@
     "dead_code_symbols": [],
     "file_complexities": [],
     "import_edges": [],
-    "test_file_count": 1167,
+    "test_file_count": 1183,
     "framework": "Go Service",
     "fitness_passed": true,
     "fitness_violation_count": 0
@@ -325,7 +325,7 @@
             {
               "name": "Retrieve Anthropic API Key from Vault",
               "id": "get-secrets",
-              "uses": "grafana/shared-workflows/actions/get-vault-secrets@28361cdb22223e5f1e34358c86c20908e7248760",
+              "uses": "grafana/shared-workflows/actions/get-vault-secrets@9db747257befb42b5a69e806d2eb3f722110e0e0",
               "with": {
                 "repo_secrets": "ANTHROPIC_API_KEY=anthropic:api-key\n"
               }
@@ -335,7 +335,7 @@
               "id": "claude-review",
               "uses": "anthropics/claude-code-action@b316733c35db57a22f891345e735bf74e2ed4ac8",
               "with": {
-                "anthropic_api_key": "${{ env.ANTHROPIC_API_KEY }}",
+                "anthropic_api_key": "${{ fromJSON(steps.get-secrets.outputs.secrets).ANTHROPIC_API_KEY }}",
                 "direct_prompt": "Please review this pull request and provide feedback on:\n- Code quality and best practices\n- Potential bugs or issues\n- Performance considerations\n- Security concerns\n- Test coverage\n\nBe constructive and helpful in your feedback.\n"
               }
             }
@@ -424,7 +424,7 @@
             {
               "name": "Retrieve Anthropic API Key from Vault",
               "id": "get-secrets",
-              "uses": "grafana/shared-workflows/actions/get-vault-secrets@28361cdb22223e5f1e34358c86c20908e7248760",
+              "uses": "grafana/shared-workflows/actions/get-vault-secrets@9db747257befb42b5a69e806d2eb3f722110e0e0",
               "with": {
                 "repo_secrets": "ANTHROPIC_API_KEY=anthropic:api-key\n"
               }
@@ -434,7 +434,7 @@
               "id": "claude",
               "uses": "anthropics/claude-code-action@b316733c35db57a22f891345e735bf74e2ed4ac8",
               "with": {
-                "anthropic_api_key": "${{ env.ANTHROPIC_API_KEY }}",
+                "anthropic_api_key": "${{ fromJSON(steps.get-secrets.outputs.secrets).ANTHROPIC_API_KEY }}",
                 "additional_permissions": "actions: read\n",
                 "allowed_tools": "Bash(awk:*),Bash(chmod:*),Bash(curl:*),Bash(docker:*),Bash(docker-compose:*),Bash(env:*),Bash(find:*),Bash(git:*),Bash(go build:*),Bash(go get:*),Bash(go run:*),Bash(go test:*),Bash(go vet:*),Bash(gofmt:*),Bash(grep:*),Bash(head:*),Bash(ls:*),Bash(make:*),Bash(mkdir:*),Bash(nix:*),Bash(npm install:*),Bash(npm run:*),Bash(npm test:*),Bash(npx:*),Bash(rg:*),Bash(sed:*),Bash(tail:*),Bash(yarn:*),WebFetch(domain:github.com),WebFetch(domain:google.com),WebFetch(domain:localhost),WebFetch(domain:raw.githubusercontent.com)"
               }
@@ -761,7 +761,7 @@
               "name": "Set up Helm",
               "uses": "azure/setup-helm@2f5e7bc67f1f9972ab16657bb795f36d8f04de0e",
               "with": {
-                "version": "v4.3.2"
+                "version": "v4.3.3"
               }
             },
             {
@@ -866,12 +866,12 @@
               "name": "Set up Helm",
               "uses": "azure/setup-helm@2f5e7bc67f1f9972ab16657bb795f36d8f04de0e",
               "with": {
-                "version": "v4.3.2"
+                "version": "v4.3.3"
               }
             },
             {
               "name": "Install Flux CLI",
-              "uses": "fluxcd/flux2/action@23dcfe98fe672acdf44ecd9c60cbac41b57f5de8"
+              "uses": "fluxcd/flux2/action@efb8df68d7ecc2ad693d86f8472d27f6b65236ac"
             },
             {
               "name": "Install Kind CLI",
@@ -6489,7 +6489,7 @@
               }
             },
             {
-              "uses": "cachix/install-nix-action@382a9ed9481c7c1f94f68b72ef105b3417c73877",
+              "uses": "cachix/install-nix-action@f0447bf06aa65bf41cbcb8dc59be1676534b620c",
               "with": {
                 "nix_path": "nixpkgs=channel:nixos-unstable"
               }
@@ -6512,7 +6512,7 @@
               }
             },
             {
-              "uses": "cachix/install-nix-action@382a9ed9481c7c1f94f68b72ef105b3417c73877",
+              "uses": "cachix/install-nix-action@f0447bf06aa65bf41cbcb8dc59be1676534b620c",
               "with": {
                 "nix_path": "nixpkgs=channel:nixos-unstable"
               }
@@ -11325,9 +11325,9 @@
     },
     {
       "name": "github.com/aliyun/credentials-go",
-      "version": "1.4.14",
+      "version": "1.4.15",
       "ecosystem": "golang",
-      "purl": "pkg:golang/github.com/aliyun/credentials-go@1.4.14",
+      "purl": "pkg:golang/github.com/aliyun/credentials-go@1.4.15",
       "manifest_file": "go.mod",
       "line": 25,
       "is_direct": true,
@@ -11351,9 +11351,9 @@
     },
     {
       "name": "github.com/aws/aws-sdk-go-v2",
-      "version": "1.49.0",
+      "version": "1.50.0",
       "ecosystem": "golang",
-      "purl": "pkg:golang/github.com/aws/aws-sdk-go-v2@1.49.0",
+      "purl": "pkg:golang/github.com/aws/aws-sdk-go-v2@1.50.0",
       "manifest_file": "go.mod",
       "line": 27,
       "is_direct": true,
@@ -11364,9 +11364,9 @@
     },
     {
       "name": "github.com/aws/aws-sdk-go-v2/config",
-      "version": "1.33.27",
+      "version": "1.34.0",
       "ecosystem": "golang",
-      "purl": "pkg:golang/github.com/aws/aws-sdk-go-v2/config@1.33.27",
+      "purl": "pkg:golang/github.com/aws/aws-sdk-go-v2/config@1.34.0",
       "manifest_file": "go.mod",
       "line": 28,
       "is_direct": true,
@@ -11377,9 +11377,9 @@
     },
     {
       "name": "github.com/aws/aws-sdk-go-v2/credentials",
-      "version": "1.21.8",
+      "version": "1.22.0",
       "ecosystem": "golang",
-      "purl": "pkg:golang/github.com/aws/aws-sdk-go-v2/credentials@1.21.8",
+      "purl": "pkg:golang/github.com/aws/aws-sdk-go-v2/credentials@1.22.0",
       "manifest_file": "go.mod",
       "line": 29,
       "is_direct": true,
@@ -11390,9 +11390,9 @@
     },
     {
       "name": "github.com/aws/aws-sdk-go-v2/service/s3",
-      "version": "1.117.1",
+      "version": "1.119.0",
       "ecosystem": "golang",
-      "purl": "pkg:golang/github.com/aws/aws-sdk-go-v2/service/s3@1.117.1",
+      "purl": "pkg:golang/github.com/aws/aws-sdk-go-v2/service/s3@1.119.0",
       "manifest_file": "go.mod",
       "line": 30,
       "is_direct": true,
@@ -11403,9 +11403,9 @@
     },
     {
       "name": "github.com/aws/smithy-go",
-      "version": "1.29.0",
+      "version": "1.31.0",
       "ecosystem": "golang",
-      "purl": "pkg:golang/github.com/aws/smithy-go@1.29.0",
+      "purl": "pkg:golang/github.com/aws/smithy-go@1.31.0",
       "manifest_file": "go.mod",
       "line": 31,
       "is_direct": true,
@@ -11455,9 +11455,9 @@
     },
     {
       "name": "github.com/buger/jsonparser",
-      "version": "1.6.1",
+      "version": "1.7.0",
       "ecosystem": "golang",
-      "purl": "pkg:golang/github.com/buger/jsonparser@1.6.1",
+      "purl": "pkg:golang/github.com/buger/jsonparser@1.7.0",
       "manifest_file": "go.mod",
       "line": 35,
       "is_direct": true,
@@ -11936,9 +11936,9 @@
     },
     {
       "name": "github.com/klauspost/compress",
-      "version": "1.20.5",
+      "version": "1.21.0",
       "ecosystem": "golang",
-      "purl": "pkg:golang/github.com/klauspost/compress@1.20.5",
+      "purl": "pkg:golang/github.com/klauspost/compress@1.21.0",
       "manifest_file": "go.mod",
       "line": 72,
       "is_direct": true,
@@ -11949,9 +11949,9 @@
     },
     {
       "name": "github.com/klauspost/pgzip",
-      "version": "1.3.0",
+      "version": "1.3.1",
       "ecosystem": "golang",
-      "purl": "pkg:golang/github.com/klauspost/pgzip@1.3.0",
+      "purl": "pkg:golang/github.com/klauspost/pgzip@1.3.1",
       "manifest_file": "go.mod",
       "line": 73,
       "is_direct": true,
@@ -12105,9 +12105,9 @@
     },
     {
       "name": "github.com/parquet-go/parquet-go",
-      "version": "0.33.0",
+      "version": "0.33.1",
       "ecosystem": "golang",
-      "purl": "pkg:golang/github.com/parquet-go/parquet-go@0.33.0",
+      "purl": "pkg:golang/github.com/parquet-go/parquet-go@0.33.1",
       "manifest_file": "go.mod",
       "line": 85,
       "is_direct": true,
@@ -12352,9 +12352,9 @@
     },
     {
       "name": "github.com/thanos-io/objstore",
-      "version": "0.0.0-20261030234810-710b1835d118",
+      "version": "0.0.0-20261217161244-1bfee7d095b3",
       "ecosystem": "golang",
-      "purl": "pkg:golang/github.com/thanos-io/objstore@0.0.0-20261030234810-710b1835d118",
+      "purl": "pkg:golang/github.com/thanos-io/objstore@0.0.0-20261217161244-1bfee7d095b3",
       "manifest_file": "go.mod",
       "line": 105,
       "is_direct": true,
@@ -12469,9 +12469,9 @@
     },
     {
       "name": "github.com/zeebo/xxh3",
-      "version": "1.2.0",
+      "version": "1.2.1",
       "ecosystem": "golang",
-      "purl": "pkg:golang/github.com/zeebo/xxh3@1.2.0",
+      "purl": "pkg:golang/github.com/zeebo/xxh3@1.2.1",
       "manifest_file": "go.mod",
       "line": 114,
       "is_direct": true,
@@ -12495,9 +12495,9 @@
     },
     {
       "name": "go.opentelemetry.io/collector/pdata",
-      "version": "1.72.0",
+      "version": "1.73.0",
       "ecosystem": "golang",
-      "purl": "pkg:golang/go.opentelemetry.io/collector/pdata@1.72.0",
+      "purl": "pkg:golang/go.opentelemetry.io/collector/pdata@1.73.0",
       "manifest_file": "go.mod",
       "line": 116,
       "is_direct": true,
@@ -12651,9 +12651,9 @@
     },
     {
       "name": "golang.org/x/net",
-      "version": "0.64.0",
+      "version": "0.65.0",
       "ecosystem": "golang",
-      "purl": "pkg:golang/golang.org/x/net@0.64.0",
+      "purl": "pkg:golang/golang.org/x/net@0.65.0",
       "manifest_file": "go.mod",
       "line": 128,
       "is_direct": true,
@@ -12677,9 +12677,9 @@
     },
     {
       "name": "golang.org/x/text",
-      "version": "0.44.0",
+      "version": "0.45.0",
       "ecosystem": "golang",
-      "purl": "pkg:golang/golang.org/x/text@0.44.0",
+      "purl": "pkg:golang/golang.org/x/text@0.45.0",
       "manifest_file": "go.mod",
       "line": 130,
       "is_direct": true,
@@ -12703,9 +12703,9 @@
     },
     {
       "name": "google.golang.org/api",
-      "version": "0.317.0",
+      "version": "0.318.0",
       "ecosystem": "golang",
-      "purl": "pkg:golang/google.golang.org/api@0.317.0",
+      "purl": "pkg:golang/google.golang.org/api@0.318.0",
       "manifest_file": "go.mod",
       "line": 132,
       "is_direct": true,
@@ -12716,9 +12716,9 @@
     },
     {
       "name": "google.golang.org/genproto/googleapis/rpc",
-      "version": "0.0.0-20261118221215-c8830f628b3f",
+      "version": "0.0.0-20261202194610-22e8acf14972",
       "ecosystem": "golang",
-      "purl": "pkg:golang/google.golang.org/genproto/googleapis/rpc@0.0.0-20261118221215-c8830f628b3f",
+      "purl": "pkg:golang/google.golang.org/genproto/googleapis/rpc@0.0.0-20261202194610-22e8acf14972",
       "manifest_file": "go.mod",
       "line": 133,
       "is_direct": true,
@@ -12729,9 +12729,9 @@
     },
     {
       "name": "google.golang.org/grpc",
-      "version": "1.85.0",
+      "version": "1.86.0",
       "ecosystem": "golang",
-      "purl": "pkg:golang/google.golang.org/grpc@1.85.0",
+      "purl": "pkg:golang/google.golang.org/grpc@1.86.0",
       "manifest_file": "go.mod",
       "line": 134,
       "is_direct": true,
@@ -12768,9 +12768,9 @@
     },
     {
       "name": "k8s.io/apimachinery",
-      "version": "0.37.3",
+      "version": "0.37.4",
       "ecosystem": "golang",
-      "purl": "pkg:golang/k8s.io/apimachinery@0.37.3",
+      "purl": "pkg:golang/k8s.io/apimachinery@0.37.4",
       "manifest_file": "go.mod",
       "line": 137,
       "is_direct": true,
@@ -12833,9 +12833,9 @@
     },
     {
       "name": "cloud.google.com/go/auth",
-      "version": "0.24.4",
+      "version": "0.24.5",
       "ecosystem": "golang",
-      "purl": "pkg:golang/cloud.google.com/go/auth@0.24.4",
+      "purl": "pkg:golang/cloud.google.com/go/auth@0.24.5",
       "manifest_file": "go.mod",
       "line": 145,
       "is_direct": false,
@@ -13054,9 +13054,9 @@
     },
     {
       "name": "github.com/aws/aws-sdk-go-v2/aws/protocol/eventstream",
-      "version": "1.7.29",
+      "version": "1.7.31",
       "ecosystem": "golang",
-      "purl": "pkg:golang/github.com/aws/aws-sdk-go-v2/aws/protocol/eventstream@1.7.29",
+      "purl": "pkg:golang/github.com/aws/aws-sdk-go-v2/aws/protocol/eventstream@1.7.31",
       "manifest_file": "go.mod",
       "line": 162,
       "is_direct": false,
@@ -13067,9 +13067,9 @@
     },
     {
       "name": "github.com/aws/aws-sdk-go-v2/feature/ec2/imds",
-      "version": "1.20.12",
+      "version": "1.20.14",
       "ecosystem": "golang",
-      "purl": "pkg:golang/github.com/aws/aws-sdk-go-v2/feature/ec2/imds@1.20.12",
+      "purl": "pkg:golang/github.com/aws/aws-sdk-go-v2/feature/ec2/imds@1.20.14",
       "manifest_file": "go.mod",
       "line": 163,
       "is_direct": false,
@@ -13080,9 +13080,9 @@
     },
     {
       "name": "github.com/aws/aws-sdk-go-v2/internal/configsources",
-      "version": "1.5.15",
+      "version": "1.5.17",
       "ecosystem": "golang",
-      "purl": "pkg:golang/github.com/aws/aws-sdk-go-v2/internal/configsources@1.5.15",
+      "purl": "pkg:golang/github.com/aws/aws-sdk-go-v2/internal/configsources@1.5.17",
       "manifest_file": "go.mod",
       "line": 164,
       "is_direct": false,
@@ -13093,9 +13093,9 @@
     },
     {
       "name": "github.com/aws/aws-sdk-go-v2/internal/endpoints/v2",
-      "version": "2.8.15",
+      "version": "2.8.17",
       "ecosystem": "golang",
-      "purl": "pkg:golang/github.com/aws/aws-sdk-go-v2/internal/endpoints/v2@2.8.15",
+      "purl": "pkg:golang/github.com/aws/aws-sdk-go-v2/internal/endpoints/v2@2.8.17",
       "manifest_file": "go.mod",
       "line": 165,
       "is_direct": false,
@@ -13106,9 +13106,9 @@
     },
     {
       "name": "github.com/aws/aws-sdk-go-v2/internal/v4a",
-      "version": "1.5.15",
+      "version": "1.5.17",
       "ecosystem": "golang",
-      "purl": "pkg:golang/github.com/aws/aws-sdk-go-v2/internal/v4a@1.5.15",
+      "purl": "pkg:golang/github.com/aws/aws-sdk-go-v2/internal/v4a@1.5.17",
       "manifest_file": "go.mod",
       "line": 166,
       "is_direct": false,
@@ -13119,9 +13119,9 @@
     },
     {
       "name": "github.com/aws/aws-sdk-go-v2/service/internal/accept-encoding",
-      "version": "1.13.27",
+      "version": "1.13.29",
       "ecosystem": "golang",
-      "purl": "pkg:golang/github.com/aws/aws-sdk-go-v2/service/internal/accept-encoding@1.13.27",
+      "purl": "pkg:golang/github.com/aws/aws-sdk-go-v2/service/internal/accept-encoding@1.13.29",
       "manifest_file": "go.mod",
       "line": 167,
       "is_direct": false,
@@ -13132,9 +13132,9 @@
     },
     {
       "name": "github.com/aws/aws-sdk-go-v2/service/internal/checksum",
-      "version": "1.11.16",
+      "version": "1.11.18",
       "ecosystem": "golang",
-      "purl": "pkg:golang/github.com/aws/aws-sdk-go-v2/service/internal/checksum@1.11.16",
+      "purl": "pkg:golang/github.com/aws/aws-sdk-go-v2/service/internal/checksum@1.11.18",
       "manifest_file": "go.mod",
       "line": 168,
       "is_direct": false,
@@ -13145,9 +13145,9 @@
     },
     {
       "name": "github.com/aws/aws-sdk-go-v2/service/internal/presigned-url",
-      "version": "1.14.15",
+      "version": "1.14.17",
       "ecosystem": "golang",
-      "purl": "pkg:golang/github.com/aws/aws-sdk-go-v2/service/internal/presigned-url@1.14.15",
+      "purl": "pkg:golang/github.com/aws/aws-sdk-go-v2/service/internal/presigned-url@1.14.17",
       "manifest_file": "go.mod",
       "line": 169,
       "is_direct": false,
@@ -13158,9 +13158,9 @@
     },
     {
       "name": "github.com/aws/aws-sdk-go-v2/service/internal/s3shared",
-      "version": "1.20.15",
+      "version": "1.20.17",
       "ecosystem": "golang",
-      "purl": "pkg:golang/github.com/aws/aws-sdk-go-v2/service/internal/s3shared@1.20.15",
+      "purl": "pkg:golang/github.com/aws/aws-sdk-go-v2/service/internal/s3shared@1.20.17",
       "manifest_file": "go.mod",
       "line": 170,
       "is_direct": false,
@@ -13171,9 +13171,9 @@
     },
     {
       "name": "github.com/aws/aws-sdk-go-v2/service/signin",
-      "version": "1.14.3",
+      "version": "1.16.0",
       "ecosystem": "golang",
-      "purl": "pkg:golang/github.com/aws/aws-sdk-go-v2/service/signin@1.14.3",
+      "purl": "pkg:golang/github.com/aws/aws-sdk-go-v2/service/signin@1.16.0",
       "manifest_file": "go.mod",
       "line": 171,
       "is_direct": false,
@@ -13184,9 +13184,9 @@
     },
     {
       "name": "github.com/aws/aws-sdk-go-v2/service/sso",
-      "version": "1.39.8",
+      "version": "1.41.0",
       "ecosystem": "golang",
-      "purl": "pkg:golang/github.com/aws/aws-sdk-go-v2/service/sso@1.39.8",
+      "purl": "pkg:golang/github.com/aws/aws-sdk-go-v2/service/sso@1.41.0",
       "manifest_file": "go.mod",
       "line": 172,
       "is_direct": false,
@@ -13197,9 +13197,9 @@
     },
     {
       "name": "github.com/aws/aws-sdk-go-v2/service/ssooidc",
-      "version": "1.44.8",
+      "version": "1.46.0",
       "ecosystem": "golang",
-      "purl": "pkg:golang/github.com/aws/aws-sdk-go-v2/service/ssooidc@1.44.8",
+      "purl": "pkg:golang/github.com/aws/aws-sdk-go-v2/service/ssooidc@1.46.0",
       "manifest_file": "go.mod",
       "line": 173,
       "is_direct": false,
@@ -13210,9 +13210,9 @@
     },
     {
       "name": "github.com/aws/aws-sdk-go-v2/service/sts",
-      "version": "1.55.0",
+      "version": "1.57.0",
       "ecosystem": "golang",
-      "purl": "pkg:golang/github.com/aws/aws-sdk-go-v2/service/sts@1.55.0",
+      "purl": "pkg:golang/github.com/aws/aws-sdk-go-v2/service/sts@1.57.0",
       "manifest_file": "go.mod",
       "line": 174,
       "is_direct": false,
@@ -13509,9 +13509,9 @@
     },
     {
       "name": "github.com/envoyproxy/go-control-plane/envoy",
-      "version": "1.40.0",
+      "version": "1.40.1-0.20261014170222-9c4befd3c419",
       "ecosystem": "golang",
-      "purl": "pkg:golang/github.com/envoyproxy/go-control-plane/envoy@1.40.0",
+      "purl": "pkg:golang/github.com/envoyproxy/go-control-plane/envoy@1.40.1-0.20261014170222-9c4befd3c419",
       "manifest_file": "go.mod",
       "line": 197,
       "is_direct": false,
@@ -14068,9 +14068,9 @@
     },
     {
       "name": "github.com/googleapis/enterprise-certificate-proxy",
-      "version": "0.3.25",
+      "version": "0.3.26",
       "ecosystem": "golang",
-      "purl": "pkg:golang/github.com/googleapis/enterprise-certificate-proxy@0.3.25",
+      "purl": "pkg:golang/github.com/googleapis/enterprise-certificate-proxy@0.3.26",
       "manifest_file": "go.mod",
       "line": 240,
       "is_direct": false,
@@ -14081,9 +14081,9 @@
     },
     {
       "name": "github.com/googleapis/gax-go/v2",
-      "version": "2.27.0",
+      "version": "2.27.1",
       "ecosystem": "golang",
-      "purl": "pkg:golang/github.com/googleapis/gax-go/v2@2.27.0",
+      "purl": "pkg:golang/github.com/googleapis/gax-go/v2@2.27.1",
       "manifest_file": "go.mod",
       "line": 241,
       "is_direct": false,
@@ -15394,9 +15394,9 @@
     },
     {
       "name": "go.opentelemetry.io/collector/featuregate",
-      "version": "1.72.0",
+      "version": "1.73.0",
       "ecosystem": "golang",
-      "purl": "pkg:golang/go.opentelemetry.io/collector/featuregate@1.72.0",
+      "purl": "pkg:golang/go.opentelemetry.io/collector/featuregate@1.73.0",
       "manifest_file": "go.mod",
       "line": 342,
       "is_direct": false,
@@ -15810,9 +15810,9 @@
     },
     {
       "name": "golang.org/x/crypto",
-      "version": "0.60.0",
+      "version": "0.61.0",
       "ecosystem": "golang",
-      "purl": "pkg:golang/golang.org/x/crypto@0.60.0",
+      "purl": "pkg:golang/golang.org/x/crypto@0.61.0",
       "manifest_file": "go.mod",
       "line": 374,
       "is_direct": false,
@@ -15849,9 +15849,9 @@
     },
     {
       "name": "golang.org/x/sys",
-      "version": "0.50.0",
+      "version": "0.51.0",
       "ecosystem": "golang",
-      "purl": "pkg:golang/golang.org/x/sys@0.50.0",
+      "purl": "pkg:golang/golang.org/x/sys@0.51.0",
       "manifest_file": "go.mod",
       "line": 377,
       "is_direct": false,
@@ -15862,9 +15862,9 @@
     },
     {
       "name": "golang.org/x/term",
-      "version": "0.48.0",
+      "version": "0.49.0",
       "ecosystem": "golang",
-      "purl": "pkg:golang/golang.org/x/term@0.48.0",
+      "purl": "pkg:golang/golang.org/x/term@0.49.0",
       "manifest_file": "go.mod",
       "line": 378,
       "is_direct": false,
@@ -15875,9 +15875,9 @@
     },
     {
       "name": "google.golang.org/genproto",
-      "version": "0.0.0-20261026165753-2ffab32bce7e",
+      "version": "0.0.0-20261123191846-1e707ab9fbc2",
       "ecosystem": "golang",
-      "purl": "pkg:golang/google.golang.org/genproto@0.0.0-20261026165753-2ffab32bce7e",
+      "purl": "pkg:golang/google.golang.org/genproto@0.0.0-20261123191846-1e707ab9fbc2",
       "manifest_file": "go.mod",
       "line": 379,
       "is_direct": false,
@@ -15888,9 +15888,9 @@
     },
     {
       "name": "google.golang.org/genproto/googleapis/api",
-      "version": "0.0.0-20261118221215-c8830f628b3f",
+      "version": "0.0.0-20261123191846-1e707ab9fbc2",
       "ecosystem": "golang",
-      "purl": "pkg:golang/google.golang.org/genproto/googleapis/api@0.0.0-20261118221215-c8830f628b3f",
+      "purl": "pkg:golang/google.golang.org/genproto/googleapis/api@0.0.0-20261123191846-1e707ab9fbc2",
       "manifest_file": "go.mod",
       "line": 380,
       "is_direct": false,
@@ -16305,8 +16305,8 @@
       "type": "HIGH_ENTROPY_SECRET",
       "severity": "HIGH",
       "file_source": "docs/sources/setup/install/tanka.md",
-      "start_line": 71,
-      "end_line": 71,
+      "start_line": 81,
+      "end_line": 81,
       "redacted_snippet": "htpasswd_contents: 'loki***REDACTED***',",
       "entropy": 4.6538,
       "message": "High-entropy credential candidate (H=4.65 > 4.5) detected."
@@ -16362,6 +16362,13 @@
       "target": "kubernetes",
       "target_type": "environment",
       "relationship": "DEPLOYS_TO"
+    },
+    {
+      "source": "5453e9cf-2b71-4694-af98-ad9592d3bcf5",
+      "source_type": "code_module",
+      "target": "tools/dev/loki-tsdb-storage-s3/docker-compose.yml",
+      "target_type": "container",
+      "relationship": "PACKAGED_BY"
     },
     {
       "source": "clients/cmd/docker-driver",
@@ -16920,13 +16927,6 @@
       "source": "debug",
       "source_type": "code_module",
       "target": "tools/stream-generator/docker-compose.yaml",
-      "target_type": "container",
-      "relationship": "PACKAGED_BY"
-    },
-    {
-      "source": "dfc2c16d-89b5-41be-ae63-660e07b8dac4",
-      "source_type": "code_module",
-      "target": "tools/dev/loki-tsdb-storage-s3/docker-compose.yml",
       "target_type": "container",
       "relationship": "PACKAGED_BY"
     },

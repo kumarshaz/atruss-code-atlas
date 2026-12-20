@@ -3840,7 +3840,7 @@
     "overall_score": 40.73,
     "overall_grade": "F",
     "technical_debt_score": 59.27,
-    "remediation_hours": 962.34,
+    "remediation_hours": 966.34,
     "dimensions": {
       "code_quality": {
         "name": "Code Quality",
@@ -3854,7 +3854,7 @@
         "score": 0.0,
         "grade": "F",
         "weight": 0.2,
-        "details": "vulnerabilities=853, secrets=2, pipeline_security_findings=34"
+        "details": "vulnerabilities=857, secrets=2, pipeline_security_findings=34"
       },
       "maintainability": {
         "name": "Maintainability",
@@ -32988,7 +32988,8 @@
       "is_outdated": false,
       "latest_version": null,
       "vulnerability_ids": [
-        "GHSA-c2qf-rxjj-qqgw"
+        "GHSA-c2qf-rxjj-qqgw",
+        "GHSA-rfgr-cjwv-66j6"
       ]
     },
     {
@@ -33003,7 +33004,8 @@
       "is_outdated": false,
       "latest_version": null,
       "vulnerability_ids": [
-        "GHSA-c2qf-rxjj-qqgw"
+        "GHSA-c2qf-rxjj-qqgw",
+        "GHSA-rfgr-cjwv-66j6"
       ]
     },
     {
@@ -33018,7 +33020,8 @@
       "is_outdated": false,
       "latest_version": null,
       "vulnerability_ids": [
-        "GHSA-c2qf-rxjj-qqgw"
+        "GHSA-c2qf-rxjj-qqgw",
+        "GHSA-rfgr-cjwv-66j6"
       ]
     },
     {
@@ -33033,7 +33036,8 @@
       "is_outdated": false,
       "latest_version": null,
       "vulnerability_ids": [
-        "GHSA-c2qf-rxjj-qqgw"
+        "GHSA-c2qf-rxjj-qqgw",
+        "GHSA-rfgr-cjwv-66j6"
       ]
     },
     {
@@ -45857,7 +45861,33 @@
       "line": 15362
     },
     {
+      "id": "GHSA-rfgr-cjwv-66j6",
+      "package": "semver",
+      "purl": "pkg:npm/semver@5.7.1",
+      "installed_version": "5.7.1",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "pnpm-lock.yaml",
+      "line": 15362
+    },
+    {
       "id": "GHSA-c2qf-rxjj-qqgw",
+      "package": "semver",
+      "purl": "pkg:npm/semver@6.3.0",
+      "installed_version": "6.3.0",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "pnpm-lock.yaml",
+      "line": 15366
+    },
+    {
+      "id": "GHSA-rfgr-cjwv-66j6",
       "package": "semver",
       "purl": "pkg:npm/semver@6.3.0",
       "installed_version": "6.3.0",
@@ -45883,7 +45913,33 @@
       "line": 15371
     },
     {
+      "id": "GHSA-rfgr-cjwv-66j6",
+      "package": "semver",
+      "purl": "pkg:npm/semver@7.0.0",
+      "installed_version": "7.0.0",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "pnpm-lock.yaml",
+      "line": 15371
+    },
+    {
       "id": "GHSA-c2qf-rxjj-qqgw",
+      "package": "semver",
+      "purl": "pkg:npm/semver@7.3.8",
+      "installed_version": "7.3.8",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "pnpm-lock.yaml",
+      "line": 15376
+    },
+    {
+      "id": "GHSA-rfgr-cjwv-66j6",
       "package": "semver",
       "purl": "pkg:npm/semver@7.3.8",
       "installed_version": "7.3.8",
@@ -48667,34 +48723,6 @@
   ],
   "code_to_cloud_edges": [
     {
-      "source": "10bc3516-c894-41a9-853a-8c43b2667919",
-      "source_type": "code_module",
-      "target": "logs.yml#build",
-      "target_type": "ci_job",
-      "relationship": "BUILT_BY"
-    },
-    {
-      "source": "10bc3516-c894-41a9-853a-8c43b2667919",
-      "source_type": "code_module",
-      "target": "webapp.yml#build",
-      "target_type": "ci_job",
-      "relationship": "BUILT_BY"
-    },
-    {
-      "source": "10bc3516-c894-41a9-853a-8c43b2667919",
-      "source_type": "code_module",
-      "target": "docker-compose-ci.yml",
-      "target_type": "container",
-      "relationship": "PACKAGED_BY"
-    },
-    {
-      "source": "10bc3516-c894-41a9-853a-8c43b2667919",
-      "source_type": "code_module",
-      "target": "docker-compose.yml",
-      "target_type": "container",
-      "relationship": "PACKAGED_BY"
-    },
-    {
       "source": "apps/logs",
       "source_type": "code_module",
       "target": "logs.yml#build",
@@ -48789,6 +48817,34 @@
       "source": "apps/webapp",
       "source_type": "code_module",
       "target": "apps/webapp/fly.toml",
+      "target_type": "container",
+      "relationship": "PACKAGED_BY"
+    },
+    {
+      "source": "d1027675-5d00-4990-9b6d-325485ea3c84",
+      "source_type": "code_module",
+      "target": "logs.yml#build",
+      "target_type": "ci_job",
+      "relationship": "BUILT_BY"
+    },
+    {
+      "source": "d1027675-5d00-4990-9b6d-325485ea3c84",
+      "source_type": "code_module",
+      "target": "webapp.yml#build",
+      "target_type": "ci_job",
+      "relationship": "BUILT_BY"
+    },
+    {
+      "source": "d1027675-5d00-4990-9b6d-325485ea3c84",
+      "source_type": "code_module",
+      "target": "docker-compose-ci.yml",
+      "target_type": "container",
+      "relationship": "PACKAGED_BY"
+    },
+    {
+      "source": "d1027675-5d00-4990-9b6d-325485ea3c84",
+      "source_type": "code_module",
+      "target": "docker-compose.yml",
       "target_type": "container",
       "relationship": "PACKAGED_BY"
     },

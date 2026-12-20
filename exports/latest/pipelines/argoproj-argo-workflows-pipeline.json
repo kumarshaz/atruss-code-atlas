@@ -1,9 +1,62 @@
 {
   "org": "argoproj",
   "repository": "argo-workflows",
-  "sha": "84d494489c5124e3a72f721d9cbffad908525169",
-  "analyzed_at": "2026-12-13T22:37:40Z",
+  "sha": "4ee94f32f0279ce125c8731d982f2d46c886bb1b",
+  "analyzed_at": "2026-12-20T13:14:01Z",
   "workflows": [
+    {
+      "id": "benchmarks.yaml",
+      "path": ".github/workflows/benchmarks.yaml",
+      "name": "Benchmarks",
+      "triggers": [
+        "push",
+        "workflow_dispatch"
+      ],
+      "jobs": [
+        {
+          "id": "compare",
+          "name": "Compare with the previous commit",
+          "runner": "${{ github.repository_owner == 'argoproj' && 'cncf-ubuntu-26.04-8-32-x86' || 'ubuntu-26.04' }}",
+          "steps_count": 8,
+          "needs": []
+        }
+      ],
+      "dag_metrics": {
+        "node_count": 1,
+        "edge_count": 0,
+        "is_valid_dag": true,
+        "max_depth": 0
+      },
+      "cross_workflow_edges": [],
+      "blast_radius": {
+        "betweenness_centrality": {
+          "compare": 0.0
+        },
+        "pagerank": {
+          "compare": 1.0
+        },
+        "downstream_impact": {
+          "compare": []
+        },
+        "critical_nodes": [
+          "compare"
+        ],
+        "max_blast_radius": 0
+      },
+      "anti_patterns": [
+        {
+          "rule_id": "ATRUSS-PIPE-013",
+          "type": "ARTIFACT_CREDENTIAL_PERSISTENCE",
+          "severity": "MEDIUM",
+          "message": "Job 'compare' runs actions/checkout without 'persist-credentials: false' and uploads build artifacts.",
+          "entity_type": "PIPELINE",
+          "file_source": ".github/workflows/benchmarks.yaml",
+          "start_line": 58,
+          "end_line": 58,
+          "remediation": "Set 'with: persist-credentials: false' on actions/checkout steps in jobs that upload artifacts."
+        }
+      ]
+    },
     {
       "id": "changelog.yaml",
       "path": ".github/workflows/changelog.yaml",
@@ -229,7 +282,7 @@
           "id": "e2e-tests",
           "name": "E2E Tests",
           "runner": "${{ github.repository_owner == 'argoproj' && 'cncf-ubuntu-26.04-4-16-x86' || 'ubuntu-26.04' }}",
-          "steps_count": 14,
+          "steps_count": 16,
           "needs": [
             "changed-files",
             "e2e-tools"
@@ -379,8 +432,8 @@
           "message": "Job 'e2e-tests-composite-result' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/ci-build.yaml",
-          "start_line": 489,
-          "end_line": 515,
+          "start_line": 502,
+          "end_line": 528,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         },
         {
@@ -412,8 +465,8 @@
           "message": "Job 'e2e-tests' runs actions/checkout without 'persist-credentials: false' and uploads build artifacts.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/ci-build.yaml",
-          "start_line": 400,
-          "end_line": 400,
+          "start_line": 403,
+          "end_line": 403,
           "remediation": "Set 'with: persist-credentials: false' on actions/checkout steps in jobs that upload artifacts."
         },
         {
@@ -423,8 +476,8 @@
           "message": "Job 'e2e-ui' runs actions/checkout without 'persist-credentials: false' and uploads build artifacts.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/ci-build.yaml",
-          "start_line": 667,
-          "end_line": 667,
+          "start_line": 680,
+          "end_line": 680,
           "remediation": "Set 'with: persist-credentials: false' on actions/checkout steps in jobs that upload artifacts."
         }
       ]

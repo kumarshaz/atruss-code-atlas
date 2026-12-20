@@ -90,6 +90,110 @@ flowchart TD
         wf_desktop_Close_stale_issues["Close stale issues (desktop)"]:::atlasWorkflow
         wf_desktop_Translations["Translations (desktop)"]:::atlasWorkflow
         wf_desktop_Windows_Build_and_Test["Windows Build and Test (desktop)"]:::atlasWorkflow
+        wf_mattermost_API["API (mattermost)"]:::atlasWorkflow
+        wf_mattermost_BuildEnv_Docker_Image["BuildEnv Docker Image (mattermost)"]:::atlasWorkflow
+        wf_mattermost_Changelog_Link_Check["Changelog Link Check (mattermost)"]:::atlasWorkflow
+        wf_mattermost_Changelog_Scripts_Test["Changelog Scripts Test (mattermost)"]:::atlasWorkflow
+        wf_mattermost_Claude_Code["Claude Code (mattermost)"]:::atlasWorkflow
+        wf_mattermost_CodeQL["CodeQL (mattermost)"]:::atlasWorkflow
+        wf_mattermost_Config_Change_Checker["Config Change Checker (mattermost)"]:::atlasWorkflow
+        wf_mattermost_Conflicts_Babysit["Conflicts Babysit (mattermost)"]:::atlasWorkflow
+        wf_mattermost_Push_mirrored_docker_images["Push mirrored docker images (mattermost)"]:::atlasWorkflow
+        wf_mattermost_docs_cd["docs-cd (mattermost)"]:::atlasWorkflow
+        wf_mattermost_Docs_CI["Docs CI (mattermost)"]:::atlasWorkflow
+        wf_mattermost_Docs_Editor_Review_Label["Docs Editor Review Label (mattermost)"]:::atlasWorkflow
+        wf_mattermost_Docs_Gap_Analysis["Docs Gap Analysis (mattermost)"]:::atlasWorkflow
+        wf_mattermost_docs_ime_render["docs-ime-render (mattermost)"]:::atlasWorkflow
+        wf_mattermost_Docs_Needed_Reminder["Docs Needed Reminder (mattermost)"]:::atlasWorkflow
+        wf_mattermost_docs_preview_cleanup["docs-preview-cleanup (mattermost)"]:::atlasWorkflow
+        wf_mattermost_docs_preview_fork["docs-preview-fork (mattermost)"]:::atlasWorkflow
+        wf_mattermost_docs_preview_template["docs-preview-template (mattermost)"]:::atlasWorkflow
+        wf_mattermost_docs_preview["docs-preview (mattermost)"]:::atlasWorkflow
+        wf_mattermost_Docs_AI_Review["Docs AI Review (mattermost)"]:::atlasWorkflow
+        wf_mattermost_Docs_Writer__Merged_PR_["Docs Writer (Merged PR) (mattermost)"]:::atlasWorkflow
+        wf_mattermost_E2E_Cache_Warm__Cypress_deps["E2E Cache Warm: Cypress deps (mattermost)"]:::atlasWorkflow
+        wf_mattermost_E2E_CI_Cache_Warm["E2E CI Cache Warm (mattermost)"]:::atlasWorkflow
+        wf_mattermost_E2E_Tests__autofix_on_merge_["E2E Tests (autofix on merge) (mattermost)"]:::atlasWorkflow
+        wf_mattermost_E2E_Tests_Check["E2E Tests Check (mattermost)"]:::atlasWorkflow
+        wf_mattermost_E2E_Tests__pull_request_["E2E Tests (pull request) (mattermost)"]:::atlasWorkflow
+        wf_mattermost_E2E_Tests___Cypress_Template__test_system_io_dispatch_["E2E Tests - Cypress Template (test system io dispatch) (mattermost)"]:::atlasWorkflow
+        wf_mattermost_E2E_Tests___Cypress["E2E Tests - Cypress (mattermost)"]:::atlasWorkflow
+        wf_mattermost_E2E_Tests___Lane_Result__status__triage__webhook__gate_["E2E Tests - Lane Result (status, triage, webhook, gate) (mattermost)"]:::atlasWorkflow
+        wf_mattermost_E2E_Tests__master_release___merge_["E2E Tests (master/release - merge) (mattermost)"]:::atlasWorkflow
+        wf_mattermost_E2E_Tests__release_cut_["E2E Tests (release cut) (mattermost)"]:::atlasWorkflow
+        wf_mattermost_E2E_Tests___Override_Status["E2E Tests - Override Status (mattermost)"]:::atlasWorkflow
+        wf_mattermost_E2E_Tests___Playwright_Rolling_Upgrades_Template["E2E Tests - Playwright Rolling Upgrades Template (mattermost)"]:::atlasWorkflow
+        wf_mattermost_E2E_Tests___Playwright_Rolling_Upgrades["E2E Tests - Playwright Rolling Upgrades (mattermost)"]:::atlasWorkflow
+        wf_mattermost_E2E_Tests___Playwright_Template__test_system_io_dispatch_["E2E Tests - Playwright Template (test system io dispatch) (mattermost)"]:::atlasWorkflow
+        wf_mattermost_E2E_Tests___Playwright["E2E Tests - Playwright (mattermost)"]:::atlasWorkflow
+        wf_mattermost_E2E_Tests__re_run_on_infrastructure_failure_["E2E Tests (re-run on infrastructure failure) (mattermost)"]:::atlasWorkflow
+        wf_mattermost_E2E_Tests__status_wiring_["E2E Tests (status wiring) (mattermost)"]:::atlasWorkflow
+        wf_mattermost_E2E_Tests_verified["E2E Tests/verified (mattermost)"]:::atlasWorkflow
+        wf_mattermost_Generate_Changelog["Generate Changelog (mattermost)"]:::atlasWorkflow
+        wf_mattermost_i18n_CI_PR["i18n CI PR (mattermost)"]:::atlasWorkflow
+        wf_mattermost_i18n_CI_Template["i18n CI Template (mattermost)"]:::atlasWorkflow
+        wf_mattermost_Migration_Review___Release_Notes["Migration Review & Release Notes (mattermost)"]:::atlasWorkflow
+        wf_mattermost_mmctl_CI["mmctl CI (mattermost)"]:::atlasWorkflow
+        wf_mattermost_Plugin_testhelper_CI["Plugin testhelper CI (mattermost)"]:::atlasWorkflow
+        wf_mattermost_PR_Test_Analysis_Override["PR Test Analysis Override (mattermost)"]:::atlasWorkflow
+        wf_mattermost_PR_Test_Analysis["PR Test Analysis (mattermost)"]:::atlasWorkflow
+        wf_mattermost_Scorecards_supply_chain_security["Scorecards supply-chain security (mattermost)"]:::atlasWorkflow
+        wf_mattermost_Sentry_Upload["Sentry Upload (mattermost)"]:::atlasWorkflow
+        wf_mattermost_Server_CI_Artifacts["Server CI Artifacts (mattermost)"]:::atlasWorkflow
+        wf_mattermost_Server_CI_Cache_Warm["Server CI Cache Warm (mattermost)"]:::atlasWorkflow
+        wf_mattermost_Server_CI_Nightly_Race["Server CI Nightly Race (mattermost)"]:::atlasWorkflow
+        wf_mattermost_Server_CI_Report["Server CI Report (mattermost)"]:::atlasWorkflow
+        wf_mattermost_Server_CI_Weekly["Server CI Weekly (mattermost)"]:::atlasWorkflow
+        wf_mattermost_Server_CI["Server CI (mattermost)"]:::atlasWorkflow
+        wf_mattermost_Server_image_check["Server image check (mattermost)"]:::atlasWorkflow
+        wf_mattermost_Server_Test_Merge_Template["Server Test Merge Template (mattermost)"]:::atlasWorkflow
+        wf_mattermost_Server_Test_Template["Server Test Template (mattermost)"]:::atlasWorkflow
+        wf_mattermost_Tag_Public_Module["Tag Public Module (mattermost)"]:::atlasWorkflow
+        wf_mattermost_Tools_CI["Tools CI (mattermost)"]:::atlasWorkflow
+        wf_mattermost_Webapp_CI_Cache_Warm["Webapp CI Cache Warm (mattermost)"]:::atlasWorkflow
+        wf_mattermost_Web_App_CI["Web App CI (mattermost)"]:::atlasWorkflow
+        wf_mattermost_YAML_Lint["YAML Lint (mattermost)"]:::atlasWorkflow
+        wf_mattermost_Performance_Benchmarks["Performance Benchmarks (mattermost)"]:::atlasWorkflow
+        wf_saleor_dashboard_App_smoke_tests["App smoke tests (saleor-dashboard)"]:::atlasWorkflow
+        wf_saleor_dashboard_Execute_automation_tests["Execute automation tests (saleor-dashboard)"]:::atlasWorkflow
+        wf_saleor_dashboard_Changesets["Changesets (saleor-dashboard)"]:::atlasWorkflow
+        wf_saleor_dashboard_Check_Licenses["Check Licenses (saleor-dashboard)"]:::atlasWorkflow
+        wf_saleor_dashboard_Cleanup_After_Release["Cleanup After Release (saleor-dashboard)"]:::atlasWorkflow
+        wf_saleor_dashboard_CodeQL_Advanced["CodeQL Advanced (saleor-dashboard)"]:::atlasWorkflow
+        wf_saleor_dashboard_Create_Draft_Release["Create Draft Release (saleor-dashboard)"]:::atlasWorkflow
+        wf_saleor_dashboard_MacawUI_migration["MacawUI migration (saleor-dashboard)"]:::atlasWorkflow
+        wf_saleor_dashboard_Deploy_to_cloud["Deploy to cloud (saleor-dashboard)"]:::atlasWorkflow
+        wf_saleor_dashboard_Deploy_Dashboard_to_dev["Deploy Dashboard to dev (saleor-dashboard)"]:::atlasWorkflow
+        wf_saleor_dashboard_Deploy_Dashboard_to_main_staging["Deploy Dashboard to main staging (saleor-dashboard)"]:::atlasWorkflow
+        wf_saleor_dashboard_Deploy_Dashboard_to_staging["Deploy Dashboard to staging (saleor-dashboard)"]:::atlasWorkflow
+        wf_saleor_dashboard_E2E__local_stack_["E2E (local stack) (saleor-dashboard)"]:::atlasWorkflow
+        wf_saleor_dashboard_github_releases_to_discord_yml["github-releases-to-discord.yml (saleor-dashboard)"]:::atlasWorkflow
+        wf_saleor_dashboard_Notify_Discord_on_Help_Wanted_Issue["Notify Discord on Help Wanted Issue (saleor-dashboard)"]:::atlasWorkflow
+        wf_saleor_dashboard_Knip["Knip (saleor-dashboard)"]:::atlasWorkflow
+        wf_saleor_dashboard_Lint_workflows["Lint workflows (saleor-dashboard)"]:::atlasWorkflow
+        wf_saleor_dashboard_QA["QA (saleor-dashboard)"]:::atlasWorkflow
+        wf_saleor_dashboard_New_Current_Patch_Release["New Current Patch Release (saleor-dashboard)"]:::atlasWorkflow
+        wf_saleor_dashboard_PR_automation["PR automation (saleor-dashboard)"]:::atlasWorkflow
+        wf_saleor_dashboard_PR_cleanup["PR cleanup (saleor-dashboard)"]:::atlasWorkflow
+        wf_saleor_dashboard_Prepare_Sandbox_release_pull_request["Prepare Sandbox release pull request (saleor-dashboard)"]:::atlasWorkflow
+        wf_saleor_dashboard_Publish_container_image["Publish container image (saleor-dashboard)"]:::atlasWorkflow
+        wf_saleor_dashboard_Run_test_manually["Run test manually (saleor-dashboard)"]:::atlasWorkflow
+        wf_saleor_dashboard_Run_automation_tests_on_release["Run automation tests on release (saleor-dashboard)"]:::atlasWorkflow
+        wf_saleor_dashboard_Testing["Testing (saleor-dashboard)"]:::atlasWorkflow
+        wf_saleor_dashboard_Update_GraphQL_Schema["Update GraphQL Schema (saleor-dashboard)"]:::atlasWorkflow
+        wf_atruss_code_atlas_Add_to_Master_Project["Add to Master Project (atruss-code-atlas)"]:::atlasWorkflow
+        wf_atruss_code_atlas_Manual_Full_Corpus_Benchmark["Manual Full Corpus Benchmark (atruss-code-atlas)"]:::atlasWorkflow
+        wf_atruss_code_atlas_Scheduled_Repo_Exports___Portal_Refresh__Daily___Weekly_["Scheduled Repo Exports & Portal Refresh (Daily + Weekly) (atruss-code-atlas)"]:::atlasWorkflow
+        wf_atruss_code_atlas_Deploy_Material_UI_to_GitHub_Pages["Deploy Material UI to GitHub Pages (atruss-code-atlas)"]:::atlasWorkflow
+        wf_atruss_code_atlas_CI_Suite["CI Suite (atruss-code-atlas)"]:::atlasWorkflow
+        wf_eShop_Markdownlint["Markdownlint (eShop)"]:::atlasWorkflow
+        wf_eShop_Playwright_Tests_for_eShop["Playwright Tests for eShop (eShop)"]:::atlasWorkflow
+        wf_eShop_eShop_Pull_Request_Validation____NET_MAUI["eShop Pull Request Validation - .NET MAUI (eShop)"]:::atlasWorkflow
+        wf_eShop_eShop_Pull_Request_Validation["eShop Pull Request Validation (eShop)"]:::atlasWorkflow
+        wf_eShop_Verify["Verify (eShop)"]:::atlasWorkflow
+        wf_eShopOnWeb_eShopOnWeb_Build_and_Test["eShopOnWeb Build and Test (eShopOnWeb)"]:::atlasWorkflow
+        wf_eShopOnWeb_eShopOnWeb___Code_Index["eShopOnWeb - Code Index (eShopOnWeb)"]:::atlasWorkflow
+        wf_todo_nodejs_mongo_terraform_azure_dev_yml["azure-dev.yml (todo-nodejs-mongo-terraform)"]:::atlasWorkflow
         wf_example_github_action_typescript_Debug_workflow["Debug workflow (example-github-action-typescript)"]:::atlasWorkflow
         wf_example_github_action_typescript_Thanks_workflow["Thanks workflow (example-github-action-typescript)"]:::atlasWorkflow
         wf_github_action_benchmark_Benchmark_Net_Example["Benchmark.Net Example (github-action-benchmark)"]:::atlasWorkflow
@@ -107,6 +211,9 @@ flowchart TD
         wf_github_action_benchmark_Criterion_rs_Example["Criterion.rs Example (github-action-benchmark)"]:::atlasWorkflow
         wf_github_action_benchmark_Rust_Example["Rust Example (github-action-benchmark)"]:::atlasWorkflow
         wf_github_action_benchmark_Validate_action_typings["Validate action typings (github-action-benchmark)"]:::atlasWorkflow
+        wf_spring_petclinic_Deploy_and_Test_Cluster["Deploy and Test Cluster (spring-petclinic)"]:::atlasWorkflow
+        wf_spring_petclinic_Java_CI_with_Gradle["Java CI with Gradle (spring-petclinic)"]:::atlasWorkflow
+        wf_spring_petclinic_Java_CI_with_Maven["Java CI with Maven (spring-petclinic)"]:::atlasWorkflow
         wf_immich_Auto_close_PRs["Auto-close PRs (immich)"]:::atlasWorkflow
         wf_immich_Backport["Backport (immich)"]:::atlasWorkflow
         wf_immich_Build_Mobile["Build Mobile (immich)"]:::atlasWorkflow
@@ -176,6 +283,7 @@ flowchart TD
         wf_grafana_External_Issue_Status["External Issue Status (grafana)"]:::atlasWorkflow
         wf_grafana_External_Issue_Weekly_Digest["External Issue Weekly Digest (grafana)"]:::atlasWorkflow
         wf_grafana_External_PR_Notify_Handler["External PR Notify Handler (grafana)"]:::atlasWorkflow
+        wf_grafana_External_PR_Notify_Sweep["External PR Notify Sweep (grafana)"]:::atlasWorkflow
         wf_grafana_External_PR_Notify_Trigger["External PR Notify Trigger (grafana)"]:::atlasWorkflow
         wf_grafana_External_PR_Status_Handler["External PR Status Handler (grafana)"]:::atlasWorkflow
         wf_grafana_External_PR_Status_Trigger["External PR Status Trigger (grafana)"]:::atlasWorkflow
@@ -241,6 +349,16 @@ flowchart TD
         wf_grafana_Dispatch_sync_to_mirror["Dispatch sync to mirror (grafana)"]:::atlasWorkflow
         wf_grafana_Trufflehog["Trufflehog (grafana)"]:::atlasWorkflow
         wf_grafana_Update_Schema_Types["Update Schema Types (grafana)"]:::atlasWorkflow
+        wf_vaultwarden_Build["Build (vaultwarden)"]:::atlasWorkflow
+        wf_vaultwarden_Check_templates["Check templates (vaultwarden)"]:::atlasWorkflow
+        wf_vaultwarden_Hadolint["Hadolint (vaultwarden)"]:::atlasWorkflow
+        wf_vaultwarden_Release_dry_run["Release dry run (vaultwarden)"]:::atlasWorkflow
+        wf_vaultwarden_Release["Release (vaultwarden)"]:::atlasWorkflow
+        wf_vaultwarden_Cleanup["Cleanup (vaultwarden)"]:::atlasWorkflow
+        wf_vaultwarden_SDK_live_tests["SDK live tests (vaultwarden)"]:::atlasWorkflow
+        wf_vaultwarden_Trivy["Trivy (vaultwarden)"]:::atlasWorkflow
+        wf_vaultwarden_Code_Spell_Checking["Code Spell Checking (vaultwarden)"]:::atlasWorkflow
+        wf_vaultwarden_Security_Analysis_with_zizmor["Security Analysis with zizmor (vaultwarden)"]:::atlasWorkflow
         wf_pocketbase_basebuild["basebuild (pocketbase)"]:::atlasWorkflow
         wf_gitea_cache_prune["cache-prune (gitea)"]:::atlasWorkflow
         wf_gitea_cache_seeder["cache-seeder (gitea)"]:::atlasWorkflow
@@ -265,10 +383,12 @@ flowchart TD
         wf_joplin_Build_macOS_M1["Build macOS M1 (joplin)"]:::atlasWorkflow
         wf_joplin_Check_pull_request_title["Check pull request title (joplin)"]:::atlasWorkflow
         wf_joplin_CLA_Assistant["CLA Assistant (joplin)"]:::atlasWorkflow
+        wf_joplin_Close_external_pull_requests["Close external pull requests (joplin)"]:::atlasWorkflow
         wf_joplin_Close_stale_issues["Close stale issues (joplin)"]:::atlasWorkflow
         wf_joplin_comment_on_failure["comment-on-failure (joplin)"]:::atlasWorkflow
         wf_joplin_Delete_CodeRabbit_PR_Comments["Delete CodeRabbit PR Comments (joplin)"]:::atlasWorkflow
         wf_joplin_Joplin_Continuous_Integration["Joplin Continuous Integration (joplin)"]:::atlasWorkflow
+        wf_joplin_Hide_work_request_comments["Hide work request comments (joplin)"]:::atlasWorkflow
         wf_joplin_Publish_npm_packages["Publish npm packages (joplin)"]:::atlasWorkflow
         wf_joplin_Joplin_UI_tests["Joplin UI tests (joplin)"]:::atlasWorkflow
         wf_Ghost_CI["CI (Ghost)"]:::atlasWorkflow
@@ -389,70 +509,6 @@ flowchart TD
         wf_chatwoot_Run_Size_Limit_Check["Run Size Limit Check (chatwoot)"]:::atlasWorkflow
         wf_chatwoot_Mark_stale_issues_and_pull_requests["Mark stale issues and pull requests (chatwoot)"]:::atlasWorkflow
         wf_chatwoot_Test_Docker_Build["Test Docker Build (chatwoot)"]:::atlasWorkflow
-        wf_mattermost_API["API (mattermost)"]:::atlasWorkflow
-        wf_mattermost_BuildEnv_Docker_Image["BuildEnv Docker Image (mattermost)"]:::atlasWorkflow
-        wf_mattermost_Changelog_Link_Check["Changelog Link Check (mattermost)"]:::atlasWorkflow
-        wf_mattermost_Changelog_Scripts_Test["Changelog Scripts Test (mattermost)"]:::atlasWorkflow
-        wf_mattermost_Claude_Code["Claude Code (mattermost)"]:::atlasWorkflow
-        wf_mattermost_CodeQL["CodeQL (mattermost)"]:::atlasWorkflow
-        wf_mattermost_Config_Change_Checker["Config Change Checker (mattermost)"]:::atlasWorkflow
-        wf_mattermost_Conflicts_Babysit["Conflicts Babysit (mattermost)"]:::atlasWorkflow
-        wf_mattermost_Push_mirrored_docker_images["Push mirrored docker images (mattermost)"]:::atlasWorkflow
-        wf_mattermost_docs_cd["docs-cd (mattermost)"]:::atlasWorkflow
-        wf_mattermost_Docs_CI["Docs CI (mattermost)"]:::atlasWorkflow
-        wf_mattermost_Docs_Editor_Review_Label["Docs Editor Review Label (mattermost)"]:::atlasWorkflow
-        wf_mattermost_Docs_Gap_Analysis["Docs Gap Analysis (mattermost)"]:::atlasWorkflow
-        wf_mattermost_docs_ime_render["docs-ime-render (mattermost)"]:::atlasWorkflow
-        wf_mattermost_Docs_Needed_Reminder["Docs Needed Reminder (mattermost)"]:::atlasWorkflow
-        wf_mattermost_docs_preview_cleanup["docs-preview-cleanup (mattermost)"]:::atlasWorkflow
-        wf_mattermost_docs_preview_fork["docs-preview-fork (mattermost)"]:::atlasWorkflow
-        wf_mattermost_docs_preview_template["docs-preview-template (mattermost)"]:::atlasWorkflow
-        wf_mattermost_docs_preview["docs-preview (mattermost)"]:::atlasWorkflow
-        wf_mattermost_Docs_AI_Review["Docs AI Review (mattermost)"]:::atlasWorkflow
-        wf_mattermost_Docs_Writer__Merged_PR_["Docs Writer (Merged PR) (mattermost)"]:::atlasWorkflow
-        wf_mattermost_E2E_Cache_Warm__Cypress_deps["E2E Cache Warm: Cypress deps (mattermost)"]:::atlasWorkflow
-        wf_mattermost_E2E_CI_Cache_Warm["E2E CI Cache Warm (mattermost)"]:::atlasWorkflow
-        wf_mattermost_E2E_Tests__autofix_on_merge_["E2E Tests (autofix on merge) (mattermost)"]:::atlasWorkflow
-        wf_mattermost_E2E_Tests_Check["E2E Tests Check (mattermost)"]:::atlasWorkflow
-        wf_mattermost_E2E_Tests__pull_request_["E2E Tests (pull request) (mattermost)"]:::atlasWorkflow
-        wf_mattermost_E2E_Tests___Cypress_Template__test_system_io_dispatch_["E2E Tests - Cypress Template (test system io dispatch) (mattermost)"]:::atlasWorkflow
-        wf_mattermost_E2E_Tests___Cypress["E2E Tests - Cypress (mattermost)"]:::atlasWorkflow
-        wf_mattermost_E2E_Tests___Lane_Result__status__triage__webhook__gate_["E2E Tests - Lane Result (status, triage, webhook, gate) (mattermost)"]:::atlasWorkflow
-        wf_mattermost_E2E_Tests__master_release___merge_["E2E Tests (master/release - merge) (mattermost)"]:::atlasWorkflow
-        wf_mattermost_E2E_Tests__release_cut_["E2E Tests (release cut) (mattermost)"]:::atlasWorkflow
-        wf_mattermost_E2E_Tests___Override_Status["E2E Tests - Override Status (mattermost)"]:::atlasWorkflow
-        wf_mattermost_E2E_Tests___Playwright_Rolling_Upgrades_Template["E2E Tests - Playwright Rolling Upgrades Template (mattermost)"]:::atlasWorkflow
-        wf_mattermost_E2E_Tests___Playwright_Rolling_Upgrades["E2E Tests - Playwright Rolling Upgrades (mattermost)"]:::atlasWorkflow
-        wf_mattermost_E2E_Tests___Playwright_Template__test_system_io_dispatch_["E2E Tests - Playwright Template (test system io dispatch) (mattermost)"]:::atlasWorkflow
-        wf_mattermost_E2E_Tests___Playwright["E2E Tests - Playwright (mattermost)"]:::atlasWorkflow
-        wf_mattermost_E2E_Tests__re_run_on_infrastructure_failure_["E2E Tests (re-run on infrastructure failure) (mattermost)"]:::atlasWorkflow
-        wf_mattermost_E2E_Tests__status_wiring_["E2E Tests (status wiring) (mattermost)"]:::atlasWorkflow
-        wf_mattermost_E2E_Tests_verified["E2E Tests/verified (mattermost)"]:::atlasWorkflow
-        wf_mattermost_Generate_Changelog["Generate Changelog (mattermost)"]:::atlasWorkflow
-        wf_mattermost_i18n_CI_PR["i18n CI PR (mattermost)"]:::atlasWorkflow
-        wf_mattermost_i18n_CI_Template["i18n CI Template (mattermost)"]:::atlasWorkflow
-        wf_mattermost_Migration_Review___Release_Notes["Migration Review & Release Notes (mattermost)"]:::atlasWorkflow
-        wf_mattermost_mmctl_CI["mmctl CI (mattermost)"]:::atlasWorkflow
-        wf_mattermost_Plugin_testhelper_CI["Plugin testhelper CI (mattermost)"]:::atlasWorkflow
-        wf_mattermost_PR_Test_Analysis_Override["PR Test Analysis Override (mattermost)"]:::atlasWorkflow
-        wf_mattermost_PR_Test_Analysis["PR Test Analysis (mattermost)"]:::atlasWorkflow
-        wf_mattermost_Scorecards_supply_chain_security["Scorecards supply-chain security (mattermost)"]:::atlasWorkflow
-        wf_mattermost_Sentry_Upload["Sentry Upload (mattermost)"]:::atlasWorkflow
-        wf_mattermost_Server_CI_Artifacts["Server CI Artifacts (mattermost)"]:::atlasWorkflow
-        wf_mattermost_Server_CI_Cache_Warm["Server CI Cache Warm (mattermost)"]:::atlasWorkflow
-        wf_mattermost_Server_CI_Nightly_Race["Server CI Nightly Race (mattermost)"]:::atlasWorkflow
-        wf_mattermost_Server_CI_Report["Server CI Report (mattermost)"]:::atlasWorkflow
-        wf_mattermost_Server_CI_Weekly["Server CI Weekly (mattermost)"]:::atlasWorkflow
-        wf_mattermost_Server_CI["Server CI (mattermost)"]:::atlasWorkflow
-        wf_mattermost_Server_image_check["Server image check (mattermost)"]:::atlasWorkflow
-        wf_mattermost_Server_Test_Merge_Template["Server Test Merge Template (mattermost)"]:::atlasWorkflow
-        wf_mattermost_Server_Test_Template["Server Test Template (mattermost)"]:::atlasWorkflow
-        wf_mattermost_Tag_Public_Module["Tag Public Module (mattermost)"]:::atlasWorkflow
-        wf_mattermost_Tools_CI["Tools CI (mattermost)"]:::atlasWorkflow
-        wf_mattermost_Webapp_CI_Cache_Warm["Webapp CI Cache Warm (mattermost)"]:::atlasWorkflow
-        wf_mattermost_Web_App_CI["Web App CI (mattermost)"]:::atlasWorkflow
-        wf_mattermost_YAML_Lint["YAML Lint (mattermost)"]:::atlasWorkflow
-        wf_mattermost_Performance_Benchmarks["Performance Benchmarks (mattermost)"]:::atlasWorkflow
         wf_directus_Assign_Next_Release_Milestone["Assign Next Release Milestone (directus)"]:::atlasWorkflow
         wf_directus_Changeset_Check["Changeset Check (directus)"]:::atlasWorkflow
         wf_directus_Check["Check (directus)"]:::atlasWorkflow
@@ -522,7 +578,10 @@ flowchart TD
         wf_zulip_API_Documentation_Update_Check["API Documentation Update Check (zulip)"]:::atlasWorkflow
         wf_zulip_Auto_add_general_area_label["Auto add general area label (zulip)"]:::atlasWorkflow
         wf_zulip_Code_scanning["Code scanning (zulip)"]:::atlasWorkflow
+        wf_zulip_Commit_message_lint["Commit message lint (zulip)"]:::atlasWorkflow
         wf_zulip_Zulip_production_suite["Zulip production suite (zulip)"]:::atlasWorkflow
+        wf_zulip_Translation_file_changes["Translation file changes (zulip)"]:::atlasWorkflow
+        wf_zulip_Triage_bot["Triage bot (zulip)"]:::atlasWorkflow
         wf_zulip_Update_one_click_apps["Update one click apps (zulip)"]:::atlasWorkflow
         wf_zulip_GitHub_Actions_Security_Analysis_with_zizmor["GitHub Actions Security Analysis with zizmor (zulip)"]:::atlasWorkflow
         wf_zulip_Zulip_CI["Zulip CI (zulip)"]:::atlasWorkflow
@@ -567,6 +626,7 @@ flowchart TD
         wf_saleor_Test_migrations_compatibility["Test migrations compatibility (saleor)"]:::atlasWorkflow
         wf_saleor_Test_Semgrep_Rules["Test Semgrep Rules (saleor)"]:::atlasWorkflow
         wf_saleor_Tests["Tests (saleor)"]:::atlasWorkflow
+        wf_argo_workflows_Benchmarks["Benchmarks (argo-workflows)"]:::atlasWorkflow
         wf_argo_workflows_Changelog["Changelog (argo-workflows)"]:::atlasWorkflow
         wf_argo_workflows_Cherry_Pick_Single["Cherry Pick Single (argo-workflows)"]:::atlasWorkflow
         wf_argo_workflows_Cherry_Pick["Cherry Pick (argo-workflows)"]:::atlasWorkflow
@@ -655,7 +715,10 @@ flowchart TD
         wf_operating_system_PR_checks["PR checks (operating-system)"]:::atlasWorkflow
         wf_operating_system_Release_Drafter["Release Drafter (operating-system)"]:::atlasWorkflow
         wf_operating_system_Stale["Stale (operating-system)"]:::atlasWorkflow
+        wf_operating_system_OS_test__PR_["OS test (PR) (operating-system)"]:::atlasWorkflow
         wf_operating_system_Test_HAOS_image["Test HAOS image (operating-system)"]:::atlasWorkflow
+        wf_docker_Images["Images (docker)"]:::atlasWorkflow
+        wf_docker_update_sh["update.sh (docker)"]:::atlasWorkflow
         wf_frontend_Lint_workflow_files["Lint workflow files (frontend)"]:::atlasWorkflow
         wf_frontend_Verify_actions_lockfile["Verify actions lockfile (frontend)"]:::atlasWorkflow
         wf_frontend_Cast_deployment["Cast deployment (frontend)"]:::atlasWorkflow
@@ -693,7 +756,6 @@ flowchart TD
         wf_mimir_helm_release["helm-release (mimir)"]:::atlasWorkflow
         wf_mimir_helm_weekly_release_pr["helm-weekly-release-pr (mimir)"]:::atlasWorkflow
         wf_mimir_Build_and_Push_mimir_build_image["Build and Push mimir-build-image (mimir)"]:::atlasWorkflow
-        wf_mimir_Display_info_box_when_PR_contains_unsigned_commits["Display info box when PR contains unsigned commits (mimir)"]:::atlasWorkflow
         wf_mimir_Label_and_close_stale_PRs["Label and close stale PRs (mimir)"]:::atlasWorkflow
         wf_mimir_ci["ci (mimir)"]:::atlasWorkflow
         wf_mimir_test_docs["test-docs (mimir)"]:::atlasWorkflow
@@ -724,6 +786,7 @@ flowchart TD
         wf_supavisor_Dispatch_continuous_deploy["Dispatch continuous deploy (supavisor)"]:::atlasWorkflow
         wf_supavisor_Publish_docs["Publish docs (supavisor)"]:::atlasWorkflow
         wf_supavisor_Elixir_tests["Elixir tests (supavisor)"]:::atlasWorkflow
+        wf_supavisor_Forward_port_release_branch_to_main["Forward-port release branch to main (supavisor)"]:::atlasWorkflow
         wf_supavisor_Mirror_Image["Mirror Image (supavisor)"]:::atlasWorkflow
         wf_supavisor_Release_on_Dockerhub["Release on Dockerhub (supavisor)"]:::atlasWorkflow
         wf_supavisor_Security_checks["Security checks (supavisor)"]:::atlasWorkflow
@@ -786,33 +849,6 @@ flowchart TD
         wf_storage_PR_title["PR title (storage)"]:::atlasWorkflow
         wf_storage_Release["Release (storage)"]:::atlasWorkflow
         wf_storage_Rust["Rust (storage)"]:::atlasWorkflow
-        wf_saleor_dashboard_App_smoke_tests["App smoke tests (saleor-dashboard)"]:::atlasWorkflow
-        wf_saleor_dashboard_Execute_automation_tests["Execute automation tests (saleor-dashboard)"]:::atlasWorkflow
-        wf_saleor_dashboard_Changesets["Changesets (saleor-dashboard)"]:::atlasWorkflow
-        wf_saleor_dashboard_Check_Licenses["Check Licenses (saleor-dashboard)"]:::atlasWorkflow
-        wf_saleor_dashboard_Cleanup_After_Release["Cleanup After Release (saleor-dashboard)"]:::atlasWorkflow
-        wf_saleor_dashboard_CodeQL_Advanced["CodeQL Advanced (saleor-dashboard)"]:::atlasWorkflow
-        wf_saleor_dashboard_Create_Draft_Release["Create Draft Release (saleor-dashboard)"]:::atlasWorkflow
-        wf_saleor_dashboard_MacawUI_migration["MacawUI migration (saleor-dashboard)"]:::atlasWorkflow
-        wf_saleor_dashboard_Deploy_to_cloud["Deploy to cloud (saleor-dashboard)"]:::atlasWorkflow
-        wf_saleor_dashboard_Deploy_Dashboard_to_dev["Deploy Dashboard to dev (saleor-dashboard)"]:::atlasWorkflow
-        wf_saleor_dashboard_Deploy_Dashboard_to_main_staging["Deploy Dashboard to main staging (saleor-dashboard)"]:::atlasWorkflow
-        wf_saleor_dashboard_Deploy_Dashboard_to_staging["Deploy Dashboard to staging (saleor-dashboard)"]:::atlasWorkflow
-        wf_saleor_dashboard_E2E__local_stack_["E2E (local stack) (saleor-dashboard)"]:::atlasWorkflow
-        wf_saleor_dashboard_github_releases_to_discord_yml["github-releases-to-discord.yml (saleor-dashboard)"]:::atlasWorkflow
-        wf_saleor_dashboard_Notify_Discord_on_Help_Wanted_Issue["Notify Discord on Help Wanted Issue (saleor-dashboard)"]:::atlasWorkflow
-        wf_saleor_dashboard_Knip["Knip (saleor-dashboard)"]:::atlasWorkflow
-        wf_saleor_dashboard_Lint_workflows["Lint workflows (saleor-dashboard)"]:::atlasWorkflow
-        wf_saleor_dashboard_QA["QA (saleor-dashboard)"]:::atlasWorkflow
-        wf_saleor_dashboard_New_Current_Patch_Release["New Current Patch Release (saleor-dashboard)"]:::atlasWorkflow
-        wf_saleor_dashboard_PR_automation["PR automation (saleor-dashboard)"]:::atlasWorkflow
-        wf_saleor_dashboard_PR_cleanup["PR cleanup (saleor-dashboard)"]:::atlasWorkflow
-        wf_saleor_dashboard_Prepare_Sandbox_release_pull_request["Prepare Sandbox release pull request (saleor-dashboard)"]:::atlasWorkflow
-        wf_saleor_dashboard_Publish_container_image["Publish container image (saleor-dashboard)"]:::atlasWorkflow
-        wf_saleor_dashboard_Run_test_manually["Run test manually (saleor-dashboard)"]:::atlasWorkflow
-        wf_saleor_dashboard_Run_automation_tests_on_release["Run automation tests on release (saleor-dashboard)"]:::atlasWorkflow
-        wf_saleor_dashboard_Testing["Testing (saleor-dashboard)"]:::atlasWorkflow
-        wf_saleor_dashboard_Update_GraphQL_Schema["Update GraphQL Schema (saleor-dashboard)"]:::atlasWorkflow
         wf_zulip_desktop_CodeQL_Advanced["CodeQL Advanced (zulip-desktop)"]:::atlasWorkflow
         wf_zulip_desktop_Node_js_CI["Node.js CI (zulip-desktop)"]:::atlasWorkflow
         wf_zulip_desktop_Release["Release (zulip-desktop)"]:::atlasWorkflow
@@ -826,6 +862,7 @@ flowchart TD
         wf_docker_zulip_Build_and_push_images_to_ghcr_io_zulip_zulip_server["Build and push images to ghcr.io/zulip/zulip-server (docker-zulip)"]:::atlasWorkflow
         wf_docker_zulip_Dockerfile_lint_and_build["Dockerfile lint and build (docker-zulip)"]:::atlasWorkflow
         wf_docker_zulip_Push_Helm_chart_to_ghcr_io_zulip_helm_charts_zulip["Push Helm chart to ghcr.io/zulip/helm-charts/zulip (docker-zulip)"]:::atlasWorkflow
+        wf_docker_zulip_Build_and_push_images_to_ghcr_io_zulip_zulip_postgresql["Build and push images to ghcr.io/zulip/zulip-postgresql (docker-zulip)"]:::atlasWorkflow
         wf_docker_zulip_Lint_markdown_files_prettier["Lint markdown files prettier (docker-zulip)"]:::atlasWorkflow
         wf_docker_zulip_Shell_check_and_lint["Shell check and lint (docker-zulip)"]:::atlasWorkflow
         wf_docker_zulip_Spelling["Spelling (docker-zulip)"]:::atlasWorkflow
@@ -1102,10 +1139,13 @@ flowchart TD
         wf_mcp_Auto_approve_Management_API_Types_PR["Auto-approve Management API Types PR (mcp)"]:::atlasWorkflow
         wf_mcp_Code_Quality["Code Quality (mcp)"]:::atlasWorkflow
         wf_mcp_Check_Management_API_Types["Check Management API Types (mcp)"]:::atlasWorkflow
+        wf_mcp_Label_Team_PRs_for_AI_Review["Label Team PRs for AI Review (mcp)"]:::atlasWorkflow
         wf_mcp_Publish_preview["Publish preview (mcp)"]:::atlasWorkflow
         wf_mcp_Release["Release (mcp)"]:::atlasWorkflow
         wf_mcp_Sync_Management_API_Types["Sync Management API Types (mcp)"]:::atlasWorkflow
         wf_mcp_Tests["Tests (mcp)"]:::atlasWorkflow
+        wf_mcp_Validate_community_issues["Validate community issues (mcp)"]:::atlasWorkflow
+        wf_mcp_Close_community_PRs_without_a_linked_issue["Close community PRs without a linked issue (mcp)"]:::atlasWorkflow
         wf_argo_events_Changelog["Changelog (argo-events)"]:::atlasWorkflow
         wf_argo_events_Cherry_Pick_Single["Cherry Pick Single (argo-events)"]:::atlasWorkflow
         wf_argo_events_Cherry_Pick["Cherry Pick (argo-events)"]:::atlasWorkflow
@@ -1162,6 +1202,7 @@ flowchart TD
         wf_desktop_E2E_post_OS_commit_status["E2E post OS commit status (desktop)"]:::atlasWorkflow
         wf_desktop_E2E_PR_Trigger["E2E PR Trigger (desktop)"]:::atlasWorkflow
         wf_desktop_E2E_re_run_on_infrastructure_failure["E2E re-run on infrastructure failure (desktop)"]:::atlasWorkflow
+        wf_desktop_i18n["i18n (desktop)"]:::atlasWorkflow
         wf_desktop_nightly_builds["nightly-builds (desktop)"]:::atlasWorkflow
         wf_desktop_nightly_main["nightly-main (desktop)"]:::atlasWorkflow
         wf_desktop_nightly_rainforest["nightly-rainforest (desktop)"]:::atlasWorkflow
@@ -1238,7 +1279,7 @@ flowchart TD
         wf_spreed_PHPUnit_OCI["PHPUnit OCI (spreed)"]:::atlasWorkflow
         wf_spreed_PHPUnit_PostgreSQL["PHPUnit PostgreSQL (spreed)"]:::atlasWorkflow
         wf_spreed_PHPUnit_SQLite["PHPUnit SQLite (spreed)"]:::atlasWorkflow
-        wf_spreed_Ask_for_feedback_on_PRs["Ask for feedback on PRs (spreed)"]:::atlasWorkflow
+        wf_spreed_No_op_please_remove_this_workflow["No-op please remove this workflow (spreed)"]:::atlasWorkflow
         wf_spreed_Static_analysis["Static analysis (spreed)"]:::atlasWorkflow
         wf_spreed_Apply_rector_changes["Apply rector changes (spreed)"]:::atlasWorkflow
         wf_spreed_Notify_release_relay_on_release["Notify release-relay on release (spreed)"]:::atlasWorkflow
@@ -1283,8 +1324,6 @@ flowchart TD
         wf_beyla_Bump_Helm_chart_version["Bump Helm chart version (beyla)"]:::atlasWorkflow
         wf_beyla_Release_Helm_chart["Release Helm chart (beyla)"]:::atlasWorkflow
         wf_beyla_Helm_Test["Helm Test (beyla)"]:::atlasWorkflow
-        wf_beyla_OBI_adoption_preflight["OBI adoption preflight (beyla)"]:::atlasWorkflow
-        wf_beyla_OBI_adoption_repair_worker["OBI adoption repair worker (beyla)"]:::atlasWorkflow
         wf_beyla_Promote_patch_to_stable_release["Promote patch to stable release (beyla)"]:::atlasWorkflow
         wf_beyla_Push_to_GAR__main_["Push to GAR (main) (beyla)"]:::atlasWorkflow
         wf_beyla_Push_to_GAR__pre_release_["Push to GAR (pre-release) (beyla)"]:::atlasWorkflow
@@ -1312,6 +1351,12 @@ flowchart TD
         wf_mastodon_android_Build_and_deploy_beta["Build and deploy beta (mastodon-android)"]:::atlasWorkflow
         wf_mastodon_android_Crowdin___Download_translations["Crowdin / Download translations (mastodon-android)"]:::atlasWorkflow
         wf_mastodon_android_Crowdin___Upload_translations["Crowdin / Upload translations (mastodon-android)"]:::atlasWorkflow
+        wf_sentry_php_Backward_compatibility["Backward compatibility (sentry-php)"]:::atlasWorkflow
+        wf_sentry_php_CI["CI (sentry-php)"]:::atlasWorkflow
+        wf_sentry_php_Decision_model_lint["Decision model lint (sentry-php)"]:::atlasWorkflow
+        wf_sentry_php_PR_classifiers["PR classifiers (sentry-php)"]:::atlasWorkflow
+        wf_sentry_php_Prepare_Release["Prepare Release (sentry-php)"]:::atlasWorkflow
+        wf_sentry_php_Code_style_and_static_analysis["Code style and static analysis (sentry-php)"]:::atlasWorkflow
         wf_auron_Build_amd64_Releases["Build amd64 Releases (auron)"]:::atlasWorkflow
         wf_auron_Build_arm_Releases["Build arm Releases (auron)"]:::atlasWorkflow
         wf_auron_Build_macOS_Releases["Build macOS Releases (auron)"]:::atlasWorkflow
@@ -1354,9 +1399,9 @@ flowchart TD
         wf_sentry_react_native_SwiftPM_Application["SwiftPM Application (sentry-react-native)"]:::atlasWorkflow
         wf_sentry_react_native_Upload_to_Testflight["Upload to Testflight (sentry-react-native)"]:::atlasWorkflow
         wf_sentry_react_native_Update_Dependencies["Update Dependencies (sentry-react-native)"]:::atlasWorkflow
+        wf_sentry_react_native_verify_pr_iOS_spike["verify-pr iOS spike (sentry-react-native)"]:::atlasWorkflow
         wf_sentry_react_native_verify_pr_spike["verify-pr spike (sentry-react-native)"]:::atlasWorkflow
         wf_postgres_Release_AMI["Release AMI (postgres)"]:::atlasWorkflow
-        wf_postgres_Check_Extension_Updates["Check Extension Updates (postgres)"]:::atlasWorkflow
         wf_postgres_Cleanup_Stale_Build_Resources["Cleanup Stale Build Resources (postgres)"]:::atlasWorkflow
         wf_postgres_CLI_Smoke_Test["CLI Smoke Test (postgres)"]:::atlasWorkflow
         wf_postgres_Docker_Image_Test["Docker Image Test (postgres)"]:::atlasWorkflow
@@ -1367,7 +1412,6 @@ flowchart TD
         wf_postgres_Mirror_Image["Mirror Image (postgres)"]:::atlasWorkflow
         wf_postgres_CI["CI (postgres)"]:::atlasWorkflow
         wf_postgres_Nix_CI_for_one_system["Nix CI for one system (postgres)"]:::atlasWorkflow
-        wf_postgres_Nix_Dependency_Analysis["Nix Dependency Analysis (postgres)"]:::atlasWorkflow
         wf_postgres_PG_Release_Reminder["PG Release Reminder (postgres)"]:::atlasWorkflow
         wf_postgres_public_integration_doorbell["public-integration-doorbell (postgres)"]:::atlasWorkflow
         wf_postgres_Release_Migrations___Prod["Release Migrations - Prod (postgres)"]:::atlasWorkflow
@@ -1403,6 +1447,7 @@ flowchart TD
         wf_sentry_java_Enforce_License_Compliance["Enforce License Compliance (sentry-java)"]:::atlasWorkflow
         wf_sentry_java_format_code["format code (sentry-java)"]:::atlasWorkflow
         wf_sentry_java_Generate_Javadocs["Generate Javadocs (sentry-java)"]:::atlasWorkflow
+        wf_sentry_java_Nav3_Built_in_Back_Stack_Mappers_R8_Check["Nav3 Built-in Back Stack Mappers R8 Check (sentry-java)"]:::atlasWorkflow
         wf_sentry_java_SDK_Size_Analysis["SDK Size Analysis (sentry-java)"]:::atlasWorkflow
         wf_sentry_java_UI_Tests_Critical["UI Tests Critical (sentry-java)"]:::atlasWorkflow
         wf_sentry_java_Integration_Tests["Integration Tests (sentry-java)"]:::atlasWorkflow
@@ -1447,7 +1492,6 @@ flowchart TD
         wf_mail_Npm_audit_fix_and_compile["Npm audit fix and compile (mail)"]:::atlasWorkflow
         wf_mail_OpenAPI["OpenAPI (mail)"]:::atlasWorkflow
         wf_mail_Packaging["Packaging (mail)"]:::atlasWorkflow
-        wf_mail_Ask_for_feedback_on_PRs["Ask for feedback on PRs (mail)"]:::atlasWorkflow
         wf_mail_Static_analysis["Static analysis (mail)"]:::atlasWorkflow
         wf_mail_Notify_release_relay_on_release["Notify release-relay on release (mail)"]:::atlasWorkflow
         wf_mail_REUSE_Compliance_Check["REUSE Compliance Check (mail)"]:::atlasWorkflow
@@ -1550,6 +1594,7 @@ flowchart TD
         wf_sentry_symfony_CI["CI (sentry-symfony)"]:::atlasWorkflow
         wf_photos_Block_merges_for_EOL["Block merges for EOL (photos)"]:::atlasWorkflow
         wf_photos_Block_merges_during_freezes["Block merges during freezes (photos)"]:::atlasWorkflow
+        wf_photos_Block_migrations_on_stable_branches["Block migrations on stable branches (photos)"]:::atlasWorkflow
         wf_photos_Block_unconventional_commits["Block unconventional commits (photos)"]:::atlasWorkflow
         wf_photos_Auto_approve_Dependabot_PRs["Auto approve Dependabot PRs (photos)"]:::atlasWorkflow
         wf_photos_Block_fixup_and_squash_commits["Block fixup and squash commits (photos)"]:::atlasWorkflow
@@ -1567,7 +1612,6 @@ flowchart TD
         wf_photos_PHPUnit_PostgreSQL["PHPUnit PostgreSQL (photos)"]:::atlasWorkflow
         wf_photos_PHPUnit_SQLite["PHPUnit SQLite (photos)"]:::atlasWorkflow
         wf_photos_Playwright_Tests["Playwright Tests (photos)"]:::atlasWorkflow
-        wf_photos_Ask_for_feedback_on_PRs["Ask for feedback on PRs (photos)"]:::atlasWorkflow
         wf_photos_Static_analysis["Static analysis (photos)"]:::atlasWorkflow
         wf_photos_Apply_rector_changes["Apply rector changes (photos)"]:::atlasWorkflow
         wf_photos_REUSE_Compliance_Check["REUSE Compliance Check (photos)"]:::atlasWorkflow
@@ -1702,7 +1746,7 @@ flowchart TD
         wf_richdocuments_PHPUnit_PostgreSQL["PHPUnit PostgreSQL (richdocuments)"]:::atlasWorkflow
         wf_richdocuments_PHPUnit_SQLite["PHPUnit SQLite (richdocuments)"]:::atlasWorkflow
         wf_richdocuments_Playwright_Tests["Playwright Tests (richdocuments)"]:::atlasWorkflow
-        wf_richdocuments_Ask_for_feedback_on_PRs["Ask for feedback on PRs (richdocuments)"]:::atlasWorkflow
+        wf_richdocuments_No_op_please_remove_this_workflow["No-op please remove this workflow (richdocuments)"]:::atlasWorkflow
         wf_richdocuments_Static_analysis["Static analysis (richdocuments)"]:::atlasWorkflow
         wf_richdocuments_Notify_release_relay_on_release["Notify release-relay on release (richdocuments)"]:::atlasWorkflow
         wf_richdocuments_REUSE_Compliance_Check["REUSE Compliance Check (richdocuments)"]:::atlasWorkflow
@@ -1817,7 +1861,7 @@ flowchart TD
         wf_groupfolders_PHPUnit_SQLite___S3["PHPUnit SQLite - S3 (groupfolders)"]:::atlasWorkflow
         wf_groupfolders_PHPUnit_SQLite["PHPUnit SQLite (groupfolders)"]:::atlasWorkflow
         wf_groupfolders_Playwright_Tests["Playwright Tests (groupfolders)"]:::atlasWorkflow
-        wf_groupfolders_Ask_for_feedback_on_PRs["Ask for feedback on PRs (groupfolders)"]:::atlasWorkflow
+        wf_groupfolders_No_op_please_remove_this_workflow["No-op please remove this workflow (groupfolders)"]:::atlasWorkflow
         wf_groupfolders_Notify_release_relay_on_release["Notify release-relay on release (groupfolders)"]:::atlasWorkflow
         wf_groupfolders_REUSE_Compliance_Check["REUSE Compliance Check (groupfolders)"]:::atlasWorkflow
         wf_groupfolders_Update_workflows["Update workflows (groupfolders)"]:::atlasWorkflow
@@ -1828,7 +1872,9 @@ flowchart TD
         wf_cayenne_verify_PR_5_0["verify PR 5.0 (cayenne)"]:::atlasWorkflow
         wf_skills_Sync_Halo_skills["Sync Halo skills (skills)"]:::atlasWorkflow
         wf_skills_Check_GitHub_Actions["Check GitHub Actions (skills)"]:::atlasWorkflow
+        wf_notifications_engine_CI["CI (notifications-engine)"]:::atlasWorkflow
         wf_twofactor_totp_Block_merges_during_freezes["Block merges during freezes (twofactor_totp)"]:::atlasWorkflow
+        wf_twofactor_totp_Block_migrations_on_stable_branches["Block migrations on stable branches (twofactor_totp)"]:::atlasWorkflow
         wf_twofactor_totp_Compile_Command["Compile Command (twofactor_totp)"]:::atlasWorkflow
         wf_twofactor_totp_Block_fixup_and_squash_commits["Block fixup and squash commits (twofactor_totp)"]:::atlasWorkflow
         wf_twofactor_totp_Lint_eslint["Lint eslint (twofactor_totp)"]:::atlasWorkflow
@@ -1840,7 +1886,7 @@ flowchart TD
         wf_twofactor_totp_Npm_audit_fix_and_compile["Npm audit fix and compile (twofactor_totp)"]:::atlasWorkflow
         wf_twofactor_totp_Build_Javascript["Build Javascript (twofactor_totp)"]:::atlasWorkflow
         wf_twofactor_totp_Playwright_E2E_Tests["Playwright E2E Tests (twofactor_totp)"]:::atlasWorkflow
-        wf_twofactor_totp_Ask_for_feedback_on_PRs["Ask for feedback on PRs (twofactor_totp)"]:::atlasWorkflow
+        wf_twofactor_totp_No_op_please_remove_this_workflow["No-op please remove this workflow (twofactor_totp)"]:::atlasWorkflow
         wf_twofactor_totp_Static_analysis["Static analysis (twofactor_totp)"]:::atlasWorkflow
         wf_twofactor_totp_Notify_release_relay_on_release["Notify release-relay on release (twofactor_totp)"]:::atlasWorkflow
         wf_twofactor_totp_REUSE_Compliance_Check["REUSE Compliance Check (twofactor_totp)"]:::atlasWorkflow
@@ -1958,7 +2004,7 @@ flowchart TD
         wf_files_mindmap_Lint_eslint["Lint eslint (files_mindmap)"]:::atlasWorkflow
         wf_files_mindmap_Node_tests["Node tests (files_mindmap)"]:::atlasWorkflow
         wf_files_mindmap_Npm_audit_fix_and_compile["Npm audit fix and compile (files_mindmap)"]:::atlasWorkflow
-        wf_files_mindmap_Ask_for_feedback_on_PRs["Ask for feedback on PRs (files_mindmap)"]:::atlasWorkflow
+        wf_files_mindmap_No_op_please_remove_this_workflow["No-op please remove this workflow (files_mindmap)"]:::atlasWorkflow
         wf_files_mindmap_Notify_release_relay_on_release["Notify release-relay on release (files_mindmap)"]:::atlasWorkflow
         wf_files_mindmap_Update_workflows["Update workflows (files_mindmap)"]:::atlasWorkflow
         wf_chart_Test_chart["Test chart (chart)"]:::atlasWorkflow
@@ -1974,15 +2020,14 @@ flowchart TD
         wf_user_oidc_Integration_tests["Integration tests (user_oidc)"]:::atlasWorkflow
         wf_user_oidc_Lint_eslint["Lint eslint (user_oidc)"]:::atlasWorkflow
         wf_user_oidc_Lint["Lint (user_oidc)"]:::atlasWorkflow
-        wf_user_oidc_Node["Node (user_oidc)"]:::atlasWorkflow
+        wf_user_oidc_Build_Javascript["Build Javascript (user_oidc)"]:::atlasWorkflow
         wf_user_oidc_OpenAPI["OpenAPI (user_oidc)"]:::atlasWorkflow
         wf_user_oidc_PHPUnit["PHPUnit (user_oidc)"]:::atlasWorkflow
-        wf_user_oidc_Ask_for_feedback_on_PRs["Ask for feedback on PRs (user_oidc)"]:::atlasWorkflow
-        wf_user_oidc_Psalm_Static_analysis["Psalm Static analysis (user_oidc)"]:::atlasWorkflow
+        wf_user_oidc_No_op_please_remove_this_workflow["No-op please remove this workflow (user_oidc)"]:::atlasWorkflow
+        wf_user_oidc_Static_analysis["Static analysis (user_oidc)"]:::atlasWorkflow
         wf_user_oidc_Notify_release_relay_on_release["Notify release-relay on release (user_oidc)"]:::atlasWorkflow
         wf_user_oidc_REUSE_Compliance_Check["REUSE Compliance Check (user_oidc)"]:::atlasWorkflow
         wf_user_oidc_Update_workflows["Update workflows (user_oidc)"]:::atlasWorkflow
-        wf_user_oidc_Auto_approve_nextcloud_ocp["Auto approve nextcloud/ocp (user_oidc)"]:::atlasWorkflow
         wf_user_oidc_Update_nextcloud_ocp["Update nextcloud/ocp (user_oidc)"]:::atlasWorkflow
         wf_duckgres__image_build["_image-build (duckgres)"]:::atlasWorkflow
         wf_duckgres_CI["CI (duckgres)"]:::atlasWorkflow
@@ -2076,6 +2121,7 @@ flowchart TD
         wf_mattermost_plugin_starter_template_Scorecards_supply_chain_security["Scorecards supply-chain security (mattermost-plugin-starter-template)"]:::atlasWorkflow
         wf_notifications_Block_merges_for_EOL["Block merges for EOL (notifications)"]:::atlasWorkflow
         wf_notifications_Block_merges_during_freezes["Block merges during freezes (notifications)"]:::atlasWorkflow
+        wf_notifications_Block_migrations_on_stable_branches["Block migrations on stable branches (notifications)"]:::atlasWorkflow
         wf_notifications_Block_unconventional_commits["Block unconventional commits (notifications)"]:::atlasWorkflow
         wf_notifications_Compile_Command["Compile Command (notifications)"]:::atlasWorkflow
         wf_notifications_OpenAPI_Command["OpenAPI Command (notifications)"]:::atlasWorkflow
@@ -2094,7 +2140,7 @@ flowchart TD
         wf_notifications_PHPUnit_OCI["PHPUnit OCI (notifications)"]:::atlasWorkflow
         wf_notifications_PHPUnit_PostgreSQL["PHPUnit PostgreSQL (notifications)"]:::atlasWorkflow
         wf_notifications_PHPUnit_SQLite["PHPUnit SQLite (notifications)"]:::atlasWorkflow
-        wf_notifications_Ask_for_feedback_on_PRs["Ask for feedback on PRs (notifications)"]:::atlasWorkflow
+        wf_notifications_No_op_please_remove_this_workflow["No-op please remove this workflow (notifications)"]:::atlasWorkflow
         wf_notifications_Static_analysis["Static analysis (notifications)"]:::atlasWorkflow
         wf_notifications_REUSE_Compliance_Check["REUSE Compliance Check (notifications)"]:::atlasWorkflow
         wf_notifications_Update_workflows["Update workflows (notifications)"]:::atlasWorkflow
@@ -2128,6 +2174,7 @@ flowchart TD
         wf_SDK_Test["Test (SDK)"]:::atlasWorkflow
         wf_serverinfo_AI_Policy["AI Policy (serverinfo)"]:::atlasWorkflow
         wf_serverinfo_Block_merges_during_freezes["Block merges during freezes (serverinfo)"]:::atlasWorkflow
+        wf_serverinfo_Block_migrations_on_stable_branches["Block migrations on stable branches (serverinfo)"]:::atlasWorkflow
         wf_serverinfo_Block_unconventional_commits["Block unconventional commits (serverinfo)"]:::atlasWorkflow
         wf_serverinfo_Compile_Command["Compile Command (serverinfo)"]:::atlasWorkflow
         wf_serverinfo_Auto_approve_Dependabot_PRs["Auto approve Dependabot PRs (serverinfo)"]:::atlasWorkflow
@@ -2143,7 +2190,7 @@ flowchart TD
         wf_serverinfo_PHPUnit_OCI["PHPUnit OCI (serverinfo)"]:::atlasWorkflow
         wf_serverinfo_PHPUnit_PostgreSQL["PHPUnit PostgreSQL (serverinfo)"]:::atlasWorkflow
         wf_serverinfo_PHPUnit_SQLite["PHPUnit SQLite (serverinfo)"]:::atlasWorkflow
-        wf_serverinfo_Ask_for_feedback_on_PRs["Ask for feedback on PRs (serverinfo)"]:::atlasWorkflow
+        wf_serverinfo_No_op_please_remove_this_workflow["No-op please remove this workflow (serverinfo)"]:::atlasWorkflow
         wf_serverinfo_Static_analysis["Static analysis (serverinfo)"]:::atlasWorkflow
         wf_serverinfo_REUSE_Compliance_Check["REUSE Compliance Check (serverinfo)"]:::atlasWorkflow
         wf_serverinfo_Update_workflows["Update workflows (serverinfo)"]:::atlasWorkflow
@@ -2218,6 +2265,7 @@ flowchart TD
         wf_sdk_internal_Update_Bindings["Update Bindings (sdk-internal)"]:::atlasWorkflow
         wf_sdk_internal_Verifpal["Verifpal (sdk-internal)"]:::atlasWorkflow
         wf_sdk_internal_Version_Bump["Version Bump (sdk-internal)"]:::atlasWorkflow
+        wf_rails_failover_CI["CI (rails_failover)"]:::atlasWorkflow
         wf_mkdocs_techdocs_core_Close_Stale_Issues_and_PRs_Automatically["Close Stale Issues and PRs Automatically (mkdocs-techdocs-core)"]:::atlasWorkflow
         wf_mkdocs_techdocs_core_Lint_using_PSF_s_black_linter["Lint using PSF's black linter (mkdocs-techdocs-core)"]:::atlasWorkflow
         wf_mkdocs_techdocs_core_manual_versioning["manual-versioning (mkdocs-techdocs-core)"]:::atlasWorkflow
@@ -2233,8 +2281,10 @@ flowchart TD
         wf_mattermost_plugin_zoom_issue_add["issue_add (mattermost-plugin-zoom)"]:::atlasWorkflow
         wf_mattermost_plugin_jira_ci["ci (mattermost-plugin-jira)"]:::atlasWorkflow
         wf_mattermost_plugin_jira_CodeQL["CodeQL (mattermost-plugin-jira)"]:::atlasWorkflow
+        wf_mattermost_plugin_jira_e2e_upgrade["e2e-upgrade (mattermost-plugin-jira)"]:::atlasWorkflow
         wf_mattermost_plugin_jira_e2e["e2e (mattermost-plugin-jira)"]:::atlasWorkflow
         wf_user_saml_Build_and_publish_app_release["Build and publish app release (user_saml)"]:::atlasWorkflow
+        wf_user_saml_Block_migrations_on_stable_branches["Block migrations on stable branches (user_saml)"]:::atlasWorkflow
         wf_user_saml_Samba_Kerberos_SSO["Samba Kerberos SSO (user_saml)"]:::atlasWorkflow
         wf_user_saml_Integration_tests["Integration tests (user_saml)"]:::atlasWorkflow
         wf_user_saml_Lint_info_xml["Lint info.xml (user_saml)"]:::atlasWorkflow
@@ -2296,6 +2346,7 @@ flowchart TD
         wf_mattermost_plugin_demo_e2e["e2e (mattermost-plugin-demo)"]:::atlasWorkflow
         wf_zulipbot_Node_js_CI["Node.js CI (zulipbot)"]:::atlasWorkflow
         wf_zulipbot_GitHub_Actions_Security_Analysis_with_zizmor["GitHub Actions Security Analysis with zizmor (zulipbot)"]:::atlasWorkflow
+        wf_posthog_android_App_Functions_E2E["App Functions E2E (posthog-android)"]:::atlasWorkflow
         wf_posthog_android_Build___Test["Build & Test (posthog-android)"]:::atlasWorkflow
         wf_posthog_android_Changeset_hygiene["Changeset hygiene (posthog-android)"]:::atlasWorkflow
         wf_posthog_android_CodeQL_Advanced["CodeQL Advanced (posthog-android)"]:::atlasWorkflow
@@ -2326,7 +2377,6 @@ flowchart TD
         wf_ch_ci["ci (ch)"]:::atlasWorkflow
         wf_gscan_Check_Links["Check Links (gscan)"]:::atlasWorkflow
         wf_gscan_CI["CI (gscan)"]:::atlasWorkflow
-        wf_gscan_Deploy["Deploy (gscan)"]:::atlasWorkflow
         wf_gscan_Publish["Publish (gscan)"]:::atlasWorkflow
         wf_Edition_Test["Test (Edition)"]:::atlasWorkflow
         wf_community_Auto_Assign["Auto Assign (community)"]:::atlasWorkflow
@@ -2386,6 +2436,7 @@ flowchart TD
         wf_traces_drilldown_Verify_i18n_markup_has_been_committed["Verify i18n markup has been committed (traces-drilldown)"]:::atlasWorkflow
         wf_traces_drilldown_Latest_Grafana_API_compatibility_check["Latest Grafana API compatibility check (traces-drilldown)"]:::atlasWorkflow
         wf_traces_drilldown_PR_Title_Validation["PR Title Validation (traces-drilldown)"]:::atlasWorkflow
+        wf_traces_drilldown_Refresh_Assistant_approvals["Refresh Assistant approvals (traces-drilldown)"]:::atlasWorkflow
         wf_traces_drilldown_Release_Please["Release Please (traces-drilldown)"]:::atlasWorkflow
         wf_traces_drilldown_Close_stale_issues_and_PRs["Close stale issues and PRs (traces-drilldown)"]:::atlasWorkflow
         wf_cli_Clear_staging_cloud_projects["Clear staging cloud projects (cli)"]:::atlasWorkflow
@@ -2399,6 +2450,14 @@ flowchart TD
         wf_langfuse_cli_Check_GitHub_Actions["Check GitHub Actions (langfuse-cli)"]:::atlasWorkflow
         wf_mattermost_load_test_ng_ci["ci (mattermost-load-test-ng)"]:::atlasWorkflow
         wf_passwordless_client_js_Main["Main (passwordless-client-js)"]:::atlasWorkflow
+        wf_posthog_elixir_Call_Feature_Flags_Project_Workflow["Call Feature Flags Project Workflow (posthog-elixir)"]:::atlasWorkflow
+        wf_posthog_elixir_CI["CI (posthog-elixir)"]:::atlasWorkflow
+        wf_posthog_elixir_CodeQL_Advanced["CodeQL Advanced (posthog-elixir)"]:::atlasWorkflow
+        wf_posthog_elixir_Lint_PR["Lint PR (posthog-elixir)"]:::atlasWorkflow
+        wf_posthog_elixir_Release_failure_notification["Release failure notification (posthog-elixir)"]:::atlasWorkflow
+        wf_posthog_elixir_Release["Release (posthog-elixir)"]:::atlasWorkflow
+        wf_posthog_elixir_SDK_Compliance_Tests["SDK Compliance Tests (posthog-elixir)"]:::atlasWorkflow
+        wf_posthog_elixir_Handle_stale_issues_and_PRs["Handle stale issues and PRs (posthog-elixir)"]:::atlasWorkflow
         wf_unused_Go["Go (unused)"]:::atlasWorkflow
         wf_unused_Publish["Publish (unused)"]:::atlasWorkflow
         wf_rocketchat_compose_Generate_AIO_docker_file["Generate AIO docker-file (rocketchat-compose)"]:::atlasWorkflow
@@ -2494,55 +2553,14 @@ flowchart TD
         wf_services_home_assistant_io_Test["Test (services.home-assistant.io)"]:::atlasWorkflow
         wf_nodecmsguide_CI["CI (nodecmsguide)"]:::atlasWorkflow
         wf_nodecmsguide_Smoke__real_GitHub_["Smoke (real GitHub) (nodecmsguide)"]:::atlasWorkflow
-        wf_atruss_code_atlas_Add_to_Master_Project["Add to Master Project (atruss-code-atlas)"]:::atlasWorkflow
-        wf_atruss_code_atlas_Manual_Full_Corpus_Benchmark["Manual Full Corpus Benchmark (atruss-code-atlas)"]:::atlasWorkflow
-        wf_atruss_code_atlas_Scheduled_Repo_Exports___Portal_Refresh__Daily___Weekly_["Scheduled Repo Exports & Portal Refresh (Daily + Weekly) (atruss-code-atlas)"]:::atlasWorkflow
-        wf_atruss_code_atlas_Deploy_Material_UI_to_GitHub_Pages["Deploy Material UI to GitHub Pages (atruss-code-atlas)"]:::atlasWorkflow
-        wf_atruss_code_atlas_CI_Suite["CI Suite (atruss-code-atlas)"]:::atlasWorkflow
-        wf_eShop_Markdownlint["Markdownlint (eShop)"]:::atlasWorkflow
-        wf_eShop_Playwright_Tests_for_eShop["Playwright Tests for eShop (eShop)"]:::atlasWorkflow
-        wf_eShop_eShop_Pull_Request_Validation____NET_MAUI["eShop Pull Request Validation - .NET MAUI (eShop)"]:::atlasWorkflow
-        wf_eShop_eShop_Pull_Request_Validation["eShop Pull Request Validation (eShop)"]:::atlasWorkflow
-        wf_eShop_Verify["Verify (eShop)"]:::atlasWorkflow
-        wf_eShopOnWeb_eShopOnWeb_Build_and_Test["eShopOnWeb Build and Test (eShopOnWeb)"]:::atlasWorkflow
-        wf_eShopOnWeb_eShopOnWeb___Code_Index["eShopOnWeb - Code Index (eShopOnWeb)"]:::atlasWorkflow
-        wf_todo_nodejs_mongo_terraform_azure_dev_yml["azure-dev.yml (todo-nodejs-mongo-terraform)"]:::atlasWorkflow
-        wf_spring_petclinic_Deploy_and_Test_Cluster["Deploy and Test Cluster (spring-petclinic)"]:::atlasWorkflow
-        wf_spring_petclinic_Java_CI_with_Gradle["Java CI with Gradle (spring-petclinic)"]:::atlasWorkflow
-        wf_spring_petclinic_Java_CI_with_Maven["Java CI with Maven (spring-petclinic)"]:::atlasWorkflow
-        wf_notifications_engine_CI["CI (notifications-engine)"]:::atlasWorkflow
-        wf_vaultwarden_Build["Build (vaultwarden)"]:::atlasWorkflow
-        wf_vaultwarden_Check_templates["Check templates (vaultwarden)"]:::atlasWorkflow
-        wf_vaultwarden_Hadolint["Hadolint (vaultwarden)"]:::atlasWorkflow
-        wf_vaultwarden_Release_dry_run["Release dry run (vaultwarden)"]:::atlasWorkflow
-        wf_vaultwarden_Release["Release (vaultwarden)"]:::atlasWorkflow
-        wf_vaultwarden_Cleanup["Cleanup (vaultwarden)"]:::atlasWorkflow
-        wf_vaultwarden_SDK_live_tests["SDK live tests (vaultwarden)"]:::atlasWorkflow
-        wf_vaultwarden_Trivy["Trivy (vaultwarden)"]:::atlasWorkflow
-        wf_vaultwarden_Code_Spell_Checking["Code Spell Checking (vaultwarden)"]:::atlasWorkflow
-        wf_vaultwarden_Security_Analysis_with_zizmor["Security Analysis with zizmor (vaultwarden)"]:::atlasWorkflow
-        wf_rails_failover_CI["CI (rails_failover)"]:::atlasWorkflow
-        wf_sentry_php_Backward_compatibility["Backward compatibility (sentry-php)"]:::atlasWorkflow
-        wf_sentry_php_CI["CI (sentry-php)"]:::atlasWorkflow
-        wf_sentry_php_Decision_model_lint["Decision model lint (sentry-php)"]:::atlasWorkflow
-        wf_sentry_php_PR_classifiers["PR classifiers (sentry-php)"]:::atlasWorkflow
-        wf_sentry_php_Prepare_Release["Prepare Release (sentry-php)"]:::atlasWorkflow
-        wf_sentry_php_Code_style_and_static_analysis["Code style and static analysis (sentry-php)"]:::atlasWorkflow
-        wf_posthog_elixir_Call_Feature_Flags_Project_Workflow["Call Feature Flags Project Workflow (posthog-elixir)"]:::atlasWorkflow
-        wf_posthog_elixir_CI["CI (posthog-elixir)"]:::atlasWorkflow
-        wf_posthog_elixir_CodeQL_Advanced["CodeQL Advanced (posthog-elixir)"]:::atlasWorkflow
-        wf_posthog_elixir_Lint_PR["Lint PR (posthog-elixir)"]:::atlasWorkflow
-        wf_posthog_elixir_Release_failure_notification["Release failure notification (posthog-elixir)"]:::atlasWorkflow
-        wf_posthog_elixir_Release["Release (posthog-elixir)"]:::atlasWorkflow
-        wf_posthog_elixir_SDK_Compliance_Tests["SDK Compliance Tests (posthog-elixir)"]:::atlasWorkflow
-        wf_posthog_elixir_Handle_stale_issues_and_PRs["Handle stale issues and PRs (posthog-elixir)"]:::atlasWorkflow
-        wf_docker_Images["Images (docker)"]:::atlasWorkflow
-        wf_docker_update_sh["update.sh (docker)"]:::atlasWorkflow
     end
     subgraph Targets
         direction TB
         tgt_ci["ci"]:::atlasTarget
         tgt_update_node_dist["update-node-dist"]:::atlasTarget
+        tgt_deploy_cloud["deploy-cloud"]:::atlasTarget
+        tgt_deploy_staging["deploy-staging"]:::atlasTarget
+        tgt_github_pages["github-pages"]:::atlasTarget
         tgt_release["release"]:::atlasTarget
         tgt_frontend_preview_pr_____needs_check_outputs_pr_number___["frontend-preview-pr-${{ needs.check.outputs.pr-number }}"]:::atlasTarget
         tgt_storybook_pr_preview_____github_event_pull_request_number___["storybook-pr-preview-${{ github.event.pull_request.number }}"]:::atlasTarget
@@ -2551,7 +2569,6 @@ flowchart TD
         tgt_release_signing["release-signing"]:::atlasTarget
         tgt_____github_ref_____refs_heads_main______nx_cloud_main__________["${{ github.ref == 'refs/heads/main' && 'nx-cloud-main' || '' }}"]:::atlasTarget
         tgt_dockerhub["dockerhub"]:::atlasTarget
-        tgt_github_pages["github-pages"]:::atlasTarget
         tgt_npm_release["npm-release"]:::atlasTarget
         tgt_release_deploy["release-deploy"]:::atlasTarget
         tgt_release_deploy_workflow_dispatch["release-deploy-workflow-dispatch"]:::atlasTarget
@@ -2570,8 +2587,6 @@ flowchart TD
         tgt_Design["Design"]:::atlasTarget
         tgt_pypi["pypi"]:::atlasTarget
         tgt_____inputs_acceptance_environment___["${{ inputs.acceptance_environment }}"]:::atlasTarget
-        tgt_deploy_cloud["deploy-cloud"]:::atlasTarget
-        tgt_deploy_staging["deploy-staging"]:::atlasTarget
         tgt_release_macos["release-macos"]:::atlasTarget
         tgt_staging["staging"]:::atlasTarget
         tgt_Release["Release"]:::atlasTarget
@@ -2603,8 +2618,8 @@ flowchart TD
         res_ci_runner["ci-runner"]:::atlasCategory
         res_container_registry["container-registry"]:::atlasCategory
         res_aws_cloud["aws-cloud"]:::atlasCategory
-        res_github_pages["github-pages"]:::atlasCategory
         res_kubernetes_cluster["kubernetes-cluster"]:::atlasCategory
+        res_github_pages["github-pages"]:::atlasCategory
         res_azure_cloud["azure-cloud"]:::atlasCategory
     end
 
@@ -2683,6 +2698,116 @@ flowchart TD
     wf_desktop_Close_stale_issues -->|deploy| tgt_ci
     wf_desktop_Translations -->|deploy| tgt_ci
     wf_desktop_Windows_Build_and_Test -->|deploy| tgt_ci
+    wf_mattermost_API -->|deploy| tgt_ci
+    wf_mattermost_BuildEnv_Docker_Image -->|deploy| tgt_ci
+    wf_mattermost_Changelog_Link_Check -->|deploy| tgt_ci
+    wf_mattermost_Changelog_Scripts_Test -->|deploy| tgt_ci
+    wf_mattermost_Claude_Code -->|deploy| tgt_ci
+    wf_mattermost_CodeQL -->|deploy| tgt_ci
+    wf_mattermost_Config_Change_Checker -->|deploy| tgt_ci
+    wf_mattermost_Conflicts_Babysit -->|deploy| tgt_ci
+    wf_mattermost_Push_mirrored_docker_images -->|deploy| tgt_ci
+    wf_mattermost_docs_cd -->|deploy| tgt_ci
+    tgt_ci -->|host| res_aws_cloud
+    wf_mattermost_Docs_CI -->|deploy| tgt_ci
+    wf_mattermost_Docs_Editor_Review_Label -->|deploy| tgt_ci
+    wf_mattermost_Docs_Gap_Analysis -->|deploy| tgt_ci
+    wf_mattermost_docs_ime_render -->|deploy| tgt_ci
+    wf_mattermost_Docs_Needed_Reminder -->|deploy| tgt_ci
+    wf_mattermost_docs_preview_cleanup -->|deploy| tgt_ci
+    wf_mattermost_docs_preview_fork -->|deploy| tgt_ci
+    wf_mattermost_docs_preview_template -->|deploy| tgt_ci
+    wf_mattermost_docs_preview -->|deploy| tgt_ci
+    wf_mattermost_Docs_AI_Review -->|deploy| tgt_ci
+    wf_mattermost_Docs_Writer__Merged_PR_ -->|deploy| tgt_ci
+    tgt_ci -->|host| res_kubernetes_cluster
+    wf_mattermost_E2E_Cache_Warm__Cypress_deps -->|deploy| tgt_ci
+    wf_mattermost_E2E_CI_Cache_Warm -->|deploy| tgt_ci
+    wf_mattermost_E2E_Tests__autofix_on_merge_ -->|deploy| tgt_ci
+    wf_mattermost_E2E_Tests_Check -->|deploy| tgt_ci
+    wf_mattermost_E2E_Tests__pull_request_ -->|deploy| tgt_ci
+    wf_mattermost_E2E_Tests___Cypress_Template__test_system_io_dispatch_ -->|deploy| tgt_ci
+    wf_mattermost_E2E_Tests___Cypress -->|deploy| tgt_ci
+    wf_mattermost_E2E_Tests___Lane_Result__status__triage__webhook__gate_ -->|deploy| tgt_ci
+    wf_mattermost_E2E_Tests__master_release___merge_ -->|deploy| tgt_ci
+    wf_mattermost_E2E_Tests__release_cut_ -->|deploy| tgt_ci
+    wf_mattermost_E2E_Tests___Override_Status -->|deploy| tgt_ci
+    wf_mattermost_E2E_Tests___Playwright_Rolling_Upgrades_Template -->|deploy| tgt_ci
+    wf_mattermost_E2E_Tests___Playwright_Rolling_Upgrades -->|deploy| tgt_ci
+    wf_mattermost_E2E_Tests___Playwright_Template__test_system_io_dispatch_ -->|deploy| tgt_ci
+    wf_mattermost_E2E_Tests___Playwright -->|deploy| tgt_ci
+    wf_mattermost_E2E_Tests__re_run_on_infrastructure_failure_ -->|deploy| tgt_ci
+    wf_mattermost_E2E_Tests__status_wiring_ -->|deploy| tgt_ci
+    wf_mattermost_E2E_Tests_verified -->|deploy| tgt_ci
+    wf_mattermost_Generate_Changelog -->|deploy| tgt_ci
+    wf_mattermost_i18n_CI_PR -->|deploy| tgt_ci
+    wf_mattermost_i18n_CI_Template -->|deploy| tgt_ci
+    wf_mattermost_Migration_Review___Release_Notes -->|deploy| tgt_ci
+    wf_mattermost_mmctl_CI -->|deploy| tgt_ci
+    wf_mattermost_Plugin_testhelper_CI -->|deploy| tgt_ci
+    wf_mattermost_PR_Test_Analysis_Override -->|deploy| tgt_ci
+    wf_mattermost_PR_Test_Analysis -->|deploy| tgt_ci
+    wf_mattermost_Scorecards_supply_chain_security -->|deploy| tgt_ci
+    wf_mattermost_Sentry_Upload -->|deploy| tgt_ci
+    wf_mattermost_Server_CI_Artifacts -->|deploy| tgt_ci
+    wf_mattermost_Server_CI_Cache_Warm -->|deploy| tgt_ci
+    wf_mattermost_Server_CI_Nightly_Race -->|deploy| tgt_ci
+    wf_mattermost_Server_CI_Report -->|deploy| tgt_ci
+    wf_mattermost_Server_CI_Weekly -->|deploy| tgt_ci
+    wf_mattermost_Server_CI -->|deploy| tgt_ci
+    wf_mattermost_Server_image_check -->|deploy| tgt_ci
+    wf_mattermost_Server_Test_Merge_Template -->|deploy| tgt_ci
+    wf_mattermost_Server_Test_Template -->|deploy| tgt_ci
+    wf_mattermost_Tag_Public_Module -->|deploy| tgt_ci
+    wf_mattermost_Tools_CI -->|deploy| tgt_ci
+    wf_mattermost_Webapp_CI_Cache_Warm -->|deploy| tgt_ci
+    wf_mattermost_Web_App_CI -->|deploy| tgt_ci
+    wf_mattermost_YAML_Lint -->|deploy| tgt_ci
+    wf_mattermost_Performance_Benchmarks -->|deploy| tgt_ci
+    wf_saleor_dashboard_App_smoke_tests -->|deploy| tgt_ci
+    wf_saleor_dashboard_Execute_automation_tests -->|deploy| tgt_ci
+    wf_saleor_dashboard_Changesets -->|deploy| tgt_ci
+    wf_saleor_dashboard_Check_Licenses -->|deploy| tgt_ci
+    wf_saleor_dashboard_Cleanup_After_Release -->|deploy| tgt_ci
+    wf_saleor_dashboard_CodeQL_Advanced -->|deploy| tgt_ci
+    wf_saleor_dashboard_Create_Draft_Release -->|deploy| tgt_ci
+    wf_saleor_dashboard_MacawUI_migration -->|deploy| tgt_ci
+    wf_saleor_dashboard_Deploy_to_cloud -->|deploy| tgt_deploy_cloud
+    tgt_deploy_cloud -->|host| res_ci_runner
+    wf_saleor_dashboard_Deploy_Dashboard_to_dev -->|deploy| tgt_ci
+    wf_saleor_dashboard_Deploy_Dashboard_to_main_staging -->|deploy| tgt_deploy_staging
+    tgt_deploy_staging -->|host| res_ci_runner
+    wf_saleor_dashboard_Deploy_Dashboard_to_staging -->|deploy| tgt_deploy_staging
+    wf_saleor_dashboard_E2E__local_stack_ -->|deploy| tgt_ci
+    wf_saleor_dashboard_github_releases_to_discord_yml -->|deploy| tgt_ci
+    wf_saleor_dashboard_Notify_Discord_on_Help_Wanted_Issue -->|deploy| tgt_ci
+    wf_saleor_dashboard_Knip -->|deploy| tgt_ci
+    wf_saleor_dashboard_Lint_workflows -->|deploy| tgt_ci
+    wf_saleor_dashboard_QA -->|deploy| tgt_ci
+    wf_saleor_dashboard_New_Current_Patch_Release -->|deploy| tgt_ci
+    wf_saleor_dashboard_PR_automation -->|deploy| tgt_ci
+    wf_saleor_dashboard_PR_cleanup -->|deploy| tgt_ci
+    wf_saleor_dashboard_Prepare_Sandbox_release_pull_request -->|deploy| tgt_ci
+    wf_saleor_dashboard_Publish_container_image -->|deploy| tgt_ci
+    wf_saleor_dashboard_Run_test_manually -->|deploy| tgt_ci
+    wf_saleor_dashboard_Run_automation_tests_on_release -->|deploy| tgt_ci
+    wf_saleor_dashboard_Testing -->|deploy| tgt_ci
+    wf_saleor_dashboard_Update_GraphQL_Schema -->|deploy| tgt_ci
+    wf_atruss_code_atlas_Add_to_Master_Project -->|deploy| tgt_ci
+    wf_atruss_code_atlas_Manual_Full_Corpus_Benchmark -->|deploy| tgt_ci
+    wf_atruss_code_atlas_Scheduled_Repo_Exports___Portal_Refresh__Daily___Weekly_ -->|deploy| tgt_ci
+    wf_atruss_code_atlas_Deploy_Material_UI_to_GitHub_Pages -->|deploy| tgt_github_pages
+    tgt_github_pages -->|host| res_github_pages
+    wf_atruss_code_atlas_CI_Suite -->|deploy| tgt_ci
+    wf_eShop_Markdownlint -->|deploy| tgt_ci
+    wf_eShop_Playwright_Tests_for_eShop -->|deploy| tgt_ci
+    wf_eShop_eShop_Pull_Request_Validation____NET_MAUI -->|deploy| tgt_ci
+    wf_eShop_eShop_Pull_Request_Validation -->|deploy| tgt_ci
+    wf_eShop_Verify -->|deploy| tgt_ci
+    wf_eShopOnWeb_eShopOnWeb_Build_and_Test -->|deploy| tgt_ci
+    wf_eShopOnWeb_eShopOnWeb___Code_Index -->|deploy| tgt_ci
+    wf_todo_nodejs_mongo_terraform_azure_dev_yml -->|deploy| tgt_ci
+    tgt_ci -->|host| res_azure_cloud
     wf_example_github_action_typescript_Debug_workflow -->|deploy| tgt_ci
     wf_example_github_action_typescript_Thanks_workflow -->|deploy| tgt_ci
     wf_github_action_benchmark_Benchmark_Net_Example -->|deploy| tgt_ci
@@ -2700,6 +2825,9 @@ flowchart TD
     wf_github_action_benchmark_Criterion_rs_Example -->|deploy| tgt_ci
     wf_github_action_benchmark_Rust_Example -->|deploy| tgt_ci
     wf_github_action_benchmark_Validate_action_typings -->|deploy| tgt_ci
+    wf_spring_petclinic_Deploy_and_Test_Cluster -->|deploy| tgt_ci
+    wf_spring_petclinic_Java_CI_with_Gradle -->|deploy| tgt_ci
+    wf_spring_petclinic_Java_CI_with_Maven -->|deploy| tgt_ci
     wf_immich_Auto_close_PRs -->|deploy| tgt_ci
     wf_immich_Backport -->|deploy| tgt_ci
     wf_immich_Build_Mobile -->|deploy| tgt_ci
@@ -2773,6 +2901,7 @@ flowchart TD
     wf_grafana_External_Issue_Status -->|deploy| tgt_ci
     wf_grafana_External_Issue_Weekly_Digest -->|deploy| tgt_____github_event_name_____workflow_dispatch______manual_trigger__________
     wf_grafana_External_PR_Notify_Handler -->|deploy| tgt_ci
+    wf_grafana_External_PR_Notify_Sweep -->|deploy| tgt_ci
     wf_grafana_External_PR_Notify_Trigger -->|deploy| tgt_ci
     wf_grafana_External_PR_Status_Handler -->|deploy| tgt_ci
     wf_grafana_External_PR_Status_Trigger -->|deploy| tgt_ci
@@ -2839,6 +2968,17 @@ flowchart TD
     wf_grafana_Dispatch_sync_to_mirror -->|deploy| tgt_ci
     wf_grafana_Trufflehog -->|deploy| tgt_ci
     wf_grafana_Update_Schema_Types -->|deploy| tgt_ci
+    wf_vaultwarden_Build -->|deploy| tgt_ci
+    wf_vaultwarden_Check_templates -->|deploy| tgt_ci
+    wf_vaultwarden_Hadolint -->|deploy| tgt_ci
+    wf_vaultwarden_Release_dry_run -->|deploy| tgt_ci
+    wf_vaultwarden_Release -->|deploy| tgt_release
+    tgt_release -->|host| res_container_registry
+    wf_vaultwarden_Cleanup -->|deploy| tgt_ci
+    wf_vaultwarden_SDK_live_tests -->|deploy| tgt_ci
+    wf_vaultwarden_Trivy -->|deploy| tgt_ci
+    wf_vaultwarden_Code_Spell_Checking -->|deploy| tgt_ci
+    wf_vaultwarden_Security_Analysis_with_zizmor -->|deploy| tgt_ci
     wf_pocketbase_basebuild -->|deploy| tgt_ci
     wf_gitea_cache_prune -->|deploy| tgt_ci
     wf_gitea_cache_seeder -->|deploy| tgt_ci
@@ -2859,16 +2999,17 @@ flowchart TD
     tgt_release_signing -->|host| res_ci_runner
     wf_gitea_release_nightly -->|deploy| tgt_ci
     wf_gitea_release_tag_version -->|deploy| tgt_ci
-    tgt_ci -->|host| res_aws_cloud
     wf_joplin_automerge -->|deploy| tgt_ci
     wf_joplin_react_native_android_build_apk -->|deploy| tgt_ci
     wf_joplin_Build_macOS_M1 -->|deploy| tgt_ci
     wf_joplin_Check_pull_request_title -->|deploy| tgt_ci
     wf_joplin_CLA_Assistant -->|deploy| tgt_ci
+    wf_joplin_Close_external_pull_requests -->|deploy| tgt_ci
     wf_joplin_Close_stale_issues -->|deploy| tgt_ci
     wf_joplin_comment_on_failure -->|deploy| tgt_ci
     wf_joplin_Delete_CodeRabbit_PR_Comments -->|deploy| tgt_ci
     wf_joplin_Joplin_Continuous_Integration -->|deploy| tgt_ci
+    wf_joplin_Hide_work_request_comments -->|deploy| tgt_ci
     wf_joplin_Publish_npm_packages -->|deploy| tgt_ci
     wf_joplin_Joplin_UI_tests -->|deploy| tgt_ci
     wf_Ghost_CI -->|deploy| tgt_____github_ref_____refs_heads_main______nx_cloud_main__________
@@ -2885,7 +3026,6 @@ flowchart TD
     wf_Ghost_Embed_renderer -->|deploy| tgt_ci
     wf_Ghost_i18n_Review_Checks -->|deploy| tgt_ci
     wf_Ghost_Koenig_Demo -->|deploy| tgt_github_pages
-    tgt_github_pages -->|host| res_github_pages
     wf_Ghost_Label_Issues___PRs -->|deploy| tgt_ci
     wf_Ghost_Migration_Review -->|deploy| tgt_ci
     wf_Ghost_PR_Preview -->|deploy| tgt_ci
@@ -2993,71 +3133,6 @@ flowchart TD
     wf_chatwoot_Run_Size_Limit_Check -->|deploy| tgt_ci
     wf_chatwoot_Mark_stale_issues_and_pull_requests -->|deploy| tgt_ci
     wf_chatwoot_Test_Docker_Build -->|deploy| tgt_ci
-    wf_mattermost_API -->|deploy| tgt_ci
-    wf_mattermost_BuildEnv_Docker_Image -->|deploy| tgt_ci
-    wf_mattermost_Changelog_Link_Check -->|deploy| tgt_ci
-    wf_mattermost_Changelog_Scripts_Test -->|deploy| tgt_ci
-    wf_mattermost_Claude_Code -->|deploy| tgt_ci
-    wf_mattermost_CodeQL -->|deploy| tgt_ci
-    wf_mattermost_Config_Change_Checker -->|deploy| tgt_ci
-    wf_mattermost_Conflicts_Babysit -->|deploy| tgt_ci
-    wf_mattermost_Push_mirrored_docker_images -->|deploy| tgt_ci
-    wf_mattermost_docs_cd -->|deploy| tgt_ci
-    wf_mattermost_Docs_CI -->|deploy| tgt_ci
-    wf_mattermost_Docs_Editor_Review_Label -->|deploy| tgt_ci
-    wf_mattermost_Docs_Gap_Analysis -->|deploy| tgt_ci
-    wf_mattermost_docs_ime_render -->|deploy| tgt_ci
-    wf_mattermost_Docs_Needed_Reminder -->|deploy| tgt_ci
-    wf_mattermost_docs_preview_cleanup -->|deploy| tgt_ci
-    wf_mattermost_docs_preview_fork -->|deploy| tgt_ci
-    wf_mattermost_docs_preview_template -->|deploy| tgt_ci
-    wf_mattermost_docs_preview -->|deploy| tgt_ci
-    wf_mattermost_Docs_AI_Review -->|deploy| tgt_ci
-    wf_mattermost_Docs_Writer__Merged_PR_ -->|deploy| tgt_ci
-    tgt_ci -->|host| res_kubernetes_cluster
-    wf_mattermost_E2E_Cache_Warm__Cypress_deps -->|deploy| tgt_ci
-    wf_mattermost_E2E_CI_Cache_Warm -->|deploy| tgt_ci
-    wf_mattermost_E2E_Tests__autofix_on_merge_ -->|deploy| tgt_ci
-    wf_mattermost_E2E_Tests_Check -->|deploy| tgt_ci
-    wf_mattermost_E2E_Tests__pull_request_ -->|deploy| tgt_ci
-    wf_mattermost_E2E_Tests___Cypress_Template__test_system_io_dispatch_ -->|deploy| tgt_ci
-    wf_mattermost_E2E_Tests___Cypress -->|deploy| tgt_ci
-    wf_mattermost_E2E_Tests___Lane_Result__status__triage__webhook__gate_ -->|deploy| tgt_ci
-    wf_mattermost_E2E_Tests__master_release___merge_ -->|deploy| tgt_ci
-    wf_mattermost_E2E_Tests__release_cut_ -->|deploy| tgt_ci
-    wf_mattermost_E2E_Tests___Override_Status -->|deploy| tgt_ci
-    wf_mattermost_E2E_Tests___Playwright_Rolling_Upgrades_Template -->|deploy| tgt_ci
-    wf_mattermost_E2E_Tests___Playwright_Rolling_Upgrades -->|deploy| tgt_ci
-    wf_mattermost_E2E_Tests___Playwright_Template__test_system_io_dispatch_ -->|deploy| tgt_ci
-    wf_mattermost_E2E_Tests___Playwright -->|deploy| tgt_ci
-    wf_mattermost_E2E_Tests__re_run_on_infrastructure_failure_ -->|deploy| tgt_ci
-    wf_mattermost_E2E_Tests__status_wiring_ -->|deploy| tgt_ci
-    wf_mattermost_E2E_Tests_verified -->|deploy| tgt_ci
-    wf_mattermost_Generate_Changelog -->|deploy| tgt_ci
-    wf_mattermost_i18n_CI_PR -->|deploy| tgt_ci
-    wf_mattermost_i18n_CI_Template -->|deploy| tgt_ci
-    wf_mattermost_Migration_Review___Release_Notes -->|deploy| tgt_ci
-    wf_mattermost_mmctl_CI -->|deploy| tgt_ci
-    wf_mattermost_Plugin_testhelper_CI -->|deploy| tgt_ci
-    wf_mattermost_PR_Test_Analysis_Override -->|deploy| tgt_ci
-    wf_mattermost_PR_Test_Analysis -->|deploy| tgt_ci
-    wf_mattermost_Scorecards_supply_chain_security -->|deploy| tgt_ci
-    wf_mattermost_Sentry_Upload -->|deploy| tgt_ci
-    wf_mattermost_Server_CI_Artifacts -->|deploy| tgt_ci
-    wf_mattermost_Server_CI_Cache_Warm -->|deploy| tgt_ci
-    wf_mattermost_Server_CI_Nightly_Race -->|deploy| tgt_ci
-    wf_mattermost_Server_CI_Report -->|deploy| tgt_ci
-    wf_mattermost_Server_CI_Weekly -->|deploy| tgt_ci
-    wf_mattermost_Server_CI -->|deploy| tgt_ci
-    wf_mattermost_Server_image_check -->|deploy| tgt_ci
-    wf_mattermost_Server_Test_Merge_Template -->|deploy| tgt_ci
-    wf_mattermost_Server_Test_Template -->|deploy| tgt_ci
-    wf_mattermost_Tag_Public_Module -->|deploy| tgt_ci
-    wf_mattermost_Tools_CI -->|deploy| tgt_ci
-    wf_mattermost_Webapp_CI_Cache_Warm -->|deploy| tgt_ci
-    wf_mattermost_Web_App_CI -->|deploy| tgt_ci
-    wf_mattermost_YAML_Lint -->|deploy| tgt_ci
-    wf_mattermost_Performance_Benchmarks -->|deploy| tgt_ci
     wf_directus_Assign_Next_Release_Milestone -->|deploy| tgt_ci
     wf_directus_Changeset_Check -->|deploy| tgt_ci
     wf_directus_Check -->|deploy| tgt_ci
@@ -3127,7 +3202,10 @@ flowchart TD
     wf_zulip_API_Documentation_Update_Check -->|deploy| tgt_ci
     wf_zulip_Auto_add_general_area_label -->|deploy| tgt_ci
     wf_zulip_Code_scanning -->|deploy| tgt_ci
+    wf_zulip_Commit_message_lint -->|deploy| tgt_ci
     wf_zulip_Zulip_production_suite -->|deploy| tgt_ci
+    wf_zulip_Translation_file_changes -->|deploy| tgt_ci
+    wf_zulip_Triage_bot -->|deploy| tgt_ci
     wf_zulip_Update_one_click_apps -->|deploy| tgt_ci
     wf_zulip_GitHub_Actions_Security_Analysis_with_zizmor -->|deploy| tgt_ci
     wf_zulip_Zulip_CI -->|deploy| tgt_ci
@@ -3180,6 +3258,7 @@ flowchart TD
     wf_saleor_Test_Semgrep_Rules -->|deploy| tgt_ci
     wf_saleor_Tests -->|deploy| tgt_pytest_upload_django_db_queries
     tgt_pytest_upload_django_db_queries -->|host| res_ci_runner
+    wf_argo_workflows_Benchmarks -->|deploy| tgt_ci
     wf_argo_workflows_Changelog -->|deploy| tgt_ci
     wf_argo_workflows_Cherry_Pick_Single -->|deploy| tgt_ci
     wf_argo_workflows_Cherry_Pick -->|deploy| tgt_ci
@@ -3271,7 +3350,10 @@ flowchart TD
     wf_operating_system_PR_checks -->|deploy| tgt_ci
     wf_operating_system_Release_Drafter -->|deploy| tgt_ci
     wf_operating_system_Stale -->|deploy| tgt_ci
+    wf_operating_system_OS_test__PR_ -->|deploy| tgt_ci
     wf_operating_system_Test_HAOS_image -->|deploy| tgt_ci
+    wf_docker_Images -->|deploy| tgt_ci
+    wf_docker_update_sh -->|deploy| tgt_ci
     wf_frontend_Lint_workflow_files -->|deploy| tgt_ci
     wf_frontend_Verify_actions_lockfile -->|deploy| tgt_ci
     wf_frontend_Cast_deployment -->|deploy| tgt_Cast_Development
@@ -3314,7 +3396,6 @@ flowchart TD
     wf_mimir_helm_release -->|deploy| tgt_ci
     wf_mimir_helm_weekly_release_pr -->|deploy| tgt_ci
     wf_mimir_Build_and_Push_mimir_build_image -->|deploy| tgt_ci
-    wf_mimir_Display_info_box_when_PR_contains_unsigned_commits -->|deploy| tgt_ci
     wf_mimir_Label_and_close_stale_PRs -->|deploy| tgt_ci
     wf_mimir_ci -->|deploy| tgt_ci
     wf_mimir_test_docs -->|deploy| tgt_ci
@@ -3345,6 +3426,7 @@ flowchart TD
     wf_supavisor_Dispatch_continuous_deploy -->|deploy| tgt_ci
     wf_supavisor_Publish_docs -->|deploy| tgt_ci
     wf_supavisor_Elixir_tests -->|deploy| tgt_ci
+    wf_supavisor_Forward_port_release_branch_to_main -->|deploy| tgt_ci
     wf_supavisor_Mirror_Image -->|deploy| tgt_ci
     wf_supavisor_Release_on_Dockerhub -->|deploy| tgt_ci
     wf_supavisor_Security_checks -->|deploy| tgt_ci
@@ -3408,35 +3490,6 @@ flowchart TD
     wf_storage_PR_title -->|deploy| tgt_ci
     wf_storage_Release -->|deploy| tgt_ci
     wf_storage_Rust -->|deploy| tgt_ci
-    wf_saleor_dashboard_App_smoke_tests -->|deploy| tgt_ci
-    wf_saleor_dashboard_Execute_automation_tests -->|deploy| tgt_ci
-    wf_saleor_dashboard_Changesets -->|deploy| tgt_ci
-    wf_saleor_dashboard_Check_Licenses -->|deploy| tgt_ci
-    wf_saleor_dashboard_Cleanup_After_Release -->|deploy| tgt_ci
-    wf_saleor_dashboard_CodeQL_Advanced -->|deploy| tgt_ci
-    wf_saleor_dashboard_Create_Draft_Release -->|deploy| tgt_ci
-    wf_saleor_dashboard_MacawUI_migration -->|deploy| tgt_ci
-    wf_saleor_dashboard_Deploy_to_cloud -->|deploy| tgt_deploy_cloud
-    tgt_deploy_cloud -->|host| res_ci_runner
-    wf_saleor_dashboard_Deploy_Dashboard_to_dev -->|deploy| tgt_ci
-    wf_saleor_dashboard_Deploy_Dashboard_to_main_staging -->|deploy| tgt_deploy_staging
-    tgt_deploy_staging -->|host| res_ci_runner
-    wf_saleor_dashboard_Deploy_Dashboard_to_staging -->|deploy| tgt_deploy_staging
-    wf_saleor_dashboard_E2E__local_stack_ -->|deploy| tgt_ci
-    wf_saleor_dashboard_github_releases_to_discord_yml -->|deploy| tgt_ci
-    wf_saleor_dashboard_Notify_Discord_on_Help_Wanted_Issue -->|deploy| tgt_ci
-    wf_saleor_dashboard_Knip -->|deploy| tgt_ci
-    wf_saleor_dashboard_Lint_workflows -->|deploy| tgt_ci
-    wf_saleor_dashboard_QA -->|deploy| tgt_ci
-    wf_saleor_dashboard_New_Current_Patch_Release -->|deploy| tgt_ci
-    wf_saleor_dashboard_PR_automation -->|deploy| tgt_ci
-    wf_saleor_dashboard_PR_cleanup -->|deploy| tgt_ci
-    wf_saleor_dashboard_Prepare_Sandbox_release_pull_request -->|deploy| tgt_ci
-    wf_saleor_dashboard_Publish_container_image -->|deploy| tgt_ci
-    wf_saleor_dashboard_Run_test_manually -->|deploy| tgt_ci
-    wf_saleor_dashboard_Run_automation_tests_on_release -->|deploy| tgt_ci
-    wf_saleor_dashboard_Testing -->|deploy| tgt_ci
-    wf_saleor_dashboard_Update_GraphQL_Schema -->|deploy| tgt_ci
     wf_zulip_desktop_CodeQL_Advanced -->|deploy| tgt_ci
     wf_zulip_desktop_Node_js_CI -->|deploy| tgt_ci
     wf_zulip_desktop_Release -->|deploy| tgt_release_macos
@@ -3444,7 +3497,6 @@ flowchart TD
     wf_zulip_desktop_GitHub_Actions_Security_Analysis_with_zizmor -->|deploy| tgt_ci
     wf_self_host_Label_PR -->|deploy| tgt_ci
     wf_self_host_Build_Bitwarden_lite -->|deploy| tgt_ci
-    tgt_ci -->|host| res_azure_cloud
     wf_self_host_Cleanup_Container_Images -->|deploy| tgt_ci
     wf_self_host_SDLC___Enforce_PR_labels -->|deploy| tgt_ci
     wf_self_host_Code_Review -->|deploy| tgt_ci
@@ -3452,6 +3504,7 @@ flowchart TD
     wf_docker_zulip_Build_and_push_images_to_ghcr_io_zulip_zulip_server -->|deploy| tgt_ci
     wf_docker_zulip_Dockerfile_lint_and_build -->|deploy| tgt_ci
     wf_docker_zulip_Push_Helm_chart_to_ghcr_io_zulip_helm_charts_zulip -->|deploy| tgt_ci
+    wf_docker_zulip_Build_and_push_images_to_ghcr_io_zulip_zulip_postgresql -->|deploy| tgt_ci
     wf_docker_zulip_Lint_markdown_files_prettier -->|deploy| tgt_ci
     wf_docker_zulip_Shell_check_and_lint -->|deploy| tgt_ci
     wf_docker_zulip_Spelling -->|deploy| tgt_ci
@@ -3527,12 +3580,12 @@ flowchart TD
     wf_posthog_python_Call_Feature_Flags_Project_Workflow -->|deploy| tgt_ci
     wf_posthog_python_CI -->|deploy| tgt_ci
     wf_posthog_python_CodeQL_Advanced -->|deploy| tgt_ci
-    wf_posthog_python_Generate_references -->|deploy| tgt_ci
+    wf_posthog_python_Generate_references -->|deploy| tgt_Release
+    tgt_Release -->|host| res_ci_runner
     wf_posthog_python_Lint_PR -->|deploy| tgt_ci
     wf_posthog_python_PostHog_Upgrade -->|deploy| tgt_ci
     wf_posthog_python_Release_failure_notification -->|deploy| tgt_ci
     wf_posthog_python_Release -->|deploy| tgt_Release
-    tgt_Release -->|host| res_ci_runner
     wf_posthog_python_SDK_Compliance_Tests -->|deploy| tgt_ci
     wf_posthog_python_Handle_stale_issues_and_PRs -->|deploy| tgt_ci
     wf_helm_charts_Test_and_or_release_helm_chart -->|deploy| tgt_ci
@@ -3737,11 +3790,14 @@ flowchart TD
     tgt_auto_approve -->|host| res_ci_runner
     wf_mcp_Code_Quality -->|deploy| tgt_ci
     wf_mcp_Check_Management_API_Types -->|deploy| tgt_ci
+    wf_mcp_Label_Team_PRs_for_AI_Review -->|deploy| tgt_ci
     wf_mcp_Publish_preview -->|deploy| tgt_ci
     wf_mcp_Release -->|deploy| tgt_production
     tgt_production -->|host| res_ci_runner
     wf_mcp_Sync_Management_API_Types -->|deploy| tgt_ci
     wf_mcp_Tests -->|deploy| tgt_ci
+    wf_mcp_Validate_community_issues -->|deploy| tgt_ci
+    wf_mcp_Close_community_PRs_without_a_linked_issue -->|deploy| tgt_ci
     wf_argo_events_Changelog -->|deploy| tgt_ci
     wf_argo_events_Cherry_Pick_Single -->|deploy| tgt_ci
     wf_argo_events_Cherry_Pick -->|deploy| tgt_ci
@@ -3799,6 +3855,7 @@ flowchart TD
     wf_desktop_E2E_post_OS_commit_status -->|deploy| tgt_ci
     wf_desktop_E2E_PR_Trigger -->|deploy| tgt_ci
     wf_desktop_E2E_re_run_on_infrastructure_failure -->|deploy| tgt_ci
+    wf_desktop_i18n -->|deploy| tgt_ci
     wf_desktop_nightly_builds -->|deploy| tgt_ci
     wf_desktop_nightly_main -->|deploy| tgt_ci
     wf_desktop_nightly_rainforest -->|deploy| tgt_ci
@@ -3875,7 +3932,7 @@ flowchart TD
     wf_spreed_PHPUnit_OCI -->|deploy| tgt_ci
     wf_spreed_PHPUnit_PostgreSQL -->|deploy| tgt_ci
     wf_spreed_PHPUnit_SQLite -->|deploy| tgt_ci
-    wf_spreed_Ask_for_feedback_on_PRs -->|deploy| tgt_ci
+    wf_spreed_No_op_please_remove_this_workflow -->|deploy| tgt_ci
     wf_spreed_Static_analysis -->|deploy| tgt_ci
     wf_spreed_Apply_rector_changes -->|deploy| tgt_ci
     wf_spreed_Notify_release_relay_on_release -->|deploy| tgt_ci
@@ -3921,8 +3978,6 @@ flowchart TD
     wf_beyla_Bump_Helm_chart_version -->|deploy| tgt_ci
     wf_beyla_Release_Helm_chart -->|deploy| tgt_ci
     wf_beyla_Helm_Test -->|deploy| tgt_ci
-    wf_beyla_OBI_adoption_preflight -->|deploy| tgt_ci
-    wf_beyla_OBI_adoption_repair_worker -->|deploy| tgt_ci
     wf_beyla_Promote_patch_to_stable_release -->|deploy| tgt_ci
     wf_beyla_Push_to_GAR__main_ -->|deploy| tgt_ci
     wf_beyla_Push_to_GAR__pre_release_ -->|deploy| tgt_ci
@@ -3950,6 +4005,12 @@ flowchart TD
     wf_mastodon_android_Build_and_deploy_beta -->|deploy| tgt_ci
     wf_mastodon_android_Crowdin___Download_translations -->|deploy| tgt_ci
     wf_mastodon_android_Crowdin___Upload_translations -->|deploy| tgt_ci
+    wf_sentry_php_Backward_compatibility -->|deploy| tgt_ci
+    wf_sentry_php_CI -->|deploy| tgt_ci
+    wf_sentry_php_Decision_model_lint -->|deploy| tgt_ci
+    wf_sentry_php_PR_classifiers -->|deploy| tgt_ci
+    wf_sentry_php_Prepare_Release -->|deploy| tgt_ci
+    wf_sentry_php_Code_style_and_static_analysis -->|deploy| tgt_ci
     wf_auron_Build_amd64_Releases -->|deploy| tgt_ci
     wf_auron_Build_arm_Releases -->|deploy| tgt_ci
     wf_auron_Build_macOS_Releases -->|deploy| tgt_ci
@@ -3992,9 +4053,9 @@ flowchart TD
     wf_sentry_react_native_SwiftPM_Application -->|deploy| tgt_ci
     wf_sentry_react_native_Upload_to_Testflight -->|deploy| tgt_ci
     wf_sentry_react_native_Update_Dependencies -->|deploy| tgt_ci
+    wf_sentry_react_native_verify_pr_iOS_spike -->|deploy| tgt_ci
     wf_sentry_react_native_verify_pr_spike -->|deploy| tgt_ci
     wf_postgres_Release_AMI -->|deploy| tgt_ci
-    wf_postgres_Check_Extension_Updates -->|deploy| tgt_ci
     wf_postgres_Cleanup_Stale_Build_Resources -->|deploy| tgt_ci
     wf_postgres_CLI_Smoke_Test -->|deploy| tgt_ci
     wf_postgres_Docker_Image_Test -->|deploy| tgt_ci
@@ -4005,7 +4066,6 @@ flowchart TD
     wf_postgres_Mirror_Image -->|deploy| tgt_ci
     wf_postgres_CI -->|deploy| tgt_ci
     wf_postgres_Nix_CI_for_one_system -->|deploy| tgt_ci
-    wf_postgres_Nix_Dependency_Analysis -->|deploy| tgt_ci
     wf_postgres_PG_Release_Reminder -->|deploy| tgt_ci
     wf_postgres_public_integration_doorbell -->|deploy| tgt_ci
     wf_postgres_Release_Migrations___Prod -->|deploy| tgt_ci
@@ -4041,6 +4101,7 @@ flowchart TD
     wf_sentry_java_Enforce_License_Compliance -->|deploy| tgt_ci
     wf_sentry_java_format_code -->|deploy| tgt_ci
     wf_sentry_java_Generate_Javadocs -->|deploy| tgt_ci
+    wf_sentry_java_Nav3_Built_in_Back_Stack_Mappers_R8_Check -->|deploy| tgt_ci
     wf_sentry_java_SDK_Size_Analysis -->|deploy| tgt_ci
     wf_sentry_java_UI_Tests_Critical -->|deploy| tgt_ci
     wf_sentry_java_Integration_Tests -->|deploy| tgt_ci
@@ -4085,7 +4146,6 @@ flowchart TD
     wf_mail_Npm_audit_fix_and_compile -->|deploy| tgt_ci
     wf_mail_OpenAPI -->|deploy| tgt_ci
     wf_mail_Packaging -->|deploy| tgt_ci
-    wf_mail_Ask_for_feedback_on_PRs -->|deploy| tgt_ci
     wf_mail_Static_analysis -->|deploy| tgt_ci
     wf_mail_Notify_release_relay_on_release -->|deploy| tgt_ci
     wf_mail_REUSE_Compliance_Check -->|deploy| tgt_ci
@@ -4188,6 +4248,7 @@ flowchart TD
     wf_sentry_symfony_CI -->|deploy| tgt_ci
     wf_photos_Block_merges_for_EOL -->|deploy| tgt_ci
     wf_photos_Block_merges_during_freezes -->|deploy| tgt_ci
+    wf_photos_Block_migrations_on_stable_branches -->|deploy| tgt_ci
     wf_photos_Block_unconventional_commits -->|deploy| tgt_ci
     wf_photos_Auto_approve_Dependabot_PRs -->|deploy| tgt_ci
     wf_photos_Block_fixup_and_squash_commits -->|deploy| tgt_ci
@@ -4205,7 +4266,6 @@ flowchart TD
     wf_photos_PHPUnit_PostgreSQL -->|deploy| tgt_ci
     wf_photos_PHPUnit_SQLite -->|deploy| tgt_ci
     wf_photos_Playwright_Tests -->|deploy| tgt_ci
-    wf_photos_Ask_for_feedback_on_PRs -->|deploy| tgt_ci
     wf_photos_Static_analysis -->|deploy| tgt_ci
     wf_photos_Apply_rector_changes -->|deploy| tgt_ci
     wf_photos_REUSE_Compliance_Check -->|deploy| tgt_ci
@@ -4345,7 +4405,7 @@ flowchart TD
     wf_richdocuments_PHPUnit_PostgreSQL -->|deploy| tgt_ci
     wf_richdocuments_PHPUnit_SQLite -->|deploy| tgt_ci
     wf_richdocuments_Playwright_Tests -->|deploy| tgt_ci
-    wf_richdocuments_Ask_for_feedback_on_PRs -->|deploy| tgt_ci
+    wf_richdocuments_No_op_please_remove_this_workflow -->|deploy| tgt_ci
     wf_richdocuments_Static_analysis -->|deploy| tgt_ci
     wf_richdocuments_Notify_release_relay_on_release -->|deploy| tgt_ci
     wf_richdocuments_REUSE_Compliance_Check -->|deploy| tgt_ci
@@ -4461,7 +4521,7 @@ flowchart TD
     wf_groupfolders_PHPUnit_SQLite___S3 -->|deploy| tgt_ci
     wf_groupfolders_PHPUnit_SQLite -->|deploy| tgt_ci
     wf_groupfolders_Playwright_Tests -->|deploy| tgt_ci
-    wf_groupfolders_Ask_for_feedback_on_PRs -->|deploy| tgt_ci
+    wf_groupfolders_No_op_please_remove_this_workflow -->|deploy| tgt_ci
     wf_groupfolders_Notify_release_relay_on_release -->|deploy| tgt_ci
     wf_groupfolders_REUSE_Compliance_Check -->|deploy| tgt_ci
     wf_groupfolders_Update_workflows -->|deploy| tgt_ci
@@ -4472,7 +4532,9 @@ flowchart TD
     wf_cayenne_verify_PR_5_0 -->|deploy| tgt_ci
     wf_skills_Sync_Halo_skills -->|deploy| tgt_ci
     wf_skills_Check_GitHub_Actions -->|deploy| tgt_ci
+    wf_notifications_engine_CI -->|deploy| tgt_ci
     wf_twofactor_totp_Block_merges_during_freezes -->|deploy| tgt_ci
+    wf_twofactor_totp_Block_migrations_on_stable_branches -->|deploy| tgt_ci
     wf_twofactor_totp_Compile_Command -->|deploy| tgt_ci
     wf_twofactor_totp_Block_fixup_and_squash_commits -->|deploy| tgt_ci
     wf_twofactor_totp_Lint_eslint -->|deploy| tgt_ci
@@ -4484,7 +4546,7 @@ flowchart TD
     wf_twofactor_totp_Npm_audit_fix_and_compile -->|deploy| tgt_ci
     wf_twofactor_totp_Build_Javascript -->|deploy| tgt_ci
     wf_twofactor_totp_Playwright_E2E_Tests -->|deploy| tgt_ci
-    wf_twofactor_totp_Ask_for_feedback_on_PRs -->|deploy| tgt_ci
+    wf_twofactor_totp_No_op_please_remove_this_workflow -->|deploy| tgt_ci
     wf_twofactor_totp_Static_analysis -->|deploy| tgt_ci
     wf_twofactor_totp_Notify_release_relay_on_release -->|deploy| tgt_ci
     wf_twofactor_totp_REUSE_Compliance_Check -->|deploy| tgt_ci
@@ -4609,7 +4671,7 @@ flowchart TD
     wf_files_mindmap_Lint_eslint -->|deploy| tgt_ci
     wf_files_mindmap_Node_tests -->|deploy| tgt_ci
     wf_files_mindmap_Npm_audit_fix_and_compile -->|deploy| tgt_ci
-    wf_files_mindmap_Ask_for_feedback_on_PRs -->|deploy| tgt_ci
+    wf_files_mindmap_No_op_please_remove_this_workflow -->|deploy| tgt_ci
     wf_files_mindmap_Notify_release_relay_on_release -->|deploy| tgt_ci
     wf_files_mindmap_Update_workflows -->|deploy| tgt_ci
     wf_chart_Test_chart -->|deploy| tgt_ci
@@ -4625,15 +4687,14 @@ flowchart TD
     wf_user_oidc_Integration_tests -->|deploy| tgt_ci
     wf_user_oidc_Lint_eslint -->|deploy| tgt_ci
     wf_user_oidc_Lint -->|deploy| tgt_ci
-    wf_user_oidc_Node -->|deploy| tgt_ci
+    wf_user_oidc_Build_Javascript -->|deploy| tgt_ci
     wf_user_oidc_OpenAPI -->|deploy| tgt_ci
     wf_user_oidc_PHPUnit -->|deploy| tgt_ci
-    wf_user_oidc_Ask_for_feedback_on_PRs -->|deploy| tgt_ci
-    wf_user_oidc_Psalm_Static_analysis -->|deploy| tgt_ci
+    wf_user_oidc_No_op_please_remove_this_workflow -->|deploy| tgt_ci
+    wf_user_oidc_Static_analysis -->|deploy| tgt_ci
     wf_user_oidc_Notify_release_relay_on_release -->|deploy| tgt_ci
     wf_user_oidc_REUSE_Compliance_Check -->|deploy| tgt_ci
     wf_user_oidc_Update_workflows -->|deploy| tgt_ci
-    wf_user_oidc_Auto_approve_nextcloud_ocp -->|deploy| tgt_ci
     wf_user_oidc_Update_nextcloud_ocp -->|deploy| tgt_ci
     wf_duckgres__image_build -->|deploy| tgt_ci
     wf_duckgres_CI -->|deploy| tgt_ci
@@ -4728,6 +4789,7 @@ flowchart TD
     wf_mattermost_plugin_starter_template_Scorecards_supply_chain_security -->|deploy| tgt_ci
     wf_notifications_Block_merges_for_EOL -->|deploy| tgt_ci
     wf_notifications_Block_merges_during_freezes -->|deploy| tgt_ci
+    wf_notifications_Block_migrations_on_stable_branches -->|deploy| tgt_ci
     wf_notifications_Block_unconventional_commits -->|deploy| tgt_ci
     wf_notifications_Compile_Command -->|deploy| tgt_ci
     wf_notifications_OpenAPI_Command -->|deploy| tgt_ci
@@ -4746,7 +4808,7 @@ flowchart TD
     wf_notifications_PHPUnit_OCI -->|deploy| tgt_ci
     wf_notifications_PHPUnit_PostgreSQL -->|deploy| tgt_ci
     wf_notifications_PHPUnit_SQLite -->|deploy| tgt_ci
-    wf_notifications_Ask_for_feedback_on_PRs -->|deploy| tgt_ci
+    wf_notifications_No_op_please_remove_this_workflow -->|deploy| tgt_ci
     wf_notifications_Static_analysis -->|deploy| tgt_ci
     wf_notifications_REUSE_Compliance_Check -->|deploy| tgt_ci
     wf_notifications_Update_workflows -->|deploy| tgt_ci
@@ -4780,6 +4842,7 @@ flowchart TD
     wf_SDK_Test -->|deploy| tgt_ci
     wf_serverinfo_AI_Policy -->|deploy| tgt_ci
     wf_serverinfo_Block_merges_during_freezes -->|deploy| tgt_ci
+    wf_serverinfo_Block_migrations_on_stable_branches -->|deploy| tgt_ci
     wf_serverinfo_Block_unconventional_commits -->|deploy| tgt_ci
     wf_serverinfo_Compile_Command -->|deploy| tgt_ci
     wf_serverinfo_Auto_approve_Dependabot_PRs -->|deploy| tgt_ci
@@ -4795,7 +4858,7 @@ flowchart TD
     wf_serverinfo_PHPUnit_OCI -->|deploy| tgt_ci
     wf_serverinfo_PHPUnit_PostgreSQL -->|deploy| tgt_ci
     wf_serverinfo_PHPUnit_SQLite -->|deploy| tgt_ci
-    wf_serverinfo_Ask_for_feedback_on_PRs -->|deploy| tgt_ci
+    wf_serverinfo_No_op_please_remove_this_workflow -->|deploy| tgt_ci
     wf_serverinfo_Static_analysis -->|deploy| tgt_ci
     wf_serverinfo_REUSE_Compliance_Check -->|deploy| tgt_ci
     wf_serverinfo_Update_workflows -->|deploy| tgt_ci
@@ -4871,6 +4934,7 @@ flowchart TD
     wf_sdk_internal_Update_Bindings -->|deploy| tgt_ci
     wf_sdk_internal_Verifpal -->|deploy| tgt_ci
     wf_sdk_internal_Version_Bump -->|deploy| tgt_ci
+    wf_rails_failover_CI -->|deploy| tgt_ci
     wf_mkdocs_techdocs_core_Close_Stale_Issues_and_PRs_Automatically -->|deploy| tgt_ci
     wf_mkdocs_techdocs_core_Lint_using_PSF_s_black_linter -->|deploy| tgt_ci
     wf_mkdocs_techdocs_core_manual_versioning -->|deploy| tgt_ci
@@ -4887,8 +4951,10 @@ flowchart TD
     wf_mattermost_plugin_zoom_issue_add -->|deploy| tgt_ci
     wf_mattermost_plugin_jira_ci -->|deploy| tgt_ci
     wf_mattermost_plugin_jira_CodeQL -->|deploy| tgt_ci
+    wf_mattermost_plugin_jira_e2e_upgrade -->|deploy| tgt_ci
     wf_mattermost_plugin_jira_e2e -->|deploy| tgt_ci
     wf_user_saml_Build_and_publish_app_release -->|deploy| tgt_ci
+    wf_user_saml_Block_migrations_on_stable_branches -->|deploy| tgt_ci
     wf_user_saml_Samba_Kerberos_SSO -->|deploy| tgt_ci
     wf_user_saml_Integration_tests -->|deploy| tgt_ci
     wf_user_saml_Lint_info_xml -->|deploy| tgt_ci
@@ -4950,6 +5016,7 @@ flowchart TD
     wf_mattermost_plugin_demo_e2e -->|deploy| tgt_ci
     wf_zulipbot_Node_js_CI -->|deploy| tgt_ci
     wf_zulipbot_GitHub_Actions_Security_Analysis_with_zizmor -->|deploy| tgt_ci
+    wf_posthog_android_App_Functions_E2E -->|deploy| tgt_ci
     wf_posthog_android_Build___Test -->|deploy| tgt_ci
     wf_posthog_android_Changeset_hygiene -->|deploy| tgt_ci
     wf_posthog_android_CodeQL_Advanced -->|deploy| tgt_ci
@@ -4980,7 +5047,6 @@ flowchart TD
     wf_ch_ci -->|deploy| tgt_ci
     wf_gscan_Check_Links -->|deploy| tgt_ci
     wf_gscan_CI -->|deploy| tgt_ci
-    wf_gscan_Deploy -->|deploy| tgt_ci
     wf_gscan_Publish -->|deploy| tgt_ci
     wf_Edition_Test -->|deploy| tgt_ci
     wf_community_Auto_Assign -->|deploy| tgt_ci
@@ -5040,6 +5106,7 @@ flowchart TD
     wf_traces_drilldown_Verify_i18n_markup_has_been_committed -->|deploy| tgt_ci
     wf_traces_drilldown_Latest_Grafana_API_compatibility_check -->|deploy| tgt_ci
     wf_traces_drilldown_PR_Title_Validation -->|deploy| tgt_ci
+    wf_traces_drilldown_Refresh_Assistant_approvals -->|deploy| tgt_ci
     wf_traces_drilldown_Release_Please -->|deploy| tgt_ci
     wf_traces_drilldown_Close_stale_issues_and_PRs -->|deploy| tgt_ci
     wf_cli_Clear_staging_cloud_projects -->|deploy| tgt_ci
@@ -5054,6 +5121,14 @@ flowchart TD
     wf_langfuse_cli_Check_GitHub_Actions -->|deploy| tgt_ci
     wf_mattermost_load_test_ng_ci -->|deploy| tgt_ci
     wf_passwordless_client_js_Main -->|deploy| tgt_ci
+    wf_posthog_elixir_Call_Feature_Flags_Project_Workflow -->|deploy| tgt_ci
+    wf_posthog_elixir_CI -->|deploy| tgt_ci
+    wf_posthog_elixir_CodeQL_Advanced -->|deploy| tgt_ci
+    wf_posthog_elixir_Lint_PR -->|deploy| tgt_ci
+    wf_posthog_elixir_Release_failure_notification -->|deploy| tgt_ci
+    wf_posthog_elixir_Release -->|deploy| tgt_Release
+    wf_posthog_elixir_SDK_Compliance_Tests -->|deploy| tgt_ci
+    wf_posthog_elixir_Handle_stale_issues_and_PRs -->|deploy| tgt_ci
     wf_unused_Go -->|deploy| tgt_ci
     wf_unused_Publish -->|deploy| tgt_ci
     wf_rocketchat_compose_Generate_AIO_docker_file -->|deploy| tgt_ci
@@ -5076,7 +5151,7 @@ flowchart TD
     wf_posthog_rs_CI -->|deploy| tgt_ci
     wf_posthog_rs_CodeQL_Advanced -->|deploy| tgt_ci
     wf_posthog_rs_Build_C_bindings -->|deploy| tgt_ci
-    wf_posthog_rs_Generate_references -->|deploy| tgt_ci
+    wf_posthog_rs_Generate_references -->|deploy| tgt_Release
     wf_posthog_rs_PostHog_Upgrade -->|deploy| tgt_ci
     wf_posthog_rs_Release_failure_notification -->|deploy| tgt_ci
     wf_posthog_rs_Release -->|deploy| tgt_Release
@@ -5093,7 +5168,7 @@ flowchart TD
     wf_posthog_go_Call_Feature_Flags_Project_Workflow -->|deploy| tgt_ci
     wf_posthog_go_CodeQL_Advanced -->|deploy| tgt_ci
     wf_posthog_go_Check_Formatting -->|deploy| tgt_ci
-    wf_posthog_go_Generate_references -->|deploy| tgt_ci
+    wf_posthog_go_Generate_references -->|deploy| tgt_Release
     wf_posthog_go_Lint_PR -->|deploy| tgt_ci
     wf_posthog_go_PostHog_Upgrade -->|deploy| tgt_ci
     wf_posthog_go_Release_failure_notification -->|deploy| tgt_ci
@@ -5149,49 +5224,4 @@ flowchart TD
     wf_services_home_assistant_io_Test -->|deploy| tgt_ci
     wf_nodecmsguide_CI -->|deploy| tgt_ci
     wf_nodecmsguide_Smoke__real_GitHub_ -->|deploy| tgt_ci
-    wf_atruss_code_atlas_Add_to_Master_Project -->|deploy| tgt_ci
-    wf_atruss_code_atlas_Manual_Full_Corpus_Benchmark -->|deploy| tgt_ci
-    wf_atruss_code_atlas_Scheduled_Repo_Exports___Portal_Refresh__Daily___Weekly_ -->|deploy| tgt_ci
-    wf_atruss_code_atlas_Deploy_Material_UI_to_GitHub_Pages -->|deploy| tgt_github_pages
-    wf_atruss_code_atlas_CI_Suite -->|deploy| tgt_ci
-    wf_eShop_Markdownlint -->|deploy| tgt_ci
-    wf_eShop_Playwright_Tests_for_eShop -->|deploy| tgt_ci
-    wf_eShop_eShop_Pull_Request_Validation____NET_MAUI -->|deploy| tgt_ci
-    wf_eShop_eShop_Pull_Request_Validation -->|deploy| tgt_ci
-    wf_eShop_Verify -->|deploy| tgt_ci
-    wf_eShopOnWeb_eShopOnWeb_Build_and_Test -->|deploy| tgt_ci
-    wf_eShopOnWeb_eShopOnWeb___Code_Index -->|deploy| tgt_ci
-    wf_todo_nodejs_mongo_terraform_azure_dev_yml -->|deploy| tgt_ci
-    wf_spring_petclinic_Deploy_and_Test_Cluster -->|deploy| tgt_ci
-    wf_spring_petclinic_Java_CI_with_Gradle -->|deploy| tgt_ci
-    wf_spring_petclinic_Java_CI_with_Maven -->|deploy| tgt_ci
-    wf_notifications_engine_CI -->|deploy| tgt_ci
-    wf_vaultwarden_Build -->|deploy| tgt_ci
-    wf_vaultwarden_Check_templates -->|deploy| tgt_ci
-    wf_vaultwarden_Hadolint -->|deploy| tgt_ci
-    wf_vaultwarden_Release_dry_run -->|deploy| tgt_ci
-    wf_vaultwarden_Release -->|deploy| tgt_release
-    tgt_release -->|host| res_container_registry
-    wf_vaultwarden_Cleanup -->|deploy| tgt_ci
-    wf_vaultwarden_SDK_live_tests -->|deploy| tgt_ci
-    wf_vaultwarden_Trivy -->|deploy| tgt_ci
-    wf_vaultwarden_Code_Spell_Checking -->|deploy| tgt_ci
-    wf_vaultwarden_Security_Analysis_with_zizmor -->|deploy| tgt_ci
-    wf_rails_failover_CI -->|deploy| tgt_ci
-    wf_sentry_php_Backward_compatibility -->|deploy| tgt_ci
-    wf_sentry_php_CI -->|deploy| tgt_ci
-    wf_sentry_php_Decision_model_lint -->|deploy| tgt_ci
-    wf_sentry_php_PR_classifiers -->|deploy| tgt_ci
-    wf_sentry_php_Prepare_Release -->|deploy| tgt_ci
-    wf_sentry_php_Code_style_and_static_analysis -->|deploy| tgt_ci
-    wf_posthog_elixir_Call_Feature_Flags_Project_Workflow -->|deploy| tgt_ci
-    wf_posthog_elixir_CI -->|deploy| tgt_ci
-    wf_posthog_elixir_CodeQL_Advanced -->|deploy| tgt_ci
-    wf_posthog_elixir_Lint_PR -->|deploy| tgt_ci
-    wf_posthog_elixir_Release_failure_notification -->|deploy| tgt_ci
-    wf_posthog_elixir_Release -->|deploy| tgt_Release
-    wf_posthog_elixir_SDK_Compliance_Tests -->|deploy| tgt_ci
-    wf_posthog_elixir_Handle_stale_issues_and_PRs -->|deploy| tgt_ci
-    wf_docker_Images -->|deploy| tgt_ci
-    wf_docker_update_sh -->|deploy| tgt_ci
 ```

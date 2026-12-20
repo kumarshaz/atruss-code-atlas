@@ -6,34 +6,34 @@ description: Arc42 and Pipeline report for getsentry/self-hosted
 # Repository Architecture Analysis: getsentry/self-hosted
 
 ## Metadata
-- **SHA**: `eeb8a34169b2e19bc36383020887b8b0c4b207d3`
+- **SHA**: `e88e2b97d29b7e1104796aed637f84f69bfc41cb`
 - **Primary Ecosystem**: Python
 
 ## Quality Metrics
 - **ast_engine**: tree-sitter
-- **avg_cognitive_complexity**: 0.97
-- **avg_cyclomatic_complexity**: 1.38
+- **avg_cognitive_complexity**: 1.3
+- **avg_cyclomatic_complexity**: 1.46
 - **component_count**: 3
 - **dead_code_count**: 1
 - **dead_code_symbols**: 1 entry(ies)
-- **duplication_pct**: 51.68
-- **file_complexities**: 11 entry(ies)
-- **files_analyzed**: 13
+- **duplication_pct**: 49.16
+- **file_complexities**: 12 entry(ies)
+- **files_analyzed**: 14
 - **fitness_passed**: False
 - **fitness_violation_count**: 1
 - **framework**: Unknown
-- **import_edges**: 70 entry(ies)
-- **loc**: 1814
-- **max_cognitive_complexity**: 12
+- **import_edges**: 75 entry(ies)
+- **loc**: 1872
+- **max_cognitive_complexity**: 13
 - **max_cyclomatic_complexity**: 10
-- **sloc**: 1168
+- **sloc**: 1210
 - **test_file_count**: 4
 
 # Architecture: getsentry/self-hosted
 
 ## Context
 - **Repository**: `getsentry/self-hosted`
-- **SHA**: `eeb8a34169b2e19bc36383020887b8b0c4b207d3`
+- **SHA**: `e88e2b97d29b7e1104796aed637f84f69bfc41cb`
 - **Ecosystem**: Python
 - **Framework**: Unknown
 
@@ -63,20 +63,20 @@ graph TD;
 
 - **Overall Grade**: `F` (56.05/100)
 - **Technical Debt Score**: 43.95
-- **Estimated Remediation Effort**: 63.57h
+- **Estimated Remediation Effort**: 63.07h
 
 | Dimension | Grade | Score | Weight | Details |
 | :--- | :---: | :---: | :---: | :--- |
-| Code Quality | `C` | 73.00 | 0.20 | avg_cc=1.38, max_cc=10, duplication=51.68%, dead_code=1 |
+| Code Quality | `C` | 73.00 | 0.20 | avg_cc=1.46, max_cc=10, duplication=49.16%, dead_code=1 |
 | Dependency Health | `A` | 96.36 | 0.15 | dependencies=55, outdated=0, vulnerable=4, has_lockfile=True |
-| Maintainability | `B` | 84.00 | 0.15 | avg_cognitive=0.97, max_cognitive=12, fitness_violations=1, oversized_files=2 |
+| Maintainability | `B` | 84.00 | 0.15 | avg_cognitive=1.30, max_cognitive=13, fitness_violations=1, oversized_files=2 |
 | Pipeline Health | `F` | 26.00 | 0.15 | workflows=7, operational_antipatterns=11, parallel_branches=True |
 | Security | `F` | 0.00 | 0.20 | vulnerabilities=18, secrets=1, pipeline_security_findings=5 |
 | Test Coverage | `C` | 70.00 | 0.15 | coverage=unavailable, ci_test_job=True, test_files_detected=True |
 
 ## Architecture Fitness & Workspace Boundaries
 
-- **[MEDIUM] `ATRUSS-ARCH-005` (COMPLEXITY_THRESHOLD)**: Repository duplication_pct (51.68) exceeds policy threshold (15.0).
+- **[MEDIUM] `ATRUSS-ARCH-005` (COMPLEXITY_THRESHOLD)**: Repository duplication_pct (49.16) exceeds policy threshold (15.0).
 
 ## Supply Chain Dependencies, Vulnerabilities & Secrets
 
@@ -103,7 +103,7 @@ graph TD;
 - **[MEDIUM] `PYSEC-2026-3554`** `cryptography` `48.0.1` (fixed: `none`, REACHABLE_FROM_RUNTIME)
 
 ### Secret Findings (Redacted)
-- **[CRITICAL] `ATRUSS-SEC-004`** at `sentry/config.example.yml:135` (`-----BEGIN ... PRIVATE KEY----- [REDACTED]`)
+- **[CRITICAL] `ATRUSS-SEC-004`** at `sentry/config.example.yml:141` (`-----BEGIN ... PRIVATE KEY----- [REDACTED]`)
 
 ### Inventory Sample
 - `beautifulsoup4` `4.14.2` (PyPI, `uv.lock`)
@@ -148,8 +148,8 @@ flowchart LR
     classDef atlasJob fill:#171c22,stroke:#8d9199,stroke-width:1px,color:#dfe3eb
     classDef atlasTarget fill:#005227,stroke:#8bd99b,stroke-width:1.5px,color:#a7f6b6
     subgraph code_modules["Code Modules"]
-        mod_6365dde1_1cfc_491b_b943_f0a8342d4c9b["6365dde1-1cfc-491b-b943-f0a8342d4c9b"]:::atlasCategory
         mod__integration_test_custom_ca_roots["_integration-test/custom-ca-roots"]:::atlasCategory
+        mod_c22f9610_974c_4b06_8fa6_d3a3f4712111["c22f9610-974c-4b06-8fa6-d3a3f4712111"]:::atlasCategory
         mod_clickhouse["clickhouse"]:::atlasCategory
         mod_cron["cron"]:::atlasCategory
         mod_sentry["sentry"]:::atlasCategory
@@ -172,8 +172,8 @@ flowchart LR
         env_fast_revert["fast-revert"]:::atlasTarget
     end
     job_fast_revert_yml_revert -->|DEPLOYS_TO| env_fast_revert
-    mod_6365dde1_1cfc_491b_b943_f0a8342d4c9b -->|PACKAGED_BY| art_docker_compose_yml
     mod__integration_test_custom_ca_roots -->|PACKAGED_BY| art__integration_test_custom_ca_roots_docker_compose_test_yml
+    mod_c22f9610_974c_4b06_8fa6_d3a3f4712111 -->|PACKAGED_BY| art_docker_compose_yml
     mod_clickhouse -->|PACKAGED_BY| art_clickhouse_Dockerfile
     mod_clickhouse -->|PACKAGED_BY| art_docker_compose_yml
     mod_cron -->|PACKAGED_BY| art_cron_Dockerfile
@@ -186,8 +186,8 @@ flowchart LR
 ```
 
 - `fast-revert.yml#revert` (ci_job) --[DEPLOYS_TO]--> `fast-revert` (environment)
-- `6365dde1-1cfc-491b-b943-f0a8342d4c9b` (code_module) --[PACKAGED_BY]--> `docker-compose.yml` (container)
 - `_integration-test/custom-ca-roots` (code_module) --[PACKAGED_BY]--> `_integration-test/custom-ca-roots/docker-compose.test.yml` (container)
+- `c22f9610-974c-4b06-8fa6-d3a3f4712111` (code_module) --[PACKAGED_BY]--> `docker-compose.yml` (container)
 - `clickhouse` (code_module) --[PACKAGED_BY]--> `clickhouse/Dockerfile` (container)
 - `clickhouse` (code_module) --[PACKAGED_BY]--> `docker-compose.yml` (container)
 - `cron` (code_module) --[PACKAGED_BY]--> `cron/Dockerfile` (container)

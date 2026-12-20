@@ -1026,10 +1026,42 @@
               }
             },
             {
+              "id": "GHSA-76g2-x83x-73r7",
+              "name": "VULNERABILITY_GHSA-76g2-x83x-73r7",
+              "shortDescription": {
+                "text": "Known vulnerability GHSA-76g2-x83x-73r7 affecting django."
+              },
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "properties": {
+                "tags": [
+                  "atruss",
+                  "vulnerability"
+                ]
+              }
+            },
+            {
               "id": "GHSA-78g4-xqwv-q3g8",
               "name": "VULNERABILITY_GHSA-78g4-xqwv-q3g8",
               "shortDescription": {
                 "text": "Known vulnerability GHSA-78g4-xqwv-q3g8 affecting pillow."
+              },
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "properties": {
+                "tags": [
+                  "atruss",
+                  "vulnerability"
+                ]
+              }
+            },
+            {
+              "id": "GHSA-7cqx-w4gp-37v7",
+              "name": "VULNERABILITY_GHSA-7cqx-w4gp-37v7",
+              "shortDescription": {
+                "text": "Known vulnerability GHSA-7cqx-w4gp-37v7 affecting django."
               },
               "defaultConfiguration": {
                 "level": "warning"
@@ -1250,6 +1282,22 @@
               }
             },
             {
+              "id": "GHSA-8rmj-xgq5-w9qm",
+              "name": "VULNERABILITY_GHSA-8rmj-xgq5-w9qm",
+              "shortDescription": {
+                "text": "Known vulnerability GHSA-8rmj-xgq5-w9qm affecting django."
+              },
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "properties": {
+                "tags": [
+                  "atruss",
+                  "vulnerability"
+                ]
+              }
+            },
+            {
               "id": "GHSA-8rrh-rw8j-w5fx",
               "name": "VULNERABILITY_GHSA-8rrh-rw8j-w5fx",
               "shortDescription": {
@@ -1318,6 +1366,22 @@
               "name": "VULNERABILITY_GHSA-9vhv-jxww-xfm5",
               "shortDescription": {
                 "text": "Known vulnerability GHSA-9vhv-jxww-xfm5 affecting filelock."
+              },
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "properties": {
+                "tags": [
+                  "atruss",
+                  "vulnerability"
+                ]
+              }
+            },
+            {
+              "id": "GHSA-c37w-4pqp-2hm7",
+              "name": "VULNERABILITY_GHSA-c37w-4pqp-2hm7",
+              "shortDescription": {
+                "text": "Known vulnerability GHSA-c37w-4pqp-2hm7 affecting django."
               },
               "defaultConfiguration": {
                 "level": "warning"
@@ -2178,6 +2242,22 @@
               }
             },
             {
+              "id": "GHSA-mxcg-2f2x-4q92",
+              "name": "VULNERABILITY_GHSA-mxcg-2f2x-4q92",
+              "shortDescription": {
+                "text": "Known vulnerability GHSA-mxcg-2f2x-4q92 affecting django."
+              },
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "properties": {
+                "tags": [
+                  "atruss",
+                  "vulnerability"
+                ]
+              }
+            },
+            {
               "id": "GHSA-p4wg-p73j-c528",
               "name": "VULNERABILITY_GHSA-p4wg-p73j-c528",
               "shortDescription": {
@@ -2498,6 +2578,22 @@
               }
             },
             {
+              "id": "GHSA-rpcg-ffqj-qpjw",
+              "name": "VULNERABILITY_GHSA-rpcg-ffqj-qpjw",
+              "shortDescription": {
+                "text": "Known vulnerability GHSA-rpcg-ffqj-qpjw affecting django."
+              },
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "properties": {
+                "tags": [
+                  "atruss",
+                  "vulnerability"
+                ]
+              }
+            },
+            {
               "id": "GHSA-v3c8-3pr6-gr7p",
               "name": "VULNERABILITY_GHSA-v3c8-3pr6-gr7p",
               "shortDescription": {
@@ -2790,6 +2886,22 @@
               "name": "VULNERABILITY_GHSA-x746-7m8f-x49c",
               "shortDescription": {
                 "text": "Known vulnerability GHSA-x746-7m8f-x49c affecting starlette."
+              },
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "properties": {
+                "tags": [
+                  "atruss",
+                  "vulnerability"
+                ]
+              }
+            },
+            {
+              "id": "GHSA-x869-hccf-fv7r",
+              "name": "VULNERABILITY_GHSA-x869-hccf-fv7r",
+              "shortDescription": {
+                "text": "Known vulnerability GHSA-x869-hccf-fv7r affecting django."
               },
               "defaultConfiguration": {
                 "level": "warning"
@@ -4875,6 +4987,33 @@
           }
         },
         {
+          "ruleId": "ATRUSS-PIPE-001",
+          "level": "error",
+          "message": {
+            "text": "CRITICAL: Job 'generate-references' performs deployment without upstream test gates ('needs:' block is empty)."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": ".github/workflows/generate-references.yml",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 11,
+                  "endLine": 69
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "CRITICAL",
+            "category": "pipeline",
+            "repository": "PostHog/posthog-python",
+            "remediation": "Add a 'needs:' dependency on a test or verification job before executing deployment steps."
+          }
+        },
+        {
           "ruleId": "ATRUSS-PIPE-012",
           "level": "note",
           "message": {
@@ -4889,7 +5028,7 @@
                 },
                 "region": {
                   "startLine": 11,
-                  "endLine": 65
+                  "endLine": 69
                 }
               }
             }
@@ -4943,7 +5082,7 @@
                 },
                 "region": {
                   "startLine": 81,
-                  "endLine": 291
+                  "endLine": 292
                 }
               }
             }
@@ -4969,62 +5108,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 301,
-                  "endLine": 490
-                }
-              }
-            }
-          ],
-          "properties": {
-            "severity": "LOW",
-            "category": "pipeline",
-            "repository": "PostHog/posthog-python",
-            "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
-          }
-        },
-        {
-          "ruleId": "ATRUSS-PIPE-001",
-          "level": "error",
-          "message": {
-            "text": "CRITICAL: Job 'dry-run-testpypi' performs deployment without upstream test gates ('needs:' block is empty)."
-          },
-          "locations": [
-            {
-              "physicalLocation": {
-                "artifactLocation": {
-                  "uri": ".github/workflows/release.yml",
-                  "uriBaseId": "%SRCROOT%"
-                },
-                "region": {
-                  "startLine": 499,
-                  "endLine": 553
-                }
-              }
-            }
-          ],
-          "properties": {
-            "severity": "CRITICAL",
-            "category": "pipeline",
-            "repository": "PostHog/posthog-python",
-            "remediation": "Add a 'needs:' dependency on a test or verification job before executing deployment steps."
-          }
-        },
-        {
-          "ruleId": "ATRUSS-PIPE-012",
-          "level": "note",
-          "message": {
-            "text": "Job 'dry-run-testpypi' omits 'timeout-minutes', risking 360-minute hung runners."
-          },
-          "locations": [
-            {
-              "physicalLocation": {
-                "artifactLocation": {
-                  "uri": ".github/workflows/release.yml",
-                  "uriBaseId": "%SRCROOT%"
-                },
-                "region": {
-                  "startLine": 499,
-                  "endLine": 553
+                  "startLine": 302,
+                  "endLine": 491
                 }
               }
             }
@@ -5050,8 +5135,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 555,
-                  "endLine": 571
+                  "startLine": 492,
+                  "endLine": 508
                 }
               }
             }
@@ -5077,8 +5162,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 573,
-                  "endLine": 616
+                  "startLine": 510,
+                  "endLine": 553
                 }
               }
             }
@@ -17367,240 +17452,6 @@
           }
         },
         {
-          "ruleId": "GHSA-2q44-jvmf-fqjp",
-          "level": "warning",
-          "message": {
-            "text": "[GHSA-2q44-jvmf-fqjp] django 5.2.17: Vulnerable package django"
-          },
-          "locations": [
-            {
-              "physicalLocation": {
-                "artifactLocation": {
-                  "uri": "integration_tests/django5/pyproject.toml",
-                  "uriBaseId": "%SRCROOT%"
-                },
-                "region": {
-                  "startLine": 6,
-                  "endLine": 6
-                }
-              }
-            }
-          ],
-          "properties": {
-            "severity": "MEDIUM",
-            "category": "vulnerability",
-            "repository": "PostHog/posthog-python"
-          }
-        },
-        {
-          "ruleId": "GHSA-6v66-qxmf-99r3",
-          "level": "warning",
-          "message": {
-            "text": "[GHSA-6v66-qxmf-99r3] django 5.2.17: Vulnerable package django"
-          },
-          "locations": [
-            {
-              "physicalLocation": {
-                "artifactLocation": {
-                  "uri": "integration_tests/django5/pyproject.toml",
-                  "uriBaseId": "%SRCROOT%"
-                },
-                "region": {
-                  "startLine": 6,
-                  "endLine": 6
-                }
-              }
-            }
-          ],
-          "properties": {
-            "severity": "MEDIUM",
-            "category": "vulnerability",
-            "repository": "PostHog/posthog-python"
-          }
-        },
-        {
-          "ruleId": "GHSA-863v-qwvv-xg3r",
-          "level": "warning",
-          "message": {
-            "text": "[GHSA-863v-qwvv-xg3r] django 5.2.17: Vulnerable package django"
-          },
-          "locations": [
-            {
-              "physicalLocation": {
-                "artifactLocation": {
-                  "uri": "integration_tests/django5/pyproject.toml",
-                  "uriBaseId": "%SRCROOT%"
-                },
-                "region": {
-                  "startLine": 6,
-                  "endLine": 6
-                }
-              }
-            }
-          ],
-          "properties": {
-            "severity": "MEDIUM",
-            "category": "vulnerability",
-            "repository": "PostHog/posthog-python"
-          }
-        },
-        {
-          "ruleId": "GHSA-c7wh-8726-4mmj",
-          "level": "warning",
-          "message": {
-            "text": "[GHSA-c7wh-8726-4mmj] django 5.2.17: Vulnerable package django"
-          },
-          "locations": [
-            {
-              "physicalLocation": {
-                "artifactLocation": {
-                  "uri": "integration_tests/django5/pyproject.toml",
-                  "uriBaseId": "%SRCROOT%"
-                },
-                "region": {
-                  "startLine": 6,
-                  "endLine": 6
-                }
-              }
-            }
-          ],
-          "properties": {
-            "severity": "MEDIUM",
-            "category": "vulnerability",
-            "repository": "PostHog/posthog-python"
-          }
-        },
-        {
-          "ruleId": "GHSA-cc89-hg86-h2hx",
-          "level": "warning",
-          "message": {
-            "text": "[GHSA-cc89-hg86-h2hx] django 5.2.17: Vulnerable package django"
-          },
-          "locations": [
-            {
-              "physicalLocation": {
-                "artifactLocation": {
-                  "uri": "integration_tests/django5/pyproject.toml",
-                  "uriBaseId": "%SRCROOT%"
-                },
-                "region": {
-                  "startLine": 6,
-                  "endLine": 6
-                }
-              }
-            }
-          ],
-          "properties": {
-            "severity": "MEDIUM",
-            "category": "vulnerability",
-            "repository": "PostHog/posthog-python"
-          }
-        },
-        {
-          "ruleId": "GHSA-fh3p-824r-m74q",
-          "level": "warning",
-          "message": {
-            "text": "[GHSA-fh3p-824r-m74q] django 5.2.17: Vulnerable package django"
-          },
-          "locations": [
-            {
-              "physicalLocation": {
-                "artifactLocation": {
-                  "uri": "integration_tests/django5/pyproject.toml",
-                  "uriBaseId": "%SRCROOT%"
-                },
-                "region": {
-                  "startLine": 6,
-                  "endLine": 6
-                }
-              }
-            }
-          ],
-          "properties": {
-            "severity": "MEDIUM",
-            "category": "vulnerability",
-            "repository": "PostHog/posthog-python"
-          }
-        },
-        {
-          "ruleId": "GHSA-gmp6-3w93-2w6x",
-          "level": "warning",
-          "message": {
-            "text": "[GHSA-gmp6-3w93-2w6x] django 5.2.17: Vulnerable package django"
-          },
-          "locations": [
-            {
-              "physicalLocation": {
-                "artifactLocation": {
-                  "uri": "integration_tests/django5/pyproject.toml",
-                  "uriBaseId": "%SRCROOT%"
-                },
-                "region": {
-                  "startLine": 6,
-                  "endLine": 6
-                }
-              }
-            }
-          ],
-          "properties": {
-            "severity": "MEDIUM",
-            "category": "vulnerability",
-            "repository": "PostHog/posthog-python"
-          }
-        },
-        {
-          "ruleId": "GHSA-hp5x-9rj6-742r",
-          "level": "warning",
-          "message": {
-            "text": "[GHSA-hp5x-9rj6-742r] django 5.2.17: Vulnerable package django"
-          },
-          "locations": [
-            {
-              "physicalLocation": {
-                "artifactLocation": {
-                  "uri": "integration_tests/django5/pyproject.toml",
-                  "uriBaseId": "%SRCROOT%"
-                },
-                "region": {
-                  "startLine": 6,
-                  "endLine": 6
-                }
-              }
-            }
-          ],
-          "properties": {
-            "severity": "MEDIUM",
-            "category": "vulnerability",
-            "repository": "PostHog/posthog-python"
-          }
-        },
-        {
-          "ruleId": "GHSA-q4vj-h54x-h77f",
-          "level": "warning",
-          "message": {
-            "text": "[GHSA-q4vj-h54x-h77f] django 5.2.17: Vulnerable package django"
-          },
-          "locations": [
-            {
-              "physicalLocation": {
-                "artifactLocation": {
-                  "uri": "integration_tests/django5/pyproject.toml",
-                  "uriBaseId": "%SRCROOT%"
-                },
-                "region": {
-                  "startLine": 6,
-                  "endLine": 6
-                }
-              }
-            }
-          ],
-          "properties": {
-            "severity": "MEDIUM",
-            "category": "vulnerability",
-            "repository": "PostHog/posthog-python"
-          }
-        },
-        {
           "ruleId": "GHSA-6w46-j5rx-g56g",
           "level": "warning",
           "message": {
@@ -17653,240 +17504,6 @@
           }
         },
         {
-          "ruleId": "GHSA-2q44-jvmf-fqjp",
-          "level": "warning",
-          "message": {
-            "text": "[GHSA-2q44-jvmf-fqjp] django 5.2.17: Vulnerable package django"
-          },
-          "locations": [
-            {
-              "physicalLocation": {
-                "artifactLocation": {
-                  "uri": "integration_tests/django5/uv.lock",
-                  "uriBaseId": "%SRCROOT%"
-                },
-                "region": {
-                  "startLine": 140,
-                  "endLine": 140
-                }
-              }
-            }
-          ],
-          "properties": {
-            "severity": "MEDIUM",
-            "category": "vulnerability",
-            "repository": "PostHog/posthog-python"
-          }
-        },
-        {
-          "ruleId": "GHSA-6v66-qxmf-99r3",
-          "level": "warning",
-          "message": {
-            "text": "[GHSA-6v66-qxmf-99r3] django 5.2.17: Vulnerable package django"
-          },
-          "locations": [
-            {
-              "physicalLocation": {
-                "artifactLocation": {
-                  "uri": "integration_tests/django5/uv.lock",
-                  "uriBaseId": "%SRCROOT%"
-                },
-                "region": {
-                  "startLine": 140,
-                  "endLine": 140
-                }
-              }
-            }
-          ],
-          "properties": {
-            "severity": "MEDIUM",
-            "category": "vulnerability",
-            "repository": "PostHog/posthog-python"
-          }
-        },
-        {
-          "ruleId": "GHSA-863v-qwvv-xg3r",
-          "level": "warning",
-          "message": {
-            "text": "[GHSA-863v-qwvv-xg3r] django 5.2.17: Vulnerable package django"
-          },
-          "locations": [
-            {
-              "physicalLocation": {
-                "artifactLocation": {
-                  "uri": "integration_tests/django5/uv.lock",
-                  "uriBaseId": "%SRCROOT%"
-                },
-                "region": {
-                  "startLine": 140,
-                  "endLine": 140
-                }
-              }
-            }
-          ],
-          "properties": {
-            "severity": "MEDIUM",
-            "category": "vulnerability",
-            "repository": "PostHog/posthog-python"
-          }
-        },
-        {
-          "ruleId": "GHSA-c7wh-8726-4mmj",
-          "level": "warning",
-          "message": {
-            "text": "[GHSA-c7wh-8726-4mmj] django 5.2.17: Vulnerable package django"
-          },
-          "locations": [
-            {
-              "physicalLocation": {
-                "artifactLocation": {
-                  "uri": "integration_tests/django5/uv.lock",
-                  "uriBaseId": "%SRCROOT%"
-                },
-                "region": {
-                  "startLine": 140,
-                  "endLine": 140
-                }
-              }
-            }
-          ],
-          "properties": {
-            "severity": "MEDIUM",
-            "category": "vulnerability",
-            "repository": "PostHog/posthog-python"
-          }
-        },
-        {
-          "ruleId": "GHSA-cc89-hg86-h2hx",
-          "level": "warning",
-          "message": {
-            "text": "[GHSA-cc89-hg86-h2hx] django 5.2.17: Vulnerable package django"
-          },
-          "locations": [
-            {
-              "physicalLocation": {
-                "artifactLocation": {
-                  "uri": "integration_tests/django5/uv.lock",
-                  "uriBaseId": "%SRCROOT%"
-                },
-                "region": {
-                  "startLine": 140,
-                  "endLine": 140
-                }
-              }
-            }
-          ],
-          "properties": {
-            "severity": "MEDIUM",
-            "category": "vulnerability",
-            "repository": "PostHog/posthog-python"
-          }
-        },
-        {
-          "ruleId": "GHSA-fh3p-824r-m74q",
-          "level": "warning",
-          "message": {
-            "text": "[GHSA-fh3p-824r-m74q] django 5.2.17: Vulnerable package django"
-          },
-          "locations": [
-            {
-              "physicalLocation": {
-                "artifactLocation": {
-                  "uri": "integration_tests/django5/uv.lock",
-                  "uriBaseId": "%SRCROOT%"
-                },
-                "region": {
-                  "startLine": 140,
-                  "endLine": 140
-                }
-              }
-            }
-          ],
-          "properties": {
-            "severity": "MEDIUM",
-            "category": "vulnerability",
-            "repository": "PostHog/posthog-python"
-          }
-        },
-        {
-          "ruleId": "GHSA-gmp6-3w93-2w6x",
-          "level": "warning",
-          "message": {
-            "text": "[GHSA-gmp6-3w93-2w6x] django 5.2.17: Vulnerable package django"
-          },
-          "locations": [
-            {
-              "physicalLocation": {
-                "artifactLocation": {
-                  "uri": "integration_tests/django5/uv.lock",
-                  "uriBaseId": "%SRCROOT%"
-                },
-                "region": {
-                  "startLine": 140,
-                  "endLine": 140
-                }
-              }
-            }
-          ],
-          "properties": {
-            "severity": "MEDIUM",
-            "category": "vulnerability",
-            "repository": "PostHog/posthog-python"
-          }
-        },
-        {
-          "ruleId": "GHSA-hp5x-9rj6-742r",
-          "level": "warning",
-          "message": {
-            "text": "[GHSA-hp5x-9rj6-742r] django 5.2.17: Vulnerable package django"
-          },
-          "locations": [
-            {
-              "physicalLocation": {
-                "artifactLocation": {
-                  "uri": "integration_tests/django5/uv.lock",
-                  "uriBaseId": "%SRCROOT%"
-                },
-                "region": {
-                  "startLine": 140,
-                  "endLine": 140
-                }
-              }
-            }
-          ],
-          "properties": {
-            "severity": "MEDIUM",
-            "category": "vulnerability",
-            "repository": "PostHog/posthog-python"
-          }
-        },
-        {
-          "ruleId": "GHSA-q4vj-h54x-h77f",
-          "level": "warning",
-          "message": {
-            "text": "[GHSA-q4vj-h54x-h77f] django 5.2.17: Vulnerable package django"
-          },
-          "locations": [
-            {
-              "physicalLocation": {
-                "artifactLocation": {
-                  "uri": "integration_tests/django5/uv.lock",
-                  "uriBaseId": "%SRCROOT%"
-                },
-                "region": {
-                  "startLine": 140,
-                  "endLine": 140
-                }
-              }
-            }
-          ],
-          "properties": {
-            "severity": "MEDIUM",
-            "category": "vulnerability",
-            "repository": "PostHog/posthog-python"
-          }
-        },
-        {
           "ruleId": "GHSA-6w46-j5rx-g56g",
           "level": "warning",
           "message": {
@@ -17900,8 +17517,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 344,
-                  "endLine": 344
+                  "startLine": 352,
+                  "endLine": 352
                 }
               }
             }
@@ -17926,8 +17543,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 344,
-                  "endLine": 344
+                  "startLine": 352,
+                  "endLine": 352
                 }
               }
             }
@@ -19034,7 +18651,7 @@
           "ruleId": "ATRUSS-ARCH-005",
           "level": "warning",
           "message": {
-            "text": "Repository duplication_pct (82.97) exceeds policy threshold (15.0)."
+            "text": "Repository duplication_pct (83.17) exceeds policy threshold (15.0)."
           },
           "locations": [
             {
@@ -19060,7 +18677,7 @@
           "ruleId": "ATRUSS-ARCH-005",
           "level": "warning",
           "message": {
-            "text": "Repository max_cognitive_complexity (69.0) exceeds policy threshold (25.0)."
+            "text": "Repository max_cognitive_complexity (89.0) exceeds policy threshold (25.0)."
           },
           "locations": [
             {
@@ -19176,8 +18793,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 270,
-                  "endLine": 272
+                  "startLine": 274,
+                  "endLine": 276
                 }
               }
             }
@@ -19203,8 +18820,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 291,
-                  "endLine": 292
+                  "startLine": 295,
+                  "endLine": 296
                 }
               }
             }
@@ -19365,8 +18982,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 22,
-                  "endLine": 22
+                  "startLine": 26,
+                  "endLine": 26
                 }
               }
             }
@@ -21069,6 +20686,58 @@
           }
         },
         {
+          "ruleId": "GHSA-76g2-x83x-73r7",
+          "level": "warning",
+          "message": {
+            "text": "[GHSA-76g2-x83x-73r7] django 5.2.15: Vulnerable package django"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "pyproject.toml",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 103,
+                  "endLine": 103
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "MEDIUM",
+            "category": "vulnerability",
+            "repository": "PostHog/posthog-python"
+          }
+        },
+        {
+          "ruleId": "GHSA-7cqx-w4gp-37v7",
+          "level": "warning",
+          "message": {
+            "text": "[GHSA-7cqx-w4gp-37v7] django 5.2.15: Vulnerable package django"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "pyproject.toml",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 103,
+                  "endLine": 103
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "MEDIUM",
+            "category": "vulnerability",
+            "repository": "PostHog/posthog-python"
+          }
+        },
+        {
           "ruleId": "GHSA-863v-qwvv-xg3r",
           "level": "warning",
           "message": {
@@ -21099,6 +20768,58 @@
           "level": "warning",
           "message": {
             "text": "[GHSA-8qcx-xf44-272x] django 5.2.15: Vulnerable package django"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "pyproject.toml",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 103,
+                  "endLine": 103
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "MEDIUM",
+            "category": "vulnerability",
+            "repository": "PostHog/posthog-python"
+          }
+        },
+        {
+          "ruleId": "GHSA-8rmj-xgq5-w9qm",
+          "level": "warning",
+          "message": {
+            "text": "[GHSA-8rmj-xgq5-w9qm] django 5.2.15: Vulnerable package django"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "pyproject.toml",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 103,
+                  "endLine": 103
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "MEDIUM",
+            "category": "vulnerability",
+            "repository": "PostHog/posthog-python"
+          }
+        },
+        {
+          "ruleId": "GHSA-c37w-4pqp-2hm7",
+          "level": "warning",
+          "message": {
+            "text": "[GHSA-c37w-4pqp-2hm7] django 5.2.15: Vulnerable package django"
           },
           "locations": [
             {
@@ -21277,6 +20998,32 @@
           }
         },
         {
+          "ruleId": "GHSA-mxcg-2f2x-4q92",
+          "level": "warning",
+          "message": {
+            "text": "[GHSA-mxcg-2f2x-4q92] django 5.2.15: Vulnerable package django"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "pyproject.toml",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 103,
+                  "endLine": 103
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "MEDIUM",
+            "category": "vulnerability",
+            "repository": "PostHog/posthog-python"
+          }
+        },
+        {
           "ruleId": "GHSA-q238-5cxm-5c9h",
           "level": "warning",
           "message": {
@@ -21329,10 +21076,62 @@
           }
         },
         {
+          "ruleId": "GHSA-rpcg-ffqj-qpjw",
+          "level": "warning",
+          "message": {
+            "text": "[GHSA-rpcg-ffqj-qpjw] django 5.2.15: Vulnerable package django"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "pyproject.toml",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 103,
+                  "endLine": 103
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "MEDIUM",
+            "category": "vulnerability",
+            "repository": "PostHog/posthog-python"
+          }
+        },
+        {
           "ruleId": "GHSA-wvqv-fj8w-qmhm",
           "level": "warning",
           "message": {
             "text": "[GHSA-wvqv-fj8w-qmhm] django 5.2.15: Vulnerable package django"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "pyproject.toml",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 103,
+                  "endLine": 103
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "MEDIUM",
+            "category": "vulnerability",
+            "repository": "PostHog/posthog-python"
+          }
+        },
+        {
+          "ruleId": "GHSA-x869-hccf-fv7r",
+          "level": "warning",
+          "message": {
+            "text": "[GHSA-x869-hccf-fv7r] django 5.2.15: Vulnerable package django"
           },
           "locations": [
             {
@@ -22202,240 +22001,6 @@
                 "region": {
                   "startLine": 2,
                   "endLine": 2
-                }
-              }
-            }
-          ],
-          "properties": {
-            "severity": "MEDIUM",
-            "category": "vulnerability",
-            "repository": "PostHog/posthog-python"
-          }
-        },
-        {
-          "ruleId": "GHSA-2q44-jvmf-fqjp",
-          "level": "warning",
-          "message": {
-            "text": "[GHSA-2q44-jvmf-fqjp] django 5.2.17: Vulnerable package django"
-          },
-          "locations": [
-            {
-              "physicalLocation": {
-                "artifactLocation": {
-                  "uri": "uv.lock",
-                  "uriBaseId": "%SRCROOT%"
-                },
-                "region": {
-                  "startLine": 926,
-                  "endLine": 926
-                }
-              }
-            }
-          ],
-          "properties": {
-            "severity": "MEDIUM",
-            "category": "vulnerability",
-            "repository": "PostHog/posthog-python"
-          }
-        },
-        {
-          "ruleId": "GHSA-6v66-qxmf-99r3",
-          "level": "warning",
-          "message": {
-            "text": "[GHSA-6v66-qxmf-99r3] django 5.2.17: Vulnerable package django"
-          },
-          "locations": [
-            {
-              "physicalLocation": {
-                "artifactLocation": {
-                  "uri": "uv.lock",
-                  "uriBaseId": "%SRCROOT%"
-                },
-                "region": {
-                  "startLine": 926,
-                  "endLine": 926
-                }
-              }
-            }
-          ],
-          "properties": {
-            "severity": "MEDIUM",
-            "category": "vulnerability",
-            "repository": "PostHog/posthog-python"
-          }
-        },
-        {
-          "ruleId": "GHSA-863v-qwvv-xg3r",
-          "level": "warning",
-          "message": {
-            "text": "[GHSA-863v-qwvv-xg3r] django 5.2.17: Vulnerable package django"
-          },
-          "locations": [
-            {
-              "physicalLocation": {
-                "artifactLocation": {
-                  "uri": "uv.lock",
-                  "uriBaseId": "%SRCROOT%"
-                },
-                "region": {
-                  "startLine": 926,
-                  "endLine": 926
-                }
-              }
-            }
-          ],
-          "properties": {
-            "severity": "MEDIUM",
-            "category": "vulnerability",
-            "repository": "PostHog/posthog-python"
-          }
-        },
-        {
-          "ruleId": "GHSA-c7wh-8726-4mmj",
-          "level": "warning",
-          "message": {
-            "text": "[GHSA-c7wh-8726-4mmj] django 5.2.17: Vulnerable package django"
-          },
-          "locations": [
-            {
-              "physicalLocation": {
-                "artifactLocation": {
-                  "uri": "uv.lock",
-                  "uriBaseId": "%SRCROOT%"
-                },
-                "region": {
-                  "startLine": 926,
-                  "endLine": 926
-                }
-              }
-            }
-          ],
-          "properties": {
-            "severity": "MEDIUM",
-            "category": "vulnerability",
-            "repository": "PostHog/posthog-python"
-          }
-        },
-        {
-          "ruleId": "GHSA-cc89-hg86-h2hx",
-          "level": "warning",
-          "message": {
-            "text": "[GHSA-cc89-hg86-h2hx] django 5.2.17: Vulnerable package django"
-          },
-          "locations": [
-            {
-              "physicalLocation": {
-                "artifactLocation": {
-                  "uri": "uv.lock",
-                  "uriBaseId": "%SRCROOT%"
-                },
-                "region": {
-                  "startLine": 926,
-                  "endLine": 926
-                }
-              }
-            }
-          ],
-          "properties": {
-            "severity": "MEDIUM",
-            "category": "vulnerability",
-            "repository": "PostHog/posthog-python"
-          }
-        },
-        {
-          "ruleId": "GHSA-fh3p-824r-m74q",
-          "level": "warning",
-          "message": {
-            "text": "[GHSA-fh3p-824r-m74q] django 5.2.17: Vulnerable package django"
-          },
-          "locations": [
-            {
-              "physicalLocation": {
-                "artifactLocation": {
-                  "uri": "uv.lock",
-                  "uriBaseId": "%SRCROOT%"
-                },
-                "region": {
-                  "startLine": 926,
-                  "endLine": 926
-                }
-              }
-            }
-          ],
-          "properties": {
-            "severity": "MEDIUM",
-            "category": "vulnerability",
-            "repository": "PostHog/posthog-python"
-          }
-        },
-        {
-          "ruleId": "GHSA-gmp6-3w93-2w6x",
-          "level": "warning",
-          "message": {
-            "text": "[GHSA-gmp6-3w93-2w6x] django 5.2.17: Vulnerable package django"
-          },
-          "locations": [
-            {
-              "physicalLocation": {
-                "artifactLocation": {
-                  "uri": "uv.lock",
-                  "uriBaseId": "%SRCROOT%"
-                },
-                "region": {
-                  "startLine": 926,
-                  "endLine": 926
-                }
-              }
-            }
-          ],
-          "properties": {
-            "severity": "MEDIUM",
-            "category": "vulnerability",
-            "repository": "PostHog/posthog-python"
-          }
-        },
-        {
-          "ruleId": "GHSA-hp5x-9rj6-742r",
-          "level": "warning",
-          "message": {
-            "text": "[GHSA-hp5x-9rj6-742r] django 5.2.17: Vulnerable package django"
-          },
-          "locations": [
-            {
-              "physicalLocation": {
-                "artifactLocation": {
-                  "uri": "uv.lock",
-                  "uriBaseId": "%SRCROOT%"
-                },
-                "region": {
-                  "startLine": 926,
-                  "endLine": 926
-                }
-              }
-            }
-          ],
-          "properties": {
-            "severity": "MEDIUM",
-            "category": "vulnerability",
-            "repository": "PostHog/posthog-python"
-          }
-        },
-        {
-          "ruleId": "GHSA-q4vj-h54x-h77f",
-          "level": "warning",
-          "message": {
-            "text": "[GHSA-q4vj-h54x-h77f] django 5.2.17: Vulnerable package django"
-          },
-          "locations": [
-            {
-              "physicalLocation": {
-                "artifactLocation": {
-                  "uri": "uv.lock",
-                  "uriBaseId": "%SRCROOT%"
-                },
-                "region": {
-                  "startLine": 926,
-                  "endLine": 926
                 }
               }
             }

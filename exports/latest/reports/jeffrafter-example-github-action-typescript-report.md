@@ -49,17 +49,17 @@ graph TD;
   classDef atlasTarget fill:#005227,stroke:#8bd99b,stroke-width:1.5px,color:#a7f6b6
   classDef atlasAlert fill:#93000a,stroke:#ffb4ab,stroke-width:1.5px,color:#ffdad6
   classDef atlasMore fill:#252a31,stroke:#8d9199,stroke-dasharray:4 4,color:#c3c6cf
-    n_33f67eb0_3a97_439d_87f4_e4663270f9b6["33f67eb0-3a97-439d-87f4-e4663270f9b6 : MODULE"]:::atlasJob
+    n_2bf7bc4c_0765_40f1_9cf5_86b32610d49a["2bf7bc4c-0765-40f1-9cf5-86b32610d49a : MODULE"]:::atlasJob
 ```
 
 ## Component Details
-- **33f67eb0-3a97-439d-87f4-e4663270f9b6** (`package.json`): MODULE
+- **2bf7bc4c-0765-40f1-9cf5-86b32610d49a** (`package.json`): MODULE
 
 ## 6-Dimension Repository Scorecard
 
 - **Overall Grade**: `D` (66.01/100)
 - **Technical Debt Score**: 33.99
-- **Estimated Remediation Effort**: 192.75h
+- **Estimated Remediation Effort**: 196.75h
 
 | Dimension | Grade | Score | Weight | Details |
 | :--- | :---: | :---: | :---: | :--- |
@@ -67,7 +67,7 @@ graph TD;
 | Dependency Health | `A` | 94.09 | 0.15 | dependencies=651, outdated=0, vulnerable=77, has_lockfile=True |
 | Maintainability | `A` | 94.00 | 0.15 | avg_cognitive=1.80, max_cognitive=6, fitness_violations=1, oversized_files=0 |
 | Pipeline Health | `B` | 82.00 | 0.15 | workflows=2, operational_antipatterns=4, parallel_branches=False |
-| Security | `F` | 0.00 | 0.20 | vulnerabilities=168, secrets=0, pipeline_security_findings=2 |
+| Security | `F` | 0.00 | 0.20 | vulnerabilities=172, secrets=0, pipeline_security_findings=2 |
 | Test Coverage | `C` | 70.00 | 0.15 | coverage=unavailable, ci_test_job=False, test_files_detected=True |
 
 ## Architecture Fitness & Workspace Boundaries
@@ -76,7 +76,7 @@ graph TD;
 
 ## Supply Chain Dependencies, Vulnerabilities & Secrets
 
-- **Dependencies Parsed**: 651 | **Vulnerabilities**: 168 | **Secrets**: 0
+- **Dependencies Parsed**: 651 | **Vulnerabilities**: 172 | **Secrets**: 0
 
 ### Known Vulnerabilities (OSV)
 - **[MEDIUM] `GHSA-23c5-xmqv-rm74`** `minimatch` `3.0.4` (fixed: `none`, UNREACHABLE_DORMANT)
@@ -163,18 +163,18 @@ flowchart LR
     classDef atlasJob fill:#171c22,stroke:#8d9199,stroke-width:1px,color:#dfe3eb
     classDef atlasTarget fill:#005227,stroke:#8bd99b,stroke-width:1.5px,color:#a7f6b6
     subgraph code_modules["Code Modules"]
-        mod_33f67eb0_3a97_439d_87f4_e4663270f9b6["33f67eb0-3a97-439d-87f4-e4663270f9b6"]:::atlasCategory
+        mod_2bf7bc4c_0765_40f1_9cf5_86b32610d49a["2bf7bc4c-0765-40f1-9cf5-86b32610d49a"]:::atlasCategory
     end
     subgraph ci_jobs["CI/CD Jobs"]
         job_debug_workflow_yml_build["debug-workflow.yml#build"]:::atlasJob
         job_thanks_workflow_yml_build["thanks-workflow.yml#build"]:::atlasJob
     end
-    mod_33f67eb0_3a97_439d_87f4_e4663270f9b6 -->|BUILT_BY| job_debug_workflow_yml_build
-    mod_33f67eb0_3a97_439d_87f4_e4663270f9b6 -->|BUILT_BY| job_thanks_workflow_yml_build
+    mod_2bf7bc4c_0765_40f1_9cf5_86b32610d49a -->|BUILT_BY| job_debug_workflow_yml_build
+    mod_2bf7bc4c_0765_40f1_9cf5_86b32610d49a -->|BUILT_BY| job_thanks_workflow_yml_build
 ```
 
-- `33f67eb0-3a97-439d-87f4-e4663270f9b6` (code_module) --[BUILT_BY]--> `debug-workflow.yml#build` (ci_job)
-- `33f67eb0-3a97-439d-87f4-e4663270f9b6` (code_module) --[BUILT_BY]--> `thanks-workflow.yml#build` (ci_job)
+- `2bf7bc4c-0765-40f1-9cf5-86b32610d49a` (code_module) --[BUILT_BY]--> `debug-workflow.yml#build` (ci_job)
+- `2bf7bc4c-0765-40f1-9cf5-86b32610d49a` (code_module) --[BUILT_BY]--> `thanks-workflow.yml#build` (ci_job)
 
 
 ## CI/CD Pipeline Topology

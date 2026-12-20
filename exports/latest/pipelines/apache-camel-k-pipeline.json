@@ -1,8 +1,8 @@
 {
   "org": "apache",
   "repository": "camel-k",
-  "sha": "b1510fca3b8498db00094df996ed2778f97424b2",
-  "analyzed_at": "2026-12-13T22:37:43Z",
+  "sha": "ab8f966c9553dd2cf617d96a43afff9d29e319b7",
+  "analyzed_at": "2026-12-20T13:14:04Z",
   "workflows": [
     {
       "id": "arkmq.yml",
@@ -348,7 +348,7 @@
           "id": "common",
           "name": "common",
           "runner": "ubuntu-latest",
-          "steps_count": 4,
+          "steps_count": 5,
           "needs": []
         },
         {
@@ -393,19 +393,19 @@
           "message": "MEDIUM: Workflow installs dependencies without 'actions/cache' or setup action caching.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/common.yml",
-          "start_line": 75,
-          "end_line": 92,
+          "start_line": 78,
+          "end_line": 95,
           "remediation": "Enable built-in caching on setup-* actions (e.g., cache: 'pip' or 'npm') or add an explicit actions/cache step."
         },
         {
           "rule_id": "ATRUSS-PIPE-009",
           "type": "TEMPLATE_INJECTION",
           "severity": "CRITICAL",
-          "message": "Job 'common' step 3 interpolates untrusted event context or writes untrusted data to $GITHUB_ENV/$GITHUB_PATH.",
+          "message": "Job 'common' step 4 interpolates untrusted event context or writes untrusted data to $GITHUB_ENV/$GITHUB_PATH.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/common.yml",
-          "start_line": 75,
-          "end_line": 92,
+          "start_line": 78,
+          "end_line": 95,
           "remediation": "Pass untrusted GitHub context values through intermediate step 'env:' variables, quote shell expansions, and avoid writing untrusted data to $GITHUB_ENV or $GITHUB_PATH."
         },
         {
@@ -427,7 +427,7 @@
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/common.yml",
           "start_line": 61,
-          "end_line": 97,
+          "end_line": 100,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         },
         {
@@ -437,8 +437,8 @@
           "message": "Job 'advanced' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/common.yml",
-          "start_line": 98,
-          "end_line": 118,
+          "start_line": 101,
+          "end_line": 121,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         }
       ]

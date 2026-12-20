@@ -6,7 +6,7 @@ description: Arc42 and Pipeline report for grafana/mimir
 # Repository Architecture Analysis: grafana/mimir
 
 ## Metadata
-- **SHA**: `862a4e172c8b487e412b59e8e254113bfe09b64d`
+- **SHA**: `f67104feef41bef2f11e70c29001706cd9fd77a6`
 - **Primary Ecosystem**: Go
 
 ## Quality Metrics
@@ -18,22 +18,22 @@ description: Arc42 and Pipeline report for grafana/mimir
 - **dead_code_symbols**: 0 entry(ies)
 - **duplication_pct**: 0.0
 - **file_complexities**: 0 entry(ies)
-- **files_analyzed**: 1907
+- **files_analyzed**: 1917
 - **fitness_passed**: True
 - **fitness_violation_count**: 0
 - **framework**: Go Service
 - **import_edges**: 0 entry(ies)
-- **loc**: 742698
+- **loc**: 746128
 - **max_cognitive_complexity**: 0
 - **max_cyclomatic_complexity**: 0
-- **sloc**: 599444
-- **test_file_count**: 3239
+- **sloc**: 602391
+- **test_file_count**: 3245
 
 # Architecture: grafana/mimir
 
 ## Context
 - **Repository**: `grafana/mimir`
-- **SHA**: `862a4e172c8b487e412b59e8e254113bfe09b64d`
+- **SHA**: `f67104feef41bef2f11e70c29001706cd9fd77a6`
 - **Ecosystem**: Go
 - **Framework**: Go Service
 
@@ -171,22 +171,22 @@ Showing top 60 representative components out of 306 across 6 module group(s):
 
 ## 6-Dimension Repository Scorecard
 
-- **Overall Grade**: `D` (60.45/100)
-- **Technical Debt Score**: 39.55
-- **Estimated Remediation Effort**: 60.89h
+- **Overall Grade**: `D` (60.47/100)
+- **Technical Debt Score**: 39.53
+- **Estimated Remediation Effort**: 58.38h
 
 | Dimension | Grade | Score | Weight | Details |
 | :--- | :---: | :---: | :---: | :--- |
 | Code Quality | `A` | 100.00 | 0.20 | avg_cc=0.00, max_cc=0, duplication=0.00%, dead_code=0 |
-| Dependency Health | `A` | 99.67 | 0.15 | dependencies=750, outdated=0, vulnerable=5, has_lockfile=True |
+| Dependency Health | `A` | 99.80 | 0.15 | dependencies=750, outdated=0, vulnerable=3, has_lockfile=True |
 | Maintainability | `A` | 100.00 | 0.15 | avg_cognitive=0.00, max_cognitive=0, fitness_violations=0, oversized_files=0 |
-| Pipeline Health | `F` | 0.00 | 0.15 | workflows=19, operational_antipatterns=48, parallel_branches=True |
-| Security | `F` | 0.00 | 0.20 | vulnerabilities=7, secrets=2, pipeline_security_findings=6 |
+| Pipeline Health | `F` | 0.00 | 0.15 | workflows=18, operational_antipatterns=47, parallel_branches=True |
+| Security | `F` | 0.00 | 0.20 | vulnerabilities=5, secrets=2, pipeline_security_findings=6 |
 | Test Coverage | `C` | 70.00 | 0.15 | coverage=unavailable, ci_test_job=True, test_files_detected=True |
 
 ## Supply Chain Dependencies, Vulnerabilities & Secrets
 
-- **Dependencies Parsed**: 750 | **Vulnerabilities**: 7 | **Secrets**: 2
+- **Dependencies Parsed**: 750 | **Vulnerabilities**: 5 | **Secrets**: 2
 
 ### Known Vulnerabilities (OSV)
 - **[MEDIUM] `GHSA-2xp8-p559-r942`** `css-what` `6.2.2` (fixed: `none`, UNREACHABLE_DORMANT)
@@ -194,8 +194,6 @@ Showing top 60 representative components out of 306 across 6 module group(s):
 - **[MEDIUM] `GHSA-8rm2-7qqf-34qm`** `github.com/prometheus/prometheus` `1.99.0` (fixed: `none`, REACHABLE_FROM_CI)
 - **[MEDIUM] `GHSA-9j36-46c5-8qff`** `css-what` `6.2.2` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GO-2026-5264`** `github.com/prometheus/prometheus` `1.99.0` (fixed: `none`, REACHABLE_FROM_CI)
-- **[MEDIUM] `GO-2026-7051`** `golang.org/x/net` `0.62.0` (fixed: `none`, UNREACHABLE_DORMANT)
-- **[MEDIUM] `GO-2026-7052`** `golang.org/x/net` `0.62.0` (fixed: `none`, UNREACHABLE_DORMANT)
 
 ### Secret Findings (Redacted)
 - **[CRITICAL] `ATRUSS-SEC-004`** at `cmd/mimir/main_test.go:369` (`-----BEGIN ... PRIVATE KEY----- [REDACTED]`)
@@ -204,7 +202,7 @@ Showing top 60 representative components out of 306 across 6 module group(s):
 ### Inventory Sample
 - `codespell` `2.4.3` (PyPI, `vendor/go.opentelemetry.io/otel/requirements.txt`)
 - `cloud.google.com/go/storage` `1.62.3` (golang, `go.mod`)
-- `github.com/Azure/azure-sdk-for-go/sdk/storage/azblob` `1.8.3` (golang, `go.mod`)
+- `github.com/Azure/azure-sdk-for-go/sdk/storage/azblob` `1.8.4` (golang, `go.mod`)
 - `github.com/DmitriyVTitov/size` `1.5.0` (golang, `go.mod`)
 - `github.com/alecthomas/chroma/v2` `2.27.0` (golang, `go.mod`)
 - `github.com/alecthomas/kingpin/v2` `2.4.0` (golang, `go.mod`)
@@ -244,6 +242,7 @@ flowchart LR
     classDef atlasJob fill:#171c22,stroke:#8d9199,stroke-width:1px,color:#dfe3eb
     classDef atlasTarget fill:#005227,stroke:#8bd99b,stroke-width:1.5px,color:#a7f6b6
     subgraph code_modules["Code Modules"]
+        mod_0630ae87_3477_4b5f_a874_dd78ac74e7b6["0630ae87-3477-4b5f-a874-dd78ac74e7b6"]:::atlasCategory
         mod_cmd_metaconvert["cmd/metaconvert"]:::atlasCategory
         mod_cmd_mimir["cmd/mimir"]:::atlasCategory
         mod_cmd_mimirtool["cmd/mimirtool"]:::atlasCategory
@@ -254,7 +253,6 @@ flowchart LR
         mod_development_mimir_monolithic_mode["development/mimir-monolithic-mode"]:::atlasCategory
         mod_development_mimir_monolithic_mode_with_swift_storage["development/mimir-monolithic-mode-with-swift-storage"]:::atlasCategory
         mod_docs_sources_mimir_get_started_play_with_grafana_mimir["docs/sources/mimir/get-started/play-with-grafana-mimir"]:::atlasCategory
-        mod_fd616f9c_4f0d_4e06_9ee1_2c5bfe2ba5e2["fd616f9c-4f0d-4e06-9ee1-2c5bfe2ba5e2"]:::atlasCategory
         mod_mimir_build_image["mimir-build-image"]:::atlasCategory
         mod_operations_compare_helm_with_jsonnet_components_config["operations/compare-helm-with-jsonnet/components/config"]:::atlasCategory
         mod_operations_helm_charts_mimir_distributed["operations/helm/charts/mimir-distributed"]:::atlasCategory
@@ -295,6 +293,11 @@ flowchart LR
         env_kubernetes["kubernetes"]:::atlasTarget
     end
     job_changelog_check_yml_check_changelog -->|DEPLOYS_TO| env_kubernetes
+    mod_0630ae87_3477_4b5f_a874_dd78ac74e7b6 -->|BUILT_BY| job_compare_helm_with_jsonnet_yml_compare_manifests
+    mod_0630ae87_3477_4b5f_a874_dd78ac74e7b6 -->|PACKAGED_BY| art_development_mimir_ingest_storage_docker_compose_yml
+    mod_0630ae87_3477_4b5f_a874_dd78ac74e7b6 -->|PACKAGED_BY| art_development_mimir_monolithic_mode_with_swift_storage_docker_compose_yml
+    mod_0630ae87_3477_4b5f_a874_dd78ac74e7b6 -->|PACKAGED_BY| art_development_mimir_monolithic_mode_docker_compose_yml
+    mod_0630ae87_3477_4b5f_a874_dd78ac74e7b6 -->|PACKAGED_BY| art_yq_linux_amd64
     mod_cmd_metaconvert -->|PACKAGED_BY| art_cmd_metaconvert_Dockerfile
     mod_cmd_mimir -->|BUILT_BY| job_test_build_deploy_yml_build_race_enabled_image
     mod_cmd_mimir -->|PACKAGED_BY| art_cmd_metaconvert_Dockerfile
@@ -321,10 +324,6 @@ flowchart LR
     mod_development_mimir_monolithic_mode -->|PACKAGED_BY| art_development_mimir_monolithic_mode_docker_compose_yml
     mod_development_mimir_monolithic_mode_with_swift_storage -->|PACKAGED_BY| art_development_mimir_monolithic_mode_with_swift_storage_docker_compose_yml
     mod_docs_sources_mimir_get_started_play_with_grafana_mimir -->|PACKAGED_BY| art_docs_sources_mimir_get_started_play_with_grafana_mimir_docker_compose_yml
-    mod_fd616f9c_4f0d_4e06_9ee1_2c5bfe2ba5e2 -->|BUILT_BY| job_compare_helm_with_jsonnet_yml_compare_manifests
-    mod_fd616f9c_4f0d_4e06_9ee1_2c5bfe2ba5e2 -->|PACKAGED_BY| art_development_mimir_monolithic_mode_with_swift_storage_docker_compose_yml
-    mod_fd616f9c_4f0d_4e06_9ee1_2c5bfe2ba5e2 -->|PACKAGED_BY| art_development_mimir_monolithic_mode_docker_compose_yml
-    mod_fd616f9c_4f0d_4e06_9ee1_2c5bfe2ba5e2 -->|PACKAGED_BY| art_yq_linux_amd64
     mod_mimir_build_image -->|BUILT_BY| job_push_mimir_build_image_yml_prepare
     mod_mimir_build_image -->|PACKAGED_BY| art_mimir_build_image_Dockerfile
     mod_mimir_build_image -->|PACKAGED_BY| art_operations_mimir_mixin_tools_screenshots_Dockerfile
@@ -348,6 +347,11 @@ flowchart LR
 ```
 
 - `changelog-check.yml#check-changelog` (ci_job) --[DEPLOYS_TO]--> `kubernetes` (environment)
+- `0630ae87-3477-4b5f-a874-dd78ac74e7b6` (code_module) --[BUILT_BY]--> `compare-helm-with-jsonnet.yml#compare-manifests` (ci_job)
+- `0630ae87-3477-4b5f-a874-dd78ac74e7b6` (code_module) --[PACKAGED_BY]--> `development/mimir-ingest-storage/docker-compose.yml` (container)
+- `0630ae87-3477-4b5f-a874-dd78ac74e7b6` (code_module) --[PACKAGED_BY]--> `development/mimir-monolithic-mode-with-swift-storage/docker-compose.yml` (container)
+- `0630ae87-3477-4b5f-a874-dd78ac74e7b6` (code_module) --[PACKAGED_BY]--> `development/mimir-monolithic-mode/docker-compose.yml` (container)
+- `0630ae87-3477-4b5f-a874-dd78ac74e7b6` (code_module) --[PACKAGED_BY]--> `yq_linux_amd64` (container)
 - `cmd/metaconvert` (code_module) --[PACKAGED_BY]--> `cmd/metaconvert/Dockerfile` (container)
 - `cmd/mimir` (code_module) --[BUILT_BY]--> `test-build-deploy.yml#build-race-enabled-image` (ci_job)
 - `cmd/mimir` (code_module) --[PACKAGED_BY]--> `cmd/metaconvert/Dockerfile` (container)
@@ -374,10 +378,6 @@ flowchart LR
 - `development/mimir-monolithic-mode` (code_module) --[PACKAGED_BY]--> `development/mimir-monolithic-mode/docker-compose.yml` (container)
 - `development/mimir-monolithic-mode-with-swift-storage` (code_module) --[PACKAGED_BY]--> `development/mimir-monolithic-mode-with-swift-storage/docker-compose.yml` (container)
 - `docs/sources/mimir/get-started/play-with-grafana-mimir` (code_module) --[PACKAGED_BY]--> `docs/sources/mimir/get-started/play-with-grafana-mimir/docker-compose.yml` (container)
-- `fd616f9c-4f0d-4e06-9ee1-2c5bfe2ba5e2` (code_module) --[BUILT_BY]--> `compare-helm-with-jsonnet.yml#compare-manifests` (ci_job)
-- `fd616f9c-4f0d-4e06-9ee1-2c5bfe2ba5e2` (code_module) --[PACKAGED_BY]--> `development/mimir-monolithic-mode-with-swift-storage/docker-compose.yml` (container)
-- `fd616f9c-4f0d-4e06-9ee1-2c5bfe2ba5e2` (code_module) --[PACKAGED_BY]--> `development/mimir-monolithic-mode/docker-compose.yml` (container)
-- `fd616f9c-4f0d-4e06-9ee1-2c5bfe2ba5e2` (code_module) --[PACKAGED_BY]--> `yq_linux_amd64` (container)
 - `mimir-build-image` (code_module) --[BUILT_BY]--> `push-mimir-build-image.yml#prepare` (ci_job)
 - `mimir-build-image` (code_module) --[PACKAGED_BY]--> `mimir-build-image/Dockerfile` (container)
 - `mimir-build-image` (code_module) --[PACKAGED_BY]--> `operations/mimir-mixin-tools/screenshots/Dockerfile` (container)
@@ -386,7 +386,6 @@ flowchart LR
 - `operations/compare-helm-with-jsonnet/components/config` (code_module) --[PACKAGED_BY]--> `development/mimir-microservices-mode/docker-compose.yml` (container)
 - `operations/compare-helm-with-jsonnet/components/config` (code_module) --[PACKAGED_BY]--> `development/mimir-monolithic-mode-with-swift-storage/docker-compose.yml` (container)
 - `operations/compare-helm-with-jsonnet/components/config` (code_module) --[PACKAGED_BY]--> `development/mimir-monolithic-mode/docker-compose.yml` (container)
-- `operations/compare-helm-with-jsonnet/components/config` (code_module) --[PACKAGED_BY]--> `docs/sources/mimir/get-started/play-with-grafana-mimir/docker-compose.yml` (container)
 
 
 ## CI/CD Pipeline Topology
@@ -401,8 +400,8 @@ graph TD;
   classDef atlasTarget fill:#005227,stroke:#8bd99b,stroke-width:1.5px,color:#a7f6b6
   classDef atlasAlert fill:#93000a,stroke:#ffb4ab,stroke-width:1.5px,color:#ffdad6
   classDef atlasMore fill:#252a31,stroke:#8d9199,stroke-dasharray:4 4,color:#c3c6cf
-  pipeline_root(["grafana/mimir (19 workflows)"]):::atlasRoot
-  subgraph sg_grp_0_CI___Verification["CI & Verification (11 workflows · 43 jobs)"]
+  pipeline_root(["grafana/mimir (18 workflows)"]):::atlasRoot
+  subgraph sg_grp_0_CI___Verification["CI & Verification (10 workflows · 42 jobs)"]
     direction TB
     subgraph sg_wf_9_helm_ci["helm-ci (4 jobs)"]
       direction TB
@@ -427,17 +426,17 @@ graph TD;
       job_12_build_push_multiarch --> job_12_build_and_push
     end
     pipeline_root --> wf_12_Build_and_Push_mimir_build_image
-    subgraph sg_wf_15_ci["ci (24 jobs)"]
+    subgraph sg_wf_14_ci["ci (24 jobs)"]
       direction TB
-      wf_15_ci(["Trigger: ci"]):::atlasWorkflow
-      job_15_prepare["prepare"]:::atlasJob
-      job_15_goversion["goversion"]:::atlasJob
-      job_15_lint["lint"]:::atlasJob
-      wf_15_ci --> job_15_prepare
-      job_15_prepare --> job_15_goversion
-      job_15_prepare --> job_15_lint
+      wf_14_ci(["Trigger: ci"]):::atlasWorkflow
+      job_14_prepare["prepare"]:::atlasJob
+      job_14_goversion["goversion"]:::atlasJob
+      job_14_lint["lint"]:::atlasJob
+      wf_14_ci --> job_14_prepare
+      job_14_prepare --> job_14_goversion
+      job_14_prepare --> job_14_lint
     end
-    pipeline_root --> wf_15_ci
+    pipeline_root --> wf_14_ci
   end
   subgraph sg_grp_1_Release___Deploy["Release & Deploy (4 workflows · 4 jobs)"]
     direction TB
@@ -472,13 +471,13 @@ graph TD;
       wf_7_Flaky_Tests_Detection --> job_7_analyze_flaky_tests
     end
     pipeline_root --> wf_7_Flaky_Tests_Detection
-    subgraph sg_wf_18_Update_mimir_prometheus_dependency["Update mimir-prometheus dependency (1 jobs)"]
+    subgraph sg_wf_17_Update_mimir_prometheus_dependency["Update mimir-prometheus dependency (1 jobs)"]
       direction TB
-      wf_18_Update_mimir_prometheus_dependency(["Trigger: Update mimir-prometheus dependency"]):::atlasWorkflow
-      job_18_update_mimir_prometheus["update-mimir-prometheus"]:::atlasJob
-      wf_18_Update_mimir_prometheus_dependency --> job_18_update_mimir_prometheus
+      wf_17_Update_mimir_prometheus_dependency(["Trigger: Update mimir-prometheus dependency"]):::atlasWorkflow
+      job_17_update_mimir_prometheus["update-mimir-prometheus"]:::atlasJob
+      wf_17_Update_mimir_prometheus_dependency --> job_17_update_mimir_prometheus
     end
-    pipeline_root --> wf_18_Update_mimir_prometheus_dependency
+    pipeline_root --> wf_17_Update_mimir_prometheus_dependency
   end
   subgraph sg_grp_3_Security___Governance["Security & Governance (2 workflows · 2 jobs)"]
     direction TB
@@ -489,14 +488,14 @@ graph TD;
       wf_3_CodeQL --> job_3_analyze
     end
     pipeline_root --> wf_3_CodeQL
-    subgraph sg_wf_14_Label_and_close_stale_PRs["Label and close stale PRs (1 jobs)"]
+    subgraph sg_wf_13_Label_and_close_stale_PRs["Label and close stale PRs (1 jobs)"]
       direction TB
-      wf_14_Label_and_close_stale_PRs(["Trigger: Label and close stale PRs"]):::atlasWorkflow
-      job_14_stale["stale"]:::atlasJob
-      wf_14_Label_and_close_stale_PRs --> job_14_stale
+      wf_13_Label_and_close_stale_PRs(["Trigger: Label and close stale PRs"]):::atlasWorkflow
+      job_13_stale["stale"]:::atlasJob
+      wf_13_Label_and_close_stale_PRs --> job_13_stale
     end
-    pipeline_root --> wf_14_Label_and_close_stale_PRs
+    pipeline_root --> wf_13_Label_and_close_stale_PRs
   end
-  wf_more["+9 more workflows"]:::atlasMore
+  wf_more["+8 more workflows"]:::atlasMore
   pipeline_root --> wf_more
 ```

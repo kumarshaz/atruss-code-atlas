@@ -156,22 +156,6 @@
               }
             },
             {
-              "id": "GHSA-4v9v-hfq4-rm2v",
-              "name": "VULNERABILITY_GHSA-4v9v-hfq4-rm2v",
-              "shortDescription": {
-                "text": "Known vulnerability GHSA-4v9v-hfq4-rm2v affecting webpack-dev-server."
-              },
-              "defaultConfiguration": {
-                "level": "warning"
-              },
-              "properties": {
-                "tags": [
-                  "atruss",
-                  "vulnerability"
-                ]
-              }
-            },
-            {
               "id": "GHSA-4x5r-pxfx-6jf8",
               "name": "VULNERABILITY_GHSA-4x5r-pxfx-6jf8",
               "shortDescription": {
@@ -204,22 +188,6 @@
               }
             },
             {
-              "id": "GHSA-79cf-xcqc-c78w",
-              "name": "VULNERABILITY_GHSA-79cf-xcqc-c78w",
-              "shortDescription": {
-                "text": "Known vulnerability GHSA-79cf-xcqc-c78w affecting webpack-dev-server."
-              },
-              "defaultConfiguration": {
-                "level": "warning"
-              },
-              "properties": {
-                "tags": [
-                  "atruss",
-                  "vulnerability"
-                ]
-              }
-            },
-            {
               "id": "GHSA-8fgc-7cc6-rx7x",
               "name": "VULNERABILITY_GHSA-8fgc-7cc6-rx7x",
               "shortDescription": {
@@ -236,42 +204,10 @@
               }
             },
             {
-              "id": "GHSA-9jgg-88mc-972h",
-              "name": "VULNERABILITY_GHSA-9jgg-88mc-972h",
-              "shortDescription": {
-                "text": "Known vulnerability GHSA-9jgg-88mc-972h affecting webpack-dev-server."
-              },
-              "defaultConfiguration": {
-                "level": "warning"
-              },
-              "properties": {
-                "tags": [
-                  "atruss",
-                  "vulnerability"
-                ]
-              }
-            },
-            {
               "id": "GHSA-9xwg-3r6f-jcx2",
               "name": "VULNERABILITY_GHSA-9xwg-3r6f-jcx2",
               "shortDescription": {
                 "text": "Known vulnerability GHSA-9xwg-3r6f-jcx2 affecting pymdown-extensions."
-              },
-              "defaultConfiguration": {
-                "level": "warning"
-              },
-              "properties": {
-                "tags": [
-                  "atruss",
-                  "vulnerability"
-                ]
-              }
-            },
-            {
-              "id": "GHSA-f5vj-f2hx-8m93",
-              "name": "VULNERABILITY_GHSA-f5vj-f2hx-8m93",
-              "shortDescription": {
-                "text": "Known vulnerability GHSA-f5vj-f2hx-8m93 affecting webpack-dev-server."
               },
               "defaultConfiguration": {
                 "level": "warning"
@@ -304,38 +240,6 @@
               "name": "VULNERABILITY_GHSA-jh85-wwv9-24hv",
               "shortDescription": {
                 "text": "Known vulnerability GHSA-jh85-wwv9-24hv affecting pymdown-extensions."
-              },
-              "defaultConfiguration": {
-                "level": "warning"
-              },
-              "properties": {
-                "tags": [
-                  "atruss",
-                  "vulnerability"
-                ]
-              }
-            },
-            {
-              "id": "GHSA-m28w-2pqf-7qgj",
-              "name": "VULNERABILITY_GHSA-m28w-2pqf-7qgj",
-              "shortDescription": {
-                "text": "Known vulnerability GHSA-m28w-2pqf-7qgj affecting webpack-dev-server."
-              },
-              "defaultConfiguration": {
-                "level": "warning"
-              },
-              "properties": {
-                "tags": [
-                  "atruss",
-                  "vulnerability"
-                ]
-              }
-            },
-            {
-              "id": "GHSA-mx8g-39q3-5c79",
-              "name": "VULNERABILITY_GHSA-mx8g-39q3-5c79",
-              "shortDescription": {
-                "text": "Known vulnerability GHSA-mx8g-39q3-5c79 affecting webpack-dev-server."
               },
               "defaultConfiguration": {
                 "level": "warning"
@@ -532,6 +436,33 @@
           }
         },
         {
+          "ruleId": "ATRUSS-PIPE-013",
+          "level": "warning",
+          "message": {
+            "text": "Job 'compare' runs actions/checkout without 'persist-credentials: false' and uploads build artifacts."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": ".github/workflows/benchmarks.yaml",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 58,
+                  "endLine": 58
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "MEDIUM",
+            "category": "pipeline",
+            "repository": "argoproj/argo-workflows",
+            "remediation": "Set 'with: persist-credentials: false' on actions/checkout steps in jobs that upload artifacts."
+          }
+        },
+        {
           "ruleId": "ATRUSS-PIPE-012",
           "level": "note",
           "message": {
@@ -707,8 +638,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 400,
-                  "endLine": 400
+                  "startLine": 403,
+                  "endLine": 403
                 }
               }
             }
@@ -734,8 +665,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 489,
-                  "endLine": 515
+                  "startLine": 502,
+                  "endLine": 528
                 }
               }
             }
@@ -761,8 +692,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 667,
-                  "endLine": 667
+                  "startLine": 680,
+                  "endLine": 680
                 }
               }
             }
@@ -2045,162 +1976,6 @@
                 "region": {
                   "startLine": 93,
                   "endLine": 93
-                }
-              }
-            }
-          ],
-          "properties": {
-            "severity": "MEDIUM",
-            "category": "vulnerability",
-            "repository": "argoproj/argo-workflows"
-          }
-        },
-        {
-          "ruleId": "GHSA-4v9v-hfq4-rm2v",
-          "level": "warning",
-          "message": {
-            "text": "[GHSA-4v9v-hfq4-rm2v] webpack-dev-server 5.0.0: Vulnerable package webpack-dev-server"
-          },
-          "locations": [
-            {
-              "physicalLocation": {
-                "artifactLocation": {
-                  "uri": "ui/package.json",
-                  "uriBaseId": "%SRCROOT%"
-                },
-                "region": {
-                  "startLine": 95,
-                  "endLine": 95
-                }
-              }
-            }
-          ],
-          "properties": {
-            "severity": "MEDIUM",
-            "category": "vulnerability",
-            "repository": "argoproj/argo-workflows"
-          }
-        },
-        {
-          "ruleId": "GHSA-79cf-xcqc-c78w",
-          "level": "warning",
-          "message": {
-            "text": "[GHSA-79cf-xcqc-c78w] webpack-dev-server 5.0.0: Vulnerable package webpack-dev-server"
-          },
-          "locations": [
-            {
-              "physicalLocation": {
-                "artifactLocation": {
-                  "uri": "ui/package.json",
-                  "uriBaseId": "%SRCROOT%"
-                },
-                "region": {
-                  "startLine": 95,
-                  "endLine": 95
-                }
-              }
-            }
-          ],
-          "properties": {
-            "severity": "MEDIUM",
-            "category": "vulnerability",
-            "repository": "argoproj/argo-workflows"
-          }
-        },
-        {
-          "ruleId": "GHSA-9jgg-88mc-972h",
-          "level": "warning",
-          "message": {
-            "text": "[GHSA-9jgg-88mc-972h] webpack-dev-server 5.0.0: Vulnerable package webpack-dev-server"
-          },
-          "locations": [
-            {
-              "physicalLocation": {
-                "artifactLocation": {
-                  "uri": "ui/package.json",
-                  "uriBaseId": "%SRCROOT%"
-                },
-                "region": {
-                  "startLine": 95,
-                  "endLine": 95
-                }
-              }
-            }
-          ],
-          "properties": {
-            "severity": "MEDIUM",
-            "category": "vulnerability",
-            "repository": "argoproj/argo-workflows"
-          }
-        },
-        {
-          "ruleId": "GHSA-f5vj-f2hx-8m93",
-          "level": "warning",
-          "message": {
-            "text": "[GHSA-f5vj-f2hx-8m93] webpack-dev-server 5.0.0: Vulnerable package webpack-dev-server"
-          },
-          "locations": [
-            {
-              "physicalLocation": {
-                "artifactLocation": {
-                  "uri": "ui/package.json",
-                  "uriBaseId": "%SRCROOT%"
-                },
-                "region": {
-                  "startLine": 95,
-                  "endLine": 95
-                }
-              }
-            }
-          ],
-          "properties": {
-            "severity": "MEDIUM",
-            "category": "vulnerability",
-            "repository": "argoproj/argo-workflows"
-          }
-        },
-        {
-          "ruleId": "GHSA-m28w-2pqf-7qgj",
-          "level": "warning",
-          "message": {
-            "text": "[GHSA-m28w-2pqf-7qgj] webpack-dev-server 5.0.0: Vulnerable package webpack-dev-server"
-          },
-          "locations": [
-            {
-              "physicalLocation": {
-                "artifactLocation": {
-                  "uri": "ui/package.json",
-                  "uriBaseId": "%SRCROOT%"
-                },
-                "region": {
-                  "startLine": 95,
-                  "endLine": 95
-                }
-              }
-            }
-          ],
-          "properties": {
-            "severity": "MEDIUM",
-            "category": "vulnerability",
-            "repository": "argoproj/argo-workflows"
-          }
-        },
-        {
-          "ruleId": "GHSA-mx8g-39q3-5c79",
-          "level": "warning",
-          "message": {
-            "text": "[GHSA-mx8g-39q3-5c79] webpack-dev-server 5.0.0: Vulnerable package webpack-dev-server"
-          },
-          "locations": [
-            {
-              "physicalLocation": {
-                "artifactLocation": {
-                  "uri": "ui/package.json",
-                  "uriBaseId": "%SRCROOT%"
-                },
-                "region": {
-                  "startLine": 95,
-                  "endLine": 95
                 }
               }
             }

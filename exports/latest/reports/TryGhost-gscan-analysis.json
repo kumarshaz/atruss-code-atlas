@@ -1,25 +1,20 @@
 {
   "repository": "TryGhost/gscan",
-  "sha": "b0b1c0d5f825a38a1040ce1db5e47e2ae380531b",
+  "sha": "54ee4c928aa15de92c1db019bbf5227964b24eea",
   "ecosystem": "JavaScript/TypeScript",
   "metrics": {
-    "files_analyzed": 126,
-    "loc": 19416,
-    "sloc": 15025,
-    "component_count": 50,
+    "files_analyzed": 110,
+    "loc": 18925,
+    "sloc": 14623,
+    "component_count": 38,
     "avg_cyclomatic_complexity": 3.5,
     "max_cyclomatic_complexity": 27,
     "ast_engine": "tree-sitter",
-    "avg_cognitive_complexity": 3.65,
+    "avg_cognitive_complexity": 3.69,
     "max_cognitive_complexity": 36,
-    "duplication_pct": 89.57,
-    "dead_code_count": 4,
+    "duplication_pct": 90.85,
+    "dead_code_count": 3,
     "dead_code_symbols": [
-      {
-        "name": "contentFor",
-        "file": "apps/web/index.js",
-        "line": 82
-      },
       {
         "name": "next_post",
         "file": "packages/gscan/lib/ast-linter/rules/internal/scope.js",
@@ -128,12 +123,6 @@
         "cognitive": 18
       },
       {
-        "file": "apps/web/index.js",
-        "loc": 185,
-        "cyclomatic": 22,
-        "cognitive": 17
-      },
-      {
         "file": "packages/gscan/lib/checks/002-comment-id.js",
         "loc": 44,
         "cyclomatic": 7,
@@ -186,169 +175,15 @@
         "loc": 42,
         "cyclomatic": 7,
         "cognitive": 9
+      },
+      {
+        "file": "packages/gscan/lib/ast-linter/rules/lint-no-nested-async-helpers.js",
+        "loc": 38,
+        "cyclomatic": 7,
+        "cognitive": 9
       }
     ],
     "import_edges": [
-      {
-        "source_file": "apps/web/ghost-version.js",
-        "target_symbol": "child_process",
-        "confidence": 0.5
-      },
-      {
-        "source_file": "apps/web/ghost-version.js",
-        "target_symbol": "config",
-        "confidence": 0.5
-      },
-      {
-        "source_file": "apps/web/ghost-version.js",
-        "target_symbol": "debug",
-        "confidence": 0.5
-      },
-      {
-        "source_file": "apps/web/ghost-version.js",
-        "target_symbol": "get",
-        "confidence": 0.8
-      },
-      {
-        "source_file": "apps/web/index.js",
-        "target_symbol": "checkZip",
-        "confidence": 0.8
-      },
-      {
-        "source_file": "apps/web/index.js",
-        "target_symbol": "config",
-        "confidence": 0.5
-      },
-      {
-        "source_file": "apps/web/index.js",
-        "target_symbol": "debug",
-        "confidence": 0.5
-      },
-      {
-        "source_file": "apps/web/index.js",
-        "target_symbol": "errors",
-        "confidence": 0.5
-      },
-      {
-        "source_file": "apps/web/index.js",
-        "target_symbol": "express",
-        "confidence": 0.5
-      },
-      {
-        "source_file": "apps/web/index.js",
-        "target_symbol": "express-handlebars",
-        "confidence": 0.5
-      },
-      {
-        "source_file": "apps/web/index.js",
-        "target_symbol": "format",
-        "confidence": 0.8
-      },
-      {
-        "source_file": "apps/web/index.js",
-        "target_symbol": "get",
-        "confidence": 0.8
-      },
-      {
-        "source_file": "apps/web/index.js",
-        "target_symbol": "ghost-version",
-        "confidence": 1.0
-      },
-      {
-        "source_file": "apps/web/index.js",
-        "target_symbol": "gscan",
-        "confidence": 0.8
-      },
-      {
-        "source_file": "apps/web/index.js",
-        "target_symbol": "log-request",
-        "confidence": 1.0
-      },
-      {
-        "source_file": "apps/web/index.js",
-        "target_symbol": "multer",
-        "confidence": 0.5
-      },
-      {
-        "source_file": "apps/web/index.js",
-        "target_symbol": "node",
-        "confidence": 0.5
-      },
-      {
-        "source_file": "apps/web/index.js",
-        "target_symbol": "path",
-        "confidence": 0.5
-      },
-      {
-        "source_file": "apps/web/index.js",
-        "target_symbol": "promises",
-        "confidence": 0.5
-      },
-      {
-        "source_file": "apps/web/index.js",
-        "target_symbol": "sentry",
-        "confidence": 1.0
-      },
-      {
-        "source_file": "apps/web/index.js",
-        "target_symbol": "server",
-        "confidence": 0.5
-      },
-      {
-        "source_file": "apps/web/index.js",
-        "target_symbol": "upload-validation",
-        "confidence": 1.0
-      },
-      {
-        "source_file": "apps/web/index.js",
-        "target_symbol": "utils",
-        "confidence": 0.8
-      },
-      {
-        "source_file": "apps/web/loggingrc.js",
-        "target_symbol": "config",
-        "confidence": 0.5
-      },
-      {
-        "source_file": "apps/web/loggingrc.js",
-        "target_symbol": "get",
-        "confidence": 0.8
-      },
-      {
-        "source_file": "apps/web/middlewares/log-request.js",
-        "target_symbol": "crypto",
-        "confidence": 0.5
-      },
-      {
-        "source_file": "apps/web/middlewares/log-request.js",
-        "target_symbol": "logging",
-        "confidence": 0.5
-      },
-      {
-        "source_file": "apps/web/middlewares/sentry.js",
-        "target_symbol": "node",
-        "confidence": 0.5
-      },
-      {
-        "source_file": "apps/web/middlewares/sentry.js",
-        "target_symbol": "package",
-        "confidence": 0.5
-      },
-      {
-        "source_file": "apps/web/middlewares/upload-validation.js",
-        "target_symbol": "errors",
-        "confidence": 0.5
-      },
-      {
-        "source_file": "apps/web/middlewares/upload-validation.js",
-        "target_symbol": "path",
-        "confidence": 0.5
-      },
-      {
-        "source_file": "apps/web/public/js/gscan.js",
-        "target_symbol": "files",
-        "confidence": 0.8
-      },
       {
         "source_file": "eslint.config.js",
         "target_symbol": "compat",
@@ -688,10 +523,170 @@
         "source_file": "packages/gscan/lib/ast-linter/rules/lint-no-limit-over-100-in-get-helper.js",
         "target_symbol": "getNodeName",
         "confidence": 0.8
+      },
+      {
+        "source_file": "packages/gscan/lib/ast-linter/rules/lint-no-limit-over-100-in-get-helper.js",
+        "target_symbol": "helpers",
+        "confidence": 0.5
+      },
+      {
+        "source_file": "packages/gscan/lib/ast-linter/rules/lint-no-limit-over-100-in-get-helper.js",
+        "target_symbol": "log",
+        "confidence": 0.8
+      },
+      {
+        "source_file": "packages/gscan/lib/ast-linter/rules/lint-no-limit-over-100-in-get-helper.js",
+        "target_symbol": "sourceForNode",
+        "confidence": 0.8
+      },
+      {
+        "source_file": "packages/gscan/lib/ast-linter/rules/lint-no-member-products-data-helper.js",
+        "target_symbol": "_checkForHelperName",
+        "confidence": 0.8
+      },
+      {
+        "source_file": "packages/gscan/lib/ast-linter/rules/lint-no-member-products-data-helper.js",
+        "target_symbol": "base",
+        "confidence": 1.0
+      },
+      {
+        "source_file": "packages/gscan/lib/ast-linter/rules/lint-no-member-products-data-helper.js",
+        "target_symbol": "getNodeName",
+        "confidence": 0.8
+      },
+      {
+        "source_file": "packages/gscan/lib/ast-linter/rules/lint-no-member-products-data-helper.js",
+        "target_symbol": "helpers",
+        "confidence": 0.5
+      },
+      {
+        "source_file": "packages/gscan/lib/ast-linter/rules/lint-no-member-products-data-helper.js",
+        "target_symbol": "log",
+        "confidence": 0.8
+      },
+      {
+        "source_file": "packages/gscan/lib/ast-linter/rules/lint-no-member-products-data-helper.js",
+        "target_symbol": "logNode",
+        "confidence": 0.8
+      },
+      {
+        "source_file": "packages/gscan/lib/ast-linter/rules/lint-no-member-products-data-helper.js",
+        "target_symbol": "sourceForNode",
+        "confidence": 0.8
+      },
+      {
+        "source_file": "packages/gscan/lib/ast-linter/rules/lint-no-multi-param-conditionals.js",
+        "target_symbol": "base",
+        "confidence": 1.0
+      },
+      {
+        "source_file": "packages/gscan/lib/ast-linter/rules/lint-no-multi-param-conditionals.js",
+        "target_symbol": "log",
+        "confidence": 0.8
+      },
+      {
+        "source_file": "packages/gscan/lib/ast-linter/rules/lint-no-multi-param-conditionals.js",
+        "target_symbol": "sourceForNode",
+        "confidence": 0.8
+      },
+      {
+        "source_file": "packages/gscan/lib/ast-linter/rules/lint-no-nested-async-helpers.js",
+        "target_symbol": "base",
+        "confidence": 1.0
+      },
+      {
+        "source_file": "packages/gscan/lib/ast-linter/rules/lint-no-nested-async-helpers.js",
+        "target_symbol": "getNodeName",
+        "confidence": 0.8
+      },
+      {
+        "source_file": "packages/gscan/lib/ast-linter/rules/lint-no-nested-async-helpers.js",
+        "target_symbol": "helpers",
+        "confidence": 0.5
+      },
+      {
+        "source_file": "packages/gscan/lib/ast-linter/rules/lint-no-nested-async-helpers.js",
+        "target_symbol": "log",
+        "confidence": 0.8
+      },
+      {
+        "source_file": "packages/gscan/lib/ast-linter/rules/lint-no-nested-async-helpers.js",
+        "target_symbol": "logNode",
+        "confidence": 0.8
+      },
+      {
+        "source_file": "packages/gscan/lib/ast-linter/rules/lint-no-nested-async-helpers.js",
+        "target_symbol": "sourceForNode",
+        "confidence": 0.8
+      },
+      {
+        "source_file": "packages/gscan/lib/ast-linter/rules/lint-no-prev-next-post-outside-post-context.js",
+        "target_symbol": "base",
+        "confidence": 1.0
+      },
+      {
+        "source_file": "packages/gscan/lib/ast-linter/rules/lint-no-prev-next-post-outside-post-context.js",
+        "target_symbol": "getNodeName",
+        "confidence": 0.8
+      },
+      {
+        "source_file": "packages/gscan/lib/ast-linter/rules/lint-no-prev-next-post-outside-post-context.js",
+        "target_symbol": "helpers",
+        "confidence": 0.5
+      },
+      {
+        "source_file": "packages/gscan/lib/ast-linter/rules/lint-no-prev-next-post-outside-post-context.js",
+        "target_symbol": "isContext",
+        "confidence": 0.8
+      },
+      {
+        "source_file": "packages/gscan/lib/ast-linter/rules/lint-no-prev-next-post-outside-post-context.js",
+        "target_symbol": "log",
+        "confidence": 0.8
+      },
+      {
+        "source_file": "packages/gscan/lib/ast-linter/rules/lint-no-prev-next-post-outside-post-context.js",
+        "target_symbol": "logNode",
+        "confidence": 0.8
+      },
+      {
+        "source_file": "packages/gscan/lib/ast-linter/rules/lint-no-prev-next-post-outside-post-context.js",
+        "target_symbol": "sourceForNode",
+        "confidence": 0.8
+      },
+      {
+        "source_file": "packages/gscan/lib/ast-linter/rules/lint-no-price-data-currency-context.js",
+        "target_symbol": "_findPriceData",
+        "confidence": 0.8
+      },
+      {
+        "source_file": "packages/gscan/lib/ast-linter/rules/lint-no-price-data-currency-context.js",
+        "target_symbol": "base",
+        "confidence": 1.0
+      },
+      {
+        "source_file": "packages/gscan/lib/ast-linter/rules/lint-no-price-data-currency-context.js",
+        "target_symbol": "get",
+        "confidence": 0.8
+      },
+      {
+        "source_file": "packages/gscan/lib/ast-linter/rules/lint-no-price-data-currency-context.js",
+        "target_symbol": "getParentContextNode",
+        "confidence": 0.8
+      },
+      {
+        "source_file": "packages/gscan/lib/ast-linter/rules/lint-no-price-data-currency-context.js",
+        "target_symbol": "lodash",
+        "confidence": 0.5
+      },
+      {
+        "source_file": "packages/gscan/lib/ast-linter/rules/lint-no-price-data-currency-context.js",
+        "target_symbol": "log",
+        "confidence": 0.8
       }
     ],
     "test_file_count": 648,
-    "framework": "Express / Node API",
+    "framework": "Unknown",
     "fitness_passed": false,
     "fitness_violation_count": 3
   },
@@ -943,119 +938,6 @@
       }
     },
     {
-      "id": "deploy.yml",
-      "path": ".github/workflows/deploy.yml",
-      "name": "Deploy",
-      "triggers": [
-        "push"
-      ],
-      "jobs": {
-        "build-and-push": {
-          "name": "Build and Push",
-          "runs-on": "ubuntu-latest",
-          "env": {
-            "REGISTRY": "registry.digitalocean.com",
-            "NAME": "ghost/gscan"
-          },
-          "steps": [
-            {
-              "uses": "actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
-              "with": {
-                "persist-credentials": false
-              }
-            },
-            {
-              "name": "Get version",
-              "run": "echo \"IMAGE_VERSION=$(git describe --tags)\" >> $GITHUB_ENV"
-            },
-            {
-              "name": "Publish to DigitalOcean Registry",
-              "uses": "elgohr/Publish-Docker-Github-Action@1c2f28ccd9476e8a936ac9a1f287405504c93304",
-              "with": {
-                "registry": "${{ env.REGISTRY }}",
-                "name": "${{ env.NAME }}",
-                "dockerfile": "Dockerfile",
-                "username": "${{ secrets.DOCKER_USERNAME }}",
-                "password": "${{ secrets.DOCKER_PASSWORD }}",
-                "tags": "latest,${{ env.IMAGE_VERSION }}"
-              }
-            },
-            {
-              "uses": "matootie/dokube@d928bf89877df4f5170c2d56cc07a70cbd2c4c8b",
-              "with": {
-                "personalAccessToken": "${{ secrets.DIGITALOCEAN_TOKEN }}",
-                "clusterName": "${{ secrets.CLUSTER_NAME }}"
-              }
-            },
-            {
-              "name": "Update deployment",
-              "run": "kubectl set image deployment/gscan gscan=${{ env.REGISTRY }}/${{ env.NAME }}:${{ env.IMAGE_VERSION }}"
-            }
-          ]
-        }
-      },
-      "job_nodes": [
-        {
-          "id": "build-and-push",
-          "name": "Build and Push",
-          "runner": "ubuntu-latest",
-          "steps_count": 5,
-          "needs": [],
-          "environment": null
-        }
-      ],
-      "dag_metrics": {
-        "node_count": 1,
-        "edge_count": 0,
-        "is_valid_dag": true,
-        "max_depth": 0
-      },
-      "findings": [
-        "[CRITICAL] TEMPLATE_INJECTION: Job 'build-and-push' step 2 interpolates untrusted event context or writes untrusted data to $GITHUB_ENV/$GITHUB_PATH.",
-        "[LOW] NO_TIMEOUT: Job 'build-and-push' omits 'timeout-minutes', risking 360-minute hung runners."
-      ],
-      "anti_patterns": [
-        {
-          "rule_id": "ATRUSS-PIPE-009",
-          "type": "TEMPLATE_INJECTION",
-          "severity": "CRITICAL",
-          "message": "Job 'build-and-push' step 2 interpolates untrusted event context or writes untrusted data to $GITHUB_ENV/$GITHUB_PATH.",
-          "entity_type": "PIPELINE",
-          "file_source": ".github/workflows/deploy.yml",
-          "start_line": 23,
-          "end_line": 23,
-          "remediation": "Pass untrusted GitHub context values through intermediate step 'env:' variables, quote shell expansions, and avoid writing untrusted data to $GITHUB_ENV or $GITHUB_PATH."
-        },
-        {
-          "rule_id": "ATRUSS-PIPE-012",
-          "type": "NO_TIMEOUT",
-          "severity": "LOW",
-          "message": "Job 'build-and-push' omits 'timeout-minutes', risking 360-minute hung runners.",
-          "entity_type": "PIPELINE",
-          "file_source": ".github/workflows/deploy.yml",
-          "start_line": 11,
-          "end_line": 41,
-          "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
-        }
-      ],
-      "cross_workflow_edges": [],
-      "blast_radius": {
-        "betweenness_centrality": {
-          "build-and-push": 0.0
-        },
-        "pagerank": {
-          "build-and-push": 1.0
-        },
-        "downstream_impact": {
-          "build-and-push": []
-        },
-        "critical_nodes": [
-          "build-and-push"
-        ],
-        "max_blast_radius": 0
-      }
-    },
-    {
       "id": "publish.yml",
       "path": ".github/workflows/publish.yml",
       "name": "Publish",
@@ -1235,13 +1117,6 @@
     }
   ],
   "architecture_components": [
-    {
-      "name": "@tryghost/gscan-web",
-      "type": "MODULE",
-      "file": "apps/web/package.json",
-      "ecosystem": "react_ts_js",
-      "dependencies": []
-    },
     {
       "name": "gscan-root",
       "type": "MODULE",
@@ -1507,102 +1382,34 @@
       "file": "packages/gscan/test/fixtures/themes/zip-content/nested-example/bad-example-folder/package.json",
       "ecosystem": "react_ts_js",
       "dependencies": []
-    },
-    {
-      "name": "GET_root",
-      "type": "API_ROUTE",
-      "file": "apps/web/index.js",
-      "ecosystem": "react_ts_js",
-      "dependencies": []
-    },
-    {
-      "name": "POST_root",
-      "type": "API_ROUTE",
-      "file": "apps/web/index.js",
-      "ecosystem": "react_ts_js",
-      "dependencies": []
-    },
-    {
-      "name": "deployment",
-      "type": "module",
-      "file": "k8s/base/deployment.yml",
-      "line": 1
-    },
-    {
-      "name": "kustomization",
-      "type": "module",
-      "file": "k8s/base/kustomization.yml",
-      "line": 1
-    },
-    {
-      "name": "secret",
-      "type": "module",
-      "file": "k8s/base/secret.yml",
-      "line": 1
-    },
-    {
-      "name": "service",
-      "type": "module",
-      "file": "k8s/base/service.yml",
-      "line": 1
-    },
-    {
-      "name": "deployment",
-      "type": "module",
-      "file": "k8s/overlays/development/deployment.yml",
-      "line": 1
-    },
-    {
-      "name": "kustomization",
-      "type": "module",
-      "file": "k8s/overlays/development/kustomization.yml",
-      "line": 1
-    },
-    {
-      "name": "deployment",
-      "type": "module",
-      "file": "k8s/overlays/staging/deployment.yml",
-      "line": 1
-    },
-    {
-      "name": "kustomization",
-      "type": "module",
-      "file": "k8s/overlays/staging/kustomization.yml",
-      "line": 1
-    },
-    {
-      "name": "secret",
-      "type": "module",
-      "file": "k8s/overlays/staging/secret.yml",
-      "line": 1
     }
   ],
   "scorecard": {
-    "overall_score": 63.34,
+    "overall_score": 68.03,
     "overall_grade": "D",
-    "technical_debt_score": 36.66,
-    "remediation_hours": 42.08,
+    "technical_debt_score": 31.97,
+    "remediation_hours": 38.41,
     "dimensions": {
       "code_quality": {
         "name": "Code Quality",
-        "score": 47.0,
+        "score": 49.0,
         "grade": "F",
         "weight": 0.2,
-        "details": "avg_cc=3.50, max_cc=27, duplication=89.57%, dead_code=4"
+        "details": "avg_cc=3.50, max_cc=27, duplication=90.85%, dead_code=3"
       },
       "security": {
         "name": "Security",
-        "score": 52.0,
-        "grade": "F",
+        "score": 72.0,
+        "grade": "C",
         "weight": 0.2,
-        "details": "vulnerabilities=4, secrets=0, pipeline_security_findings=1"
+        "details": "vulnerabilities=4, secrets=0, pipeline_security_findings=0"
       },
       "maintainability": {
         "name": "Maintainability",
         "score": 58.0,
         "grade": "F",
         "weight": 0.15,
-        "details": "avg_cognitive=3.65, max_cognitive=36, fitness_violations=3, oversized_files=0"
+        "details": "avg_cognitive=3.69, max_cognitive=36, fitness_violations=3, oversized_files=0"
       },
       "test_coverage": {
         "name": "Test Coverage",
@@ -1613,171 +1420,28 @@
       },
       "dependency_health": {
         "name": "Dependency Health",
-        "score": 83.28,
+        "score": 82.22,
         "grade": "B",
         "weight": 0.15,
-        "details": "dependencies=29, outdated=0, vulnerable=1, has_lockfile=False"
+        "details": "dependencies=18, outdated=0, vulnerable=1, has_lockfile=False"
       },
       "pipeline_health": {
         "name": "Pipeline Health",
-        "score": 79.0,
-        "grade": "C",
+        "score": 82.0,
+        "grade": "B",
         "weight": 0.15,
-        "details": "workflows=4, operational_antipatterns=6, parallel_branches=False"
+        "details": "workflows=3, operational_antipatterns=5, parallel_branches=False"
       }
     }
   },
   "dependencies": [
-    {
-      "name": "@sentry/node",
-      "version": "11.26.0",
-      "ecosystem": "npm",
-      "purl": "pkg:npm/%40sentry/node@11.26.0",
-      "manifest_file": "apps/web/package.json",
-      "line": 30,
-      "is_direct": true,
-      "license": null,
-      "is_outdated": false,
-      "latest_version": null,
-      "vulnerability_ids": []
-    },
-    {
-      "name": "@tryghost/config",
-      "version": "2.4.0",
-      "ecosystem": "npm",
-      "purl": "pkg:npm/%40tryghost/config@2.4.0",
-      "manifest_file": "apps/web/package.json",
-      "line": 31,
-      "is_direct": true,
-      "license": null,
-      "is_outdated": false,
-      "latest_version": null,
-      "vulnerability_ids": []
-    },
-    {
-      "name": "@tryghost/debug",
-      "version": "2.3.23",
-      "ecosystem": "npm",
-      "purl": "pkg:npm/%40tryghost/debug@2.3.23",
-      "manifest_file": "apps/web/package.json",
-      "line": 32,
-      "is_direct": true,
-      "license": null,
-      "is_outdated": false,
-      "latest_version": null,
-      "vulnerability_ids": []
-    },
-    {
-      "name": "@tryghost/errors",
-      "version": "3.4.8",
-      "ecosystem": "npm",
-      "purl": "pkg:npm/%40tryghost/errors@3.4.8",
-      "manifest_file": "apps/web/package.json",
-      "line": 33,
-      "is_direct": true,
-      "license": null,
-      "is_outdated": false,
-      "latest_version": null,
-      "vulnerability_ids": []
-    },
-    {
-      "name": "@tryghost/logging",
-      "version": "6.2.0",
-      "ecosystem": "npm",
-      "purl": "pkg:npm/%40tryghost/logging@6.2.0",
-      "manifest_file": "apps/web/package.json",
-      "line": 34,
-      "is_direct": true,
-      "license": null,
-      "is_outdated": false,
-      "latest_version": null,
-      "vulnerability_ids": []
-    },
-    {
-      "name": "@tryghost/server",
-      "version": "3.2.3",
-      "ecosystem": "npm",
-      "purl": "pkg:npm/%40tryghost/server@3.2.3",
-      "manifest_file": "apps/web/package.json",
-      "line": 35,
-      "is_direct": true,
-      "license": null,
-      "is_outdated": false,
-      "latest_version": null,
-      "vulnerability_ids": []
-    },
-    {
-      "name": "express",
-      "version": "5.3.0",
-      "ecosystem": "npm",
-      "purl": "pkg:npm/express@5.3.0",
-      "manifest_file": "apps/web/package.json",
-      "line": 36,
-      "is_direct": true,
-      "license": null,
-      "is_outdated": false,
-      "latest_version": null,
-      "vulnerability_ids": []
-    },
-    {
-      "name": "express-handlebars",
-      "version": "10.0.1",
-      "ecosystem": "npm",
-      "purl": "pkg:npm/express-handlebars@10.0.1",
-      "manifest_file": "apps/web/package.json",
-      "line": 37,
-      "is_direct": true,
-      "license": null,
-      "is_outdated": false,
-      "latest_version": null,
-      "vulnerability_ids": []
-    },
-    {
-      "name": "gscan",
-      "version": "",
-      "ecosystem": "npm",
-      "purl": "pkg:npm/gscan",
-      "manifest_file": "apps/web/package.json",
-      "line": 38,
-      "is_direct": true,
-      "license": null,
-      "is_outdated": false,
-      "latest_version": null,
-      "vulnerability_ids": []
-    },
-    {
-      "name": "multer",
-      "version": "2.5.0",
-      "ecosystem": "npm",
-      "purl": "pkg:npm/multer@2.5.0",
-      "manifest_file": "apps/web/package.json",
-      "line": 39,
-      "is_direct": true,
-      "license": null,
-      "is_outdated": false,
-      "latest_version": null,
-      "vulnerability_ids": []
-    },
-    {
-      "name": "nodemon",
-      "version": "3.1.14",
-      "ecosystem": "npm",
-      "purl": "pkg:npm/nodemon@3.1.14",
-      "manifest_file": "apps/web/package.json",
-      "line": 42,
-      "is_direct": true,
-      "license": null,
-      "is_outdated": false,
-      "latest_version": null,
-      "vulnerability_ids": []
-    },
     {
       "name": "@eslint/compat",
       "version": "2.1.1",
       "ecosystem": "npm",
       "purl": "pkg:npm/%40eslint/compat@2.1.1",
       "manifest_file": "package.json",
-      "line": 32,
+      "line": 30,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -1790,7 +1454,7 @@
       "ecosystem": "npm",
       "purl": "pkg:npm/%40eslint/eslintrc@3.3.7",
       "manifest_file": "package.json",
-      "line": 33,
+      "line": 31,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -1803,7 +1467,7 @@
       "ecosystem": "npm",
       "purl": "pkg:npm/%40eslint/js@10.0.1",
       "manifest_file": "package.json",
-      "line": 34,
+      "line": 32,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -1816,7 +1480,7 @@
       "ecosystem": "npm",
       "purl": "pkg:npm/%40vitest/coverage-v8@5.1.2",
       "manifest_file": "package.json",
-      "line": 35,
+      "line": 33,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -1825,11 +1489,11 @@
     },
     {
       "name": "eslint",
-      "version": "10.16.0",
+      "version": "10.17.0",
       "ecosystem": "npm",
-      "purl": "pkg:npm/eslint@10.16.0",
+      "purl": "pkg:npm/eslint@10.17.0",
       "manifest_file": "package.json",
-      "line": 36,
+      "line": 34,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -1842,7 +1506,7 @@
       "ecosystem": "npm",
       "purl": "pkg:npm/eslint-plugin-ghost@4.0.1",
       "manifest_file": "package.json",
-      "line": 37,
+      "line": 35,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -1855,7 +1519,7 @@
       "ecosystem": "npm",
       "purl": "pkg:npm/vitest@5.1.2",
       "manifest_file": "package.json",
-      "line": 38,
+      "line": 36,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -2071,7 +1735,7 @@
       "rule_id": "ATRUSS-ARCH-005",
       "type": "COMPLEXITY_THRESHOLD",
       "severity": "MEDIUM",
-      "message": "Repository duplication_pct (89.57) exceeds policy threshold (15.0).",
+      "message": "Repository duplication_pct (90.85) exceeds policy threshold (15.0).",
       "source_component": "packages/gscan/lib/read-theme.js",
       "target_component": "duplication_pct",
       "source_layer": "REPOSITORY",
@@ -2109,132 +1773,6 @@
   ],
   "code_to_cloud_edges": [
     {
-      "source": "deploy.yml#build-and-push",
-      "source_type": "ci_job",
-      "target": "kubernetes",
-      "target_type": "environment",
-      "relationship": "DEPLOYS_TO"
-    },
-    {
-      "source": "6347eb80-6e45-4f9e-b037-8dfd41916f74",
-      "source_type": "code_module",
-      "target": "deploy.yml#build-and-push",
-      "target_type": "ci_job",
-      "relationship": "BUILT_BY"
-    },
-    {
-      "source": "6347eb80-6e45-4f9e-b037-8dfd41916f74",
-      "source_type": "code_module",
-      "target": "Dockerfile",
-      "target_type": "container",
-      "relationship": "PACKAGED_BY"
-    },
-    {
-      "source": "apps/web",
-      "source_type": "code_module",
-      "target": "Dockerfile",
-      "target_type": "container",
-      "relationship": "PACKAGED_BY"
-    },
-    {
-      "source": "k8s/base",
-      "source_type": "code_module",
-      "target": "Dockerfile",
-      "target_type": "container",
-      "relationship": "PACKAGED_BY"
-    },
-    {
-      "source": "k8s/base",
-      "source_type": "code_module",
-      "target": "k8s/base/deployment.yml",
-      "target_type": "iac",
-      "relationship": "PACKAGED_BY"
-    },
-    {
-      "source": "k8s/base",
-      "source_type": "code_module",
-      "target": "k8s/base/kustomization.yml",
-      "target_type": "iac",
-      "relationship": "PACKAGED_BY"
-    },
-    {
-      "source": "k8s/base",
-      "source_type": "code_module",
-      "target": "k8s/base/secret.yml",
-      "target_type": "iac",
-      "relationship": "PACKAGED_BY"
-    },
-    {
-      "source": "k8s/base",
-      "source_type": "code_module",
-      "target": "k8s/base/service.yml",
-      "target_type": "iac",
-      "relationship": "PACKAGED_BY"
-    },
-    {
-      "source": "k8s/base",
-      "source_type": "code_module",
-      "target": "k8s/overlays/development/kustomization.yml",
-      "target_type": "iac",
-      "relationship": "PACKAGED_BY"
-    },
-    {
-      "source": "k8s/base",
-      "source_type": "code_module",
-      "target": "k8s/overlays/staging/kustomization.yml",
-      "target_type": "iac",
-      "relationship": "PACKAGED_BY"
-    },
-    {
-      "source": "k8s/overlays/development",
-      "source_type": "code_module",
-      "target": "Dockerfile",
-      "target_type": "container",
-      "relationship": "PACKAGED_BY"
-    },
-    {
-      "source": "k8s/overlays/development",
-      "source_type": "code_module",
-      "target": "k8s/overlays/development/deployment.yml",
-      "target_type": "iac",
-      "relationship": "PACKAGED_BY"
-    },
-    {
-      "source": "k8s/overlays/development",
-      "source_type": "code_module",
-      "target": "k8s/overlays/development/kustomization.yml",
-      "target_type": "iac",
-      "relationship": "PACKAGED_BY"
-    },
-    {
-      "source": "k8s/overlays/staging",
-      "source_type": "code_module",
-      "target": "Dockerfile",
-      "target_type": "container",
-      "relationship": "PACKAGED_BY"
-    },
-    {
-      "source": "k8s/overlays/staging",
-      "source_type": "code_module",
-      "target": "k8s/overlays/staging/deployment.yml",
-      "target_type": "iac",
-      "relationship": "PACKAGED_BY"
-    },
-    {
-      "source": "k8s/overlays/staging",
-      "source_type": "code_module",
-      "target": "k8s/overlays/staging/kustomization.yml",
-      "target_type": "iac",
-      "relationship": "PACKAGED_BY"
-    },
-    {
-      "source": "k8s/overlays/staging",
-      "source_type": "code_module",
-      "target": "k8s/overlays/staging/secret.yml",
-      "target_type": "iac",
-      "relationship": "PACKAGED_BY"
-    },
-    {
       "source": "packages/gscan",
       "source_type": "code_module",
       "target": "check-links.yml#build",
@@ -2247,74 +1785,9 @@
       "target": "publish.yml#publish",
       "target_type": "ci_job",
       "relationship": "DEPLOYED_BY"
-    },
-    {
-      "source": "packages/gscan",
-      "source_type": "code_module",
-      "target": "Dockerfile",
-      "target_type": "container",
-      "relationship": "PACKAGED_BY"
-    },
-    {
-      "source": "packages/gscan",
-      "source_type": "code_module",
-      "target": "k8s/base/deployment.yml",
-      "target_type": "iac",
-      "relationship": "PACKAGED_BY"
-    },
-    {
-      "source": "packages/gscan",
-      "source_type": "code_module",
-      "target": "k8s/base/secret.yml",
-      "target_type": "iac",
-      "relationship": "PACKAGED_BY"
-    },
-    {
-      "source": "packages/gscan",
-      "source_type": "code_module",
-      "target": "k8s/base/service.yml",
-      "target_type": "iac",
-      "relationship": "PACKAGED_BY"
-    },
-    {
-      "source": "packages/gscan",
-      "source_type": "code_module",
-      "target": "k8s/overlays/development/deployment.yml",
-      "target_type": "iac",
-      "relationship": "PACKAGED_BY"
-    },
-    {
-      "source": "packages/gscan",
-      "source_type": "code_module",
-      "target": "k8s/overlays/staging/deployment.yml",
-      "target_type": "iac",
-      "relationship": "PACKAGED_BY"
-    },
-    {
-      "source": "packages/gscan",
-      "source_type": "code_module",
-      "target": "k8s/overlays/staging/secret.yml",
-      "target_type": "iac",
-      "relationship": "PACKAGED_BY"
-    },
-    {
-      "source": "Dockerfile",
-      "source_type": "container",
-      "target": "deploy.yml#build-and-push",
-      "target_type": "ci_job",
-      "relationship": "BUILT_BY"
     }
   ],
   "workspace_packages": [
-    {
-      "name": "@tryghost/gscan-web",
-      "path": "apps/web",
-      "ecosystem": "react_ts_js",
-      "manager": "pnpm",
-      "internal_dependencies": [
-        "gscan"
-      ]
-    },
     {
       "name": "gscan",
       "path": "packages/gscan",

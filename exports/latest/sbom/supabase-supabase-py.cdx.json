@@ -2,7 +2,7 @@
   "$schema": "http://cyclonedx.org/schema/bom-1.6.schema.json",
   "bomFormat": "CycloneDX",
   "specVersion": "1.6",
-  "serialNumber": "urn:uuid:b227b9d0-7185-419b-b078-3c3d32210ee2",
+  "serialNumber": "urn:uuid:db43f8bc-5005-450e-a33f-67c093591e8c",
   "version": 1,
   "metadata": {
     "tools": {
@@ -16,18 +16,18 @@
     },
     "component": {
       "type": "application",
-      "bom-ref": "pkg:github/supabase/supabase-py@f84f0be1f1b7e8b432e3cbac048efd1298781cba",
+      "bom-ref": "pkg:github/supabase/supabase-py@0e7d8bd9dcf4d8043459dcd860d60a04f3ffebbd",
       "name": "supabase/supabase-py",
-      "version": "f84f0be1f1b7e8b432e3cbac048efd1298781cba"
+      "version": "0e7d8bd9dcf4d8043459dcd860d60a04f3ffebbd"
     }
   },
   "components": [
     {
       "type": "library",
-      "bom-ref": "pkg:npm/oxfmt@0.81.0",
+      "bom-ref": "pkg:npm/oxfmt@0.82.0",
       "name": "oxfmt",
-      "version": "0.81.0",
-      "purl": "pkg:npm/oxfmt@0.81.0",
+      "version": "0.82.0",
+      "purl": "pkg:npm/oxfmt@0.82.0",
       "scope": "required",
       "properties": [
         {
@@ -1102,10 +1102,10 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:pypi/opentelemetry-api@1.27.0",
+      "bom-ref": "pkg:pypi/opentelemetry-api@1.30.0",
       "name": "opentelemetry-api",
-      "version": "1.27.0",
-      "purl": "pkg:pypi/opentelemetry-api@1.27.0",
+      "version": "1.30.0",
+      "purl": "pkg:pypi/opentelemetry-api@1.30.0",
       "scope": "required",
       "properties": [
         {
@@ -1118,7 +1118,7 @@
         },
         {
           "name": "atruss:manifest_files",
-          "value": "src/supabase/pyproject.toml"
+          "value": "src/postgrest/pyproject.toml,src/supabase/pyproject.toml"
         }
       ]
     },
@@ -1128,6 +1128,94 @@
       "name": "opentelemetry-api",
       "version": "1.45.3",
       "purl": "pkg:pypi/opentelemetry-api@1.45.3",
+      "scope": "optional",
+      "properties": [
+        {
+          "name": "atruss:ecosystem",
+          "value": "PyPI"
+        },
+        {
+          "name": "atruss:is_direct",
+          "value": "false"
+        },
+        {
+          "name": "atruss:manifest_files",
+          "value": "uv.lock"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:pypi/opentelemetry-sdk@1.27.0",
+      "name": "opentelemetry-sdk",
+      "version": "1.27.0",
+      "purl": "pkg:pypi/opentelemetry-sdk@1.27.0",
+      "scope": "required",
+      "properties": [
+        {
+          "name": "atruss:ecosystem",
+          "value": "PyPI"
+        },
+        {
+          "name": "atruss:is_direct",
+          "value": "true"
+        },
+        {
+          "name": "atruss:manifest_files",
+          "value": "examples/taskboard/pyproject.toml"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:pypi/opentelemetry-sdk@1.30.0",
+      "name": "opentelemetry-sdk",
+      "version": "1.30.0",
+      "purl": "pkg:pypi/opentelemetry-sdk@1.30.0",
+      "scope": "required",
+      "properties": [
+        {
+          "name": "atruss:ecosystem",
+          "value": "PyPI"
+        },
+        {
+          "name": "atruss:is_direct",
+          "value": "true"
+        },
+        {
+          "name": "atruss:manifest_files",
+          "value": "src/postgrest/pyproject.toml"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:pypi/opentelemetry-sdk@1.45.3",
+      "name": "opentelemetry-sdk",
+      "version": "1.45.3",
+      "purl": "pkg:pypi/opentelemetry-sdk@1.45.3",
+      "scope": "optional",
+      "properties": [
+        {
+          "name": "atruss:ecosystem",
+          "value": "PyPI"
+        },
+        {
+          "name": "atruss:is_direct",
+          "value": "false"
+        },
+        {
+          "name": "atruss:manifest_files",
+          "value": "uv.lock"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:pypi/opentelemetry-semantic-conventions@0.66b3",
+      "name": "opentelemetry-semantic-conventions",
+      "version": "0.66b3",
+      "purl": "pkg:pypi/opentelemetry-semantic-conventions@0.66b3",
       "scope": "optional",
       "properties": [
         {
@@ -1256,10 +1344,10 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:pypi/postgrest@3.0.0-a3",
+      "bom-ref": "pkg:pypi/postgrest@3.0.0-a6",
       "name": "postgrest",
-      "version": "3.0.0-a3",
-      "purl": "pkg:pypi/postgrest@3.0.0-a3",
+      "version": "3.0.0-a6",
+      "purl": "pkg:pypi/postgrest@3.0.0-a6",
       "scope": "required",
       "properties": [
         {
@@ -1272,29 +1360,7 @@
         },
         {
           "name": "atruss:manifest_files",
-          "value": "src/realtime/pyproject.toml,src/supabase/pyproject.toml,src/typegen/pyproject.toml"
-        }
-      ]
-    },
-    {
-      "type": "library",
-      "bom-ref": "pkg:pypi/postgrest@3.0.0a2",
-      "name": "postgrest",
-      "version": "3.0.0a2",
-      "purl": "pkg:pypi/postgrest@3.0.0a2",
-      "scope": "optional",
-      "properties": [
-        {
-          "name": "atruss:ecosystem",
-          "value": "PyPI"
-        },
-        {
-          "name": "atruss:is_direct",
-          "value": "false"
-        },
-        {
-          "name": "atruss:manifest_files",
-          "value": "uv.lock"
+          "value": "src/realtime/pyproject.toml,src/supabase/pyproject.toml,src/typegen/pyproject.toml,uv.lock"
         }
       ]
     },
@@ -2158,10 +2224,10 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:pypi/realtime@3.0.0-a3",
+      "bom-ref": "pkg:pypi/realtime@3.0.0-a6",
       "name": "realtime",
-      "version": "3.0.0-a3",
-      "purl": "pkg:pypi/realtime@3.0.0-a3",
+      "version": "3.0.0-a6",
+      "purl": "pkg:pypi/realtime@3.0.0-a6",
       "scope": "required",
       "properties": [
         {
@@ -2174,29 +2240,7 @@
         },
         {
           "name": "atruss:manifest_files",
-          "value": "src/supabase/pyproject.toml"
-        }
-      ]
-    },
-    {
-      "type": "library",
-      "bom-ref": "pkg:pypi/realtime@3.0.0a2",
-      "name": "realtime",
-      "version": "3.0.0a2",
-      "purl": "pkg:pypi/realtime@3.0.0a2",
-      "scope": "optional",
-      "properties": [
-        {
-          "name": "atruss:ecosystem",
-          "value": "PyPI"
-        },
-        {
-          "name": "atruss:is_direct",
-          "value": "false"
-        },
-        {
-          "name": "atruss:manifest_files",
-          "value": "uv.lock"
+          "value": "src/supabase/pyproject.toml,uv.lock"
         }
       ]
     },
@@ -2356,10 +2400,10 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:pypi/storage3@3.0.0-a3",
+      "bom-ref": "pkg:pypi/storage3@3.0.0-a6",
       "name": "storage3",
-      "version": "3.0.0-a3",
-      "purl": "pkg:pypi/storage3@3.0.0-a3",
+      "version": "3.0.0-a6",
+      "purl": "pkg:pypi/storage3@3.0.0-a6",
       "scope": "required",
       "properties": [
         {
@@ -2372,29 +2416,7 @@
         },
         {
           "name": "atruss:manifest_files",
-          "value": "src/supabase/pyproject.toml"
-        }
-      ]
-    },
-    {
-      "type": "library",
-      "bom-ref": "pkg:pypi/storage3@3.0.0a2",
-      "name": "storage3",
-      "version": "3.0.0a2",
-      "purl": "pkg:pypi/storage3@3.0.0a2",
-      "scope": "optional",
-      "properties": [
-        {
-          "name": "atruss:ecosystem",
-          "value": "PyPI"
-        },
-        {
-          "name": "atruss:is_direct",
-          "value": "false"
-        },
-        {
-          "name": "atruss:manifest_files",
-          "value": "uv.lock"
+          "value": "src/supabase/pyproject.toml,uv.lock"
         }
       ]
     },
@@ -2443,54 +2465,10 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:pypi/supabase-auth@3.0.0-a3",
-      "name": "supabase_auth",
-      "version": "3.0.0-a3",
-      "purl": "pkg:pypi/supabase-auth@3.0.0-a3",
-      "scope": "required",
-      "properties": [
-        {
-          "name": "atruss:ecosystem",
-          "value": "PyPI"
-        },
-        {
-          "name": "atruss:is_direct",
-          "value": "true"
-        },
-        {
-          "name": "atruss:manifest_files",
-          "value": "src/supabase/pyproject.toml"
-        }
-      ]
-    },
-    {
-      "type": "library",
-      "bom-ref": "pkg:pypi/supabase-auth@3.0.0a2",
+      "bom-ref": "pkg:pypi/supabase-auth@3.0.0-a6",
       "name": "supabase-auth",
-      "version": "3.0.0a2",
-      "purl": "pkg:pypi/supabase-auth@3.0.0a2",
-      "scope": "optional",
-      "properties": [
-        {
-          "name": "atruss:ecosystem",
-          "value": "PyPI"
-        },
-        {
-          "name": "atruss:is_direct",
-          "value": "false"
-        },
-        {
-          "name": "atruss:manifest_files",
-          "value": "uv.lock"
-        }
-      ]
-    },
-    {
-      "type": "library",
-      "bom-ref": "pkg:pypi/supabase-functions@3.0.0-a3",
-      "name": "supabase_functions",
-      "version": "3.0.0-a3",
-      "purl": "pkg:pypi/supabase-functions@3.0.0-a3",
+      "version": "3.0.0-a6",
+      "purl": "pkg:pypi/supabase-auth@3.0.0-a6",
       "scope": "required",
       "properties": [
         {
@@ -2503,17 +2481,17 @@
         },
         {
           "name": "atruss:manifest_files",
-          "value": "src/supabase/pyproject.toml"
+          "value": "src/supabase/pyproject.toml,uv.lock"
         }
       ]
     },
     {
       "type": "library",
-      "bom-ref": "pkg:pypi/supabase-functions@3.0.0a2",
+      "bom-ref": "pkg:pypi/supabase-functions@3.0.0-a6",
       "name": "supabase-functions",
-      "version": "3.0.0a2",
-      "purl": "pkg:pypi/supabase-functions@3.0.0a2",
-      "scope": "optional",
+      "version": "3.0.0-a6",
+      "purl": "pkg:pypi/supabase-functions@3.0.0-a6",
+      "scope": "required",
       "properties": [
         {
           "name": "atruss:ecosystem",
@@ -2521,11 +2499,11 @@
         },
         {
           "name": "atruss:is_direct",
-          "value": "false"
+          "value": "true"
         },
         {
           "name": "atruss:manifest_files",
-          "value": "uv.lock"
+          "value": "src/supabase/pyproject.toml,uv.lock"
         }
       ]
     },
@@ -2552,10 +2530,10 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:pypi/supabase-typegen@3.0.0a2",
+      "bom-ref": "pkg:pypi/supabase-typegen@3.0.0-a6",
       "name": "supabase-typegen",
-      "version": "3.0.0a2",
-      "purl": "pkg:pypi/supabase-typegen@3.0.0a2",
+      "version": "3.0.0-a6",
+      "purl": "pkg:pypi/supabase-typegen@3.0.0-a6",
       "scope": "optional",
       "properties": [
         {
@@ -2595,10 +2573,10 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:pypi/supabase-utils@3.0.0-a3",
+      "bom-ref": "pkg:pypi/supabase-utils@3.0.0-a6",
       "name": "supabase-utils",
-      "version": "3.0.0-a3",
-      "purl": "pkg:pypi/supabase-utils@3.0.0-a3",
+      "version": "3.0.0-a6",
+      "purl": "pkg:pypi/supabase-utils@3.0.0-a6",
       "scope": "required",
       "properties": [
         {
@@ -2611,38 +2589,16 @@
         },
         {
           "name": "atruss:manifest_files",
-          "value": "src/auth/pyproject.toml,src/functions/pyproject.toml,src/postgrest/pyproject.toml,src/realtime/pyproject.toml,src/storage/pyproject.toml,src/supabase/pyproject.toml,src/typegen/pyproject.toml"
+          "value": "src/auth/pyproject.toml,src/functions/pyproject.toml,src/postgrest/pyproject.toml,src/realtime/pyproject.toml,src/storage/pyproject.toml,src/supabase/pyproject.toml,src/typegen/pyproject.toml,uv.lock"
         }
       ]
     },
     {
       "type": "library",
-      "bom-ref": "pkg:pypi/supabase-utils@3.0.0a2",
-      "name": "supabase-utils",
-      "version": "3.0.0a2",
-      "purl": "pkg:pypi/supabase-utils@3.0.0a2",
-      "scope": "optional",
-      "properties": [
-        {
-          "name": "atruss:ecosystem",
-          "value": "PyPI"
-        },
-        {
-          "name": "atruss:is_direct",
-          "value": "false"
-        },
-        {
-          "name": "atruss:manifest_files",
-          "value": "uv.lock"
-        }
-      ]
-    },
-    {
-      "type": "library",
-      "bom-ref": "pkg:pypi/supabase@3.0.0-a3",
+      "bom-ref": "pkg:pypi/supabase@3.0.0-a6",
       "name": "supabase",
-      "version": "3.0.0-a3",
-      "purl": "pkg:pypi/supabase@3.0.0-a3",
+      "version": "3.0.0-a6",
+      "purl": "pkg:pypi/supabase@3.0.0-a6",
       "scope": "required",
       "properties": [
         {
@@ -2655,29 +2611,7 @@
         },
         {
           "name": "atruss:manifest_files",
-          "value": "src/typegen/pyproject.toml"
-        }
-      ]
-    },
-    {
-      "type": "library",
-      "bom-ref": "pkg:pypi/supabase@3.0.0a2",
-      "name": "supabase",
-      "version": "3.0.0a2",
-      "purl": "pkg:pypi/supabase@3.0.0a2",
-      "scope": "optional",
-      "properties": [
-        {
-          "name": "atruss:ecosystem",
-          "value": "PyPI"
-        },
-        {
-          "name": "atruss:is_direct",
-          "value": "false"
-        },
-        {
-          "name": "atruss:manifest_files",
-          "value": "uv.lock"
+          "value": "src/typegen/pyproject.toml,uv.lock"
         }
       ]
     },
@@ -2766,6 +2700,28 @@
         {
           "name": "atruss:manifest_files",
           "value": "src/postgrest/pyproject.toml,src/realtime/pyproject.toml,src/supabase/pyproject.toml"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:pypi/typing-extensions@4.13",
+      "name": "typing-extensions",
+      "version": "4.13",
+      "purl": "pkg:pypi/typing-extensions@4.13",
+      "scope": "required",
+      "properties": [
+        {
+          "name": "atruss:ecosystem",
+          "value": "PyPI"
+        },
+        {
+          "name": "atruss:is_direct",
+          "value": "true"
+        },
+        {
+          "name": "atruss:manifest_files",
+          "value": "examples/taskboard/pyproject.toml"
         }
       ]
     },
@@ -3168,16 +3124,18 @@
   ],
   "dependencies": [
     {
-      "ref": "pkg:github/supabase/supabase-py@f84f0be1f1b7e8b432e3cbac048efd1298781cba",
+      "ref": "pkg:github/supabase/supabase-py@0e7d8bd9dcf4d8043459dcd860d60a04f3ffebbd",
       "dependsOn": [
-        "pkg:npm/oxfmt@0.81.0",
+        "pkg:npm/oxfmt@0.82.0",
         "pkg:pypi/aiohttp@3.14.4",
         "pkg:pypi/faker@37.4.0",
         "pkg:pypi/fastapi@0.120",
         "pkg:pypi/httpx@0.28",
         "pkg:pypi/mypy@2.4.1",
-        "pkg:pypi/opentelemetry-api@1.27.0",
-        "pkg:pypi/postgrest@3.0.0-a3",
+        "pkg:pypi/opentelemetry-api@1.30.0",
+        "pkg:pypi/opentelemetry-sdk@1.27.0",
+        "pkg:pypi/opentelemetry-sdk@1.30.0",
+        "pkg:pypi/postgrest@3.0.0-a6",
         "pkg:pypi/pudb@2025.1.5",
         "pkg:pypi/pydantic@2",
         "pkg:pypi/pydantic@2.11.7",
@@ -3198,17 +3156,18 @@
         "pkg:pypi/python-dotenv@1.2.2",
         "pkg:pypi/python-lsp-ruff@2.2.2",
         "pkg:pypi/python-lsp-server@1.12.2",
-        "pkg:pypi/realtime@3.0.0-a3",
+        "pkg:pypi/realtime@3.0.0-a6",
         "pkg:pypi/ruff@0.12.1",
-        "pkg:pypi/storage3@3.0.0-a3",
+        "pkg:pypi/storage3@3.0.0-a6",
         "pkg:pypi/supabase",
-        "pkg:pypi/supabase-auth@3.0.0-a3",
-        "pkg:pypi/supabase-functions@3.0.0-a3",
+        "pkg:pypi/supabase-auth@3.0.0-a6",
+        "pkg:pypi/supabase-functions@3.0.0-a6",
         "pkg:pypi/supabase-typegen",
         "pkg:pypi/supabase-utils",
-        "pkg:pypi/supabase-utils@3.0.0-a3",
-        "pkg:pypi/supabase@3.0.0-a3",
+        "pkg:pypi/supabase-utils@3.0.0-a6",
+        "pkg:pypi/supabase@3.0.0-a6",
         "pkg:pypi/typing-extensions@4.12.0",
+        "pkg:pypi/typing-extensions@4.13",
         "pkg:pypi/unasync@0.6.0",
         "pkg:pypi/uvicorn@0.38",
         "pkg:pypi/websockets@14",
@@ -3217,7 +3176,7 @@
       ]
     },
     {
-      "ref": "pkg:npm/oxfmt@0.81.0",
+      "ref": "pkg:npm/oxfmt@0.82.0",
       "dependsOn": []
     },
     {
@@ -3413,11 +3372,27 @@
       "dependsOn": []
     },
     {
-      "ref": "pkg:pypi/opentelemetry-api@1.27.0",
+      "ref": "pkg:pypi/opentelemetry-api@1.30.0",
       "dependsOn": []
     },
     {
       "ref": "pkg:pypi/opentelemetry-api@1.45.3",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:pypi/opentelemetry-sdk@1.27.0",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:pypi/opentelemetry-sdk@1.30.0",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:pypi/opentelemetry-sdk@1.45.3",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:pypi/opentelemetry-semantic-conventions@0.66b3",
       "dependsOn": []
     },
     {
@@ -3441,11 +3416,7 @@
       "dependsOn": []
     },
     {
-      "ref": "pkg:pypi/postgrest@3.0.0-a3",
-      "dependsOn": []
-    },
-    {
-      "ref": "pkg:pypi/postgrest@3.0.0a2",
+      "ref": "pkg:pypi/postgrest@3.0.0-a6",
       "dependsOn": []
     },
     {
@@ -3605,11 +3576,7 @@
       "dependsOn": []
     },
     {
-      "ref": "pkg:pypi/realtime@3.0.0-a3",
-      "dependsOn": []
-    },
-    {
-      "ref": "pkg:pypi/realtime@3.0.0a2",
+      "ref": "pkg:pypi/realtime@3.0.0-a6",
       "dependsOn": []
     },
     {
@@ -3641,11 +3608,7 @@
       "dependsOn": []
     },
     {
-      "ref": "pkg:pypi/storage3@3.0.0-a3",
-      "dependsOn": []
-    },
-    {
-      "ref": "pkg:pypi/storage3@3.0.0a2",
+      "ref": "pkg:pypi/storage3@3.0.0-a6",
       "dependsOn": []
     },
     {
@@ -3657,19 +3620,11 @@
       "dependsOn": []
     },
     {
-      "ref": "pkg:pypi/supabase-auth@3.0.0-a3",
+      "ref": "pkg:pypi/supabase-auth@3.0.0-a6",
       "dependsOn": []
     },
     {
-      "ref": "pkg:pypi/supabase-auth@3.0.0a2",
-      "dependsOn": []
-    },
-    {
-      "ref": "pkg:pypi/supabase-functions@3.0.0-a3",
-      "dependsOn": []
-    },
-    {
-      "ref": "pkg:pypi/supabase-functions@3.0.0a2",
+      "ref": "pkg:pypi/supabase-functions@3.0.0-a6",
       "dependsOn": []
     },
     {
@@ -3677,7 +3632,7 @@
       "dependsOn": []
     },
     {
-      "ref": "pkg:pypi/supabase-typegen@3.0.0a2",
+      "ref": "pkg:pypi/supabase-typegen@3.0.0-a6",
       "dependsOn": []
     },
     {
@@ -3685,19 +3640,11 @@
       "dependsOn": []
     },
     {
-      "ref": "pkg:pypi/supabase-utils@3.0.0-a3",
+      "ref": "pkg:pypi/supabase-utils@3.0.0-a6",
       "dependsOn": []
     },
     {
-      "ref": "pkg:pypi/supabase-utils@3.0.0a2",
-      "dependsOn": []
-    },
-    {
-      "ref": "pkg:pypi/supabase@3.0.0-a3",
-      "dependsOn": []
-    },
-    {
-      "ref": "pkg:pypi/supabase@3.0.0a2",
+      "ref": "pkg:pypi/supabase@3.0.0-a6",
       "dependsOn": []
     },
     {
@@ -3714,6 +3661,10 @@
     },
     {
       "ref": "pkg:pypi/typing-extensions@4.12.0",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:pypi/typing-extensions@4.13",
       "dependsOn": []
     },
     {
@@ -3803,10 +3754,10 @@
       ],
       "affects": [
         {
-          "ref": "pkg:pypi/opentelemetry-api@1.27.0",
+          "ref": "pkg:pypi/opentelemetry-api@1.30.0",
           "versions": [
             {
-              "version": "1.27.0",
+              "version": "1.30.0",
               "status": "affected"
             }
           ]
@@ -3819,7 +3770,7 @@
         },
         {
           "name": "atruss:manifest_file",
-          "value": "src/supabase/pyproject.toml"
+          "value": "src/postgrest/pyproject.toml"
         }
       ]
     },
@@ -3869,10 +3820,10 @@
       ],
       "affects": [
         {
-          "ref": "pkg:pypi/opentelemetry-api@1.27.0",
+          "ref": "pkg:pypi/opentelemetry-api@1.30.0",
           "versions": [
             {
-              "version": "1.27.0",
+              "version": "1.30.0",
               "status": "affected"
             }
           ]
@@ -3885,7 +3836,7 @@
         },
         {
           "name": "atruss:manifest_file",
-          "value": "src/supabase/pyproject.toml"
+          "value": "src/postgrest/pyproject.toml"
         }
       ]
     },

@@ -1,11 +1,11 @@
 {
   "repository": "langfuse/langfuse-js",
-  "sha": "c2b1510569e45bfc091c0a6ba1d05edebcc59ae6",
+  "sha": "f1413fa5e978ae2accc0a52bf382bebb13f40508",
   "ecosystem": "JavaScript/TypeScript",
   "metrics": {
     "files_analyzed": 778,
-    "loc": 74426,
-    "sloc": 53428,
+    "loc": 74437,
+    "sloc": 53434,
     "component_count": 163,
     "avg_cyclomatic_complexity": 3.49,
     "max_cyclomatic_complexity": 40,
@@ -1272,7 +1272,7 @@
             },
             {
               "name": "Initialize CodeQL",
-              "uses": "github/codeql-action/init@915412ff23e8b7659517e607487dbeae018f2934",
+              "uses": "github/codeql-action/init@819595899d1cfe1cc8699600736abce75d59edb3",
               "with": {
                 "languages": "${{ matrix.language }}",
                 "config": "paths-ignore: \n  - '**/*.spec.ts'\n"
@@ -1280,11 +1280,11 @@
             },
             {
               "name": "Autobuild",
-              "uses": "github/codeql-action/autobuild@915412ff23e8b7659517e607487dbeae018f2934"
+              "uses": "github/codeql-action/autobuild@819595899d1cfe1cc8699600736abce75d59edb3"
             },
             {
               "name": "Perform CodeQL Analysis",
-              "uses": "github/codeql-action/analyze@915412ff23e8b7659517e607487dbeae018f2934",
+              "uses": "github/codeql-action/analyze@819595899d1cfe1cc8699600736abce75d59edb3",
               "with": {
                 "category": "/language:${{matrix.language}}"
               }
@@ -2896,10 +2896,10 @@
     }
   ],
   "scorecard": {
-    "overall_score": 46.99,
+    "overall_score": 46.97,
     "overall_grade": "F",
-    "technical_debt_score": 53.01,
-    "remediation_hours": 183.98,
+    "technical_debt_score": 53.03,
+    "remediation_hours": 187.98,
     "dimensions": {
       "code_quality": {
         "name": "Code Quality",
@@ -2913,7 +2913,7 @@
         "score": 0.0,
         "grade": "F",
         "weight": 0.2,
-        "details": "vulnerabilities=106, secrets=0, pipeline_security_findings=4"
+        "details": "vulnerabilities=110, secrets=0, pipeline_security_findings=4"
       },
       "maintainability": {
         "name": "Maintainability",
@@ -2931,10 +2931,10 @@
       },
       "dependency_health": {
         "name": "Dependency Health",
-        "score": 97.58,
+        "score": 97.4,
         "grade": "A",
         "weight": 0.15,
-        "details": "dependencies=866, outdated=0, vulnerable=42, has_lockfile=True"
+        "details": "dependencies=866, outdated=0, vulnerable=45, has_lockfile=True"
       },
       "pipeline_health": {
         "name": "Pipeline Health",
@@ -12853,7 +12853,9 @@
       "license": null,
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "GHSA-rfgr-cjwv-66j6"
+      ]
     },
     {
       "name": "semver",
@@ -12866,7 +12868,9 @@
       "license": null,
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "GHSA-rfgr-cjwv-66j6"
+      ]
     },
     {
       "name": "semver",
@@ -12879,7 +12883,9 @@
       "license": null,
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "GHSA-rfgr-cjwv-66j6"
+      ]
     },
     {
       "name": "set-function-length",
@@ -13985,6 +13991,7 @@
         "GHSA-587h-7wmj-h5pm",
         "GHSA-698v-4r3x-3vcv",
         "GHSA-9jrq-w75r-8gcw",
+        "GHSA-p4f5-76q4-ffq7",
         "GHSA-r825-w8mm-5pxw",
         "GHSA-rq7h-c2jc-7f22"
       ]
@@ -15521,6 +15528,45 @@
       "line": 3315
     },
     {
+      "id": "GHSA-rfgr-cjwv-66j6",
+      "package": "semver",
+      "purl": "pkg:npm/semver@6.3.1",
+      "installed_version": "6.3.1",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "pnpm-lock.yaml",
+      "line": 3439
+    },
+    {
+      "id": "GHSA-rfgr-cjwv-66j6",
+      "package": "semver",
+      "purl": "pkg:npm/semver@7.7.4",
+      "installed_version": "7.7.4",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "pnpm-lock.yaml",
+      "line": 3443
+    },
+    {
+      "id": "GHSA-rfgr-cjwv-66j6",
+      "package": "semver",
+      "purl": "pkg:npm/semver@7.8.4",
+      "installed_version": "7.8.4",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "pnpm-lock.yaml",
+      "line": 3448
+    },
+    {
       "id": "GHSA-5gmw-xhrv-c9v3",
       "package": "tinypool",
       "purl": "pkg:npm/tinypool@1.1.1",
@@ -15626,6 +15672,19 @@
     },
     {
       "id": "GHSA-9jrq-w75r-8gcw",
+      "package": "vite",
+      "purl": "pkg:npm/vite@7.3.5",
+      "installed_version": "7.3.5",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "pnpm-lock.yaml",
+      "line": 3797
+    },
+    {
+      "id": "GHSA-p4f5-76q4-ffq7",
       "package": "vite",
       "purl": "pkg:npm/vite@7.3.5",
       "installed_version": "7.3.5",

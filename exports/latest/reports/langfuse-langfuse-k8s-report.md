@@ -6,34 +6,34 @@ description: Arc42 and Pipeline report for langfuse/langfuse-k8s
 # Repository Architecture Analysis: langfuse/langfuse-k8s
 
 ## Metadata
-- **SHA**: `055518f41a4ee138a9ee8ee26b427ee02112860b`
+- **SHA**: `75396d5e05d57424581b6a5c7abef765eac1f330`
 - **Primary Ecosystem**: Container / Helm / IaC
 
 ## Quality Metrics
 - **ast_engine**: fallback
 - **avg_cognitive_complexity**: 0.0
 - **avg_cyclomatic_complexity**: 0.0
-- **component_count**: 77
+- **component_count**: 79
 - **dead_code_count**: 0
 - **dead_code_symbols**: 0 entry(ies)
 - **duplication_pct**: 0.0
 - **file_complexities**: 0 entry(ies)
-- **files_analyzed**: 77
+- **files_analyzed**: 79
 - **fitness_passed**: True
 - **fitness_violation_count**: 0
 - **framework**: Helm Chart
 - **import_edges**: 0 entry(ies)
-- **loc**: 9198
+- **loc**: 9338
 - **max_cognitive_complexity**: 0
 - **max_cyclomatic_complexity**: 0
-- **sloc**: 8065
-- **test_file_count**: 46
+- **sloc**: 8201
+- **test_file_count**: 48
 
 # Architecture: langfuse/langfuse-k8s
 
 ## Context
 - **Repository**: `langfuse/langfuse-k8s`
-- **SHA**: `055518f41a4ee138a9ee8ee26b427ee02112860b`
+- **SHA**: `75396d5e05d57424581b6a5c7abef765eac1f330`
 - **Ecosystem**: Container / Helm / IaC
 - **Framework**: Helm Chart
 
@@ -49,11 +49,11 @@ graph TD;
   classDef atlasTarget fill:#005227,stroke:#8bd99b,stroke-width:1.5px,color:#a7f6b6
   classDef atlasAlert fill:#93000a,stroke:#ffb4ab,stroke-width:1.5px,color:#ffdad6
   classDef atlasMore fill:#252a31,stroke:#8d9199,stroke-dasharray:4 4,color:#c3c6cf
-    repo_root(["langfuse/langfuse-k8s (77 components)"]):::atlasRoot
-    subgraph sg_dir_0_charts_langfuse_tests["charts/langfuse/tests (46)"]
+    repo_root(["langfuse/langfuse-k8s (79 components)"]):::atlasRoot
+    subgraph sg_dir_0_charts_langfuse_tests["charts/langfuse/tests (48)"]
       direction TB
-      dir_0_charts_langfuse_tests["charts/langfuse/tests (46)"]:::atlasCategory
-      sub_0_0__module_root_["(module root) (37)"]:::atlasWorkflow
+      dir_0_charts_langfuse_tests["charts/langfuse/tests (48)"]:::atlasCategory
+      sub_0_0__module_root_["(module root) (39)"]:::atlasWorkflow
       dir_0_charts_langfuse_tests --> sub_0_0__module_root_
       sub_0_1_values["values (9)"]:::atlasWorkflow
       dir_0_charts_langfuse_tests --> sub_0_1_values
@@ -78,9 +78,9 @@ graph TD;
 
 ## Component Details
 
-Showing top 60 representative components out of 77 across 3 module group(s):
+Showing top 60 representative components out of 79 across 3 module group(s):
 
-- **Module `charts/langfuse/tests`** (46 components — module: 46)
+- **Module `charts/langfuse/tests`** (48 components — module: 48)
 - **Module `charts/langfuse/templates`** (27 components — module: 27)
 - **Module `charts/langfuse`** (4 components — module: 4)
 
@@ -113,6 +113,7 @@ Showing top 60 representative components out of 77 across 3 module group(s):
 - **extra-containers_test** (`charts/langfuse/tests/extra-containers_test.yaml`): module
 - **extra-env_test** (`charts/langfuse/tests/extra-env_test.yaml`): module
 - **extra-manifests** (`charts/langfuse/templates/extra-manifests.yaml`): module
+- **extra-manifests_test** (`charts/langfuse/tests/extra-manifests_test.yaml`): module
 - **extra-web-containers** (`charts/langfuse/tests/values/extra-web-containers.yaml`): module
 - **extra-worker-containers** (`charts/langfuse/tests/values/extra-worker-containers.yaml`): module
 - **gateway_test** (`charts/langfuse/tests/gateway_test.yaml`): module
@@ -129,6 +130,7 @@ Showing top 60 representative components out of 77 across 3 module group(s):
 - **langfuse-app-secret** (`charts/langfuse/templates/langfuse-app-secret.yaml`): module
 - **langfuse-app-secret_test** (`charts/langfuse/tests/langfuse-app-secret_test.yaml`): module
 - **minimal-installation_test** (`charts/langfuse/tests/minimal-installation_test.yaml`): module
+- **nextauth-url_test** (`charts/langfuse/tests/nextauth-url_test.yaml`): module
 - **pdb** (`charts/langfuse/templates/gateway/pdb.yaml`): module
 - **pdb** (`charts/langfuse/templates/web/pdb.yaml`): module
 - **pdb** (`charts/langfuse/templates/worker/pdb.yaml`): module
@@ -142,8 +144,6 @@ Showing top 60 representative components out of 77 across 3 module group(s):
 - **s3-media-upload-validation_test** (`charts/langfuse/tests/s3-media-upload-validation_test.yaml`): module
 - **scaled-object** (`charts/langfuse/templates/web/scaled-object.yaml`): module
 - **scaled-object** (`charts/langfuse/templates/worker/scaled-object.yaml`): module
-- **seaweedfs-image_test** (`charts/langfuse/tests/seaweedfs-image_test.yaml`): module
-- **secret** (`charts/langfuse/templates/clickhouse/secret.yaml`): module
 
 ## 6-Dimension Repository Scorecard
 

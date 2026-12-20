@@ -1,8 +1,8 @@
 {
   "org": "nextcloud",
   "repository": "spreed",
-  "sha": "6f8503bd75dcc15ef178dbe4b6a0b8554361f89b",
-  "analyzed_at": "2026-12-13T22:37:42Z",
+  "sha": "1ec3737c72140a7dfb051605e1102e979ee303f7",
+  "analyzed_at": "2026-12-20T13:14:03Z",
   "workflows": [
     {
       "id": "ai-policy.yml",
@@ -793,7 +793,7 @@
           "id": "integration-oci",
           "name": "integration-oci",
           "runner": "ubuntu-latest",
-          "steps_count": 16,
+          "steps_count": 18,
           "needs": [
             "changes"
           ]
@@ -852,8 +852,8 @@
           "message": "Job 'integration-oci' step 1 interpolates untrusted event context or writes untrusted data to $GITHUB_ENV/$GITHUB_PATH.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/integration-oci.yml",
-          "start_line": 84,
-          "end_line": 87,
+          "start_line": 79,
+          "end_line": 82,
           "remediation": "Pass untrusted GitHub context values through intermediate step 'env:' variables, quote shell expansions, and avoid writing untrusted data to $GITHUB_ENV or $GITHUB_PATH."
         },
         {
@@ -875,7 +875,7 @@
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/integration-oci.yml",
           "start_line": 46,
-          "end_line": 199,
+          "end_line": 211,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         },
         {
@@ -885,8 +885,8 @@
           "message": "Job 'summary' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/integration-oci.yml",
-          "start_line": 200,
-          "end_line": 212,
+          "start_line": 212,
+          "end_line": 224,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         }
       ]
@@ -2825,16 +2825,16 @@
     {
       "id": "pr-feedback.yml",
       "path": ".github/workflows/pr-feedback.yml",
-      "name": "Ask for feedback on PRs",
+      "name": "No-op please remove this workflow",
       "triggers": [
-        "schedule"
+        "pull_request"
       ],
       "jobs": [
         {
           "id": "pr-feedback",
           "name": "pr-feedback",
-          "runner": "${{ fromJSON(vars.RUNS_ON_UBUNTU_LATEST || '\"ubuntu-latest\"') }}",
-          "steps_count": 3,
+          "runner": "${{ fromJSON(vars.RUNS_ON_UBUNTU_LATEST_LOW || '\"ubuntu-latest-low\"') }}",
+          "steps_count": 1,
           "needs": []
         }
       ],
@@ -2868,8 +2868,8 @@
           "message": "Job 'pr-feedback' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/pr-feedback.yml",
-          "start_line": 23,
-          "end_line": 55,
+          "start_line": 27,
+          "end_line": 32,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         }
       ]

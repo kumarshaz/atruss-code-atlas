@@ -341,6 +341,22 @@
               }
             },
             {
+              "id": "GHSA-p4f5-76q4-ffq7",
+              "name": "VULNERABILITY_GHSA-p4f5-76q4-ffq7",
+              "shortDescription": {
+                "text": "Known vulnerability GHSA-p4f5-76q4-ffq7 affecting vite."
+              },
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "properties": {
+                "tags": [
+                  "atruss",
+                  "vulnerability"
+                ]
+              }
+            },
+            {
               "id": "GHSA-qxr8-q827-836c",
               "name": "VULNERABILITY_GHSA-qxr8-q827-836c",
               "shortDescription": {
@@ -770,33 +786,6 @@
                 "region": {
                   "startLine": 14,
                   "endLine": 25
-                }
-              }
-            }
-          ],
-          "properties": {
-            "severity": "LOW",
-            "category": "pipeline",
-            "repository": "nextcloud/mail",
-            "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
-          }
-        },
-        {
-          "ruleId": "ATRUSS-PIPE-012",
-          "level": "note",
-          "message": {
-            "text": "Job 'lint' omits 'timeout-minutes', risking 360-minute hung runners."
-          },
-          "locations": [
-            {
-              "physicalLocation": {
-                "artifactLocation": {
-                  "uri": ".github/workflows/lint-eslint-when-unrelated.yml",
-                  "uriBaseId": "%SRCROOT%"
-                },
-                "region": {
-                  "startLine": 30,
-                  "endLine": 39
                 }
               }
             }
@@ -1508,33 +1497,6 @@
             "category": "pipeline",
             "repository": "nextcloud/mail",
             "remediation": "Set 'with: persist-credentials: false' on actions/checkout steps in jobs that upload artifacts."
-          }
-        },
-        {
-          "ruleId": "ATRUSS-PIPE-012",
-          "level": "note",
-          "message": {
-            "text": "Job 'pr-feedback' omits 'timeout-minutes', risking 360-minute hung runners."
-          },
-          "locations": [
-            {
-              "physicalLocation": {
-                "artifactLocation": {
-                  "uri": ".github/workflows/pr-feedback.yml",
-                  "uriBaseId": "%SRCROOT%"
-                },
-                "region": {
-                  "startLine": 23,
-                  "endLine": 55
-                }
-              }
-            }
-          ],
-          "properties": {
-            "severity": "LOW",
-            "category": "pipeline",
-            "repository": "nextcloud/mail",
-            "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
           }
         },
         {
@@ -2442,8 +2404,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 1021,
-                  "endLine": 1021
+                  "startLine": 1025,
+                  "endLine": 1025
                 }
               }
             }
@@ -2469,8 +2431,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 1019,
-                  "endLine": 1019
+                  "startLine": 1023,
+                  "endLine": 1023
                 }
               }
             }
@@ -2784,6 +2746,32 @@
                 "region": {
                   "startLine": 15112,
                   "endLine": 15112
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "MEDIUM",
+            "category": "vulnerability",
+            "repository": "nextcloud/mail"
+          }
+        },
+        {
+          "ruleId": "GHSA-p4f5-76q4-ffq7",
+          "level": "warning",
+          "message": {
+            "text": "[GHSA-p4f5-76q4-ffq7] vite 8.3.5: Vulnerable package vite"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "package-lock.json",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 15946,
+                  "endLine": 15946
                 }
               }
             }

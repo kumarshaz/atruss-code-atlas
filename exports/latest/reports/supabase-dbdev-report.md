@@ -6,7 +6,7 @@ description: Arc42 and Pipeline report for supabase/dbdev
 # Repository Architecture Analysis: supabase/dbdev
 
 ## Metadata
-- **SHA**: `f4f945c6227849c49f4f2d06c35b27e27dff030e`
+- **SHA**: `4d6015756969fe79d9c1b3192990bec271a8ebf4`
 - **Primary Ecosystem**: JavaScript/TypeScript
 
 ## Quality Metrics
@@ -33,7 +33,7 @@ description: Arc42 and Pipeline report for supabase/dbdev
 
 ## Context
 - **Repository**: `supabase/dbdev`
-- **SHA**: `f4f945c6227849c49f4f2d06c35b27e27dff030e`
+- **SHA**: `4d6015756969fe79d9c1b3192990bec271a8ebf4`
 - **Ecosystem**: JavaScript/TypeScript
 - **Framework**: Next.js
 
@@ -106,17 +106,17 @@ graph TD;
 
 ## 6-Dimension Repository Scorecard
 
-- **Overall Grade**: `F` (45.56/100)
-- **Technical Debt Score**: 54.44
-- **Estimated Remediation Effort**: 179.94h
+- **Overall Grade**: `F` (45.55/100)
+- **Technical Debt Score**: 54.45
+- **Estimated Remediation Effort**: 182.94h
 
 | Dimension | Grade | Score | Weight | Details |
 | :--- | :---: | :---: | :---: | :--- |
 | Code Quality | `F` | 37.00 | 0.20 | avg_cc=2.26, max_cc=27, duplication=59.16%, dead_code=10 |
-| Dependency Health | `A` | 97.93 | 0.15 | dependencies=1326, outdated=0, vulnerable=55, has_lockfile=True |
+| Dependency Health | `A` | 97.81 | 0.15 | dependencies=1326, outdated=0, vulnerable=58, has_lockfile=True |
 | Maintainability | `B` | 86.50 | 0.15 | avg_cognitive=1.41, max_cognitive=21, fitness_violations=2, oversized_files=0 |
 | Pipeline Health | `F` | 0.00 | 0.15 | workflows=10, operational_antipatterns=22, parallel_branches=True |
-| Security | `F` | 0.00 | 0.20 | vulnerabilities=118, secrets=2, pipeline_security_findings=1 |
+| Security | `F` | 0.00 | 0.20 | vulnerabilities=121, secrets=2, pipeline_security_findings=1 |
 | Test Coverage | `C` | 70.00 | 0.15 | coverage=unavailable, ci_test_job=True, test_files_detected=True |
 
 ## Architecture Fitness & Workspace Boundaries
@@ -126,7 +126,7 @@ graph TD;
 
 ## Supply Chain Dependencies, Vulnerabilities & Secrets
 
-- **Dependencies Parsed**: 1326 | **Vulnerabilities**: 118 | **Secrets**: 2
+- **Dependencies Parsed**: 1326 | **Vulnerabilities**: 121 | **Secrets**: 2
 
 ### Known Vulnerabilities (OSV)
 - **[MEDIUM] `GHSA-2883-xcg3-v3hh`** `js-yaml` `4.1.1` (fixed: `none`, UNREACHABLE_DORMANT)

@@ -6,34 +6,34 @@ description: Arc42 and Pipeline report for RocketChat/EmbeddedChat
 # Repository Architecture Analysis: RocketChat/EmbeddedChat
 
 ## Metadata
-- **SHA**: `b87c70c75c7c6acaf4285efb8531b77f5a00eb91`
+- **SHA**: `cc6f6299d55cfca5622a7b2a06b78d901eeeb57c`
 - **Primary Ecosystem**: JavaScript/TypeScript
 
 ## Quality Metrics
 - **ast_engine**: tree-sitter
-- **avg_cognitive_complexity**: 3.74
-- **avg_cyclomatic_complexity**: 3.64
+- **avg_cognitive_complexity**: 3.73
+- **avg_cyclomatic_complexity**: 3.63
 - **component_count**: 139
 - **dead_code_count**: 12
 - **dead_code_symbols**: 12 entry(ies)
-- **duplication_pct**: 82.78
+- **duplication_pct**: 82.59
 - **file_complexities**: 25 entry(ies)
-- **files_analyzed**: 723
+- **files_analyzed**: 724
 - **fitness_passed**: False
 - **fitness_violation_count**: 53
 - **framework**: React (Vite)
 - **import_edges**: 100 entry(ies)
-- **loc**: 49535
+- **loc**: 49658
 - **max_cognitive_complexity**: 238
 - **max_cyclomatic_complexity**: 170
-- **sloc**: 45246
-- **test_file_count**: 4
+- **sloc**: 45346
+- **test_file_count**: 5
 
 # Architecture: RocketChat/EmbeddedChat
 
 ## Context
 - **Repository**: `RocketChat/EmbeddedChat`
-- **SHA**: `b87c70c75c7c6acaf4285efb8531b77f5a00eb91`
+- **SHA**: `cc6f6299d55cfca5622a7b2a06b78d901eeeb57c`
 - **Ecosystem**: JavaScript/TypeScript
 - **Framework**: React (Vite)
 
@@ -144,17 +144,17 @@ Showing top 60 representative components out of 139 across 2 module group(s):
 
 ## 6-Dimension Repository Scorecard
 
-- **Overall Grade**: `F` (33.21/100)
-- **Technical Debt Score**: 66.79
-- **Estimated Remediation Effort**: 316.75h
+- **Overall Grade**: `F` (33.20/100)
+- **Technical Debt Score**: 66.80
+- **Estimated Remediation Effort**: 320.72h
 
 | Dimension | Grade | Score | Weight | Details |
 | :--- | :---: | :---: | :---: | :--- |
-| Code Quality | `F` | 27.44 | 0.20 | avg_cc=3.64, max_cc=170, duplication=82.78%, dead_code=12 |
-| Dependency Health | `B` | 81.81 | 0.15 | dependencies=345, outdated=0, vulnerable=22, has_lockfile=False |
-| Maintainability | `F` | 0.00 | 0.15 | avg_cognitive=3.74, max_cognitive=238, fitness_violations=53, oversized_files=5 |
+| Code Quality | `F` | 27.48 | 0.20 | avg_cc=3.63, max_cc=170, duplication=82.59%, dead_code=12 |
+| Dependency Health | `B` | 81.67 | 0.15 | dependencies=345, outdated=0, vulnerable=23, has_lockfile=False |
+| Maintainability | `F` | 0.00 | 0.15 | avg_cognitive=3.73, max_cognitive=238, fitness_violations=53, oversized_files=5 |
 | Pipeline Health | `F` | 33.00 | 0.15 | workflows=6, operational_antipatterns=9, parallel_branches=False |
-| Security | `F` | 0.00 | 0.20 | vulnerabilities=118, secrets=0, pipeline_security_findings=11 |
+| Security | `F` | 0.00 | 0.20 | vulnerabilities=122, secrets=0, pipeline_security_findings=11 |
 | Test Coverage | `C` | 70.00 | 0.15 | coverage=unavailable, ci_test_job=True, test_files_detected=True |
 
 ## Architecture Fitness & Workspace Boundaries
@@ -217,7 +217,7 @@ Showing top 60 representative components out of 139 across 2 module group(s):
 
 ## Supply Chain Dependencies, Vulnerabilities & Secrets
 
-- **Dependencies Parsed**: 345 | **Vulnerabilities**: 118 | **Secrets**: 0
+- **Dependencies Parsed**: 345 | **Vulnerabilities**: 122 | **Secrets**: 0
 
 ### Known Vulnerabilities (OSV)
 - **[MEDIUM] `GHSA-353f-5xf4-qw67`** `vite` `4.2.0` (fixed: `none`, REACHABLE_FROM_RUNTIME)

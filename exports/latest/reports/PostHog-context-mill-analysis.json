@@ -1,18 +1,18 @@
 {
   "repository": "PostHog/context-mill",
-  "sha": "f779f22addff1f92f74d65e490c2d0783e9a0ed2",
+  "sha": "ea0dc067dda350e93420cdecca6ca4965f5ce42e",
   "ecosystem": "JavaScript/TypeScript",
   "metrics": {
-    "files_analyzed": 426,
-    "loc": 31808,
-    "sloc": 25376,
-    "component_count": 230,
-    "avg_cyclomatic_complexity": 3.02,
+    "files_analyzed": 429,
+    "loc": 32264,
+    "sloc": 25739,
+    "component_count": 232,
+    "avg_cyclomatic_complexity": 3.0,
     "max_cyclomatic_complexity": 75,
     "ast_engine": "tree-sitter",
-    "avg_cognitive_complexity": 3.1,
+    "avg_cognitive_complexity": 3.09,
     "max_cognitive_complexity": 139,
-    "duplication_pct": 68.48,
+    "duplication_pct": 68.71,
     "dead_code_count": 17,
     "dead_code_symbols": [
       {
@@ -104,9 +104,9 @@
     "file_complexities": [
       {
         "file": "scripts/lib/skill-generator.js",
-        "loc": 1483,
-        "cyclomatic": 301,
-        "cognitive": 447
+        "loc": 1498,
+        "cyclomatic": 306,
+        "cognitive": 452
       },
       {
         "file": "scripts/scan-warlock.js",
@@ -193,6 +193,12 @@
         "cognitive": 38
       },
       {
+        "file": "scripts/lib/tests/migrate-email-skill.test.js",
+        "loc": 565,
+        "cyclomatic": 42,
+        "cognitive": 36
+      },
+      {
         "file": "example-apps/nuxt-3-6/composables/useAuth.ts",
         "loc": 118,
         "cyclomatic": 24,
@@ -205,6 +211,12 @@
         "cognitive": 34
       },
       {
+        "file": "example-apps/java-spring-boot/src/main/java/com/posthog/example/controller/BurritoController.java",
+        "loc": 218,
+        "cyclomatic": 26,
+        "cognitive": 32
+      },
+      {
         "file": "example-apps/flask/app/main/routes.py",
         "loc": 172,
         "cyclomatic": 22,
@@ -214,12 +226,6 @@
         "file": "scripts/check-bundle-diff.js",
         "loc": 156,
         "cyclomatic": 36,
-        "cognitive": 29
-      },
-      {
-        "file": "example-apps/java-spring-boot/src/main/java/com/posthog/example/controller/BurritoController.java",
-        "loc": 217,
-        "cyclomatic": 25,
         "cognitive": 29
       },
       {
@@ -242,12 +248,6 @@
       },
       {
         "file": "example-apps/react-tanstack-router-code-based/src/contexts/AuthContext.tsx",
-        "loc": 166,
-        "cyclomatic": 25,
-        "cognitive": 28
-      },
-      {
-        "file": "example-apps/react-tanstack-router-file-based/src/contexts/AuthContext.tsx",
         "loc": 166,
         "cyclomatic": 25,
         "cognitive": 28
@@ -298,6 +298,11 @@
         "source_file": "example-apps/angular/src/app/app.component.ts",
         "target_symbol": "environment",
         "confidence": 1.0
+      },
+      {
+        "source_file": "example-apps/angular/src/app/app.component.ts",
+        "target_symbol": "error",
+        "confidence": 0.8
       },
       {
         "source_file": "example-apps/angular/src/app/app.component.ts",
@@ -556,6 +561,11 @@
       },
       {
         "source_file": "example-apps/angular/src/app/pages/home/home.component.ts",
+        "target_symbol": "error",
+        "confidence": 0.8
+      },
+      {
+        "source_file": "example-apps/angular/src/app/pages/home/home.component.ts",
         "target_symbol": "group",
         "confidence": 0.8
       },
@@ -603,6 +613,11 @@
         "source_file": "example-apps/angular/src/app/pages/profile/profile.component.ts",
         "target_symbol": "computed",
         "confidence": 0.5
+      },
+      {
+        "source_file": "example-apps/angular/src/app/pages/profile/profile.component.ts",
+        "target_symbol": "error",
+        "confidence": 0.8
       },
       {
         "source_file": "example-apps/angular/src/app/pages/profile/profile.component.ts",
@@ -738,24 +753,9 @@
         "source_file": "example-apps/angular/src/main.ts",
         "target_symbol": "appConfig",
         "confidence": 1.0
-      },
-      {
-        "source_file": "example-apps/angular/src/main.ts",
-        "target_symbol": "bootstrapApplication",
-        "confidence": 0.5
-      },
-      {
-        "source_file": "example-apps/astro-hybrid/astro.config.mjs",
-        "target_symbol": "defineConfig",
-        "confidence": 0.8
-      },
-      {
-        "source_file": "example-apps/astro-hybrid/astro.config.mjs",
-        "target_symbol": "node",
-        "confidence": 0.5
       }
     ],
-    "test_file_count": 52,
+    "test_file_count": 53,
     "framework": "Next.js",
     "fitness_passed": false,
     "fitness_violation_count": 20
@@ -2054,6 +2054,13 @@
       "name": "astro-view-transitions",
       "type": "MODULE",
       "file": "example-apps/astro-view-transitions/package.json",
+      "ecosystem": "react_ts_js",
+      "dependencies": []
+    },
+    {
+      "name": "posthog-bun-example",
+      "type": "MODULE",
+      "file": "example-apps/bun/package.json",
       "ecosystem": "react_ts_js",
       "dependencies": []
     },
@@ -3555,12 +3562,23 @@
       "type": "CONFIG",
       "file": "example-apps/java-spring-boot/src/main/java/com/posthog/example/config/PostHogConfiguration.java",
       "ecosystem": "java_springboot",
-      "dependencies": []
+      "dependencies": [
+        "GlobalExceptionHandler"
+      ]
     },
     {
       "name": "BurritoController",
       "type": "API_ROUTE",
       "file": "example-apps/java-spring-boot/src/main/java/com/posthog/example/controller/BurritoController.java",
+      "ecosystem": "java_springboot",
+      "dependencies": [
+        "GlobalExceptionHandler"
+      ]
+    },
+    {
+      "name": "GlobalExceptionHandler",
+      "type": "API_ROUTE",
+      "file": "example-apps/java-spring-boot/src/main/java/com/posthog/example/controller/GlobalExceptionHandler.java",
       "ecosystem": "java_springboot",
       "dependencies": []
     },
@@ -3770,31 +3788,31 @@
     }
   ],
   "scorecard": {
-    "overall_score": 32.18,
+    "overall_score": 32.16,
     "overall_grade": "F",
-    "technical_debt_score": 67.82,
-    "remediation_hours": 3353.4,
+    "technical_debt_score": 67.84,
+    "remediation_hours": 3453.95,
     "dimensions": {
       "code_quality": {
         "name": "Code Quality",
-        "score": 29.92,
+        "score": 30.0,
         "grade": "F",
         "weight": 0.2,
-        "details": "avg_cc=3.02, max_cc=75, duplication=68.48%, dead_code=17"
+        "details": "avg_cc=3.00, max_cc=75, duplication=68.71%, dead_code=17"
       },
       "security": {
         "name": "Security",
         "score": 0.0,
         "grade": "F",
         "weight": 0.2,
-        "details": "vulnerabilities=3252, secrets=0, pipeline_security_findings=4"
+        "details": "vulnerabilities=3351, secrets=0, pipeline_security_findings=4"
       },
       "maintainability": {
         "name": "Maintainability",
         "score": 0.0,
         "grade": "F",
         "weight": 0.15,
-        "details": "avg_cognitive=3.10, max_cognitive=139, fitness_violations=20, oversized_files=1"
+        "details": "avg_cognitive=3.09, max_cognitive=139, fitness_violations=20, oversized_files=2"
       },
       "test_coverage": {
         "name": "Test Coverage",
@@ -3805,10 +3823,10 @@
       },
       "dependency_health": {
         "name": "Dependency Health",
-        "score": 96.65,
+        "score": 96.39,
         "grade": "A",
         "weight": 0.15,
-        "details": "dependencies=13944, outdated=0, vulnerable=933, has_lockfile=True"
+        "details": "dependencies=13947, outdated=0, vulnerable=1006, has_lockfile=True"
       },
       "pipeline_health": {
         "name": "Pipeline Health",
@@ -15050,7 +15068,9 @@
       "license": null,
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "GHSA-rfgr-cjwv-66j6"
+      ]
     },
     {
       "name": "semver",
@@ -15063,7 +15083,9 @@
       "license": null,
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "GHSA-rfgr-cjwv-66j6"
+      ]
     },
     {
       "name": "semver",
@@ -15076,7 +15098,9 @@
       "license": null,
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "GHSA-rfgr-cjwv-66j6"
+      ]
     },
     {
       "name": "semver",
@@ -15089,7 +15113,9 @@
       "license": null,
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "GHSA-rfgr-cjwv-66j6"
+      ]
     },
     {
       "name": "send",
@@ -16238,6 +16264,7 @@
         "GHSA-698v-4r3x-3vcv",
         "GHSA-9jrq-w75r-8gcw",
         "GHSA-fx2h-pf6j-xcff",
+        "GHSA-p4f5-76q4-ffq7",
         "GHSA-p9ff-h696-f583",
         "GHSA-r825-w8mm-5pxw",
         "GHSA-rq7h-c2jc-7f22",
@@ -20886,7 +20913,9 @@
       "license": "ISC",
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "GHSA-rfgr-cjwv-66j6"
+      ]
     },
     {
       "name": "send",
@@ -21466,6 +21495,7 @@
         "GHSA-698v-4r3x-3vcv",
         "GHSA-9jrq-w75r-8gcw",
         "GHSA-fx2h-pf6j-xcff",
+        "GHSA-p4f5-76q4-ffq7",
         "GHSA-p9ff-h696-f583",
         "GHSA-r825-w8mm-5pxw",
         "GHSA-rq7h-c2jc-7f22",
@@ -25878,7 +25908,9 @@
       "license": "ISC",
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "GHSA-rfgr-cjwv-66j6"
+      ]
     },
     {
       "name": "send",
@@ -26458,6 +26490,7 @@
         "GHSA-698v-4r3x-3vcv",
         "GHSA-9jrq-w75r-8gcw",
         "GHSA-fx2h-pf6j-xcff",
+        "GHSA-p4f5-76q4-ffq7",
         "GHSA-p9ff-h696-f583",
         "GHSA-r825-w8mm-5pxw",
         "GHSA-rq7h-c2jc-7f22",
@@ -30653,7 +30686,9 @@
       "license": "ISC",
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "GHSA-rfgr-cjwv-66j6"
+      ]
     },
     {
       "name": "sharp",
@@ -31168,6 +31203,7 @@
         "GHSA-698v-4r3x-3vcv",
         "GHSA-9jrq-w75r-8gcw",
         "GHSA-fx2h-pf6j-xcff",
+        "GHSA-p4f5-76q4-ffq7",
         "GHSA-p9ff-h696-f583",
         "GHSA-r825-w8mm-5pxw",
         "GHSA-rq7h-c2jc-7f22",
@@ -35327,7 +35363,9 @@
       "license": "ISC",
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "GHSA-rfgr-cjwv-66j6"
+      ]
     },
     {
       "name": "sharp",
@@ -35842,6 +35880,7 @@
         "GHSA-698v-4r3x-3vcv",
         "GHSA-9jrq-w75r-8gcw",
         "GHSA-fx2h-pf6j-xcff",
+        "GHSA-p4f5-76q4-ffq7",
         "GHSA-p9ff-h696-f583",
         "GHSA-r825-w8mm-5pxw",
         "GHSA-rq7h-c2jc-7f22",
@@ -36078,6 +36117,45 @@
       "line": 14,
       "is_direct": true,
       "license": "Apache-2.0",
+      "is_outdated": false,
+      "latest_version": null,
+      "vulnerability_ids": []
+    },
+    {
+      "name": "posthog-node",
+      "version": "6.9.0",
+      "ecosystem": "npm",
+      "purl": "pkg:npm/posthog-node@6.9.0",
+      "manifest_file": "example-apps/bun/package.json",
+      "line": 12,
+      "is_direct": true,
+      "license": null,
+      "is_outdated": false,
+      "latest_version": null,
+      "vulnerability_ids": []
+    },
+    {
+      "name": "@types/bun",
+      "version": "1.4.5",
+      "ecosystem": "npm",
+      "purl": "pkg:npm/%40types/bun@1.4.5",
+      "manifest_file": "example-apps/bun/package.json",
+      "line": 15,
+      "is_direct": true,
+      "license": null,
+      "is_outdated": false,
+      "latest_version": null,
+      "vulnerability_ids": []
+    },
+    {
+      "name": "hog",
+      "version": "1.3.0",
+      "ecosystem": "npm",
+      "purl": "pkg:npm/hog@1.3.0",
+      "manifest_file": "example-apps/bun/package.json",
+      "line": 16,
+      "is_direct": true,
+      "license": null,
       "is_outdated": false,
       "latest_version": null,
       "vulnerability_ids": []
@@ -39281,7 +39359,9 @@
         "GHSA-5mf9-h53q-7mhq",
         "GHSA-6426-9fv3-65x8",
         "GHSA-6w2r-r2m5-xq5w",
+        "GHSA-76g2-x83x-73r7",
         "GHSA-795c-9xpc-xw6g",
+        "GHSA-7cqx-w4gp-37v7",
         "GHSA-7h4p-27mh-hmrw",
         "GHSA-7xr5-9hcq-chf9",
         "GHSA-8498-2h75-472j",
@@ -39292,6 +39372,7 @@
         "GHSA-923m-gv2p-w5qp",
         "GHSA-933h-hp56-hf7m",
         "GHSA-9jmf-237g-qf46",
+        "GHSA-c37w-4pqp-2hm7",
         "GHSA-crhf-3pfg-w68w",
         "GHSA-f6f8-9mx6-9mx2",
         "GHSA-frmv-pr5f-9mcr",
@@ -39306,6 +39387,7 @@
         "GHSA-mmwr-2jhp-mc7j",
         "GHSA-mvfq-ggxm-9mc5",
         "GHSA-mwm9-4648-f68q",
+        "GHSA-mxcg-2f2x-4q92",
         "GHSA-p3fp-8748-vqfq",
         "GHSA-pv4p-cwwg-4rph",
         "GHSA-pwjp-ccjc-ghwg",
@@ -39317,12 +39399,14 @@
         "GHSA-qw25-v68c-qjf3",
         "GHSA-r3xc-prgr-mg9p",
         "GHSA-r836-hh6v-rg5g",
+        "GHSA-rpcg-ffqj-qpjw",
         "GHSA-rqw2-ghq9-44m7",
         "GHSA-rrqc-c2jx-6jgv",
         "GHSA-vm8q-m57g-pff3",
         "GHSA-vrcr-9hj9-jcg6",
         "GHSA-wvqv-fj8w-qmhm",
         "GHSA-x7q2-wr7g-xqmf",
+        "GHSA-x869-hccf-fv7r",
         "GHSA-xxj9-f6rv-m3x4",
         "PYSEC-2023-100",
         "PYSEC-2023-222",
@@ -54942,6 +55026,7 @@
       "latest_version": null,
       "vulnerability_ids": [
         "EEF-CVE-2026-126334",
+        "EEF-CVE-2026-134907",
         "EEF-CVE-2026-144442",
         "EEF-CVE-2026-64941"
       ]
@@ -55089,7 +55174,9 @@
       "license": "ISC",
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "GHSA-rfgr-cjwv-66j6"
+      ]
     },
     {
       "name": "@babel/generator",
@@ -55141,7 +55228,9 @@
       "license": "ISC",
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "GHSA-rfgr-cjwv-66j6"
+      ]
     },
     {
       "name": "@babel/helper-create-class-features-plugin",
@@ -55167,7 +55256,9 @@
       "license": "ISC",
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "GHSA-rfgr-cjwv-66j6"
+      ]
     },
     {
       "name": "@babel/helper-create-regexp-features-plugin",
@@ -55193,7 +55284,9 @@
       "license": "ISC",
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "GHSA-rfgr-cjwv-66j6"
+      ]
     },
     {
       "name": "@babel/helper-define-polyfill-provider",
@@ -56246,7 +56339,9 @@
       "license": "ISC",
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "GHSA-rfgr-cjwv-66j6"
+      ]
     },
     {
       "name": "@babel/plugin-transform-shorthand-properties",
@@ -59364,7 +59459,9 @@
       "license": "ISC",
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "GHSA-rfgr-cjwv-66j6"
+      ]
     },
     {
       "name": "babel-plugin-polyfill-corejs3",
@@ -60937,7 +61034,9 @@
       "license": "ISC",
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "GHSA-rfgr-cjwv-66j6"
+      ]
     },
     {
       "name": "eslint-plugin-react",
@@ -60989,7 +61088,9 @@
       "license": "ISC",
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "GHSA-rfgr-cjwv-66j6"
+      ]
     },
     {
       "name": "eslint-scope",
@@ -61314,7 +61415,9 @@
       "license": "ISC",
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "GHSA-rfgr-cjwv-66j6"
+      ]
     },
     {
       "name": "expo-server",
@@ -62733,7 +62836,9 @@
       "license": "ISC",
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "GHSA-rfgr-cjwv-66j6"
+      ]
     },
     {
       "name": "iterator.prototype",
@@ -65198,7 +65303,9 @@
       "license": "ISC",
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "GHSA-rfgr-cjwv-66j6"
+      ]
     },
     {
       "name": "react-native-safe-area-context",
@@ -65263,7 +65370,9 @@
       "license": "ISC",
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "GHSA-rfgr-cjwv-66j6"
+      ]
     },
     {
       "name": "commander",
@@ -65738,7 +65847,9 @@
       "license": "ISC",
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "GHSA-rfgr-cjwv-66j6"
+      ]
     },
     {
       "name": "send",
@@ -88148,6 +88259,7 @@
         "GHSA-fx2h-pf6j-xcff",
         "GHSA-g4jq-h2w9-997c",
         "GHSA-jqfw-vq24-v9c3",
+        "GHSA-p4f5-76q4-ffq7",
         "GHSA-p9ff-h696-f583",
         "GHSA-r825-w8mm-5pxw",
         "GHSA-rq7h-c2jc-7f22",
@@ -94574,7 +94686,9 @@
       "license": null,
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "GHSA-rfgr-cjwv-66j6"
+      ]
     },
     {
       "name": "semver",
@@ -94587,7 +94701,9 @@
       "license": null,
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "GHSA-rfgr-cjwv-66j6"
+      ]
     },
     {
       "name": "set-function-length",
@@ -99698,7 +99814,9 @@
       "license": null,
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "GHSA-rfgr-cjwv-66j6"
+      ]
     },
     {
       "name": "semver",
@@ -99711,7 +99829,9 @@
       "license": null,
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "GHSA-rfgr-cjwv-66j6"
+      ]
     },
     {
       "name": "set-function-length",
@@ -108457,7 +108577,9 @@
       "license": null,
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "GHSA-rfgr-cjwv-66j6"
+      ]
     },
     {
       "name": "semver",
@@ -108470,7 +108592,9 @@
       "license": null,
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "GHSA-rfgr-cjwv-66j6"
+      ]
     },
     {
       "name": "send",
@@ -109633,6 +109757,7 @@
         "GHSA-698v-4r3x-3vcv",
         "GHSA-9jrq-w75r-8gcw",
         "GHSA-fx2h-pf6j-xcff",
+        "GHSA-p4f5-76q4-ffq7",
         "GHSA-p9ff-h696-f583",
         "GHSA-r825-w8mm-5pxw",
         "GHSA-rq7h-c2jc-7f22",
@@ -118207,7 +118332,9 @@
       "license": null,
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "GHSA-rfgr-cjwv-66j6"
+      ]
     },
     {
       "name": "semver",
@@ -118220,7 +118347,9 @@
       "license": null,
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "GHSA-rfgr-cjwv-66j6"
+      ]
     },
     {
       "name": "send",
@@ -119370,6 +119499,7 @@
         "GHSA-698v-4r3x-3vcv",
         "GHSA-9jrq-w75r-8gcw",
         "GHSA-fx2h-pf6j-xcff",
+        "GHSA-p4f5-76q4-ffq7",
         "GHSA-p9ff-h696-f583",
         "GHSA-r825-w8mm-5pxw",
         "GHSA-rq7h-c2jc-7f22",
@@ -122329,7 +122459,9 @@
       "license": "ISC",
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "GHSA-rfgr-cjwv-66j6"
+      ]
     },
     {
       "name": "@react-native-community/cli-platform-android",
@@ -122407,7 +122539,9 @@
       "license": "ISC",
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "GHSA-rfgr-cjwv-66j6"
+      ]
     },
     {
       "name": "@react-native-community/cli-types",
@@ -122433,7 +122567,9 @@
       "license": "ISC",
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "GHSA-rfgr-cjwv-66j6"
+      ]
     },
     {
       "name": "@react-native/assets-registry",
@@ -122511,7 +122647,9 @@
       "license": "ISC",
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "GHSA-rfgr-cjwv-66j6"
+      ]
     },
     {
       "name": "@react-native/debugger-frontend",
@@ -123190,7 +123328,9 @@
       "license": "ISC",
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "GHSA-rfgr-cjwv-66j6"
+      ]
     },
     {
       "name": "@typescript-eslint/utils",
@@ -127174,7 +127314,9 @@
       "license": "ISC",
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "GHSA-rfgr-cjwv-66j6"
+      ]
     },
     {
       "name": "istanbul-lib-report",
@@ -127525,7 +127667,9 @@
       "license": "ISC",
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "GHSA-rfgr-cjwv-66j6"
+      ]
     },
     {
       "name": "jest-util",
@@ -128156,7 +128300,9 @@
       "license": "ISC",
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "GHSA-rfgr-cjwv-66j6"
+      ]
     },
     {
       "name": "makeerror",
@@ -129662,7 +129808,9 @@
       "license": "ISC",
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "GHSA-rfgr-cjwv-66j6"
+      ]
     },
     {
       "name": "ws",
@@ -130068,7 +130216,9 @@
       "license": "ISC",
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "GHSA-rfgr-cjwv-66j6"
+      ]
     },
     {
       "name": "send",
@@ -134792,7 +134942,9 @@
       "license": "ISC",
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "GHSA-rfgr-cjwv-66j6"
+      ]
     },
     {
       "name": "shebang-command",
@@ -134930,6 +135082,7 @@
         "GHSA-698v-4r3x-3vcv",
         "GHSA-9jrq-w75r-8gcw",
         "GHSA-fx2h-pf6j-xcff",
+        "GHSA-p4f5-76q4-ffq7",
         "GHSA-p9ff-h696-f583",
         "GHSA-r825-w8mm-5pxw",
         "GHSA-rq7h-c2jc-7f22",
@@ -135231,6 +135384,7 @@
         "GHSA-698v-4r3x-3vcv",
         "GHSA-9jrq-w75r-8gcw",
         "GHSA-fx2h-pf6j-xcff",
+        "GHSA-p4f5-76q4-ffq7",
         "GHSA-p9ff-h696-f583",
         "GHSA-r825-w8mm-5pxw",
         "GHSA-rq7h-c2jc-7f22",
@@ -135386,6 +135540,7 @@
         "GHSA-93m4-6634-74q7",
         "GHSA-9jrq-w75r-8gcw",
         "GHSA-fx2h-pf6j-xcff",
+        "GHSA-p4f5-76q4-ffq7",
         "GHSA-p9ff-h696-f583",
         "GHSA-r825-w8mm-5pxw",
         "GHSA-rq7h-c2jc-7f22",
@@ -137037,7 +137192,9 @@
       "license": null,
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "GHSA-rfgr-cjwv-66j6"
+      ]
     },
     {
       "name": "set-cookie-parser",
@@ -137162,6 +137319,7 @@
         "GHSA-698v-4r3x-3vcv",
         "GHSA-9jrq-w75r-8gcw",
         "GHSA-fx2h-pf6j-xcff",
+        "GHSA-p4f5-76q4-ffq7",
         "GHSA-p9ff-h696-f583",
         "GHSA-r825-w8mm-5pxw",
         "GHSA-rq7h-c2jc-7f22",
@@ -138706,7 +138864,9 @@
       "license": "ISC",
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "GHSA-rfgr-cjwv-66j6"
+      ]
     },
     {
       "name": "@typescript-eslint/utils",
@@ -140087,7 +140247,9 @@
       "license": "ISC",
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "GHSA-rfgr-cjwv-66j6"
+      ]
     },
     {
       "name": "set-cookie-parser",
@@ -140290,6 +140452,7 @@
         "GHSA-698v-4r3x-3vcv",
         "GHSA-9jrq-w75r-8gcw",
         "GHSA-fx2h-pf6j-xcff",
+        "GHSA-p4f5-76q4-ffq7",
         "GHSA-p9ff-h696-f583",
         "GHSA-r825-w8mm-5pxw",
         "GHSA-rq7h-c2jc-7f22",
@@ -140646,6 +140809,7 @@
         "GHSA-698v-4r3x-3vcv",
         "GHSA-9jrq-w75r-8gcw",
         "GHSA-fx2h-pf6j-xcff",
+        "GHSA-p4f5-76q4-ffq7",
         "GHSA-p9ff-h696-f583",
         "GHSA-r825-w8mm-5pxw",
         "GHSA-rq7h-c2jc-7f22",
@@ -140905,6 +141069,7 @@
         "GHSA-93m4-6634-74q7",
         "GHSA-9jrq-w75r-8gcw",
         "GHSA-fx2h-pf6j-xcff",
+        "GHSA-p4f5-76q4-ffq7",
         "GHSA-p9ff-h696-f583",
         "GHSA-r825-w8mm-5pxw",
         "GHSA-rq7h-c2jc-7f22",
@@ -145401,7 +145566,9 @@
       "license": null,
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "GHSA-rfgr-cjwv-66j6"
+      ]
     },
     {
       "name": "semver",
@@ -145414,7 +145581,9 @@
       "license": null,
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "GHSA-rfgr-cjwv-66j6"
+      ]
     },
     {
       "name": "send",
@@ -146074,6 +146243,7 @@
         "GHSA-698v-4r3x-3vcv",
         "GHSA-9jrq-w75r-8gcw",
         "GHSA-fx2h-pf6j-xcff",
+        "GHSA-p4f5-76q4-ffq7",
         "GHSA-p9ff-h696-f583",
         "GHSA-r825-w8mm-5pxw",
         "GHSA-rq7h-c2jc-7f22",
@@ -146450,6 +146620,7 @@
         "GHSA-93m4-6634-74q7",
         "GHSA-9jrq-w75r-8gcw",
         "GHSA-fx2h-pf6j-xcff",
+        "GHSA-p4f5-76q4-ffq7",
         "GHSA-p9ff-h696-f583",
         "GHSA-r825-w8mm-5pxw",
         "GHSA-rq7h-c2jc-7f22",
@@ -151358,7 +151529,9 @@
       "license": null,
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "GHSA-rfgr-cjwv-66j6"
+      ]
     },
     {
       "name": "semver",
@@ -151371,7 +151544,9 @@
       "license": null,
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "GHSA-rfgr-cjwv-66j6"
+      ]
     },
     {
       "name": "seroval-plugins",
@@ -151922,6 +152097,7 @@
         "GHSA-698v-4r3x-3vcv",
         "GHSA-9jrq-w75r-8gcw",
         "GHSA-fx2h-pf6j-xcff",
+        "GHSA-p4f5-76q4-ffq7",
         "GHSA-p9ff-h696-f583",
         "GHSA-r825-w8mm-5pxw",
         "GHSA-rq7h-c2jc-7f22",
@@ -154684,7 +154860,9 @@
       "license": "ISC",
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "GHSA-rfgr-cjwv-66j6"
+      ]
     },
     {
       "name": "@typescript-eslint/utils",
@@ -155871,7 +156049,9 @@
       "license": "ISC",
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "GHSA-rfgr-cjwv-66j6"
+      ]
     },
     {
       "name": "eslint-import-context",
@@ -155942,7 +156122,9 @@
       "license": "ISC",
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "GHSA-rfgr-cjwv-66j6"
+      ]
     },
     {
       "name": "eslint-plugin-n",
@@ -155981,7 +156163,9 @@
       "license": "ISC",
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "GHSA-rfgr-cjwv-66j6"
+      ]
     },
     {
       "name": "eslint-scope",
@@ -157693,7 +157877,9 @@
       "license": "ISC",
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "GHSA-rfgr-cjwv-66j6"
+      ]
     },
     {
       "name": "seroval",
@@ -158300,6 +158486,7 @@
         "GHSA-698v-4r3x-3vcv",
         "GHSA-9jrq-w75r-8gcw",
         "GHSA-fx2h-pf6j-xcff",
+        "GHSA-p4f5-76q4-ffq7",
         "GHSA-p9ff-h696-f583",
         "GHSA-r825-w8mm-5pxw",
         "GHSA-rq7h-c2jc-7f22",
@@ -158360,7 +158547,9 @@
       "license": "ISC",
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "GHSA-rfgr-cjwv-66j6"
+      ]
     },
     {
       "name": "w3c-xmlserializer",
@@ -158880,6 +159069,7 @@
         "GHSA-93m4-6634-74q7",
         "GHSA-9jrq-w75r-8gcw",
         "GHSA-fx2h-pf6j-xcff",
+        "GHSA-p4f5-76q4-ffq7",
         "GHSA-p9ff-h696-f583",
         "GHSA-r825-w8mm-5pxw",
         "GHSA-rq7h-c2jc-7f22",
@@ -159089,6 +159279,7 @@
         "GHSA-698v-4r3x-3vcv",
         "GHSA-9jrq-w75r-8gcw",
         "GHSA-fx2h-pf6j-xcff",
+        "GHSA-p4f5-76q4-ffq7",
         "GHSA-p9ff-h696-f583",
         "GHSA-r825-w8mm-5pxw",
         "GHSA-rq7h-c2jc-7f22",
@@ -167706,6 +167897,7 @@
         "GHSA-698v-4r3x-3vcv",
         "GHSA-9jrq-w75r-8gcw",
         "GHSA-fx2h-pf6j-xcff",
+        "GHSA-p4f5-76q4-ffq7",
         "GHSA-r825-w8mm-5pxw",
         "GHSA-rq7h-c2jc-7f22",
         "GHSA-v6wh-96g9-6wx3"
@@ -173304,6 +173496,7 @@
         "GHSA-698v-4r3x-3vcv",
         "GHSA-9jrq-w75r-8gcw",
         "GHSA-fx2h-pf6j-xcff",
+        "GHSA-p4f5-76q4-ffq7",
         "GHSA-p9ff-h696-f583",
         "GHSA-r825-w8mm-5pxw",
         "GHSA-rq7h-c2jc-7f22",
@@ -173483,6 +173676,7 @@
         "GHSA-698v-4r3x-3vcv",
         "GHSA-9jrq-w75r-8gcw",
         "GHSA-fx2h-pf6j-xcff",
+        "GHSA-p4f5-76q4-ffq7",
         "GHSA-p9ff-h696-f583",
         "GHSA-r825-w8mm-5pxw",
         "GHSA-rq7h-c2jc-7f22",
@@ -176204,7 +176398,9 @@
       "license": "ISC",
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "GHSA-rfgr-cjwv-66j6"
+      ]
     },
     {
       "name": "@typescript-eslint/utils",
@@ -177536,7 +177732,9 @@
       "license": "ISC",
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "GHSA-rfgr-cjwv-66j6"
+      ]
     },
     {
       "name": "eslint-import-context",
@@ -177607,7 +177805,9 @@
       "license": "ISC",
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "GHSA-rfgr-cjwv-66j6"
+      ]
     },
     {
       "name": "eslint-plugin-n",
@@ -177646,7 +177846,9 @@
       "license": "ISC",
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "GHSA-rfgr-cjwv-66j6"
+      ]
     },
     {
       "name": "eslint-scope",
@@ -179513,7 +179715,9 @@
       "license": "ISC",
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "GHSA-rfgr-cjwv-66j6"
+      ]
     },
     {
       "name": "seroval",
@@ -180203,6 +180407,7 @@
         "GHSA-698v-4r3x-3vcv",
         "GHSA-9jrq-w75r-8gcw",
         "GHSA-fx2h-pf6j-xcff",
+        "GHSA-p4f5-76q4-ffq7",
         "GHSA-p9ff-h696-f583",
         "GHSA-r825-w8mm-5pxw",
         "GHSA-rq7h-c2jc-7f22",
@@ -180289,7 +180494,9 @@
       "license": "ISC",
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "GHSA-rfgr-cjwv-66j6"
+      ]
     },
     {
       "name": "w3c-xmlserializer",
@@ -180876,6 +181083,7 @@
         "GHSA-93m4-6634-74q7",
         "GHSA-9jrq-w75r-8gcw",
         "GHSA-fx2h-pf6j-xcff",
+        "GHSA-p4f5-76q4-ffq7",
         "GHSA-p9ff-h696-f583",
         "GHSA-r825-w8mm-5pxw",
         "GHSA-rq7h-c2jc-7f22",
@@ -180964,7 +181172,9 @@
       "license": "ISC",
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "GHSA-rfgr-cjwv-66j6"
+      ]
     },
     {
       "name": "@babel/generator",
@@ -181016,7 +181226,9 @@
       "license": "ISC",
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "GHSA-rfgr-cjwv-66j6"
+      ]
     },
     {
       "name": "@babel/helper-create-class-features-plugin",
@@ -181042,7 +181254,9 @@
       "license": "ISC",
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "GHSA-rfgr-cjwv-66j6"
+      ]
     },
     {
       "name": "@babel/helper-globals",
@@ -185358,7 +185572,9 @@
       "license": "ISC",
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "GHSA-rfgr-cjwv-66j6"
+      ]
     },
     {
       "name": "shebang-command",
@@ -185742,6 +185958,7 @@
         "GHSA-698v-4r3x-3vcv",
         "GHSA-9jrq-w75r-8gcw",
         "GHSA-fx2h-pf6j-xcff",
+        "GHSA-p4f5-76q4-ffq7",
         "GHSA-p9ff-h696-f583",
         "GHSA-r825-w8mm-5pxw",
         "GHSA-rq7h-c2jc-7f22",
@@ -186424,6 +186641,7 @@
         "GHSA-698v-4r3x-3vcv",
         "GHSA-9jrq-w75r-8gcw",
         "GHSA-fx2h-pf6j-xcff",
+        "GHSA-p4f5-76q4-ffq7",
         "GHSA-p9ff-h696-f583",
         "GHSA-r825-w8mm-5pxw",
         "GHSA-rq7h-c2jc-7f22",
@@ -188998,6 +189216,7 @@
         "GHSA-698v-4r3x-3vcv",
         "GHSA-9jrq-w75r-8gcw",
         "GHSA-fx2h-pf6j-xcff",
+        "GHSA-p4f5-76q4-ffq7",
         "GHSA-r825-w8mm-5pxw",
         "GHSA-rq7h-c2jc-7f22",
         "GHSA-v6wh-96g9-6wx3"
@@ -193026,6 +193245,58 @@
       "line": 3831
     },
     {
+      "id": "GHSA-rfgr-cjwv-66j6",
+      "package": "semver",
+      "purl": "pkg:npm/semver@5.7.2",
+      "installed_version": "5.7.2",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_CI",
+      "manifest_file": "example-apps/angular/pnpm-lock.yaml",
+      "line": 3897
+    },
+    {
+      "id": "GHSA-rfgr-cjwv-66j6",
+      "package": "semver",
+      "purl": "pkg:npm/semver@6.3.1",
+      "installed_version": "6.3.1",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_CI",
+      "manifest_file": "example-apps/angular/pnpm-lock.yaml",
+      "line": 3901
+    },
+    {
+      "id": "GHSA-rfgr-cjwv-66j6",
+      "package": "semver",
+      "purl": "pkg:npm/semver@7.7.3",
+      "installed_version": "7.7.3",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_CI",
+      "manifest_file": "example-apps/angular/pnpm-lock.yaml",
+      "line": 3905
+    },
+    {
+      "id": "GHSA-rfgr-cjwv-66j6",
+      "package": "semver",
+      "purl": "pkg:npm/semver@7.7.4",
+      "installed_version": "7.7.4",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_CI",
+      "manifest_file": "example-apps/angular/pnpm-lock.yaml",
+      "line": 3910
+    },
+    {
       "id": "GHSA-5c6j-r48x-rmvq",
       "package": "serialize-javascript",
       "purl": "pkg:npm/serialize-javascript@6.0.2",
@@ -193976,6 +194247,19 @@
     },
     {
       "id": "GHSA-fx2h-pf6j-xcff",
+      "package": "vite",
+      "purl": "pkg:npm/vite@7.3.0",
+      "installed_version": "7.3.0",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "example-apps/angular/pnpm-lock.yaml",
+      "line": 4244
+    },
+    {
+      "id": "GHSA-p4f5-76q4-ffq7",
       "package": "vite",
       "purl": "pkg:npm/vite@7.3.0",
       "installed_version": "7.3.0",
@@ -195041,6 +195325,19 @@
       "line": 4297
     },
     {
+      "id": "GHSA-rfgr-cjwv-66j6",
+      "package": "semver",
+      "purl": "pkg:npm/semver@7.7.4",
+      "installed_version": "7.7.4",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_CI",
+      "manifest_file": "example-apps/astro-hybrid/package-lock.json",
+      "line": 4350
+    },
+    {
       "id": "GHSA-f88m-g3jw-g9cj",
       "package": "sharp",
       "purl": "pkg:npm/sharp@0.34.5",
@@ -195237,6 +195534,19 @@
     },
     {
       "id": "GHSA-fx2h-pf6j-xcff",
+      "package": "vite",
+      "purl": "pkg:npm/vite@6.4.1",
+      "installed_version": "6.4.1",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "example-apps/astro-hybrid/package-lock.json",
+      "line": 4999
+    },
+    {
+      "id": "GHSA-p4f5-76q4-ffq7",
       "package": "vite",
       "purl": "pkg:npm/vite@6.4.1",
       "installed_version": "6.4.1",
@@ -196471,6 +196781,19 @@
       "line": 4297
     },
     {
+      "id": "GHSA-rfgr-cjwv-66j6",
+      "package": "semver",
+      "purl": "pkg:npm/semver@7.7.4",
+      "installed_version": "7.7.4",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_CI",
+      "manifest_file": "example-apps/astro-ssr/package-lock.json",
+      "line": 4350
+    },
+    {
       "id": "GHSA-f88m-g3jw-g9cj",
       "package": "sharp",
       "purl": "pkg:npm/sharp@0.34.5",
@@ -196667,6 +196990,19 @@
     },
     {
       "id": "GHSA-fx2h-pf6j-xcff",
+      "package": "vite",
+      "purl": "pkg:npm/vite@6.4.1",
+      "installed_version": "6.4.1",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "example-apps/astro-ssr/package-lock.json",
+      "line": 4999
+    },
+    {
+      "id": "GHSA-p4f5-76q4-ffq7",
       "package": "vite",
       "purl": "pkg:npm/vite@6.4.1",
       "installed_version": "6.4.1",
@@ -197797,6 +198133,19 @@
       "line": 4118
     },
     {
+      "id": "GHSA-rfgr-cjwv-66j6",
+      "package": "semver",
+      "purl": "pkg:npm/semver@7.7.4",
+      "installed_version": "7.7.4",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_CI",
+      "manifest_file": "example-apps/astro-static/package-lock.json",
+      "line": 4171
+    },
+    {
       "id": "GHSA-f88m-g3jw-g9cj",
       "package": "sharp",
       "purl": "pkg:npm/sharp@0.34.5",
@@ -197993,6 +198342,19 @@
     },
     {
       "id": "GHSA-fx2h-pf6j-xcff",
+      "package": "vite",
+      "purl": "pkg:npm/vite@6.4.1",
+      "installed_version": "6.4.1",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "example-apps/astro-static/package-lock.json",
+      "line": 4764
+    },
+    {
+      "id": "GHSA-p4f5-76q4-ffq7",
       "package": "vite",
       "purl": "pkg:npm/vite@6.4.1",
       "installed_version": "6.4.1",
@@ -199006,6 +199368,19 @@
       "line": 4118
     },
     {
+      "id": "GHSA-rfgr-cjwv-66j6",
+      "package": "semver",
+      "purl": "pkg:npm/semver@7.7.4",
+      "installed_version": "7.7.4",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_CI",
+      "manifest_file": "example-apps/astro-view-transitions/package-lock.json",
+      "line": 4171
+    },
+    {
       "id": "GHSA-f88m-g3jw-g9cj",
       "package": "sharp",
       "purl": "pkg:npm/sharp@0.34.5",
@@ -199202,6 +199577,19 @@
     },
     {
       "id": "GHSA-fx2h-pf6j-xcff",
+      "package": "vite",
+      "purl": "pkg:npm/vite@6.4.1",
+      "installed_version": "6.4.1",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "example-apps/astro-view-transitions/package-lock.json",
+      "line": 4764
+    },
+    {
+      "id": "GHSA-p4f5-76q4-ffq7",
       "package": "vite",
       "purl": "pkg:npm/vite@6.4.1",
       "installed_version": "6.4.1",
@@ -199734,7 +200122,33 @@
       "line": 1
     },
     {
+      "id": "GHSA-76g2-x83x-73r7",
+      "package": "Django",
+      "purl": "pkg:pypi/django@4.2",
+      "installed_version": "4.2",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "example-apps/django/requirements.txt",
+      "line": 1
+    },
+    {
       "id": "GHSA-795c-9xpc-xw6g",
+      "package": "Django",
+      "purl": "pkg:pypi/django@4.2",
+      "installed_version": "4.2",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "example-apps/django/requirements.txt",
+      "line": 1
+    },
+    {
+      "id": "GHSA-7cqx-w4gp-37v7",
       "package": "Django",
       "purl": "pkg:pypi/django@4.2",
       "installed_version": "4.2",
@@ -199865,6 +200279,19 @@
     },
     {
       "id": "GHSA-9jmf-237g-qf46",
+      "package": "Django",
+      "purl": "pkg:pypi/django@4.2",
+      "installed_version": "4.2",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "example-apps/django/requirements.txt",
+      "line": 1
+    },
+    {
+      "id": "GHSA-c37w-4pqp-2hm7",
       "package": "Django",
       "purl": "pkg:pypi/django@4.2",
       "installed_version": "4.2",
@@ -200059,6 +200486,19 @@
       "line": 1
     },
     {
+      "id": "GHSA-mxcg-2f2x-4q92",
+      "package": "Django",
+      "purl": "pkg:pypi/django@4.2",
+      "installed_version": "4.2",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "example-apps/django/requirements.txt",
+      "line": 1
+    },
+    {
       "id": "GHSA-p3fp-8748-vqfq",
       "package": "Django",
       "purl": "pkg:pypi/django@4.2",
@@ -200202,6 +200642,19 @@
       "line": 1
     },
     {
+      "id": "GHSA-rpcg-ffqj-qpjw",
+      "package": "Django",
+      "purl": "pkg:pypi/django@4.2",
+      "installed_version": "4.2",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "example-apps/django/requirements.txt",
+      "line": 1
+    },
+    {
       "id": "GHSA-rqw2-ghq9-44m7",
       "package": "Django",
       "purl": "pkg:pypi/django@4.2",
@@ -200268,6 +200721,19 @@
     },
     {
       "id": "GHSA-x7q2-wr7g-xqmf",
+      "package": "Django",
+      "purl": "pkg:pypi/django@4.2",
+      "installed_version": "4.2",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "example-apps/django/requirements.txt",
+      "line": 1
+    },
+    {
+      "id": "GHSA-x869-hccf-fv7r",
       "package": "Django",
       "purl": "pkg:pypi/django@4.2",
       "installed_version": "4.2",
@@ -201359,6 +201825,19 @@
       "line": 32
     },
     {
+      "id": "EEF-CVE-2026-134907",
+      "package": "phoenix_live_view",
+      "purl": "pkg:hex/phoenix_live_view@1.0",
+      "installed_version": "1.0",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "example-apps/elixir/mix.exs",
+      "line": 32
+    },
+    {
       "id": "EEF-CVE-2026-144442",
       "package": "phoenix_live_view",
       "purl": "pkg:hex/phoenix_live_view@1.0",
@@ -201721,6 +202200,71 @@
       "reachability": "UNREACHABLE_DORMANT",
       "manifest_file": "example-apps/expo/package-lock.json",
       "line": 71
+    },
+    {
+      "id": "GHSA-rfgr-cjwv-66j6",
+      "package": "semver",
+      "purl": "pkg:npm/semver@6.3.1",
+      "installed_version": "6.3.1",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_CI",
+      "manifest_file": "example-apps/expo/package-lock.json",
+      "line": 115
+    },
+    {
+      "id": "GHSA-rfgr-cjwv-66j6",
+      "package": "semver",
+      "purl": "pkg:npm/semver@6.3.1",
+      "installed_version": "6.3.1",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_CI",
+      "manifest_file": "example-apps/expo/package-lock.json",
+      "line": 168
+    },
+    {
+      "id": "GHSA-rfgr-cjwv-66j6",
+      "package": "semver",
+      "purl": "pkg:npm/semver@6.3.1",
+      "installed_version": "6.3.1",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_CI",
+      "manifest_file": "example-apps/expo/package-lock.json",
+      "line": 198
+    },
+    {
+      "id": "GHSA-rfgr-cjwv-66j6",
+      "package": "semver",
+      "purl": "pkg:npm/semver@6.3.1",
+      "installed_version": "6.3.1",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_CI",
+      "manifest_file": "example-apps/expo/package-lock.json",
+      "line": 224
+    },
+    {
+      "id": "GHSA-rfgr-cjwv-66j6",
+      "package": "semver",
+      "purl": "pkg:npm/semver@6.3.1",
+      "installed_version": "6.3.1",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_CI",
+      "manifest_file": "example-apps/expo/package-lock.json",
+      "line": 1367
     },
     {
       "id": "GHSA-3jxr-9vmj-r5cp",
@@ -202685,6 +203229,19 @@
       "line": 4499
     },
     {
+      "id": "GHSA-rfgr-cjwv-66j6",
+      "package": "semver",
+      "purl": "pkg:npm/semver@6.3.1",
+      "installed_version": "6.3.1",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_CI",
+      "manifest_file": "example-apps/expo/package-lock.json",
+      "line": 4799
+    },
+    {
       "id": "GHSA-w5vr-8v7q-w6rv",
       "package": "baseline-browser-mapping",
       "purl": "pkg:npm/baseline-browser-mapping@2.9.19",
@@ -202932,6 +203489,45 @@
       "line": 5693
     },
     {
+      "id": "GHSA-rfgr-cjwv-66j6",
+      "package": "semver",
+      "purl": "pkg:npm/semver@6.3.1",
+      "installed_version": "6.3.1",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_CI",
+      "manifest_file": "example-apps/expo/package-lock.json",
+      "line": 6429
+    },
+    {
+      "id": "GHSA-rfgr-cjwv-66j6",
+      "package": "semver",
+      "purl": "pkg:npm/semver@6.3.1",
+      "installed_version": "6.3.1",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_CI",
+      "manifest_file": "example-apps/expo/package-lock.json",
+      "line": 6503
+    },
+    {
+      "id": "GHSA-rfgr-cjwv-66j6",
+      "package": "semver",
+      "purl": "pkg:npm/semver@7.6.3",
+      "installed_version": "7.6.3",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_CI",
+      "manifest_file": "example-apps/expo/package-lock.json",
+      "line": 6907
+    },
+    {
       "id": "GHSA-25h7-pfq9-p65f",
       "package": "flatted",
       "purl": "pkg:npm/flatted@3.3.3",
@@ -203073,6 +203669,19 @@
       "reachability": "UNREACHABLE_DORMANT",
       "manifest_file": "example-apps/expo/package-lock.json",
       "line": 7645
+    },
+    {
+      "id": "GHSA-rfgr-cjwv-66j6",
+      "package": "semver",
+      "purl": "pkg:npm/semver@6.3.1",
+      "installed_version": "6.3.1",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_CI",
+      "manifest_file": "example-apps/expo/package-lock.json",
+      "line": 8232
     },
     {
       "id": "GHSA-3v7f-55p6-f55p",
@@ -203725,6 +204334,32 @@
       "line": 10480
     },
     {
+      "id": "GHSA-rfgr-cjwv-66j6",
+      "package": "semver",
+      "purl": "pkg:npm/semver@7.7.2",
+      "installed_version": "7.7.2",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_CI",
+      "manifest_file": "example-apps/expo/package-lock.json",
+      "line": 10623
+    },
+    {
+      "id": "GHSA-rfgr-cjwv-66j6",
+      "package": "semver",
+      "purl": "pkg:npm/semver@7.7.2",
+      "installed_version": "7.7.2",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_CI",
+      "manifest_file": "example-apps/expo/package-lock.json",
+      "line": 10699
+    },
+    {
       "id": "GHSA-c6wh-w8c3-cv3g",
       "package": "glob",
       "purl": "pkg:npm/glob@7.2.3",
@@ -203775,6 +204410,19 @@
       "reachability": "UNREACHABLE_DORMANT",
       "manifest_file": "example-apps/expo/package-lock.json",
       "line": 11066
+    },
+    {
+      "id": "GHSA-rfgr-cjwv-66j6",
+      "package": "semver",
+      "purl": "pkg:npm/semver@7.7.4",
+      "installed_version": "7.7.4",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_CI",
+      "manifest_file": "example-apps/expo/package-lock.json",
+      "line": 11183
     },
     {
       "id": "GHSA-395f-4hp3-45gv",
@@ -206299,6 +206947,19 @@
       "line": 15
     },
     {
+      "id": "GHSA-p4f5-76q4-ffq7",
+      "package": "vite",
+      "purl": "pkg:npm/vite@6.0.0",
+      "installed_version": "6.0.0",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "example-apps/javascript-web/package.json",
+      "line": 15
+    },
+    {
       "id": "GHSA-p9ff-h696-f583",
       "package": "vite",
       "purl": "pkg:npm/vite@6.0.0",
@@ -208314,6 +208975,32 @@
       "line": 1375
     },
     {
+      "id": "GHSA-rfgr-cjwv-66j6",
+      "package": "semver",
+      "purl": "pkg:npm/semver@6.3.1",
+      "installed_version": "6.3.1",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_CI",
+      "manifest_file": "example-apps/next-app-router/pnpm-lock.yaml",
+      "line": 1488
+    },
+    {
+      "id": "GHSA-rfgr-cjwv-66j6",
+      "package": "semver",
+      "purl": "pkg:npm/semver@7.7.2",
+      "installed_version": "7.7.2",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_CI",
+      "manifest_file": "example-apps/next-app-router/pnpm-lock.yaml",
+      "line": 1492
+    },
+    {
       "id": "GHSA-f88m-g3jw-g9cj",
       "package": "sharp",
       "purl": "pkg:npm/sharp@0.34.3",
@@ -209950,6 +210637,32 @@
       "reachability": "UNREACHABLE_DORMANT",
       "manifest_file": "example-apps/next-pages-router/pnpm-lock.yaml",
       "line": 1373
+    },
+    {
+      "id": "GHSA-rfgr-cjwv-66j6",
+      "package": "semver",
+      "purl": "pkg:npm/semver@6.3.1",
+      "installed_version": "6.3.1",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_CI",
+      "manifest_file": "example-apps/next-pages-router/pnpm-lock.yaml",
+      "line": 1486
+    },
+    {
+      "id": "GHSA-rfgr-cjwv-66j6",
+      "package": "semver",
+      "purl": "pkg:npm/semver@7.7.3",
+      "installed_version": "7.7.3",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_CI",
+      "manifest_file": "example-apps/next-pages-router/pnpm-lock.yaml",
+      "line": 1490
     },
     {
       "id": "GHSA-f88m-g3jw-g9cj",
@@ -211941,6 +212654,32 @@
       "line": 2772
     },
     {
+      "id": "GHSA-rfgr-cjwv-66j6",
+      "package": "semver",
+      "purl": "pkg:npm/semver@6.3.1",
+      "installed_version": "6.3.1",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_CI",
+      "manifest_file": "example-apps/nuxt-3-6/pnpm-lock.yaml",
+      "line": 2803
+    },
+    {
+      "id": "GHSA-rfgr-cjwv-66j6",
+      "package": "semver",
+      "purl": "pkg:npm/semver@7.7.3",
+      "installed_version": "7.7.3",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_CI",
+      "manifest_file": "example-apps/nuxt-3-6/pnpm-lock.yaml",
+      "line": 2807
+    },
+    {
       "id": "GHSA-5c6j-r48x-rmvq",
       "package": "serialize-javascript",
       "purl": "pkg:npm/serialize-javascript@6.0.2",
@@ -212709,6 +213448,19 @@
     },
     {
       "id": "GHSA-fx2h-pf6j-xcff",
+      "package": "vite",
+      "purl": "pkg:npm/vite@7.3.1",
+      "installed_version": "7.3.1",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "example-apps/nuxt-3-6/pnpm-lock.yaml",
+      "line": 3230
+    },
+    {
+      "id": "GHSA-p4f5-76q4-ffq7",
       "package": "vite",
       "purl": "pkg:npm/vite@7.3.1",
       "installed_version": "7.3.1",
@@ -214840,6 +215592,32 @@
       "line": 2818
     },
     {
+      "id": "GHSA-rfgr-cjwv-66j6",
+      "package": "semver",
+      "purl": "pkg:npm/semver@6.3.1",
+      "installed_version": "6.3.1",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_CI",
+      "manifest_file": "example-apps/nuxt-4/pnpm-lock.yaml",
+      "line": 2849
+    },
+    {
+      "id": "GHSA-rfgr-cjwv-66j6",
+      "package": "semver",
+      "purl": "pkg:npm/semver@7.7.3",
+      "installed_version": "7.7.3",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_CI",
+      "manifest_file": "example-apps/nuxt-4/pnpm-lock.yaml",
+      "line": 2853
+    },
+    {
       "id": "GHSA-5c6j-r48x-rmvq",
       "package": "serialize-javascript",
       "purl": "pkg:npm/serialize-javascript@6.0.2",
@@ -215620,6 +216398,19 @@
       "line": 3272
     },
     {
+      "id": "GHSA-p4f5-76q4-ffq7",
+      "package": "vite",
+      "purl": "pkg:npm/vite@7.3.1",
+      "installed_version": "7.3.1",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "example-apps/nuxt-4/pnpm-lock.yaml",
+      "line": 3272
+    },
+    {
       "id": "GHSA-p9ff-h696-f583",
       "package": "vite",
       "purl": "pkg:npm/vite@7.3.1",
@@ -216218,6 +217009,58 @@
       "line": 2245
     },
     {
+      "id": "GHSA-rfgr-cjwv-66j6",
+      "package": "semver",
+      "purl": "pkg:npm/semver@7.7.4",
+      "installed_version": "7.7.4",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_CI",
+      "manifest_file": "example-apps/react-native/package-lock.json",
+      "line": 2852
+    },
+    {
+      "id": "GHSA-rfgr-cjwv-66j6",
+      "package": "semver",
+      "purl": "pkg:npm/semver@7.7.4",
+      "installed_version": "7.7.4",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_CI",
+      "manifest_file": "example-apps/react-native/package-lock.json",
+      "line": 2941
+    },
+    {
+      "id": "GHSA-rfgr-cjwv-66j6",
+      "package": "semver",
+      "purl": "pkg:npm/semver@7.7.4",
+      "installed_version": "7.7.4",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_CI",
+      "manifest_file": "example-apps/react-native/package-lock.json",
+      "line": 2964
+    },
+    {
+      "id": "GHSA-rfgr-cjwv-66j6",
+      "package": "semver",
+      "purl": "pkg:npm/semver@7.7.4",
+      "installed_version": "7.7.4",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_CI",
+      "manifest_file": "example-apps/react-native/package-lock.json",
+      "line": 3111
+    },
+    {
       "id": "GHSA-37g9-w4hg-h9qr",
       "package": "ws",
       "purl": "pkg:npm/ws@7.5.10",
@@ -216242,6 +217085,19 @@
       "reachability": "UNREACHABLE_DORMANT",
       "manifest_file": "example-apps/react-native/package-lock.json",
       "line": 3196
+    },
+    {
+      "id": "GHSA-rfgr-cjwv-66j6",
+      "package": "semver",
+      "purl": "pkg:npm/semver@7.7.4",
+      "installed_version": "7.7.4",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_CI",
+      "manifest_file": "example-apps/react-native/package-lock.json",
+      "line": 3817
     },
     {
       "id": "GHSA-2g4f-4pwh-qvx6",
@@ -217089,6 +217945,32 @@
       "line": 7156
     },
     {
+      "id": "GHSA-rfgr-cjwv-66j6",
+      "package": "semver",
+      "purl": "pkg:npm/semver@7.7.4",
+      "installed_version": "7.7.4",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_CI",
+      "manifest_file": "example-apps/react-native/package-lock.json",
+      "line": 7795
+    },
+    {
+      "id": "GHSA-rfgr-cjwv-66j6",
+      "package": "semver",
+      "purl": "pkg:npm/semver@7.7.4",
+      "installed_version": "7.7.4",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_CI",
+      "manifest_file": "example-apps/react-native/package-lock.json",
+      "line": 8346
+    },
+    {
       "id": "GHSA-4528-x5fx-h6hg",
       "package": "joi",
       "purl": "pkg:npm/joi@17.13.3",
@@ -217295,6 +218177,19 @@
       "reachability": "UNREACHABLE_DORMANT",
       "manifest_file": "example-apps/react-native/package-lock.json",
       "line": 8674
+    },
+    {
+      "id": "GHSA-rfgr-cjwv-66j6",
+      "package": "semver",
+      "purl": "pkg:npm/semver@7.7.4",
+      "installed_version": "7.7.4",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_CI",
+      "manifest_file": "example-apps/react-native/package-lock.json",
+      "line": 8897
     },
     {
       "id": "GHSA-37g9-w4hg-h9qr",
@@ -217531,6 +218426,19 @@
       "line": 10281
     },
     {
+      "id": "GHSA-rfgr-cjwv-66j6",
+      "package": "semver",
+      "purl": "pkg:npm/semver@7.7.4",
+      "installed_version": "7.7.4",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_CI",
+      "manifest_file": "example-apps/react-native/package-lock.json",
+      "line": 10471
+    },
+    {
       "id": "GHSA-37g9-w4hg-h9qr",
       "package": "ws",
       "purl": "pkg:npm/ws@7.5.10",
@@ -217555,6 +218463,19 @@
       "reachability": "UNREACHABLE_DORMANT",
       "manifest_file": "example-apps/react-native/package-lock.json",
       "line": 10483
+    },
+    {
+      "id": "GHSA-rfgr-cjwv-66j6",
+      "package": "semver",
+      "purl": "pkg:npm/semver@6.3.1",
+      "installed_version": "6.3.1",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_CI",
+      "manifest_file": "example-apps/react-native/package-lock.json",
+      "line": 10891
     },
     {
       "id": "GHSA-395f-4hp3-45gv",
@@ -218428,6 +219349,19 @@
       "line": 2716
     },
     {
+      "id": "GHSA-rfgr-cjwv-66j6",
+      "package": "semver",
+      "purl": "pkg:npm/semver@6.3.1",
+      "installed_version": "6.3.1",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_CI",
+      "manifest_file": "example-apps/react-react-router-6/package-lock.json",
+      "line": 2764
+    },
+    {
       "id": "GHSA-68fv-2mgg-jv7q",
       "package": "source-map-js",
       "purl": "pkg:npm/source-map-js@1.2.1",
@@ -218494,6 +219428,19 @@
     },
     {
       "id": "GHSA-fx2h-pf6j-xcff",
+      "package": "vite",
+      "purl": "pkg:npm/vite@7.3.0",
+      "installed_version": "7.3.0",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "example-apps/react-react-router-6/package-lock.json",
+      "line": 2904
+    },
+    {
+      "id": "GHSA-p4f5-76q4-ffq7",
       "package": "vite",
       "purl": "pkg:npm/vite@7.3.0",
       "installed_version": "7.3.0",
@@ -218662,6 +219609,19 @@
       "line": 28
     },
     {
+      "id": "GHSA-p4f5-76q4-ffq7",
+      "package": "vite",
+      "purl": "pkg:npm/vite@7.2.4",
+      "installed_version": "7.2.4",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "example-apps/react-react-router-6/package.json",
+      "line": 28
+    },
+    {
       "id": "GHSA-p9ff-h696-f583",
       "package": "vite",
       "purl": "pkg:npm/vite@7.2.4",
@@ -218793,6 +219753,19 @@
     },
     {
       "id": "GHSA-fx2h-pf6j-xcff",
+      "package": "vite",
+      "purl": "pkg:npm/vite@7.1.7",
+      "installed_version": "7.1.7",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "example-apps/react-react-router-7-data/package.json",
+      "line": 24
+    },
+    {
+      "id": "GHSA-p4f5-76q4-ffq7",
       "package": "vite",
       "purl": "pkg:npm/vite@7.1.7",
       "installed_version": "7.1.7",
@@ -219052,6 +220025,19 @@
       "line": 629
     },
     {
+      "id": "GHSA-rfgr-cjwv-66j6",
+      "package": "semver",
+      "purl": "pkg:npm/semver@6.3.1",
+      "installed_version": "6.3.1",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_CI",
+      "manifest_file": "example-apps/react-react-router-7-data/pnpm-lock.yaml",
+      "line": 637
+    },
+    {
       "id": "GHSA-68fv-2mgg-jv7q",
       "package": "source-map-js",
       "purl": "pkg:npm/source-map-js@1.2.1",
@@ -219118,6 +220104,19 @@
     },
     {
       "id": "GHSA-fx2h-pf6j-xcff",
+      "package": "vite",
+      "purl": "pkg:npm/vite@7.3.0",
+      "installed_version": "7.3.0",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "example-apps/react-react-router-7-data/pnpm-lock.yaml",
+      "line": 684
+    },
+    {
+      "id": "GHSA-p4f5-76q4-ffq7",
       "package": "vite",
       "purl": "pkg:npm/vite@7.3.0",
       "installed_version": "7.3.0",
@@ -219375,6 +220374,19 @@
       "reachability": "UNREACHABLE_DORMANT",
       "manifest_file": "example-apps/react-react-router-7-declarative/package-lock.json",
       "line": 1667
+    },
+    {
+      "id": "GHSA-rfgr-cjwv-66j6",
+      "package": "semver",
+      "purl": "pkg:npm/semver@7.7.3",
+      "installed_version": "7.7.3",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_CI",
+      "manifest_file": "example-apps/react-react-router-7-declarative/package-lock.json",
+      "line": 1683
     },
     {
       "id": "GHSA-2g4f-4pwh-qvx6",
@@ -220079,6 +221091,19 @@
       "line": 2992
     },
     {
+      "id": "GHSA-rfgr-cjwv-66j6",
+      "package": "semver",
+      "purl": "pkg:npm/semver@6.3.1",
+      "installed_version": "6.3.1",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_CI",
+      "manifest_file": "example-apps/react-react-router-7-declarative/package-lock.json",
+      "line": 3040
+    },
+    {
       "id": "GHSA-68fv-2mgg-jv7q",
       "package": "source-map-js",
       "purl": "pkg:npm/source-map-js@1.2.1",
@@ -220145,6 +221170,19 @@
     },
     {
       "id": "GHSA-fx2h-pf6j-xcff",
+      "package": "vite",
+      "purl": "pkg:npm/vite@7.3.0",
+      "installed_version": "7.3.0",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "example-apps/react-react-router-7-declarative/package-lock.json",
+      "line": 3244
+    },
+    {
+      "id": "GHSA-p4f5-76q4-ffq7",
       "package": "vite",
       "purl": "pkg:npm/vite@7.3.0",
       "installed_version": "7.3.0",
@@ -220521,6 +221559,19 @@
       "line": 31
     },
     {
+      "id": "GHSA-p4f5-76q4-ffq7",
+      "package": "vite",
+      "purl": "pkg:npm/vite@7.2.4",
+      "installed_version": "7.2.4",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "example-apps/react-react-router-7-declarative/package.json",
+      "line": 31
+    },
+    {
       "id": "GHSA-p9ff-h696-f583",
       "package": "vite",
       "purl": "pkg:npm/vite@7.2.4",
@@ -220652,6 +221703,19 @@
     },
     {
       "id": "GHSA-fx2h-pf6j-xcff",
+      "package": "vite",
+      "purl": "pkg:npm/vite@7.1.7",
+      "installed_version": "7.1.7",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "example-apps/react-react-router-7-framework/package.json",
+      "line": 32
+    },
+    {
+      "id": "GHSA-p4f5-76q4-ffq7",
       "package": "vite",
       "purl": "pkg:npm/vite@7.1.7",
       "installed_version": "7.1.7",
@@ -221379,6 +222443,32 @@
       "line": 1574
     },
     {
+      "id": "GHSA-rfgr-cjwv-66j6",
+      "package": "semver",
+      "purl": "pkg:npm/semver@6.3.1",
+      "installed_version": "6.3.1",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_CI",
+      "manifest_file": "example-apps/react-react-router-7-framework/pnpm-lock.yaml",
+      "line": 1591
+    },
+    {
+      "id": "GHSA-rfgr-cjwv-66j6",
+      "package": "semver",
+      "purl": "pkg:npm/semver@7.7.3",
+      "installed_version": "7.7.3",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_CI",
+      "manifest_file": "example-apps/react-react-router-7-framework/pnpm-lock.yaml",
+      "line": 1595
+    },
+    {
       "id": "GHSA-68fv-2mgg-jv7q",
       "package": "source-map-js",
       "purl": "pkg:npm/source-map-js@1.2.1",
@@ -221795,6 +222885,19 @@
       "line": 1792
     },
     {
+      "id": "GHSA-p4f5-76q4-ffq7",
+      "package": "vite",
+      "purl": "pkg:npm/vite@7.3.0",
+      "installed_version": "7.3.0",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "example-apps/react-react-router-7-framework/pnpm-lock.yaml",
+      "line": 1792
+    },
+    {
       "id": "GHSA-p9ff-h696-f583",
       "package": "vite",
       "purl": "pkg:npm/vite@7.3.0",
@@ -221926,6 +223029,19 @@
     },
     {
       "id": "GHSA-fx2h-pf6j-xcff",
+      "package": "vite",
+      "purl": "pkg:npm/vite@7.1.7",
+      "installed_version": "7.1.7",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "example-apps/react-tanstack-router-code-based/package.json",
+      "line": 37
+    },
+    {
+      "id": "GHSA-p4f5-76q4-ffq7",
       "package": "vite",
       "purl": "pkg:npm/vite@7.1.7",
       "installed_version": "7.1.7",
@@ -222770,6 +223886,32 @@
       "line": 1804
     },
     {
+      "id": "GHSA-rfgr-cjwv-66j6",
+      "package": "semver",
+      "purl": "pkg:npm/semver@6.3.1",
+      "installed_version": "6.3.1",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_CI",
+      "manifest_file": "example-apps/react-tanstack-router-code-based/pnpm-lock.yaml",
+      "line": 1816
+    },
+    {
+      "id": "GHSA-rfgr-cjwv-66j6",
+      "package": "semver",
+      "purl": "pkg:npm/semver@7.7.3",
+      "installed_version": "7.7.3",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_CI",
+      "manifest_file": "example-apps/react-tanstack-router-code-based/pnpm-lock.yaml",
+      "line": 1820
+    },
+    {
       "id": "GHSA-7rv5-mrxv-xcr9",
       "package": "seroval",
       "purl": "pkg:npm/seroval@1.5.0",
@@ -222940,6 +224082,19 @@
     },
     {
       "id": "GHSA-fx2h-pf6j-xcff",
+      "package": "vite",
+      "purl": "pkg:npm/vite@7.3.1",
+      "installed_version": "7.3.1",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "example-apps/react-tanstack-router-code-based/pnpm-lock.yaml",
+      "line": 1982
+    },
+    {
+      "id": "GHSA-p4f5-76q4-ffq7",
       "package": "vite",
       "purl": "pkg:npm/vite@7.3.1",
       "installed_version": "7.3.1",
@@ -223277,6 +224432,19 @@
       "line": 2916
     },
     {
+      "id": "GHSA-rfgr-cjwv-66j6",
+      "package": "semver",
+      "purl": "pkg:npm/semver@7.7.3",
+      "installed_version": "7.7.3",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_CI",
+      "manifest_file": "example-apps/react-tanstack-router-file-based/package-lock.json",
+      "line": 2932
+    },
+    {
       "id": "GHSA-82fw-gwwq-j7x9",
       "package": "@vitest/mocker",
       "purl": "pkg:npm/%40vitest/mocker@3.2.4",
@@ -223550,6 +224718,19 @@
       "line": 3977
     },
     {
+      "id": "GHSA-rfgr-cjwv-66j6",
+      "package": "semver",
+      "purl": "pkg:npm/semver@7.7.3",
+      "installed_version": "7.7.3",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_CI",
+      "manifest_file": "example-apps/react-tanstack-router-file-based/package-lock.json",
+      "line": 4166
+    },
+    {
       "id": "GHSA-23c5-xmqv-rm74",
       "package": "minimatch",
       "purl": "pkg:npm/minimatch@10.0.3",
@@ -223613,6 +224794,32 @@
       "reachability": "UNREACHABLE_DORMANT",
       "manifest_file": "example-apps/react-tanstack-router-file-based/package-lock.json",
       "line": 4263
+    },
+    {
+      "id": "GHSA-rfgr-cjwv-66j6",
+      "package": "semver",
+      "purl": "pkg:npm/semver@7.7.3",
+      "installed_version": "7.7.3",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_CI",
+      "manifest_file": "example-apps/react-tanstack-router-file-based/package-lock.json",
+      "line": 4279
+    },
+    {
+      "id": "GHSA-rfgr-cjwv-66j6",
+      "package": "semver",
+      "purl": "pkg:npm/semver@7.7.3",
+      "installed_version": "7.7.3",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_CI",
+      "manifest_file": "example-apps/react-tanstack-router-file-based/package-lock.json",
+      "line": 4332
     },
     {
       "id": "GHSA-px8p-9vwx-vf98",
@@ -223940,6 +225147,19 @@
       "line": 5905
     },
     {
+      "id": "GHSA-rfgr-cjwv-66j6",
+      "package": "semver",
+      "purl": "pkg:npm/semver@6.3.1",
+      "installed_version": "6.3.1",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_CI",
+      "manifest_file": "example-apps/react-tanstack-router-file-based/package-lock.json",
+      "line": 6003
+    },
+    {
       "id": "GHSA-3j22-8qj3-26mx",
       "package": "seroval",
       "purl": "pkg:npm/seroval@1.3.2",
@@ -224174,6 +225394,19 @@
       "line": 6542
     },
     {
+      "id": "GHSA-p4f5-76q4-ffq7",
+      "package": "vite",
+      "purl": "pkg:npm/vite@7.1.12",
+      "installed_version": "7.1.12",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "example-apps/react-tanstack-router-file-based/package-lock.json",
+      "line": 6542
+    },
+    {
       "id": "GHSA-p9ff-h696-f583",
       "package": "vite",
       "purl": "pkg:npm/vite@7.1.12",
@@ -224263,6 +225496,19 @@
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "example-apps/react-tanstack-router-file-based/package-lock.json",
       "line": 6639
+    },
+    {
+      "id": "GHSA-rfgr-cjwv-66j6",
+      "package": "semver",
+      "purl": "pkg:npm/semver@7.7.3",
+      "installed_version": "7.7.3",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_CI",
+      "manifest_file": "example-apps/react-tanstack-router-file-based/package-lock.json",
+      "line": 6736
     },
     {
       "id": "GHSA-37g9-w4hg-h9qr",
@@ -224395,6 +225641,19 @@
       "line": 38
     },
     {
+      "id": "GHSA-p4f5-76q4-ffq7",
+      "package": "vite",
+      "purl": "pkg:npm/vite@7.1.7",
+      "installed_version": "7.1.7",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "example-apps/react-tanstack-router-file-based/package.json",
+      "line": 38
+    },
+    {
       "id": "GHSA-p9ff-h696-f583",
       "package": "vite",
       "purl": "pkg:npm/vite@7.1.7",
@@ -224539,6 +225798,19 @@
     },
     {
       "id": "GHSA-fx2h-pf6j-xcff",
+      "package": "vite",
+      "purl": "pkg:npm/vite@7.2.4",
+      "installed_version": "7.2.4",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "example-apps/react-vite/package.json",
+      "line": 27
+    },
+    {
+      "id": "GHSA-p4f5-76q4-ffq7",
       "package": "vite",
       "purl": "pkg:npm/vite@7.2.4",
       "installed_version": "7.2.4",
@@ -225345,6 +226617,19 @@
     },
     {
       "id": "GHSA-fx2h-pf6j-xcff",
+      "package": "vite",
+      "purl": "pkg:npm/vite@5.4.21",
+      "installed_version": "5.4.21",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "example-apps/remix/pnpm-lock.yaml",
+      "line": 2739
+    },
+    {
+      "id": "GHSA-p4f5-76q4-ffq7",
       "package": "vite",
       "purl": "pkg:npm/vite@5.4.21",
       "installed_version": "5.4.21",
@@ -226774,6 +228059,19 @@
       "line": 1651
     },
     {
+      "id": "GHSA-p4f5-76q4-ffq7",
+      "package": "vite",
+      "purl": "pkg:npm/vite@7.3.1",
+      "installed_version": "7.3.1",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "example-apps/sveltekit/package-lock.json",
+      "line": 1651
+    },
+    {
       "id": "GHSA-p9ff-h696-f583",
       "package": "vite",
       "purl": "pkg:npm/vite@7.3.1",
@@ -227203,6 +228501,19 @@
       "line": 21
     },
     {
+      "id": "GHSA-p4f5-76q4-ffq7",
+      "package": "vite",
+      "purl": "pkg:npm/vite@7.2.6",
+      "installed_version": "7.2.6",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "example-apps/sveltekit/package.json",
+      "line": 21
+    },
+    {
       "id": "GHSA-p9ff-h696-f583",
       "package": "vite",
       "purl": "pkg:npm/vite@7.2.6",
@@ -227500,6 +228811,19 @@
       "reachability": "UNREACHABLE_DORMANT",
       "manifest_file": "example-apps/tanstack-start/package-lock.json",
       "line": 3140
+    },
+    {
+      "id": "GHSA-rfgr-cjwv-66j6",
+      "package": "semver",
+      "purl": "pkg:npm/semver@7.7.3",
+      "installed_version": "7.7.3",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_CI",
+      "manifest_file": "example-apps/tanstack-start/package-lock.json",
+      "line": 3156
     },
     {
       "id": "GHSA-82fw-gwwq-j7x9",
@@ -227801,6 +229125,19 @@
       "line": 4320
     },
     {
+      "id": "GHSA-rfgr-cjwv-66j6",
+      "package": "semver",
+      "purl": "pkg:npm/semver@7.7.3",
+      "installed_version": "7.7.3",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_CI",
+      "manifest_file": "example-apps/tanstack-start/package-lock.json",
+      "line": 4535
+    },
+    {
       "id": "GHSA-23c5-xmqv-rm74",
       "package": "minimatch",
       "purl": "pkg:npm/minimatch@10.0.3",
@@ -227864,6 +229201,32 @@
       "reachability": "UNREACHABLE_DORMANT",
       "manifest_file": "example-apps/tanstack-start/package-lock.json",
       "line": 4632
+    },
+    {
+      "id": "GHSA-rfgr-cjwv-66j6",
+      "package": "semver",
+      "purl": "pkg:npm/semver@7.7.3",
+      "installed_version": "7.7.3",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_CI",
+      "manifest_file": "example-apps/tanstack-start/package-lock.json",
+      "line": 4648
+    },
+    {
+      "id": "GHSA-rfgr-cjwv-66j6",
+      "package": "semver",
+      "purl": "pkg:npm/semver@7.7.3",
+      "installed_version": "7.7.3",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_CI",
+      "manifest_file": "example-apps/tanstack-start/package-lock.json",
+      "line": 4701
     },
     {
       "id": "GHSA-px8p-9vwx-vf98",
@@ -228176,6 +229539,19 @@
       "reachability": "UNREACHABLE_DORMANT",
       "manifest_file": "example-apps/tanstack-start/package-lock.json",
       "line": 6431
+    },
+    {
+      "id": "GHSA-rfgr-cjwv-66j6",
+      "package": "semver",
+      "purl": "pkg:npm/semver@6.3.1",
+      "installed_version": "6.3.1",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_CI",
+      "manifest_file": "example-apps/tanstack-start/package-lock.json",
+      "line": 6534
     },
     {
       "id": "GHSA-7rv5-mrxv-xcr9",
@@ -228789,6 +230165,19 @@
       "line": 7120
     },
     {
+      "id": "GHSA-p4f5-76q4-ffq7",
+      "package": "vite",
+      "purl": "pkg:npm/vite@7.1.12",
+      "installed_version": "7.1.12",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "example-apps/tanstack-start/package-lock.json",
+      "line": 7120
+    },
+    {
       "id": "GHSA-p9ff-h696-f583",
       "package": "vite",
       "purl": "pkg:npm/vite@7.1.12",
@@ -228878,6 +230267,19 @@
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "example-apps/tanstack-start/package-lock.json",
       "line": 7255
+    },
+    {
+      "id": "GHSA-rfgr-cjwv-66j6",
+      "package": "semver",
+      "purl": "pkg:npm/semver@7.7.3",
+      "installed_version": "7.7.3",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_CI",
+      "manifest_file": "example-apps/tanstack-start/package-lock.json",
+      "line": 7352
     },
     {
       "id": "GHSA-37g9-w4hg-h9qr",
@@ -229023,6 +230425,19 @@
       "line": 42
     },
     {
+      "id": "GHSA-p4f5-76q4-ffq7",
+      "package": "vite",
+      "purl": "pkg:npm/vite@7.1.7",
+      "installed_version": "7.1.7",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "example-apps/tanstack-start/package.json",
+      "line": 42
+    },
+    {
       "id": "GHSA-p9ff-h696-f583",
       "package": "vite",
       "purl": "pkg:npm/vite@7.1.7",
@@ -229125,6 +230540,45 @@
       "reachability": "UNREACHABLE_DORMANT",
       "manifest_file": "example-apps/vue-3/package-lock.json",
       "line": 64
+    },
+    {
+      "id": "GHSA-rfgr-cjwv-66j6",
+      "package": "semver",
+      "purl": "pkg:npm/semver@6.3.1",
+      "installed_version": "6.3.1",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_CI",
+      "manifest_file": "example-apps/vue-3/package-lock.json",
+      "line": 95
+    },
+    {
+      "id": "GHSA-rfgr-cjwv-66j6",
+      "package": "semver",
+      "purl": "pkg:npm/semver@6.3.1",
+      "installed_version": "6.3.1",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_CI",
+      "manifest_file": "example-apps/vue-3/package-lock.json",
+      "line": 151
+    },
+    {
+      "id": "GHSA-rfgr-cjwv-66j6",
+      "package": "semver",
+      "purl": "pkg:npm/semver@6.3.1",
+      "installed_version": "6.3.1",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_CI",
+      "manifest_file": "example-apps/vue-3/package-lock.json",
+      "line": 183
     },
     {
       "id": "GHSA-3jxr-9vmj-r5cp",
@@ -230141,6 +231595,19 @@
       "line": 4519
     },
     {
+      "id": "GHSA-rfgr-cjwv-66j6",
+      "package": "semver",
+      "purl": "pkg:npm/semver@7.7.3",
+      "installed_version": "7.7.3",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_CI",
+      "manifest_file": "example-apps/vue-3/package-lock.json",
+      "line": 4607
+    },
+    {
       "id": "GHSA-395f-4hp3-45gv",
       "package": "shell-quote",
       "purl": "pkg:npm/shell-quote@1.8.3",
@@ -230311,6 +231778,19 @@
     },
     {
       "id": "GHSA-fx2h-pf6j-xcff",
+      "package": "vite",
+      "purl": "pkg:npm/vite@7.3.1",
+      "installed_version": "7.3.1",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "example-apps/vue-3/package-lock.json",
+      "line": 4974
+    },
+    {
+      "id": "GHSA-p4f5-76q4-ffq7",
       "package": "vite",
       "purl": "pkg:npm/vite@7.3.1",
       "installed_version": "7.3.1",
@@ -230506,6 +231986,19 @@
     },
     {
       "id": "GHSA-fx2h-pf6j-xcff",
+      "package": "vite",
+      "purl": "pkg:npm/vite@7.3.1",
+      "installed_version": "7.3.1",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "example-apps/vue-3/package.json",
+      "line": 38
+    },
+    {
+      "id": "GHSA-p4f5-76q4-ffq7",
       "package": "vite",
       "purl": "pkg:npm/vite@7.3.1",
       "installed_version": "7.3.1",
@@ -231298,6 +232791,19 @@
       "line": 816
     },
     {
+      "id": "GHSA-p4f5-76q4-ffq7",
+      "package": "vite",
+      "purl": "pkg:npm/vite@5.4.21",
+      "installed_version": "5.4.21",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "pnpm-lock.yaml",
+      "line": 816
+    },
+    {
       "id": "GHSA-r825-w8mm-5pxw",
       "package": "vite",
       "purl": "pkg:npm/vite@5.4.21",
@@ -231590,7 +233096,7 @@
       "rule_id": "ATRUSS-ARCH-005",
       "type": "COMPLEXITY_THRESHOLD",
       "severity": "MEDIUM",
-      "message": "Repository duplication_pct (68.48) exceeds policy threshold (15.0).",
+      "message": "Repository duplication_pct (68.71) exceeds policy threshold (15.0).",
       "source_component": "scripts/lib/skill-generator.js",
       "target_component": "duplication_pct",
       "source_layer": "REPOSITORY",

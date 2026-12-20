@@ -6,34 +6,34 @@ description: Arc42 and Pipeline report for apache/activemq
 # Repository Architecture Analysis: apache/activemq
 
 ## Metadata
-- **SHA**: `c3a65a199bc914606b2c88f370ac19cdd2f21484`
+- **SHA**: `1b26966887c8f2dfe393ad349434fc20f0ce99f5`
 - **Primary Ecosystem**: Java
 
 ## Quality Metrics
 - **ast_engine**: tree-sitter
 - **avg_cognitive_complexity**: 1.29
-- **avg_cyclomatic_complexity**: 1.69
-- **component_count**: 79
-- **dead_code_count**: 24
-- **dead_code_symbols**: 24 entry(ies)
-- **duplication_pct**: 92.9
+- **avg_cyclomatic_complexity**: 1.7
+- **component_count**: 80
+- **dead_code_count**: 27
+- **dead_code_symbols**: 27 entry(ies)
+- **duplication_pct**: 92.75
 - **file_complexities**: 25 entry(ies)
-- **files_analyzed**: 4647
+- **files_analyzed**: 4707
 - **fitness_passed**: False
 - **fitness_violation_count**: 3
 - **framework**: Java Maven/Gradle
 - **import_edges**: 100 entry(ies)
-- **loc**: 775921
+- **loc**: 797372
 - **max_cognitive_complexity**: 144
 - **max_cyclomatic_complexity**: 68
-- **sloc**: 480460
-- **test_file_count**: 2724
+- **sloc**: 496658
+- **test_file_count**: 2778
 
 # Architecture: apache/activemq
 
 ## Context
 - **Repository**: `apache/activemq`
-- **SHA**: `c3a65a199bc914606b2c88f370ac19cdd2f21484`
+- **SHA**: `1b26966887c8f2dfe393ad349434fc20f0ce99f5`
 - **Ecosystem**: Java
 - **Framework**: Java Maven/Gradle
 
@@ -49,7 +49,7 @@ graph TD;
   classDef atlasTarget fill:#005227,stroke:#8bd99b,stroke-width:1.5px,color:#a7f6b6
   classDef atlasAlert fill:#93000a,stroke:#ffb4ab,stroke-width:1.5px,color:#ffdad6
   classDef atlasMore fill:#252a31,stroke:#8d9199,stroke-dasharray:4 4,color:#c3c6cf
-    repo_root(["apache/activemq (79 components)"]):::atlasRoot
+    repo_root(["apache/activemq (80 components)"]):::atlasRoot
     subgraph sg_dir_0_assembly["assembly (21)"]
       direction TB
       dir_0_assembly["assembly (21)"]:::atlasCategory
@@ -76,13 +76,13 @@ graph TD;
     repo_root --> dir_3__root_
     dir_4_activemq_all["activemq-all (1)"]:::atlasCategory
     repo_root --> dir_4_activemq_all
-    dir_other_modules["+35 more modules (35)"]:::atlasMore
+    dir_other_modules["+36 more modules (36)"]:::atlasMore
     repo_root --> dir_other_modules
 ```
 
 ## Component Details
 
-Showing top 60 representative components out of 79 across 40 module group(s):
+Showing top 60 representative components out of 80 across 41 module group(s):
 
 - **Module `assembly`** (21 components — MODULE: 20, module: 1)
 - **Module `helm`** (14 components — module: 14)
@@ -133,6 +133,7 @@ Showing top 60 representative components out of 79 across 40 module group(s):
 - **activemq-parent** (`pom.xml`): MODULE
 - **activemq-perf-maven-plugin** (`activemq-tooling/activemq-perf-maven-plugin/pom.xml`): MODULE
 - **activemq-pool** (`activemq-pool/pom.xml`): MODULE
+- **activemq-prometheus** (`activemq-prometheus/pom.xml`): MODULE
 - **activemq-protobuf** (`activemq-protobuf/pom.xml`): MODULE
 - **activemq-protobuf-test** (`activemq-protobuf-test/pom.xml`): MODULE
 - **activemq-ra** (`activemq-ra/pom.xml`): MODULE
@@ -156,32 +157,31 @@ Showing top 60 representative components out of 79 across 40 module group(s):
 - **jms-example-composite-destinations** (`assembly/src/release/examples/openwire/advanced-scenarios/jms-example-composite-destinations/pom.xml`): MODULE
 - **jms-example-durable-sub** (`assembly/src/release/examples/openwire/advanced-scenarios/jms-example-durable-sub/pom.xml`): MODULE
 - **jms-example-exclusive-consumer** (`assembly/src/release/examples/openwire/advanced-scenarios/jms-example-exclusive-consumer/pom.xml`): MODULE
-- **jms-example-message-browser** (`assembly/src/release/examples/openwire/advanced-scenarios/jms-example-message-browser/pom.xml`): MODULE
 
 ## 6-Dimension Repository Scorecard
 
-- **Overall Grade**: `F` (43.96/100)
-- **Technical Debt Score**: 56.04
-- **Estimated Remediation Effort**: 2148.09h
+- **Overall Grade**: `F` (43.99/100)
+- **Technical Debt Score**: 56.01
+- **Estimated Remediation Effort**: 2149.80h
 
 | Dimension | Grade | Score | Weight | Details |
 | :--- | :---: | :---: | :---: | :--- |
-| Code Quality | `F` | 30.00 | 0.20 | avg_cc=1.69, max_cc=68, duplication=92.90%, dead_code=24 |
-| Dependency Health | `D` | 69.09 | 0.15 | dependencies=635, outdated=0, vulnerable=202, has_lockfile=False |
+| Code Quality | `F` | 30.00 | 0.20 | avg_cc=1.70, max_cc=68, duplication=92.75%, dead_code=27 |
+| Dependency Health | `D` | 69.24 | 0.15 | dependencies=644, outdated=0, vulnerable=203, has_lockfile=False |
 | Maintainability | `F` | 37.00 | 0.15 | avg_cognitive=1.29, max_cognitive=144, fitness_violations=3, oversized_files=25 |
 | Pipeline Health | `C` | 77.00 | 0.15 | workflows=6, operational_antipatterns=2, parallel_branches=False |
-| Security | `F` | 0.00 | 0.20 | vulnerabilities=2061, secrets=0, pipeline_security_findings=4 |
+| Security | `F` | 0.00 | 0.20 | vulnerabilities=2062, secrets=0, pipeline_security_findings=4 |
 | Test Coverage | `C` | 70.00 | 0.15 | coverage=unavailable, ci_test_job=True, test_files_detected=True |
 
 ## Architecture Fitness & Workspace Boundaries
 
-- **[MEDIUM] `ATRUSS-ARCH-005` (COMPLEXITY_THRESHOLD)**: Repository duplication_pct (92.9) exceeds policy threshold (15.0).
+- **[MEDIUM] `ATRUSS-ARCH-005` (COMPLEXITY_THRESHOLD)**: Repository duplication_pct (92.75) exceeds policy threshold (15.0).
 - **[MEDIUM] `ATRUSS-ARCH-005` (COMPLEXITY_THRESHOLD)**: Repository max_cognitive_complexity (144.0) exceeds policy threshold (25.0).
 - **[MEDIUM] `ATRUSS-ARCH-005` (COMPLEXITY_THRESHOLD)**: Repository max_cyclomatic_complexity (68.0) exceeds policy threshold (20.0).
 
 ## Supply Chain Dependencies, Vulnerabilities & Secrets
 
-- **Dependencies Parsed**: 635 | **Vulnerabilities**: 2061 | **Secrets**: 0
+- **Dependencies Parsed**: 644 | **Vulnerabilities**: 2062 | **Secrets**: 0
 
 ### Known Vulnerabilities (OSV)
 - **[MEDIUM] `GHSA-22wj-vf5f-wrvj`** `com.h2database:h2` `` (fixed: `none`, REACHABLE_FROM_RUNTIME)
@@ -233,6 +233,7 @@ Showing top 60 representative components out of 79 across 40 module group(s):
 - `${project.groupId}:activemq-amqp` `*` (Maven, `assembly/pom.xml`)
 - `${project.groupId}:activemq-broker` `*` (Maven, `activemq-console/pom.xml`)
 - `${project.groupId}:activemq-broker` `*` (Maven, `activemq-http/pom.xml`)
+- `${project.groupId}:activemq-broker` `*` (Maven, `activemq-jaas-oauth2/pom.xml`)
 - `${project.groupId}:activemq-broker` `*` (Maven, `activemq-jms-pool/pom.xml`)
 - `${project.groupId}:activemq-broker` `*` (Maven, `activemq-kahadb-store/pom.xml`)
 - `${project.groupId}:activemq-broker` `*` (Maven, `activemq-mqtt/pom.xml`)
@@ -241,6 +242,7 @@ Showing top 60 representative components out of 79 across 40 module group(s):
 - `${project.groupId}:activemq-broker` `*` (Maven, `activemq-osgi/pom.xml`)
 - `${project.groupId}:activemq-broker` `*` (Maven, `activemq-pool/pom.xml`)
 - `${project.groupId}:activemq-broker` `*` (Maven, `activemq-pool/pom.xml`)
+- `${project.groupId}:activemq-broker` `*` (Maven, `activemq-prometheus/pom.xml`)
 - `${project.groupId}:activemq-broker` `*` (Maven, `activemq-shiro/pom.xml`)
 - `${project.groupId}:activemq-broker` `*` (Maven, `activemq-shiro/pom.xml`)
 - `${project.groupId}:activemq-broker` `*` (Maven, `activemq-spring/pom.xml`)
@@ -254,9 +256,7 @@ Showing top 60 representative components out of 79 across 40 module group(s):
 - `${project.groupId}:activemq-client` `*` (Maven, `activemq-jaas-oauth2/pom.xml`)
 - `${project.groupId}:activemq-client` `*` (Maven, `activemq-pool/pom.xml`)
 - `${project.groupId}:activemq-client` `*` (Maven, `assembly/pom.xml`)
-- `${project.groupId}:activemq-console` `*` (Maven, `activemq-all/pom.xml`)
-- `${project.groupId}:activemq-console` `*` (Maven, `activemq-osgi/pom.xml`)
-- ... (+605 more dependencies)
+- ... (+614 more dependencies)
 
 ## Section 7: Code-to-Cloud Deployment Traceability
 

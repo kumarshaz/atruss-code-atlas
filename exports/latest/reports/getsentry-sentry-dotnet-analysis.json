@@ -1,19 +1,19 @@
 {
   "repository": "getsentry/sentry-dotnet",
-  "sha": "5b695d8d4fc007cc993d977af024cf77b0c3caa2",
+  "sha": "16523e0dee5c2c5b30415ed868a7d6d494c26d87",
   "ecosystem": ".NET",
   "metrics": {
-    "files_analyzed": 1425,
-    "loc": 167315,
-    "sloc": 122244,
+    "files_analyzed": 1430,
+    "loc": 168345,
+    "sloc": 122991,
     "component_count": 157,
-    "avg_cyclomatic_complexity": 1.63,
+    "avg_cyclomatic_complexity": 1.62,
     "max_cyclomatic_complexity": 54,
     "ast_engine": "tree-sitter",
     "avg_cognitive_complexity": 0.66,
-    "max_cognitive_complexity": 41,
-    "duplication_pct": 88.79,
-    "dead_code_count": 519,
+    "max_cognitive_complexity": 37,
+    "duplication_pct": 88.75,
+    "dead_code_count": 523,
     "dead_code_symbols": [
       {
         "name": "Constants",
@@ -24,6 +24,11 @@
         "name": "FakeHttpClientFactory",
         "file": "benchmarks/Sentry.Benchmarks/FakeHttpClientFactory.cs",
         "line": 5
+      },
+      {
+        "name": "CocoaSdk",
+        "file": "integration-test/maui-device/Platforms/iOS/CocoaSdk.cs",
+        "line": 6
       },
       {
         "name": "Program",
@@ -48,67 +53,67 @@
       {
         "name": "OnCounterClicked",
         "file": "samples/Sentry.Samples.Maui/MainPage.xaml.cs",
-        "line": 31
+        "line": 30
       },
       {
         "name": "OnUnhandledExceptionClicked",
         "file": "samples/Sentry.Samples.Maui/MainPage.xaml.cs",
-        "line": 49
+        "line": 48
       },
       {
         "name": "OnBackgroundThreadUnhandledExceptionClicked",
         "file": "samples/Sentry.Samples.Maui/MainPage.xaml.cs",
-        "line": 56
+        "line": 55
       },
       {
         "name": "OnCapturedExceptionClicked",
         "file": "samples/Sentry.Samples.Maui/MainPage.xaml.cs",
-        "line": 63
+        "line": 62
       },
       {
         "name": "OnJavaCrashClicked",
         "file": "samples/Sentry.Samples.Maui/MainPage.xaml.cs",
-        "line": 74
+        "line": 73
       },
       {
         "name": "OnNativeCrashClicked",
         "file": "samples/Sentry.Samples.Maui/MainPage.xaml.cs",
-        "line": 83
+        "line": 82
       },
       {
         "name": "FlakyMessageHandler",
         "file": "samples/Sentry.Samples.Maui/MainPage.xaml.cs",
-        "line": 92
+        "line": 91
       },
       {
         "name": "OnFeedbackClicked",
         "file": "samples/Sentry.Samples.Maui/MainPage.xaml.cs",
-        "line": 100
+        "line": 99
       },
       {
         "name": "CtMvvmBtn_OnClicked",
         "file": "samples/Sentry.Samples.Maui/MainPage.xaml.cs",
-        "line": 105
+        "line": 104
       },
       {
         "name": "TapGestureRecognizer_OnTapped",
         "file": "samples/Sentry.Samples.Maui/MainPage.xaml.cs",
-        "line": 110
+        "line": 109
       },
       {
         "name": "OnSubmitClicked",
         "file": "samples/Sentry.Samples.Maui/SubmitFeedback.xaml.cs",
-        "line": 24
+        "line": 19
       },
       {
         "name": "OnCancelClicked",
         "file": "samples/Sentry.Samples.Maui/SubmitFeedback.xaml.cs",
-        "line": 57
+        "line": 52
       },
       {
         "name": "OnAttachScreenshotClicked",
         "file": "samples/Sentry.Samples.Maui/SubmitFeedback.xaml.cs",
-        "line": 62
+        "line": 57
       },
       {
         "name": "BadApple",
@@ -213,12 +218,12 @@
       {
         "name": "ELFReader",
         "file": "src/Sentry.Android.AssemblyReader/ELFSharp/ELF/ELFReader.cs",
-        "line": 9
+        "line": 5
       },
       {
         "name": "IELF",
         "file": "src/Sentry.Android.AssemblyReader/ELFSharp/ELF/IELF.cs",
-        "line": 8
+        "line": 6
       },
       {
         "name": "DynamicEntry",
@@ -228,7 +233,7 @@
       {
         "name": "DynamicSection",
         "file": "src/Sentry.Android.AssemblyReader/ELFSharp/ELF/Sections/DynamicSection.cs",
-        "line": 10
+        "line": 7
       },
       {
         "name": "IDynamicEntry",
@@ -238,7 +243,7 @@
       {
         "name": "IDynamicSection",
         "file": "src/Sentry.Android.AssemblyReader/ELFSharp/ELF/Sections/IDynamicSection.cs",
-        "line": 5
+        "line": 3
       },
       {
         "name": "INoteSection",
@@ -258,11 +263,6 @@
       {
         "name": "IStringTable",
         "file": "src/Sentry.Android.AssemblyReader/ELFSharp/ELF/Sections/IStringTable.cs",
-        "line": 5
-      },
-      {
-        "name": "ISymbolEntry",
-        "file": "src/Sentry.Android.AssemblyReader/ELFSharp/ELF/Sections/ISymbolEntry.cs",
         "line": 3
       }
     ],
@@ -271,13 +271,13 @@
         "file": "src/Sentry/Internal/Extensions/JsonExtensions.cs",
         "loc": 946,
         "cyclomatic": 102,
-        "cognitive": 123
+        "cognitive": 125
       },
       {
         "file": "src/Sentry/Internal/Hub.cs",
         "loc": 969,
-        "cyclomatic": 121,
-        "cognitive": 114
+        "cyclomatic": 120,
+        "cognitive": 113
       },
       {
         "file": "src/Sentry/Http/HttpTransportBase.cs",
@@ -301,7 +301,7 @@
         "file": "src/Sentry/Internal/DataCollection/SqlSanitizer.cs",
         "loc": 297,
         "cyclomatic": 73,
-        "cognitive": 80
+        "cognitive": 79
       },
       {
         "file": "src/Sentry.NLog/SentryTarget.cs",
@@ -311,13 +311,13 @@
       },
       {
         "file": "test/Sentry.Tests/HubTests.cs",
-        "loc": 3176,
+        "loc": 3178,
         "cyclomatic": 56,
         "cognitive": 77
       },
       {
         "file": "src/Sentry/Internal/Http/CachingTransport.cs",
-        "loc": 610,
+        "loc": 612,
         "cyclomatic": 49,
         "cognitive": 76
       },
@@ -329,9 +329,9 @@
       },
       {
         "file": "src/Sentry.Hangfire/SentryServerFilter.cs",
-        "loc": 389,
-        "cyclomatic": 67,
-        "cognitive": 63
+        "loc": 388,
+        "cyclomatic": 66,
+        "cognitive": 62
       },
       {
         "file": "src/Sentry/Scope.cs",
@@ -354,8 +354,8 @@
       {
         "file": "src/Sentry.Quartz/Core/TriggerSchedule.cs",
         "loc": 275,
-        "cyclomatic": 52,
-        "cognitive": 52
+        "cyclomatic": 51,
+        "cognitive": 51
       },
       {
         "file": "src/Sentry.Android.AssemblyReader/ELFSharp/ELF/ELF.cs",
@@ -365,21 +365,9 @@
       },
       {
         "file": "src/Sentry/Platforms/Native/CFunctions.cs",
-        "loc": 534,
-        "cyclomatic": 35,
-        "cognitive": 45
-      },
-      {
-        "file": "src/Sentry/Internal/MainSentryEventProcessor.cs",
-        "loc": 224,
-        "cyclomatic": 32,
-        "cognitive": 45
-      },
-      {
-        "file": "scripts/patch-cocoa-bindings.cs",
-        "loc": 643,
-        "cyclomatic": 43,
-        "cognitive": 43
+        "loc": 522,
+        "cyclomatic": 34,
+        "cognitive": 44
       },
       {
         "file": "src/Sentry.Android.AssemblyReader/V2/AndroidAssemblyDirectoryReader.cs",
@@ -395,9 +383,21 @@
       },
       {
         "file": "test/Sentry.Profiling.Tests/SamplingTransactionProfilerTests.cs",
-        "loc": 701,
+        "loc": 699,
         "cyclomatic": 30,
         "cognitive": 43
+      },
+      {
+        "file": "scripts/patch-cocoa-bindings.cs",
+        "loc": 643,
+        "cyclomatic": 43,
+        "cognitive": 42
+      },
+      {
+        "file": "src/Sentry/Platforms/Android/SentrySdk.cs",
+        "loc": 342,
+        "cyclomatic": 28,
+        "cognitive": 42
       },
       {
         "file": "src/Sentry/Platforms/Cocoa/Extensions/CocoaExtensions.cs",
@@ -407,14 +407,14 @@
       },
       {
         "file": "src/Sentry/Platforms/Cocoa/SentrySdk.cs",
-        "loc": 355,
+        "loc": 356,
         "cyclomatic": 34,
         "cognitive": 41
       },
       {
-        "file": "src/Sentry/PlatformAbstractions/FrameworkInfo.NetFx.cs",
-        "loc": 192,
-        "cyclomatic": 28,
+        "file": "src/Sentry/Internal/MainSentryEventProcessor.cs",
+        "loc": 213,
+        "cyclomatic": 30,
         "cognitive": 41
       }
     ],
@@ -816,6 +816,11 @@
       },
       {
         "source_file": "benchmarks/Sentry.Benchmarks/CaptureExceptionDuplicateDetectionBenchmarks.cs",
+        "target_symbol": "DisableDuplicateEventDetection",
+        "confidence": 0.8
+      },
+      {
+        "source_file": "benchmarks/Sentry.Benchmarks/CaptureExceptionDuplicateDetectionBenchmarks.cs",
         "target_symbol": "Dispose",
         "confidence": 0.8
       },
@@ -913,14 +918,9 @@
         "source_file": "benchmarks/Sentry.Benchmarks/ConcurrentQueueBenchmarks.cs",
         "target_symbol": "TryDequeue",
         "confidence": 0.8
-      },
-      {
-        "source_file": "benchmarks/Sentry.Benchmarks/ConcurrentQueueBenchmarks.cs",
-        "target_symbol": "TryPeek",
-        "confidence": 0.8
       }
     ],
-    "test_file_count": 857,
+    "test_file_count": 860,
     "framework": "ASP.NET Core",
     "fitness_passed": false,
     "fitness_violation_count": 5
@@ -1209,8 +1209,7 @@
               "name": "Checkout",
               "uses": "actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
               "with": {
-                "submodules": "recursive",
-                "fetch-depth": 2
+                "submodules": "recursive"
               }
             },
             {
@@ -1353,13 +1352,21 @@
             },
             {
               "name": "Test",
-              "run": "dotnet test ${{ matrix.slnf }} -c Release --no-build --nologo -l GitHubActions -l \"trx;LogFilePrefix=testresults_${{ runner.os }}\" --collect \"XPlat Code Coverage\" -- DataCollectionRunSettings.DataCollectors.DataCollector.Configuration.ExcludeByAttribute=GeneratedCodeAttribute"
+              "run": "dotnet test ${{ matrix.slnf }} -c Release --no-build --nologo -l GitHubActions -l \"trx;LogFilePrefix=testresults_${{ runner.os }}\" --collect \"XPlat Code Coverage\" -- DataCollectionRunSettings.DataCollectors.DataCollector.Configuration.ExcludeByAttribute=GeneratedCodeAttribute DataCollectionRunSettings.DataCollectors.DataCollector.Configuration.DeterministicReport=true"
+            },
+            {
+              "name": "Merge code coverage",
+              "continue-on-error": true,
+              "run": "dotnet run scripts/merge-coverage.cs -- coverage/coverage.cobertura.xml test coverage.cobertura.xml /_/src/"
             },
             {
               "name": "Upload code coverage",
-              "uses": "codecov/codecov-action@303a32d7a59b442fa8d48b6a1cc6825c09c847a5",
+              "continue-on-error": true,
+              "uses": "actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9",
               "with": {
-                "token": "${{ secrets.CODECOV_TOKEN }}"
+                "name": "coverage-${{ matrix.rid }}",
+                "path": "coverage/coverage.cobertura.xml",
+                "if-no-files-found": "error"
               }
             },
             {
@@ -1458,9 +1465,49 @@
             }
           ]
         },
+        "coverage": {
+          "needs": "build-sentry",
+          "name": "Code coverage",
+          "runs-on": "ubuntu-24.04",
+          "continue-on-error": true,
+          "permissions": {
+            "contents": "read",
+            "actions": "read",
+            "pull-requests": "write",
+            "statuses": "write"
+          },
+          "steps": [
+            {
+              "name": "Checkout",
+              "uses": "actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+              "with": {
+                "sparse-checkout": "/.github/coverage.yml",
+                "sparse-checkout-cone-mode": false
+              }
+            },
+            {
+              "name": "Download code coverage",
+              "uses": "actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333",
+              "with": {
+                "pattern": "coverage-*",
+                "path": "coverage"
+              }
+            },
+            {
+              "name": "Report code coverage",
+              "uses": "getsentry/coverage-action@d46dec1f0e6900bbcfac9eef730a6e4dd8f48013",
+              "with": {
+                "token": "${{ secrets.GITHUB_TOKEN }}",
+                "directory": "coverage",
+                "enable-tests": false,
+                "fail-ci-if-error": true
+              }
+            }
+          ]
+        },
         "integration-test": {
           "needs": "build-sentry-native",
-          "name": "Integration test (${{ matrix.rid }})",
+          "name": "Integration test (${{ matrix.rid }}${{ matrix.cliv4 && ', Sentry CLI 4' || '' }})",
           "runs-on": "${{ matrix.os }}",
           "strategy": {
             "fail-fast": false,
@@ -1489,6 +1536,34 @@
                   "rid": "win-arm64",
                   "slnf": "Sentry-CI-IntegrationTest.slnf",
                   "tests": "integration-test"
+                },
+                {
+                  "os": "xcode-27",
+                  "rid": "macos",
+                  "slnf": "Sentry-CI-IntegrationTest-macOS.slnf",
+                  "tests": "integration-test/cli*.Tests.ps1",
+                  "cliv4": true
+                },
+                {
+                  "os": "ubuntu-24.04",
+                  "rid": "linux-x64",
+                  "slnf": "Sentry-CI-IntegrationTest.slnf",
+                  "tests": "integration-test/cli*.Tests.ps1",
+                  "cliv4": true
+                },
+                {
+                  "os": "windows-2025-vs2026",
+                  "rid": "win-x64",
+                  "slnf": "Sentry-CI-IntegrationTest.slnf",
+                  "tests": "integration-test/cli*.Tests.ps1",
+                  "cliv4": true
+                },
+                {
+                  "os": "windows-11-vs2026-arm",
+                  "rid": "win-arm64",
+                  "slnf": "Sentry-CI-IntegrationTest.slnf",
+                  "tests": "integration-test/cli*.Tests.ps1",
+                  "cliv4": true
                 }
               ]
             }
@@ -1544,7 +1619,8 @@
               "name": "Integration test",
               "uses": "getsentry/github-workflows/sentry-cli/integration-test@81aaeda66dce00e85113047badc5581f5a8f5540",
               "env": {
-                "ContainerBaseImage": "${{ env.CONTAINER_BASE_IMAGE_GLIBC }}"
+                "ContainerBaseImage": "${{ env.CONTAINER_BASE_IMAGE_GLIBC }}",
+                "SentryUseCLIv4": "${{ matrix.cliv4 }}"
               },
               "with": {
                 "path": "${{ matrix.tests }}"
@@ -1626,8 +1702,7 @@
               "name": "Checkout",
               "uses": "actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
               "with": {
-                "submodules": "recursive",
-                "fetch-depth": 2
+                "submodules": "recursive"
               }
             },
             {
@@ -1802,15 +1877,25 @@
           "id": "build-sentry",
           "name": ".NET (${{ matrix.rid }})",
           "runner": "${{ matrix.os }}",
-          "steps_count": 34,
+          "steps_count": 35,
           "needs": [
             "build-sentry-native"
           ],
           "environment": null
         },
         {
+          "id": "coverage",
+          "name": "Code coverage",
+          "runner": "ubuntu-24.04",
+          "steps_count": 3,
+          "needs": [
+            "build-sentry"
+          ],
+          "environment": null
+        },
+        {
           "id": "integration-test",
-          "name": "Integration test (${{ matrix.rid }})",
+          "name": "Integration test (${{ matrix.rid }}${{ matrix.cliv4 && ', Sentry CLI 4' || '' }})",
           "runner": "${{ matrix.os }}",
           "steps_count": 9,
           "needs": [
@@ -1858,15 +1943,22 @@
         }
       ],
       "dag_metrics": {
-        "node_count": 7,
-        "edge_count": 5,
+        "node_count": 8,
+        "edge_count": 6,
         "is_valid_dag": true,
-        "max_depth": 1
+        "max_depth": 2
       },
       "findings": [
-        "[HIGH] EXCESSIVE_PERMISSIONS: Workflow omits explicit 'permissions:' block, inheriting default GITHUB_TOKEN permissions.",
+        "[HIGH] EXCESSIVE_PERMISSIONS: Job 'build-sentry-native' omits least-privilege 'permissions:' or sets write-all.",
+        "[HIGH] EXCESSIVE_PERMISSIONS: Job 'build-sentry' omits least-privilege 'permissions:' or sets write-all.",
+        "[HIGH] EXCESSIVE_PERMISSIONS: Job 'integration-test' omits least-privilege 'permissions:' or sets write-all.",
+        "[HIGH] EXCESSIVE_PERMISSIONS: Job 'ms-build' omits least-privilege 'permissions:' or sets write-all.",
+        "[HIGH] EXCESSIVE_PERMISSIONS: Job 'trim-analysis' omits least-privilege 'permissions:' or sets write-all.",
+        "[HIGH] EXCESSIVE_PERMISSIONS: Job 'build-samples' omits least-privilege 'permissions:' or sets write-all.",
+        "[HIGH] EXCESSIVE_PERMISSIONS: Job 'test-solution-filters' omits least-privilege 'permissions:' or sets write-all.",
         "[LOW] NO_TIMEOUT: Job 'build-sentry-native' omits 'timeout-minutes', risking 360-minute hung runners.",
         "[LOW] NO_TIMEOUT: Job 'build-sentry' omits 'timeout-minutes', risking 360-minute hung runners.",
+        "[LOW] NO_TIMEOUT: Job 'coverage' omits 'timeout-minutes', risking 360-minute hung runners.",
         "[LOW] NO_TIMEOUT: Job 'integration-test' omits 'timeout-minutes', risking 360-minute hung runners.",
         "[LOW] NO_TIMEOUT: Job 'ms-build' omits 'timeout-minutes', risking 360-minute hung runners.",
         "[LOW] NO_TIMEOUT: Job 'trim-analysis' omits 'timeout-minutes', risking 360-minute hung runners.",
@@ -1881,11 +1973,77 @@
           "rule_id": "ATRUSS-PIPE-011",
           "type": "EXCESSIVE_PERMISSIONS",
           "severity": "HIGH",
-          "message": "Workflow omits explicit 'permissions:' block, inheriting default GITHUB_TOKEN permissions.",
+          "message": "Job 'build-sentry-native' omits least-privilege 'permissions:' or sets write-all.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/build.yml",
-          "start_line": 3,
-          "end_line": 11,
+          "start_line": 31,
+          "end_line": 90,
+          "remediation": "Declare explicit least-privilege 'permissions:' (for example, contents: read) at the workflow or job level."
+        },
+        {
+          "rule_id": "ATRUSS-PIPE-011",
+          "type": "EXCESSIVE_PERMISSIONS",
+          "severity": "HIGH",
+          "message": "Job 'build-sentry' omits least-privilege 'permissions:' or sets write-all.",
+          "entity_type": "PIPELINE",
+          "file_source": ".github/workflows/build.yml",
+          "start_line": 92,
+          "end_line": 389,
+          "remediation": "Declare explicit least-privilege 'permissions:' (for example, contents: read) at the workflow or job level."
+        },
+        {
+          "rule_id": "ATRUSS-PIPE-011",
+          "type": "EXCESSIVE_PERMISSIONS",
+          "severity": "HIGH",
+          "message": "Job 'integration-test' omits least-privilege 'permissions:' or sets write-all.",
+          "entity_type": "PIPELINE",
+          "file_source": ".github/workflows/build.yml",
+          "start_line": 430,
+          "end_line": 520,
+          "remediation": "Declare explicit least-privilege 'permissions:' (for example, contents: read) at the workflow or job level."
+        },
+        {
+          "rule_id": "ATRUSS-PIPE-011",
+          "type": "EXCESSIVE_PERMISSIONS",
+          "severity": "HIGH",
+          "message": "Job 'ms-build' omits least-privilege 'permissions:' or sets write-all.",
+          "entity_type": "PIPELINE",
+          "file_source": ".github/workflows/build.yml",
+          "start_line": 522,
+          "end_line": 574,
+          "remediation": "Declare explicit least-privilege 'permissions:' (for example, contents: read) at the workflow or job level."
+        },
+        {
+          "rule_id": "ATRUSS-PIPE-011",
+          "type": "EXCESSIVE_PERMISSIONS",
+          "severity": "HIGH",
+          "message": "Job 'trim-analysis' omits least-privilege 'permissions:' or sets write-all.",
+          "entity_type": "PIPELINE",
+          "file_source": ".github/workflows/build.yml",
+          "start_line": 576,
+          "end_line": 631,
+          "remediation": "Declare explicit least-privilege 'permissions:' (for example, contents: read) at the workflow or job level."
+        },
+        {
+          "rule_id": "ATRUSS-PIPE-011",
+          "type": "EXCESSIVE_PERMISSIONS",
+          "severity": "HIGH",
+          "message": "Job 'build-samples' omits least-privilege 'permissions:' or sets write-all.",
+          "entity_type": "PIPELINE",
+          "file_source": ".github/workflows/build.yml",
+          "start_line": 634,
+          "end_line": 694,
+          "remediation": "Declare explicit least-privilege 'permissions:' (for example, contents: read) at the workflow or job level."
+        },
+        {
+          "rule_id": "ATRUSS-PIPE-011",
+          "type": "EXCESSIVE_PERMISSIONS",
+          "severity": "HIGH",
+          "message": "Job 'test-solution-filters' omits least-privilege 'permissions:' or sets write-all.",
+          "entity_type": "PIPELINE",
+          "file_source": ".github/workflows/build.yml",
+          "start_line": 696,
+          "end_line": 711,
           "remediation": "Declare explicit least-privilege 'permissions:' (for example, contents: read) at the workflow or job level."
         },
         {
@@ -1907,7 +2065,18 @@
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/build.yml",
           "start_line": 92,
-          "end_line": 382,
+          "end_line": 389,
+          "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
+        },
+        {
+          "rule_id": "ATRUSS-PIPE-012",
+          "type": "NO_TIMEOUT",
+          "severity": "LOW",
+          "message": "Job 'coverage' omits 'timeout-minutes', risking 360-minute hung runners.",
+          "entity_type": "PIPELINE",
+          "file_source": ".github/workflows/build.yml",
+          "start_line": 391,
+          "end_line": 421,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         },
         {
@@ -1917,8 +2086,8 @@
           "message": "Job 'integration-test' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/build.yml",
-          "start_line": 390,
-          "end_line": 459,
+          "start_line": 430,
+          "end_line": 520,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         },
         {
@@ -1928,8 +2097,8 @@
           "message": "Job 'ms-build' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/build.yml",
-          "start_line": 461,
-          "end_line": 513,
+          "start_line": 522,
+          "end_line": 574,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         },
         {
@@ -1939,8 +2108,8 @@
           "message": "Job 'trim-analysis' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/build.yml",
-          "start_line": 515,
-          "end_line": 571,
+          "start_line": 576,
+          "end_line": 631,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         },
         {
@@ -1950,8 +2119,8 @@
           "message": "Job 'build-samples' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/build.yml",
-          "start_line": 574,
-          "end_line": 634,
+          "start_line": 634,
+          "end_line": 694,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         },
         {
@@ -1961,8 +2130,8 @@
           "message": "Job 'test-solution-filters' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/build.yml",
-          "start_line": 636,
-          "end_line": 651,
+          "start_line": 696,
+          "end_line": 711,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         },
         {
@@ -1983,8 +2152,8 @@
           "message": "Job 'ms-build' runs actions/checkout without 'persist-credentials: false' and uploads build artifacts.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/build.yml",
-          "start_line": 468,
-          "end_line": 468,
+          "start_line": 529,
+          "end_line": 529,
           "remediation": "Set 'with: persist-credentials: false' on actions/checkout steps in jobs that upload artifacts."
         },
         {
@@ -1994,8 +2163,8 @@
           "message": "Job 'build-samples' runs actions/checkout without 'persist-credentials: false' and uploads build artifacts.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/build.yml",
-          "start_line": 597,
-          "end_line": 597,
+          "start_line": 657,
+          "end_line": 657,
           "remediation": "Set 'with: persist-credentials: false' on actions/checkout steps in jobs that upload artifacts."
         }
       ],
@@ -2003,47 +2172,54 @@
       "blast_radius": {
         "betweenness_centrality": {
           "build-samples": 0.0,
-          "build-sentry": 0.0,
+          "build-sentry": 0.02381,
           "build-sentry-native": 0.0,
+          "coverage": 0.0,
           "integration-test": 0.0,
           "ms-build": 0.0,
           "test-solution-filters": 0.0,
           "trim-analysis": 0.0
         },
         "pagerank": {
-          "build-samples": 0.149045,
-          "build-sentry": 0.149045,
-          "build-sentry-native": 0.127389,
-          "integration-test": 0.149045,
-          "ms-build": 0.149045,
-          "test-solution-filters": 0.127389,
-          "trim-analysis": 0.149045
+          "build-samples": 0.118848,
+          "build-sentry": 0.118848,
+          "build-sentry-native": 0.101579,
+          "coverage": 0.2026,
+          "integration-test": 0.118848,
+          "ms-build": 0.118848,
+          "test-solution-filters": 0.101579,
+          "trim-analysis": 0.118848
         },
         "downstream_impact": {
           "build-samples": [],
-          "build-sentry": [],
+          "build-sentry": [
+            "coverage"
+          ],
           "build-sentry-native": [
             "build-samples",
             "build-sentry",
+            "coverage",
             "integration-test",
             "ms-build",
             "trim-analysis"
           ],
+          "coverage": [],
           "integration-test": [],
           "ms-build": [],
           "test-solution-filters": [],
           "trim-analysis": []
         },
         "critical_nodes": [
-          "build-samples",
+          "coverage",
           "build-sentry",
+          "build-samples",
           "integration-test",
           "ms-build",
           "trim-analysis",
           "build-sentry-native",
           "test-solution-filters"
         ],
-        "max_blast_radius": 5
+        "max_blast_radius": 6
       }
     },
     {
@@ -2139,7 +2315,7 @@
       "jobs": {
         "changelog-preview": {
           "if": false,
-          "uses": "getsentry/craft/.github/workflows/changelog-preview.yml@e5409592f80c355d192d13124cf2f4359d8fe27f",
+          "uses": "getsentry/craft/.github/workflows/changelog-preview.yml@354e856e32aa8e93553639cd4cc532cdaa03a6cb",
           "secrets": "inherit"
         }
       },
@@ -2228,7 +2404,7 @@
             },
             {
               "name": "Initialize CodeQL",
-              "uses": "github/codeql-action/init@915412ff23e8b7659517e607487dbeae018f2934",
+              "uses": "github/codeql-action/init@536ab0cf61cdc964bbc218ac93b5274e7c297b2c",
               "with": {
                 "languages": "csharp"
               }
@@ -2243,7 +2419,7 @@
             },
             {
               "name": "Perform CodeQL Analysis",
-              "uses": "github/codeql-action/analyze@915412ff23e8b7659517e607487dbeae018f2934",
+              "uses": "github/codeql-action/analyze@536ab0cf61cdc964bbc218ac93b5274e7c297b2c",
               "with": {
                 "category": "/language:csharp"
               }
@@ -2494,7 +2670,7 @@
             },
             {
               "name": "Setup Gradle",
-              "uses": "gradle/actions/setup-gradle@8da46b539cd8fe6ab27ca75128919a18d757604c",
+              "uses": "gradle/actions/setup-gradle@e8fca55a592a1b6a1217db26eec54c8faaf5aceb",
               "with": {
                 "cache-provider": "basic"
               }
@@ -3065,6 +3241,17 @@
               "run": "dotnet format Sentry.slnx --no-restore --report ./dotnet-format-report --exclude ./modules ./**/*OptionsSetup.cs ./test/Sentry.Tests/AttributeReaderTests.cs ./test/Sentry.MauiTrimTest/Platforms"
             },
             {
+              "name": "Install shfmt",
+              "env": {
+                "SHFMT_VERSION": "v3.15.0"
+              },
+              "run": "case \"$(uname -m)\" in\n  arm64) arch=arm64; sha=f47c095e05b61181986ae2043ff5025b6b7232ac194a75f519ab3f8e364653a9 ;;\n  x86_64) arch=amd64; sha=443074cbeda9421d3733e33f2600f918f92a0e3386dfd012379a7c933f06e89d ;;\nesac\nbin=\"$RUNNER_TEMP/shfmt-bin\"\nmkdir -p \"$bin\"\ncurl -fsSL -o \"$bin/shfmt\" \"https://github.com/mvdan/sh/releases/download/$SHFMT_VERSION/shfmt_${SHFMT_VERSION}_darwin_$arch\"\necho \"$sha  $bin/shfmt\" | shasum -a 256 -c -\nchmod +x \"$bin/shfmt\"\necho \"$bin\" >> \"$GITHUB_PATH\"\n"
+            },
+            {
+              "name": "Format Scripts",
+              "run": "pwsh ./scripts/format-scripts.ps1"
+            },
+            {
               "name": "Upload Format Report",
               "if": "${{ always() }}",
               "uses": "actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9",
@@ -3080,7 +3267,7 @@
             },
             {
               "name": "Commit Formatted Code",
-              "run": "if [[ \"${{ github.event.pull_request.head.repo.full_name }}\" != \"${{ github.repository }}\" ]]; then\n  if [[ $(git status) != *\"nothing to commit\"* ]]; then\n    echo \"::error::Formatting issues found. Please run the following command locally and push the result:\"\n    echo \"::error::  dotnet format Sentry.slnx --no-restore --exclude ./modules ./**/*OptionsSetup.cs ./test/Sentry.Tests/AttributeReaderTests.cs ./test/Sentry.MauiTrimTest/Platforms\"\n    exit 1\n  fi\n  echo \"All code formatted correctly.\"\nelse\n  ./scripts/commit-formatted-code.sh $GITHUB_HEAD_REF\nfi\n"
+              "run": "if [[ \"${{ github.event.pull_request.head.repo.full_name }}\" != \"${{ github.repository }}\" ]]; then\n  if [[ $(git status) != *\"nothing to commit\"* ]]; then\n    echo \"::error::Formatting issues found. Please run the following command locally and push the result:\"\n    echo \"::error::  dotnet format Sentry.slnx --no-restore --exclude ./modules ./**/*OptionsSetup.cs ./test/Sentry.Tests/AttributeReaderTests.cs ./test/Sentry.MauiTrimTest/Platforms\"\n    echo \"::error::  pwsh ./scripts/format-scripts.ps1\"\n    exit 1\n  fi\n  echo \"All code formatted correctly.\"\nelse\n  ./scripts/commit-formatted-code.sh $GITHUB_HEAD_REF\nfi\n"
             }
           ]
         }
@@ -3090,7 +3277,7 @@
           "id": "format-code",
           "name": "Format Code",
           "runner": "xcode-27",
-          "steps_count": 7,
+          "steps_count": 9,
           "needs": [],
           "environment": null
         }
@@ -3103,7 +3290,8 @@
       },
       "findings": [
         "[MEDIUM] NO_CACHE: MEDIUM: Workflow installs dependencies without 'actions/cache' or setup action caching.",
-        "[CRITICAL] TEMPLATE_INJECTION: Job 'format-code' step 7 interpolates untrusted event context or writes untrusted data to $GITHUB_ENV/$GITHUB_PATH.",
+        "[CRITICAL] TEMPLATE_INJECTION: Job 'format-code' step 5 interpolates untrusted event context or writes untrusted data to $GITHUB_ENV/$GITHUB_PATH.",
+        "[CRITICAL] TEMPLATE_INJECTION: Job 'format-code' step 9 interpolates untrusted event context or writes untrusted data to $GITHUB_ENV/$GITHUB_PATH.",
         "[HIGH] EXCESSIVE_PERMISSIONS: Workflow omits explicit 'permissions:' block, inheriting default GITHUB_TOKEN permissions.",
         "[LOW] NO_TIMEOUT: Job 'format-code' omits 'timeout-minutes', risking 360-minute hung runners.",
         "[MEDIUM] ARTIFACT_CREDENTIAL_PERSISTENCE: Job 'format-code' runs actions/checkout without 'persist-credentials: false' and uploads build artifacts."
@@ -3116,19 +3304,30 @@
           "message": "MEDIUM: Workflow installs dependencies without 'actions/cache' or setup action caching.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/format-code.yml",
-          "start_line": 39,
-          "end_line": 39,
+          "start_line": 44,
+          "end_line": 44,
           "remediation": "Enable built-in caching on setup-* actions (e.g., cache: 'pip' or 'npm') or add an explicit actions/cache step."
         },
         {
           "rule_id": "ATRUSS-PIPE-009",
           "type": "TEMPLATE_INJECTION",
           "severity": "CRITICAL",
-          "message": "Job 'format-code' step 7 interpolates untrusted event context or writes untrusted data to $GITHUB_ENV/$GITHUB_PATH.",
+          "message": "Job 'format-code' step 5 interpolates untrusted event context or writes untrusted data to $GITHUB_ENV/$GITHUB_PATH.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/format-code.yml",
-          "start_line": 75,
-          "end_line": 85,
+          "start_line": 62,
+          "end_line": 73,
+          "remediation": "Pass untrusted GitHub context values through intermediate step 'env:' variables, quote shell expansions, and avoid writing untrusted data to $GITHUB_ENV or $GITHUB_PATH."
+        },
+        {
+          "rule_id": "ATRUSS-PIPE-009",
+          "type": "TEMPLATE_INJECTION",
+          "severity": "CRITICAL",
+          "message": "Job 'format-code' step 9 interpolates untrusted event context or writes untrusted data to $GITHUB_ENV/$GITHUB_PATH.",
+          "entity_type": "PIPELINE",
+          "file_source": ".github/workflows/format-code.yml",
+          "start_line": 98,
+          "end_line": 109,
           "remediation": "Pass untrusted GitHub context values through intermediate step 'env:' variables, quote shell expansions, and avoid writing untrusted data to $GITHUB_ENV or $GITHUB_PATH."
         },
         {
@@ -3139,7 +3338,7 @@
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/format-code.yml",
           "start_line": 2,
-          "end_line": 8,
+          "end_line": 13,
           "remediation": "Declare explicit least-privilege 'permissions:' (for example, contents: read) at the workflow or job level."
         },
         {
@@ -3149,8 +3348,8 @@
           "message": "Job 'format-code' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/format-code.yml",
-          "start_line": 15,
-          "end_line": 85,
+          "start_line": 20,
+          "end_line": 109,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         },
         {
@@ -3160,8 +3359,8 @@
           "message": "Job 'format-code' runs actions/checkout without 'persist-credentials: false' and uploads build artifacts.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/format-code.yml",
-          "start_line": 28,
-          "end_line": 28,
+          "start_line": 33,
+          "end_line": 33,
           "remediation": "Set 'with: persist-credentials: false' on actions/checkout steps in jobs that upload artifacts."
         }
       ],
@@ -3604,7 +3803,7 @@
           },
           "steps": [
             {
-              "uses": "getsentry/github-workflows/pr-classifiers@c7f6634b36e7fa96355f5871a43d31ed94fc2ac7",
+              "uses": "getsentry/github-workflows/pr-classifiers@aae3bd4586568210ede565eaee2a9b3618ea3efd",
               "with": {
                 "app-client-id": "${{ vars.CLASSIFIERS_APP_CLIENT_ID }}",
                 "app-private-key": "${{ secrets.CLASSIFIERS_APP_KEY }}",
@@ -3798,6 +3997,11 @@
                 {
                   "name": "CLI",
                   "path": "scripts/update-cli.ps1"
+                },
+                {
+                  "name": "CLI v4",
+                  "path": "scripts/update-cli-v4.ps1",
+                  "pattern": "^cli@(?<version>[0-9.]+)$"
                 }
               ]
             }
@@ -3808,6 +4012,7 @@
               "with": {
                 "name": "${{ matrix.name }}",
                 "path": "${{ matrix.path }}",
+                "pattern": "${{ matrix.pattern }}",
                 "ssh-key": "${{ secrets.CI_DEPLOY_KEY }}",
                 "changelog-entry": false
               }
@@ -3843,7 +4048,7 @@
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/update-deps.yml",
           "start_line": 16,
-          "end_line": 37,
+          "end_line": 41,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         }
       ],
@@ -5362,8 +5567,10 @@
       "file": "test/Sentry.Profiling.Tests/Sentry.Profiling.Tests.csproj",
       "ecosystem": ".net",
       "dependencies": [
+        "FastSerialization",
         "Sentry.Profiling",
-        "Sentry.Testing"
+        "Sentry.Testing",
+        "TraceEvent"
       ]
     },
     {
@@ -5860,28 +6067,28 @@
     "overall_score": 30.87,
     "overall_grade": "F",
     "technical_debt_score": 69.13,
-    "remediation_hours": 257.79,
+    "remediation_hours": 270.28,
     "dimensions": {
       "code_quality": {
         "name": "Code Quality",
         "score": 30.0,
         "grade": "F",
         "weight": 0.2,
-        "details": "avg_cc=1.63, max_cc=54, duplication=88.79%, dead_code=519"
+        "details": "avg_cc=1.62, max_cc=54, duplication=88.75%, dead_code=523"
       },
       "security": {
         "name": "Security",
         "score": 0.0,
         "grade": "F",
         "weight": 0.2,
-        "details": "vulnerabilities=3, secrets=6, pipeline_security_findings=20"
+        "details": "vulnerabilities=3, secrets=6, pipeline_security_findings=27"
       },
       "maintainability": {
         "name": "Maintainability",
         "score": 13.0,
         "grade": "F",
         "weight": 0.15,
-        "details": "avg_cognitive=0.66, max_cognitive=41, fitness_violations=5, oversized_files=13"
+        "details": "avg_cognitive=0.66, max_cognitive=37, fitness_violations=5, oversized_files=13"
       },
       "test_coverage": {
         "name": "Test Coverage",
@@ -5892,17 +6099,17 @@
       },
       "dependency_health": {
         "name": "Dependency Health",
-        "score": 82.83,
+        "score": 82.78,
         "grade": "B",
         "weight": 0.15,
-        "details": "dependencies=253, outdated=0, vulnerable=11, has_lockfile=False"
+        "details": "dependencies=248, outdated=0, vulnerable=11, has_lockfile=False"
       },
       "pipeline_health": {
         "name": "Pipeline Health",
         "score": 0.0,
         "grade": "F",
         "weight": 0.15,
-        "details": "workflows=19, operational_antipatterns=34, parallel_branches=True"
+        "details": "workflows=19, operational_antipatterns=35, parallel_branches=True"
       }
     }
   },
@@ -7940,90 +8147,12 @@
       "vulnerability_ids": []
     },
     {
-      "name": "Microsoft.AspNetCore",
-      "version": "2.1.7",
-      "ecosystem": "NuGet",
-      "purl": "pkg:nuget/Microsoft.AspNetCore@2.1.7",
-      "manifest_file": "test/Sentry.AspNetCore.TestUtils/Sentry.AspNetCore.TestUtils.csproj",
-      "line": 33,
-      "is_direct": true,
-      "license": null,
-      "is_outdated": false,
-      "latest_version": null,
-      "vulnerability_ids": []
-    },
-    {
-      "name": "Microsoft.AspNetCore.Hosting",
-      "version": "2.1.1",
-      "ecosystem": "NuGet",
-      "purl": "pkg:nuget/Microsoft.AspNetCore.Hosting@2.1.1",
-      "manifest_file": "test/Sentry.AspNetCore.TestUtils/Sentry.AspNetCore.TestUtils.csproj",
-      "line": 34,
-      "is_direct": true,
-      "license": null,
-      "is_outdated": false,
-      "latest_version": null,
-      "vulnerability_ids": []
-    },
-    {
-      "name": "Microsoft.AspNetCore.Http",
-      "version": "2.1.22",
-      "ecosystem": "NuGet",
-      "purl": "pkg:nuget/Microsoft.AspNetCore.Http@2.1.22",
-      "manifest_file": "test/Sentry.AspNetCore.TestUtils/Sentry.AspNetCore.TestUtils.csproj",
-      "line": 36,
-      "is_direct": true,
-      "license": null,
-      "is_outdated": false,
-      "latest_version": null,
-      "vulnerability_ids": []
-    },
-    {
-      "name": "Microsoft.AspNetCore.TestHost",
-      "version": "2.1.1",
-      "ecosystem": "NuGet",
-      "purl": "pkg:nuget/Microsoft.AspNetCore.TestHost@2.1.1",
-      "manifest_file": "test/Sentry.AspNetCore.TestUtils/Sentry.AspNetCore.TestUtils.csproj",
-      "line": 37,
-      "is_direct": true,
-      "license": null,
-      "is_outdated": false,
-      "latest_version": null,
-      "vulnerability_ids": []
-    },
-    {
-      "name": "Microsoft.AspNetCore.Server.Kestrel.Core",
-      "version": "2.3.6",
-      "ecosystem": "NuGet",
-      "purl": "pkg:nuget/Microsoft.AspNetCore.Server.Kestrel.Core@2.3.6",
-      "manifest_file": "test/Sentry.AspNetCore.TestUtils/Sentry.AspNetCore.TestUtils.csproj",
-      "line": 40,
-      "is_direct": true,
-      "license": null,
-      "is_outdated": false,
-      "latest_version": null,
-      "vulnerability_ids": []
-    },
-    {
-      "name": "Microsoft.AspNetCore.Server.Kestrel.Transport.Sockets",
-      "version": "2.1.40",
-      "ecosystem": "NuGet",
-      "purl": "pkg:nuget/Microsoft.AspNetCore.Server.Kestrel.Transport.Sockets@2.1.40",
-      "manifest_file": "test/Sentry.AspNetCore.TestUtils/Sentry.AspNetCore.TestUtils.csproj",
-      "line": 42,
-      "is_direct": true,
-      "license": null,
-      "is_outdated": false,
-      "latest_version": null,
-      "vulnerability_ids": []
-    },
-    {
       "name": "Microsoft.AspNetCore.Mvc.Versioning",
       "version": "5.1.0",
       "ecosystem": "NuGet",
       "purl": "pkg:nuget/Microsoft.AspNetCore.Mvc.Versioning@5.1.0",
       "manifest_file": "test/Sentry.AspNetCore.TestUtils/Sentry.AspNetCore.TestUtils.csproj",
-      "line": 47,
+      "line": 14,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -8036,7 +8165,7 @@
       "ecosystem": "NuGet",
       "purl": "pkg:nuget/Microsoft.AspNetCore.TestHost@8.0.0",
       "manifest_file": "test/Sentry.AspNetCore.TestUtils/Sentry.AspNetCore.TestUtils.csproj",
-      "line": 48,
+      "line": 15,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -8049,7 +8178,7 @@
       "ecosystem": "NuGet",
       "purl": "pkg:nuget/Verify.AspNetCore@3.4.1",
       "manifest_file": "test/Sentry.AspNetCore.TestUtils/Sentry.AspNetCore.TestUtils.csproj",
-      "line": 49,
+      "line": 16,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -8062,7 +8191,7 @@
       "ecosystem": "NuGet",
       "purl": "pkg:nuget/Verify.Http@4.3.2",
       "manifest_file": "test/Sentry.AspNetCore.TestUtils/Sentry.AspNetCore.TestUtils.csproj",
-      "line": 50,
+      "line": 17,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -8075,7 +8204,7 @@
       "ecosystem": "NuGet",
       "purl": "pkg:nuget/Microsoft.AspNetCore.Mvc.Versioning@5.1.0",
       "manifest_file": "test/Sentry.AspNetCore.TestUtils/Sentry.AspNetCore.TestUtils.csproj",
-      "line": 54,
+      "line": 21,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -8088,7 +8217,7 @@
       "ecosystem": "NuGet",
       "purl": "pkg:nuget/Microsoft.AspNetCore.TestHost@9.0.0",
       "manifest_file": "test/Sentry.AspNetCore.TestUtils/Sentry.AspNetCore.TestUtils.csproj",
-      "line": 55,
+      "line": 22,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -8101,7 +8230,7 @@
       "ecosystem": "NuGet",
       "purl": "pkg:nuget/Verify.AspNetCore@4.2.0",
       "manifest_file": "test/Sentry.AspNetCore.TestUtils/Sentry.AspNetCore.TestUtils.csproj",
-      "line": 56,
+      "line": 23,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -8114,7 +8243,7 @@
       "ecosystem": "NuGet",
       "purl": "pkg:nuget/Verify.Http@7.0.0",
       "manifest_file": "test/Sentry.AspNetCore.TestUtils/Sentry.AspNetCore.TestUtils.csproj",
-      "line": 57,
+      "line": 24,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -8127,7 +8256,7 @@
       "ecosystem": "NuGet",
       "purl": "pkg:nuget/Microsoft.AspNetCore.Mvc.Versioning@5.1.0",
       "manifest_file": "test/Sentry.AspNetCore.TestUtils/Sentry.AspNetCore.TestUtils.csproj",
-      "line": 61,
+      "line": 28,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -8140,7 +8269,7 @@
       "ecosystem": "NuGet",
       "purl": "pkg:nuget/Microsoft.AspNetCore.TestHost@11.0.0",
       "manifest_file": "test/Sentry.AspNetCore.TestUtils/Sentry.AspNetCore.TestUtils.csproj",
-      "line": 62,
+      "line": 29,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -8153,7 +8282,7 @@
       "ecosystem": "NuGet",
       "purl": "pkg:nuget/Verify.AspNetCore@4.2.0",
       "manifest_file": "test/Sentry.AspNetCore.TestUtils/Sentry.AspNetCore.TestUtils.csproj",
-      "line": 63,
+      "line": 30,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -8166,7 +8295,7 @@
       "ecosystem": "NuGet",
       "purl": "pkg:nuget/Verify.Http@7.0.0",
       "manifest_file": "test/Sentry.AspNetCore.TestUtils/Sentry.AspNetCore.TestUtils.csproj",
-      "line": 64,
+      "line": 31,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -8179,7 +8308,7 @@
       "ecosystem": "NuGet",
       "purl": "pkg:nuget/Microsoft.AspNetCore.Mvc.Versioning@5.1.0",
       "manifest_file": "test/Sentry.AspNetCore.TestUtils/Sentry.AspNetCore.TestUtils.csproj",
-      "line": 68,
+      "line": 35,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -8192,7 +8321,7 @@
       "ecosystem": "NuGet",
       "purl": "pkg:nuget/Microsoft.AspNetCore.TestHost@10.0.0",
       "manifest_file": "test/Sentry.AspNetCore.TestUtils/Sentry.AspNetCore.TestUtils.csproj",
-      "line": 69,
+      "line": 36,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -8205,7 +8334,7 @@
       "ecosystem": "NuGet",
       "purl": "pkg:nuget/Verify.AspNetCore@4.2.0",
       "manifest_file": "test/Sentry.AspNetCore.TestUtils/Sentry.AspNetCore.TestUtils.csproj",
-      "line": 70,
+      "line": 37,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -8218,7 +8347,7 @@
       "ecosystem": "NuGet",
       "purl": "pkg:nuget/Verify.Http@7.0.0",
       "manifest_file": "test/Sentry.AspNetCore.TestUtils/Sentry.AspNetCore.TestUtils.csproj",
-      "line": 71,
+      "line": 38,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -8752,6 +8881,19 @@
       "purl": "pkg:nuget/Microsoft.Extensions.AI.Abstractions@9.10.1",
       "manifest_file": "test/Sentry.Extensions.AI.Tests/Sentry.Extensions.AI.Tests.csproj",
       "line": 13,
+      "is_direct": true,
+      "license": null,
+      "is_outdated": false,
+      "latest_version": null,
+      "vulnerability_ids": []
+    },
+    {
+      "name": "Microsoft.Extensions.AI",
+      "version": "9.10.1",
+      "ecosystem": "NuGet",
+      "purl": "pkg:nuget/Microsoft.Extensions.AI@9.10.1",
+      "manifest_file": "test/Sentry.Extensions.AI.Tests/Sentry.Extensions.AI.Tests.csproj",
+      "line": 14,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -9343,7 +9485,7 @@
       "rule_id": "ATRUSS-ARCH-005",
       "type": "COMPLEXITY_THRESHOLD",
       "severity": "MEDIUM",
-      "message": "Repository duplication_pct (88.79) exceeds policy threshold (15.0).",
+      "message": "Repository duplication_pct (88.75) exceeds policy threshold (15.0).",
       "source_component": "src/Sentry/Internal/Extensions/JsonExtensions.cs",
       "target_component": "duplication_pct",
       "source_layer": "REPOSITORY",
@@ -9356,7 +9498,7 @@
       "rule_id": "ATRUSS-ARCH-005",
       "type": "COMPLEXITY_THRESHOLD",
       "severity": "MEDIUM",
-      "message": "Repository max_cognitive_complexity (41.0) exceeds policy threshold (25.0).",
+      "message": "Repository max_cognitive_complexity (37.0) exceeds policy threshold (25.0).",
       "source_component": "src/Sentry/Internal/Extensions/JsonExtensions.cs",
       "target_component": "max_cognitive_complexity",
       "source_layer": "REPOSITORY",

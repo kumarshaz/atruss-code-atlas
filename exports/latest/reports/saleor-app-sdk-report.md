@@ -6,7 +6,7 @@ description: Arc42 and Pipeline report for saleor/app-sdk
 # Repository Architecture Analysis: saleor/app-sdk
 
 ## Metadata
-- **SHA**: `f9a1f83b669a93f7f7afeae9b8ccd3d46c0936eb`
+- **SHA**: `fb42368c58b3bf562a0b28f18f3defc82843adad`
 - **Primary Ecosystem**: JavaScript/TypeScript
 
 ## Quality Metrics
@@ -33,7 +33,7 @@ description: Arc42 and Pipeline report for saleor/app-sdk
 
 ## Context
 - **Repository**: `saleor/app-sdk`
-- **SHA**: `f9a1f83b669a93f7f7afeae9b8ccd3d46c0936eb`
+- **SHA**: `fb42368c58b3bf562a0b28f18f3defc82843adad`
 - **Ecosystem**: JavaScript/TypeScript
 - **Framework**: Next.js
 
@@ -78,17 +78,17 @@ graph TD;
 
 ## 6-Dimension Repository Scorecard
 
-- **Overall Grade**: `F` (56.52/100)
-- **Technical Debt Score**: 43.48
-- **Estimated Remediation Effort**: 144.05h
+- **Overall Grade**: `F` (56.49/100)
+- **Technical Debt Score**: 43.51
+- **Estimated Remediation Effort**: 149.06h
 
 | Dimension | Grade | Score | Weight | Details |
 | :--- | :---: | :---: | :---: | :--- |
 | Code Quality | `D` | 61.50 | 0.20 | avg_cc=1.97, max_cc=16, duplication=80.89%, dead_code=6 |
-| Dependency Health | `A` | 98.29 | 0.15 | dependencies=904, outdated=0, vulnerable=31, has_lockfile=True |
+| Dependency Health | `A` | 98.09 | 0.15 | dependencies=917, outdated=0, vulnerable=35, has_lockfile=True |
 | Maintainability | `D` | 62.50 | 0.15 | avg_cognitive=1.08, max_cognitive=29, fitness_violations=3, oversized_files=0 |
 | Pipeline Health | `D` | 64.00 | 0.15 | workflows=3, operational_antipatterns=7, parallel_branches=True |
-| Security | `F` | 0.00 | 0.20 | vulnerabilities=98, secrets=1, pipeline_security_findings=3 |
+| Security | `F` | 0.00 | 0.20 | vulnerabilities=103, secrets=1, pipeline_security_findings=3 |
 | Test Coverage | `C` | 70.00 | 0.15 | coverage=unavailable, ci_test_job=True, test_files_detected=True |
 
 ## Architecture Fitness & Workspace Boundaries
@@ -99,7 +99,7 @@ graph TD;
 
 ## Supply Chain Dependencies, Vulnerabilities & Secrets
 
-- **Dependencies Parsed**: 904 | **Vulnerabilities**: 98 | **Secrets**: 1
+- **Dependencies Parsed**: 917 | **Vulnerabilities**: 103 | **Secrets**: 1
 
 ### Known Vulnerabilities (OSV)
 - **[MEDIUM] `GHSA-23c5-xmqv-rm74`** `minimatch` `3.1.2` (fixed: `none`, UNREACHABLE_DORMANT)
@@ -177,7 +177,7 @@ graph TD;
 - `@typescript-eslint/eslint-plugin` `5.36.1` (npm, `package.json`)
 - `@typescript-eslint/eslint-plugin` `5.36.1` (npm, `pnpm-lock.yaml`)
 - `@typescript-eslint/parser` `5.36.1` (npm, `package.json`)
-- ... (+874 more dependencies)
+- ... (+887 more dependencies)
 
 ## Section 7: Code-to-Cloud Deployment Traceability
 
@@ -189,7 +189,7 @@ flowchart LR
     classDef atlasJob fill:#171c22,stroke:#8d9199,stroke-width:1px,color:#dfe3eb
     classDef atlasTarget fill:#005227,stroke:#8bd99b,stroke-width:1.5px,color:#a7f6b6
     subgraph code_modules["Code Modules"]
-        mod_be518010_e886_4f50_a56c_bd804b27ab8d["be518010-e886-4f50-a56c-bd804b27ab8d"]:::atlasCategory
+        mod_4ba4aded_b458_458c_88f7_d4e5f196eab9["4ba4aded-b458-458c-88f7-d4e5f196eab9"]:::atlasCategory
     end
     subgraph ci_jobs["CI/CD Jobs"]
         job_assign_pr_yml_assign_creator["assign-pr.yml#assign_creator"]:::atlasJob
@@ -198,18 +198,18 @@ flowchart LR
         job_main_yml_test["main.yml#test"]:::atlasJob
         job_prepare_release_yml_release["prepare-release.yml#release"]:::atlasJob
     end
-    mod_be518010_e886_4f50_a56c_bd804b27ab8d -->|BUILT_BY| job_assign_pr_yml_assign_creator
-    mod_be518010_e886_4f50_a56c_bd804b27ab8d -->|BUILT_BY| job_main_yml_build
-    mod_be518010_e886_4f50_a56c_bd804b27ab8d -->|BUILT_BY| job_main_yml_lint
-    mod_be518010_e886_4f50_a56c_bd804b27ab8d -->|BUILT_BY| job_main_yml_test
-    mod_be518010_e886_4f50_a56c_bd804b27ab8d -->|DEPLOYED_BY| job_prepare_release_yml_release
+    mod_4ba4aded_b458_458c_88f7_d4e5f196eab9 -->|BUILT_BY| job_assign_pr_yml_assign_creator
+    mod_4ba4aded_b458_458c_88f7_d4e5f196eab9 -->|BUILT_BY| job_main_yml_build
+    mod_4ba4aded_b458_458c_88f7_d4e5f196eab9 -->|BUILT_BY| job_main_yml_lint
+    mod_4ba4aded_b458_458c_88f7_d4e5f196eab9 -->|BUILT_BY| job_main_yml_test
+    mod_4ba4aded_b458_458c_88f7_d4e5f196eab9 -->|DEPLOYED_BY| job_prepare_release_yml_release
 ```
 
-- `be518010-e886-4f50-a56c-bd804b27ab8d` (code_module) --[BUILT_BY]--> `assign-pr.yml#assign_creator` (ci_job)
-- `be518010-e886-4f50-a56c-bd804b27ab8d` (code_module) --[BUILT_BY]--> `main.yml#build` (ci_job)
-- `be518010-e886-4f50-a56c-bd804b27ab8d` (code_module) --[BUILT_BY]--> `main.yml#lint` (ci_job)
-- `be518010-e886-4f50-a56c-bd804b27ab8d` (code_module) --[BUILT_BY]--> `main.yml#test` (ci_job)
-- `be518010-e886-4f50-a56c-bd804b27ab8d` (code_module) --[DEPLOYED_BY]--> `prepare-release.yml#release` (ci_job)
+- `4ba4aded-b458-458c-88f7-d4e5f196eab9` (code_module) --[BUILT_BY]--> `assign-pr.yml#assign_creator` (ci_job)
+- `4ba4aded-b458-458c-88f7-d4e5f196eab9` (code_module) --[BUILT_BY]--> `main.yml#build` (ci_job)
+- `4ba4aded-b458-458c-88f7-d4e5f196eab9` (code_module) --[BUILT_BY]--> `main.yml#lint` (ci_job)
+- `4ba4aded-b458-458c-88f7-d4e5f196eab9` (code_module) --[BUILT_BY]--> `main.yml#test` (ci_job)
+- `4ba4aded-b458-458c-88f7-d4e5f196eab9` (code_module) --[DEPLOYED_BY]--> `prepare-release.yml#release` (ci_job)
 
 
 ## CI/CD Pipeline Topology

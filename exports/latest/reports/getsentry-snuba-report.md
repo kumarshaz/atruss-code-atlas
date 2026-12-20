@@ -6,7 +6,7 @@ description: Arc42 and Pipeline report for getsentry/snuba
 # Repository Architecture Analysis: getsentry/snuba
 
 ## Metadata
-- **SHA**: `279d840eb0877611469aff43b50081630401f19c`
+- **SHA**: `6dd110957667caa713592155b436b940ee75eb0f`
 - **Primary Ecosystem**: Python
 
 ## Quality Metrics
@@ -16,24 +16,24 @@ description: Arc42 and Pipeline report for getsentry/snuba
 - **component_count**: 179
 - **dead_code_count**: 141
 - **dead_code_symbols**: 50 entry(ies)
-- **duplication_pct**: 80.79
+- **duplication_pct**: 80.82
 - **file_complexities**: 25 entry(ies)
-- **files_analyzed**: 1379
+- **files_analyzed**: 1383
 - **fitness_passed**: False
 - **fitness_violation_count**: 3
 - **framework**: Flask
 - **import_edges**: 100 entry(ies)
-- **loc**: 244718
+- **loc**: 246167
 - **max_cognitive_complexity**: 212
 - **max_cyclomatic_complexity**: 84
-- **sloc**: 208896
-- **test_file_count**: 465
+- **sloc**: 210036
+- **test_file_count**: 466
 
 # Architecture: getsentry/snuba
 
 ## Context
 - **Repository**: `getsentry/snuba`
-- **SHA**: `279d840eb0877611469aff43b50081630401f19c`
+- **SHA**: `6dd110957667caa713592155b436b940ee75eb0f`
 - **Ecosystem**: Python
 - **Framework**: Flask
 
@@ -154,8 +154,8 @@ Showing top 60 representative components out of 179 across 3 module group(s):
 
 | Dimension | Grade | Score | Weight | Details |
 | :--- | :---: | :---: | :---: | :--- |
-| Code Quality | `F` | 30.00 | 0.20 | avg_cc=2.83, max_cc=84, duplication=80.79%, dead_code=141 |
-| Dependency Health | `A` | 97.36 | 0.15 | dependencies=853, outdated=0, vulnerable=45, has_lockfile=True |
+| Code Quality | `F` | 30.00 | 0.20 | avg_cc=2.83, max_cc=84, duplication=80.82%, dead_code=141 |
+| Dependency Health | `A` | 97.34 | 0.15 | dependencies=847, outdated=0, vulnerable=45, has_lockfile=True |
 | Maintainability | `F` | 37.00 | 0.15 | avg_cognitive=3.53, max_cognitive=212, fitness_violations=3, oversized_files=20 |
 | Pipeline Health | `F` | 0.00 | 0.15 | workflows=15, operational_antipatterns=24, parallel_branches=True |
 | Security | `F` | 0.00 | 0.20 | vulnerabilities=116, secrets=1, pipeline_security_findings=31 |
@@ -163,7 +163,7 @@ Showing top 60 representative components out of 179 across 3 module group(s):
 
 ## Architecture Fitness & Workspace Boundaries
 
-- **[MEDIUM] `ATRUSS-ARCH-005` (COMPLEXITY_THRESHOLD)**: Repository duplication_pct (80.79) exceeds policy threshold (15.0).
+- **[MEDIUM] `ATRUSS-ARCH-005` (COMPLEXITY_THRESHOLD)**: Repository duplication_pct (80.82) exceeds policy threshold (15.0).
 - **[MEDIUM] `ATRUSS-ARCH-005` (COMPLEXITY_THRESHOLD)**: Repository max_cognitive_complexity (212.0) exceeds policy threshold (25.0).
 - **[MEDIUM] `ATRUSS-ARCH-005` (COMPLEXITY_THRESHOLD)**: Repository max_cyclomatic_complexity (84.0) exceeds policy threshold (20.0).
 
@@ -172,7 +172,7 @@ Showing top 60 representative components out of 179 across 3 module group(s):
 
 ## Supply Chain Dependencies, Vulnerabilities & Secrets
 
-- **Dependencies Parsed**: 853 | **Vulnerabilities**: 116 | **Secrets**: 1
+- **Dependencies Parsed**: 847 | **Vulnerabilities**: 116 | **Secrets**: 1
 
 ### Known Vulnerabilities (OSV)
 - **[MEDIUM] `GHSA-22wc-j8c9-7gxg`** `filelock` `4.2.4` (fixed: `none`, UNREACHABLE_DORMANT)
@@ -230,8 +230,8 @@ Showing top 60 representative components out of 179 across 3 module group(s):
 - `confluent-kafka` `2.7.0` (PyPI, `pyproject.toml`)
 - `datadog` `0.49.1` (PyPI, `pyproject.toml`)
 - `datadog` `0.52.1` (PyPI, `uv.lock`)
-- `devservices` `1.5.0` (PyPI, `pyproject.toml`)
-- `devservices` `1.5.5` (PyPI, `uv.lock`)
+- `devservices` `1.6.1` (PyPI, `pyproject.toml`)
+- `devservices` `1.6.1` (PyPI, `uv.lock`)
 - `fastjsonschema` `2.16.2` (PyPI, `pyproject.toml`)
 - `fastjsonschema` `2.16.2` (PyPI, `uv.lock`)
 - `flask` `3.1.0` (PyPI, `pyproject.toml`)
@@ -250,7 +250,7 @@ Showing top 60 representative components out of 179 across 3 module group(s):
 - `googleapis-common-protos` `1.63.2` (PyPI, `uv.lock`)
 - `granian` `2.8` (PyPI, `pyproject.toml`)
 - `granian` `2.8.6` (PyPI, `uv.lock`)
-- ... (+823 more dependencies)
+- ... (+817 more dependencies)
 
 ## Section 7: Code-to-Cloud Deployment Traceability
 
@@ -262,7 +262,7 @@ flowchart LR
     classDef atlasJob fill:#171c22,stroke:#8d9199,stroke-width:1px,color:#dfe3eb
     classDef atlasTarget fill:#005227,stroke:#8bd99b,stroke-width:1.5px,color:#a7f6b6
     subgraph code_modules["Code Modules"]
-        mod_02654cab_9c78_4076_9bf4_54a0e51960a9["02654cab-9c78-4076-9bf4-54a0e51960a9"]:::atlasCategory
+        mod_64a64b47_dfca_4bdd_b6c3_724f6445c3d2["64a64b47-dfca-4bdd-b6c3-724f6445c3d2"]:::atlasCategory
         mod_rust_snuba["rust_snuba"]:::atlasCategory
         mod_snuba_admin["snuba/admin"]:::atlasCategory
     end
@@ -278,10 +278,10 @@ flowchart LR
         job_ci_yml_snuba_image["ci.yml#snuba-image"]:::atlasJob
         job_ci_yml_tests["ci.yml#tests"]:::atlasJob
     end
-    mod_02654cab_9c78_4076_9bf4_54a0e51960a9 -->|BUILT_BY| job_ci_yml_image_smoke_test
-    mod_02654cab_9c78_4076_9bf4_54a0e51960a9 -->|BUILT_BY| job_ci_yml_snuba_image
-    mod_02654cab_9c78_4076_9bf4_54a0e51960a9 -->|PACKAGED_BY| art_Dockerfile
-    mod_02654cab_9c78_4076_9bf4_54a0e51960a9 -->|PACKAGED_BY| art_docker_compose_gcb_yml
+    mod_64a64b47_dfca_4bdd_b6c3_724f6445c3d2 -->|BUILT_BY| job_ci_yml_image_smoke_test
+    mod_64a64b47_dfca_4bdd_b6c3_724f6445c3d2 -->|BUILT_BY| job_ci_yml_snuba_image
+    mod_64a64b47_dfca_4bdd_b6c3_724f6445c3d2 -->|PACKAGED_BY| art_Dockerfile
+    mod_64a64b47_dfca_4bdd_b6c3_724f6445c3d2 -->|PACKAGED_BY| art_docker_compose_gcb_yml
     mod_rust_snuba -->|BUILT_BY| job_bump_version_yml_bump_version
     mod_rust_snuba -->|BUILT_BY| job_ci_yml_image_smoke_test
     mod_rust_snuba -->|BUILT_BY| job_ci_yml_tests
@@ -294,10 +294,10 @@ flowchart LR
     art_docker_compose_gcb_yml -->|BUILT_BY| job_ci_yml_tests
 ```
 
-- `02654cab-9c78-4076-9bf4-54a0e51960a9` (code_module) --[BUILT_BY]--> `ci.yml#image-smoke-test` (ci_job)
-- `02654cab-9c78-4076-9bf4-54a0e51960a9` (code_module) --[BUILT_BY]--> `ci.yml#snuba-image` (ci_job)
-- `02654cab-9c78-4076-9bf4-54a0e51960a9` (code_module) --[PACKAGED_BY]--> `Dockerfile` (container)
-- `02654cab-9c78-4076-9bf4-54a0e51960a9` (code_module) --[PACKAGED_BY]--> `docker-compose.gcb.yml` (container)
+- `64a64b47-dfca-4bdd-b6c3-724f6445c3d2` (code_module) --[BUILT_BY]--> `ci.yml#image-smoke-test` (ci_job)
+- `64a64b47-dfca-4bdd-b6c3-724f6445c3d2` (code_module) --[BUILT_BY]--> `ci.yml#snuba-image` (ci_job)
+- `64a64b47-dfca-4bdd-b6c3-724f6445c3d2` (code_module) --[PACKAGED_BY]--> `Dockerfile` (container)
+- `64a64b47-dfca-4bdd-b6c3-724f6445c3d2` (code_module) --[PACKAGED_BY]--> `docker-compose.gcb.yml` (container)
 - `rust_snuba` (code_module) --[BUILT_BY]--> `bump-version.yml#bump-version` (ci_job)
 - `rust_snuba` (code_module) --[BUILT_BY]--> `ci.yml#image-smoke-test` (ci_job)
 - `rust_snuba` (code_module) --[BUILT_BY]--> `ci.yml#tests` (ci_job)

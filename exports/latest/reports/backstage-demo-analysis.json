@@ -1,18 +1,18 @@
 {
   "repository": "backstage/demo",
-  "sha": "92e45ffa0f45a709d6f047b6c343a41884164e2c",
+  "sha": "9c59b8cc3be4e86baff7a4918a18fd3bc4ef19bd",
   "ecosystem": "JavaScript/TypeScript",
   "metrics": {
-    "files_analyzed": 46,
-    "loc": 1578,
-    "sloc": 1331,
-    "component_count": 15,
-    "avg_cyclomatic_complexity": 1.58,
+    "files_analyzed": 48,
+    "loc": 1590,
+    "sloc": 1341,
+    "component_count": 16,
+    "avg_cyclomatic_complexity": 1.56,
     "max_cyclomatic_complexity": 6,
     "ast_engine": "tree-sitter",
-    "avg_cognitive_complexity": 0.65,
+    "avg_cognitive_complexity": 0.62,
     "max_cognitive_complexity": 5,
-    "duplication_pct": 54.42,
+    "duplication_pct": 55.18,
     "dead_code_count": 0,
     "dead_code_symbols": [],
     "file_complexities": [
@@ -47,7 +47,7 @@
         "cognitive": 3
       },
       {
-        "file": "packages/app/src/components/settings/NotificationSettings.tsx",
+        "file": "plugins/notifications-tester/src/components/NotificationSettings.tsx",
         "loc": 61,
         "cyclomatic": 4,
         "cognitive": 3
@@ -78,7 +78,7 @@
       },
       {
         "file": "packages/app/src/components/Root/Sidebar.tsx",
-        "loc": 82,
+        "loc": 84,
         "cyclomatic": 1,
         "cognitive": 0
       },
@@ -143,13 +143,13 @@
         "cognitive": 0
       },
       {
-        "file": "packages/app/src/App.tsx",
-        "loc": 29,
+        "file": "packages/app/src/App.test.tsx",
+        "loc": 27,
         "cyclomatic": 1,
         "cognitive": 0
       },
       {
-        "file": "packages/app/src/App.test.tsx",
+        "file": "packages/app/src/App.tsx",
         "loc": 27,
         "cyclomatic": 1,
         "cognitive": 0
@@ -161,7 +161,7 @@
         "cognitive": 0
       },
       {
-        "file": "packages/app/src/overrides/userSettings.tsx",
+        "file": "plugins/notifications-tester/src/module.tsx",
         "loc": 24,
         "cyclomatic": 1,
         "cognitive": 0
@@ -170,7 +170,7 @@
     "import_edges": [
       {
         "source_file": "packages/app/.eslintrc.js",
-        "target_symbol": "eslint-factory",
+        "target_symbol": "factory",
         "confidence": 0.5
       },
       {
@@ -234,11 +234,6 @@
         "confidence": 0.5
       },
       {
-        "source_file": "packages/app/src/App.tsx",
-        "target_symbol": "userSettingsOverride",
-        "confidence": 1.0
-      },
-      {
         "source_file": "packages/app/src/components/Root/ApertureLogoFull.tsx",
         "target_symbol": "styles",
         "confidence": 0.5
@@ -271,6 +266,11 @@
       {
         "source_file": "packages/app/src/components/Root/Sidebar.tsx",
         "target_symbol": "NavContentBlueprint",
+        "confidence": 0.5
+      },
+      {
+        "source_file": "packages/app/src/components/Root/Sidebar.tsx",
+        "target_symbol": "NotificationsSidebarItem",
         "confidence": 0.5
       },
       {
@@ -396,46 +396,6 @@
       {
         "source_file": "packages/app/src/components/Root/index.ts",
         "target_symbol": "createFrontendModule",
-        "confidence": 0.5
-      },
-      {
-        "source_file": "packages/app/src/components/settings/NotificationSettings.tsx",
-        "target_symbol": "Box",
-        "confidence": 0.5
-      },
-      {
-        "source_file": "packages/app/src/components/settings/NotificationSettings.tsx",
-        "target_symbol": "Button",
-        "confidence": 0.5
-      },
-      {
-        "source_file": "packages/app/src/components/settings/NotificationSettings.tsx",
-        "target_symbol": "Grid",
-        "confidence": 0.5
-      },
-      {
-        "source_file": "packages/app/src/components/settings/NotificationSettings.tsx",
-        "target_symbol": "InfoCard",
-        "confidence": 0.5
-      },
-      {
-        "source_file": "packages/app/src/components/settings/NotificationSettings.tsx",
-        "target_symbol": "Text",
-        "confidence": 0.5
-      },
-      {
-        "source_file": "packages/app/src/components/settings/NotificationSettings.tsx",
-        "target_symbol": "UserNotificationSettingsCard",
-        "confidence": 0.5
-      },
-      {
-        "source_file": "packages/app/src/components/settings/NotificationSettings.tsx",
-        "target_symbol": "coreApis",
-        "confidence": 0.5
-      },
-      {
-        "source_file": "packages/app/src/components/settings/NotificationSettings.tsx",
-        "target_symbol": "useApi",
         "confidence": 0.5
       },
       {
@@ -574,26 +534,6 @@
         "confidence": 0.5
       },
       {
-        "source_file": "packages/app/src/overrides/userSettings.tsx",
-        "target_symbol": "FrontendFeature",
-        "confidence": 0.5
-      },
-      {
-        "source_file": "packages/app/src/overrides/userSettings.tsx",
-        "target_symbol": "NotificationSettings",
-        "confidence": 0.8
-      },
-      {
-        "source_file": "packages/app/src/overrides/userSettings.tsx",
-        "target_symbol": "SubPageBlueprint",
-        "confidence": 0.5
-      },
-      {
-        "source_file": "packages/app/src/overrides/userSettings.tsx",
-        "target_symbol": "userSettingsPlugin",
-        "confidence": 0.5
-      },
-      {
         "source_file": "packages/app/src/setupTests.ts",
         "target_symbol": "@testing-library/jest-dom",
         "confidence": 0.5
@@ -630,7 +570,7 @@
       },
       {
         "source_file": "packages/backend/.eslintrc.js",
-        "target_symbol": "eslint-factory",
+        "target_symbol": "factory",
         "confidence": 0.5
       },
       {
@@ -666,6 +606,66 @@
       {
         "source_file": "packages/backend/src/instrumentation.js",
         "target_symbol": "exporter-trace-otlp-http",
+        "confidence": 0.5
+      },
+      {
+        "source_file": "packages/backend/src/instrumentation.js",
+        "target_symbol": "node:worker_threads",
+        "confidence": 0.5
+      },
+      {
+        "source_file": "packages/backend/src/instrumentation.js",
+        "target_symbol": "sdk-node",
+        "confidence": 0.5
+      },
+      {
+        "source_file": "playwright.config.ts",
+        "target_symbol": "defineConfig",
+        "confidence": 0.5
+      },
+      {
+        "source_file": "playwright.config.ts",
+        "target_symbol": "generateProjects",
+        "confidence": 0.5
+      },
+      {
+        "source_file": "plugins/catalog-backend-module-example-processor/.eslintrc.js",
+        "target_symbol": "factory",
+        "confidence": 0.5
+      },
+      {
+        "source_file": "plugins/catalog-backend-module-example-processor/src/module.ts",
+        "target_symbol": "ExampleProcessor",
+        "confidence": 1.0
+      },
+      {
+        "source_file": "plugins/catalog-backend-module-example-processor/src/module.ts",
+        "target_symbol": "catalogProcessingExtensionPoint",
+        "confidence": 0.5
+      },
+      {
+        "source_file": "plugins/catalog-backend-module-example-processor/src/module.ts",
+        "target_symbol": "coreServices",
+        "confidence": 0.5
+      },
+      {
+        "source_file": "plugins/catalog-backend-module-example-processor/src/module.ts",
+        "target_symbol": "createBackendModule",
+        "confidence": 0.5
+      },
+      {
+        "source_file": "plugins/catalog-backend-module-example-processor/src/processor/ExampleProcessor.ts",
+        "target_symbol": "CatalogProcessor",
+        "confidence": 0.5
+      },
+      {
+        "source_file": "plugins/catalog-backend-module-example-processor/src/processor/ExampleProcessor.ts",
+        "target_symbol": "ComponentEntity",
+        "confidence": 0.5
+      },
+      {
+        "source_file": "plugins/catalog-backend-module-example-processor/src/processor/ExampleProcessor.ts",
+        "target_symbol": "Entity",
         "confidence": 0.5
       }
     ],
@@ -921,6 +921,10 @@
               "run": "yarn tsc:full"
             },
             {
+              "name": "frontend feature size check",
+              "run": "yarn backstage-cli repo analyze-eager-size --check 25k"
+            },
+            {
               "name": "build",
               "run": "yarn build:all"
             },
@@ -947,7 +951,7 @@
           "id": "build",
           "name": "build",
           "runner": "ubuntu-latest",
-          "steps_count": 14,
+          "steps_count": 15,
           "needs": [],
           "environment": null
         }
@@ -982,7 +986,7 @@
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/pull.yml",
           "start_line": 7,
-          "end_line": 71,
+          "end_line": 74,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         }
       ],
@@ -1064,7 +1068,7 @@
             },
             {
               "name": "Login to Google Cloud Services",
-              "uses": "google-github-actions/auth@7c6bc770dae815cd3e89ee6cdf493a5fab2cc093",
+              "uses": "google-github-actions/auth@9f7340860df7cdfaba9f643d21e26ff0024a5e77",
               "with": {
                 "credentials_json": "${{ secrets.TECHDOCS_GCS_CREDENTIALS_JSON }}"
               }
@@ -1347,7 +1351,7 @@
             },
             {
               "name": "Upload artifact",
-              "uses": "actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9",
+              "uses": "actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf",
               "with": {
                 "path": "."
               }
@@ -1456,6 +1460,13 @@
       "dependencies": []
     },
     {
+      "name": "@internal/plugin-notifications-tester",
+      "type": "MODULE",
+      "file": "plugins/notifications-tester/package.json",
+      "ecosystem": "react_ts_js",
+      "dependencies": []
+    },
+    {
       "name": "@internal/plugin-notifications-tester-backend",
       "type": "MODULE",
       "file": "plugins/notifications-tester-backend/package.json",
@@ -1498,7 +1509,7 @@
     {
       "name": "NotificationSettings",
       "type": "UI_COMPONENT",
-      "file": "packages/app/src/components/settings/NotificationSettings.tsx",
+      "file": "plugins/notifications-tester/src/components/NotificationSettings.tsx",
       "ecosystem": "react_ts_js",
       "dependencies": []
     },
@@ -1538,28 +1549,28 @@
     "overall_score": 57.26,
     "overall_grade": "F",
     "technical_debt_score": 42.74,
-    "remediation_hours": 96.57,
+    "remediation_hours": 97.72,
     "dimensions": {
       "code_quality": {
         "name": "Code Quality",
         "score": 75.0,
         "grade": "C",
         "weight": 0.2,
-        "details": "avg_cc=1.58, max_cc=6, duplication=54.42%, dead_code=0"
+        "details": "avg_cc=1.56, max_cc=6, duplication=55.18%, dead_code=0"
       },
       "security": {
         "name": "Security",
         "score": 0.0,
         "grade": "F",
         "weight": 0.2,
-        "details": "vulnerabilities=60, secrets=0, pipeline_security_findings=4"
+        "details": "vulnerabilities=61, secrets=0, pipeline_security_findings=4"
       },
       "maintainability": {
         "name": "Maintainability",
         "score": 94.0,
         "grade": "A",
         "weight": 0.15,
-        "details": "avg_cognitive=0.65, max_cognitive=5, fitness_violations=1, oversized_files=0"
+        "details": "avg_cognitive=0.62, max_cognitive=5, fitness_violations=1, oversized_files=0"
       },
       "test_coverage": {
         "name": "Test Coverage",
@@ -1573,7 +1584,7 @@
         "score": 78.75,
         "grade": "C",
         "weight": 0.15,
-        "details": "dependencies=120, outdated=0, vulnerable=15, has_lockfile=False"
+        "details": "dependencies=128, outdated=0, vulnerable=16, has_lockfile=False"
       },
       "pipeline_health": {
         "name": "Pipeline Health",
@@ -1612,12 +1623,38 @@
       "vulnerability_ids": []
     },
     {
+      "name": "@backstage/cli-module-ai",
+      "version": "",
+      "ecosystem": "npm",
+      "purl": "pkg:npm/%40backstage/cli-module-ai",
+      "manifest_file": "package.json",
+      "line": 56,
+      "is_direct": true,
+      "license": null,
+      "is_outdated": false,
+      "latest_version": null,
+      "vulnerability_ids": []
+    },
+    {
+      "name": "@backstage/cli-module-plugin-analyzer",
+      "version": "",
+      "ecosystem": "npm",
+      "purl": "pkg:npm/%40backstage/cli-module-plugin-analyzer",
+      "manifest_file": "package.json",
+      "line": 57,
+      "is_direct": true,
+      "license": null,
+      "is_outdated": false,
+      "latest_version": null,
+      "vulnerability_ids": []
+    },
+    {
       "name": "@backstage/e2e-test-utils",
       "version": "",
       "ecosystem": "npm",
       "purl": "pkg:npm/%40backstage/e2e-test-utils",
       "manifest_file": "package.json",
-      "line": 56,
+      "line": 58,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -1630,7 +1667,7 @@
       "ecosystem": "npm",
       "purl": "pkg:npm/%40jest/environment-jsdom-abstract@30.5.0",
       "manifest_file": "package.json",
-      "line": 57,
+      "line": 59,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -1643,7 +1680,7 @@
       "ecosystem": "npm",
       "purl": "pkg:npm/%40playwright/test@1.32.3",
       "manifest_file": "package.json",
-      "line": 58,
+      "line": 60,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -1656,7 +1693,7 @@
       "ecosystem": "npm",
       "purl": "pkg:npm/%40types/jest@30.0.0",
       "manifest_file": "package.json",
-      "line": 59,
+      "line": 61,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -1669,7 +1706,7 @@
       "ecosystem": "npm",
       "purl": "pkg:npm/%40types/lodash@4.14.202",
       "manifest_file": "package.json",
-      "line": 60,
+      "line": 62,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -1682,7 +1719,7 @@
       "ecosystem": "npm",
       "purl": "pkg:npm/%40types/node@26.0.0",
       "manifest_file": "package.json",
-      "line": 61,
+      "line": 63,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -1695,7 +1732,7 @@
       "ecosystem": "npm",
       "purl": "pkg:npm/eslint@8.6.0",
       "manifest_file": "package.json",
-      "line": 62,
+      "line": 64,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -1708,7 +1745,7 @@
       "ecosystem": "npm",
       "purl": "pkg:npm/fs-extra@11.4.1",
       "manifest_file": "package.json",
-      "line": 63,
+      "line": 65,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -1721,7 +1758,7 @@
       "ecosystem": "npm",
       "purl": "pkg:npm/husky@9.0.0",
       "manifest_file": "package.json",
-      "line": 64,
+      "line": 66,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -1734,7 +1771,7 @@
       "ecosystem": "npm",
       "purl": "pkg:npm/jest@30.5.0",
       "manifest_file": "package.json",
-      "line": 65,
+      "line": 67,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -1747,7 +1784,7 @@
       "ecosystem": "npm",
       "purl": "pkg:npm/jsdom@30.0.0",
       "manifest_file": "package.json",
-      "line": 66,
+      "line": 68,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -1760,7 +1797,7 @@
       "ecosystem": "npm",
       "purl": "pkg:npm/knip@6.0.0",
       "manifest_file": "package.json",
-      "line": 67,
+      "line": 69,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -1773,7 +1810,7 @@
       "ecosystem": "npm",
       "purl": "pkg:npm/lint-staged@17.0.0",
       "manifest_file": "package.json",
-      "line": 68,
+      "line": 70,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -1786,7 +1823,7 @@
       "ecosystem": "npm",
       "purl": "pkg:npm/node-fetch@2.6.7",
       "manifest_file": "package.json",
-      "line": 69,
+      "line": 71,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -1799,7 +1836,7 @@
       "ecosystem": "npm",
       "purl": "pkg:npm/prettier@3.0.0",
       "manifest_file": "package.json",
-      "line": 70,
+      "line": 72,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -1812,7 +1849,7 @@
       "ecosystem": "npm",
       "purl": "pkg:npm/typescript@5.9.0",
       "manifest_file": "package.json",
-      "line": 71,
+      "line": 73,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -2279,12 +2316,25 @@
       "vulnerability_ids": []
     },
     {
+      "name": "@internal/plugin-notifications-tester",
+      "version": "",
+      "ecosystem": "npm",
+      "purl": "pkg:npm/%40internal/plugin-notifications-tester",
+      "manifest_file": "packages/app/package.json",
+      "line": 45,
+      "is_direct": true,
+      "license": null,
+      "is_outdated": false,
+      "latest_version": null,
+      "vulnerability_ids": []
+    },
+    {
       "name": "@remixicon/react",
       "version": "4.6.0",
       "ecosystem": "npm",
       "purl": "pkg:npm/%40remixicon/react@4.6.0",
       "manifest_file": "packages/app/package.json",
-      "line": 45,
+      "line": 46,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -2297,7 +2347,7 @@
       "ecosystem": "npm",
       "purl": "pkg:npm/backstage-plugin-techdocs-addon-mermaid@0.31.0",
       "manifest_file": "packages/app/package.json",
-      "line": 46,
+      "line": 47,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -2310,7 +2360,7 @@
       "ecosystem": "npm",
       "purl": "pkg:npm/react@18.2.0",
       "manifest_file": "packages/app/package.json",
-      "line": 47,
+      "line": 48,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -2323,7 +2373,7 @@
       "ecosystem": "npm",
       "purl": "pkg:npm/react-dom@18.2.0",
       "manifest_file": "packages/app/package.json",
-      "line": 48,
+      "line": 49,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -2336,7 +2386,7 @@
       "ecosystem": "npm",
       "purl": "pkg:npm/react-router@7.18.5",
       "manifest_file": "packages/app/package.json",
-      "line": 49,
+      "line": 50,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -2349,7 +2399,7 @@
       "ecosystem": "npm",
       "purl": "pkg:npm/react-router-dom@6.3.0",
       "manifest_file": "packages/app/package.json",
-      "line": 50,
+      "line": 51,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -2362,7 +2412,7 @@
       "ecosystem": "npm",
       "purl": "pkg:npm/%40playwright/test@1.32.3",
       "manifest_file": "packages/app/package.json",
-      "line": 53,
+      "line": 54,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -2375,7 +2425,7 @@
       "ecosystem": "npm",
       "purl": "pkg:npm/%40testing-library/dom@10.1.0",
       "manifest_file": "packages/app/package.json",
-      "line": 54,
+      "line": 55,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -2388,7 +2438,7 @@
       "ecosystem": "npm",
       "purl": "pkg:npm/%40testing-library/jest-dom@8.0.0",
       "manifest_file": "packages/app/package.json",
-      "line": 55,
+      "line": 56,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -2401,7 +2451,7 @@
       "ecosystem": "npm",
       "purl": "pkg:npm/%40testing-library/react@16.0.0",
       "manifest_file": "packages/app/package.json",
-      "line": 56,
+      "line": 57,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -2414,7 +2464,7 @@
       "ecosystem": "npm",
       "purl": "pkg:npm/%40types/d3@7.4.3",
       "manifest_file": "packages/app/package.json",
-      "line": 57,
+      "line": 58,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -2427,7 +2477,7 @@
       "ecosystem": "npm",
       "purl": "pkg:npm/%40types/node@26.0.0",
       "manifest_file": "packages/app/package.json",
-      "line": 58,
+      "line": 59,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -2440,7 +2490,7 @@
       "ecosystem": "npm",
       "purl": "pkg:npm/%40types/react-dom",
       "manifest_file": "packages/app/package.json",
-      "line": 59,
+      "line": 60,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -3214,6 +3264,73 @@
       "purl": "pkg:npm/%40types/express@4.17.6",
       "manifest_file": "plugins/notifications-tester-backend/package.json",
       "line": 34,
+      "is_direct": true,
+      "license": null,
+      "is_outdated": false,
+      "latest_version": null,
+      "vulnerability_ids": []
+    },
+    {
+      "name": "@backstage/core-components",
+      "version": "",
+      "ecosystem": "npm",
+      "purl": "pkg:npm/%40backstage/core-components",
+      "manifest_file": "plugins/notifications-tester/package.json",
+      "line": 28,
+      "is_direct": true,
+      "license": null,
+      "is_outdated": false,
+      "latest_version": null,
+      "vulnerability_ids": [
+        "GHSA-7hv8-3fr9-j2hv"
+      ]
+    },
+    {
+      "name": "@backstage/frontend-plugin-api",
+      "version": "",
+      "ecosystem": "npm",
+      "purl": "pkg:npm/%40backstage/frontend-plugin-api",
+      "manifest_file": "plugins/notifications-tester/package.json",
+      "line": 29,
+      "is_direct": true,
+      "license": null,
+      "is_outdated": false,
+      "latest_version": null,
+      "vulnerability_ids": []
+    },
+    {
+      "name": "@backstage/plugin-notifications",
+      "version": "",
+      "ecosystem": "npm",
+      "purl": "pkg:npm/%40backstage/plugin-notifications",
+      "manifest_file": "plugins/notifications-tester/package.json",
+      "line": 30,
+      "is_direct": true,
+      "license": null,
+      "is_outdated": false,
+      "latest_version": null,
+      "vulnerability_ids": []
+    },
+    {
+      "name": "@backstage/ui",
+      "version": "",
+      "ecosystem": "npm",
+      "purl": "pkg:npm/%40backstage/ui",
+      "manifest_file": "plugins/notifications-tester/package.json",
+      "line": 31,
+      "is_direct": true,
+      "license": null,
+      "is_outdated": false,
+      "latest_version": null,
+      "vulnerability_ids": []
+    },
+    {
+      "name": "@backstage/cli",
+      "version": "",
+      "ecosystem": "npm",
+      "purl": "pkg:npm/%40backstage/cli",
+      "manifest_file": "plugins/notifications-tester/package.json",
+      "line": 37,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -4001,6 +4118,19 @@
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "plugins/notifications-tester-backend/package.json",
       "line": 29
+    },
+    {
+      "id": "GHSA-7hv8-3fr9-j2hv",
+      "package": "@backstage/core-components",
+      "purl": "pkg:npm/%40backstage/core-components",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "plugins/notifications-tester/package.json",
+      "line": 28
     }
   ],
   "secrets": [],
@@ -4009,7 +4139,7 @@
       "rule_id": "ATRUSS-ARCH-005",
       "type": "COMPLEXITY_THRESHOLD",
       "severity": "MEDIUM",
-      "message": "Repository duplication_pct (54.42) exceeds policy threshold (15.0).",
+      "message": "Repository duplication_pct (55.18) exceeds policy threshold (15.0).",
       "source_component": "plugins/catalog-backend-module-example-processor/src/processor/ExampleProcessor.ts",
       "target_component": "duplication_pct",
       "source_layer": "REPOSITORY",
@@ -4028,14 +4158,14 @@
       "relationship": "DEPLOYS_TO"
     },
     {
-      "source": "0cdfd581-5c79-4e64-89ae-6ce37c99cc64",
+      "source": "712f5f89-ae34-4da9-9654-b192d90d1ee4",
       "source_type": "code_module",
       "target": "pull.yml#build",
       "target_type": "ci_job",
       "relationship": "BUILT_BY"
     },
     {
-      "source": "0cdfd581-5c79-4e64-89ae-6ce37c99cc64",
+      "source": "712f5f89-ae34-4da9-9654-b192d90d1ee4",
       "source_type": "code_module",
       "target": "Dockerfile",
       "target_type": "container",
@@ -4069,7 +4199,9 @@
       "path": "packages/app",
       "ecosystem": "react_ts_js",
       "manager": "yarn",
-      "internal_dependencies": []
+      "internal_dependencies": [
+        "@internal/plugin-notifications-tester"
+      ]
     },
     {
       "name": "backend",
@@ -4085,6 +4217,13 @@
     {
       "name": "@internal/plugin-catalog-backend-module-example-processor",
       "path": "plugins/catalog-backend-module-example-processor",
+      "ecosystem": "react_ts_js",
+      "manager": "yarn",
+      "internal_dependencies": []
+    },
+    {
+      "name": "@internal/plugin-notifications-tester",
+      "path": "plugins/notifications-tester",
       "ecosystem": "react_ts_js",
       "manager": "yarn",
       "internal_dependencies": []

@@ -824,7 +824,7 @@
                 },
                 "region": {
                   "startLine": 12,
-                  "endLine": 20
+                  "endLine": 24
                 }
               }
             }
@@ -850,8 +850,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 22,
-                  "endLine": 57
+                  "startLine": 26,
+                  "endLine": 61
                 }
               }
             }
@@ -877,8 +877,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 22,
-                  "endLine": 57
+                  "startLine": 26,
+                  "endLine": 61
                 }
               }
             }
@@ -904,8 +904,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 59,
-                  "endLine": 81
+                  "startLine": 63,
+                  "endLine": 85
                 }
               }
             }
@@ -931,8 +931,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 71,
-                  "endLine": 71
+                  "startLine": 75,
+                  "endLine": 75
                 }
               }
             }
@@ -958,8 +958,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 82,
-                  "endLine": 118
+                  "startLine": 86,
+                  "endLine": 122
                 }
               }
             }
@@ -985,8 +985,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 82,
-                  "endLine": 118
+                  "startLine": 86,
+                  "endLine": 122
                 }
               }
             }
@@ -1012,8 +1012,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 120,
-                  "endLine": 196
+                  "startLine": 124,
+                  "endLine": 200
                 }
               }
             }
@@ -1039,8 +1039,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 157,
-                  "endLine": 160
+                  "startLine": 161,
+                  "endLine": 164
                 }
               }
             }
@@ -1066,8 +1066,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 162,
-                  "endLine": 167
+                  "startLine": 166,
+                  "endLine": 171
                 }
               }
             }
@@ -1093,8 +1093,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 197,
-                  "endLine": 208
+                  "startLine": 201,
+                  "endLine": 212
                 }
               }
             }
@@ -1120,8 +1120,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 210,
-                  "endLine": 288
+                  "startLine": 214,
+                  "endLine": 292
                 }
               }
             }
@@ -1149,6 +1149,60 @@
                 "region": {
                   "startLine": 12,
                   "endLine": 51
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "LOW",
+            "category": "pipeline",
+            "repository": "zulip/docker-zulip",
+            "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
+          }
+        },
+        {
+          "ruleId": "ATRUSS-PIPE-001",
+          "level": "error",
+          "message": {
+            "text": "CRITICAL: Job 'build' performs deployment without upstream test gates ('needs:' block is empty)."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": ".github/workflows/postgresql-build.yaml",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 33,
+                  "endLine": 102
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "CRITICAL",
+            "category": "pipeline",
+            "repository": "zulip/docker-zulip",
+            "remediation": "Add a 'needs:' dependency on a test or verification job before executing deployment steps."
+          }
+        },
+        {
+          "ruleId": "ATRUSS-PIPE-012",
+          "level": "note",
+          "message": {
+            "text": "Job 'build' omits 'timeout-minutes', risking 360-minute hung runners."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": ".github/workflows/postgresql-build.yaml",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 33,
+                  "endLine": 102
                 }
               }
             }

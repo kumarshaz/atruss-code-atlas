@@ -6,36 +6,36 @@ description: Arc42 and Pipeline report for TryGhost/gscan
 # Repository Architecture Analysis: TryGhost/gscan
 
 ## Metadata
-- **SHA**: `b0b1c0d5f825a38a1040ce1db5e47e2ae380531b`
+- **SHA**: `54ee4c928aa15de92c1db019bbf5227964b24eea`
 - **Primary Ecosystem**: JavaScript/TypeScript
 
 ## Quality Metrics
 - **ast_engine**: tree-sitter
-- **avg_cognitive_complexity**: 3.65
+- **avg_cognitive_complexity**: 3.69
 - **avg_cyclomatic_complexity**: 3.5
-- **component_count**: 50
-- **dead_code_count**: 4
-- **dead_code_symbols**: 4 entry(ies)
-- **duplication_pct**: 89.57
+- **component_count**: 38
+- **dead_code_count**: 3
+- **dead_code_symbols**: 3 entry(ies)
+- **duplication_pct**: 90.85
 - **file_complexities**: 25 entry(ies)
-- **files_analyzed**: 126
+- **files_analyzed**: 110
 - **fitness_passed**: False
 - **fitness_violation_count**: 3
-- **framework**: Express / Node API
+- **framework**: Unknown
 - **import_edges**: 100 entry(ies)
-- **loc**: 19416
+- **loc**: 18925
 - **max_cognitive_complexity**: 36
 - **max_cyclomatic_complexity**: 27
-- **sloc**: 15025
+- **sloc**: 14623
 - **test_file_count**: 648
 
 # Architecture: TryGhost/gscan
 
 ## Context
 - **Repository**: `TryGhost/gscan`
-- **SHA**: `b0b1c0d5f825a38a1040ce1db5e47e2ae380531b`
+- **SHA**: `54ee4c928aa15de92c1db019bbf5227964b24eea`
 - **Ecosystem**: JavaScript/TypeScript
-- **Framework**: Express / Node API
+- **Framework**: Unknown
 
 ## Building Block View
 
@@ -49,7 +49,7 @@ graph TD;
   classDef atlasTarget fill:#005227,stroke:#8bd99b,stroke-width:1.5px,color:#a7f6b6
   classDef atlasAlert fill:#93000a,stroke:#ffb4ab,stroke-width:1.5px,color:#ffdad6
   classDef atlasMore fill:#252a31,stroke:#8d9199,stroke-dasharray:4 4,color:#c3c6cf
-    repo_root(["TryGhost/gscan (50 components)"]):::atlasRoot
+    repo_root(["TryGhost/gscan (38 components)"]):::atlasRoot
     subgraph sg_dir_0_packages["packages (37)"]
       direction TB
       dir_0_packages["packages (37)"]:::atlasCategory
@@ -59,23 +59,11 @@ graph TD;
       dir_0_packages --> sub_0_1_gscan
     end
     repo_root --> dir_0_packages
-    subgraph sg_dir_1_k8s["k8s (9)"]
-      direction TB
-      dir_1_k8s["k8s (9)"]:::atlasCategory
-      sub_1_0_overlays["overlays (5)"]:::atlasWorkflow
-      dir_1_k8s --> sub_1_0_overlays
-      sub_1_1_base["base (4)"]:::atlasWorkflow
-      dir_1_k8s --> sub_1_1_base
-    end
-    repo_root --> dir_1_k8s
-    dir_2_apps["apps (3)"]:::atlasCategory
-    repo_root --> dir_2_apps
-    dir_3__root_["(root) (1)"]:::atlasCategory
-    repo_root --> dir_3__root_
+    dir_1__root_["(root) (1)"]:::atlasCategory
+    repo_root --> dir_1__root_
 ```
 
 ## Component Details
-- **@tryghost/gscan-web** (`apps/web/package.json`): MODULE
 - **gscan-root** (`package.json`): MODULE
 - **gscan** (`packages/gscan/package.json`): MODULE
 - **my-theme** (`packages/gscan/test/fixtures/themes/010-packagejson/bad-config/package.json`): MODULE
@@ -114,46 +102,34 @@ graph TD;
 - **ATheme** (`packages/gscan/test/fixtures/themes/zip-content/example/package.json`): MODULE
 - **anothertheme** (`packages/gscan/test/fixtures/themes/zip-content/multi-example/theme/theme-name/package.json`): MODULE
 - **anothertheme** (`packages/gscan/test/fixtures/themes/zip-content/nested-example/bad-example-folder/package.json`): MODULE
-- **GET_root** (`apps/web/index.js`): API_ROUTE
-- **POST_root** (`apps/web/index.js`): API_ROUTE
-- **deployment** (`k8s/base/deployment.yml`): module
-- **kustomization** (`k8s/base/kustomization.yml`): module
-- **secret** (`k8s/base/secret.yml`): module
-- **service** (`k8s/base/service.yml`): module
-- **deployment** (`k8s/overlays/development/deployment.yml`): module
-- **kustomization** (`k8s/overlays/development/kustomization.yml`): module
-- **deployment** (`k8s/overlays/staging/deployment.yml`): module
-- **kustomization** (`k8s/overlays/staging/kustomization.yml`): module
-- **secret** (`k8s/overlays/staging/secret.yml`): module
 
 ## 6-Dimension Repository Scorecard
 
-- **Overall Grade**: `D` (63.34/100)
-- **Technical Debt Score**: 36.66
-- **Estimated Remediation Effort**: 42.08h
+- **Overall Grade**: `D` (68.03/100)
+- **Technical Debt Score**: 31.97
+- **Estimated Remediation Effort**: 38.41h
 
 | Dimension | Grade | Score | Weight | Details |
 | :--- | :---: | :---: | :---: | :--- |
-| Code Quality | `F` | 47.00 | 0.20 | avg_cc=3.50, max_cc=27, duplication=89.57%, dead_code=4 |
-| Dependency Health | `B` | 83.28 | 0.15 | dependencies=29, outdated=0, vulnerable=1, has_lockfile=False |
-| Maintainability | `F` | 58.00 | 0.15 | avg_cognitive=3.65, max_cognitive=36, fitness_violations=3, oversized_files=0 |
-| Pipeline Health | `C` | 79.00 | 0.15 | workflows=4, operational_antipatterns=6, parallel_branches=False |
-| Security | `F` | 52.00 | 0.20 | vulnerabilities=4, secrets=0, pipeline_security_findings=1 |
+| Code Quality | `F` | 49.00 | 0.20 | avg_cc=3.50, max_cc=27, duplication=90.85%, dead_code=3 |
+| Dependency Health | `B` | 82.22 | 0.15 | dependencies=18, outdated=0, vulnerable=1, has_lockfile=False |
+| Maintainability | `F` | 58.00 | 0.15 | avg_cognitive=3.69, max_cognitive=36, fitness_violations=3, oversized_files=0 |
+| Pipeline Health | `B` | 82.00 | 0.15 | workflows=3, operational_antipatterns=5, parallel_branches=False |
+| Security | `C` | 72.00 | 0.20 | vulnerabilities=4, secrets=0, pipeline_security_findings=0 |
 | Test Coverage | `C` | 70.00 | 0.15 | coverage=unavailable, ci_test_job=True, test_files_detected=True |
 
 ## Architecture Fitness & Workspace Boundaries
 
-- **[MEDIUM] `ATRUSS-ARCH-005` (COMPLEXITY_THRESHOLD)**: Repository duplication_pct (89.57) exceeds policy threshold (15.0).
+- **[MEDIUM] `ATRUSS-ARCH-005` (COMPLEXITY_THRESHOLD)**: Repository duplication_pct (90.85) exceeds policy threshold (15.0).
 - **[MEDIUM] `ATRUSS-ARCH-005` (COMPLEXITY_THRESHOLD)**: Repository max_cognitive_complexity (36.0) exceeds policy threshold (25.0).
 - **[MEDIUM] `ATRUSS-ARCH-005` (COMPLEXITY_THRESHOLD)**: Repository max_cyclomatic_complexity (27.0) exceeds policy threshold (20.0).
 
 ### Workspace Packages
-- **@tryghost/gscan-web** (`apps/web`, react_ts_js, pnpm) -> internal deps: `gscan`
 - **gscan** (`packages/gscan`, react_ts_js, pnpm)
 
 ## Supply Chain Dependencies, Vulnerabilities & Secrets
 
-- **Dependencies Parsed**: 29 | **Vulnerabilities**: 4 | **Secrets**: 0
+- **Dependencies Parsed**: 18 | **Vulnerabilities**: 4 | **Secrets**: 0
 
 ### Known Vulnerabilities (OSV)
 - **[MEDIUM] `GHSA-9965-vmph-33xx`** `validator` `13.0.0` (fixed: `none`, REACHABLE_FROM_RUNTIME)
@@ -165,29 +141,18 @@ graph TD;
 - `@eslint/compat` `2.1.1` (npm, `package.json`)
 - `@eslint/eslintrc` `3.3.7` (npm, `package.json`)
 - `@eslint/js` `10.0.1` (npm, `package.json`)
-- `@sentry/node` `11.26.0` (npm, `apps/web/package.json`)
-- `@tryghost/config` `2.4.0` (npm, `apps/web/package.json`)
 - `@tryghost/debug` `2.3.19` (npm, `packages/gscan/package.json`)
-- `@tryghost/debug` `2.3.23` (npm, `apps/web/package.json`)
 - `@tryghost/errors` `3.4.5` (npm, `packages/gscan/package.json`)
-- `@tryghost/errors` `3.4.8` (npm, `apps/web/package.json`)
-- `@tryghost/logging` `6.2.0` (npm, `apps/web/package.json`)
 - `@tryghost/nql` `0.14.0` (npm, `packages/gscan/package.json`)
 - `@tryghost/pretty-cli` `3.4.1` (npm, `packages/gscan/package.json`)
 - `@tryghost/pro-ship` `2.0.0` (npm, `packages/gscan/package.json`)
-- `@tryghost/server` `3.2.3` (npm, `apps/web/package.json`)
 - `@tryghost/zip` `4.0.0` (npm, `packages/gscan/package.json`)
 - `@vitest/coverage-v8` `5.1.2` (npm, `package.json`)
 - `chalk` `6.0.1` (npm, `packages/gscan/package.json`)
-- `eslint` `10.16.0` (npm, `package.json`)
+- `eslint` `10.17.0` (npm, `package.json`)
 - `eslint-plugin-ghost` `4.0.1` (npm, `package.json`)
-- `express` `5.3.0` (npm, `apps/web/package.json`)
-- `express-handlebars` `10.0.1` (npm, `apps/web/package.json`)
-- `gscan` `*` (npm, `apps/web/package.json`)
 - `handlebars` `4.7.10` (npm, `packages/gscan/package.json`)
 - `lodash` `4.18.1` (npm, `packages/gscan/package.json`)
-- `multer` `2.5.0` (npm, `apps/web/package.json`)
-- `nodemon` `3.1.14` (npm, `apps/web/package.json`)
 - `semver` `7.8.6` (npm, `packages/gscan/package.json`)
 - `validator` `13.0.0` (npm, `packages/gscan/package.json`)
 - `vitest` `5.1.2` (npm, `package.json`)
@@ -202,91 +167,18 @@ flowchart LR
     classDef atlasJob fill:#171c22,stroke:#8d9199,stroke-width:1px,color:#dfe3eb
     classDef atlasTarget fill:#005227,stroke:#8bd99b,stroke-width:1.5px,color:#a7f6b6
     subgraph code_modules["Code Modules"]
-        mod_6347eb80_6e45_4f9e_b037_8dfd41916f74["6347eb80-6e45-4f9e-b037-8dfd41916f74"]:::atlasCategory
-        mod_apps_web["apps/web"]:::atlasCategory
-        mod_k8s_base["k8s/base"]:::atlasCategory
-        mod_k8s_overlays_development["k8s/overlays/development"]:::atlasCategory
-        mod_k8s_overlays_staging["k8s/overlays/staging"]:::atlasCategory
         mod_packages_gscan["packages/gscan"]:::atlasCategory
-    end
-    subgraph build_artifacts["Build Artifacts / Containers"]
-        art_Dockerfile["Dockerfile"]:::atlasWorkflow
-        art_k8s_base_deployment_yml["k8s/base/deployment.yml"]:::atlasWorkflow
-        art_k8s_base_kustomization_yml["k8s/base/kustomization.yml"]:::atlasWorkflow
-        art_k8s_base_secret_yml["k8s/base/secret.yml"]:::atlasWorkflow
-        art_k8s_base_service_yml["k8s/base/service.yml"]:::atlasWorkflow
-        art_k8s_overlays_development_deployment_yml["k8s/overlays/development/deployment.yml"]:::atlasWorkflow
-        art_k8s_overlays_development_kustomization_yml["k8s/overlays/development/kustomization.yml"]:::atlasWorkflow
-        art_k8s_overlays_staging_deployment_yml["k8s/overlays/staging/deployment.yml"]:::atlasWorkflow
-        art_k8s_overlays_staging_kustomization_yml["k8s/overlays/staging/kustomization.yml"]:::atlasWorkflow
-        art_k8s_overlays_staging_secret_yml["k8s/overlays/staging/secret.yml"]:::atlasWorkflow
     end
     subgraph ci_jobs["CI/CD Jobs"]
         job_check_links_yml_build["check-links.yml#build"]:::atlasJob
-        job_deploy_yml_build_and_push["deploy.yml#build-and-push"]:::atlasJob
         job_publish_yml_publish["publish.yml#publish"]:::atlasJob
     end
-    subgraph runtime_envs["Runtime Environments"]
-        env_kubernetes["kubernetes"]:::atlasTarget
-    end
-    job_deploy_yml_build_and_push -->|DEPLOYS_TO| env_kubernetes
-    mod_6347eb80_6e45_4f9e_b037_8dfd41916f74 -->|BUILT_BY| job_deploy_yml_build_and_push
-    mod_6347eb80_6e45_4f9e_b037_8dfd41916f74 -->|PACKAGED_BY| art_Dockerfile
-    mod_apps_web -->|PACKAGED_BY| art_Dockerfile
-    mod_k8s_base -->|PACKAGED_BY| art_Dockerfile
-    mod_k8s_base -->|PACKAGED_BY| art_k8s_base_deployment_yml
-    mod_k8s_base -->|PACKAGED_BY| art_k8s_base_kustomization_yml
-    mod_k8s_base -->|PACKAGED_BY| art_k8s_base_secret_yml
-    mod_k8s_base -->|PACKAGED_BY| art_k8s_base_service_yml
-    mod_k8s_base -->|PACKAGED_BY| art_k8s_overlays_development_kustomization_yml
-    mod_k8s_base -->|PACKAGED_BY| art_k8s_overlays_staging_kustomization_yml
-    mod_k8s_overlays_development -->|PACKAGED_BY| art_Dockerfile
-    mod_k8s_overlays_development -->|PACKAGED_BY| art_k8s_overlays_development_deployment_yml
-    mod_k8s_overlays_development -->|PACKAGED_BY| art_k8s_overlays_development_kustomization_yml
-    mod_k8s_overlays_staging -->|PACKAGED_BY| art_Dockerfile
-    mod_k8s_overlays_staging -->|PACKAGED_BY| art_k8s_overlays_staging_deployment_yml
-    mod_k8s_overlays_staging -->|PACKAGED_BY| art_k8s_overlays_staging_kustomization_yml
-    mod_k8s_overlays_staging -->|PACKAGED_BY| art_k8s_overlays_staging_secret_yml
     mod_packages_gscan -->|BUILT_BY| job_check_links_yml_build
     mod_packages_gscan -->|DEPLOYED_BY| job_publish_yml_publish
-    mod_packages_gscan -->|PACKAGED_BY| art_Dockerfile
-    mod_packages_gscan -->|PACKAGED_BY| art_k8s_base_deployment_yml
-    mod_packages_gscan -->|PACKAGED_BY| art_k8s_base_secret_yml
-    mod_packages_gscan -->|PACKAGED_BY| art_k8s_base_service_yml
-    mod_packages_gscan -->|PACKAGED_BY| art_k8s_overlays_development_deployment_yml
-    mod_packages_gscan -->|PACKAGED_BY| art_k8s_overlays_staging_deployment_yml
-    mod_packages_gscan -->|PACKAGED_BY| art_k8s_overlays_staging_secret_yml
-    art_Dockerfile -->|BUILT_BY| job_deploy_yml_build_and_push
 ```
 
-- `deploy.yml#build-and-push` (ci_job) --[DEPLOYS_TO]--> `kubernetes` (environment)
-- `6347eb80-6e45-4f9e-b037-8dfd41916f74` (code_module) --[BUILT_BY]--> `deploy.yml#build-and-push` (ci_job)
-- `6347eb80-6e45-4f9e-b037-8dfd41916f74` (code_module) --[PACKAGED_BY]--> `Dockerfile` (container)
-- `apps/web` (code_module) --[PACKAGED_BY]--> `Dockerfile` (container)
-- `k8s/base` (code_module) --[PACKAGED_BY]--> `Dockerfile` (container)
-- `k8s/base` (code_module) --[PACKAGED_BY]--> `k8s/base/deployment.yml` (iac)
-- `k8s/base` (code_module) --[PACKAGED_BY]--> `k8s/base/kustomization.yml` (iac)
-- `k8s/base` (code_module) --[PACKAGED_BY]--> `k8s/base/secret.yml` (iac)
-- `k8s/base` (code_module) --[PACKAGED_BY]--> `k8s/base/service.yml` (iac)
-- `k8s/base` (code_module) --[PACKAGED_BY]--> `k8s/overlays/development/kustomization.yml` (iac)
-- `k8s/base` (code_module) --[PACKAGED_BY]--> `k8s/overlays/staging/kustomization.yml` (iac)
-- `k8s/overlays/development` (code_module) --[PACKAGED_BY]--> `Dockerfile` (container)
-- `k8s/overlays/development` (code_module) --[PACKAGED_BY]--> `k8s/overlays/development/deployment.yml` (iac)
-- `k8s/overlays/development` (code_module) --[PACKAGED_BY]--> `k8s/overlays/development/kustomization.yml` (iac)
-- `k8s/overlays/staging` (code_module) --[PACKAGED_BY]--> `Dockerfile` (container)
-- `k8s/overlays/staging` (code_module) --[PACKAGED_BY]--> `k8s/overlays/staging/deployment.yml` (iac)
-- `k8s/overlays/staging` (code_module) --[PACKAGED_BY]--> `k8s/overlays/staging/kustomization.yml` (iac)
-- `k8s/overlays/staging` (code_module) --[PACKAGED_BY]--> `k8s/overlays/staging/secret.yml` (iac)
 - `packages/gscan` (code_module) --[BUILT_BY]--> `check-links.yml#build` (ci_job)
 - `packages/gscan` (code_module) --[DEPLOYED_BY]--> `publish.yml#publish` (ci_job)
-- `packages/gscan` (code_module) --[PACKAGED_BY]--> `Dockerfile` (container)
-- `packages/gscan` (code_module) --[PACKAGED_BY]--> `k8s/base/deployment.yml` (iac)
-- `packages/gscan` (code_module) --[PACKAGED_BY]--> `k8s/base/secret.yml` (iac)
-- `packages/gscan` (code_module) --[PACKAGED_BY]--> `k8s/base/service.yml` (iac)
-- `packages/gscan` (code_module) --[PACKAGED_BY]--> `k8s/overlays/development/deployment.yml` (iac)
-- `packages/gscan` (code_module) --[PACKAGED_BY]--> `k8s/overlays/staging/deployment.yml` (iac)
-- `packages/gscan` (code_module) --[PACKAGED_BY]--> `k8s/overlays/staging/secret.yml` (iac)
-- `Dockerfile` (container) --[BUILT_BY]--> `deploy.yml#build-and-push` (ci_job)
 
 
 ## CI/CD Pipeline Topology
@@ -301,46 +193,24 @@ graph TD;
   classDef atlasTarget fill:#005227,stroke:#8bd99b,stroke-width:1.5px,color:#a7f6b6
   classDef atlasAlert fill:#93000a,stroke:#ffb4ab,stroke-width:1.5px,color:#ffdad6
   classDef atlasMore fill:#252a31,stroke:#8d9199,stroke-dasharray:4 4,color:#c3c6cf
-  pipeline_root(["TryGhost/gscan (4 workflows)"]):::atlasRoot
-  subgraph sg_grp_0_Release___Deploy["Release & Deploy (2 workflows · 3 jobs)"]
+  pipeline_root(["TryGhost/gscan"]):::atlasRoot
+  subgraph Check_Links_0["Check Links"]
     direction TB
-    subgraph sg_wf_2_Deploy["Deploy (1 jobs)"]
-      direction TB
-      wf_2_Deploy(["Trigger: Deploy"]):::atlasWorkflow
-      job_2_build_and_push["build-and-push"]:::atlasJob
-      wf_2_Deploy --> job_2_build_and_push
-    end
-    pipeline_root --> wf_2_Deploy
-    subgraph sg_wf_3_Publish["Publish (2 jobs)"]
-      direction TB
-      wf_3_Publish(["Trigger: Publish"]):::atlasWorkflow
-      job_3_test["test"]:::atlasJob
-      job_3_publish["publish"]:::atlasJob
-      wf_3_Publish --> job_3_test
-      job_3_test --> job_3_publish
-    end
-    pipeline_root --> wf_3_Publish
+    0_build["build"]:::atlasJob
   end
-  subgraph sg_grp_1_CI___Verification["CI & Verification (1 workflows · 2 jobs)"]
+  pipeline_root --> 0_build
+  subgraph CI_1["CI"]
     direction TB
-    subgraph sg_wf_1_CI["CI (2 jobs)"]
-      direction TB
-      wf_1_CI(["Trigger: CI"]):::atlasWorkflow
-      job_1_test["test"]:::atlasJob
-      job_1_required_checks_pass["required-checks-pass"]:::atlasJob
-      wf_1_CI --> job_1_test
-      job_1_test --> job_1_required_checks_pass
-    end
-    pipeline_root --> wf_1_CI
+    1_test["test"]:::atlasJob
+    1_required_checks_pass["required-checks-pass"]:::atlasJob
+    1_test --> 1_required_checks_pass
   end
-  subgraph sg_grp_2_Scheduled___Manual["Scheduled & Manual (1 workflows · 1 jobs)"]
+  pipeline_root --> 1_test
+  subgraph Publish_2["Publish"]
     direction TB
-    subgraph sg_wf_0_Check_Links["Check Links (1 jobs)"]
-      direction TB
-      wf_0_Check_Links(["Trigger: Check Links"]):::atlasWorkflow
-      job_0_build["build"]:::atlasJob
-      wf_0_Check_Links --> job_0_build
-    end
-    pipeline_root --> wf_0_Check_Links
+    2_test["test"]:::atlasJob
+    2_publish["publish"]:::atlasJob
+    2_test --> 2_publish
   end
+  pipeline_root --> 2_test
 ```

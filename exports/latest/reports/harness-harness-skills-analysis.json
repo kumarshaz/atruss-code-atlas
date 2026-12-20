@@ -1,18 +1,18 @@
 {
   "repository": "harness/harness-skills",
-  "sha": "232ebb48266c9052f0447dcb03a29dfc76f67715",
+  "sha": "f773fb0a5ae6189ace95669bbba80bd6b68b0280",
   "ecosystem": "Python",
   "metrics": {
-    "files_analyzed": 16,
-    "loc": 5039,
-    "sloc": 4080,
+    "files_analyzed": 19,
+    "loc": 6064,
+    "sloc": 4946,
     "component_count": 0,
-    "avg_cyclomatic_complexity": 3.46,
+    "avg_cyclomatic_complexity": 3.65,
     "max_cyclomatic_complexity": 56,
     "ast_engine": "tree-sitter",
     "avg_cognitive_complexity": 3.82,
     "max_cognitive_complexity": 95,
-    "duplication_pct": 61.62,
+    "duplication_pct": 61.79,
     "dead_code_count": 1,
     "dead_code_symbols": [
       {
@@ -41,28 +41,46 @@
         "cognitive": 188
       },
       {
+        "file": "skills/observability-governance/chaos-code-risk-scan/scripts/pr_comment.py",
+        "loc": 421,
+        "cyclomatic": 149,
+        "cognitive": 157
+      },
+      {
         "file": "skills/observability-governance/chaos-code-risk-scan/scripts/inventory.py",
-        "loc": 518,
-        "cyclomatic": 86,
-        "cognitive": 117
+        "loc": 565,
+        "cyclomatic": 98,
+        "cognitive": 130
       },
       {
         "file": "skills/observability-governance/chaos-code-risk-scan/scripts/validate_evidence.py",
-        "loc": 244,
-        "cyclomatic": 70,
-        "cognitive": 92
+        "loc": 247,
+        "cyclomatic": 73,
+        "cognitive": 96
       },
       {
         "file": "skills/observability-governance/chaos-code-risk-scan/scripts/_common.py",
-        "loc": 209,
-        "cyclomatic": 46,
-        "cognitive": 66
+        "loc": 280,
+        "cyclomatic": 61,
+        "cognitive": 80
       },
       {
         "file": "scripts/generate_catalog.py",
         "loc": 258,
         "cyclomatic": 38,
         "cognitive": 51
+      },
+      {
+        "file": "skills/observability-governance/chaos-code-risk-scan/scripts/preflight.py",
+        "loc": 178,
+        "cyclomatic": 40,
+        "cognitive": 45
+      },
+      {
+        "file": "skills/observability-governance/chaos-code-risk-scan/scripts/build_payload.py",
+        "loc": 192,
+        "cyclomatic": 41,
+        "cognitive": 43
       },
       {
         "file": "tests/test_plugin_manifests.py",
@@ -77,16 +95,16 @@
         "cognitive": 24
       },
       {
-        "file": "skills/observability-governance/chaos-code-risk-scan/scripts/build_payload.py",
-        "loc": 119,
-        "cyclomatic": 17,
-        "cognitive": 16
-      },
-      {
         "file": "tests/test_generate_catalog.py",
         "loc": 338,
         "cyclomatic": 13,
         "cognitive": 11
+      },
+      {
+        "file": "tests/test_chaos_code_risk_scan.py",
+        "loc": 232,
+        "cyclomatic": 3,
+        "cognitive": 4
       },
       {
         "file": "tests/test_check_links.py",
@@ -124,6 +142,11 @@
         "source_file": "scripts/catalog_lib.py",
         "target_symbol": "Path",
         "confidence": 0.5
+      },
+      {
+        "source_file": "scripts/catalog_lib.py",
+        "target_symbol": "body",
+        "confidence": 0.8
       },
       {
         "source_file": "scripts/catalog_lib.py",
@@ -547,6 +570,11 @@
       },
       {
         "source_file": "scripts/migrate_to_categories.py",
+        "target_symbol": "merge_base",
+        "confidence": 0.8
+      },
+      {
+        "source_file": "scripts/migrate_to_categories.py",
         "target_symbol": "posixpath",
         "confidence": 0.5
       },
@@ -609,19 +637,9 @@
         "source_file": "skills/observability-governance/chaos-code-risk-scan/scripts/_common.py",
         "target_symbol": "re",
         "confidence": 0.5
-      },
-      {
-        "source_file": "skills/observability-governance/chaos-code-risk-scan/scripts/_common.py",
-        "target_symbol": "subprocess",
-        "confidence": 0.5
-      },
-      {
-        "source_file": "skills/observability-governance/chaos-code-risk-scan/scripts/_common.py",
-        "target_symbol": "sys",
-        "confidence": 0.5
       }
     ],
-    "test_file_count": 4,
+    "test_file_count": 5,
     "framework": "Unknown",
     "fitness_passed": false,
     "fitness_violation_count": 3
@@ -830,17 +848,17 @@
   ],
   "architecture_components": [],
   "scorecard": {
-    "overall_score": 52.73,
+    "overall_score": 52.58,
     "overall_grade": "F",
-    "technical_debt_score": 47.27,
-    "remediation_hours": 46.89,
+    "technical_debt_score": 47.42,
+    "remediation_hours": 46.96,
     "dimensions": {
       "code_quality": {
         "name": "Code Quality",
-        "score": 46.16,
+        "score": 45.4,
         "grade": "F",
         "weight": 0.2,
-        "details": "avg_cc=3.46, max_cc=56, duplication=61.62%, dead_code=1"
+        "details": "avg_cc=3.65, max_cc=56, duplication=61.79%, dead_code=1"
       },
       "security": {
         "name": "Security",
@@ -921,7 +939,7 @@
       "rule_id": "ATRUSS-ARCH-005",
       "type": "COMPLEXITY_THRESHOLD",
       "severity": "MEDIUM",
-      "message": "Repository duplication_pct (61.62) exceeds policy threshold (15.0).",
+      "message": "Repository duplication_pct (61.79) exceeds policy threshold (15.0).",
       "source_component": "scripts/migrate_to_categories.py",
       "target_component": "duplication_pct",
       "source_layer": "REPOSITORY",

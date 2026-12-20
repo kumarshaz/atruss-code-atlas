@@ -141,7 +141,7 @@ Showing top 60 representative components out of 147 across 2 module group(s):
 
 - **Overall Grade**: `F` (54.03/100)
 - **Technical Debt Score**: 45.97
-- **Estimated Remediation Effort**: 301.43h
+- **Estimated Remediation Effort**: 309.43h
 
 | Dimension | Grade | Score | Weight | Details |
 | :--- | :---: | :---: | :---: | :--- |
@@ -149,7 +149,7 @@ Showing top 60 representative components out of 147 across 2 module group(s):
 | Dependency Health | `A` | 96.97 | 0.15 | dependencies=1302, outdated=0, vulnerable=79, has_lockfile=True |
 | Maintainability | `F` | 47.00 | 0.15 | avg_cognitive=3.43, max_cognitive=103, fitness_violations=3, oversized_files=2 |
 | Pipeline Health | `A` | 91.00 | 0.15 | workflows=1, operational_antipatterns=2, parallel_branches=False |
-| Security | `F` | 0.00 | 0.20 | vulnerabilities=264, secrets=0, pipeline_security_findings=2 |
+| Security | `F` | 0.00 | 0.20 | vulnerabilities=272, secrets=0, pipeline_security_findings=2 |
 | Test Coverage | `C` | 70.00 | 0.15 | coverage=unavailable, ci_test_job=True, test_files_detected=True |
 
 ## Architecture Fitness & Workspace Boundaries
@@ -160,7 +160,7 @@ Showing top 60 representative components out of 147 across 2 module group(s):
 
 ## Supply Chain Dependencies, Vulnerabilities & Secrets
 
-- **Dependencies Parsed**: 1302 | **Vulnerabilities**: 264 | **Secrets**: 0
+- **Dependencies Parsed**: 1302 | **Vulnerabilities**: 272 | **Secrets**: 0
 
 ### Known Vulnerabilities (OSV)
 - **[MEDIUM] `GHSA-2328-f5f3-gj25`** `node-forge` `1.3.1` (fixed: `none`, UNREACHABLE_DORMANT)
@@ -247,7 +247,7 @@ flowchart LR
     classDef atlasJob fill:#171c22,stroke:#8d9199,stroke-width:1px,color:#dfe3eb
     classDef atlasTarget fill:#005227,stroke:#8bd99b,stroke-width:1.5px,color:#a7f6b6
     subgraph code_modules["Code Modules"]
-        mod_799ea592_f7a3_4d9b_8ee5_1762843b2d3b["799ea592-f7a3-4d9b-8ee5-1762843b2d3b"]:::atlasCategory
+        mod_a6f2d356_14d1_4fe9_9710_8e52bc9e46dc["a6f2d356-14d1-4fe9-9710-8e52bc9e46dc"]:::atlasCategory
     end
     subgraph build_artifacts["Build Artifacts / Containers"]
         art_Dockerfile["Dockerfile"]:::atlasWorkflow
@@ -255,12 +255,12 @@ flowchart LR
     subgraph ci_jobs["CI/CD Jobs"]
         job_main_yml_build["main.yml#build"]:::atlasJob
     end
-    mod_799ea592_f7a3_4d9b_8ee5_1762843b2d3b -->|BUILT_BY| job_main_yml_build
-    mod_799ea592_f7a3_4d9b_8ee5_1762843b2d3b -->|PACKAGED_BY| art_Dockerfile
+    mod_a6f2d356_14d1_4fe9_9710_8e52bc9e46dc -->|BUILT_BY| job_main_yml_build
+    mod_a6f2d356_14d1_4fe9_9710_8e52bc9e46dc -->|PACKAGED_BY| art_Dockerfile
 ```
 
-- `799ea592-f7a3-4d9b-8ee5-1762843b2d3b` (code_module) --[BUILT_BY]--> `main.yml#build` (ci_job)
-- `799ea592-f7a3-4d9b-8ee5-1762843b2d3b` (code_module) --[PACKAGED_BY]--> `Dockerfile` (container)
+- `a6f2d356-14d1-4fe9-9710-8e52bc9e46dc` (code_module) --[BUILT_BY]--> `main.yml#build` (ci_job)
+- `a6f2d356-14d1-4fe9-9710-8e52bc9e46dc` (code_module) --[PACKAGED_BY]--> `Dockerfile` (container)
 
 
 ## CI/CD Pipeline Topology

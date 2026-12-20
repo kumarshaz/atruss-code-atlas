@@ -1,11 +1,11 @@
 {
   "repository": "goharbor/harbor-cli",
-  "sha": "334ec1b9b67a594d311b0dff0d1aed90f34e874f",
+  "sha": "2cfb1484238b5c41e6718f84fe7d99325349aaed",
   "ecosystem": "Go",
   "metrics": {
-    "files_analyzed": 403,
-    "loc": 43416,
-    "sloc": 32068,
+    "files_analyzed": 406,
+    "loc": 43986,
+    "sloc": 32523,
     "component_count": 254,
     "avg_cyclomatic_complexity": 0.0,
     "max_cyclomatic_complexity": 0,
@@ -17,7 +17,7 @@
     "dead_code_symbols": [],
     "file_complexities": [],
     "import_edges": [],
-    "test_file_count": 67,
+    "test_file_count": 70,
     "framework": "Go Service",
     "fitness_passed": true,
     "fitness_violation_count": 0
@@ -1578,6 +1578,12 @@
       "line": 1
     },
     {
+      "name": "view_test",
+      "type": "module",
+      "file": "cmd/harbor/root/replication/executions/view_test.go",
+      "line": 1
+    },
+    {
       "name": "create",
       "type": "module",
       "file": "cmd/harbor/root/replication/policies/create.go",
@@ -2214,12 +2220,6 @@
       "line": 1
     },
     {
-      "name": "constants",
-      "type": "module",
-      "file": "pkg/constants/constants.go",
-      "line": 1
-    },
-    {
       "name": "docker-compose",
       "type": "module",
       "file": "test/harbor/docker-compose.yaml",
@@ -2245,10 +2245,10 @@
     }
   ],
   "scorecard": {
-    "overall_score": 70.25,
+    "overall_score": 70.97,
     "overall_grade": "C",
-    "technical_debt_score": 29.75,
-    "remediation_hours": 28.94,
+    "technical_debt_score": 29.03,
+    "remediation_hours": 24.76,
     "dimensions": {
       "code_quality": {
         "name": "Code Quality",
@@ -2259,10 +2259,10 @@
       },
       "security": {
         "name": "Security",
-        "score": 0.0,
+        "score": 3.0,
         "grade": "F",
         "weight": 0.2,
-        "details": "vulnerabilities=17, secrets=0, pipeline_security_findings=1"
+        "details": "vulnerabilities=13, secrets=0, pipeline_security_findings=1"
       },
       "maintainability": {
         "name": "Maintainability",
@@ -2280,10 +2280,10 @@
       },
       "dependency_health": {
         "name": "Dependency Health",
-        "score": 80.97,
+        "score": 81.77,
         "grade": "B",
         "weight": 0.15,
-        "details": "dependencies=124, outdated=0, vulnerable=10, has_lockfile=False"
+        "details": "dependencies=124, outdated=0, vulnerable=8, has_lockfile=False"
       },
       "pipeline_health": {
         "name": "Pipeline Health",
@@ -2680,19 +2680,16 @@
     },
     {
       "name": "golang.org/x/net",
-      "version": "0.63.0",
+      "version": "0.64.0",
       "ecosystem": "golang",
-      "purl": "pkg:golang/golang.org/x/net@0.63.0",
+      "purl": "pkg:golang/golang.org/x/net@0.64.0",
       "manifest_file": ".dagger/go.mod",
       "line": 39,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": [
-        "GO-2026-7051",
-        "GO-2026-7052"
-      ]
+      "vulnerability_ids": []
     },
     {
       "name": "golang.org/x/sync",
@@ -3879,19 +3876,16 @@
     },
     {
       "name": "golang.org/x/net",
-      "version": "0.63.0",
+      "version": "0.64.0",
       "ecosystem": "golang",
-      "purl": "pkg:golang/golang.org/x/net@0.63.0",
+      "purl": "pkg:golang/golang.org/x/net@0.64.0",
       "manifest_file": "go.mod",
       "line": 93,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": [
-        "GO-2026-7051",
-        "GO-2026-7052"
-      ]
+      "vulnerability_ids": []
     },
     {
       "name": "golang.org/x/sync",
@@ -4102,58 +4096,6 @@
       "reachability": "UNREACHABLE_DORMANT",
       "manifest_file": ".dagger/go.mod",
       "line": 36
-    },
-    {
-      "id": "GO-2026-7051",
-      "package": "golang.org/x/net",
-      "purl": "pkg:golang/golang.org/x/net@0.63.0",
-      "installed_version": "0.63.0",
-      "fixed_version": null,
-      "severity": "MEDIUM",
-      "cvss_score": null,
-      "summary": "",
-      "reachability": "UNREACHABLE_DORMANT",
-      "manifest_file": ".dagger/go.mod",
-      "line": 39
-    },
-    {
-      "id": "GO-2026-7052",
-      "package": "golang.org/x/net",
-      "purl": "pkg:golang/golang.org/x/net@0.63.0",
-      "installed_version": "0.63.0",
-      "fixed_version": null,
-      "severity": "MEDIUM",
-      "cvss_score": null,
-      "summary": "",
-      "reachability": "UNREACHABLE_DORMANT",
-      "manifest_file": ".dagger/go.mod",
-      "line": 39
-    },
-    {
-      "id": "GO-2026-7051",
-      "package": "golang.org/x/net",
-      "purl": "pkg:golang/golang.org/x/net@0.63.0",
-      "installed_version": "0.63.0",
-      "fixed_version": null,
-      "severity": "MEDIUM",
-      "cvss_score": null,
-      "summary": "",
-      "reachability": "UNREACHABLE_DORMANT",
-      "manifest_file": "go.mod",
-      "line": 93
-    },
-    {
-      "id": "GO-2026-7052",
-      "package": "golang.org/x/net",
-      "purl": "pkg:golang/golang.org/x/net@0.63.0",
-      "installed_version": "0.63.0",
-      "fixed_version": null,
-      "severity": "MEDIUM",
-      "cvss_score": null,
-      "summary": "",
-      "reachability": "UNREACHABLE_DORMANT",
-      "manifest_file": "go.mod",
-      "line": 93
     }
   ],
   "secrets": [],

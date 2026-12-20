@@ -2,7 +2,7 @@
   "$schema": "http://cyclonedx.org/schema/bom-1.6.schema.json",
   "bomFormat": "CycloneDX",
   "specVersion": "1.6",
-  "serialNumber": "urn:uuid:03c08947-49b1-4123-9d2e-80f4c6fc0cc2",
+  "serialNumber": "urn:uuid:5bcd97b7-48e6-418c-9c06-e7fefa723c24",
   "version": 1,
   "metadata": {
     "tools": {
@@ -16,9 +16,9 @@
     },
     "component": {
       "type": "application",
-      "bom-ref": "pkg:github/backstage/demo@92e45ffa0f45a709d6f047b6c343a41884164e2c",
+      "bom-ref": "pkg:github/backstage/demo@9c59b8cc3be4e86baff7a4918a18fd3bc4ef19bd",
       "name": "backstage/demo",
-      "version": "92e45ffa0f45a709d6f047b6c343a41884164e2c"
+      "version": "9c59b8cc3be4e86baff7a4918a18fd3bc4ef19bd"
     }
   },
   "components": [
@@ -322,7 +322,7 @@
         },
         {
           "name": "atruss:manifest_files",
-          "value": "package.json,packages/app/package.json,packages/backend/package.json,plugins/catalog-backend-module-example-processor/package.json,plugins/notifications-tester-backend/package.json"
+          "value": "package.json,packages/app/package.json,packages/backend/package.json,plugins/catalog-backend-module-example-processor/package.json,plugins/notifications-tester-backend/package.json,plugins/notifications-tester/package.json"
         }
       ]
     },
@@ -331,6 +331,48 @@
       "bom-ref": "pkg:npm/%40backstage/cli-defaults",
       "name": "@backstage/cli-defaults",
       "purl": "pkg:npm/%40backstage/cli-defaults",
+      "scope": "required",
+      "properties": [
+        {
+          "name": "atruss:ecosystem",
+          "value": "npm"
+        },
+        {
+          "name": "atruss:is_direct",
+          "value": "true"
+        },
+        {
+          "name": "atruss:manifest_files",
+          "value": "package.json"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:npm/%40backstage/cli-module-ai",
+      "name": "@backstage/cli-module-ai",
+      "purl": "pkg:npm/%40backstage/cli-module-ai",
+      "scope": "required",
+      "properties": [
+        {
+          "name": "atruss:ecosystem",
+          "value": "npm"
+        },
+        {
+          "name": "atruss:is_direct",
+          "value": "true"
+        },
+        {
+          "name": "atruss:manifest_files",
+          "value": "package.json"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:npm/%40backstage/cli-module-plugin-analyzer",
+      "name": "@backstage/cli-module-plugin-analyzer",
+      "purl": "pkg:npm/%40backstage/cli-module-plugin-analyzer",
       "scope": "required",
       "properties": [
         {
@@ -406,7 +448,7 @@
         },
         {
           "name": "atruss:manifest_files",
-          "value": "packages/app/package.json"
+          "value": "packages/app/package.json,plugins/notifications-tester/package.json"
         }
       ]
     },
@@ -469,7 +511,7 @@
         },
         {
           "name": "atruss:manifest_files",
-          "value": "packages/app/package.json"
+          "value": "packages/app/package.json,plugins/notifications-tester/package.json"
         }
       ]
     },
@@ -1078,7 +1120,7 @@
         },
         {
           "name": "atruss:manifest_files",
-          "value": "packages/app/package.json"
+          "value": "packages/app/package.json,plugins/notifications-tester/package.json"
         }
       ]
     },
@@ -1561,7 +1603,7 @@
         },
         {
           "name": "atruss:manifest_files",
-          "value": "packages/app/package.json"
+          "value": "packages/app/package.json,plugins/notifications-tester/package.json"
         }
       ]
     },
@@ -1583,6 +1625,27 @@
         {
           "name": "atruss:manifest_files",
           "value": "packages/backend/package.json"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:npm/%40internal/plugin-notifications-tester",
+      "name": "@internal/plugin-notifications-tester",
+      "purl": "pkg:npm/%40internal/plugin-notifications-tester",
+      "scope": "required",
+      "properties": [
+        {
+          "name": "atruss:ecosystem",
+          "value": "npm"
+        },
+        {
+          "name": "atruss:is_direct",
+          "value": "true"
+        },
+        {
+          "name": "atruss:manifest_files",
+          "value": "packages/app/package.json"
         }
       ]
     },
@@ -2423,7 +2486,7 @@
   ],
   "dependencies": [
     {
-      "ref": "pkg:github/backstage/demo@92e45ffa0f45a709d6f047b6c343a41884164e2c",
+      "ref": "pkg:github/backstage/demo@9c59b8cc3be4e86baff7a4918a18fd3bc4ef19bd",
       "dependsOn": [
         "pkg:npm/%40backstage-community/plugin-badges-backend@0.30.0",
         "pkg:npm/%40backstage-community/plugin-badges@1.0.0",
@@ -2440,6 +2503,8 @@
         "pkg:npm/%40backstage/catalog-model",
         "pkg:npm/%40backstage/cli",
         "pkg:npm/%40backstage/cli-defaults",
+        "pkg:npm/%40backstage/cli-module-ai",
+        "pkg:npm/%40backstage/cli-module-plugin-analyzer",
         "pkg:npm/%40backstage/config",
         "pkg:npm/%40backstage/core-compat-api",
         "pkg:npm/%40backstage/core-components",
@@ -2499,6 +2564,7 @@
         "pkg:npm/%40backstage/theme",
         "pkg:npm/%40backstage/ui",
         "pkg:npm/%40internal/plugin-catalog-backend-module-example-processor",
+        "pkg:npm/%40internal/plugin-notifications-tester",
         "pkg:npm/%40internal/plugin-notifications-tester-backend",
         "pkg:npm/%40jest/environment-jsdom-abstract@30.5.0",
         "pkg:npm/%40opentelemetry/api@1.10.0",
@@ -2597,6 +2663,14 @@
     },
     {
       "ref": "pkg:npm/%40backstage/cli-defaults",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:npm/%40backstage/cli-module-ai",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:npm/%40backstage/cli-module-plugin-analyzer",
       "dependsOn": []
     },
     {
@@ -2833,6 +2907,10 @@
     },
     {
       "ref": "pkg:npm/%40internal/plugin-catalog-backend-module-example-processor",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:npm/%40internal/plugin-notifications-tester",
       "dependsOn": []
     },
     {

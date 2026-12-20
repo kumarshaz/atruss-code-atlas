@@ -1,18 +1,18 @@
 {
   "repository": "grafana/agento11y",
-  "sha": "32584d787569931eda181a9381da5016290ea1ba",
+  "sha": "9db7edf41aa81d53f9e6dbf9c77188bd346e18fd",
   "ecosystem": "Go",
   "metrics": {
-    "files_analyzed": 805,
-    "loc": 278918,
-    "sloc": 237025,
+    "files_analyzed": 872,
+    "loc": 307445,
+    "sloc": 261399,
     "component_count": 281,
     "avg_cyclomatic_complexity": 3.0,
     "max_cyclomatic_complexity": 46,
     "ast_engine": "tree-sitter",
     "avg_cognitive_complexity": 2.89,
     "max_cognitive_complexity": 53,
-    "duplication_pct": 7.86,
+    "duplication_pct": 7.23,
     "dead_code_count": 14,
     "dead_code_symbols": [
       {
@@ -90,14 +90,14 @@
       {
         "file": "dotnet/src/Grafana.Agento11y/Agento11yClient.cs",
         "loc": 3205,
-        "cyclomatic": 535,
+        "cyclomatic": 534,
         "cognitive": 523
       },
       {
         "file": "dotnet/src/Grafana.Agento11y.OpenAI/OpenAIGenerationMapper.cs",
         "loc": 1857,
         "cyclomatic": 273,
-        "cognitive": 323
+        "cognitive": 322
       },
       {
         "file": "dotnet/src/Grafana.Agento11y.Anthropic/AnthropicGenerationMapper.cs",
@@ -192,7 +192,7 @@
       {
         "file": "dotnet/src/Grafana.Agento11y/Config.cs",
         "loc": 428,
-        "cyclomatic": 45,
+        "cyclomatic": 44,
         "cognitive": 32
       },
       {
@@ -521,6 +521,11 @@
       },
       {
         "source_file": "dotnet/examples/Grafana.Agento11y.DevExEmitter/Program.cs",
+        "target_symbol": "Tags",
+        "confidence": 0.8
+      },
+      {
+        "source_file": "dotnet/examples/Grafana.Agento11y.DevExEmitter/Program.cs",
         "target_symbol": "TextBlock",
         "confidence": 0.5
       },
@@ -547,6 +552,11 @@
       {
         "source_file": "dotnet/examples/Grafana.Agento11y.DevExEmitter/Program.cs",
         "target_symbol": "UserTextMessage",
+        "confidence": 0.8
+      },
+      {
+        "source_file": "dotnet/src/Grafana.Agento11y.Anthropic/AnthropicAgento11yOptions.cs",
+        "target_symbol": "Tags",
         "confidence": 0.8
       },
       {
@@ -681,6 +691,11 @@
       },
       {
         "source_file": "dotnet/src/Grafana.Agento11y.Anthropic/AnthropicGenerationMapper.cs",
+        "target_symbol": "Tags",
+        "confidence": 0.8
+      },
+      {
+        "source_file": "dotnet/src/Grafana.Agento11y.Anthropic/AnthropicGenerationMapper.cs",
         "target_symbol": "Text",
         "confidence": 0.5
       },
@@ -723,24 +738,9 @@
         "source_file": "dotnet/src/Grafana.Agento11y.Anthropic/AnthropicGenerationMapper.cs",
         "target_symbol": "ToolResult",
         "confidence": 0.8
-      },
-      {
-        "source_file": "dotnet/src/Grafana.Agento11y.Anthropic/AnthropicGenerationMapper.cs",
-        "target_symbol": "ToolResultPart",
-        "confidence": 0.8
-      },
-      {
-        "source_file": "dotnet/src/Grafana.Agento11y.Anthropic/AnthropicGenerationMapper.cs",
-        "target_symbol": "TryGetProperty",
-        "confidence": 0.8
-      },
-      {
-        "source_file": "dotnet/src/Grafana.Agento11y.Anthropic/AnthropicGenerationMapper.cs",
-        "target_symbol": "Validate",
-        "confidence": 0.8
       }
     ],
-    "test_file_count": 672,
+    "test_file_count": 720,
     "framework": "Go Service",
     "fitness_passed": false,
     "fitness_violation_count": 2
@@ -4459,6 +4459,18 @@
       "line": 1
     },
     {
+      "name": "agent_run",
+      "type": "module",
+      "file": "go/agento11y/agent_run.go",
+      "line": 1
+    },
+    {
+      "name": "agent_run_test",
+      "type": "module",
+      "file": "go/agento11y/agent_run_test.go",
+      "line": 1
+    },
+    {
       "name": "cache_diagnostics",
       "type": "module",
       "file": "go/agento11y/cache_diagnostics.go",
@@ -5653,6 +5665,18 @@
       "line": 1
     },
     {
+      "name": "backlog_test",
+      "type": "module",
+      "file": "plugins/agento11y/internal/agents/claudecode/backlog_test.go",
+      "line": 1
+    },
+    {
+      "name": "compaction_hook_test",
+      "type": "module",
+      "file": "plugins/agento11y/internal/agents/claudecode/compaction_hook_test.go",
+      "line": 1
+    },
+    {
       "name": "export_test",
       "type": "module",
       "file": "plugins/agento11y/internal/agents/claudecode/export_test.go",
@@ -5755,6 +5779,18 @@
       "line": 1
     },
     {
+      "name": "compaction",
+      "type": "module",
+      "file": "plugins/agento11y/internal/agents/claudecode/mapper/compaction.go",
+      "line": 1
+    },
+    {
+      "name": "compaction_test",
+      "type": "module",
+      "file": "plugins/agento11y/internal/agents/claudecode/mapper/compaction_test.go",
+      "line": 1
+    },
+    {
       "name": "hook_integration_test",
       "type": "module",
       "file": "plugins/agento11y/internal/agents/claudecode/mapper/hook_integration_test.go",
@@ -5842,42 +5878,6 @@
       "name": "transcript",
       "type": "module",
       "file": "plugins/agento11y/internal/agents/claudecode/transcript/transcript.go",
-      "line": 1
-    },
-    {
-      "name": "transcript_test",
-      "type": "module",
-      "file": "plugins/agento11y/internal/agents/claudecode/transcript/transcript_test.go",
-      "line": 1
-    },
-    {
-      "name": "userid",
-      "type": "module",
-      "file": "plugins/agento11y/internal/agents/claudecode/userid/userid.go",
-      "line": 1
-    },
-    {
-      "name": "userid_test",
-      "type": "module",
-      "file": "plugins/agento11y/internal/agents/claudecode/userid/userid_test.go",
-      "line": 1
-    },
-    {
-      "name": "desktop",
-      "type": "module",
-      "file": "plugins/agento11y/internal/agents/codex/desktop.go",
-      "line": 1
-    },
-    {
-      "name": "desktop_test",
-      "type": "module",
-      "file": "plugins/agento11y/internal/agents/codex/desktop_test.go",
-      "line": 1
-    },
-    {
-      "name": "hook",
-      "type": "module",
-      "file": "plugins/agento11y/internal/agents/codex/hook.go",
       "line": 1
     },
     {
@@ -6118,24 +6118,24 @@
     }
   ],
   "scorecard": {
-    "overall_score": 40.2,
+    "overall_score": 40.38,
     "overall_grade": "F",
-    "technical_debt_score": 59.8,
-    "remediation_hours": 712.52,
+    "technical_debt_score": 59.62,
+    "remediation_hours": 724.35,
     "dimensions": {
       "code_quality": {
         "name": "Code Quality",
-        "score": 43.21,
+        "score": 44.16,
         "grade": "F",
         "weight": 0.2,
-        "details": "avg_cc=3.00, max_cc=46, duplication=7.86%, dead_code=14"
+        "details": "avg_cc=3.00, max_cc=46, duplication=7.23%, dead_code=14"
       },
       "security": {
         "name": "Security",
         "score": 0.0,
         "grade": "F",
         "weight": 0.2,
-        "details": "vulnerabilities=401, secrets=112, pipeline_security_findings=2"
+        "details": "vulnerabilities=403, secrets=117, pipeline_security_findings=2"
       },
       "maintainability": {
         "name": "Maintainability",
@@ -6153,10 +6153,10 @@
       },
       "dependency_health": {
         "name": "Dependency Health",
-        "score": 97.4,
+        "score": 97.33,
         "grade": "A",
         "weight": 0.15,
-        "details": "dependencies=2793, outdated=0, vulnerable=145, has_lockfile=True"
+        "details": "dependencies=2793, outdated=0, vulnerable=149, has_lockfile=True"
       },
       "pipeline_health": {
         "name": "Pipeline Health",
@@ -36985,7 +36985,9 @@
       "license": null,
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "GHSA-rfgr-cjwv-66j6"
+      ]
     },
     {
       "name": "semver",
@@ -37746,7 +37748,9 @@
       "license": null,
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "GHSA-2mw9-3rwf-qwcg"
+      ]
     },
     {
       "name": "teeny-request",
@@ -45315,6 +45319,19 @@
       "line": 3914
     },
     {
+      "id": "GHSA-rfgr-cjwv-66j6",
+      "package": "semver",
+      "purl": "pkg:npm/semver@7.8.5",
+      "installed_version": "7.8.5",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_CI",
+      "manifest_file": "pnpm-lock.yaml",
+      "line": 4076
+    },
+    {
       "id": "GHSA-343g-5v7x-x325",
       "package": "tar",
       "purl": "pkg:npm/tar@7.5.21",
@@ -45560,6 +45577,19 @@
       "reachability": "UNREACHABLE_DORMANT",
       "manifest_file": "pnpm-lock.yaml",
       "line": 4277
+    },
+    {
+      "id": "GHSA-2mw9-3rwf-qwcg",
+      "package": "tedious",
+      "purl": "pkg:npm/tedious@19.2.1",
+      "installed_version": "19.2.1",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "pnpm-lock.yaml",
+      "line": 4285
     },
     {
       "id": "GHSA-2m5v-pch6-74hx",
@@ -48445,8 +48475,8 @@
       "type": "HIGH_ENTROPY_SECRET",
       "severity": "HIGH",
       "file_source": "plugins/agento11y/internal/agents/claudecode/hook_test.go",
-      "start_line": 1857,
-      "end_line": 1857,
+      "start_line": 1859,
+      "end_line": 1859,
       "redacted_snippet": "const secret = \"glc_***REDACTED***\"",
       "entropy": 4.7069,
       "message": "High-entropy credential candidate (H=4.71 > 4.5) detected."
@@ -48456,8 +48486,8 @@
       "type": "GITHUB_TOKEN",
       "severity": "CRITICAL",
       "file_source": "plugins/agento11y/internal/agents/claudecode/hook_test.go",
-      "start_line": 2845,
-      "end_line": 2845,
+      "start_line": 2847,
+      "end_line": 2847,
       "redacted_snippet": "const secret = \"ghp_***REDACTED***\"",
       "entropy": 5.2219,
       "message": "Potential hardcoded GitHub Personal Access Token detected."
@@ -48467,8 +48497,8 @@
       "type": "HIGH_ENTROPY_SECRET",
       "severity": "HIGH",
       "file_source": "plugins/agento11y/internal/agents/claudecode/mapper/mapper_test.go",
-      "start_line": 724,
-      "end_line": 724,
+      "start_line": 726,
+      "end_line": 726,
       "redacted_snippet": "{Type: \"tool_use\", ID: \"tu_1\", Name: \"Bash\", Input: json.RawMessage(`{\"cmd\":\"deploy.sh\",\"api_key\":\"kR7f***REDACTED***\"}`)},",
       "entropy": 4.585,
       "message": "High-entropy credential candidate (H=4.58 > 4.5) detected."
@@ -48478,8 +48508,8 @@
       "type": "HIGH_ENTROPY_SECRET",
       "severity": "HIGH",
       "file_source": "plugins/agento11y/internal/agents/claudecode/mapper/mapper_test.go",
-      "start_line": 1560,
-      "end_line": 1560,
+      "start_line": 1566,
+      "end_line": 1566,
       "redacted_snippet": "{name: \"secret\", raw: json.RawMessage(`{\"token\":\"glc_***REDACTED***\",\"api_key\":\"kR7fQ2wLmZ9xTb4vNc1JhY6s\"}`)},",
       "entropy": 4.5931,
       "message": "High-entropy credential candidate (H=4.59 > 4.5) detected."
@@ -48489,8 +48519,8 @@
       "type": "HIGH_ENTROPY_SECRET",
       "severity": "HIGH",
       "file_source": "plugins/agento11y/internal/agents/claudecode/mapper/mapper_test.go",
-      "start_line": 1560,
-      "end_line": 1560,
+      "start_line": 1566,
+      "end_line": 1566,
       "redacted_snippet": "{name: \"secret\", raw: json.RawMessage(`{\"token\":\"glc_abcdefghijklmnopqrstuvwx\",\"api_key\":\"kR7f***REDACTED***\"}`)},",
       "entropy": 4.585,
       "message": "High-entropy credential candidate (H=4.58 > 4.5) detected."
@@ -48533,8 +48563,8 @@
       "type": "HIGH_ENTROPY_SECRET",
       "severity": "HIGH",
       "file_source": "plugins/agento11y/internal/agents/codex/hook/handlers_test.go",
-      "start_line": 794,
-      "end_line": 794,
+      "start_line": 825,
+      "end_line": 825,
       "redacted_snippet": "const secret = \"glc_***REDACTED***\" // trufflehog:ignore",
       "entropy": 5.1719,
       "message": "High-entropy credential candidate (H=5.17 > 4.5) detected."
@@ -48543,9 +48573,20 @@
       "rule_id": "ATRUSS-SEC-005",
       "type": "HIGH_ENTROPY_SECRET",
       "severity": "HIGH",
+      "file_source": "plugins/agento11y/internal/agents/codex/mapper/compaction_test.go",
+      "start_line": 14,
+      "end_line": 14,
+      "redacted_snippet": "const fakeSecret = \"glc_***REDACTED***\" // trufflehog:ignore",
+      "entropy": 5.1719,
+      "message": "High-entropy credential candidate (H=5.17 > 4.5) detected."
+    },
+    {
+      "rule_id": "ATRUSS-SEC-005",
+      "type": "HIGH_ENTROPY_SECRET",
+      "severity": "HIGH",
       "file_source": "plugins/agento11y/internal/agents/codex/mapper/mapper_test.go",
-      "start_line": 40,
-      "end_line": 40,
+      "start_line": 41,
+      "end_line": 41,
       "redacted_snippet": "const secret = \"glc_***REDACTED***\"",
       "entropy": 4.7069,
       "message": "High-entropy credential candidate (H=4.71 > 4.5) detected."
@@ -48555,8 +48596,8 @@
       "type": "HIGH_ENTROPY_SECRET",
       "severity": "HIGH",
       "file_source": "plugins/agento11y/internal/agents/codex/mapper/mapper_test.go",
-      "start_line": 120,
-      "end_line": 120,
+      "start_line": 121,
+      "end_line": 121,
       "redacted_snippet": "secret := \"glc_***REDACTED***\"",
       "entropy": 4.7069,
       "message": "High-entropy credential candidate (H=4.71 > 4.5) detected."
@@ -48566,8 +48607,8 @@
       "type": "HIGH_ENTROPY_SECRET",
       "severity": "HIGH",
       "file_source": "plugins/agento11y/internal/agents/codex/mapper/mapper_test.go",
-      "start_line": 197,
-      "end_line": 197,
+      "start_line": 198,
+      "end_line": 198,
       "redacted_snippet": "secret := \"glc_***REDACTED***\"",
       "entropy": 4.7069,
       "message": "High-entropy credential candidate (H=4.71 > 4.5) detected."
@@ -48577,8 +48618,8 @@
       "type": "HIGH_ENTROPY_SECRET",
       "severity": "HIGH",
       "file_source": "plugins/agento11y/internal/agents/copilot/hook/handlers_test.go",
-      "start_line": 261,
-      "end_line": 261,
+      "start_line": 274,
+      "end_line": 274,
       "redacted_snippet": "const secret = \"glc_***REDACTED***\"",
       "entropy": 4.7069,
       "message": "High-entropy credential candidate (H=4.71 > 4.5) detected."
@@ -48588,8 +48629,8 @@
       "type": "HIGH_ENTROPY_SECRET",
       "severity": "HIGH",
       "file_source": "plugins/agento11y/internal/agents/copilot/hook/handlers_test.go",
-      "start_line": 970,
-      "end_line": 970,
+      "start_line": 983,
+      "end_line": 983,
       "redacted_snippet": "const token = \"glc_***REDACTED***\"",
       "entropy": 4.7069,
       "message": "High-entropy credential candidate (H=4.71 > 4.5) detected."
@@ -48599,8 +48640,8 @@
       "type": "HIGH_ENTROPY_SECRET",
       "severity": "HIGH",
       "file_source": "plugins/agento11y/internal/agents/copilot/hook/handlers_test.go",
-      "start_line": 971,
-      "end_line": 971,
+      "start_line": 984,
+      "end_line": 984,
       "redacted_snippet": "const apiKey = \"kR7f***REDACTED***\"",
       "entropy": 4.585,
       "message": "High-entropy credential candidate (H=4.58 > 4.5) detected."
@@ -48643,8 +48684,8 @@
       "type": "HIGH_ENTROPY_SECRET",
       "severity": "HIGH",
       "file_source": "plugins/agento11y/internal/agents/cursor/mapper/mapper_test.go",
-      "start_line": 20,
-      "end_line": 20,
+      "start_line": 21,
+      "end_line": 21,
       "redacted_snippet": "testToken  = \"glc_***REDACTED***\"",
       "entropy": 4.7069,
       "message": "High-entropy credential candidate (H=4.71 > 4.5) detected."
@@ -48654,8 +48695,8 @@
       "type": "HIGH_ENTROPY_SECRET",
       "severity": "HIGH",
       "file_source": "plugins/agento11y/internal/agents/cursor/mapper/mapper_test.go",
-      "start_line": 21,
-      "end_line": 21,
+      "start_line": 22,
+      "end_line": 22,
       "redacted_snippet": "testAPIKey = \"kR7f***REDACTED***\"",
       "entropy": 4.585,
       "message": "High-entropy credential candidate (H=4.58 > 4.5) detected."
@@ -48797,8 +48838,8 @@
       "type": "HIGH_ENTROPY_SECRET",
       "severity": "HIGH",
       "file_source": "plugins/agento11y/internal/history/codex_test.go",
-      "start_line": 499,
-      "end_line": 499,
+      "start_line": 500,
+      "end_line": 500,
       "redacted_snippet": "secret := \"glc_***REDACTED***\"",
       "entropy": 4.5931,
       "message": "High-entropy credential candidate (H=4.59 > 4.5) detected."
@@ -48961,9 +49002,42 @@
       "rule_id": "ATRUSS-SEC-002",
       "type": "GITHUB_TOKEN",
       "severity": "CRITICAL",
+      "file_source": "plugins/agento11y/internal/local/guardreplay_display_test.go",
+      "start_line": 41,
+      "end_line": 41,
+      "redacted_snippet": "const secret = \"ghp_***REDACTED***\"",
+      "entropy": 0.669,
+      "message": "Potential hardcoded GitHub Personal Access Token detected."
+    },
+    {
+      "rule_id": "ATRUSS-SEC-002",
+      "type": "GITHUB_TOKEN",
+      "severity": "CRITICAL",
+      "file_source": "plugins/agento11y/internal/local/guardreplay_source_test.go",
+      "start_line": 172,
+      "end_line": 172,
+      "redacted_snippet": "const secret = \"ghp_***REDACTED***\"",
+      "entropy": 0.669,
+      "message": "Potential hardcoded GitHub Personal Access Token detected."
+    },
+    {
+      "rule_id": "ATRUSS-SEC-002",
+      "type": "GITHUB_TOKEN",
+      "severity": "CRITICAL",
+      "file_source": "plugins/agento11y/internal/local/guardreplay_test.go",
+      "start_line": 16,
+      "end_line": 16,
+      "redacted_snippet": "const replayTestSecret = \"ghp_***REDACTED***\"",
+      "entropy": 0.669,
+      "message": "Potential hardcoded GitHub Personal Access Token detected."
+    },
+    {
+      "rule_id": "ATRUSS-SEC-002",
+      "type": "GITHUB_TOKEN",
+      "severity": "CRITICAL",
       "file_source": "plugins/agento11y/internal/local/server_test.go",
-      "start_line": 4492,
-      "end_line": 4492,
+      "start_line": 4700,
+      "end_line": 4700,
       "redacted_snippet": "`\"parts\":[{\"kind\":\"tool_call\",\"tool_call\":{\"id\":\"c1\",\"name\":\"Bash\",\"input_json\":{\"command\":\"echo ghp_***REDACTED***\"}}}]}]}}`",
       "entropy": 0.669,
       "message": "Potential hardcoded GitHub Personal Access Token detected."
@@ -48973,10 +49047,21 @@
       "type": "GITHUB_TOKEN",
       "severity": "CRITICAL",
       "file_source": "plugins/agento11y/internal/local/server_test.go",
-      "start_line": 4500,
-      "end_line": 4500,
+      "start_line": 4708,
+      "end_line": 4708,
       "redacted_snippet": "assert.NotContains(t, string(raw), \"ghp_***REDACTED***\")",
       "entropy": 0.669,
+      "message": "Potential hardcoded GitHub Personal Access Token detected."
+    },
+    {
+      "rule_id": "ATRUSS-SEC-002",
+      "type": "GITHUB_TOKEN",
+      "severity": "CRITICAL",
+      "file_source": "plugins/agento11y/internal/local/server_test.go",
+      "start_line": 4955,
+      "end_line": 4955,
+      "redacted_snippet": "transcriptGitHubPA = \"ghp_***REDACTED***\"",
+      "entropy": 5.2219,
       "message": "Potential hardcoded GitHub Personal Access Token detected."
     },
     {

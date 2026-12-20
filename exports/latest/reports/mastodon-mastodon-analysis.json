@@ -1,11 +1,11 @@
 {
   "repository": "mastodon/mastodon",
-  "sha": "a86e3ea2f8f4cdaf5c6bb648703fb8b4c7fc8c9d",
+  "sha": "404178eb7d9a31ea55464c1811dff2eb26fcafe5",
   "ecosystem": "Ruby",
   "metrics": {
-    "files_analyzed": 3380,
-    "loc": 198611,
-    "sloc": 148707,
+    "files_analyzed": 3394,
+    "loc": 199260,
+    "sloc": 149187,
     "component_count": 255,
     "avg_cyclomatic_complexity": 5.55,
     "max_cyclomatic_complexity": 110,
@@ -1202,7 +1202,7 @@
             },
             {
               "name": "Set up Ruby",
-              "uses": "ruby/setup-ruby@7eaac3fe3108dfb746bef3a3c1a21344d57923c7",
+              "uses": "ruby/setup-ruby@d04e0ade5751d863a3a446549819cebffb0a6973",
               "with": {
                 "bundler-cache": true
               }
@@ -1413,7 +1413,7 @@
             },
             {
               "name": "Run Chromatic",
-              "uses": "chromaui/action@2bf39c5491a49e013e1be4f110a28999b2057601",
+              "uses": "chromaui/action@eebcb78905f6b78acdca530daa021bce5502cb90",
               "with": {
                 "projectToken": "${{ secrets.CHROMATIC_PROJECT_TOKEN }}",
                 "zip": true,
@@ -1513,14 +1513,14 @@
             },
             {
               "name": "Initialize CodeQL",
-              "uses": "github/codeql-action/init@915412ff23e8b7659517e607487dbeae018f2934",
+              "uses": "github/codeql-action/init@819595899d1cfe1cc8699600736abce75d59edb3",
               "with": {
                 "languages": "${{ matrix.language }}"
               }
             },
             {
               "name": "Perform CodeQL Analysis",
-              "uses": "github/codeql-action/analyze@915412ff23e8b7659517e607487dbeae018f2934",
+              "uses": "github/codeql-action/analyze@819595899d1cfe1cc8699600736abce75d59edb3",
               "with": {
                 "category": "/language:${{matrix.language}}"
               }
@@ -2002,7 +2002,7 @@
             },
             {
               "name": "Set up Ruby",
-              "uses": "ruby/setup-ruby@7eaac3fe3108dfb746bef3a3c1a21344d57923c7",
+              "uses": "ruby/setup-ruby@d04e0ade5751d863a3a446549819cebffb0a6973",
               "with": {
                 "bundler-cache": true
               }
@@ -3060,6 +3060,12 @@
       "line": 1
     },
     {
+      "name": "directory_controller",
+      "type": "module",
+      "file": "app/controllers/directory_controller.rb",
+      "line": 1
+    },
+    {
       "name": "emojis_controller",
       "type": "module",
       "file": "app/controllers/emojis_controller.rb",
@@ -3522,6 +3528,18 @@
       "line": 1
     },
     {
+      "name": "avatars_controller",
+      "type": "module",
+      "file": "app/controllers/admin/accounts/avatars_controller.rb",
+      "line": 1
+    },
+    {
+      "name": "headers_controller",
+      "type": "module",
+      "file": "app/controllers/admin/accounts/headers_controller.rb",
+      "line": 1
+    },
+    {
       "name": "moderation_actions_controller",
       "type": "module",
       "file": "app/controllers/admin/accounts/moderation_actions_controller.rb",
@@ -3780,12 +3798,6 @@
       "line": 1
     },
     {
-      "name": "registrations_controller",
-      "type": "module",
-      "file": "app/controllers/api/fasp/registrations_controller.rb",
-      "line": 1
-    },
-    {
       "name": "backfill_requests_controller",
       "type": "module",
       "file": "app/controllers/api/fasp/data_sharing/v0/backfill_requests_controller.rb",
@@ -3807,6 +3819,12 @@
       "name": "responses_controller",
       "type": "module",
       "file": "app/controllers/api/fasp/debug/v0/callback/responses_controller.rb",
+      "line": 1
+    },
+    {
+      "name": "completions_controller",
+      "type": "module",
+      "file": "app/controllers/api/fasp/registration/completions_controller.rb",
       "line": 1
     },
     {
@@ -4455,24 +4473,6 @@
       "name": "list_controller",
       "type": "module",
       "file": "app/controllers/api/v1/timelines/list_controller.rb",
-      "line": 1
-    },
-    {
-      "name": "public_controller",
-      "type": "module",
-      "file": "app/controllers/api/v1/timelines/public_controller.rb",
-      "line": 1
-    },
-    {
-      "name": "tag_controller",
-      "type": "module",
-      "file": "app/controllers/api/v1/timelines/tag_controller.rb",
-      "line": 1
-    },
-    {
-      "name": "topic_controller",
-      "type": "module",
-      "file": "app/controllers/api/v1/timelines/topic_controller.rb",
       "line": 1
     },
     {
@@ -5814,9 +5814,9 @@
     },
     {
       "name": "opentelemetry-api",
-      "version": "1.11.0",
+      "version": "1.12.0",
       "ecosystem": "gem",
-      "purl": "pkg:gem/opentelemetry-api@1.11.0",
+      "purl": "pkg:gem/opentelemetry-api@1.12.0",
       "manifest_file": "Gemfile",
       "line": 107,
       "is_direct": true,
@@ -5905,9 +5905,9 @@
     },
     {
       "name": "opentelemetry-instrumentation-http",
-      "version": "0.30.0",
+      "version": "0.31.0",
       "ecosystem": "gem",
-      "purl": "pkg:gem/opentelemetry-instrumentation-http@0.30.0",
+      "purl": "pkg:gem/opentelemetry-instrumentation-http@0.31.0",
       "manifest_file": "Gemfile",
       "line": 116,
       "is_direct": true,
@@ -6191,9 +6191,9 @@
     },
     {
       "name": "webmock",
-      "version": "3.18",
+      "version": "5.0",
       "ecosystem": "gem",
-      "purl": "pkg:gem/webmock@3.18",
+      "purl": "pkg:gem/webmock@5.0",
       "manifest_file": "Gemfile",
       "line": 161,
       "is_direct": true,
@@ -6952,9 +6952,9 @@
     },
     {
       "name": "@vitejs/plugin-legacy",
-      "version": "8.2.4",
+      "version": "8.2.5",
       "ecosystem": "npm",
-      "purl": "pkg:npm/%40vitejs/plugin-legacy@8.2.4",
+      "purl": "pkg:npm/%40vitejs/plugin-legacy@8.2.5",
       "manifest_file": "package.json",
       "line": 62,
       "is_direct": true,
@@ -7316,9 +7316,9 @@
     },
     {
       "name": "js-yaml",
-      "version": "5.5.1",
+      "version": "5.6.0",
       "ecosystem": "npm",
-      "purl": "pkg:npm/js-yaml@5.5.1",
+      "purl": "pkg:npm/js-yaml@5.6.0",
       "manifest_file": "package.json",
       "line": 90,
       "is_direct": true,
@@ -7615,9 +7615,9 @@
     },
     {
       "name": "sass",
-      "version": "1.108.2",
+      "version": "1.109.0",
       "ecosystem": "npm",
-      "purl": "pkg:npm/sass@1.108.2",
+      "purl": "pkg:npm/sass@1.109.0",
       "manifest_file": "package.json",
       "line": 113,
       "is_direct": true,
@@ -8421,9 +8421,9 @@
     },
     {
       "name": "playwright",
-      "version": "1.65.2",
+      "version": "1.66.0",
       "ecosystem": "npm",
-      "purl": "pkg:npm/playwright@1.65.2",
+      "purl": "pkg:npm/playwright@1.66.0",
       "manifest_file": "package.json",
       "line": 177,
       "is_direct": true,
@@ -8590,9 +8590,9 @@
     },
     {
       "name": "jsdom",
-      "version": "31.0.1",
+      "version": "31.2.0",
       "ecosystem": "npm",
-      "purl": "pkg:npm/jsdom@31.0.1",
+      "purl": "pkg:npm/jsdom@31.2.0",
       "manifest_file": "streaming/package.json",
       "line": 25,
       "is_direct": true,
@@ -8655,9 +8655,9 @@
     },
     {
       "name": "ws",
-      "version": "8.23.1",
+      "version": "8.23.2",
       "ecosystem": "npm",
-      "purl": "pkg:npm/ws@8.23.1",
+      "purl": "pkg:npm/ws@8.23.2",
       "manifest_file": "streaming/package.json",
       "line": 30,
       "is_direct": true,
@@ -10104,28 +10104,28 @@
       "relationship": "PACKAGED_BY"
     },
     {
-      "source": "bd72564c-d463-4428-9faa-9b52e76740ec",
+      "source": "df3e1009-7298-4fcd-9dcf-dc85ef2d9907",
       "source_type": "code_module",
       "target": "build-container-image.yml#build-image",
       "target_type": "ci_job",
       "relationship": "BUILT_BY"
     },
     {
-      "source": "bd72564c-d463-4428-9faa-9b52e76740ec",
+      "source": "df3e1009-7298-4fcd-9dcf-dc85ef2d9907",
       "source_type": "code_module",
       "target": "${{ inputs.file_to_build }}",
       "target_type": "container",
       "relationship": "PACKAGED_BY"
     },
     {
-      "source": "bd72564c-d463-4428-9faa-9b52e76740ec",
+      "source": "df3e1009-7298-4fcd-9dcf-dc85ef2d9907",
       "source_type": "code_module",
       "target": "Dockerfile",
       "target_type": "container",
       "relationship": "PACKAGED_BY"
     },
     {
-      "source": "bd72564c-d463-4428-9faa-9b52e76740ec",
+      "source": "df3e1009-7298-4fcd-9dcf-dc85ef2d9907",
       "source_type": "code_module",
       "target": "docker-compose.yml",
       "target_type": "container",

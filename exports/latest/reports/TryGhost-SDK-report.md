@@ -6,7 +6,7 @@ description: Arc42 and Pipeline report for TryGhost/SDK
 # Repository Architecture Analysis: TryGhost/SDK
 
 ## Metadata
-- **SHA**: `dc84baab027be42326cc2a56634af52e68fbaca7`
+- **SHA**: `dd9118b0c7f3cacb5fb1a5629ad5223251416645`
 - **Primary Ecosystem**: JavaScript/TypeScript
 
 ## Quality Metrics
@@ -33,7 +33,7 @@ description: Arc42 and Pipeline report for TryGhost/SDK
 
 ## Context
 - **Repository**: `TryGhost/SDK`
-- **SHA**: `dc84baab027be42326cc2a56634af52e68fbaca7`
+- **SHA**: `dd9118b0c7f3cacb5fb1a5629ad5223251416645`
 - **Ecosystem**: JavaScript/TypeScript
 - **Framework**: React (Vite)
 
@@ -49,7 +49,7 @@ graph TD;
   classDef atlasTarget fill:#005227,stroke:#8bd99b,stroke-width:1.5px,color:#a7f6b6
   classDef atlasAlert fill:#93000a,stroke:#ffb4ab,stroke-width:1.5px,color:#ffdad6
   classDef atlasMore fill:#252a31,stroke:#8d9199,stroke-dasharray:4 4,color:#c3c6cf
-    a4438043_f869_4b4d_8fee_77bdaa228eea["a4438043-f869-4b4d-8fee-77bdaa228eea : MODULE"]:::atlasJob
+    f4138400_6920_4d93_8f7a_a9c1470ea25c["f4138400-6920-4d93-8f7a-a9c1470ea25c : MODULE"]:::atlasJob
     _tryghost_admin_api["@tryghost/admin-api : MODULE"]:::atlasJob
     _tryghost_color_utils["@tryghost/color-utils : MODULE"]:::atlasJob
     _tryghost_config_url_helpers["@tryghost/config-url-helpers : MODULE"]:::atlasJob
@@ -81,11 +81,11 @@ graph TD;
     repo_root --> _tryghost_string
     repo_root --> _tryghost_timezone_data
     repo_root --> _tryghost_url_utils
-    repo_root --> a4438043_f869_4b4d_8fee_77bdaa228eea
+    repo_root --> f4138400_6920_4d93_8f7a_a9c1470ea25c
 ```
 
 ## Component Details
-- **a4438043-f869-4b4d-8fee-77bdaa228eea** (`package.json`): MODULE
+- **f4138400-6920-4d93-8f7a-a9c1470ea25c** (`package.json`): MODULE
 - **@tryghost/admin-api** (`packages/admin-api/package.json`): MODULE
 - **@tryghost/color-utils** (`packages/color-utils/package.json`): MODULE
 - **@tryghost/config-url-helpers** (`packages/config-url-helpers/package.json`): MODULE
@@ -145,14 +145,14 @@ graph TD;
 - **Dependencies Parsed**: 160 | **Vulnerabilities**: 0 | **Secrets**: 0
 
 ### Inventory Sample
-- `@babel/cli` `7.29.17` (npm, `packages/helpers-gatsby/package.json`)
-- `@babel/core` `7.29.17` (npm, `packages/content-api/package.json`)
-- `@babel/core` `7.29.17` (npm, `packages/helpers-gatsby/package.json`)
-- `@babel/core` `7.29.17` (npm, `packages/helpers/package.json`)
+- `@babel/cli` `7.29.20` (npm, `packages/helpers-gatsby/package.json`)
+- `@babel/core` `7.29.20` (npm, `packages/content-api/package.json`)
+- `@babel/core` `7.29.20` (npm, `packages/helpers-gatsby/package.json`)
+- `@babel/core` `7.29.20` (npm, `packages/helpers/package.json`)
 - `@babel/polyfill` `7.12.1` (npm, `packages/content-api/package.json`)
 - `@babel/polyfill` `7.12.1` (npm, `packages/helpers/package.json`)
-- `@babel/preset-env` `7.29.17` (npm, `packages/content-api/package.json`)
-- `@babel/preset-env` `7.29.17` (npm, `packages/helpers-gatsby/package.json`)
+- `@babel/preset-env` `7.29.20` (npm, `packages/content-api/package.json`)
+- `@babel/preset-env` `7.29.20` (npm, `packages/helpers-gatsby/package.json`)
 - `@babel/preset-react` `7.29.17` (npm, `packages/helpers-gatsby/package.json`)
 - `@eslint/compat` `2.1.1` (npm, `package.json`)
 - `@eslint/eslintrc` `3.3.7` (npm, `package.json`)
@@ -170,8 +170,8 @@ graph TD;
 - `@rollup/plugin-terser` `1.1.0` (npm, `packages/content-api/package.json`)
 - `@rollup/plugin-terser` `1.1.0` (npm, `packages/helpers/package.json`)
 - `@rollup/plugin-terser` `1.1.0` (npm, `packages/timezone-data/package.json`)
-- `@rollup/plugin-typescript` `12.3.1` (npm, `packages/color-utils/package.json`)
-- `@rollup/plugin-typescript` `12.3.1` (npm, `packages/timezone-data/package.json`)
+- `@rollup/plugin-typescript` `12.4.0` (npm, `packages/color-utils/package.json`)
+- `@rollup/plugin-typescript` `12.4.0` (npm, `packages/timezone-data/package.json`)
 - `@tryghost/config-url-helpers` `1.0.33` (npm, `packages/url-utils/package.json`)
 - `@tryghost/errors` `3.4.8` (npm, `packages/release-utils/package.json`)
 - `@tryghost/helpers` `1.1.112` (npm, `packages/helpers-gatsby/package.json`)

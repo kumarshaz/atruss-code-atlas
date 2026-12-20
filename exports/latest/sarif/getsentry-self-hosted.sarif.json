@@ -768,6 +768,32 @@
           }
         },
         {
+          "ruleId": "ATRUSS-ARCH-005",
+          "level": "warning",
+          "message": {
+            "text": "Repository duplication_pct (49.16) exceeds policy threshold (15.0)."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "install/migrate-replay-storage.py",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 1,
+                  "endLine": 1
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "MEDIUM",
+            "category": "architecture",
+            "repository": "getsentry/self-hosted"
+          }
+        },
+        {
           "ruleId": "GHSA-g6cj-pr64-35w5",
           "level": "warning",
           "message": {
@@ -924,32 +950,6 @@
           }
         },
         {
-          "ruleId": "ATRUSS-ARCH-005",
-          "level": "warning",
-          "message": {
-            "text": "Repository duplication_pct (51.68) exceeds policy threshold (15.0)."
-          },
-          "locations": [
-            {
-              "physicalLocation": {
-                "artifactLocation": {
-                  "uri": "scripts/recover_seaweedfs_kek.py",
-                  "uriBaseId": "%SRCROOT%"
-                },
-                "region": {
-                  "startLine": 1,
-                  "endLine": 1
-                }
-              }
-            }
-          ],
-          "properties": {
-            "severity": "MEDIUM",
-            "category": "architecture",
-            "repository": "getsentry/self-hosted"
-          }
-        },
-        {
           "ruleId": "ATRUSS-SEC-004",
           "level": "error",
           "message": {
@@ -963,8 +963,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 135,
-                  "endLine": 141
+                  "startLine": 141,
+                  "endLine": 147
                 }
               }
             }

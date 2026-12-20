@@ -6,7 +6,7 @@ description: Arc42 and Pipeline report for bitwarden/ai-plugins
 # Repository Architecture Analysis: bitwarden/ai-plugins
 
 ## Metadata
-- **SHA**: `05c3b81f39127d51e3b1aea6c9c4da9b3cd50421`
+- **SHA**: `ce0bf7be2a6e9a324e6c61fe5b5dd59ed074b31a`
 - **Primary Ecosystem**: JavaScript/TypeScript
 
 ## Quality Metrics
@@ -27,13 +27,13 @@ description: Arc42 and Pipeline report for bitwarden/ai-plugins
 - **max_cognitive_complexity**: 137
 - **max_cyclomatic_complexity**: 98
 - **sloc**: 10824
-- **test_file_count**: 31
+- **test_file_count**: 33
 
 # Architecture: bitwarden/ai-plugins
 
 ## Context
 - **Repository**: `bitwarden/ai-plugins`
-- **SHA**: `05c3b81f39127d51e3b1aea6c9c4da9b3cd50421`
+- **SHA**: `ce0bf7be2a6e9a324e6c61fe5b5dd59ed074b31a`
 - **Ecosystem**: JavaScript/TypeScript
 - **Framework**: React
 

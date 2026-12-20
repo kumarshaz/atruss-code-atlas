@@ -287,7 +287,7 @@
           "ruleId": "ATRUSS-PIPE-011",
           "level": "error",
           "message": {
-            "text": "Workflow omits explicit 'permissions:' block, inheriting default GITHUB_TOKEN permissions."
+            "text": "Job 'build-sentry-native' omits least-privilege 'permissions:' or sets write-all."
           },
           "locations": [
             {
@@ -297,8 +297,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 3,
-                  "endLine": 11
+                  "startLine": 31,
+                  "endLine": 90
                 }
               }
             }
@@ -338,6 +338,33 @@
           }
         },
         {
+          "ruleId": "ATRUSS-PIPE-011",
+          "level": "error",
+          "message": {
+            "text": "Job 'build-sentry' omits least-privilege 'permissions:' or sets write-all."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": ".github/workflows/build.yml",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 92,
+                  "endLine": 389
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "HIGH",
+            "category": "pipeline",
+            "repository": "getsentry/sentry-dotnet",
+            "remediation": "Declare explicit least-privilege 'permissions:' (for example, contents: read) at the workflow or job level."
+          }
+        },
+        {
           "ruleId": "ATRUSS-PIPE-012",
           "level": "note",
           "message": {
@@ -352,7 +379,7 @@
                 },
                 "region": {
                   "startLine": 92,
-                  "endLine": 382
+                  "endLine": 389
                 }
               }
             }
@@ -395,6 +422,60 @@
           "ruleId": "ATRUSS-PIPE-012",
           "level": "note",
           "message": {
+            "text": "Job 'coverage' omits 'timeout-minutes', risking 360-minute hung runners."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": ".github/workflows/build.yml",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 391,
+                  "endLine": 421
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "LOW",
+            "category": "pipeline",
+            "repository": "getsentry/sentry-dotnet",
+            "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
+          }
+        },
+        {
+          "ruleId": "ATRUSS-PIPE-011",
+          "level": "error",
+          "message": {
+            "text": "Job 'integration-test' omits least-privilege 'permissions:' or sets write-all."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": ".github/workflows/build.yml",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 430,
+                  "endLine": 520
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "HIGH",
+            "category": "pipeline",
+            "repository": "getsentry/sentry-dotnet",
+            "remediation": "Declare explicit least-privilege 'permissions:' (for example, contents: read) at the workflow or job level."
+          }
+        },
+        {
+          "ruleId": "ATRUSS-PIPE-012",
+          "level": "note",
+          "message": {
             "text": "Job 'integration-test' omits 'timeout-minutes', risking 360-minute hung runners."
           },
           "locations": [
@@ -405,8 +486,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 390,
-                  "endLine": 459
+                  "startLine": 430,
+                  "endLine": 520
                 }
               }
             }
@@ -416,6 +497,33 @@
             "category": "pipeline",
             "repository": "getsentry/sentry-dotnet",
             "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
+          }
+        },
+        {
+          "ruleId": "ATRUSS-PIPE-011",
+          "level": "error",
+          "message": {
+            "text": "Job 'ms-build' omits least-privilege 'permissions:' or sets write-all."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": ".github/workflows/build.yml",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 522,
+                  "endLine": 574
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "HIGH",
+            "category": "pipeline",
+            "repository": "getsentry/sentry-dotnet",
+            "remediation": "Declare explicit least-privilege 'permissions:' (for example, contents: read) at the workflow or job level."
           }
         },
         {
@@ -432,8 +540,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 461,
-                  "endLine": 513
+                  "startLine": 522,
+                  "endLine": 574
                 }
               }
             }
@@ -459,8 +567,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 468,
-                  "endLine": 468
+                  "startLine": 529,
+                  "endLine": 529
                 }
               }
             }
@@ -470,6 +578,33 @@
             "category": "pipeline",
             "repository": "getsentry/sentry-dotnet",
             "remediation": "Set 'with: persist-credentials: false' on actions/checkout steps in jobs that upload artifacts."
+          }
+        },
+        {
+          "ruleId": "ATRUSS-PIPE-011",
+          "level": "error",
+          "message": {
+            "text": "Job 'trim-analysis' omits least-privilege 'permissions:' or sets write-all."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": ".github/workflows/build.yml",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 576,
+                  "endLine": 631
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "HIGH",
+            "category": "pipeline",
+            "repository": "getsentry/sentry-dotnet",
+            "remediation": "Declare explicit least-privilege 'permissions:' (for example, contents: read) at the workflow or job level."
           }
         },
         {
@@ -486,8 +621,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 515,
-                  "endLine": 571
+                  "startLine": 576,
+                  "endLine": 631
                 }
               }
             }
@@ -497,6 +632,33 @@
             "category": "pipeline",
             "repository": "getsentry/sentry-dotnet",
             "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
+          }
+        },
+        {
+          "ruleId": "ATRUSS-PIPE-011",
+          "level": "error",
+          "message": {
+            "text": "Job 'build-samples' omits least-privilege 'permissions:' or sets write-all."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": ".github/workflows/build.yml",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 634,
+                  "endLine": 694
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "HIGH",
+            "category": "pipeline",
+            "repository": "getsentry/sentry-dotnet",
+            "remediation": "Declare explicit least-privilege 'permissions:' (for example, contents: read) at the workflow or job level."
           }
         },
         {
@@ -513,8 +675,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 574,
-                  "endLine": 634
+                  "startLine": 634,
+                  "endLine": 694
                 }
               }
             }
@@ -540,8 +702,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 597,
-                  "endLine": 597
+                  "startLine": 657,
+                  "endLine": 657
                 }
               }
             }
@@ -551,6 +713,33 @@
             "category": "pipeline",
             "repository": "getsentry/sentry-dotnet",
             "remediation": "Set 'with: persist-credentials: false' on actions/checkout steps in jobs that upload artifacts."
+          }
+        },
+        {
+          "ruleId": "ATRUSS-PIPE-011",
+          "level": "error",
+          "message": {
+            "text": "Job 'test-solution-filters' omits least-privilege 'permissions:' or sets write-all."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": ".github/workflows/build.yml",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 696,
+                  "endLine": 711
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "HIGH",
+            "category": "pipeline",
+            "repository": "getsentry/sentry-dotnet",
+            "remediation": "Declare explicit least-privilege 'permissions:' (for example, contents: read) at the workflow or job level."
           }
         },
         {
@@ -567,8 +756,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 636,
-                  "endLine": 651
+                  "startLine": 696,
+                  "endLine": 711
                 }
               }
             }
@@ -1027,7 +1216,7 @@
                 },
                 "region": {
                   "startLine": 2,
-                  "endLine": 8
+                  "endLine": 13
                 }
               }
             }
@@ -1053,8 +1242,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 15,
-                  "endLine": 85
+                  "startLine": 20,
+                  "endLine": 109
                 }
               }
             }
@@ -1080,8 +1269,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 28,
-                  "endLine": 28
+                  "startLine": 33,
+                  "endLine": 33
                 }
               }
             }
@@ -1107,8 +1296,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 39,
-                  "endLine": 39
+                  "startLine": 44,
+                  "endLine": 44
                 }
               }
             }
@@ -1124,7 +1313,7 @@
           "ruleId": "ATRUSS-PIPE-009",
           "level": "error",
           "message": {
-            "text": "Job 'format-code' step 7 interpolates untrusted event context or writes untrusted data to $GITHUB_ENV/$GITHUB_PATH."
+            "text": "Job 'format-code' step 5 interpolates untrusted event context or writes untrusted data to $GITHUB_ENV/$GITHUB_PATH."
           },
           "locations": [
             {
@@ -1134,8 +1323,35 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 75,
-                  "endLine": 85
+                  "startLine": 62,
+                  "endLine": 73
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "CRITICAL",
+            "category": "pipeline",
+            "repository": "getsentry/sentry-dotnet",
+            "remediation": "Pass untrusted GitHub context values through intermediate step 'env:' variables, quote shell expansions, and avoid writing untrusted data to $GITHUB_ENV or $GITHUB_PATH."
+          }
+        },
+        {
+          "ruleId": "ATRUSS-PIPE-009",
+          "level": "error",
+          "message": {
+            "text": "Job 'format-code' step 9 interpolates untrusted event context or writes untrusted data to $GITHUB_ENV/$GITHUB_PATH."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": ".github/workflows/format-code.yml",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 98,
+                  "endLine": 109
                 }
               }
             }
@@ -1432,7 +1648,7 @@
                 },
                 "region": {
                   "startLine": 16,
-                  "endLine": 37
+                  "endLine": 41
                 }
               }
             }
@@ -1904,7 +2120,7 @@
           "ruleId": "ATRUSS-ARCH-005",
           "level": "warning",
           "message": {
-            "text": "Repository duplication_pct (88.79) exceeds policy threshold (15.0)."
+            "text": "Repository duplication_pct (88.75) exceeds policy threshold (15.0)."
           },
           "locations": [
             {
@@ -1930,7 +2146,7 @@
           "ruleId": "ATRUSS-ARCH-005",
           "level": "warning",
           "message": {
-            "text": "Repository max_cognitive_complexity (41.0) exceeds policy threshold (25.0)."
+            "text": "Repository max_cognitive_complexity (37.0) exceeds policy threshold (25.0)."
           },
           "locations": [
             {

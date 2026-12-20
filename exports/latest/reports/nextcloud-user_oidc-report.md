@@ -6,7 +6,7 @@ description: Arc42 and Pipeline report for nextcloud/user_oidc
 # Repository Architecture Analysis: nextcloud/user_oidc
 
 ## Metadata
-- **SHA**: `fc582ca1918b9c4220df2b866c7f6c2b060ad432`
+- **SHA**: `9c0b0a44621e0c937a69e6baa3513c3575345df9`
 - **Primary Ecosystem**: PHP
 
 ## Quality Metrics
@@ -23,7 +23,7 @@ description: Arc42 and Pipeline report for nextcloud/user_oidc
 - **fitness_violation_count**: 0
 - **framework**: Symfony
 - **import_edges**: 0 entry(ies)
-- **loc**: 13013
+- **loc**: 13012
 - **max_cognitive_complexity**: 0
 - **max_cyclomatic_complexity**: 0
 - **sloc**: 9167
@@ -33,7 +33,7 @@ description: Arc42 and Pipeline report for nextcloud/user_oidc
 
 ## Context
 - **Repository**: `nextcloud/user_oidc`
-- **SHA**: `fc582ca1918b9c4220df2b866c7f6c2b060ad432`
+- **SHA**: `9c0b0a44621e0c937a69e6baa3513c3575345df9`
 - **Ecosystem**: PHP
 - **Framework**: Symfony
 
@@ -160,22 +160,22 @@ Showing top 60 representative components out of 112 across 6 module group(s):
 
 ## 6-Dimension Repository Scorecard
 
-- **Overall Grade**: `D` (60.36/100)
-- **Technical Debt Score**: 39.64
-- **Estimated Remediation Effort**: 66.91h
+- **Overall Grade**: `D` (60.37/100)
+- **Technical Debt Score**: 39.63
+- **Estimated Remediation Effort**: 63.41h
 
 | Dimension | Grade | Score | Weight | Details |
 | :--- | :---: | :---: | :---: | :--- |
 | Code Quality | `A` | 100.00 | 0.20 | avg_cc=0.00, max_cc=0, duplication=0.00%, dead_code=0 |
-| Dependency Health | `A` | 99.08 | 0.15 | dependencies=1245, outdated=0, vulnerable=23, has_lockfile=True |
+| Dependency Health | `A` | 99.12 | 0.15 | dependencies=1247, outdated=0, vulnerable=22, has_lockfile=True |
 | Maintainability | `A` | 100.00 | 0.15 | avg_cognitive=0.00, max_cognitive=0, fitness_violations=0, oversized_files=0 |
-| Pipeline Health | `F` | 0.00 | 0.15 | workflows=16, operational_antipatterns=33, parallel_branches=True |
-| Security | `F` | 0.00 | 0.20 | vulnerabilities=19, secrets=3, pipeline_security_findings=6 |
+| Pipeline Health | `F` | 0.00 | 0.15 | workflows=15, operational_antipatterns=29, parallel_branches=True |
+| Security | `F` | 0.00 | 0.20 | vulnerabilities=17, secrets=3, pipeline_security_findings=6 |
 | Test Coverage | `C` | 70.00 | 0.15 | coverage=unavailable, ci_test_job=True, test_files_detected=True |
 
 ## Supply Chain Dependencies, Vulnerabilities & Secrets
 
-- **Dependencies Parsed**: 1245 | **Vulnerabilities**: 19 | **Secrets**: 3
+- **Dependencies Parsed**: 1247 | **Vulnerabilities**: 17 | **Secrets**: 3
 
 ### Known Vulnerabilities (OSV)
 - **[MEDIUM] `GHSA-27r3-jxmh-p828`** `body-parser` `2.3.0` (fixed: `none`, UNREACHABLE_DORMANT)
@@ -195,8 +195,6 @@ Showing top 60 representative components out of 112 across 6 module group(s):
 - **[MEDIUM] `GHSA-g3ch-rx76-35fx`** `vue-template-compiler` `2.7.16` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-g3ch-rx76-35fx`** `vue-template-compiler` `2.7.16` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-g3hv-75wg-m249`** `minimatch` `9.0.9` (fixed: `none`, UNREACHABLE_DORMANT)
-- **[MEDIUM] `GHSA-hrxw-jjj6-2g2j`** `dompurify` `3.4.17` (fixed: `none`, UNREACHABLE_DORMANT)
-- **[MEDIUM] `GHSA-qm7q-q8h9-jg8q`** `dompurify` `3.4.17` (fixed: `none`, UNREACHABLE_DORMANT)
 
 ### Secret Findings (Redacted)
 - **[HIGH] `ATRUSS-SEC-005`** at `l10n/ja.js:13` (`"Failed to decrypt the ID4ME provider client secret" : "ID4M***REDACTED***",`)
@@ -230,11 +228,11 @@ Showing top 60 representative components out of 112 across 6 module group(s):
 - `@nextcloud/router` `3.2.0` (npm, `package-lock.json`)
 - `@nextcloud/stylelint-config` `3.2.2` (npm, `package-lock.json`)
 - `@nextcloud/stylelint-config` `3.2.2` (npm, `package.json`)
-- `@nextcloud/vue` `9.14.1` (npm, `package-lock.json`)
-- `@nextcloud/vue` `9.14.1` (npm, `package.json`)
+- `@nextcloud/vue` `9.15.0` (npm, `package-lock.json`)
+- `@nextcloud/vue` `9.15.0` (npm, `package.json`)
 - `@nextcloud/webpack-vue-config` `7.1.0` (npm, `package-lock.json`)
 - `@nextcloud/webpack-vue-config` `7.1.0` (npm, `package.json`)
-- ... (+1215 more dependencies)
+- ... (+1217 more dependencies)
 
 ## Section 7: Code-to-Cloud Deployment Traceability
 
@@ -276,9 +274,16 @@ graph TD;
   classDef atlasTarget fill:#005227,stroke:#8bd99b,stroke-width:1.5px,color:#a7f6b6
   classDef atlasAlert fill:#93000a,stroke:#ffb4ab,stroke-width:1.5px,color:#ffdad6
   classDef atlasMore fill:#252a31,stroke:#8d9199,stroke-dasharray:4 4,color:#c3c6cf
-  pipeline_root(["nextcloud/user_oidc (16 workflows)"]):::atlasRoot
-  subgraph sg_grp_0_CI___Verification["CI & Verification (9 workflows · 18 jobs)"]
+  pipeline_root(["nextcloud/user_oidc (15 workflows)"]):::atlasRoot
+  subgraph sg_grp_0_CI___Verification["CI & Verification (9 workflows · 16 jobs)"]
     direction TB
+    subgraph sg_wf_3_Integration_tests["Integration tests (1 jobs)"]
+      direction TB
+      wf_3_Integration_tests(["Trigger: Integration tests"]):::atlasWorkflow
+      job_3_integration["integration"]:::atlasJob
+      wf_3_Integration_tests --> job_3_integration
+    end
+    pipeline_root --> wf_3_Integration_tests
     subgraph sg_wf_4_Lint_eslint["Lint eslint (3 jobs)"]
       direction TB
       wf_4_Lint_eslint(["Trigger: Lint eslint"]):::atlasWorkflow
@@ -302,44 +307,20 @@ graph TD;
       wf_5_Lint --> job_5_node
     end
     pipeline_root --> wf_5_Lint
-    subgraph sg_wf_6_Node["Node (3 jobs)"]
+    subgraph sg_wf_6_Build_Javascript["Build Javascript (3 jobs)"]
       direction TB
-      wf_6_Node(["Trigger: Node"]):::atlasWorkflow
+      wf_6_Build_Javascript(["Trigger: Build Javascript"]):::atlasWorkflow
       job_6_changes["changes"]:::atlasJob
       job_6_build["build"]:::atlasJob
       job_6_summary["summary"]:::atlasJob
-      wf_6_Node --> job_6_changes
+      wf_6_Build_Javascript --> job_6_changes
       job_6_changes --> job_6_build
       job_6_changes --> job_6_summary
       job_6_build --> job_6_summary
     end
-    pipeline_root --> wf_6_Node
+    pipeline_root --> wf_6_Build_Javascript
   end
-  subgraph sg_grp_1_Scheduled___Manual["Scheduled & Manual (3 workflows · 3 jobs)"]
-    direction TB
-    subgraph sg_wf_9_Ask_for_feedback_on_PRs["Ask for feedback on PRs (1 jobs)"]
-      direction TB
-      wf_9_Ask_for_feedback_on_PRs(["Trigger: Ask for feedback on PRs"]):::atlasWorkflow
-      job_9_pr_feedback["pr-feedback"]:::atlasJob
-      wf_9_Ask_for_feedback_on_PRs --> job_9_pr_feedback
-    end
-    pipeline_root --> wf_9_Ask_for_feedback_on_PRs
-    subgraph sg_wf_13_Update_workflows["Update workflows (1 jobs)"]
-      direction TB
-      wf_13_Update_workflows(["Trigger: Update workflows"]):::atlasWorkflow
-      job_13_dispatch["dispatch"]:::atlasJob
-      wf_13_Update_workflows --> job_13_dispatch
-    end
-    pipeline_root --> wf_13_Update_workflows
-    subgraph sg_wf_15_Update_nextcloud_ocp["Update nextcloud/ocp (1 jobs)"]
-      direction TB
-      wf_15_Update_nextcloud_ocp(["Trigger: Update nextcloud/ocp"]):::atlasWorkflow
-      job_15_update_nextcloud_ocp["update-nextcloud-ocp"]:::atlasJob
-      wf_15_Update_nextcloud_ocp --> job_15_update_nextcloud_ocp
-    end
-    pipeline_root --> wf_15_Update_nextcloud_ocp
-  end
-  subgraph sg_grp_2_Release___Deploy["Release & Deploy (2 workflows · 2 jobs)"]
+  subgraph sg_grp_1_Release___Deploy["Release & Deploy (2 workflows · 2 jobs)"]
     direction TB
     subgraph sg_wf_0_Build_and_publish_app_release["Build and publish app release (1 jobs)"]
       direction TB
@@ -355,6 +336,23 @@ graph TD;
       wf_11_Notify_release_relay_on_release --> job_11_notify
     end
     pipeline_root --> wf_11_Notify_release_relay_on_release
+  end
+  subgraph sg_grp_2_Scheduled___Manual["Scheduled & Manual (2 workflows · 2 jobs)"]
+    direction TB
+    subgraph sg_wf_13_Update_workflows["Update workflows (1 jobs)"]
+      direction TB
+      wf_13_Update_workflows(["Trigger: Update workflows"]):::atlasWorkflow
+      job_13_dispatch["dispatch"]:::atlasJob
+      wf_13_Update_workflows --> job_13_dispatch
+    end
+    pipeline_root --> wf_13_Update_workflows
+    subgraph sg_wf_14_Update_nextcloud_ocp["Update nextcloud/ocp (1 jobs)"]
+      direction TB
+      wf_14_Update_nextcloud_ocp(["Trigger: Update nextcloud/ocp"]):::atlasWorkflow
+      job_14_update_nextcloud_ocp["update-nextcloud-ocp"]:::atlasJob
+      wf_14_Update_nextcloud_ocp --> job_14_update_nextcloud_ocp
+    end
+    pipeline_root --> wf_14_Update_nextcloud_ocp
   end
   subgraph sg_grp_3_Security___Governance["Security & Governance (2 workflows · 2 jobs)"]
     direction TB
@@ -373,6 +371,6 @@ graph TD;
     end
     pipeline_root --> wf_2_Block_fixup_and_squash_commits
   end
-  wf_more["+6 more workflows"]:::atlasMore
+  wf_more["+5 more workflows"]:::atlasMore
   pipeline_root --> wf_more
 ```

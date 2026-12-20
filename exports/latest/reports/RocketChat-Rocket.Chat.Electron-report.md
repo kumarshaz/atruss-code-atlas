@@ -6,34 +6,34 @@ description: Arc42 and Pipeline report for RocketChat/Rocket.Chat.Electron
 # Repository Architecture Analysis: RocketChat/Rocket.Chat.Electron
 
 ## Metadata
-- **SHA**: `f1eafd5094fd9bea6078602a0c120c0a17802930`
+- **SHA**: `9c639263936ba136db050ec2e2928341e4a7fb54`
 - **Primary Ecosystem**: JavaScript/TypeScript
 
 ## Quality Metrics
 - **ast_engine**: tree-sitter
-- **avg_cognitive_complexity**: 3.42
-- **avg_cyclomatic_complexity**: 3.5
-- **component_count**: 179
+- **avg_cognitive_complexity**: 3.29
+- **avg_cyclomatic_complexity**: 3.44
+- **component_count**: 188
 - **dead_code_count**: 28
 - **dead_code_symbols**: 28 entry(ies)
-- **duplication_pct**: 85.9
+- **duplication_pct**: 86.26
 - **file_complexities**: 25 entry(ies)
-- **files_analyzed**: 769
+- **files_analyzed**: 811
 - **fitness_passed**: False
 - **fitness_violation_count**: 4
 - **framework**: React (Vite)
 - **import_edges**: 100 entry(ies)
-- **loc**: 128389
+- **loc**: 137801
 - **max_cognitive_complexity**: 199
 - **max_cyclomatic_complexity**: 126
-- **sloc**: 106747
-- **test_file_count**: 296
+- **sloc**: 114572
+- **test_file_count**: 319
 
 # Architecture: RocketChat/Rocket.Chat.Electron
 
 ## Context
 - **Repository**: `RocketChat/Rocket.Chat.Electron`
-- **SHA**: `f1eafd5094fd9bea6078602a0c120c0a17802930`
+- **SHA**: `9c639263936ba136db050ec2e2928341e4a7fb54`
 - **Ecosystem**: JavaScript/TypeScript
 - **Framework**: React (Vite)
 
@@ -49,16 +49,16 @@ graph TD;
   classDef atlasTarget fill:#005227,stroke:#8bd99b,stroke-width:1.5px,color:#a7f6b6
   classDef atlasAlert fill:#93000a,stroke:#ffb4ab,stroke-width:1.5px,color:#ffdad6
   classDef atlasMore fill:#252a31,stroke:#8d9199,stroke-dasharray:4 4,color:#c3c6cf
-    repo_root(["RocketChat/Rocket.Chat.Electron (179 components)"]):::atlasRoot
-    subgraph sg_dir_0_src["src (177)"]
+    repo_root(["RocketChat/Rocket.Chat.Electron (188 components)"]):::atlasRoot
+    subgraph sg_dir_0_src["src (186)"]
       direction TB
-      dir_0_src["src (177)"]:::atlasCategory
-      sub_0_0_ui["ui (139)"]:::atlasWorkflow
+      dir_0_src["src (186)"]:::atlasCategory
+      sub_0_0_ui["ui (146)"]:::atlasWorkflow
       dir_0_src --> sub_0_0_ui
-      sub_0_1_logViewerWindow["logViewerWindow (12)"]:::atlasWorkflow
-      dir_0_src --> sub_0_1_logViewerWindow
-      sub_0_2_settingsWindow["settingsWindow (11)"]:::atlasWorkflow
-      dir_0_src --> sub_0_2_settingsWindow
+      sub_0_1_settingsWindow["settingsWindow (13)"]:::atlasWorkflow
+      dir_0_src --> sub_0_1_settingsWindow
+      sub_0_2_logViewerWindow["logViewerWindow (12)"]:::atlasWorkflow
+      dir_0_src --> sub_0_2_logViewerWindow
       sub_0_more["+6 more submodules (15)"]:::atlasMore
       dir_0_src --> sub_0_more
     end
@@ -67,41 +67,45 @@ graph TD;
     repo_root --> dir_1__root_
     dir_2_workspaces["workspaces (1)"]:::atlasCategory
     repo_root --> dir_2_workspaces
-    sub_0_2_settingsWindow -.->|"212 deps"| sub_0_0_ui
+    sub_0_1_settingsWindow -.->|"213 deps"| sub_0_0_ui
     sub_0_more -.->|"165 deps"| sub_0_0_ui
-    sub_0_1_logViewerWindow -.->|"148 deps"| sub_0_0_ui
-    sub_0_0_ui -.->|"96 deps"| sub_0_1_logViewerWindow
-    sub_0_0_ui -.->|"36 deps"| sub_0_more
-    sub_0_2_settingsWindow -.->|"30 deps"| sub_0_1_logViewerWindow
-    sub_0_more -.->|"25 deps"| sub_0_1_logViewerWindow
-    sub_0_2_settingsWindow -.->|"10 deps"| sub_0_more
-    sub_0_1_logViewerWindow -.->|"9 deps"| sub_0_more
+    sub_0_2_logViewerWindow -.->|"148 deps"| sub_0_0_ui
+    sub_0_0_ui -.->|"120 deps"| sub_0_2_logViewerWindow
+    sub_0_0_ui -.->|"46 deps"| sub_0_more
+    sub_0_1_settingsWindow -.->|"30 deps"| sub_0_2_logViewerWindow
+    sub_0_more -.->|"25 deps"| sub_0_2_logViewerWindow
+    sub_0_1_settingsWindow -.->|"10 deps"| sub_0_more
+    sub_0_2_logViewerWindow -.->|"9 deps"| sub_0_more
     linkStyle 13 stroke:#ba1a1a,stroke-width:2px,stroke-dasharray: 5 5
 ```
 
 ## Component Details
 
-Showing top 60 representative components out of 179 across 3 module group(s):
+Showing top 60 representative components out of 188 across 3 module group(s):
 
-- **Module `src`** (177 components — UI_COMPONENT: 163, SERVICE: 14)
+- **Module `src`** (186 components — UI_COMPONENT: 172, SERVICE: 14)
 - **Module `(root)`** (1 components — MODULE: 1)
 - **Module `workspaces`** (1 components — MODULE: 1)
 
-- **Shell** (`src/ui/components/Shell/index.tsx`): UI_COMPONENT (deps: BadgeWrapper, CLIENT_CHROME_CORNER_RADIUS_PX, CaptureIndicator, DOWNLOAD_NAME_CLASS, DRAG_REGION_CLASS, Divider (+43 more))
+- **Shell** (`src/ui/components/Shell/index.tsx`): UI_COMPONENT (deps: Backdrop, BadgeWrapper, CLIENT_CHROME_CORNER_RADIUS_PX, CaptureIndicator, DOWNLOAD_NAME_CLASS, DRAG_REGION_CLASS (+47 more))
 - **DownloadsWindow** (`src/downloadsWindow/DownloadsWindow.tsx`): UI_COMPONENT (deps: BadgeWrapper, CLIENT_CHROME_CORNER_RADIUS_PX, CaptureIndicator, DOWNLOAD_NAME_CLASS, DRAG_REGION_CLASS, DayHeader (+42 more))
 - **SettingsWindow** (`src/settingsWindow/SettingsWindow.tsx`): UI_COMPONENT (deps: BadgeWrapper, CLIENT_CHROME_CORNER_RADIUS_PX, CaptureIndicator, DOWNLOAD_NAME_CLASS, DRAG_REGION_CLASS, Divider (+41 more))
 - **WindowControls** (`src/ui/components/TabBar/WindowControls.tsx`): UI_COMPONENT (deps: BadgeWrapper, CLIENT_CHROME_CORNER_RADIUS_PX, CaptureIndicator, CloseGlyph, DOWNLOAD_NAME_CLASS, DRAG_REGION_CLASS (+41 more))
 - **WindowControls** (`src/ui/windowChrome/WindowControls.tsx`): UI_COMPONENT (deps: BadgeWrapper, CLIENT_CHROME_CORNER_RADIUS_PX, CaptureIndicator, CloseGlyph, DOWNLOAD_NAME_CLASS, DRAG_REGION_CLASS (+41 more))
 - **DownloadsSidebar** (`src/downloadsWindow/DownloadsSidebar.tsx`): UI_COMPONENT (deps: BadgeWrapper, CLIENT_CHROME_CORNER_RADIUS_PX, CaptureIndicator, DOWNLOAD_NAME_CLASS, DRAG_REGION_CLASS, Divider (+40 more))
+- **ZOOM_POPOVER_FLASH_MS** (`src/ui/components/TopBar/ZoomIndicator.tsx`): UI_COMPONENT (deps: Backdrop, BadgeWrapper, CLIENT_CHROME_CORNER_RADIUS_PX, CaptureIndicator, DOWNLOAD_NAME_CLASS, DRAG_REGION_CLASS (+40 more))
+- **ZoomIndicator** (`src/ui/components/TopBar/ZoomIndicator.tsx`): UI_COMPONENT (deps: Backdrop, BadgeWrapper, CLIENT_CHROME_CORNER_RADIUS_PX, CaptureIndicator, DOWNLOAD_NAME_CLASS, DRAG_REGION_CLASS (+40 more))
 - **CertificatesSection** (`src/settingsWindow/sections/CertificatesSection.tsx`): UI_COMPONENT (deps: BadgeWrapper, CLIENT_CHROME_CORNER_RADIUS_PX, CaptureIndicator, CertificateRow, DOWNLOAD_NAME_CLASS, DRAG_REGION_CLASS (+39 more))
 - **DownloadRow** (`src/downloadsWindow/DownloadRow.tsx`): UI_COMPONENT (deps: BadgeWrapper, CLIENT_CHROME_CORNER_RADIUS_PX, CaptureIndicator, CopiedStatus, DOWNLOAD_NAME_CLASS, DRAG_REGION_CLASS (+39 more))
 - **LogViewerSidebar** (`src/logViewerWindow/LogViewerSidebar.tsx`): UI_COMPONENT (deps: BadgeWrapper, CLIENT_CHROME_CORNER_RADIUS_PX, CaptureIndicator, DOWNLOAD_NAME_CLASS, DRAG_REGION_CLASS, Divider (+39 more))
 - **LogViewerToolbar** (`src/logViewerWindow/LogViewerToolbar.tsx`): UI_COMPONENT (deps: BadgeWrapper, CLIENT_CHROME_CORNER_RADIUS_PX, CaptureIndicator, CopiedStatus, DOWNLOAD_NAME_CLASS, DRAG_REGION_CLASS (+39 more))
 - **AddServerView** (`src/ui/components/AddServerView/index.tsx`): UI_COMPONENT (deps: BadgeWrapper, CLIENT_CHROME_CORNER_RADIUS_PX, CaptureIndicator, DOWNLOAD_NAME_CLASS, DRAG_REGION_CLASS, Divider (+38 more))
+- **Backdrop** (`src/ui/components/TopBar/DownloadsIndicator.tsx`): UI_COMPONENT (deps: BadgeWrapper, CLIENT_CHROME_CORNER_RADIUS_PX, CaptureIndicator, DOWNLOAD_NAME_CLASS, DRAG_REGION_CLASS, Divider (+38 more))
 - **DocumentViewerWindow** (`src/documentViewerWindow/DocumentViewerWindow.tsx`): UI_COMPONENT (deps: BadgeWrapper, CLIENT_CHROME_CORNER_RADIUS_PX, CaptureIndicator, DOWNLOAD_NAME_CLASS, DRAG_REGION_CLASS, Divider (+38 more))
 - **DownloadsIndicator** (`src/ui/components/TopBar/DownloadsIndicator.tsx`): UI_COMPONENT (deps: BadgeWrapper, CLIENT_CHROME_CORNER_RADIUS_PX, CaptureIndicator, DOWNLOAD_NAME_CLASS, DRAG_REGION_CLASS, Divider (+38 more))
 - **LogEntry** (`src/logViewerWindow/LogEntry.tsx`): UI_COMPONENT (deps: BadgeWrapper, CLIENT_CHROME_CORNER_RADIUS_PX, CaptureIndicator, CopiedStatus, DOWNLOAD_NAME_CLASS, DRAG_REGION_CLASS (+38 more))
 - **LogTimeline** (`src/logViewerWindow/LogTimeline.tsx`): UI_COMPONENT (deps: BadgeWrapper, CLIENT_CHROME_CORNER_RADIUS_PX, CaptureIndicator, DOWNLOAD_NAME_CLASS, DRAG_REGION_CLASS, Divider (+38 more))
+- **PanelLayer** (`src/ui/components/TopBar/DownloadsIndicator.tsx`): UI_COMPONENT (deps: BadgeWrapper, CLIENT_CHROME_CORNER_RADIUS_PX, CaptureIndicator, DOWNLOAD_NAME_CLASS, DRAG_REGION_CLASS, Divider (+38 more))
 - **SETTINGS_TABPANEL_ID** (`src/settingsWindow/SettingsSidebar.tsx`): UI_COMPONENT (deps: BadgeWrapper, CLIENT_CHROME_CORNER_RADIUS_PX, CaptureIndicator, DOWNLOAD_NAME_CLASS, DRAG_REGION_CLASS, Divider (+38 more))
 - **ServerPane** (`src/ui/components/ServersView/ServerPane.tsx`): UI_COMPONENT (deps: BadgeWrapper, CLIENT_CHROME_CORNER_RADIUS_PX, CaptureIndicator, DOWNLOAD_NAME_CLASS, DRAG_REGION_CLASS, Divider (+38 more))
 - **SettingsSidebar** (`src/settingsWindow/SettingsSidebar.tsx`): UI_COMPONENT (deps: BadgeWrapper, CLIENT_CHROME_CORNER_RADIUS_PX, CaptureIndicator, DOWNLOAD_NAME_CLASS, DRAG_REGION_CLASS, Divider (+38 more))
@@ -118,18 +122,20 @@ Showing top 60 representative components out of 179 across 3 module group(s):
 - **TopBar** (`src/ui/components/TopBar/index.tsx`): UI_COMPONENT (deps: BadgeWrapper, CLIENT_CHROME_CORNER_RADIUS_PX, CaptureIndicator, DOWNLOAD_NAME_CLASS, DRAG_REGION_CLASS, Divider (+37 more))
 - **TestService** (`src/store/__tests__/index.spec.ts`): SERVICE (deps: AddServerView, ClearCacheDialog, Dialog, OutlookCredentialsDialog, ScreenSharingDialog, SelectClientCertificateDialog (+9 more))
 - **GeneralSection** (`src/settingsWindow/sections/GeneralSection.tsx`): UI_COMPONENT (deps: AvailableBrowsers, CheckForUpdates, DownloadsPercentage, E2ePdfPreviewSizeLimit, FlashFrame, MenuBar (+7 more))
-- **AdvancedSection** (`src/settingsWindow/sections/AdvancedSection.tsx`): UI_COMPONENT (deps: DebugLogging, DetailedEventsLogging, HardwareAcceleration, ReportErrors, ResetWindowBounds, SettingGroupDivider (+2 more))
 - **ChromeThumbnailOption** (`src/ui/components/SettingsView/features/ChromeThumbnailOption.tsx`): UI_COMPONENT (deps: THUMBNAIL_FRAME_BORDER, THUMBNAIL_FRAME_PADDING, THUMBNAIL_GAP, THUMBNAIL_HEIGHT, THUMBNAIL_OPTION_WIDTH, THUMBNAIL_ROW_LENGTH (+2 more))
 - **NavigationLayout** (`src/ui/components/SettingsView/features/NavigationLayout.tsx`): UI_COMPONENT (deps: ChromeThumbnailOption, THUMBNAIL_FRAME_BORDER, THUMBNAIL_FRAME_PADDING, THUMBNAIL_GAP, THUMBNAIL_HEIGHT, THUMBNAIL_OPTION_WIDTH (+2 more))
+- **SETTINGS_SECTIONS** (`src/settingsWindow/sections.ts`): UI_COMPONENT (deps: AdvancedSection, AppearanceSection, CertificatesSection, ExperimentalSection, GeneralSection, PerformanceSection (+2 more))
 - **ThemeAppearance** (`src/ui/components/SettingsView/features/ThemeAppearance.tsx`): UI_COMPONENT (deps: ChromeThumbnailOption, THUMBNAIL_FRAME_BORDER, THUMBNAIL_FRAME_PADDING, THUMBNAIL_GAP, THUMBNAIL_HEIGHT, THUMBNAIL_OPTION_WIDTH (+2 more))
+- **AdvancedSection** (`src/settingsWindow/sections/AdvancedSection.tsx`): UI_COMPONENT (deps: DebugLogging, DetailedEventsLogging, ReportErrors, ResetWindowBounds, SettingGroupDivider, UpdateChannel (+1 more))
 - **WindowChromeThumbnail** (`src/ui/components/SettingsView/features/WindowChromeThumbnail.tsx`): UI_COMPONENT (deps: THUMBNAIL_FRAME_BORDER, THUMBNAIL_FRAME_PADDING, THUMBNAIL_GAP, THUMBNAIL_HEIGHT, THUMBNAIL_OPTION_WIDTH, THUMBNAIL_ROW_LENGTH (+1 more))
-- **SETTINGS_SECTIONS** (`src/settingsWindow/sections.ts`): UI_COMPONENT (deps: AdvancedSection, AppearanceSection, CertificatesSection, GeneralSection, TelephonySection, VideoCallsSection)
-- **AppearanceSection** (`src/settingsWindow/sections/AppearanceSection.tsx`): UI_COMPONENT (deps: NavigationLayout, SettingGroupDivider, ThemeAppearance, TransparentWindow, UiPreview)
+- **AppearanceSection** (`src/settingsWindow/sections/AppearanceSection.tsx`): UI_COMPONENT (deps: NavigationLayout, SettingGroupDivider, ThemeAppearance, UiPreview)
 - **DownloadsStatusBar** (`src/downloadsWindow/DownloadsStatusBar.tsx`): UI_COMPONENT (deps: LogStatusBar, StatusBar, StatusItem, TextButton)
 - **LogStatusBar** (`src/logViewerWindow/LogStatusBar.tsx`): UI_COMPONENT (deps: DownloadsStatusBar, StatusBar, StatusItem, TextButton)
 - **VideoCallsSection** (`src/settingsWindow/sections/VideoCallsSection.tsx`): UI_COMPONENT (deps: ClearPermittedScreenCaptureServers, InternalVideoChatWindow, ScreenCaptureFallback, VideoCallWindowPersistence)
 - **TelephonySection** (`src/settingsWindow/sections/TelephonySection.tsx`): UI_COMPONENT (deps: Telephony, TelephonyGlobalShortcut, TelephonyServer)
 - **FilterSection** (`src/ui/windowChrome/FilterSection.tsx`): UI_COMPONENT (deps: SectionLabel, TextButton)
+- **PerformanceSection** (`src/settingsWindow/sections/PerformanceSection.tsx`): UI_COMPONENT (deps: HardwareAcceleration, TransparentWindow)
+- **PullRequestUpdates** (`src/ui/components/SettingsView/features/PullRequestUpdates.tsx`): UI_COMPONENT (deps: ToggleField, TrackedPullRequests)
 - **ServersView** (`src/ui/components/ServersView/index.tsx`): UI_COMPONENT (deps: ReparentingContainer, ServerPane)
 - **Telephony** (`src/ui/components/SettingsView/features/Telephony.tsx`): UI_COMPONENT (deps: TelephonyDiagnostics, ToggleField)
 - **UiPreview** (`src/ui/components/SettingsView/features/UiPreview.tsx`): UI_COMPONENT (deps: UiPreviewHistory, UiPreviewRow)
@@ -141,32 +147,26 @@ Showing top 60 representative components out of 179 across 3 module group(s):
 - **DownloadsPercentage** (`src/ui/components/SettingsView/features/DownloadsPercentage.tsx`): UI_COMPONENT (deps: ToggleField)
 - **DownloadsToolbar** (`src/downloadsWindow/DownloadsToolbar.tsx`): UI_COMPONENT (deps: WindowToolbar)
 - **E2ePdfPreviewSizeLimit** (`src/ui/components/SettingsView/features/E2ePdfPreviewSizeLimit.tsx`): UI_COMPONENT (deps: SettingField)
-- **FlashFrame** (`src/ui/components/SettingsView/features/FlashFrame.tsx`): UI_COMPONENT (deps: ToggleField)
-- **HardwareAcceleration** (`src/ui/components/SettingsView/features/HardwareAcceleration.tsx`): UI_COMPONENT (deps: ToggleField)
-- **InternalVideoChatWindow** (`src/ui/components/SettingsView/features/InternalVideoChatWindow.tsx`): UI_COMPONENT (deps: ToggleField)
-- **MenuBar** (`src/ui/components/SettingsView/features/MenuBar.tsx`): UI_COMPONENT (deps: ToggleField)
-- **MenuBarUnreadCount** (`src/ui/components/SettingsView/features/MenuBarUnreadCount.tsx`): UI_COMPONENT (deps: ToggleField)
-- **MinimizeOnClose** (`src/ui/components/SettingsView/features/MinimizeOnClose.tsx`): UI_COMPONENT (deps: ToggleField)
 
 ## 6-Dimension Repository Scorecard
 
-- **Overall Grade**: `F` (47.15/100)
-- **Technical Debt Score**: 52.85
-- **Estimated Remediation Effort**: 91.39h
+- **Overall Grade**: `F` (46.83/100)
+- **Technical Debt Score**: 53.17
+- **Estimated Remediation Effort**: 148.54h
 
 | Dimension | Grade | Score | Weight | Details |
 | :--- | :---: | :---: | :---: | :--- |
-| Code Quality | `F` | 28.00 | 0.20 | avg_cc=3.50, max_cc=126, duplication=85.90%, dead_code=28 |
-| Dependency Health | `B` | 82.98 | 0.15 | dependencies=124, outdated=0, vulnerable=5, has_lockfile=False |
-| Maintainability | `F` | 25.00 | 0.15 | avg_cognitive=3.42, max_cognitive=199, fitness_violations=4, oversized_files=14 |
+| Code Quality | `F` | 28.24 | 0.20 | avg_cc=3.44, max_cc=126, duplication=86.26%, dead_code=28 |
+| Dependency Health | `B` | 80.56 | 0.15 | dependencies=124, outdated=0, vulnerable=11, has_lockfile=False |
+| Maintainability | `F` | 25.00 | 0.15 | avg_cognitive=3.29, max_cognitive=199, fitness_violations=4, oversized_files=14 |
 | Pipeline Health | `A` | 99.00 | 0.15 | workflows=4, operational_antipatterns=2, parallel_branches=True |
-| Security | `F` | 0.00 | 0.20 | vulnerabilities=10, secrets=0, pipeline_security_findings=9 |
+| Security | `F` | 0.00 | 0.20 | vulnerabilities=67, secrets=0, pipeline_security_findings=9 |
 | Test Coverage | `C` | 70.00 | 0.15 | coverage=unavailable, ci_test_job=True, test_files_detected=True |
 
 ## Architecture Fitness & Workspace Boundaries
 
 - **[HIGH] `ATRUSS-ARCH-004` (CIRCULAR_DEPENDENCY)**: Circular dependency detected between architectural components. (DownloadsStatusBar -> LogStatusBar -> DownloadsStatusBar)
-- **[MEDIUM] `ATRUSS-ARCH-005` (COMPLEXITY_THRESHOLD)**: Repository duplication_pct (85.9) exceeds policy threshold (15.0).
+- **[MEDIUM] `ATRUSS-ARCH-005` (COMPLEXITY_THRESHOLD)**: Repository duplication_pct (86.26) exceeds policy threshold (15.0).
 - **[MEDIUM] `ATRUSS-ARCH-005` (COMPLEXITY_THRESHOLD)**: Repository max_cognitive_complexity (199.0) exceeds policy threshold (25.0).
 - **[MEDIUM] `ATRUSS-ARCH-005` (COMPLEXITY_THRESHOLD)**: Repository max_cyclomatic_complexity (126.0) exceeds policy threshold (20.0).
 
@@ -175,19 +175,49 @@ Showing top 60 representative components out of 179 across 3 module group(s):
 
 ## Supply Chain Dependencies, Vulnerabilities & Secrets
 
-- **Dependencies Parsed**: 124 | **Vulnerabilities**: 10 | **Secrets**: 0
+- **Dependencies Parsed**: 124 | **Vulnerabilities**: 67 | **Secrets**: 0
 
 ### Known Vulnerabilities (OSV)
 - **[MEDIUM] `GHSA-2883-xcg3-v3hh`** `js-yaml` `4.1.0` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-35jp-ww65-95wh`** `axios` `1.13.6` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-39q2-94rc-95cp`** `dompurify` `3.3.3` (fixed: `none`, REACHABLE_FROM_RUNTIME)
 - **[MEDIUM] `GHSA-3g3m-2fjr-6pw4`** `glob` `11.1.0` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-3g43-6gmg-66jw`** `axios` `1.13.6` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-3p68-rc4w-qgx5`** `axios` `1.13.6` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-3pq3-5fj3-cg6v`** `axios` `1.13.6` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-3w6x-2g7m-8v23`** `axios` `1.13.6` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-42h9-826w-cgv3`** `axios` `1.13.6` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-445q-vr5w-6q77`** `axios` `1.13.6` (fixed: `none`, REACHABLE_FROM_RUNTIME)
 - **[MEDIUM] `GHSA-48c2-rrv3-qjmp`** `yaml` `1.10.2` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-4hqw-qxg8-jxx2`** `axios` `1.13.6` (fixed: `none`, REACHABLE_FROM_RUNTIME)
 - **[MEDIUM] `GHSA-4p3w-j4w9-5jqw`** `moment` `2.30.1` (fixed: `none`, REACHABLE_FROM_RUNTIME)
 - **[MEDIUM] `GHSA-4x5r-pxfx-6jf8`** `@babel/core` `7.23.9` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-52cp-r559-cp3m`** `js-yaml` `4.1.0` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-542g-h47m-68v8`** `axios` `1.13.6` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-55q2-fjhq-7xh7`** `dompurify` `3.3.3` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-5c9x-8gcm-mpgx`** `axios` `1.13.6` (fixed: `none`, REACHABLE_FROM_RUNTIME)
 - **[MEDIUM] `GHSA-5p4m-2wfm-xmqj`** `js-yaml` `4.1.0` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-62hf-57xw-28j9`** `axios` `1.13.6` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-6688-9rhm-gjv2`** `dompurify` `3.3.3` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-6chq-wfr3-2hj9`** `axios` `1.13.6` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-6jcc-5g8w-32mx`** `i18next` `23.7.16` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-76mc-f452-cxcm`** `dompurify` `3.3.3` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-777c-7fjr-54vf`** `axios` `1.13.6` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-7q8q-rj6j-mhjq`** `axios` `1.13.6` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-898c-q2cr-xwhg`** `axios` `1.13.6` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-9fr6-4gfg-395g`** `axios` `1.13.6` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-c2j3-45gr-mqc4`** `dompurify` `3.3.3` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-c6gr-qvv4-5v3f`** `dompurify` `3.3.3` (fixed: `none`, REACHABLE_FROM_RUNTIME)
 - **[MEDIUM] `GHSA-c6wh-w8c3-cv3g`** `glob` `11.1.0` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-cmwh-pvxp-8882`** `dompurify` `3.3.3` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-crv5-9vww-q3g8`** `dompurify` `3.3.3` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-fvcv-3m26-pcqx`** `axios` `1.13.6` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-gvmj-g25r-r7wr`** `dompurify` `3.3.3` (fixed: `none`, REACHABLE_FROM_RUNTIME)
 - **[MEDIUM] `GHSA-h67p-54hq-rp68`** `js-yaml` `4.1.0` (fixed: `none`, REACHABLE_FROM_RUNTIME)
-- **[MEDIUM] `GHSA-mh29-5h37-fv8m`** `js-yaml` `4.1.0` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-h7mw-gpvr-xq4m`** `dompurify` `3.3.3` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-hfxv-24rg-xrqf`** `axios` `1.13.6` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-hpcv-96wg-7vj8`** `dompurify` `3.3.3` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-hrxw-jjj6-2g2j`** `dompurify` `3.3.3` (fixed: `none`, REACHABLE_FROM_RUNTIME)
 
 ### Inventory Sample
 - `@actions/core` `1.10.1` (npm, `workspaces/desktop-release-action/package.json`)

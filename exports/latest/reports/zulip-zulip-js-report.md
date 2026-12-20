@@ -57,17 +57,17 @@ graph TD;
 
 ## 6-Dimension Repository Scorecard
 
-- **Overall Grade**: `D` (67.90/100)
-- **Technical Debt Score**: 32.10
-- **Estimated Remediation Effort**: 82.15h
+- **Overall Grade**: `D` (67.86/100)
+- **Technical Debt Score**: 32.14
+- **Estimated Remediation Effort**: 84.16h
 
 | Dimension | Grade | Score | Weight | Details |
 | :--- | :---: | :---: | :---: | :--- |
 | Code Quality | `C` | 75.00 | 0.20 | avg_cc=1.36, max_cc=7, duplication=85.64%, dead_code=0 |
-| Dependency Health | `A` | 97.64 | 0.15 | dependencies=487, outdated=0, vulnerable=23, has_lockfile=True |
+| Dependency Health | `A` | 97.43 | 0.15 | dependencies=487, outdated=0, vulnerable=25, has_lockfile=True |
 | Maintainability | `A` | 94.00 | 0.15 | avg_cognitive=0.78, max_cognitive=20, fitness_violations=1, oversized_files=0 |
 | Pipeline Health | `A` | 91.00 | 0.15 | workflows=1, operational_antipatterns=2, parallel_branches=False |
-| Security | `F` | 0.00 | 0.20 | vulnerabilities=54, secrets=0, pipeline_security_findings=0 |
+| Security | `F` | 0.00 | 0.20 | vulnerabilities=56, secrets=0, pipeline_security_findings=0 |
 | Test Coverage | `C` | 70.00 | 0.15 | coverage=unavailable, ci_test_job=True, test_files_detected=True |
 
 ## Architecture Fitness & Workspace Boundaries
@@ -76,7 +76,7 @@ graph TD;
 
 ## Supply Chain Dependencies, Vulnerabilities & Secrets
 
-- **Dependencies Parsed**: 487 | **Vulnerabilities**: 54 | **Secrets**: 0
+- **Dependencies Parsed**: 487 | **Vulnerabilities**: 56 | **Secrets**: 0
 
 ### Known Vulnerabilities (OSV)
 - **[MEDIUM] `GHSA-23c5-xmqv-rm74`** `minimatch` `3.1.2` (fixed: `none`, UNREACHABLE_DORMANT)
@@ -163,15 +163,15 @@ flowchart LR
     classDef atlasJob fill:#171c22,stroke:#8d9199,stroke-width:1px,color:#dfe3eb
     classDef atlasTarget fill:#005227,stroke:#8bd99b,stroke-width:1.5px,color:#a7f6b6
     subgraph code_modules["Code Modules"]
-        mod_d75ac80f_7508_48a6_9b63_b88c18ce8e0a["d75ac80f-7508-48a6-9b63-b88c18ce8e0a"]:::atlasCategory
+        mod_70db83d2_603c_41af_a476_69bca8307690["70db83d2-603c-41af-a476-69bca8307690"]:::atlasCategory
     end
     subgraph ci_jobs["CI/CD Jobs"]
         job_node_js_yml_build["node.js.yml#build"]:::atlasJob
     end
-    mod_d75ac80f_7508_48a6_9b63_b88c18ce8e0a -->|BUILT_BY| job_node_js_yml_build
+    mod_70db83d2_603c_41af_a476_69bca8307690 -->|BUILT_BY| job_node_js_yml_build
 ```
 
-- `d75ac80f-7508-48a6-9b63-b88c18ce8e0a` (code_module) --[BUILT_BY]--> `node.js.yml#build` (ci_job)
+- `70db83d2-603c-41af-a476-69bca8307690` (code_module) --[BUILT_BY]--> `node.js.yml#build` (ci_job)
 
 
 ## CI/CD Pipeline Topology

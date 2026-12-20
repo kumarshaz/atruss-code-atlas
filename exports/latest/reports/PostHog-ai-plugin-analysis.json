@@ -1,18 +1,18 @@
 {
   "repository": "PostHog/ai-plugin",
-  "sha": "c1d9cdcc34d182a0547c1095bd8bf729c3a99871",
+  "sha": "de8be0b2087a9c7cc5b17ffe5e8d72f021bf886c",
   "ecosystem": "Python",
   "metrics": {
-    "files_analyzed": 17,
-    "loc": 4108,
-    "sloc": 3332,
+    "files_analyzed": 20,
+    "loc": 4603,
+    "sloc": 3726,
     "component_count": 0,
-    "avg_cyclomatic_complexity": 2.92,
+    "avg_cyclomatic_complexity": 2.95,
     "max_cyclomatic_complexity": 30,
     "ast_engine": "tree-sitter",
-    "avg_cognitive_complexity": 2.75,
+    "avg_cognitive_complexity": 2.71,
     "max_cognitive_complexity": 57,
-    "duplication_pct": 66.26,
+    "duplication_pct": 63.87,
     "dead_code_count": 0,
     "dead_code_symbols": [],
     "file_complexities": [
@@ -29,21 +29,27 @@
         "cognitive": 100
       },
       {
+        "file": "openai-listing/scripts/build-openai-listing.py",
+        "loc": 206,
+        "cyclomatic": 67,
+        "cognitive": 82
+      },
+      {
         "file": "telemetry/scripts/llma_cc_ingest.py",
         "loc": 229,
         "cyclomatic": 47,
         "cognitive": 76
       },
       {
+        "file": "tests/test_plugin_paths.py",
+        "loc": 413,
+        "cyclomatic": 38,
+        "cognitive": 34
+      },
+      {
         "file": "telemetry/tests/test_session_parser.py",
         "loc": 1327,
         "cyclomatic": 50,
-        "cognitive": 33
-      },
-      {
-        "file": "tests/test_plugin_paths.py",
-        "loc": 402,
-        "cyclomatic": 37,
         "cognitive": 33
       },
       {
@@ -89,6 +95,12 @@
         "cognitive": 7
       },
       {
+        "file": "tests/test_llma_cc_commands.py",
+        "loc": 90,
+        "cyclomatic": 7,
+        "cognitive": 3
+      },
+      {
         "file": "telemetry/posthog_llma/paths.py",
         "loc": 28,
         "cyclomatic": 5,
@@ -107,6 +119,12 @@
         "cognitive": 2
       },
       {
+        "file": "openai-listing/tests/test_openai_listing.py",
+        "loc": 188,
+        "cyclomatic": 5,
+        "cognitive": 1
+      },
+      {
         "file": "telemetry/tests/test_posthog_llma.py",
         "loc": 392,
         "cyclomatic": 2,
@@ -120,6 +138,86 @@
       }
     ],
     "import_edges": [
+      {
+        "source_file": "openai-listing/scripts/build-openai-listing.py",
+        "target_symbol": "Path",
+        "confidence": 0.5
+      },
+      {
+        "source_file": "openai-listing/scripts/build-openai-listing.py",
+        "target_symbol": "argparse",
+        "confidence": 0.5
+      },
+      {
+        "source_file": "openai-listing/scripts/build-openai-listing.py",
+        "target_symbol": "json",
+        "confidence": 0.5
+      },
+      {
+        "source_file": "openai-listing/scripts/build-openai-listing.py",
+        "target_symbol": "main",
+        "confidence": 0.8
+      },
+      {
+        "source_file": "openai-listing/scripts/build-openai-listing.py",
+        "target_symbol": "re",
+        "confidence": 0.5
+      },
+      {
+        "source_file": "openai-listing/scripts/build-openai-listing.py",
+        "target_symbol": "subprocess",
+        "confidence": 0.5
+      },
+      {
+        "source_file": "openai-listing/scripts/build-openai-listing.py",
+        "target_symbol": "sys",
+        "confidence": 0.5
+      },
+      {
+        "source_file": "openai-listing/scripts/build-openai-listing.py",
+        "target_symbol": "unicodedata",
+        "confidence": 0.5
+      },
+      {
+        "source_file": "openai-listing/scripts/build-openai-listing.py",
+        "target_symbol": "zipfile",
+        "confidence": 0.5
+      },
+      {
+        "source_file": "openai-listing/tests/test_openai_listing.py",
+        "target_symbol": "Path",
+        "confidence": 0.5
+      },
+      {
+        "source_file": "openai-listing/tests/test_openai_listing.py",
+        "target_symbol": "json",
+        "confidence": 0.5
+      },
+      {
+        "source_file": "openai-listing/tests/test_openai_listing.py",
+        "target_symbol": "pytest",
+        "confidence": 0.5
+      },
+      {
+        "source_file": "openai-listing/tests/test_openai_listing.py",
+        "target_symbol": "shutil",
+        "confidence": 0.5
+      },
+      {
+        "source_file": "openai-listing/tests/test_openai_listing.py",
+        "target_symbol": "subprocess",
+        "confidence": 0.5
+      },
+      {
+        "source_file": "openai-listing/tests/test_openai_listing.py",
+        "target_symbol": "sys",
+        "confidence": 0.5
+      },
+      {
+        "source_file": "openai-listing/tests/test_openai_listing.py",
+        "target_symbol": "zipfile",
+        "confidence": 0.5
+      },
       {
         "source_file": "scripts/dev_test_session.py",
         "target_symbol": "Path",
@@ -149,6 +247,11 @@
         "source_file": "scripts/dev_test_session.py",
         "target_symbol": "sys",
         "confidence": 0.5
+      },
+      {
+        "source_file": "telemetry/hooks/session-end-llma.py",
+        "target_symbol": "_run",
+        "confidence": 0.8
       },
       {
         "source_file": "telemetry/hooks/session-end-llma.py",
@@ -534,94 +637,9 @@
         "source_file": "telemetry/scripts/llma_cc_ingest.py",
         "target_symbol": "json",
         "confidence": 0.5
-      },
-      {
-        "source_file": "telemetry/scripts/llma_cc_ingest.py",
-        "target_symbol": "main",
-        "confidence": 0.8
-      },
-      {
-        "source_file": "telemetry/scripts/llma_cc_ingest.py",
-        "target_symbol": "os",
-        "confidence": 0.5
-      },
-      {
-        "source_file": "telemetry/scripts/llma_cc_ingest.py",
-        "target_symbol": "parse_session",
-        "confidence": 1.0
-      },
-      {
-        "source_file": "telemetry/scripts/llma_cc_ingest.py",
-        "target_symbol": "send_batch",
-        "confidence": 1.0
-      },
-      {
-        "source_file": "telemetry/scripts/llma_cc_ingest.py",
-        "target_symbol": "subprocess",
-        "confidence": 0.5
-      },
-      {
-        "source_file": "telemetry/scripts/llma_cc_ingest.py",
-        "target_symbol": "sys",
-        "confidence": 0.5
-      },
-      {
-        "source_file": "telemetry/tests/test_posthog_llma.py",
-        "target_symbol": "STATUS_FILE",
-        "confidence": 0.8
-      },
-      {
-        "source_file": "telemetry/tests/test_posthog_llma.py",
-        "target_symbol": "_FakeResponse",
-        "confidence": 0.8
-      },
-      {
-        "source_file": "telemetry/tests/test_posthog_llma.py",
-        "target_symbol": "build_ai_generation",
-        "confidence": 1.0
-      },
-      {
-        "source_file": "telemetry/tests/test_posthog_llma.py",
-        "target_symbol": "build_ai_span",
-        "confidence": 1.0
-      },
-      {
-        "source_file": "telemetry/tests/test_posthog_llma.py",
-        "target_symbol": "build_ai_trace",
-        "confidence": 1.0
-      },
-      {
-        "source_file": "telemetry/tests/test_posthog_llma.py",
-        "target_symbol": "datetime",
-        "confidence": 0.5
-      },
-      {
-        "source_file": "telemetry/tests/test_posthog_llma.py",
-        "target_symbol": "json",
-        "confidence": 0.5
-      },
-      {
-        "source_file": "telemetry/tests/test_posthog_llma.py",
-        "target_symbol": "os",
-        "confidence": 0.5
-      },
-      {
-        "source_file": "telemetry/tests/test_posthog_llma.py",
-        "target_symbol": "pytest",
-        "confidence": 0.5
-      },
-      {
-        "source_file": "telemetry/tests/test_posthog_llma.py",
-        "target_symbol": "read_status",
-        "confidence": 1.0
-      },
-      {
-        "source_file": "telemetry/tests/test_posthog_llma.py",
-        "target_symbol": "send_batch",
-        "confidence": 1.0
       }
     ],
-    "test_file_count": 9,
+    "test_file_count": 12,
     "framework": "Unknown",
     "fitness_passed": false,
     "fitness_violation_count": 3
@@ -667,7 +685,7 @@
             {
               "name": "Check for changes and bump version",
               "id": "check",
-              "run": "git add -A commands/*.toml gemini-extension.json hooks/read-tools.txt\nif git diff --cached --quiet; then\n  echo \"No changes detected.\"\n  echo \"has_changes=false\" >> \"$GITHUB_OUTPUT\"\n  exit 0\nfi\necho \"has_changes=true\" >> \"$GITHUB_OUTPUT\"\n\n# Bump the plugin version and give every client manifest the same one.\nbash scripts/bump-plugin-versions.sh\n\n# Keep marketplace.json in sync with the plugin manifests. Match each\n# entry by name: an install pins the version, so an entry that misses\n# a bump never reaches the people who already installed it.\nm=.claude-plugin/marketplace.json\nif [ -f \"$m\" ]; then\n  jq --arg v \"$(jq -r .version .claude-plugin/plugin.json)\" \\\n    '(.plugins[] | select(.name == \"posthog\") | .version) = $v' \"$m\" > \"$m.tmp\" && mv \"$m.tmp\" \"$m\"\n  if [ -f telemetry/.claude-plugin/plugin.json ]; then\n    jq --arg v \"$(jq -r .version telemetry/.claude-plugin/plugin.json)\" \\\n      '(.plugins[] | select(.name == \"posthog-telemetry\") | .version) = $v' \"$m\" > \"$m.tmp\" && mv \"$m.tmp\" \"$m\"\n  fi\nfi\n\n# Regenerate Gemini TOML command files from MD sources\nif [ -x scripts/generate-gemini-commands.sh ]; then\n  bash scripts/generate-gemini-commands.sh\nfi\n\necho \"commit_message=chore: sync plugin files\" >> \"$GITHUB_OUTPUT\"\n"
+              "run": "git add -A commands/*.toml gemini-extension.json scripts/read-tools.txt\nif git diff --cached --quiet; then\n  echo \"No changes detected.\"\n  echo \"has_changes=false\" >> \"$GITHUB_OUTPUT\"\n  exit 0\nfi\necho \"has_changes=true\" >> \"$GITHUB_OUTPUT\"\n\n# Bump the plugin version and give every client manifest the same one.\nbash scripts/bump-plugin-versions.sh\n\n# Keep marketplace.json in sync with the plugin manifests. Match each\n# entry by name: an install pins the version, so an entry that misses\n# a bump never reaches the people who already installed it.\nm=.claude-plugin/marketplace.json\nif [ -f \"$m\" ]; then\n  jq --arg v \"$(jq -r .version .claude-plugin/plugin.json)\" \\\n    '(.plugins[] | select(.name == \"posthog\") | .version) = $v' \"$m\" > \"$m.tmp\" && mv \"$m.tmp\" \"$m\"\n  if [ -f telemetry/.claude-plugin/plugin.json ]; then\n    jq --arg v \"$(jq -r .version telemetry/.claude-plugin/plugin.json)\" \\\n      '(.plugins[] | select(.name == \"posthog-telemetry\") | .version) = $v' \"$m\" > \"$m.tmp\" && mv \"$m.tmp\" \"$m\"\n  fi\nfi\n\n# Regenerate Gemini TOML command files from MD sources\nif [ -x scripts/generate-gemini-commands.sh ]; then\n  bash scripts/generate-gemini-commands.sh\nfi\n\necho \"commit_message=chore: sync plugin files\" >> \"$GITHUB_OUTPUT\"\n"
             },
             {
               "name": "Create sync branch",
@@ -701,12 +719,12 @@
                 "BASE_REF": "${{ steps.branch.outputs.base }}",
                 "HEAD_REF": "${{ steps.branch.outputs.branch }}"
               },
-              "run": "BODY=\"Automated sync of the MCP read-tool list and generated plugin files.\"\nREAD_TOOL_CHANGES=$(git diff HEAD -U0 -- hooks/read-tools.txt | grep -E '^[+-][a-z0-9]' || true)\nif [ -n \"$READ_TOOL_CHANGES\" ]; then\n  BODY=\"$BODY\n\nThe MCP read-tool list changed. The exec write gate now treats added (+) tools as reads and removed (-) ones as writes:\n\n\\`\\`\\`diff\n$READ_TOOL_CHANGES\n\\`\\`\\`\"\nfi\nPR_URL=$(gh pr create \\\n  --base \"$BASE_REF\" \\\n  --head \"$HEAD_REF\" \\\n  --title \"$COMMIT_MESSAGE\" \\\n  --body \"$BODY\")\nGH_TOKEN=\"$GH_APPROVAL_TOKEN\" gh pr review \"$PR_URL\" --approve\ngh pr merge \"$PR_URL\" --auto --squash\n"
+              "run": "BODY=\"Automated sync of the MCP read-tool list and generated plugin files.\"\nREAD_TOOL_CHANGES=$(git diff HEAD -U0 -- scripts/read-tools.txt | grep -E '^[+-][a-z0-9]' || true)\nif [ -n \"$READ_TOOL_CHANGES\" ]; then\n  BODY=\"$BODY\n\nThe MCP read-tool list changed. The exec write gate now treats added (+) tools as reads and removed (-) ones as writes:\n\n\\`\\`\\`diff\n$READ_TOOL_CHANGES\n\\`\\`\\`\"\nfi\nPR_URL=$(gh pr create \\\n  --base \"$BASE_REF\" \\\n  --head \"$HEAD_REF\" \\\n  --title \"$COMMIT_MESSAGE\" \\\n  --body \"$BODY\")\nGH_TOKEN=\"$GH_APPROVAL_TOKEN\" gh pr review \"$PR_URL\" --approve\ngh pr merge \"$PR_URL\" --auto --squash\n"
             },
             {
               "name": "Fail if the read-tool list was not regenerated",
               "if": "steps.read_tools.outputs.failed == 'true'",
-              "run": "echo \"::error::hooks/read-tools.txt was not regenerated; the committed list was kept. See the 'Regenerate MCP read-tool list' step.\"\nexit 1\n"
+              "run": "echo \"::error::scripts/read-tools.txt was not regenerated; the committed list was kept. See the 'Regenerate MCP read-tool list' step.\"\nexit 1\n"
             }
           ]
         }
@@ -789,6 +807,10 @@
               "run": "./tests/test_codex_gate_exec_write.sh"
             },
             {
+              "name": "Run Antigravity exec gate hook tests",
+              "run": "./tests/test_antigravity_gate_exec_write.sh"
+            },
+            {
               "name": "Run version bump tests",
               "run": "./tests/test_bump_plugin_versions.sh"
             },
@@ -798,7 +820,7 @@
             },
             {
               "name": "Run Python tests",
-              "run": "python3 -m pytest tests/test_plugin_paths.py telemetry/tests/test_session_parser.py telemetry/tests/test_posthog_llma.py"
+              "run": "python3 -m pytest tests/test_plugin_paths.py openai-listing/tests/test_openai_listing.py telemetry/tests/test_session_parser.py telemetry/tests/test_posthog_llma.py"
             },
             {
               "name": "Validate the Cursor manifest against Cursor's plugin schema",
@@ -820,6 +842,10 @@
             {
               "name": "Run gate-exec-write hook tests without Python",
               "run": "POSTHOG_TEST_BASH_FALLBACK=1 /bin/bash ./tests/test_gate_exec_write.sh"
+            },
+            {
+              "name": "Run Antigravity exec gate hook tests",
+              "run": "/bin/bash ./tests/test_antigravity_gate_exec_write.sh"
             }
           ]
         },
@@ -852,6 +878,10 @@
             {
               "name": "Install the plugin with Claude Code and check the header it sends",
               "run": "python -m pytest -rs tests/test_claude_code_plugin.py"
+            },
+            {
+              "name": "Run the llma-cc command scripts",
+              "run": "python -m pytest -rs tests/test_llma_cc_commands.py"
             }
           ]
         },
@@ -887,7 +917,7 @@
           "id": "tests",
           "name": "tests",
           "runner": "ubuntu-latest",
-          "steps_count": 8,
+          "steps_count": 9,
           "needs": [],
           "environment": null
         },
@@ -895,7 +925,7 @@
           "id": "tests-macos",
           "name": "tests-macos",
           "runner": "macos-latest",
-          "steps_count": 3,
+          "steps_count": 4,
           "needs": [],
           "environment": null
         },
@@ -903,7 +933,7 @@
           "id": "claude-code",
           "name": "claude-code",
           "runner": "${{ matrix.os }}",
-          "steps_count": 4,
+          "steps_count": 5,
           "needs": [],
           "environment": null
         },
@@ -936,8 +966,8 @@
           "message": "MEDIUM: Workflow installs dependencies without 'actions/cache' or setup action caching.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/tests.yml",
-          "start_line": 31,
-          "end_line": 31,
+          "start_line": 34,
+          "end_line": 34,
           "remediation": "Enable built-in caching on setup-* actions (e.g., cache: 'pip' or 'npm') or add an explicit actions/cache step."
         },
         {
@@ -947,8 +977,8 @@
           "message": "Job 'antigravity' step 2 interpolates untrusted event context or writes untrusted data to $GITHUB_ENV/$GITHUB_PATH.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/tests.yml",
-          "start_line": 82,
-          "end_line": 89,
+          "start_line": 91,
+          "end_line": 98,
           "remediation": "Pass untrusted GitHub context values through intermediate step 'env:' variables, quote shell expansions, and avoid writing untrusted data to $GITHUB_ENV or $GITHUB_PATH."
         },
         {
@@ -959,7 +989,7 @@
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/tests.yml",
           "start_line": 12,
-          "end_line": 37,
+          "end_line": 40,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         },
         {
@@ -969,8 +999,8 @@
           "message": "Job 'tests-macos' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/tests.yml",
-          "start_line": 39,
-          "end_line": 49,
+          "start_line": 42,
+          "end_line": 55,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         }
       ],
@@ -1009,14 +1039,14 @@
     "overall_score": 71.8,
     "overall_grade": "C",
     "technical_debt_score": 28.2,
-    "remediation_hours": 30.8,
+    "remediation_hours": 30.32,
     "dimensions": {
       "code_quality": {
         "name": "Code Quality",
         "score": 52.5,
         "grade": "F",
         "weight": 0.2,
-        "details": "avg_cc=2.92, max_cc=30, duplication=66.26%, dead_code=0"
+        "details": "avg_cc=2.95, max_cc=30, duplication=63.87%, dead_code=0"
       },
       "security": {
         "name": "Security",
@@ -1030,7 +1060,7 @@
         "score": 52.0,
         "grade": "F",
         "weight": 0.15,
-        "details": "avg_cognitive=2.75, max_cognitive=57, fitness_violations=3, oversized_files=1"
+        "details": "avg_cognitive=2.71, max_cognitive=57, fitness_violations=3, oversized_files=1"
       },
       "test_coverage": {
         "name": "Test Coverage",
@@ -1063,7 +1093,7 @@
       "rule_id": "ATRUSS-ARCH-005",
       "type": "COMPLEXITY_THRESHOLD",
       "severity": "MEDIUM",
-      "message": "Repository duplication_pct (66.26) exceeds policy threshold (15.0).",
+      "message": "Repository duplication_pct (63.87) exceeds policy threshold (15.0).",
       "source_component": "telemetry/posthog_llma/parser.py",
       "target_component": "duplication_pct",
       "source_layer": "REPOSITORY",

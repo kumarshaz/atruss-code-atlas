@@ -1,18 +1,18 @@
 {
   "repository": "directus/directus",
-  "sha": "d104ddba0400fdc4302f28071a8870dbb25a1ce6",
+  "sha": "0eb92cb17d28074ea2517bae94943eacf831e31c",
   "ecosystem": "JavaScript/TypeScript",
   "metrics": {
-    "files_analyzed": 3520,
-    "loc": 429114,
-    "sloc": 339232,
-    "component_count": 437,
-    "avg_cyclomatic_complexity": 4.23,
+    "files_analyzed": 3531,
+    "loc": 430638,
+    "sloc": 340306,
+    "component_count": 438,
+    "avg_cyclomatic_complexity": 4.22,
     "max_cyclomatic_complexity": 81,
     "ast_engine": "tree-sitter",
-    "avg_cognitive_complexity": 5.1,
+    "avg_cognitive_complexity": 5.05,
     "max_cognitive_complexity": 348,
-    "duplication_pct": 87.79,
+    "duplication_pct": 87.74,
     "dead_code_count": 65,
     "dead_code_symbols": [
       {
@@ -406,16 +406,16 @@
         "cognitive": 117
       },
       {
+        "file": "api/src/services/mcp-oauth/cimd.ts",
+        "loc": 443,
+        "cyclomatic": 94,
+        "cognitive": 116
+      },
+      {
         "file": "api/src/cli/commands/schema/apply.ts",
         "loc": 247,
         "cyclomatic": 54,
         "cognitive": 116
-      },
-      {
-        "file": "api/src/utils/generate-translations.ts",
-        "loc": 602,
-        "cyclomatic": 83,
-        "cognitive": 114
       }
     ],
     "import_edges": [
@@ -920,7 +920,7 @@
         "confidence": 0.8
       }
     ],
-    "test_file_count": 1403,
+    "test_file_count": 1413,
     "framework": "React (Vite)",
     "fitness_passed": false,
     "fitness_violation_count": 3
@@ -3983,6 +3983,13 @@
       "dependencies": []
     },
     {
+      "name": "GET_favicon.ico",
+      "type": "API_ROUTE",
+      "file": "api/src/app.ts",
+      "ecosystem": "react_ts_js",
+      "dependencies": []
+    },
+    {
       "name": "API_src_index",
       "type": "API_ROUTE",
       "file": "api/src/index.ts",
@@ -4007,6 +4014,13 @@
       "name": "API_mcp_index",
       "type": "API_ROUTE",
       "file": "api/src/ai/mcp/index.ts",
+      "ecosystem": "react_ts_js",
+      "dependencies": []
+    },
+    {
+      "name": "POST_mcp",
+      "type": "API_ROUTE",
+      "file": "api/src/ai/mcp/server.test.ts",
       "ecosystem": "react_ts_js",
       "dependencies": []
     },
@@ -4091,13 +4105,6 @@
       "name": "API_schema_index",
       "type": "API_ROUTE",
       "file": "api/src/ai/tools/schema/index.ts",
-      "ecosystem": "react_ts_js",
-      "dependencies": []
-    },
-    {
-      "name": "API_system_index",
-      "type": "API_ROUTE",
-      "file": "api/src/ai/tools/system/index.ts",
       "ecosystem": "react_ts_js",
       "dependencies": []
     },
@@ -6713,31 +6720,31 @@
     }
   ],
   "scorecard": {
-    "overall_score": 34.39,
+    "overall_score": 34.41,
     "overall_grade": "F",
-    "technical_debt_score": 65.61,
-    "remediation_hours": 1304.71,
+    "technical_debt_score": 65.59,
+    "remediation_hours": 1305.2,
     "dimensions": {
       "code_quality": {
         "name": "Code Quality",
-        "score": 25.08,
+        "score": 25.12,
         "grade": "F",
         "weight": 0.2,
-        "details": "avg_cc=4.23, max_cc=81, duplication=87.79%, dead_code=65"
+        "details": "avg_cc=4.22, max_cc=81, duplication=87.74%, dead_code=65"
       },
       "security": {
         "name": "Security",
         "score": 0.0,
         "grade": "F",
         "weight": 0.2,
-        "details": "vulnerabilities=1158, secrets=0, pipeline_security_findings=36"
+        "details": "vulnerabilities=1160, secrets=0, pipeline_security_findings=36"
       },
       "maintainability": {
         "name": "Maintainability",
-        "score": 36.7,
+        "score": 36.85,
         "grade": "F",
         "weight": 0.15,
-        "details": "avg_cognitive=5.10, max_cognitive=348, fitness_violations=3, oversized_files=17"
+        "details": "avg_cognitive=5.05, max_cognitive=348, fitness_violations=3, oversized_files=16"
       },
       "test_coverage": {
         "name": "Test Coverage",
@@ -6748,10 +6755,10 @@
       },
       "dependency_health": {
         "name": "Dependency Health",
-        "score": 73.11,
+        "score": 73.06,
         "grade": "C",
         "weight": 0.15,
-        "details": "dependencies=753, outdated=0, vulnerable=179, has_lockfile=False"
+        "details": "dependencies=754, outdated=0, vulnerable=180, has_lockfile=False"
       },
       "pipeline_health": {
         "name": "Pipeline Health",
@@ -7201,10 +7208,10 @@
       "vulnerability_ids": []
     },
     {
-      "name": "@modelcontextprotocol/sdk",
+      "name": "@modelcontextprotocol/node",
       "version": "",
       "ecosystem": "npm",
-      "purl": "pkg:npm/%40modelcontextprotocol/sdk",
+      "purl": "pkg:npm/%40modelcontextprotocol/node",
       "manifest_file": "api/package.json",
       "line": 102,
       "is_direct": true,
@@ -7212,15 +7219,25 @@
       "is_outdated": false,
       "latest_version": null,
       "vulnerability_ids": [
-        "GHSA-22jm-h49p-29qw",
-        "GHSA-345p-7cg4-v4c7",
+        "GHSA-f897-62hf-6gxq"
+      ]
+    },
+    {
+      "name": "@modelcontextprotocol/server",
+      "version": "",
+      "ecosystem": "npm",
+      "purl": "pkg:npm/%40modelcontextprotocol/server",
+      "manifest_file": "api/package.json",
+      "line": 103,
+      "is_direct": true,
+      "license": null,
+      "is_outdated": false,
+      "latest_version": null,
+      "vulnerability_ids": [
         "GHSA-46jr-4wx8-v453",
-        "GHSA-6prh-2h8m-c8cw",
-        "GHSA-6qxp-vccf-f47h",
-        "GHSA-8r9q-7v3j-jr4g",
         "GHSA-f897-62hf-6gxq",
-        "GHSA-rvq5-wwqv-78pq",
-        "GHSA-w48q-cv73-mx4w"
+        "GHSA-jm63-cq47-j5jp",
+        "GHSA-rvq5-wwqv-78pq"
       ]
     },
     {
@@ -7229,7 +7246,7 @@
       "ecosystem": "npm",
       "purl": "pkg:npm/%40netlify/api",
       "manifest_file": "api/package.json",
-      "line": 103,
+      "line": 104,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -7242,7 +7259,7 @@
       "ecosystem": "npm",
       "purl": "pkg:npm/%40openrouter/ai-sdk-provider",
       "manifest_file": "api/package.json",
-      "line": 104,
+      "line": 105,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -7255,7 +7272,7 @@
       "ecosystem": "npm",
       "purl": "pkg:npm/%40opentelemetry/sdk-trace-node",
       "manifest_file": "api/package.json",
-      "line": 105,
+      "line": 106,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -7268,7 +7285,7 @@
       "ecosystem": "npm",
       "purl": "pkg:npm/%40rollup/plugin-alias",
       "manifest_file": "api/package.json",
-      "line": 106,
+      "line": 107,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -7281,7 +7298,7 @@
       "ecosystem": "npm",
       "purl": "pkg:npm/%40rollup/plugin-node-resolve",
       "manifest_file": "api/package.json",
-      "line": 107,
+      "line": 108,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -7294,7 +7311,7 @@
       "ecosystem": "npm",
       "purl": "pkg:npm/%40rollup/plugin-virtual",
       "manifest_file": "api/package.json",
-      "line": 108,
+      "line": 109,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -7307,7 +7324,7 @@
       "ecosystem": "npm",
       "purl": "pkg:npm/%40tus/server",
       "manifest_file": "api/package.json",
-      "line": 109,
+      "line": 110,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -7320,7 +7337,7 @@
       "ecosystem": "npm",
       "purl": "pkg:npm/%40tus/utils",
       "manifest_file": "api/package.json",
-      "line": 110,
+      "line": 111,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -7333,7 +7350,7 @@
       "ecosystem": "npm",
       "purl": "pkg:npm/ai",
       "manifest_file": "api/package.json",
-      "line": 111,
+      "line": 112,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -7348,7 +7365,7 @@
       "ecosystem": "npm",
       "purl": "pkg:npm/archiver",
       "manifest_file": "api/package.json",
-      "line": 112,
+      "line": 113,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -7361,7 +7378,7 @@
       "ecosystem": "npm",
       "purl": "pkg:npm/argon2",
       "manifest_file": "api/package.json",
-      "line": 113,
+      "line": 114,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -7374,7 +7391,7 @@
       "ecosystem": "npm",
       "purl": "pkg:npm/async",
       "manifest_file": "api/package.json",
-      "line": 114,
+      "line": 115,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -7389,7 +7406,7 @@
       "ecosystem": "npm",
       "purl": "pkg:npm/async-mutex",
       "manifest_file": "api/package.json",
-      "line": 115,
+      "line": 116,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -7402,7 +7419,7 @@
       "ecosystem": "npm",
       "purl": "pkg:npm/axios",
       "manifest_file": "api/package.json",
-      "line": 116,
+      "line": 117,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -7472,7 +7489,7 @@
       "ecosystem": "npm",
       "purl": "pkg:npm/busboy",
       "manifest_file": "api/package.json",
-      "line": 117,
+      "line": 118,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -7485,7 +7502,7 @@
       "ecosystem": "npm",
       "purl": "pkg:npm/camelcase",
       "manifest_file": "api/package.json",
-      "line": 118,
+      "line": 119,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -7498,7 +7515,7 @@
       "ecosystem": "npm",
       "purl": "pkg:npm/chalk",
       "manifest_file": "api/package.json",
-      "line": 119,
+      "line": 120,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -7513,7 +7530,7 @@
       "ecosystem": "npm",
       "purl": "pkg:npm/chokidar",
       "manifest_file": "api/package.json",
-      "line": 120,
+      "line": 121,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -7526,7 +7543,7 @@
       "ecosystem": "npm",
       "purl": "pkg:npm/commander",
       "manifest_file": "api/package.json",
-      "line": 121,
+      "line": 122,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -7539,7 +7556,7 @@
       "ecosystem": "npm",
       "purl": "pkg:npm/content-disposition",
       "manifest_file": "api/package.json",
-      "line": 122,
+      "line": 123,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -7552,7 +7569,7 @@
       "ecosystem": "npm",
       "purl": "pkg:npm/cookie",
       "manifest_file": "api/package.json",
-      "line": 123,
+      "line": 124,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -7567,7 +7584,7 @@
       "ecosystem": "npm",
       "purl": "pkg:npm/cookie-parser",
       "manifest_file": "api/package.json",
-      "line": 124,
+      "line": 125,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -7580,7 +7597,7 @@
       "ecosystem": "npm",
       "purl": "pkg:npm/cors",
       "manifest_file": "api/package.json",
-      "line": 125,
+      "line": 126,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -7593,7 +7610,7 @@
       "ecosystem": "npm",
       "purl": "pkg:npm/cron",
       "manifest_file": "api/package.json",
-      "line": 126,
+      "line": 127,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -7606,7 +7623,7 @@
       "ecosystem": "npm",
       "purl": "pkg:npm/date-fns",
       "manifest_file": "api/package.json",
-      "line": 127,
+      "line": 128,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -7619,7 +7636,7 @@
       "ecosystem": "npm",
       "purl": "pkg:npm/deep-diff",
       "manifest_file": "api/package.json",
-      "line": 128,
+      "line": 129,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -7632,7 +7649,7 @@
       "ecosystem": "npm",
       "purl": "pkg:npm/directus",
       "manifest_file": "api/package.json",
-      "line": 129,
+      "line": 130,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -7705,7 +7722,7 @@
       "ecosystem": "npm",
       "purl": "pkg:npm/encodeurl",
       "manifest_file": "api/package.json",
-      "line": 130,
+      "line": 131,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -7718,7 +7735,7 @@
       "ecosystem": "npm",
       "purl": "pkg:npm/eventemitter2",
       "manifest_file": "api/package.json",
-      "line": 131,
+      "line": 132,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -7731,7 +7748,7 @@
       "ecosystem": "npm",
       "purl": "pkg:npm/execa",
       "manifest_file": "api/package.json",
-      "line": 132,
+      "line": 133,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -7744,7 +7761,7 @@
       "ecosystem": "npm",
       "purl": "pkg:npm/exif-reader",
       "manifest_file": "api/package.json",
-      "line": 133,
+      "line": 134,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -7757,7 +7774,7 @@
       "ecosystem": "npm",
       "purl": "pkg:npm/express",
       "manifest_file": "api/package.json",
-      "line": 134,
+      "line": 135,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -7776,7 +7793,7 @@
       "ecosystem": "npm",
       "purl": "pkg:npm/flat",
       "manifest_file": "api/package.json",
-      "line": 135,
+      "line": 136,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -7791,7 +7808,7 @@
       "ecosystem": "npm",
       "purl": "pkg:npm/glob-to-regexp",
       "manifest_file": "api/package.json",
-      "line": 136,
+      "line": 137,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -7804,7 +7821,7 @@
       "ecosystem": "npm",
       "purl": "pkg:npm/graphql",
       "manifest_file": "api/package.json",
-      "line": 137,
+      "line": 138,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -7819,7 +7836,7 @@
       "ecosystem": "npm",
       "purl": "pkg:npm/graphql-compose",
       "manifest_file": "api/package.json",
-      "line": 138,
+      "line": 139,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -7832,7 +7849,7 @@
       "ecosystem": "npm",
       "purl": "pkg:npm/graphql-ws",
       "manifest_file": "api/package.json",
-      "line": 139,
+      "line": 140,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -7845,7 +7862,7 @@
       "ecosystem": "npm",
       "purl": "pkg:npm/helmet",
       "manifest_file": "api/package.json",
-      "line": 140,
+      "line": 141,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -7858,7 +7875,7 @@
       "ecosystem": "npm",
       "purl": "pkg:npm/icc",
       "manifest_file": "api/package.json",
-      "line": 141,
+      "line": 142,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -7871,7 +7888,7 @@
       "ecosystem": "npm",
       "purl": "pkg:npm/inquirer",
       "manifest_file": "api/package.json",
-      "line": 142,
+      "line": 143,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -7884,7 +7901,7 @@
       "ecosystem": "npm",
       "purl": "pkg:npm/ioredis",
       "manifest_file": "api/package.json",
-      "line": 143,
+      "line": 144,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -7897,7 +7914,7 @@
       "ecosystem": "npm",
       "purl": "pkg:npm/isolated-vm",
       "manifest_file": "api/package.json",
-      "line": 144,
+      "line": 145,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -7913,7 +7930,7 @@
       "ecosystem": "npm",
       "purl": "pkg:npm/joi",
       "manifest_file": "api/package.json",
-      "line": 145,
+      "line": 146,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -7933,7 +7950,7 @@
       "ecosystem": "npm",
       "purl": "pkg:npm/js-yaml",
       "manifest_file": "api/package.json",
-      "line": 146,
+      "line": 147,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -7959,7 +7976,7 @@
       "ecosystem": "npm",
       "purl": "pkg:npm/js2xmlparser",
       "manifest_file": "api/package.json",
-      "line": 147,
+      "line": 148,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -7972,7 +7989,7 @@
       "ecosystem": "npm",
       "purl": "pkg:npm/json2csv",
       "manifest_file": "api/package.json",
-      "line": 148,
+      "line": 149,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -7985,7 +8002,7 @@
       "ecosystem": "npm",
       "purl": "pkg:npm/jsonwebtoken",
       "manifest_file": "api/package.json",
-      "line": 149,
+      "line": 150,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -8003,7 +8020,7 @@
       "ecosystem": "npm",
       "purl": "pkg:npm/keyv",
       "manifest_file": "api/package.json",
-      "line": 150,
+      "line": 151,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -8018,7 +8035,7 @@
       "ecosystem": "npm",
       "purl": "pkg:npm/knex",
       "manifest_file": "api/package.json",
-      "line": 151,
+      "line": 152,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -8034,7 +8051,7 @@
       "ecosystem": "npm",
       "purl": "pkg:npm/ldapts",
       "manifest_file": "api/package.json",
-      "line": 152,
+      "line": 153,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -8047,7 +8064,7 @@
       "ecosystem": "npm",
       "purl": "pkg:npm/liquidjs",
       "manifest_file": "api/package.json",
-      "line": 153,
+      "line": 154,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -8080,7 +8097,7 @@
       "ecosystem": "npm",
       "purl": "pkg:npm/lodash-es",
       "manifest_file": "api/package.json",
-      "line": 154,
+      "line": 155,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -8102,7 +8119,7 @@
       "ecosystem": "npm",
       "purl": "pkg:npm/marked",
       "manifest_file": "api/package.json",
-      "line": 155,
+      "line": 156,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -8129,7 +8146,7 @@
       "ecosystem": "npm",
       "purl": "pkg:npm/micromustache",
       "manifest_file": "api/package.json",
-      "line": 156,
+      "line": 157,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -8142,7 +8159,7 @@
       "ecosystem": "npm",
       "purl": "pkg:npm/mime-types",
       "manifest_file": "api/package.json",
-      "line": 157,
+      "line": 158,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -8155,7 +8172,7 @@
       "ecosystem": "npm",
       "purl": "pkg:npm/minimatch",
       "manifest_file": "api/package.json",
-      "line": 158,
+      "line": 159,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -8179,7 +8196,7 @@
       "ecosystem": "npm",
       "purl": "pkg:npm/mnemonist",
       "manifest_file": "api/package.json",
-      "line": 159,
+      "line": 160,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -8192,7 +8209,7 @@
       "ecosystem": "npm",
       "purl": "pkg:npm/nanoid",
       "manifest_file": "api/package.json",
-      "line": 160,
+      "line": 161,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -8211,7 +8228,7 @@
       "ecosystem": "npm",
       "purl": "pkg:npm/node-machine-id",
       "manifest_file": "api/package.json",
-      "line": 161,
+      "line": 162,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -8224,7 +8241,7 @@
       "ecosystem": "npm",
       "purl": "pkg:npm/nodemailer",
       "manifest_file": "api/package.json",
-      "line": 162,
+      "line": 163,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -8265,7 +8282,7 @@
       "ecosystem": "npm",
       "purl": "pkg:npm/object-hash",
       "manifest_file": "api/package.json",
-      "line": 163,
+      "line": 164,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -8278,7 +8295,7 @@
       "ecosystem": "npm",
       "purl": "pkg:npm/openapi3-ts",
       "manifest_file": "api/package.json",
-      "line": 164,
+      "line": 165,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -8291,7 +8308,7 @@
       "ecosystem": "npm",
       "purl": "pkg:npm/openid-client",
       "manifest_file": "api/package.json",
-      "line": 165,
+      "line": 166,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -8304,7 +8321,7 @@
       "ecosystem": "npm",
       "purl": "pkg:npm/ora",
       "manifest_file": "api/package.json",
-      "line": 166,
+      "line": 167,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -8317,7 +8334,7 @@
       "ecosystem": "npm",
       "purl": "pkg:npm/otplib",
       "manifest_file": "api/package.json",
-      "line": 167,
+      "line": 168,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -8330,7 +8347,7 @@
       "ecosystem": "npm",
       "purl": "pkg:npm/p-limit",
       "manifest_file": "api/package.json",
-      "line": 168,
+      "line": 169,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -8343,7 +8360,7 @@
       "ecosystem": "npm",
       "purl": "pkg:npm/p-queue",
       "manifest_file": "api/package.json",
-      "line": 169,
+      "line": 170,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -8356,7 +8373,7 @@
       "ecosystem": "npm",
       "purl": "pkg:npm/p-retry",
       "manifest_file": "api/package.json",
-      "line": 170,
+      "line": 171,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -8369,7 +8386,7 @@
       "ecosystem": "npm",
       "purl": "pkg:npm/papaparse",
       "manifest_file": "api/package.json",
-      "line": 171,
+      "line": 172,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -8384,7 +8401,7 @@
       "ecosystem": "npm",
       "purl": "pkg:npm/pino",
       "manifest_file": "api/package.json",
-      "line": 172,
+      "line": 173,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -8397,7 +8414,7 @@
       "ecosystem": "npm",
       "purl": "pkg:npm/pino-http",
       "manifest_file": "api/package.json",
-      "line": 173,
+      "line": 174,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -8410,7 +8427,7 @@
       "ecosystem": "npm",
       "purl": "pkg:npm/pino-http-print",
       "manifest_file": "api/package.json",
-      "line": 174,
+      "line": 175,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -8423,7 +8440,7 @@
       "ecosystem": "npm",
       "purl": "pkg:npm/pino-pretty",
       "manifest_file": "api/package.json",
-      "line": 175,
+      "line": 176,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -8436,7 +8453,7 @@
       "ecosystem": "npm",
       "purl": "pkg:npm/pm2",
       "manifest_file": "api/package.json",
-      "line": 176,
+      "line": 177,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -8451,7 +8468,7 @@
       "ecosystem": "npm",
       "purl": "pkg:npm/prom-client",
       "manifest_file": "api/package.json",
-      "line": 177,
+      "line": 178,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -8464,7 +8481,7 @@
       "ecosystem": "npm",
       "purl": "pkg:npm/proxy-addr",
       "manifest_file": "api/package.json",
-      "line": 178,
+      "line": 179,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -8479,7 +8496,7 @@
       "ecosystem": "npm",
       "purl": "pkg:npm/qs",
       "manifest_file": "api/package.json",
-      "line": 179,
+      "line": 180,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -8503,7 +8520,7 @@
       "ecosystem": "npm",
       "purl": "pkg:npm/rate-limiter-flexible",
       "manifest_file": "api/package.json",
-      "line": 180,
+      "line": 181,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -8516,7 +8533,7 @@
       "ecosystem": "npm",
       "purl": "pkg:npm/rolldown",
       "manifest_file": "api/package.json",
-      "line": 181,
+      "line": 182,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -8529,7 +8546,7 @@
       "ecosystem": "npm",
       "purl": "pkg:npm/rollup",
       "manifest_file": "api/package.json",
-      "line": 182,
+      "line": 183,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -8545,7 +8562,7 @@
       "ecosystem": "npm",
       "purl": "pkg:npm/samlify",
       "manifest_file": "api/package.json",
-      "line": 183,
+      "line": 184,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -8562,7 +8579,7 @@
       "ecosystem": "npm",
       "purl": "pkg:npm/sanitize-filename",
       "manifest_file": "api/package.json",
-      "line": 184,
+      "line": 185,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -8575,7 +8592,7 @@
       "ecosystem": "npm",
       "purl": "pkg:npm/sanitize-html",
       "manifest_file": "api/package.json",
-      "line": 185,
+      "line": 186,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -8606,7 +8623,7 @@
       "ecosystem": "npm",
       "purl": "pkg:npm/sharp",
       "manifest_file": "api/package.json",
-      "line": 186,
+      "line": 187,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -8625,7 +8642,7 @@
       "ecosystem": "npm",
       "purl": "pkg:npm/snappy",
       "manifest_file": "api/package.json",
-      "line": 187,
+      "line": 188,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -8638,7 +8655,7 @@
       "ecosystem": "npm",
       "purl": "pkg:npm/stream-json",
       "manifest_file": "api/package.json",
-      "line": 188,
+      "line": 189,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -8656,7 +8673,7 @@
       "ecosystem": "npm",
       "purl": "pkg:npm/tar",
       "manifest_file": "api/package.json",
-      "line": 189,
+      "line": 190,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -8714,7 +8731,7 @@
       "ecosystem": "npm",
       "purl": "pkg:npm/tsdown",
       "manifest_file": "api/package.json",
-      "line": 190,
+      "line": 191,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -8727,7 +8744,7 @@
       "ecosystem": "npm",
       "purl": "pkg:npm/tsx",
       "manifest_file": "api/package.json",
-      "line": 191,
+      "line": 192,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -8740,7 +8757,7 @@
       "ecosystem": "npm",
       "purl": "pkg:npm/uuid",
       "manifest_file": "api/package.json",
-      "line": 192,
+      "line": 193,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -8755,7 +8772,7 @@
       "ecosystem": "npm",
       "purl": "pkg:npm/wellknown",
       "manifest_file": "api/package.json",
-      "line": 193,
+      "line": 194,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -8768,7 +8785,7 @@
       "ecosystem": "npm",
       "purl": "pkg:npm/ws",
       "manifest_file": "api/package.json",
-      "line": 194,
+      "line": 195,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -8790,7 +8807,7 @@
       "ecosystem": "npm",
       "purl": "pkg:npm/zod",
       "manifest_file": "api/package.json",
-      "line": 195,
+      "line": 196,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -8806,7 +8823,7 @@
       "ecosystem": "npm",
       "purl": "pkg:npm/%40directus/schema-builder",
       "manifest_file": "api/package.json",
-      "line": 198,
+      "line": 199,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -8819,7 +8836,7 @@
       "ecosystem": "npm",
       "purl": "pkg:npm/%40directus/tsconfig",
       "manifest_file": "api/package.json",
-      "line": 199,
+      "line": 200,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -8832,7 +8849,7 @@
       "ecosystem": "npm",
       "purl": "pkg:npm/%40directus/types",
       "manifest_file": "api/package.json",
-      "line": 200,
+      "line": 201,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -8847,7 +8864,7 @@
       "ecosystem": "npm",
       "purl": "pkg:npm/%40ngneat/falso",
       "manifest_file": "api/package.json",
-      "line": 201,
+      "line": 202,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -8860,7 +8877,7 @@
       "ecosystem": "npm",
       "purl": "pkg:npm/%40types/archiver",
       "manifest_file": "api/package.json",
-      "line": 202,
+      "line": 203,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -8873,7 +8890,7 @@
       "ecosystem": "npm",
       "purl": "pkg:npm/%40types/async",
       "manifest_file": "api/package.json",
-      "line": 203,
+      "line": 204,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -8886,7 +8903,7 @@
       "ecosystem": "npm",
       "purl": "pkg:npm/%40types/busboy",
       "manifest_file": "api/package.json",
-      "line": 204,
+      "line": 205,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -8899,7 +8916,7 @@
       "ecosystem": "npm",
       "purl": "pkg:npm/%40types/content-disposition",
       "manifest_file": "api/package.json",
-      "line": 205,
+      "line": 206,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -8912,7 +8929,7 @@
       "ecosystem": "npm",
       "purl": "pkg:npm/%40types/cookie-parser",
       "manifest_file": "api/package.json",
-      "line": 206,
+      "line": 207,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -8925,7 +8942,7 @@
       "ecosystem": "npm",
       "purl": "pkg:npm/%40types/cors",
       "manifest_file": "api/package.json",
-      "line": 207,
+      "line": 208,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -8938,7 +8955,7 @@
       "ecosystem": "npm",
       "purl": "pkg:npm/%40types/deep-diff",
       "manifest_file": "api/package.json",
-      "line": 208,
+      "line": 209,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -8951,7 +8968,7 @@
       "ecosystem": "npm",
       "purl": "pkg:npm/%40types/encodeurl",
       "manifest_file": "api/package.json",
-      "line": 209,
+      "line": 210,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -8964,7 +8981,7 @@
       "ecosystem": "npm",
       "purl": "pkg:npm/%40types/express",
       "manifest_file": "api/package.json",
-      "line": 210,
+      "line": 211,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -8977,7 +8994,7 @@
       "ecosystem": "npm",
       "purl": "pkg:npm/%40types/express-serve-static-core",
       "manifest_file": "api/package.json",
-      "line": 211,
+      "line": 212,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -8990,7 +9007,7 @@
       "ecosystem": "npm",
       "purl": "pkg:npm/%40types/glob-to-regexp",
       "manifest_file": "api/package.json",
-      "line": 212,
+      "line": 213,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -9003,7 +9020,7 @@
       "ecosystem": "npm",
       "purl": "pkg:npm/%40types/inquirer",
       "manifest_file": "api/package.json",
-      "line": 213,
+      "line": 214,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -9016,7 +9033,7 @@
       "ecosystem": "npm",
       "purl": "pkg:npm/%40types/js-yaml",
       "manifest_file": "api/package.json",
-      "line": 214,
+      "line": 215,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -9029,7 +9046,7 @@
       "ecosystem": "npm",
       "purl": "pkg:npm/%40types/json2csv",
       "manifest_file": "api/package.json",
-      "line": 215,
+      "line": 216,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -9042,7 +9059,7 @@
       "ecosystem": "npm",
       "purl": "pkg:npm/%40types/jsonwebtoken",
       "manifest_file": "api/package.json",
-      "line": 216,
+      "line": 217,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -9055,7 +9072,7 @@
       "ecosystem": "npm",
       "purl": "pkg:npm/%40types/lodash-es",
       "manifest_file": "api/package.json",
-      "line": 217,
+      "line": 218,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -9068,7 +9085,7 @@
       "ecosystem": "npm",
       "purl": "pkg:npm/%40types/mime-types",
       "manifest_file": "api/package.json",
-      "line": 218,
+      "line": 219,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -9081,7 +9098,7 @@
       "ecosystem": "npm",
       "purl": "pkg:npm/%40types/ms",
       "manifest_file": "api/package.json",
-      "line": 219,
+      "line": 220,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -9094,7 +9111,7 @@
       "ecosystem": "npm",
       "purl": "pkg:npm/%40types/node",
       "manifest_file": "api/package.json",
-      "line": 220,
+      "line": 221,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -9107,7 +9124,7 @@
       "ecosystem": "npm",
       "purl": "pkg:npm/%40types/nodemailer",
       "manifest_file": "api/package.json",
-      "line": 221,
+      "line": 222,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -9120,7 +9137,7 @@
       "ecosystem": "npm",
       "purl": "pkg:npm/%40types/object-hash",
       "manifest_file": "api/package.json",
-      "line": 222,
+      "line": 223,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -9133,7 +9150,7 @@
       "ecosystem": "npm",
       "purl": "pkg:npm/%40types/papaparse",
       "manifest_file": "api/package.json",
-      "line": 223,
+      "line": 224,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -9146,7 +9163,7 @@
       "ecosystem": "npm",
       "purl": "pkg:npm/%40types/proxy-addr",
       "manifest_file": "api/package.json",
-      "line": 224,
+      "line": 225,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -9159,7 +9176,7 @@
       "ecosystem": "npm",
       "purl": "pkg:npm/%40types/qs",
       "manifest_file": "api/package.json",
-      "line": 225,
+      "line": 226,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -9172,7 +9189,7 @@
       "ecosystem": "npm",
       "purl": "pkg:npm/%40types/sanitize-html",
       "manifest_file": "api/package.json",
-      "line": 226,
+      "line": 227,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -9185,7 +9202,7 @@
       "ecosystem": "npm",
       "purl": "pkg:npm/%40types/wellknown",
       "manifest_file": "api/package.json",
-      "line": 227,
+      "line": 228,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -9198,7 +9215,7 @@
       "ecosystem": "npm",
       "purl": "pkg:npm/%40types/ws",
       "manifest_file": "api/package.json",
-      "line": 228,
+      "line": 229,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -9211,7 +9228,7 @@
       "ecosystem": "npm",
       "purl": "pkg:npm/%40vitest/coverage-v8",
       "manifest_file": "api/package.json",
-      "line": 229,
+      "line": 230,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -9224,7 +9241,7 @@
       "ecosystem": "npm",
       "purl": "pkg:npm/form-data",
       "manifest_file": "api/package.json",
-      "line": 230,
+      "line": 231,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -9240,7 +9257,7 @@
       "ecosystem": "npm",
       "purl": "pkg:npm/get-port",
       "manifest_file": "api/package.json",
-      "line": 231,
+      "line": 232,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -9253,7 +9270,7 @@
       "ecosystem": "npm",
       "purl": "pkg:npm/knex-mock-client",
       "manifest_file": "api/package.json",
-      "line": 232,
+      "line": 233,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -9266,7 +9283,7 @@
       "ecosystem": "npm",
       "purl": "pkg:npm/native-copyfiles",
       "manifest_file": "api/package.json",
-      "line": 233,
+      "line": 234,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -9279,7 +9296,7 @@
       "ecosystem": "npm",
       "purl": "pkg:npm/typescript",
       "manifest_file": "api/package.json",
-      "line": 234,
+      "line": 235,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -9292,7 +9309,7 @@
       "ecosystem": "npm",
       "purl": "pkg:npm/vitest",
       "manifest_file": "api/package.json",
-      "line": 235,
+      "line": 236,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -11127,6 +11144,7 @@
       "latest_version": null,
       "vulnerability_ids": [
         "GHSA-c2qf-rxjj-qqgw",
+        "GHSA-rfgr-cjwv-66j6",
         "GHSA-x6fg-f45m-jf5q"
       ]
     },
@@ -11244,6 +11262,7 @@
         "GHSA-g4jq-h2w9-997c",
         "GHSA-jqfw-vq24-v9c3",
         "GHSA-mv48-hcvh-8jj8",
+        "GHSA-p4f5-76q4-ffq7",
         "GHSA-p9ff-h696-f583",
         "GHSA-qppr-rxr4-jjq2",
         "GHSA-r825-w8mm-5pxw",
@@ -13421,6 +13440,7 @@
       "latest_version": null,
       "vulnerability_ids": [
         "GHSA-c2qf-rxjj-qqgw",
+        "GHSA-rfgr-cjwv-66j6",
         "GHSA-x6fg-f45m-jf5q"
       ]
     },
@@ -13456,6 +13476,7 @@
         "GHSA-g4jq-h2w9-997c",
         "GHSA-jqfw-vq24-v9c3",
         "GHSA-mv48-hcvh-8jj8",
+        "GHSA-p4f5-76q4-ffq7",
         "GHSA-p9ff-h696-f583",
         "GHSA-qppr-rxr4-jjq2",
         "GHSA-r825-w8mm-5pxw",
@@ -14266,6 +14287,7 @@
       "latest_version": null,
       "vulnerability_ids": [
         "GHSA-c2qf-rxjj-qqgw",
+        "GHSA-rfgr-cjwv-66j6",
         "GHSA-x6fg-f45m-jf5q"
       ]
     },
@@ -16588,6 +16610,7 @@
       "latest_version": null,
       "vulnerability_ids": [
         "GHSA-c2qf-rxjj-qqgw",
+        "GHSA-rfgr-cjwv-66j6",
         "GHSA-x6fg-f45m-jf5q"
       ]
     },
@@ -17957,22 +17980,9 @@
       "line": 94
     },
     {
-      "id": "GHSA-22jm-h49p-29qw",
-      "package": "@modelcontextprotocol/sdk",
-      "purl": "pkg:npm/%40modelcontextprotocol/sdk",
-      "installed_version": "",
-      "fixed_version": null,
-      "severity": "MEDIUM",
-      "cvss_score": null,
-      "summary": "",
-      "reachability": "REACHABLE_FROM_RUNTIME",
-      "manifest_file": "api/package.json",
-      "line": 102
-    },
-    {
-      "id": "GHSA-345p-7cg4-v4c7",
-      "package": "@modelcontextprotocol/sdk",
-      "purl": "pkg:npm/%40modelcontextprotocol/sdk",
+      "id": "GHSA-f897-62hf-6gxq",
+      "package": "@modelcontextprotocol/node",
+      "purl": "pkg:npm/%40modelcontextprotocol/node",
       "installed_version": "",
       "fixed_version": null,
       "severity": "MEDIUM",
@@ -17984,8 +17994,8 @@
     },
     {
       "id": "GHSA-46jr-4wx8-v453",
-      "package": "@modelcontextprotocol/sdk",
-      "purl": "pkg:npm/%40modelcontextprotocol/sdk",
+      "package": "@modelcontextprotocol/server",
+      "purl": "pkg:npm/%40modelcontextprotocol/server",
       "installed_version": "",
       "fixed_version": null,
       "severity": "MEDIUM",
@@ -17993,51 +18003,12 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "api/package.json",
-      "line": 102
-    },
-    {
-      "id": "GHSA-6prh-2h8m-c8cw",
-      "package": "@modelcontextprotocol/sdk",
-      "purl": "pkg:npm/%40modelcontextprotocol/sdk",
-      "installed_version": "",
-      "fixed_version": null,
-      "severity": "MEDIUM",
-      "cvss_score": null,
-      "summary": "",
-      "reachability": "REACHABLE_FROM_RUNTIME",
-      "manifest_file": "api/package.json",
-      "line": 102
-    },
-    {
-      "id": "GHSA-6qxp-vccf-f47h",
-      "package": "@modelcontextprotocol/sdk",
-      "purl": "pkg:npm/%40modelcontextprotocol/sdk",
-      "installed_version": "",
-      "fixed_version": null,
-      "severity": "MEDIUM",
-      "cvss_score": null,
-      "summary": "",
-      "reachability": "REACHABLE_FROM_RUNTIME",
-      "manifest_file": "api/package.json",
-      "line": 102
-    },
-    {
-      "id": "GHSA-8r9q-7v3j-jr4g",
-      "package": "@modelcontextprotocol/sdk",
-      "purl": "pkg:npm/%40modelcontextprotocol/sdk",
-      "installed_version": "",
-      "fixed_version": null,
-      "severity": "MEDIUM",
-      "cvss_score": null,
-      "summary": "",
-      "reachability": "REACHABLE_FROM_RUNTIME",
-      "manifest_file": "api/package.json",
-      "line": 102
+      "line": 103
     },
     {
       "id": "GHSA-f897-62hf-6gxq",
-      "package": "@modelcontextprotocol/sdk",
-      "purl": "pkg:npm/%40modelcontextprotocol/sdk",
+      "package": "@modelcontextprotocol/server",
+      "purl": "pkg:npm/%40modelcontextprotocol/server",
       "installed_version": "",
       "fixed_version": null,
       "severity": "MEDIUM",
@@ -18045,12 +18016,25 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "api/package.json",
-      "line": 102
+      "line": 103
+    },
+    {
+      "id": "GHSA-jm63-cq47-j5jp",
+      "package": "@modelcontextprotocol/server",
+      "purl": "pkg:npm/%40modelcontextprotocol/server",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "api/package.json",
+      "line": 103
     },
     {
       "id": "GHSA-rvq5-wwqv-78pq",
-      "package": "@modelcontextprotocol/sdk",
-      "purl": "pkg:npm/%40modelcontextprotocol/sdk",
+      "package": "@modelcontextprotocol/server",
+      "purl": "pkg:npm/%40modelcontextprotocol/server",
       "installed_version": "",
       "fixed_version": null,
       "severity": "MEDIUM",
@@ -18058,20 +18042,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "api/package.json",
-      "line": 102
-    },
-    {
-      "id": "GHSA-w48q-cv73-mx4w",
-      "package": "@modelcontextprotocol/sdk",
-      "purl": "pkg:npm/%40modelcontextprotocol/sdk",
-      "installed_version": "",
-      "fixed_version": null,
-      "severity": "MEDIUM",
-      "cvss_score": null,
-      "summary": "",
-      "reachability": "REACHABLE_FROM_RUNTIME",
-      "manifest_file": "api/package.json",
-      "line": 102
+      "line": 103
     },
     {
       "id": "GHSA-rwvc-j5jr-mgvh",
@@ -18084,7 +18055,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "api/package.json",
-      "line": 111
+      "line": 112
     },
     {
       "id": "GHSA-fwr7-v2mv-hh25",
@@ -18097,7 +18068,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "api/package.json",
-      "line": 114
+      "line": 115
     },
     {
       "id": "GHSA-35jp-ww65-95wh",
@@ -18110,7 +18081,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "api/package.json",
-      "line": 116
+      "line": 117
     },
     {
       "id": "GHSA-3g43-6gmg-66jw",
@@ -18123,7 +18094,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "api/package.json",
-      "line": 116
+      "line": 117
     },
     {
       "id": "GHSA-3p68-rc4w-qgx5",
@@ -18136,7 +18107,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "api/package.json",
-      "line": 116
+      "line": 117
     },
     {
       "id": "GHSA-3pq3-5fj3-cg6v",
@@ -18149,7 +18120,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "api/package.json",
-      "line": 116
+      "line": 117
     },
     {
       "id": "GHSA-3w6x-2g7m-8v23",
@@ -18162,7 +18133,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "api/package.json",
-      "line": 116
+      "line": 117
     },
     {
       "id": "GHSA-42h9-826w-cgv3",
@@ -18175,7 +18146,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "api/package.json",
-      "line": 116
+      "line": 117
     },
     {
       "id": "GHSA-42xw-2xvc-qx8m",
@@ -18188,7 +18159,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "api/package.json",
-      "line": 116
+      "line": 117
     },
     {
       "id": "GHSA-43fc-jf86-j433",
@@ -18201,7 +18172,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "api/package.json",
-      "line": 116
+      "line": 117
     },
     {
       "id": "GHSA-445q-vr5w-6q77",
@@ -18214,7 +18185,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "api/package.json",
-      "line": 116
+      "line": 117
     },
     {
       "id": "GHSA-44g4-m2mj-wpvx",
@@ -18227,7 +18198,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "api/package.json",
-      "line": 116
+      "line": 117
     },
     {
       "id": "GHSA-4hjh-wcwx-xvwj",
@@ -18240,7 +18211,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "api/package.json",
-      "line": 116
+      "line": 117
     },
     {
       "id": "GHSA-4hqw-qxg8-jxx2",
@@ -18253,7 +18224,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "api/package.json",
-      "line": 116
+      "line": 117
     },
     {
       "id": "GHSA-4w2v-q235-vp99",
@@ -18266,7 +18237,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "api/package.json",
-      "line": 116
+      "line": 117
     },
     {
       "id": "GHSA-542g-h47m-68v8",
@@ -18279,7 +18250,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "api/package.json",
-      "line": 116
+      "line": 117
     },
     {
       "id": "GHSA-5c9x-8gcm-mpgx",
@@ -18292,7 +18263,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "api/package.json",
-      "line": 116
+      "line": 117
     },
     {
       "id": "GHSA-62hf-57xw-28j9",
@@ -18305,7 +18276,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "api/package.json",
-      "line": 116
+      "line": 117
     },
     {
       "id": "GHSA-654m-c8p4-x5fp",
@@ -18318,7 +18289,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "api/package.json",
-      "line": 116
+      "line": 117
     },
     {
       "id": "GHSA-6chq-wfr3-2hj9",
@@ -18331,7 +18302,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "api/package.json",
-      "line": 116
+      "line": 117
     },
     {
       "id": "GHSA-777c-7fjr-54vf",
@@ -18344,7 +18315,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "api/package.json",
-      "line": 116
+      "line": 117
     },
     {
       "id": "GHSA-7q8q-rj6j-mhjq",
@@ -18357,7 +18328,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "api/package.json",
-      "line": 116
+      "line": 117
     },
     {
       "id": "GHSA-898c-q2cr-xwhg",
@@ -18370,7 +18341,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "api/package.json",
-      "line": 116
+      "line": 117
     },
     {
       "id": "GHSA-8hc4-vh64-cxmj",
@@ -18383,7 +18354,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "api/package.json",
-      "line": 116
+      "line": 117
     },
     {
       "id": "GHSA-9fr6-4gfg-395g",
@@ -18396,7 +18367,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "api/package.json",
-      "line": 116
+      "line": 117
     },
     {
       "id": "GHSA-c29m-xwm3-cm6r",
@@ -18409,7 +18380,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "api/package.json",
-      "line": 116
+      "line": 117
     },
     {
       "id": "GHSA-cph5-m8f7-6c5x",
@@ -18422,7 +18393,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "api/package.json",
-      "line": 116
+      "line": 117
     },
     {
       "id": "GHSA-f4gw-2p7v-4548",
@@ -18435,7 +18406,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "api/package.json",
-      "line": 116
+      "line": 117
     },
     {
       "id": "GHSA-fvcv-3m26-pcqx",
@@ -18448,7 +18419,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "api/package.json",
-      "line": 116
+      "line": 117
     },
     {
       "id": "GHSA-gcfj-64vw-6mp9",
@@ -18461,7 +18432,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "api/package.json",
-      "line": 116
+      "line": 117
     },
     {
       "id": "GHSA-hcpx-6fm6-wx23",
@@ -18474,7 +18445,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "api/package.json",
-      "line": 116
+      "line": 117
     },
     {
       "id": "GHSA-hfxv-24rg-xrqf",
@@ -18487,7 +18458,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "api/package.json",
-      "line": 116
+      "line": 117
     },
     {
       "id": "GHSA-j5f8-grm9-p9fc",
@@ -18500,7 +18471,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "api/package.json",
-      "line": 116
+      "line": 117
     },
     {
       "id": "GHSA-j8rh-479h-cp32",
@@ -18513,7 +18484,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "api/package.json",
-      "line": 116
+      "line": 117
     },
     {
       "id": "GHSA-jqh4-m9w3-8hp9",
@@ -18526,7 +18497,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "api/package.json",
-      "line": 116
+      "line": 117
     },
     {
       "id": "GHSA-jr5f-v2jv-69x6",
@@ -18539,7 +18510,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "api/package.json",
-      "line": 116
+      "line": 117
     },
     {
       "id": "GHSA-m7pr-hjqh-92cm",
@@ -18552,7 +18523,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "api/package.json",
-      "line": 116
+      "line": 117
     },
     {
       "id": "GHSA-m8m8-qj5v-23w3",
@@ -18565,7 +18536,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "api/package.json",
-      "line": 116
+      "line": 117
     },
     {
       "id": "GHSA-mghh-pgcx-3jjj",
@@ -18578,7 +18549,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "api/package.json",
-      "line": 116
+      "line": 117
     },
     {
       "id": "GHSA-mmx7-hfxf-jppx",
@@ -18591,7 +18562,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "api/package.json",
-      "line": 116
+      "line": 117
     },
     {
       "id": "GHSA-mwf2-3pr3-8698",
@@ -18604,7 +18575,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "api/package.json",
-      "line": 116
+      "line": 117
     },
     {
       "id": "GHSA-p92q-9vqr-4j8v",
@@ -18617,7 +18588,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "api/package.json",
-      "line": 116
+      "line": 117
     },
     {
       "id": "GHSA-pf86-5x62-jrwf",
@@ -18630,7 +18601,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "api/package.json",
-      "line": 116
+      "line": 117
     },
     {
       "id": "GHSA-pjwm-pj3p-43mv",
@@ -18643,7 +18614,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "api/package.json",
-      "line": 116
+      "line": 117
     },
     {
       "id": "GHSA-pmv8-rq9r-6j72",
@@ -18656,7 +18627,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "api/package.json",
-      "line": 116
+      "line": 117
     },
     {
       "id": "GHSA-pmwg-cvhr-8vh7",
@@ -18669,7 +18640,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "api/package.json",
-      "line": 116
+      "line": 117
     },
     {
       "id": "GHSA-q8qp-cvcw-x6jj",
@@ -18682,7 +18653,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "api/package.json",
-      "line": 116
+      "line": 117
     },
     {
       "id": "GHSA-qj83-cq47-w5f8",
@@ -18695,7 +18666,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "api/package.json",
-      "line": 116
+      "line": 117
     },
     {
       "id": "GHSA-r4gj-5m52-g5wh",
@@ -18708,7 +18679,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "api/package.json",
-      "line": 116
+      "line": 117
     },
     {
       "id": "GHSA-vf2m-468p-8v99",
@@ -18721,7 +18692,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "api/package.json",
-      "line": 116
+      "line": 117
     },
     {
       "id": "GHSA-vh66-26gq-q6x8",
@@ -18734,7 +18705,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "api/package.json",
-      "line": 116
+      "line": 117
     },
     {
       "id": "GHSA-w9j2-pvgh-6h63",
@@ -18747,7 +18718,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "api/package.json",
-      "line": 116
+      "line": 117
     },
     {
       "id": "GHSA-wf5p-g6vw-rhxx",
@@ -18760,7 +18731,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "api/package.json",
-      "line": 116
+      "line": 117
     },
     {
       "id": "GHSA-x97p-jq2g-jp4f",
@@ -18773,7 +18744,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "api/package.json",
-      "line": 116
+      "line": 117
     },
     {
       "id": "GHSA-xhjh-pmcv-23jw",
@@ -18786,7 +18757,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "api/package.json",
-      "line": 116
+      "line": 117
     },
     {
       "id": "GHSA-xj6q-8x83-jv6g",
@@ -18799,7 +18770,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "api/package.json",
-      "line": 116
+      "line": 117
     },
     {
       "id": "GHSA-xx6v-rp6x-q39c",
@@ -18812,7 +18783,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "api/package.json",
-      "line": 116
+      "line": 117
     },
     {
       "id": "MAL-2026-2307",
@@ -18825,7 +18796,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "api/package.json",
-      "line": 116
+      "line": 117
     },
     {
       "id": "MAL-2025-46969",
@@ -18838,7 +18809,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "api/package.json",
-      "line": 119
+      "line": 120
     },
     {
       "id": "GHSA-pxg6-pf52-xh8x",
@@ -18851,7 +18822,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "api/package.json",
-      "line": 123
+      "line": 124
     },
     {
       "id": "GHSA-22rr-f3p8-5gf8",
@@ -18864,7 +18835,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "api/package.json",
-      "line": 129
+      "line": 130
     },
     {
       "id": "GHSA-2ccr-g2rv-h677",
@@ -18877,7 +18848,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "api/package.json",
-      "line": 129
+      "line": 130
     },
     {
       "id": "GHSA-3573-4c68-g8cc",
@@ -18890,7 +18861,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "api/package.json",
-      "line": 129
+      "line": 130
     },
     {
       "id": "GHSA-38hg-ww64-rrwc",
@@ -18903,7 +18874,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "api/package.json",
-      "line": 129
+      "line": 130
     },
     {
       "id": "GHSA-393c-p46r-7c95",
@@ -18916,7 +18887,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "api/package.json",
-      "line": 129
+      "line": 130
     },
     {
       "id": "GHSA-3fff-gqw3-vj86",
@@ -18929,7 +18900,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "api/package.json",
-      "line": 129
+      "line": 130
     },
     {
       "id": "GHSA-3gvp-54v2-2jrp",
@@ -18942,7 +18913,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "api/package.json",
-      "line": 129
+      "line": 130
     },
     {
       "id": "GHSA-4hmq-ggrm-qfc6",
@@ -18955,7 +18926,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "api/package.json",
-      "line": 129
+      "line": 130
     },
     {
       "id": "GHSA-56p6-qw3c-fq2g",
@@ -18968,7 +18939,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "api/package.json",
-      "line": 129
+      "line": 130
     },
     {
       "id": "GHSA-5h75-pvq4-82c9",
@@ -18981,7 +18952,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "api/package.json",
-      "line": 129
+      "line": 130
     },
     {
       "id": "GHSA-5mhg-wv8w-p59j",
@@ -18994,7 +18965,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "api/package.json",
-      "line": 129
+      "line": 130
     },
     {
       "id": "GHSA-632p-p495-25m5",
@@ -19007,7 +18978,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "api/package.json",
-      "line": 129
+      "line": 130
     },
     {
       "id": "GHSA-68g8-c275-xf2m",
@@ -19020,7 +18991,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "api/package.json",
-      "line": 129
+      "line": 130
     },
     {
       "id": "GHSA-6q22-g298-grjh",
@@ -19033,7 +19004,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "api/package.json",
-      "line": 129
+      "line": 130
     },
     {
       "id": "GHSA-77qm-wvqq-fg79",
@@ -19046,7 +19017,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "api/package.json",
-      "line": 129
+      "line": 130
     },
     {
       "id": "GHSA-7cvf-pxgp-42fc",
@@ -19059,7 +19030,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "api/package.json",
-      "line": 129
+      "line": 130
     },
     {
       "id": "GHSA-7h45-q5jx-7r87",
@@ -19072,7 +19043,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "api/package.json",
-      "line": 129
+      "line": 130
     },
     {
       "id": "GHSA-7wq3-jr35-275c",
@@ -19085,7 +19056,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "api/package.json",
-      "line": 129
+      "line": 130
     },
     {
       "id": "GHSA-849r-qrwj-8rv4",
@@ -19098,7 +19069,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "api/package.json",
-      "line": 129
+      "line": 130
     },
     {
       "id": "GHSA-8jpw-gpr4-8cmh",
@@ -19111,7 +19082,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "api/package.json",
-      "line": 129
+      "line": 130
     },
     {
       "id": "GHSA-8m32-p958-jg99",
@@ -19124,7 +19095,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "api/package.json",
-      "line": 129
+      "line": 130
     },
     {
       "id": "GHSA-8vg2-wf3q-mwv7",
@@ -19137,7 +19108,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "api/package.json",
-      "line": 129
+      "line": 130
     },
     {
       "id": "GHSA-99vm-5v2h-h6r6",
@@ -19150,7 +19121,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "api/package.json",
-      "line": 129
+      "line": 130
     },
     {
       "id": "GHSA-9qrm-48qf-r2rw",
@@ -19163,7 +19134,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "api/package.json",
-      "line": 129
+      "line": 130
     },
     {
       "id": "GHSA-9x5g-62gj-wqf2",
@@ -19176,7 +19147,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "api/package.json",
-      "line": 129
+      "line": 130
     },
     {
       "id": "GHSA-c6w9-5g5j-jh2p",
@@ -19189,7 +19160,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "api/package.json",
-      "line": 129
+      "line": 130
     },
     {
       "id": "GHSA-cf45-hxwj-4cfj",
@@ -19202,7 +19173,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "api/package.json",
-      "line": 129
+      "line": 130
     },
     {
       "id": "GHSA-cff8-x7jv-4fm8",
@@ -19215,7 +19186,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "api/package.json",
-      "line": 129
+      "line": 130
     },
     {
       "id": "GHSA-cph6-524f-3hgr",
@@ -19228,7 +19199,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "api/package.json",
-      "line": 129
+      "line": 130
     },
     {
       "id": "GHSA-f24x-rm6g-3w5v",
@@ -19241,7 +19212,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "api/package.json",
-      "line": 129
+      "line": 130
     },
     {
       "id": "GHSA-fm3h-p9wm-h74h",
@@ -19254,7 +19225,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "api/package.json",
-      "line": 129
+      "line": 130
     },
     {
       "id": "GHSA-fr3w-2p22-6w7p",
@@ -19267,7 +19238,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "api/package.json",
-      "line": 129
+      "line": 130
     },
     {
       "id": "GHSA-g27j-74fp-xfpr",
@@ -19280,7 +19251,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "api/package.json",
-      "line": 129
+      "line": 130
     },
     {
       "id": "GHSA-g65h-35f3-x2w3",
@@ -19293,7 +19264,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "api/package.json",
-      "line": 129
+      "line": 130
     },
     {
       "id": "GHSA-gggm-66rh-pp98",
@@ -19306,7 +19277,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "api/package.json",
-      "line": 129
+      "line": 130
     },
     {
       "id": "GHSA-hmgw-9jrg-hf2m",
@@ -19319,7 +19290,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "api/package.json",
-      "line": 129
+      "line": 130
     },
     {
       "id": "GHSA-hxgm-ghmv-xjjm",
@@ -19332,7 +19303,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "api/package.json",
-      "line": 129
+      "line": 130
     },
     {
       "id": "GHSA-j3rg-3rgm-537h",
@@ -19345,7 +19316,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "api/package.json",
-      "line": 129
+      "line": 130
     },
     {
       "id": "GHSA-j5h6-vqc3-phqh",
@@ -19358,7 +19329,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "api/package.json",
-      "line": 129
+      "line": 130
     },
     {
       "id": "GHSA-j8xj-7jff-46mx",
@@ -19371,7 +19342,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "api/package.json",
-      "line": 129
+      "line": 130
     },
     {
       "id": "GHSA-jgf4-vwc3-r46v",
@@ -19384,7 +19355,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "api/package.json",
-      "line": 129
+      "line": 130
     },
     {
       "id": "GHSA-jr94-gj3h-c8rf",
@@ -19397,7 +19368,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "api/package.json",
-      "line": 129
+      "line": 130
     },
     {
       "id": "GHSA-m5q3-8wgf-x8xf",
@@ -19410,7 +19381,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "api/package.json",
-      "line": 129
+      "line": 130
     },
     {
       "id": "GHSA-mv33-9f6j-pfmc",
@@ -19423,7 +19394,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "api/package.json",
-      "line": 129
+      "line": 130
     },
     {
       "id": "GHSA-mvv8-v4jj-g47j",
@@ -19436,7 +19407,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "api/package.json",
-      "line": 129
+      "line": 130
     },
     {
       "id": "GHSA-p8v3-m643-4xqx",
@@ -19449,7 +19420,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "api/package.json",
-      "line": 129
+      "line": 130
     },
     {
       "id": "GHSA-ph52-67fq-75wj",
@@ -19462,7 +19433,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "api/package.json",
-      "line": 129
+      "line": 130
     },
     {
       "id": "GHSA-pmf4-v838-29hg",
@@ -19475,7 +19446,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "api/package.json",
-      "line": 129
+      "line": 130
     },
     {
       "id": "GHSA-q75c-4gmv-mg9x",
@@ -19488,7 +19459,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "api/package.json",
-      "line": 129
+      "line": 130
     },
     {
       "id": "GHSA-qqmv-5p3g-px89",
@@ -19501,7 +19472,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "api/package.json",
-      "line": 129
+      "line": 130
     },
     {
       "id": "GHSA-qw9g-7549-7wg5",
@@ -19514,7 +19485,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "api/package.json",
-      "line": 129
+      "line": 130
     },
     {
       "id": "GHSA-r6wx-627v-gh2f",
@@ -19527,7 +19498,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "api/package.json",
-      "line": 129
+      "line": 130
     },
     {
       "id": "GHSA-rmjh-cf9q-pv7q",
@@ -19540,7 +19511,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "api/package.json",
-      "line": 129
+      "line": 130
     },
     {
       "id": "GHSA-rv78-qqrq-73m5",
@@ -19553,7 +19524,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "api/package.json",
-      "line": 129
+      "line": 130
     },
     {
       "id": "GHSA-vv2v-pw69-8crf",
@@ -19566,7 +19537,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "api/package.json",
-      "line": 129
+      "line": 130
     },
     {
       "id": "GHSA-wv3h-5fx7-966h",
@@ -19579,7 +19550,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "api/package.json",
-      "line": 129
+      "line": 130
     },
     {
       "id": "GHSA-wxwm-3fxv-mrvx",
@@ -19592,7 +19563,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "api/package.json",
-      "line": 129
+      "line": 130
     },
     {
       "id": "GHSA-x3vm-88hf-gpxp",
@@ -19605,7 +19576,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "api/package.json",
-      "line": 129
+      "line": 130
     },
     {
       "id": "GHSA-xmjj-3c76-5w84",
@@ -19618,7 +19589,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "api/package.json",
-      "line": 129
+      "line": 130
     },
     {
       "id": "GHSA-cm5g-3pgc-8rg4",
@@ -19631,7 +19602,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "api/package.json",
-      "line": 134
+      "line": 135
     },
     {
       "id": "GHSA-gpvr-g6gh-9mc2",
@@ -19644,7 +19615,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "api/package.json",
-      "line": 134
+      "line": 135
     },
     {
       "id": "GHSA-jj78-5fmv-mv28",
@@ -19657,7 +19628,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "api/package.json",
-      "line": 134
+      "line": 135
     },
     {
       "id": "GHSA-qw6h-vgh9-j6wx",
@@ -19670,7 +19641,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "api/package.json",
-      "line": 134
+      "line": 135
     },
     {
       "id": "GHSA-rv95-896h-c2vc",
@@ -19683,7 +19654,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "api/package.json",
-      "line": 134
+      "line": 135
     },
     {
       "id": "GHSA-2j2x-2gpw-g8fm",
@@ -19696,7 +19667,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "api/package.json",
-      "line": 135
+      "line": 136
     },
     {
       "id": "GHSA-9pv7-vfvm-6vr7",
@@ -19709,7 +19680,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "api/package.json",
-      "line": 137
+      "line": 138
     },
     {
       "id": "GHSA-2jjq-x548-rhpv",
@@ -19722,7 +19693,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "api/package.json",
-      "line": 144
+      "line": 145
     },
     {
       "id": "GHSA-mmhj-4w6j-76h7",
@@ -19735,7 +19706,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "api/package.json",
-      "line": 144
+      "line": 145
     },
     {
       "id": "GHSA-4528-x5fx-h6hg",
@@ -19748,7 +19719,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "api/package.json",
-      "line": 145
+      "line": 146
     },
     {
       "id": "GHSA-6h2x-m376-mqjq",
@@ -19761,7 +19732,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "api/package.json",
-      "line": 145
+      "line": 146
     },
     {
       "id": "GHSA-6w3j-5fw6-r9vr",
@@ -19774,7 +19745,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "api/package.json",
-      "line": 145
+      "line": 146
     },
     {
       "id": "GHSA-gg4h-3hg2-grpc",
@@ -19787,7 +19758,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "api/package.json",
-      "line": 145
+      "line": 146
     },
     {
       "id": "GHSA-q7cg-457f-vx79",
@@ -19800,7 +19771,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "api/package.json",
-      "line": 145
+      "line": 146
     },
     {
       "id": "GHSA-wr44-6hxh-3jwq",
@@ -19813,7 +19784,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "api/package.json",
-      "line": 145
+      "line": 146
     },
     {
       "id": "GHSA-2883-xcg3-v3hh",
@@ -19826,7 +19797,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "api/package.json",
-      "line": 146
+      "line": 147
     },
     {
       "id": "GHSA-2pr6-76vf-7546",
@@ -19839,7 +19810,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "api/package.json",
-      "line": 146
+      "line": 147
     },
     {
       "id": "GHSA-52cp-r559-cp3m",
@@ -19852,7 +19823,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "api/package.json",
-      "line": 146
+      "line": 147
     },
     {
       "id": "GHSA-5p4m-2wfm-xmqj",
@@ -19865,7 +19836,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "api/package.json",
-      "line": 146
+      "line": 147
     },
     {
       "id": "GHSA-724g-mxrg-4qvm",
@@ -19878,7 +19849,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "api/package.json",
-      "line": 146
+      "line": 147
     },
     {
       "id": "GHSA-8j8c-7jfh-h6hx",
@@ -19891,7 +19862,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "api/package.json",
-      "line": 146
+      "line": 147
     },
     {
       "id": "GHSA-g796-fgmg-93mv",
@@ -19904,7 +19875,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "api/package.json",
-      "line": 146
+      "line": 147
     },
     {
       "id": "GHSA-h67p-54hq-rp68",
@@ -19917,7 +19888,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "api/package.json",
-      "line": 146
+      "line": 147
     },
     {
       "id": "GHSA-mh29-5h37-fv8m",
@@ -19930,7 +19901,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "api/package.json",
-      "line": 146
+      "line": 147
     },
     {
       "id": "GHSA-pm4m-ph32-ghv5",
@@ -19943,7 +19914,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "api/package.json",
-      "line": 146
+      "line": 147
     },
     {
       "id": "GHSA-r3ph-w7gj-g6xm",
@@ -19956,7 +19927,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "api/package.json",
-      "line": 146
+      "line": 147
     },
     {
       "id": "GHSA-xxvw-45rp-3mj2",
@@ -19969,7 +19940,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "api/package.json",
-      "line": 146
+      "line": 147
     },
     {
       "id": "GHSA-8cf7-32gw-wr33",
@@ -19982,7 +19953,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "api/package.json",
-      "line": 149
+      "line": 150
     },
     {
       "id": "GHSA-c7hr-j4mj-j2w6",
@@ -19995,7 +19966,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "api/package.json",
-      "line": 149
+      "line": 150
     },
     {
       "id": "GHSA-hjrf-2m68-5959",
@@ -20008,7 +19979,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "api/package.json",
-      "line": 149
+      "line": 150
     },
     {
       "id": "GHSA-qwph-4952-7xr6",
@@ -20021,7 +19992,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "api/package.json",
-      "line": 149
+      "line": 150
     },
     {
       "id": "MAL-2026-11524",
@@ -20034,7 +20005,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "api/package.json",
-      "line": 150
+      "line": 151
     },
     {
       "id": "GHSA-4jv9-3563-23j3",
@@ -20047,7 +20018,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "api/package.json",
-      "line": 151
+      "line": 152
     },
     {
       "id": "GHSA-58v4-qwx5-7f59",
@@ -20060,7 +20031,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "api/package.json",
-      "line": 151
+      "line": 152
     },
     {
       "id": "GHSA-2qv6-9wx5-cwv4",
@@ -20073,7 +20044,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "api/package.json",
-      "line": 153
+      "line": 154
     },
     {
       "id": "GHSA-45rm-2893-5f49",
@@ -20086,7 +20057,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "api/package.json",
-      "line": 153
+      "line": 154
     },
     {
       "id": "GHSA-4r6h-5v86-94p3",
@@ -20099,7 +20070,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "api/package.json",
-      "line": 153
+      "line": 154
     },
     {
       "id": "GHSA-4rc3-7j7w-m548",
@@ -20112,7 +20083,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "api/package.json",
-      "line": 153
+      "line": 154
     },
     {
       "id": "GHSA-56p5-8mhr-2fph",
@@ -20125,7 +20096,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "api/package.json",
-      "line": 153
+      "line": 154
     },
     {
       "id": "GHSA-6q5m-63h6-5x4v",
@@ -20138,7 +20109,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "api/package.json",
-      "line": 153
+      "line": 154
     },
     {
       "id": "GHSA-8xx9-69p8-7jp3",
@@ -20151,7 +20122,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "api/package.json",
-      "line": 153
+      "line": 154
     },
     {
       "id": "GHSA-9r5m-9576-7f6x",
@@ -20164,7 +20135,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "api/package.json",
-      "line": 153
+      "line": 154
     },
     {
       "id": "GHSA-9x9p-qf8f-mvjg",
@@ -20177,7 +20148,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "api/package.json",
-      "line": 153
+      "line": 154
     },
     {
       "id": "GHSA-fwxr-j5w2-587m",
@@ -20190,7 +20161,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "api/package.json",
-      "line": 153
+      "line": 154
     },
     {
       "id": "GHSA-g357-x5c3-c72p",
@@ -20203,7 +20174,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "api/package.json",
-      "line": 153
+      "line": 154
     },
     {
       "id": "GHSA-gf2q-c269-pqgc",
@@ -20216,7 +20187,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "api/package.json",
-      "line": 153
+      "line": 154
     },
     {
       "id": "GHSA-hh27-hf48-9f5q",
@@ -20229,7 +20200,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "api/package.json",
-      "line": 153
+      "line": 154
     },
     {
       "id": "GHSA-m7fp-h3p4-hr49",
@@ -20242,7 +20213,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "api/package.json",
-      "line": 153
+      "line": 154
     },
     {
       "id": "GHSA-mmg9-6m6j-jqqx",
@@ -20255,7 +20226,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "api/package.json",
-      "line": 153
+      "line": 154
     },
     {
       "id": "GHSA-r7g9-xpmj-5fcq",
@@ -20268,7 +20239,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "api/package.json",
-      "line": 153
+      "line": 154
     },
     {
       "id": "GHSA-rv5g-f82m-qrvv",
@@ -20281,7 +20252,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "api/package.json",
-      "line": 153
+      "line": 154
     },
     {
       "id": "GHSA-v273-448j-v4qj",
@@ -20294,7 +20265,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "api/package.json",
-      "line": 153
+      "line": 154
     },
     {
       "id": "GHSA-wmfp-5q7x-987x",
@@ -20307,7 +20278,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "api/package.json",
-      "line": 153
+      "line": 154
     },
     {
       "id": "GHSA-29mw-wpgm-hmr9",
@@ -20320,7 +20291,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "api/package.json",
-      "line": 154
+      "line": 155
     },
     {
       "id": "GHSA-35jh-r3h4-6jhm",
@@ -20333,7 +20304,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "api/package.json",
-      "line": 154
+      "line": 155
     },
     {
       "id": "GHSA-f23m-r3pf-42rh",
@@ -20346,7 +20317,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "api/package.json",
-      "line": 154
+      "line": 155
     },
     {
       "id": "GHSA-jf85-cpcp-j695",
@@ -20359,7 +20330,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "api/package.json",
-      "line": 154
+      "line": 155
     },
     {
       "id": "GHSA-p6mc-m468-83gw",
@@ -20372,7 +20343,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "api/package.json",
-      "line": 154
+      "line": 155
     },
     {
       "id": "GHSA-r5fr-rjxr-66jc",
@@ -20385,7 +20356,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "api/package.json",
-      "line": 154
+      "line": 155
     },
     {
       "id": "GHSA-x5rq-j2xg-h7qm",
@@ -20398,7 +20369,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "api/package.json",
-      "line": 154
+      "line": 155
     },
     {
       "id": "GHSA-xxjr-mmjv-4gpg",
@@ -20411,7 +20382,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "api/package.json",
-      "line": 154
+      "line": 155
     },
     {
       "id": "GHSA-4r62-v4vq-hr96",
@@ -20424,7 +20395,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "api/package.json",
-      "line": 155
+      "line": 156
     },
     {
       "id": "GHSA-5v2h-r2cx-5xgj",
@@ -20437,7 +20408,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "api/package.json",
-      "line": 155
+      "line": 156
     },
     {
       "id": "GHSA-6v9c-7cg6-27q7",
@@ -20450,7 +20421,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "api/package.json",
-      "line": 155
+      "line": 156
     },
     {
       "id": "GHSA-7px7-7xjx-hxm8",
@@ -20463,7 +20434,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "api/package.json",
-      "line": 155
+      "line": 156
     },
     {
       "id": "GHSA-9cw2-jqp5-7x39",
@@ -20476,7 +20447,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "api/package.json",
-      "line": 155
+      "line": 156
     },
     {
       "id": "GHSA-cfjh-p3g4-3q2f",
@@ -20489,7 +20460,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "api/package.json",
-      "line": 155
+      "line": 156
     },
     {
       "id": "GHSA-ch52-vgq2-943f",
@@ -20502,7 +20473,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "api/package.json",
-      "line": 155
+      "line": 156
     },
     {
       "id": "GHSA-hjcp-j389-59ff",
@@ -20515,7 +20486,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "api/package.json",
-      "line": 155
+      "line": 156
     },
     {
       "id": "GHSA-p9wx-2529-fp83",
@@ -20528,7 +20499,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "api/package.json",
-      "line": 155
+      "line": 156
     },
     {
       "id": "GHSA-rrrm-qjm4-v8hf",
@@ -20541,7 +20512,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "api/package.json",
-      "line": 155
+      "line": 156
     },
     {
       "id": "GHSA-vfvf-mqq8-rwqc",
@@ -20554,7 +20525,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "api/package.json",
-      "line": 155
+      "line": 156
     },
     {
       "id": "GHSA-x5pg-88wf-qq4p",
@@ -20567,7 +20538,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "api/package.json",
-      "line": 155
+      "line": 156
     },
     {
       "id": "GHSA-xf5p-87ch-gxw2",
@@ -20580,7 +20551,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "api/package.json",
-      "line": 155
+      "line": 156
     },
     {
       "id": "GHSA-23c5-xmqv-rm74",
@@ -20593,7 +20564,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "api/package.json",
-      "line": 158
+      "line": 159
     },
     {
       "id": "GHSA-3924-r96c-gp9w",
@@ -20606,7 +20577,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "api/package.json",
-      "line": 158
+      "line": 159
     },
     {
       "id": "GHSA-3ppc-4f35-3m26",
@@ -20619,7 +20590,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "api/package.json",
-      "line": 158
+      "line": 159
     },
     {
       "id": "GHSA-7r86-cg39-jmmj",
@@ -20632,7 +20603,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "api/package.json",
-      "line": 158
+      "line": 159
     },
     {
       "id": "GHSA-c859-jr93-m5j4",
@@ -20645,7 +20616,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "api/package.json",
-      "line": 158
+      "line": 159
     },
     {
       "id": "GHSA-cf2h-pxjq-68xw",
@@ -20658,7 +20629,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "api/package.json",
-      "line": 158
+      "line": 159
     },
     {
       "id": "GHSA-f8q6-p94x-37v3",
@@ -20671,7 +20642,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "api/package.json",
-      "line": 158
+      "line": 159
     },
     {
       "id": "GHSA-g3hv-75wg-m249",
@@ -20684,7 +20655,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "api/package.json",
-      "line": 158
+      "line": 159
     },
     {
       "id": "GHSA-hqmv-qgp3-jx75",
@@ -20697,7 +20668,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "api/package.json",
-      "line": 158
+      "line": 159
     },
     {
       "id": "GHSA-hxm2-r34f-qmc5",
@@ -20710,7 +20681,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "api/package.json",
-      "line": 158
+      "line": 159
     },
     {
       "id": "GHSA-28wg-ghj8-5hjv",
@@ -20723,7 +20694,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "api/package.json",
-      "line": 160
+      "line": 161
     },
     {
       "id": "GHSA-2v37-7h3g-55p8",
@@ -20736,7 +20707,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "api/package.json",
-      "line": 160
+      "line": 161
     },
     {
       "id": "GHSA-mwcw-c2x4-8c55",
@@ -20749,7 +20720,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "api/package.json",
-      "line": 160
+      "line": 161
     },
     {
       "id": "GHSA-qrpm-p2h7-hrv2",
@@ -20762,7 +20733,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "api/package.json",
-      "line": 160
+      "line": 161
     },
     {
       "id": "GHSA-xwg4-73v4-xw9w",
@@ -20775,7 +20746,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "api/package.json",
-      "line": 160
+      "line": 161
     },
     {
       "id": "GHSA-268h-hp4c-crq3",
@@ -20788,7 +20759,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "api/package.json",
-      "line": 162
+      "line": 163
     },
     {
       "id": "GHSA-2x7j-588g-ccc2",
@@ -20801,7 +20772,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "api/package.json",
-      "line": 162
+      "line": 163
     },
     {
       "id": "GHSA-39m8-27wv-hr27",
@@ -20814,7 +20785,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "api/package.json",
-      "line": 162
+      "line": 163
     },
     {
       "id": "GHSA-48ww-j4fc-435p",
@@ -20827,7 +20798,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "api/package.json",
-      "line": 162
+      "line": 163
     },
     {
       "id": "GHSA-4ffr-jq9g-5ffx",
@@ -20840,7 +20811,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "api/package.json",
-      "line": 162
+      "line": 163
     },
     {
       "id": "GHSA-4g23-2xm8-66gc",
@@ -20853,7 +20824,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "api/package.json",
-      "line": 162
+      "line": 163
     },
     {
       "id": "GHSA-6vj9-mwq6-2f5v",
@@ -20866,7 +20837,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "api/package.json",
-      "line": 162
+      "line": 163
     },
     {
       "id": "GHSA-85x2-q946-cp5h",
@@ -20879,7 +20850,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "api/package.json",
-      "line": 162
+      "line": 163
     },
     {
       "id": "GHSA-8c8m-p3m8-cjg8",
@@ -20892,7 +20863,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "api/package.json",
-      "line": 162
+      "line": 163
     },
     {
       "id": "GHSA-8m3c-c648-2xjj",
@@ -20905,7 +20876,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "api/package.json",
-      "line": 162
+      "line": 163
     },
     {
       "id": "GHSA-8vvx-rff5-p5rq",
@@ -20918,7 +20889,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "api/package.json",
-      "line": 162
+      "line": 163
     },
     {
       "id": "GHSA-9h6g-pr28-7cqp",
@@ -20931,7 +20902,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "api/package.json",
-      "line": 162
+      "line": 163
     },
     {
       "id": "GHSA-c7w3-x93f-qmm8",
@@ -20944,7 +20915,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "api/package.json",
-      "line": 162
+      "line": 163
     },
     {
       "id": "GHSA-cc9r-2j5m-2m83",
@@ -20957,7 +20928,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "api/package.json",
-      "line": 162
+      "line": 163
     },
     {
       "id": "GHSA-g57g-f23g-4646",
@@ -20970,7 +20941,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "api/package.json",
-      "line": 162
+      "line": 163
     },
     {
       "id": "GHSA-g73g-hqqh-jr95",
@@ -20983,7 +20954,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "api/package.json",
-      "line": 162
+      "line": 163
     },
     {
       "id": "GHSA-hwqf-gcqm-7353",
@@ -20996,7 +20967,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "api/package.json",
-      "line": 162
+      "line": 163
     },
     {
       "id": "GHSA-m943-m63m-w62w",
@@ -21009,7 +20980,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "api/package.json",
-      "line": 162
+      "line": 163
     },
     {
       "id": "GHSA-mm7p-fcc7-pg87",
@@ -21022,7 +20993,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "api/package.json",
-      "line": 162
+      "line": 163
     },
     {
       "id": "GHSA-p6gq-j5cr-w38f",
@@ -21035,7 +21006,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "api/package.json",
-      "line": 162
+      "line": 163
     },
     {
       "id": "GHSA-prgh-xp8r-p3m5",
@@ -21048,7 +21019,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "api/package.json",
-      "line": 162
+      "line": 163
     },
     {
       "id": "GHSA-r7g4-qg5f-qqm2",
@@ -21061,7 +21032,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "api/package.json",
-      "line": 162
+      "line": 163
     },
     {
       "id": "GHSA-rcmh-qjqh-p98v",
@@ -21074,7 +21045,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "api/package.json",
-      "line": 162
+      "line": 163
     },
     {
       "id": "GHSA-v53p-9fqp-m79j",
@@ -21087,7 +21058,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "api/package.json",
-      "line": 162
+      "line": 163
     },
     {
       "id": "GHSA-vvjj-xcjg-gr5g",
@@ -21100,7 +21071,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "api/package.json",
-      "line": 162
+      "line": 163
     },
     {
       "id": "GHSA-wmmp-3585-3rmp",
@@ -21113,7 +21084,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "api/package.json",
-      "line": 162
+      "line": 163
     },
     {
       "id": "GHSA-wqvq-jvpq-h66f",
@@ -21126,7 +21097,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "api/package.json",
-      "line": 162
+      "line": 163
     },
     {
       "id": "GHSA-qvjc-g5vr-mfgr",
@@ -21139,7 +21110,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "api/package.json",
-      "line": 171
+      "line": 172
     },
     {
       "id": "GHSA-x5gf-qvw8-r2rm",
@@ -21152,7 +21123,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "api/package.json",
-      "line": 176
+      "line": 177
     },
     {
       "id": "GHSA-jqcg-44mw-7w3h",
@@ -21165,7 +21136,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "api/package.json",
-      "line": 178
+      "line": 179
     },
     {
       "id": "GHSA-4mjr-xmp4-gh2g",
@@ -21178,7 +21149,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "api/package.json",
-      "line": 179
+      "line": 180
     },
     {
       "id": "GHSA-6pq8-jhm2-2vcw",
@@ -21191,7 +21162,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "api/package.json",
-      "line": 179
+      "line": 180
     },
     {
       "id": "GHSA-6rw7-vpxm-498p",
@@ -21204,7 +21175,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "api/package.json",
-      "line": 179
+      "line": 180
     },
     {
       "id": "GHSA-f9cm-p3w6-xvr3",
@@ -21217,7 +21188,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "api/package.json",
-      "line": 179
+      "line": 180
     },
     {
       "id": "GHSA-gqgv-6jq5-jjj9",
@@ -21230,7 +21201,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "api/package.json",
-      "line": 179
+      "line": 180
     },
     {
       "id": "GHSA-hrpp-h998-j3pp",
@@ -21243,7 +21214,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "api/package.json",
-      "line": 179
+      "line": 180
     },
     {
       "id": "GHSA-jjv7-qpx3-h62q",
@@ -21256,7 +21227,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "api/package.json",
-      "line": 179
+      "line": 180
     },
     {
       "id": "GHSA-q8mj-m7cp-5q26",
@@ -21269,7 +21240,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "api/package.json",
-      "line": 179
+      "line": 180
     },
     {
       "id": "GHSA-w7fw-mjwx-w883",
@@ -21282,7 +21253,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "api/package.json",
-      "line": 179
+      "line": 180
     },
     {
       "id": "GHSA-x5fp-wj9c-mxmx",
@@ -21295,7 +21266,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "api/package.json",
-      "line": 179
+      "line": 180
     },
     {
       "id": "GHSA-gcx4-mw62-g8wm",
@@ -21308,7 +21279,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "api/package.json",
-      "line": 182
+      "line": 183
     },
     {
       "id": "GHSA-mw96-cpmx-2vgc",
@@ -21321,7 +21292,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "api/package.json",
-      "line": 182
+      "line": 183
     },
     {
       "id": "GHSA-34r5-q4jw-r36m",
@@ -21334,7 +21305,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "api/package.json",
-      "line": 183
+      "line": 184
     },
     {
       "id": "GHSA-8jjf-w7j6-323c",
@@ -21347,7 +21318,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "api/package.json",
-      "line": 183
+      "line": 184
     },
     {
       "id": "GHSA-r683-v43c-6xqv",
@@ -21360,7 +21331,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "api/package.json",
-      "line": 183
+      "line": 184
     },
     {
       "id": "GHSA-374f-7chj-9948",
@@ -21373,7 +21344,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "api/package.json",
-      "line": 185
+      "line": 186
     },
     {
       "id": "GHSA-3j7m-hmh3-9jmp",
@@ -21386,7 +21357,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "api/package.json",
-      "line": 185
+      "line": 186
     },
     {
       "id": "GHSA-9mrh-v2v3-xpfm",
@@ -21399,7 +21370,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "api/package.json",
-      "line": 185
+      "line": 186
     },
     {
       "id": "GHSA-c9rx-x947-fp3h",
@@ -21412,7 +21383,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "api/package.json",
-      "line": 185
+      "line": 186
     },
     {
       "id": "GHSA-cgfm-xwp7-2cvr",
@@ -21425,7 +21396,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "api/package.json",
-      "line": 185
+      "line": 186
     },
     {
       "id": "GHSA-cv27-6wvh-8x7j",
@@ -21438,7 +21409,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "api/package.json",
-      "line": 185
+      "line": 186
     },
     {
       "id": "GHSA-g8qq-57p8-ggw5",
@@ -21451,7 +21422,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "api/package.json",
-      "line": 185
+      "line": 186
     },
     {
       "id": "GHSA-jxwj-j7wr-gfrw",
@@ -21464,7 +21435,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "api/package.json",
-      "line": 185
+      "line": 186
     },
     {
       "id": "GHSA-mjxr-4v3x-q3m4",
@@ -21477,7 +21448,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "api/package.json",
-      "line": 185
+      "line": 186
     },
     {
       "id": "GHSA-qhxp-v273-g94h",
@@ -21490,7 +21461,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "api/package.json",
-      "line": 185
+      "line": 186
     },
     {
       "id": "GHSA-rjqq-98f6-6j3r",
@@ -21503,7 +21474,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "api/package.json",
-      "line": 185
+      "line": 186
     },
     {
       "id": "GHSA-rm97-x556-q36h",
@@ -21516,7 +21487,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "api/package.json",
-      "line": 185
+      "line": 186
     },
     {
       "id": "GHSA-rpr9-rxv7-x643",
@@ -21529,7 +21500,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "api/package.json",
-      "line": 185
+      "line": 186
     },
     {
       "id": "GHSA-vccv-cmxp-4j9h",
@@ -21542,7 +21513,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "api/package.json",
-      "line": 185
+      "line": 186
     },
     {
       "id": "GHSA-wg96-3933-j2w5",
@@ -21555,7 +21526,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "api/package.json",
-      "line": 185
+      "line": 186
     },
     {
       "id": "GHSA-x3q4-9hxx-gx8m",
@@ -21568,7 +21539,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "api/package.json",
-      "line": 185
+      "line": 186
     },
     {
       "id": "GHSA-xc6g-ggrc-qq4r",
@@ -21581,7 +21552,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "api/package.json",
-      "line": 185
+      "line": 186
     },
     {
       "id": "GHSA-54xq-cgqr-rpm3",
@@ -21594,7 +21565,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "api/package.json",
-      "line": 186
+      "line": 187
     },
     {
       "id": "GHSA-f88m-g3jw-g9cj",
@@ -21607,7 +21578,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "api/package.json",
-      "line": 186
+      "line": 187
     },
     {
       "id": "GHSA-gp95-ppv5-3jc5",
@@ -21620,7 +21591,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "api/package.json",
-      "line": 186
+      "line": 187
     },
     {
       "id": "GHSA-rgj7-g3m4-5g8c",
@@ -21633,7 +21604,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "api/package.json",
-      "line": 186
+      "line": 187
     },
     {
       "id": "GHSA-wq5f-xc86-pv6w",
@@ -21646,7 +21617,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "api/package.json",
-      "line": 186
+      "line": 187
     },
     {
       "id": "GHSA-528h-pc64-c93x",
@@ -21659,7 +21630,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "api/package.json",
-      "line": 188
+      "line": 189
     },
     {
       "id": "GHSA-hqr4-qq8f-hg3x",
@@ -21672,7 +21643,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "api/package.json",
-      "line": 188
+      "line": 189
     },
     {
       "id": "GHSA-jj87-hc4r-jwfw",
@@ -21685,7 +21656,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "api/package.json",
-      "line": 188
+      "line": 189
     },
     {
       "id": "GHSA-mjw6-4jj6-33hc",
@@ -21698,7 +21669,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "api/package.json",
-      "line": 188
+      "line": 189
     },
     {
       "id": "GHSA-23hp-3jrh-7fpw",
@@ -21711,7 +21682,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "api/package.json",
-      "line": 189
+      "line": 190
     },
     {
       "id": "GHSA-25mm-r35j-6hgm",
@@ -21724,7 +21695,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "api/package.json",
-      "line": 189
+      "line": 190
     },
     {
       "id": "GHSA-29xp-372q-xqph",
@@ -21737,7 +21708,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "api/package.json",
-      "line": 189
+      "line": 190
     },
     {
       "id": "GHSA-343g-5v7x-x325",
@@ -21750,7 +21721,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "api/package.json",
-      "line": 189
+      "line": 190
     },
     {
       "id": "GHSA-34x7-hfp2-rc4v",
@@ -21763,7 +21734,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "api/package.json",
-      "line": 189
+      "line": 190
     },
     {
       "id": "GHSA-3jfq-g458-7qm9",
@@ -21776,7 +21747,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "api/package.json",
-      "line": 189
+      "line": 190
     },
     {
       "id": "GHSA-3wwj-8j6r-q339",
@@ -21789,7 +21760,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "api/package.json",
-      "line": 189
+      "line": 190
     },
     {
       "id": "GHSA-4pf9-5fpx-xmr6",
@@ -21802,7 +21773,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "api/package.json",
-      "line": 189
+      "line": 190
     },
     {
       "id": "GHSA-5955-9wpr-37jh",
@@ -21815,7 +21786,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "api/package.json",
-      "line": 189
+      "line": 190
     },
     {
       "id": "GHSA-5qxq-cgm8-6j7r",
@@ -21828,7 +21799,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "api/package.json",
-      "line": 189
+      "line": 190
     },
     {
       "id": "GHSA-6wwr-g865-f46r",
@@ -21841,7 +21812,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "api/package.json",
-      "line": 189
+      "line": 190
     },
     {
       "id": "GHSA-72fp-85cc-g945",
@@ -21854,7 +21825,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "api/package.json",
-      "line": 189
+      "line": 190
     },
     {
       "id": "GHSA-7c32-79xj-j3jp",
@@ -21867,7 +21838,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "api/package.json",
-      "line": 189
+      "line": 190
     },
     {
       "id": "GHSA-83g3-92jg-28cx",
@@ -21880,7 +21851,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "api/package.json",
-      "line": 189
+      "line": 190
     },
     {
       "id": "GHSA-8qq5-rm4j-mr97",
@@ -21893,7 +21864,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "api/package.json",
-      "line": 189
+      "line": 190
     },
     {
       "id": "GHSA-8x88-c5mf-7j5w",
@@ -21906,7 +21877,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "api/package.json",
-      "line": 189
+      "line": 190
     },
     {
       "id": "GHSA-9239-v992-p74f",
@@ -21919,7 +21890,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "api/package.json",
-      "line": 189
+      "line": 190
     },
     {
       "id": "GHSA-98v3-7xjr-fg83",
@@ -21932,7 +21903,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "api/package.json",
-      "line": 189
+      "line": 190
     },
     {
       "id": "GHSA-9hmx-4f52-v64x",
@@ -21945,7 +21916,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "api/package.json",
-      "line": 189
+      "line": 190
     },
     {
       "id": "GHSA-9ppj-qmqm-q256",
@@ -21958,7 +21929,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "api/package.json",
-      "line": 189
+      "line": 190
     },
     {
       "id": "GHSA-9r2w-394v-53qc",
@@ -21971,7 +21942,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "api/package.json",
-      "line": 189
+      "line": 190
     },
     {
       "id": "GHSA-f5x3-32g6-xq36",
@@ -21984,7 +21955,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "api/package.json",
-      "line": 189
+      "line": 190
     },
     {
       "id": "GHSA-ffhw-4r4q-5cwv",
@@ -21997,7 +21968,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "api/package.json",
-      "line": 189
+      "line": 190
     },
     {
       "id": "GHSA-gfjr-3jmm-4g9v",
@@ -22010,7 +21981,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "api/package.json",
-      "line": 189
+      "line": 190
     },
     {
       "id": "GHSA-gvrf-jx37-rjv5",
@@ -22023,7 +21994,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "api/package.json",
-      "line": 189
+      "line": 190
     },
     {
       "id": "GHSA-gvwx-54wh-qm9j",
@@ -22036,7 +22007,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "api/package.json",
-      "line": 189
+      "line": 190
     },
     {
       "id": "GHSA-hqgx-p3r3-2cfg",
@@ -22049,7 +22020,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "api/package.json",
-      "line": 189
+      "line": 190
     },
     {
       "id": "GHSA-j44m-qm6p-hp7m",
@@ -22062,7 +22033,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "api/package.json",
-      "line": 189
+      "line": 190
     },
     {
       "id": "GHSA-jmj2-9c5q-vw73",
@@ -22075,7 +22046,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "api/package.json",
-      "line": 189
+      "line": 190
     },
     {
       "id": "GHSA-mhqm-9wj8-w7r4",
@@ -22088,7 +22059,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "api/package.json",
-      "line": 189
+      "line": 190
     },
     {
       "id": "GHSA-mpg7-vg3p-wc3m",
@@ -22101,7 +22072,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "api/package.json",
-      "line": 189
+      "line": 190
     },
     {
       "id": "GHSA-p96f-8xj2-g85p",
@@ -22114,7 +22085,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "api/package.json",
-      "line": 189
+      "line": 190
     },
     {
       "id": "GHSA-ph3c-p786-j4rp",
@@ -22127,7 +22098,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "api/package.json",
-      "line": 189
+      "line": 190
     },
     {
       "id": "GHSA-qffp-2rhf-9h96",
@@ -22140,7 +22111,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "api/package.json",
-      "line": 189
+      "line": 190
     },
     {
       "id": "GHSA-qq89-hq3f-393p",
@@ -22153,7 +22124,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "api/package.json",
-      "line": 189
+      "line": 190
     },
     {
       "id": "GHSA-qv2w-fc3h-pm27",
@@ -22166,7 +22137,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "api/package.json",
-      "line": 189
+      "line": 190
     },
     {
       "id": "GHSA-r292-9mhp-454m",
@@ -22179,7 +22150,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "api/package.json",
-      "line": 189
+      "line": 190
     },
     {
       "id": "GHSA-r628-mhmh-qjhw",
@@ -22192,7 +22163,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "api/package.json",
-      "line": 189
+      "line": 190
     },
     {
       "id": "GHSA-r6q2-hw4h-h46w",
@@ -22205,7 +22176,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "api/package.json",
-      "line": 189
+      "line": 190
     },
     {
       "id": "GHSA-rgjp-p5j7-w36x",
@@ -22218,7 +22189,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "api/package.json",
-      "line": 189
+      "line": 190
     },
     {
       "id": "GHSA-vmf3-w455-68vh",
@@ -22231,7 +22202,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "api/package.json",
-      "line": 189
+      "line": 190
     },
     {
       "id": "GHSA-w8wr-v893-vjvp",
@@ -22244,7 +22215,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "api/package.json",
-      "line": 189
+      "line": 190
     },
     {
       "id": "GHSA-wpwg-r92p-fjjh",
@@ -22257,7 +22228,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "api/package.json",
-      "line": 189
+      "line": 190
     },
     {
       "id": "GHSA-xm6h-2993-3ch9",
@@ -22270,7 +22241,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "api/package.json",
-      "line": 189
+      "line": 190
     },
     {
       "id": "GHSA-w5hq-g745-h8pq",
@@ -22283,7 +22254,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "api/package.json",
-      "line": 192
+      "line": 193
     },
     {
       "id": "GHSA-2mhh-w6q8-5hxw",
@@ -22296,7 +22267,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "api/package.json",
-      "line": 194
+      "line": 195
     },
     {
       "id": "GHSA-37g9-w4hg-h9qr",
@@ -22309,7 +22280,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "api/package.json",
-      "line": 194
+      "line": 195
     },
     {
       "id": "GHSA-3h5v-q93c-6h6q",
@@ -22322,7 +22293,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "api/package.json",
-      "line": 194
+      "line": 195
     },
     {
       "id": "GHSA-58qx-3vcg-4xpx",
@@ -22335,7 +22306,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "api/package.json",
-      "line": 194
+      "line": 195
     },
     {
       "id": "GHSA-5v72-xg48-5rpm",
@@ -22348,7 +22319,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "api/package.json",
-      "line": 194
+      "line": 195
     },
     {
       "id": "GHSA-6663-c963-2gqg",
@@ -22361,7 +22332,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "api/package.json",
-      "line": 194
+      "line": 195
     },
     {
       "id": "GHSA-6fc8-4gx4-v693",
@@ -22374,7 +22345,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "api/package.json",
-      "line": 194
+      "line": 195
     },
     {
       "id": "GHSA-96hv-2xvq-fx4p",
@@ -22387,7 +22358,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "api/package.json",
-      "line": 194
+      "line": 195
     },
     {
       "id": "GHSA-m95q-7qp3-xv42",
@@ -22400,7 +22371,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "api/package.json",
-      "line": 195
+      "line": 196
     },
     {
       "id": "GHSA-mrhx-c7xc-m3w5",
@@ -22413,7 +22384,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "api/package.json",
-      "line": 195
+      "line": 196
     },
     {
       "id": "GHSA-56p6-qw3c-fq2g",
@@ -22426,7 +22397,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "api/package.json",
-      "line": 200
+      "line": 201
     },
     {
       "id": "GHSA-fjxv-7rqg-78g4",
@@ -22439,7 +22410,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "api/package.json",
-      "line": 230
+      "line": 231
     },
     {
       "id": "GHSA-hmw2-7cc7-3qxx",
@@ -22452,7 +22423,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "api/package.json",
-      "line": 230
+      "line": 231
     },
     {
       "id": "GHSA-5xrq-8626-4rwp",
@@ -22465,7 +22436,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "api/package.json",
-      "line": 235
+      "line": 236
     },
     {
       "id": "GHSA-82fw-gwwq-j7x9",
@@ -22478,7 +22449,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "api/package.json",
-      "line": 235
+      "line": 236
     },
     {
       "id": "GHSA-9crc-q9x8-hgqq",
@@ -22491,7 +22462,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "api/package.json",
-      "line": 235
+      "line": 236
     },
     {
       "id": "GHSA-56p6-qw3c-fq2g",
@@ -24340,6 +24311,19 @@
       "line": 160
     },
     {
+      "id": "GHSA-rfgr-cjwv-66j6",
+      "package": "semver",
+      "purl": "pkg:npm/semver",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "app/package.json",
+      "line": 160
+    },
+    {
       "id": "GHSA-x6fg-f45m-jf5q",
       "package": "semver",
       "purl": "pkg:npm/semver",
@@ -24627,6 +24611,19 @@
     },
     {
       "id": "GHSA-mv48-hcvh-8jj8",
+      "package": "vite",
+      "purl": "pkg:npm/vite",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "app/package.json",
+      "line": 167
+    },
+    {
+      "id": "GHSA-p4f5-76q4-ffq7",
       "package": "vite",
       "purl": "pkg:npm/vite",
       "installed_version": "",
@@ -27616,6 +27613,19 @@
       "line": 57
     },
     {
+      "id": "GHSA-rfgr-cjwv-66j6",
+      "package": "semver",
+      "purl": "pkg:npm/semver",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "packages/extensions-sdk/package.json",
+      "line": 57
+    },
+    {
       "id": "GHSA-x6fg-f45m-jf5q",
       "package": "semver",
       "purl": "pkg:npm/semver",
@@ -27877,6 +27887,19 @@
     },
     {
       "id": "GHSA-mv48-hcvh-8jj8",
+      "package": "vite",
+      "purl": "pkg:npm/vite",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "packages/extensions-sdk/package.json",
+      "line": 58
+    },
+    {
+      "id": "GHSA-p4f5-76q4-ffq7",
       "package": "vite",
       "purl": "pkg:npm/vite",
       "installed_version": "",
@@ -28592,6 +28615,19 @@
     },
     {
       "id": "GHSA-c2qf-rxjj-qqgw",
+      "package": "semver",
+      "purl": "pkg:npm/semver",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "packages/release-notes-generator/package.json",
+      "line": 35
+    },
+    {
+      "id": "GHSA-rfgr-cjwv-66j6",
       "package": "semver",
       "purl": "pkg:npm/semver",
       "installed_version": "",
@@ -31763,6 +31799,19 @@
       "line": 36
     },
     {
+      "id": "GHSA-rfgr-cjwv-66j6",
+      "package": "semver",
+      "purl": "pkg:npm/semver",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "packages/update-check/package.json",
+      "line": 36
+    },
+    {
       "id": "GHSA-x6fg-f45m-jf5q",
       "package": "semver",
       "purl": "pkg:npm/semver",
@@ -32952,7 +33001,7 @@
       "rule_id": "ATRUSS-ARCH-005",
       "type": "COMPLEXITY_THRESHOLD",
       "severity": "MEDIUM",
-      "message": "Repository duplication_pct (87.79) exceeds policy threshold (15.0).",
+      "message": "Repository duplication_pct (87.74) exceeds policy threshold (15.0).",
       "source_component": "api/src/services/payload.ts",
       "target_component": "duplication_pct",
       "source_layer": "REPOSITORY",
@@ -33046,42 +33095,42 @@
       "relationship": "PACKAGED_BY"
     },
     {
-      "source": "e8775b37-0139-4977-8bb7-a2e936fee674",
+      "source": "ffa96703-8a87-4824-bfc9-b1660ee9f0dc",
       "source_type": "code_module",
       "target": "release.yml#build-images",
       "target_type": "ci_job",
       "relationship": "BUILT_BY"
     },
     {
-      "source": "e8775b37-0139-4977-8bb7-a2e936fee674",
+      "source": "ffa96703-8a87-4824-bfc9-b1660ee9f0dc",
       "source_type": "code_module",
       "target": "release.yml#generate-sbom",
       "target_type": "ci_job",
       "relationship": "BUILT_BY"
     },
     {
-      "source": "e8775b37-0139-4977-8bb7-a2e936fee674",
+      "source": "ffa96703-8a87-4824-bfc9-b1660ee9f0dc",
       "source_type": "code_module",
       "target": "${{ matrix.variant.file }}",
       "target_type": "container",
       "relationship": "PACKAGED_BY"
     },
     {
-      "source": "e8775b37-0139-4977-8bb7-a2e936fee674",
+      "source": "ffa96703-8a87-4824-bfc9-b1660ee9f0dc",
       "source_type": "code_module",
       "target": "Dockerfile",
       "target_type": "container",
       "relationship": "PACKAGED_BY"
     },
     {
-      "source": "e8775b37-0139-4977-8bb7-a2e936fee674",
+      "source": "ffa96703-8a87-4824-bfc9-b1660ee9f0dc",
       "source_type": "code_module",
       "target": "Dockerfile.dhi",
       "target_type": "container",
       "relationship": "PACKAGED_BY"
     },
     {
-      "source": "e8775b37-0139-4977-8bb7-a2e936fee674",
+      "source": "ffa96703-8a87-4824-bfc9-b1660ee9f0dc",
       "source_type": "code_module",
       "target": "docker-compose.yml",
       "target_type": "container",

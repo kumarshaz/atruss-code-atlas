@@ -6,7 +6,7 @@ description: Arc42 and Pipeline report for home-assistant/builder
 # Repository Architecture Analysis: home-assistant/builder
 
 ## Metadata
-- **SHA**: `594133230c4f996d378a8e84a25e882d5d0cb81a`
+- **SHA**: `148e2a7fba10b3ae862de301728342db791f7b82`
 - **Primary Ecosystem**: Container / Helm / IaC
 
 ## Quality Metrics
@@ -33,7 +33,7 @@ description: Arc42 and Pipeline report for home-assistant/builder
 
 ## Context
 - **Repository**: `home-assistant/builder`
-- **SHA**: `594133230c4f996d378a8e84a25e882d5d0cb81a`
+- **SHA**: `148e2a7fba10b3ae862de301728342db791f7b82`
 - **Ecosystem**: Container / Helm / IaC
 - **Framework**: Container
 

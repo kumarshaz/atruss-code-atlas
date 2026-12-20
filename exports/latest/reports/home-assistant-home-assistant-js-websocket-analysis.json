@@ -1,31 +1,31 @@
 {
   "repository": "home-assistant/home-assistant-js-websocket",
-  "sha": "f47d3ab22429abf6dd0436048a96036dcc918e9f",
+  "sha": "8c16f2590c54a6db215d517070a2a67ca387cb58",
   "ecosystem": "JavaScript/TypeScript",
   "metrics": {
     "files_analyzed": 24,
-    "loc": 4839,
-    "sloc": 3906,
+    "loc": 5536,
+    "sloc": 4530,
     "component_count": 1,
-    "avg_cyclomatic_complexity": 2.61,
-    "max_cyclomatic_complexity": 29,
+    "avg_cyclomatic_complexity": 2.87,
+    "max_cyclomatic_complexity": 44,
     "ast_engine": "tree-sitter",
-    "avg_cognitive_complexity": 3.05,
-    "max_cognitive_complexity": 70,
-    "duplication_pct": 57.33,
+    "avg_cognitive_complexity": 3.55,
+    "max_cognitive_complexity": 129,
+    "duplication_pct": 59.21,
     "dead_code_count": 0,
     "dead_code_symbols": [],
     "file_complexities": [
       {
         "file": "lib/states.ts",
-        "loc": 334,
-        "cyclomatic": 56,
-        "cognitive": 109
+        "loc": 625,
+        "cyclomatic": 98,
+        "cognitive": 207
       },
       {
         "file": "lib/connection.ts",
-        "loc": 635,
-        "cyclomatic": 71,
+        "loc": 666,
+        "cyclomatic": 75,
         "cognitive": 93
       },
       {
@@ -36,9 +36,9 @@
       },
       {
         "file": "lib/socket.ts",
-        "loc": 168,
-        "cyclomatic": 21,
-        "cognitive": 52
+        "loc": 175,
+        "cyclomatic": 22,
+        "cognitive": 55
       },
       {
         "file": "lib/collection.ts",
@@ -78,7 +78,7 @@
       },
       {
         "file": "test/socket.spec.ts",
-        "loc": 221,
+        "loc": 239,
         "cyclomatic": 5,
         "cognitive": 4
       },
@@ -90,8 +90,8 @@
       },
       {
         "file": "test/connection.spec.ts",
-        "loc": 698,
-        "cyclomatic": 5,
+        "loc": 804,
+        "cyclomatic": 6,
         "cognitive": 2
       },
       {
@@ -113,15 +113,15 @@
         "cognitive": 1
       },
       {
-        "file": "test/states.spec.ts",
-        "loc": 535,
+        "file": "test/config.spec.ts",
+        "loc": 84,
         "cyclomatic": 2,
         "cognitive": 0
       },
       {
-        "file": "test/config.spec.ts",
-        "loc": 84,
-        "cyclomatic": 2,
+        "file": "test/states.spec.ts",
+        "loc": 779,
+        "cyclomatic": 1,
         "cognitive": 0
       },
       {
@@ -639,6 +639,11 @@
       },
       {
         "source_file": "lib/socket.ts",
+        "target_symbol": "error",
+        "confidence": 0.8
+      },
+      {
+        "source_file": "lib/socket.ts",
         "target_symbol": "expired",
         "confidence": 0.8
       },
@@ -655,11 +660,6 @@
       {
         "source_file": "lib/socket.ts",
         "target_symbol": "refreshAccessToken",
-        "confidence": 0.8
-      },
-      {
-        "source_file": "lib/socket.ts",
-        "target_symbol": "removeEventListener",
         "confidence": 0.8
       }
     ],
@@ -1224,17 +1224,17 @@
     }
   ],
   "scorecard": {
-    "overall_score": 51.62,
+    "overall_score": 50.07,
     "overall_grade": "F",
-    "technical_debt_score": 48.38,
-    "remediation_hours": 51.06,
+    "technical_debt_score": 49.93,
+    "remediation_hours": 53.32,
     "dimensions": {
       "code_quality": {
         "name": "Code Quality",
-        "score": 54.0,
+        "score": 50.0,
         "grade": "F",
         "weight": 0.2,
-        "details": "avg_cc=2.61, max_cc=29, duplication=57.33%, dead_code=0"
+        "details": "avg_cc=2.87, max_cc=44, duplication=59.21%, dead_code=0"
       },
       "security": {
         "name": "Security",
@@ -1245,10 +1245,10 @@
       },
       "maintainability": {
         "name": "Maintainability",
-        "score": 42.0,
+        "score": 37.0,
         "grade": "F",
         "weight": 0.15,
-        "details": "avg_cognitive=3.05, max_cognitive=70, fitness_violations=3, oversized_files=3"
+        "details": "avg_cognitive=3.55, max_cognitive=129, fitness_violations=3, oversized_files=4"
       },
       "test_coverage": {
         "name": "Test Coverage",
@@ -1429,7 +1429,7 @@
       "rule_id": "ATRUSS-ARCH-005",
       "type": "COMPLEXITY_THRESHOLD",
       "severity": "MEDIUM",
-      "message": "Repository duplication_pct (57.33) exceeds policy threshold (15.0).",
+      "message": "Repository duplication_pct (59.21) exceeds policy threshold (15.0).",
       "source_component": "lib/states.ts",
       "target_component": "duplication_pct",
       "source_layer": "REPOSITORY",
@@ -1442,7 +1442,7 @@
       "rule_id": "ATRUSS-ARCH-005",
       "type": "COMPLEXITY_THRESHOLD",
       "severity": "MEDIUM",
-      "message": "Repository max_cognitive_complexity (70.0) exceeds policy threshold (25.0).",
+      "message": "Repository max_cognitive_complexity (129.0) exceeds policy threshold (25.0).",
       "source_component": "lib/states.ts",
       "target_component": "max_cognitive_complexity",
       "source_layer": "REPOSITORY",
@@ -1455,7 +1455,7 @@
       "rule_id": "ATRUSS-ARCH-005",
       "type": "COMPLEXITY_THRESHOLD",
       "severity": "MEDIUM",
-      "message": "Repository max_cyclomatic_complexity (29.0) exceeds policy threshold (20.0).",
+      "message": "Repository max_cyclomatic_complexity (44.0) exceeds policy threshold (20.0).",
       "source_component": "lib/states.ts",
       "target_component": "max_cyclomatic_complexity",
       "source_layer": "REPOSITORY",
@@ -1481,42 +1481,42 @@
       "relationship": "DEPLOYS_TO"
     },
     {
-      "source": "42003c2c-44ea-49c7-ab31-55cacf021ae5",
+      "source": "1292e156-d1af-42ed-919c-69ae3975d185",
       "source_type": "code_module",
       "target": "ci.yml#build",
       "target_type": "ci_job",
       "relationship": "BUILT_BY"
     },
     {
-      "source": "42003c2c-44ea-49c7-ab31-55cacf021ae5",
+      "source": "1292e156-d1af-42ed-919c-69ae3975d185",
       "source_type": "code_module",
       "target": "npmpublish.yml#build",
       "target_type": "ci_job",
       "relationship": "BUILT_BY"
     },
     {
-      "source": "42003c2c-44ea-49c7-ab31-55cacf021ae5",
+      "source": "1292e156-d1af-42ed-919c-69ae3975d185",
       "source_type": "code_module",
       "target": "publish-pages.yml#build",
       "target_type": "ci_job",
       "relationship": "BUILT_BY"
     },
     {
-      "source": "42003c2c-44ea-49c7-ab31-55cacf021ae5",
+      "source": "1292e156-d1af-42ed-919c-69ae3975d185",
       "source_type": "code_module",
       "target": "npmpublish.yml#publish-npm",
       "target_type": "ci_job",
       "relationship": "DEPLOYED_BY"
     },
     {
-      "source": "42003c2c-44ea-49c7-ab31-55cacf021ae5",
+      "source": "1292e156-d1af-42ed-919c-69ae3975d185",
       "source_type": "code_module",
       "target": "publish-pages.yml#deploy",
       "target_type": "ci_job",
       "relationship": "DEPLOYED_BY"
     },
     {
-      "source": "42003c2c-44ea-49c7-ab31-55cacf021ae5",
+      "source": "1292e156-d1af-42ed-919c-69ae3975d185",
       "source_type": "code_module",
       "target": "release-drafter.yaml#update_release_draft",
       "target_type": "ci_job",

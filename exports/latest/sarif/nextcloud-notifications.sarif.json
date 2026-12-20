@@ -172,10 +172,58 @@
               }
             },
             {
+              "id": "GHSA-cf2h-pxjq-68xw",
+              "name": "VULNERABILITY_GHSA-cf2h-pxjq-68xw",
+              "shortDescription": {
+                "text": "Known vulnerability GHSA-cf2h-pxjq-68xw affecting minimatch."
+              },
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "properties": {
+                "tags": [
+                  "atruss",
+                  "vulnerability"
+                ]
+              }
+            },
+            {
               "id": "GHSA-g3hv-75wg-m249",
               "name": "VULNERABILITY_GHSA-g3hv-75wg-m249",
               "shortDescription": {
                 "text": "Known vulnerability GHSA-g3hv-75wg-m249 affecting minimatch."
+              },
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "properties": {
+                "tags": [
+                  "atruss",
+                  "vulnerability"
+                ]
+              }
+            },
+            {
+              "id": "GHSA-hqmv-qgp3-jx75",
+              "name": "VULNERABILITY_GHSA-hqmv-qgp3-jx75",
+              "shortDescription": {
+                "text": "Known vulnerability GHSA-hqmv-qgp3-jx75 affecting minimatch."
+              },
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "properties": {
+                "tags": [
+                  "atruss",
+                  "vulnerability"
+                ]
+              }
+            },
+            {
+              "id": "GHSA-rfgr-cjwv-66j6",
+              "name": "VULNERABILITY_GHSA-rfgr-cjwv-66j6",
+              "shortDescription": {
+                "text": "Known vulnerability GHSA-rfgr-cjwv-66j6 affecting semver."
               },
               "defaultConfiguration": {
                 "level": "warning"
@@ -234,6 +282,33 @@
                 "region": {
                   "startLine": 23,
                   "endLine": 57
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "LOW",
+            "category": "pipeline",
+            "repository": "nextcloud/notifications",
+            "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
+          }
+        },
+        {
+          "ruleId": "ATRUSS-PIPE-012",
+          "level": "note",
+          "message": {
+            "text": "Job 'block-stable-migrations' omits 'timeout-minutes', risking 360-minute hung runners."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": ".github/workflows/block-stable-migrations.yml",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 25,
+                  "endLine": 46
                 }
               }
             }
@@ -1609,8 +1684,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 23,
-                  "endLine": 55
+                  "startLine": 27,
+                  "endLine": 32
                 }
               }
             }
@@ -1785,6 +1860,58 @@
           }
         },
         {
+          "ruleId": "GHSA-rfgr-cjwv-66j6",
+          "level": "warning",
+          "message": {
+            "text": "[GHSA-rfgr-cjwv-66j6] semver 7.7.4: Vulnerable package semver"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "package-lock.json",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 1292,
+                  "endLine": 1292
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "MEDIUM",
+            "category": "vulnerability",
+            "repository": "nextcloud/notifications"
+          }
+        },
+        {
+          "ruleId": "GHSA-rfgr-cjwv-66j6",
+          "level": "warning",
+          "message": {
+            "text": "[GHSA-rfgr-cjwv-66j6] semver 7.7.4: Vulnerable package semver"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "package-lock.json",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 2605,
+                  "endLine": 2605
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "MEDIUM",
+            "category": "vulnerability",
+            "repository": "nextcloud/notifications"
+          }
+        },
+        {
           "ruleId": "GHSA-848j-6mx2-7j84",
           "level": "warning",
           "message": {
@@ -1878,6 +2005,84 @@
                 "region": {
                   "startLine": 8217,
                   "endLine": 8217
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "MEDIUM",
+            "category": "vulnerability",
+            "repository": "nextcloud/notifications"
+          }
+        },
+        {
+          "ruleId": "GHSA-c859-jr93-m5j4",
+          "level": "warning",
+          "message": {
+            "text": "[GHSA-c859-jr93-m5j4] minimatch 11.0.3: Vulnerable package minimatch"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "package-lock.json",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 12332,
+                  "endLine": 12332
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "MEDIUM",
+            "category": "vulnerability",
+            "repository": "nextcloud/notifications"
+          }
+        },
+        {
+          "ruleId": "GHSA-cf2h-pxjq-68xw",
+          "level": "warning",
+          "message": {
+            "text": "[GHSA-cf2h-pxjq-68xw] minimatch 11.0.3: Vulnerable package minimatch"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "package-lock.json",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 12332,
+                  "endLine": 12332
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "MEDIUM",
+            "category": "vulnerability",
+            "repository": "nextcloud/notifications"
+          }
+        },
+        {
+          "ruleId": "GHSA-hqmv-qgp3-jx75",
+          "level": "warning",
+          "message": {
+            "text": "[GHSA-hqmv-qgp3-jx75] minimatch 11.0.3: Vulnerable package minimatch"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "package-lock.json",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 12332,
+                  "endLine": 12332
                 }
               }
             }
@@ -1983,8 +2188,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 24,
-                  "endLine": 24
+                  "startLine": 25,
+                  "endLine": 25
                 }
               }
             }

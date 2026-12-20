@@ -1,12 +1,12 @@
 {
   "repository": "supabase/wrappers",
-  "sha": "e42239a8ddfd6b195e40fe9497f2b440a477aeef",
+  "sha": "e6200d846af1d395abd8469dde337303ff4d9ef8",
   "ecosystem": "Rust",
   "metrics": {
-    "files_analyzed": 145,
-    "loc": 63032,
-    "sloc": 50835,
-    "component_count": 146,
+    "files_analyzed": 148,
+    "loc": 63485,
+    "sloc": 51182,
+    "component_count": 149,
     "avg_cyclomatic_complexity": 6.5,
     "max_cyclomatic_complexity": 13,
     "ast_engine": "tree-sitter",
@@ -101,7 +101,7 @@
         "confidence": 0.5
       }
     ],
-    "test_file_count": 21,
+    "test_file_count": 23,
     "framework": "Rust Cargo",
     "fitness_passed": true,
     "fitness_violation_count": 0
@@ -1038,7 +1038,7 @@
             },
             {
               "id": "filter",
-              "run": "if [[ \"$GITHUB_EVENT_NAME\" == \"pull_request\" ]]; then\n  BASE=${{ github.event.pull_request.base.sha }}\n  HEAD=${{ github.event.pull_request.head.sha }}\nelse\n  BASE=${{ github.event.before }}\n  HEAD=${{ github.sha }}\nfi\n# Null SHA (force push / new branch): can't diff, so run everything\nif [[ \"$BASE\" == \"0000000000000000000000000000000000000000\" ]]; then\n  echo \"native=true\" >> \"$GITHUB_OUTPUT\"\n  echo \"wasm=true\" >> \"$GITHUB_OUTPUT\"\n  exit 0\nfi\nCHANGED=$(git diff --name-only \"$BASE\" \"$HEAD\")\necho \"native=$(echo \"$CHANGED\" | grep -qE '^(wrappers/|supabase-wrappers/|supabase-wrappers-macros/|\\.github/workflows/test_wrappers\\.yml)' && echo true || echo false)\" >> \"$GITHUB_OUTPUT\"\necho \"wasm=$(echo \"$CHANGED\" | grep -qE '^(wasm-wrappers/|supabase-wrappers/|wrappers/src/fdw/wasm_fdw/|\\.github/workflows/test_wrappers\\.yml)' && echo true || echo false)\" >> \"$GITHUB_OUTPUT\"\n"
+              "run": "if [[ \"$GITHUB_EVENT_NAME\" == \"pull_request\" ]]; then\n  BASE=${{ github.event.pull_request.base.sha }}\n  HEAD=${{ github.event.pull_request.head.sha }}\nelse\n  BASE=${{ github.event.before }}\n  HEAD=${{ github.sha }}\nfi\n# Null SHA (force push / new branch): can't diff, so run everything\nif [[ \"$BASE\" == \"0000000000000000000000000000000000000000\" ]]; then\n  echo \"native=true\" >> \"$GITHUB_OUTPUT\"\n  echo \"wasm=true\" >> \"$GITHUB_OUTPUT\"\n  exit 0\nfi\nCHANGED=$(git diff --name-only \"$BASE\" \"$HEAD\")\necho \"native=$(echo \"$CHANGED\" | grep -qE '^(wrappers/|supabase-wrappers/|supabase-wrappers-macros/|\\.github/workflows/test_wrappers\\.yml)' && echo true || echo false)\" >> \"$GITHUB_OUTPUT\"\necho \"wasm=$(echo \"$CHANGED\" | grep -qE '^(wasm-wrappers/|supabase-wrappers/|wrappers/src/fdw/wasm_fdw/|wrappers/\\.ci/docker-compose-(wasm|wiremock)\\.yaml|wrappers/dockerfiles/wasm/|wrappers/dockerfiles/wiremock/|wrappers/tests/utils/|\\.github/workflows/test_wrappers\\.yml)' && echo true || echo false)\" >> \"$GITHUB_OUTPUT\"\n"
             }
           ]
         },
@@ -1105,7 +1105,7 @@
             },
             {
               "name": "Build docker images",
-              "run": "docker compose -f wrappers/.ci/docker-compose-wasm.yaml up -d\n"
+              "run": "docker compose -f wrappers/.ci/docker-compose-wasm.yaml up -d --wait\n"
             },
             {
               "uses": "actions-rust-lang/setup-rust-toolchain@150fca883cd4034361b621bd4e6a9d34e5143606",
@@ -1144,6 +1144,10 @@
             {
               "name": "Perform test",
               "run": "cd wrappers && cargo pgrx test --features \"wasm_fdw pg15\""
+            },
+            {
+              "name": "Run Wasm FDW mock tests",
+              "run": "(cd wrappers && cargo pgrx install --features \"wasm_fdw pg15\" \\\n   --pg-config /usr/lib/postgresql/15/bin/pg_config)\n(cd wrappers && cargo pgrx start pg15)\nexport WRAPPERS_MOCK_DB_CONNECTION_INFO=\"host=localhost port=28815 user=$(whoami) dbname=postgres\"\nexport WIREMOCK_URI=\"http://localhost:8097\"\nfor pkg in ${WASM_PKGS//-p /}; do\n  [ -f \"wasm-wrappers/fdw/$pkg/tests/mock.rs\" ] || continue\n  curl -fsS -X POST \"$WIREMOCK_URI/__admin/reset\"\n  cargo test -p \"$pkg\" --test mock\ndone\n"
             }
           ]
         },
@@ -1223,7 +1227,7 @@
           "id": "test_wasm",
           "name": "Run Wasm wrappers tests",
           "runner": "blacksmith-4vcpu-ubuntu-2404",
-          "steps_count": 12,
+          "steps_count": 13,
           "needs": [
             "changes"
           ],
@@ -1274,8 +1278,8 @@
           "message": "Job 'test_upgrade' step 6 interpolates untrusted event context or writes untrusted data to $GITHUB_ENV/$GITHUB_PATH.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/test_wrappers.yml",
-          "start_line": 202,
-          "end_line": 211,
+          "start_line": 216,
+          "end_line": 225,
           "remediation": "Pass untrusted GitHub context values through intermediate step 'env:' variables, quote shell expansions, and avoid writing untrusted data to $GITHUB_ENV or $GITHUB_PATH."
         },
         {
@@ -1285,8 +1289,8 @@
           "message": "Job 'test_upgrade' step 7 interpolates untrusted event context or writes untrusted data to $GITHUB_ENV/$GITHUB_PATH.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/test_wrappers.yml",
-          "start_line": 213,
-          "end_line": 220,
+          "start_line": 227,
+          "end_line": 234,
           "remediation": "Pass untrusted GitHub context values through intermediate step 'env:' variables, quote shell expansions, and avoid writing untrusted data to $GITHUB_ENV or $GITHUB_PATH."
         },
         {
@@ -1319,7 +1323,7 @@
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/test_wrappers.yml",
           "start_line": 103,
-          "end_line": 162,
+          "end_line": 177,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         },
         {
@@ -1329,8 +1333,8 @@
           "message": "Job 'test_upgrade' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/test_wrappers.yml",
-          "start_line": 167,
-          "end_line": 252,
+          "start_line": 181,
+          "end_line": 266,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         }
       ],
@@ -1469,6 +1473,12 @@
       "name": "lib",
       "type": "module",
       "file": "wasm-wrappers/fdw/cal_fdw/src/lib.rs",
+      "line": 1
+    },
+    {
+      "name": "mock",
+      "type": "module",
+      "file": "wasm-wrappers/fdw/cal_fdw/tests/mock.rs",
       "line": 1
     },
     {
@@ -2198,6 +2208,12 @@
       "line": 1
     },
     {
+      "name": "mod",
+      "type": "module",
+      "file": "wrappers/tests/utils/mod.rs",
+      "line": 1
+    },
+    {
       "name": "docker-compose",
       "type": "module",
       "file": "wasm-wrappers/fdw/openapi_fdw/test/docker-compose.yml",
@@ -2213,6 +2229,12 @@
       "name": "docker-compose-wasm",
       "type": "module",
       "file": "wrappers/.ci/docker-compose-wasm.yaml",
+      "line": 1
+    },
+    {
+      "name": "docker-compose-wiremock",
+      "type": "module",
+      "file": "wrappers/.ci/docker-compose-wiremock.yaml",
       "line": 1
     },
     {
@@ -2250,10 +2272,10 @@
     }
   ],
   "scorecard": {
-    "overall_score": 53.64,
+    "overall_score": 53.65,
     "overall_grade": "F",
-    "technical_debt_score": 46.36,
-    "remediation_hours": 283.6,
+    "technical_debt_score": 46.35,
+    "remediation_hours": 287.59,
     "dimensions": {
       "code_quality": {
         "name": "Code Quality",
@@ -2267,7 +2289,7 @@
         "score": 0.0,
         "grade": "F",
         "weight": 0.2,
-        "details": "vulnerabilities=233, secrets=6, pipeline_security_findings=5"
+        "details": "vulnerabilities=237, secrets=6, pipeline_security_findings=5"
       },
       "maintainability": {
         "name": "Maintainability",
@@ -2285,10 +2307,10 @@
       },
       "dependency_health": {
         "name": "Dependency Health",
-        "score": 94.78,
+        "score": 94.79,
         "grade": "A",
         "weight": 0.15,
-        "details": "dependencies=1130, outdated=0, vulnerable=118, has_lockfile=True"
+        "details": "dependencies=1132, outdated=0, vulnerable=118, has_lockfile=True"
       },
       "pipeline_health": {
         "name": "Pipeline Health",
@@ -4143,9 +4165,9 @@
     },
     {
       "name": "cal_fdw",
-      "version": "0.2.0",
+      "version": "0.2.1",
       "ecosystem": "cargo",
-      "purl": "pkg:cargo/cal_fdw@0.2.0",
+      "purl": "pkg:cargo/cal_fdw@0.2.1",
       "manifest_file": "Cargo.lock",
       "line": 141,
       "is_direct": false,
@@ -14075,7 +14097,9 @@
         "RUSTSEC-2026-0640",
         "RUSTSEC-2026-0642",
         "RUSTSEC-2026-0646",
-        "RUSTSEC-2026-0648"
+        "RUSTSEC-2026-0648",
+        "RUSTSEC-2026-0691",
+        "RUSTSEC-2026-0693"
       ]
     },
     {
@@ -15866,6 +15890,32 @@
       ]
     },
     {
+      "name": "postgres",
+      "version": "0.19",
+      "ecosystem": "cargo",
+      "purl": "pkg:cargo/postgres@0.19",
+      "manifest_file": "wasm-wrappers/fdw/cal_fdw/Cargo.toml",
+      "line": 28,
+      "is_direct": false,
+      "license": null,
+      "is_outdated": false,
+      "latest_version": null,
+      "vulnerability_ids": []
+    },
+    {
+      "name": "ureq",
+      "version": "3",
+      "ecosystem": "cargo",
+      "purl": "pkg:cargo/ureq@3",
+      "manifest_file": "wasm-wrappers/fdw/cal_fdw/Cargo.toml",
+      "line": 29,
+      "is_direct": false,
+      "license": null,
+      "is_outdated": false,
+      "latest_version": null,
+      "vulnerability_ids": []
+    },
+    {
       "name": "wit-bindgen-rt",
       "version": "0.41.0",
       "ecosystem": "cargo",
@@ -16951,7 +17001,9 @@
         "RUSTSEC-2026-0640",
         "RUSTSEC-2026-0642",
         "RUSTSEC-2026-0646",
-        "RUSTSEC-2026-0648"
+        "RUSTSEC-2026-0648",
+        "RUSTSEC-2026-0691",
+        "RUSTSEC-2026-0693"
       ]
     },
     {
@@ -19096,6 +19148,32 @@
       "line": 891
     },
     {
+      "id": "RUSTSEC-2026-0691",
+      "package": "wasmtime",
+      "purl": "pkg:cargo/wasmtime@36.0.9",
+      "installed_version": "36.0.9",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "Cargo.lock",
+      "line": 891
+    },
+    {
+      "id": "RUSTSEC-2026-0693",
+      "package": "wasmtime",
+      "purl": "pkg:cargo/wasmtime@36.0.9",
+      "installed_version": "36.0.9",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "Cargo.lock",
+      "line": 891
+    },
+    {
       "id": "RUSTSEC-2024-0320",
       "package": "yaml-rust",
       "purl": "pkg:cargo/yaml-rust@0.4.5",
@@ -20149,6 +20227,32 @@
       "line": 332
     },
     {
+      "id": "RUSTSEC-2026-0691",
+      "package": "wasmtime",
+      "purl": "pkg:cargo/wasmtime@36.0.7",
+      "installed_version": "36.0.7",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "wrappers/Cargo.toml",
+      "line": 332
+    },
+    {
+      "id": "RUSTSEC-2026-0693",
+      "package": "wasmtime",
+      "purl": "pkg:cargo/wasmtime@36.0.7",
+      "installed_version": "36.0.7",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "wrappers/Cargo.toml",
+      "line": 332
+    },
+    {
       "id": "RUSTSEC-2026-0190",
       "package": "anyhow",
       "purl": "pkg:cargo/anyhow@1.0.81",
@@ -20494,6 +20598,13 @@
     {
       "source": "wasm-wrappers/fdw/openapi_fdw/test",
       "source_type": "code_module",
+      "target": "wrappers/.ci/docker-compose-wiremock.yaml",
+      "target_type": "container",
+      "relationship": "PACKAGED_BY"
+    },
+    {
+      "source": "wasm-wrappers/fdw/openapi_fdw/test",
+      "source_type": "code_module",
       "target": "wrappers/dockerfiles/bigquery/Dockerfile",
       "target_type": "container",
       "relationship": "PACKAGED_BY"
@@ -20620,6 +20731,13 @@
     {
       "source": "wrappers/.ci",
       "source_type": "code_module",
+      "target": "wrappers/.ci/docker-compose-wiremock.yaml",
+      "target_type": "container",
+      "relationship": "PACKAGED_BY"
+    },
+    {
+      "source": "wrappers/.ci",
+      "source_type": "code_module",
       "target": "wrappers/.ci/docker-compose.yaml",
       "target_type": "container",
       "relationship": "PACKAGED_BY"
@@ -20725,6 +20843,13 @@
     {
       "source": "wrappers/dockerfiles/wasm",
       "source_type": "code_module",
+      "target": "test_wrappers.yml#changes",
+      "target_type": "ci_job",
+      "relationship": "BUILT_BY"
+    },
+    {
+      "source": "wrappers/dockerfiles/wasm",
+      "source_type": "code_module",
       "target": "wrappers/.ci/docker-compose-wasm.yaml",
       "target_type": "container",
       "relationship": "PACKAGED_BY"
@@ -20786,6 +20911,27 @@
       "relationship": "BUILT_BY"
     },
     {
+      "source": "wrappers/.ci/docker-compose-wiremock.yaml",
+      "source_type": "container",
+      "target": "coverage.yml#code-coverage",
+      "target_type": "ci_job",
+      "relationship": "BUILT_BY"
+    },
+    {
+      "source": "wrappers/.ci/docker-compose-wiremock.yaml",
+      "source_type": "container",
+      "target": "test_wrappers.yml#test_native",
+      "target_type": "ci_job",
+      "relationship": "BUILT_BY"
+    },
+    {
+      "source": "wrappers/.ci/docker-compose-wiremock.yaml",
+      "source_type": "container",
+      "target": "test_wrappers.yml#test_wasm",
+      "target_type": "ci_job",
+      "relationship": "BUILT_BY"
+    },
+    {
       "source": "wrappers/.ci/docker-compose.yaml",
       "source_type": "container",
       "target": "coverage.yml#code-coverage",
@@ -20803,6 +20949,13 @@
       "source": "wrappers/.ci/docker-compose.yaml",
       "source_type": "container",
       "target": "test_wrappers.yml#test_wasm",
+      "target_type": "ci_job",
+      "relationship": "BUILT_BY"
+    },
+    {
+      "source": "wrappers/dockerfiles/wasm/Dockerfile",
+      "source_type": "container",
+      "target": "test_wrappers.yml#changes",
       "target_type": "ci_job",
       "relationship": "BUILT_BY"
     }

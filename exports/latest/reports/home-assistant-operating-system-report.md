@@ -6,47 +6,47 @@ description: Arc42 and Pipeline report for home-assistant/operating-system
 # Repository Architecture Analysis: home-assistant/operating-system
 
 ## Metadata
-- **SHA**: `4198602b8e0208a2554bde3e106b6f3b1d4ea3ef`
+- **SHA**: `a43060f01944c2ffe3086c29e3535c30fc70bbd8`
 - **Primary Ecosystem**: Python
 
 ## Quality Metrics
 - **ast_engine**: tree-sitter
-- **avg_cognitive_complexity**: 6.41
-- **avg_cyclomatic_complexity**: 4.51
+- **avg_cognitive_complexity**: 6.42
+- **avg_cyclomatic_complexity**: 4.52
 - **component_count**: 0
 - **dead_code_count**: 1
 - **dead_code_symbols**: 1 entry(ies)
-- **duplication_pct**: 55.02
+- **duplication_pct**: 55.08
 - **file_complexities**: 8 entry(ies)
 - **files_analyzed**: 8
 - **fitness_passed**: False
 - **fitness_violation_count**: 3
 - **framework**: Unknown
 - **import_edges**: 65 entry(ies)
-- **loc**: 8094
+- **loc**: 8098
 - **max_cognitive_complexity**: 89
 - **max_cyclomatic_complexity**: 45
-- **sloc**: 5118
+- **sloc**: 5120
 - **test_file_count**: 12
 
 ## 6-Dimension Repository Scorecard
 
-- **Overall Grade**: `F` (39.56/100)
-- **Technical Debt Score**: 60.44
-- **Estimated Remediation Effort**: 79.36h
+- **Overall Grade**: `F` (39.09/100)
+- **Technical Debt Score**: 60.91
+- **Estimated Remediation Effort**: 79.99h
 
 | Dimension | Grade | Score | Weight | Details |
 | :--- | :---: | :---: | :---: | :--- |
-| Code Quality | `F` | 41.96 | 0.20 | avg_cc=4.51, max_cc=45, duplication=55.02%, dead_code=1 |
+| Code Quality | `F` | 41.92 | 0.20 | avg_cc=4.52, max_cc=45, duplication=55.08%, dead_code=1 |
 | Dependency Health | `B` | 85.00 | 0.15 | dependencies=3, outdated=0, vulnerable=0, has_lockfile=False |
-| Maintainability | `F` | 47.77 | 0.15 | avg_cognitive=6.41, max_cognitive=89, fitness_violations=3, oversized_files=1 |
-| Pipeline Health | `F` | 5.00 | 0.15 | workflows=10, operational_antipatterns=17, parallel_branches=True |
+| Maintainability | `F` | 47.74 | 0.15 | avg_cognitive=6.42, max_cognitive=89, fitness_violations=3, oversized_files=1 |
+| Pipeline Health | `F` | 2.00 | 0.15 | workflows=11, operational_antipatterns=18, parallel_branches=True |
 | Security | `F` | 0.00 | 0.20 | vulnerabilities=0, secrets=1, pipeline_security_findings=21 |
 | Test Coverage | `C` | 70.00 | 0.15 | coverage=unavailable, ci_test_job=True, test_files_detected=True |
 
 ## Architecture Fitness & Workspace Boundaries
 
-- **[MEDIUM] `ATRUSS-ARCH-005` (COMPLEXITY_THRESHOLD)**: Repository duplication_pct (55.02) exceeds policy threshold (15.0).
+- **[MEDIUM] `ATRUSS-ARCH-005` (COMPLEXITY_THRESHOLD)**: Repository duplication_pct (55.08) exceeds policy threshold (15.0).
 - **[MEDIUM] `ATRUSS-ARCH-005` (COMPLEXITY_THRESHOLD)**: Repository max_cognitive_complexity (89.0) exceeds policy threshold (25.0).
 - **[MEDIUM] `ATRUSS-ARCH-005` (COMPLEXITY_THRESHOLD)**: Repository max_cyclomatic_complexity (45.0) exceeds policy threshold (20.0).
 
@@ -55,10 +55,10 @@ description: Arc42 and Pipeline report for home-assistant/operating-system
 - **Dependencies Parsed**: 3 | **Vulnerabilities**: 0 | **Secrets**: 1
 
 ### Secret Findings (Redacted)
-- **[CRITICAL] `ATRUSS-SEC-004`** at `.github/workflows/build.yaml:326` (`-----BEGIN ... PRIVATE KEY----- [REDACTED]`)
+- **[CRITICAL] `ATRUSS-SEC-004`** at `.github/workflows/build.yaml:330` (`-----BEGIN ... PRIVATE KEY----- [REDACTED]`)
 
 ### Inventory Sample
-- `labgrid` `26.0.1` (PyPI, `tests/requirements.txt`)
+- `labgrid` `26.1` (PyPI, `tests/requirements.txt`)
 - `pytest-dependency` `0.6.1` (PyPI, `tests/requirements.txt`)
 - `pytest-timeout` `2.4.0` (PyPI, `tests/requirements.txt`)
 
@@ -72,7 +72,7 @@ flowchart LR
     classDef atlasJob fill:#171c22,stroke:#8d9199,stroke-width:1px,color:#dfe3eb
     classDef atlasTarget fill:#005227,stroke:#8bd99b,stroke-width:1.5px,color:#a7f6b6
     subgraph code_modules["Code Modules"]
-        mod_a69f4d3b_ed45_436f_ae88_b9ffbfb0340f["a69f4d3b-ed45-436f-ae88-b9ffbfb0340f"]:::atlasCategory
+        mod_8921a89e_740a_4a40_94a2_fd89a97578a7["8921a89e-740a-4a40-94a2-fd89a97578a7"]:::atlasCategory
         mod_tests["tests"]:::atlasCategory
     end
     subgraph build_artifacts["Build Artifacts / Containers"]
@@ -95,9 +95,9 @@ flowchart LR
     job_build_yaml_build -->|DEPLOYS_TO| env_aws
     job_build_yaml_bump_version -->|DEPLOYS_TO| env_____needs_prepare_outputs_channel___
     job_build_yaml_sign -->|DEPLOYS_TO| env_aws
-    mod_a69f4d3b_ed45_436f_ae88_b9ffbfb0340f -->|BUILT_BY| job_build_yaml_prepare
-    mod_a69f4d3b_ed45_436f_ae88_b9ffbfb0340f -->|BUILT_BY| job_pr_checks_yml_linters
-    mod_a69f4d3b_ed45_436f_ae88_b9ffbfb0340f -->|PACKAGED_BY| art_Dockerfile
+    mod_8921a89e_740a_4a40_94a2_fd89a97578a7 -->|BUILT_BY| job_build_yaml_prepare
+    mod_8921a89e_740a_4a40_94a2_fd89a97578a7 -->|BUILT_BY| job_pr_checks_yml_linters
+    mod_8921a89e_740a_4a40_94a2_fd89a97578a7 -->|PACKAGED_BY| art_Dockerfile
     mod_tests -->|BUILT_BY| job_test_yaml_test
     art_Dockerfile -->|BUILT_BY| job_build_yaml_prepare
     art_Dockerfile -->|BUILT_BY| job_pr_checks_yml_linters
@@ -107,9 +107,9 @@ flowchart LR
 - `build.yaml#build` (ci_job) --[DEPLOYS_TO]--> `aws` (environment)
 - `build.yaml#bump_version` (ci_job) --[DEPLOYS_TO]--> `${{ needs.prepare.outputs.channel }}` (environment)
 - `build.yaml#sign` (ci_job) --[DEPLOYS_TO]--> `aws` (environment)
-- `a69f4d3b-ed45-436f-ae88-b9ffbfb0340f` (code_module) --[BUILT_BY]--> `build.yaml#prepare` (ci_job)
-- `a69f4d3b-ed45-436f-ae88-b9ffbfb0340f` (code_module) --[BUILT_BY]--> `pr-checks.yml#linters` (ci_job)
-- `a69f4d3b-ed45-436f-ae88-b9ffbfb0340f` (code_module) --[PACKAGED_BY]--> `Dockerfile` (container)
+- `8921a89e-740a-4a40-94a2-fd89a97578a7` (code_module) --[BUILT_BY]--> `build.yaml#prepare` (ci_job)
+- `8921a89e-740a-4a40-94a2-fd89a97578a7` (code_module) --[BUILT_BY]--> `pr-checks.yml#linters` (ci_job)
+- `8921a89e-740a-4a40-94a2-fd89a97578a7` (code_module) --[PACKAGED_BY]--> `Dockerfile` (container)
 - `tests` (code_module) --[BUILT_BY]--> `test.yaml#test` (ci_job)
 - `Dockerfile` (container) --[BUILT_BY]--> `build.yaml#prepare` (ci_job)
 - `Dockerfile` (container) --[BUILT_BY]--> `pr-checks.yml#linters` (ci_job)
@@ -127,32 +127,8 @@ graph TD;
   classDef atlasTarget fill:#005227,stroke:#8bd99b,stroke-width:1.5px,color:#a7f6b6
   classDef atlasAlert fill:#93000a,stroke:#ffb4ab,stroke-width:1.5px,color:#ffdad6
   classDef atlasMore fill:#252a31,stroke:#8d9199,stroke-dasharray:4 4,color:#c3c6cf
-  pipeline_root(["home-assistant/operating-system (10 workflows)"]):::atlasRoot
-  subgraph sg_grp_0_Security___Governance["Security & Governance (3 workflows · 3 jobs)"]
-    direction TB
-    subgraph sg_wf_0_Verify_actions_lockfile["Verify actions lockfile (1 jobs)"]
-      direction TB
-      wf_0_Verify_actions_lockfile(["Trigger: Verify actions lockfile"]):::atlasWorkflow
-      job_0_verify["verify"]:::atlasJob
-      wf_0_Verify_actions_lockfile --> job_0_verify
-    end
-    pipeline_root --> wf_0_Verify_actions_lockfile
-    subgraph sg_wf_5_Lock["Lock (1 jobs)"]
-      direction TB
-      wf_5_Lock(["Trigger: Lock"]):::atlasWorkflow
-      job_5_lock["lock"]:::atlasJob
-      wf_5_Lock --> job_5_lock
-    end
-    pipeline_root --> wf_5_Lock
-    subgraph sg_wf_8_Stale["Stale (1 jobs)"]
-      direction TB
-      wf_8_Stale(["Trigger: Stale"]):::atlasWorkflow
-      job_8_stale["stale"]:::atlasJob
-      wf_8_Stale --> job_8_stale
-    end
-    pipeline_root --> wf_8_Stale
-  end
-  subgraph sg_grp_1_CI___Verification["CI & Verification (2 workflows · 2 jobs)"]
+  pipeline_root(["home-assistant/operating-system (11 workflows)"]):::atlasRoot
+  subgraph sg_grp_0_CI___Verification["CI & Verification (3 workflows · 4 jobs)"]
     direction TB
     subgraph sg_wf_2_OS_build__PR_["OS build (PR) (1 jobs)"]
       direction TB
@@ -168,6 +144,32 @@ graph TD;
       wf_6_PR_checks --> job_6_linters
     end
     pipeline_root --> wf_6_PR_checks
+    subgraph sg_wf_9_OS_test__PR_["OS test (PR) (2 jobs)"]
+      direction TB
+      wf_9_OS_test__PR_(["Trigger: OS test (PR)"]):::atlasWorkflow
+      job_9_version["version"]:::atlasJob
+      job_9_test["test"]:::atlasJob
+      wf_9_OS_test__PR_ --> job_9_version
+      job_9_version --> job_9_test
+    end
+    pipeline_root --> wf_9_OS_test__PR_
+  end
+  subgraph sg_grp_1_Security___Governance["Security & Governance (3 workflows · 3 jobs)"]
+    direction TB
+    subgraph sg_wf_5_Lock["Lock (1 jobs)"]
+      direction TB
+      wf_5_Lock(["Trigger: Lock"]):::atlasWorkflow
+      job_5_lock["lock"]:::atlasJob
+      wf_5_Lock --> job_5_lock
+    end
+    pipeline_root --> wf_5_Lock
+    subgraph sg_wf_8_Stale["Stale (1 jobs)"]
+      direction TB
+      wf_8_Stale(["Trigger: Stale"]):::atlasWorkflow
+      job_8_stale["stale"]:::atlasJob
+      wf_8_Stale --> job_8_stale
+    end
+    pipeline_root --> wf_8_Stale
   end
   subgraph sg_grp_2_Release___Deploy["Release & Deploy (2 workflows · 7 jobs)"]
     direction TB
@@ -200,13 +202,13 @@ graph TD;
       wf_1_Update_artifacts_index --> job_1_build_index
     end
     pipeline_root --> wf_1_Update_artifacts_index
-    subgraph sg_wf_9_Test_HAOS_image["Test HAOS image (1 jobs)"]
+    subgraph sg_wf_10_Test_HAOS_image["Test HAOS image (1 jobs)"]
       direction TB
-      wf_9_Test_HAOS_image(["Trigger: Test HAOS image"]):::atlasWorkflow
-      job_9_test["test"]:::atlasJob
-      wf_9_Test_HAOS_image --> job_9_test
+      wf_10_Test_HAOS_image(["Trigger: Test HAOS image"]):::atlasWorkflow
+      job_10_test["test"]:::atlasJob
+      wf_10_Test_HAOS_image --> job_10_test
     end
-    pipeline_root --> wf_9_Test_HAOS_image
+    pipeline_root --> wf_10_Test_HAOS_image
   end
   subgraph sg_grp_4_Automation___Other["Automation & Other (1 workflows · 1 jobs)"]
     direction TB
@@ -218,4 +220,6 @@ graph TD;
     end
     pipeline_root --> wf_4_Label_Actions
   end
+  wf_more["+1 more workflows"]:::atlasMore
+  pipeline_root --> wf_more
 ```

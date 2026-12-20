@@ -2,7 +2,7 @@
   "$schema": "http://cyclonedx.org/schema/bom-1.6.schema.json",
   "bomFormat": "CycloneDX",
   "specVersion": "1.6",
-  "serialNumber": "urn:uuid:0802c804-b76f-432d-b359-75d7055485d7",
+  "serialNumber": "urn:uuid:c770f5a2-1d6c-4f8b-9759-e33feecc86ff",
   "version": 1,
   "metadata": {
     "tools": {
@@ -16,9 +16,9 @@
     },
     "component": {
       "type": "application",
-      "bom-ref": "pkg:github/supabase/wrappers@e42239a8ddfd6b195e40fe9497f2b440a477aeef",
+      "bom-ref": "pkg:github/supabase/wrappers@e6200d846af1d395abd8469dde337303ff4d9ef8",
       "name": "supabase/wrappers",
-      "version": "e42239a8ddfd6b195e40fe9497f2b440a477aeef"
+      "version": "e6200d846af1d395abd8469dde337303ff4d9ef8"
     }
   },
   "components": [
@@ -3346,10 +3346,10 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:cargo/cal_fdw@0.2.0",
+      "bom-ref": "pkg:cargo/cal_fdw@0.2.1",
       "name": "cal_fdw",
-      "version": "0.2.0",
-      "purl": "pkg:cargo/cal_fdw@0.2.0",
+      "version": "0.2.1",
+      "purl": "pkg:cargo/cal_fdw@0.2.1",
       "scope": "optional",
       "properties": [
         {
@@ -13487,6 +13487,28 @@
     },
     {
       "type": "library",
+      "bom-ref": "pkg:cargo/postgres@0.19",
+      "name": "postgres",
+      "version": "0.19",
+      "purl": "pkg:cargo/postgres@0.19",
+      "scope": "optional",
+      "properties": [
+        {
+          "name": "atruss:ecosystem",
+          "value": "cargo"
+        },
+        {
+          "name": "atruss:is_direct",
+          "value": "false"
+        },
+        {
+          "name": "atruss:manifest_files",
+          "value": "wasm-wrappers/fdw/cal_fdw/Cargo.toml"
+        }
+      ]
+    },
+    {
+      "type": "library",
       "bom-ref": "pkg:cargo/postgres@0.19.14",
       "name": "postgres",
       "version": "0.19.14",
@@ -19646,6 +19668,28 @@
     },
     {
       "type": "library",
+      "bom-ref": "pkg:cargo/ureq@3",
+      "name": "ureq",
+      "version": "3",
+      "purl": "pkg:cargo/ureq@3",
+      "scope": "optional",
+      "properties": [
+        {
+          "name": "atruss:ecosystem",
+          "value": "cargo"
+        },
+        {
+          "name": "atruss:is_direct",
+          "value": "false"
+        },
+        {
+          "name": "atruss:manifest_files",
+          "value": "wasm-wrappers/fdw/cal_fdw/Cargo.toml"
+        }
+      ]
+    },
+    {
+      "type": "library",
       "bom-ref": "pkg:cargo/ureq@3.4.2",
       "name": "ureq",
       "version": "3.4.2",
@@ -23493,7 +23537,7 @@
   ],
   "dependencies": [
     {
-      "ref": "pkg:github/supabase/wrappers@e42239a8ddfd6b195e40fe9497f2b440a477aeef",
+      "ref": "pkg:github/supabase/wrappers@e6200d846af1d395abd8469dde337303ff4d9ef8",
       "dependsOn": [
         "pkg:cargo/anyhow@1.0.81",
         "pkg:cargo/arrow-array-compat@58",
@@ -24182,7 +24226,7 @@
       "dependsOn": []
     },
     {
-      "ref": "pkg:cargo/cal_fdw@0.2.0",
+      "ref": "pkg:cargo/cal_fdw@0.2.1",
       "dependsOn": []
     },
     {
@@ -26026,6 +26070,10 @@
       "dependsOn": []
     },
     {
+      "ref": "pkg:cargo/postgres@0.19",
+      "dependsOn": []
+    },
+    {
       "ref": "pkg:cargo/postgres@0.19.14",
       "dependsOn": []
     },
@@ -27143,6 +27191,10 @@
     },
     {
       "ref": "pkg:cargo/ureq-proto@0.6.4",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:cargo/ureq@3",
       "dependsOn": []
     },
     {
@@ -35058,6 +35110,138 @@
           "versions": [
             {
               "version": "0.61.9",
+              "status": "affected"
+            }
+          ]
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "UNREACHABLE_DORMANT"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "Cargo.lock"
+        }
+      ]
+    },
+    {
+      "id": "RUSTSEC-2026-0691",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/RUSTSEC-2026-0691"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:cargo/wasmtime@36.0.7",
+          "versions": [
+            {
+              "version": "36.0.7",
+              "status": "affected"
+            }
+          ]
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "UNREACHABLE_DORMANT"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "wrappers/Cargo.toml"
+        }
+      ]
+    },
+    {
+      "id": "RUSTSEC-2026-0691",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/RUSTSEC-2026-0691"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:cargo/wasmtime@36.0.9",
+          "versions": [
+            {
+              "version": "36.0.9",
+              "status": "affected"
+            }
+          ]
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "UNREACHABLE_DORMANT"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "Cargo.lock"
+        }
+      ]
+    },
+    {
+      "id": "RUSTSEC-2026-0693",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/RUSTSEC-2026-0693"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:cargo/wasmtime@36.0.7",
+          "versions": [
+            {
+              "version": "36.0.7",
+              "status": "affected"
+            }
+          ]
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "UNREACHABLE_DORMANT"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "wrappers/Cargo.toml"
+        }
+      ]
+    },
+    {
+      "id": "RUSTSEC-2026-0693",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/RUSTSEC-2026-0693"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:cargo/wasmtime@36.0.9",
+          "versions": [
+            {
+              "version": "36.0.9",
               "status": "affected"
             }
           ]

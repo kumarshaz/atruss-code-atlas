@@ -6,7 +6,7 @@ description: Arc42 and Pipeline report for grafana/grafana-zabbix
 # Repository Architecture Analysis: grafana/grafana-zabbix
 
 ## Metadata
-- **SHA**: `23af246d2aa72f90402e89cbfc6c355544f3cc08`
+- **SHA**: `6aac516e3ac25524eceaa837b4959926c78f7cc6`
 - **Primary Ecosystem**: Go
 
 ## Quality Metrics
@@ -16,24 +16,24 @@ description: Arc42 and Pipeline report for grafana/grafana-zabbix
 - **component_count**: 78
 - **dead_code_count**: 0
 - **dead_code_symbols**: 0 entry(ies)
-- **duplication_pct**: 1.51
+- **duplication_pct**: 1.49
 - **file_complexities**: 15 entry(ies)
 - **files_analyzed**: 93
 - **fitness_passed**: True
 - **fitness_violation_count**: 0
 - **framework**: Unknown
 - **import_edges**: 49 entry(ies)
-- **loc**: 15195
+- **loc**: 15354
 - **max_cognitive_complexity**: 8
 - **max_cyclomatic_complexity**: 9
-- **sloc**: 11989
-- **test_file_count**: 91
+- **sloc**: 12126
+- **test_file_count**: 93
 
 # Architecture: grafana/grafana-zabbix
 
 ## Context
 - **Repository**: `grafana/grafana-zabbix`
-- **SHA**: `23af246d2aa72f90402e89cbfc6c355544f3cc08`
+- **SHA**: `6aac516e3ac25524eceaa837b4959926c78f7cc6`
 - **Ecosystem**: Go
 - **Framework**: Unknown
 
@@ -140,22 +140,22 @@ Showing top 60 representative components out of 78 across 3 module group(s):
 
 ## 6-Dimension Repository Scorecard
 
-- **Overall Grade**: `D` (63.97/100)
-- **Technical Debt Score**: 36.03
-- **Estimated Remediation Effort**: 57.31h
+- **Overall Grade**: `D` (63.95/100)
+- **Technical Debt Score**: 36.05
+- **Estimated Remediation Effort**: 63.31h
 
 | Dimension | Grade | Score | Weight | Details |
 | :--- | :---: | :---: | :---: | :--- |
-| Code Quality | `A` | 97.73 | 0.20 | avg_cc=1.77, max_cc=9, duplication=1.51%, dead_code=0 |
-| Dependency Health | `A` | 99.17 | 0.15 | dependencies=1510, outdated=0, vulnerable=25, has_lockfile=True |
+| Code Quality | `A` | 97.77 | 0.20 | avg_cc=1.77, max_cc=9, duplication=1.49%, dead_code=0 |
+| Dependency Health | `A` | 98.97 | 0.15 | dependencies=1510, outdated=0, vulnerable=31, has_lockfile=True |
 | Maintainability | `A` | 100.00 | 0.15 | avg_cognitive=1.09, max_cognitive=8, fitness_violations=0, oversized_files=0 |
 | Pipeline Health | `F` | 27.00 | 0.15 | workflows=9, operational_antipatterns=8, parallel_branches=True |
-| Security | `F` | 0.00 | 0.20 | vulnerabilities=39, secrets=0, pipeline_security_findings=0 |
+| Security | `F` | 0.00 | 0.20 | vulnerabilities=45, secrets=0, pipeline_security_findings=0 |
 | Test Coverage | `C` | 70.00 | 0.15 | coverage=unavailable, ci_test_job=True, test_files_detected=True |
 
 ## Supply Chain Dependencies, Vulnerabilities & Secrets
 
-- **Dependencies Parsed**: 1510 | **Vulnerabilities**: 39 | **Secrets**: 0
+- **Dependencies Parsed**: 1510 | **Vulnerabilities**: 45 | **Secrets**: 0
 
 ### Known Vulnerabilities (OSV)
 - **[MEDIUM] `GHSA-337j-9hxr-rhxg`** `react-router` `6.30.6` (fixed: `none`, UNREACHABLE_DORMANT)
@@ -191,12 +191,13 @@ Showing top 60 representative components out of 78 across 3 module group(s):
 - **[MEDIUM] `GHSA-qxr8-q827-836c`** `glob` `14.0.4` (fixed: `none`, REACHABLE_FROM_RUNTIME)
 - **[MEDIUM] `GHSA-qxr8-q827-836c`** `glob` `14.0.2` (fixed: `none`, REACHABLE_FROM_RUNTIME)
 - **[MEDIUM] `GHSA-r4jh-29pc-gfqr`** `basic-ftp` `6.2.1` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-rfgr-cjwv-66j6`** `semver` `6.3.1` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-rfgr-cjwv-66j6`** `semver` `6.3.1` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-rfgr-cjwv-66j6`** `semver` `6.3.1` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-rfgr-cjwv-66j6`** `semver` `6.3.1` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-rfgr-cjwv-66j6`** `semver` `7.8.5` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-rfgr-cjwv-66j6`** `semver` `7.8.5` (fixed: `none`, REACHABLE_FROM_RUNTIME)
 - **[MEDIUM] `GHSA-v36f-rjg3-3v46`** `websocket-driver` `0.7.5` (fixed: `none`, UNREACHABLE_DORMANT)
-- **[MEDIUM] `GHSA-v674-7268-hvqh`** `websocket-driver` `0.7.5` (fixed: `none`, UNREACHABLE_DORMANT)
-- **[MEDIUM] `GHSA-wrjc-x8rr-h8h6`** `react-router` `6.30.6` (fixed: `none`, UNREACHABLE_DORMANT)
-- **[MEDIUM] `GHSA-x8j4-g9rr-8j87`** `react-router` `6.30.6` (fixed: `none`, UNREACHABLE_DORMANT)
-- **[MEDIUM] `GO-2026-7051`** `golang.org/x/net` `0.62.0` (fixed: `none`, UNREACHABLE_DORMANT)
-- **[MEDIUM] `GO-2026-7052`** `golang.org/x/net` `0.62.0` (fixed: `none`, UNREACHABLE_DORMANT)
 
 ### Inventory Sample
 - `github.com/bitly/go-simplejson` `0.5.1` (golang, `go.mod`)
@@ -242,6 +243,7 @@ flowchart LR
     classDef atlasTarget fill:#005227,stroke:#8bd99b,stroke-width:1.5px,color:#a7f6b6
     subgraph code_modules["Code Modules"]
         mod__config[".config"]:::atlasCategory
+        mod_4d176045_20ba_42bf_9331_575599238b9f["4d176045-20ba-42bf-9331-575599238b9f"]:::atlasCategory
         mod_devenv_zabbix50["devenv/zabbix50"]:::atlasCategory
         mod_devenv_zabbix50_bootstrap["devenv/zabbix50/bootstrap"]:::atlasCategory
         mod_devenv_zabbix60["devenv/zabbix60"]:::atlasCategory
@@ -255,7 +257,6 @@ flowchart LR
         mod_devenv_zabbix80["devenv/zabbix80"]:::atlasCategory
         mod_devenv_zabbix80_bootstrap["devenv/zabbix80/bootstrap"]:::atlasCategory
         mod_devenv_zas_agent["devenv/zas-agent"]:::atlasCategory
-        mod_fd43196b_4db6_45ce_aa77_1494659a66ab["fd43196b-4db6-45ce-aa77-1494659a66ab"]:::atlasCategory
     end
     subgraph build_artifacts["Build Artifacts / Containers"]
         art__config_Dockerfile[".config/Dockerfile"]:::atlasWorkflow
@@ -287,6 +288,8 @@ flowchart LR
     mod__config -->|PACKAGED_BY| art_devenv_zabbix74_docker_compose_yml
     mod__config -->|PACKAGED_BY| art_devenv_zabbix80_docker_compose_yml
     mod__config -->|PACKAGED_BY| art_docker_compose_yml
+    mod_4d176045_20ba_42bf_9331_575599238b9f -->|PACKAGED_BY| art__config_docker_compose_base_yaml
+    mod_4d176045_20ba_42bf_9331_575599238b9f -->|PACKAGED_BY| art_docker_compose_yml
     mod_devenv_zabbix50 -->|PACKAGED_BY| art_devenv_zabbix50_docker_compose_yml
     mod_devenv_zabbix50_bootstrap -->|PACKAGED_BY| art__config_Dockerfile
     mod_devenv_zabbix50_bootstrap -->|PACKAGED_BY| art_devenv_zabbix50_bootstrap_Dockerfile
@@ -378,8 +381,6 @@ flowchart LR
     mod_devenv_zas_agent -->|PACKAGED_BY| art_devenv_zabbix74_docker_compose_yml
     mod_devenv_zas_agent -->|PACKAGED_BY| art_devenv_zabbix80_docker_compose_yml
     mod_devenv_zas_agent -->|PACKAGED_BY| art_devenv_zas_agent_Dockerfile
-    mod_fd43196b_4db6_45ce_aa77_1494659a66ab -->|PACKAGED_BY| art__config_docker_compose_base_yaml
-    mod_fd43196b_4db6_45ce_aa77_1494659a66ab -->|PACKAGED_BY| art_docker_compose_yml
     art_docker_compose_yml -->|BUILT_BY| job_integration_yml_integration
 ```
 
@@ -392,6 +393,8 @@ flowchart LR
 - `.config` (code_module) --[PACKAGED_BY]--> `devenv/zabbix74/docker-compose.yml` (container)
 - `.config` (code_module) --[PACKAGED_BY]--> `devenv/zabbix80/docker-compose.yml` (container)
 - `.config` (code_module) --[PACKAGED_BY]--> `docker-compose.yml` (container)
+- `4d176045-20ba-42bf-9331-575599238b9f` (code_module) --[PACKAGED_BY]--> `.config/docker-compose-base.yaml` (container)
+- `4d176045-20ba-42bf-9331-575599238b9f` (code_module) --[PACKAGED_BY]--> `docker-compose.yml` (container)
 - `devenv/zabbix50` (code_module) --[PACKAGED_BY]--> `devenv/zabbix50/docker-compose.yml` (container)
 - `devenv/zabbix50/bootstrap` (code_module) --[PACKAGED_BY]--> `.config/Dockerfile` (container)
 - `devenv/zabbix50/bootstrap` (code_module) --[PACKAGED_BY]--> `devenv/zabbix50/bootstrap/Dockerfile` (container)
@@ -421,8 +424,6 @@ flowchart LR
 - `devenv/zabbix60/bootstrap` (code_module) --[PACKAGED_BY]--> `devenv/zabbix80/bootstrap/Dockerfile` (container)
 - `devenv/zabbix60/bootstrap` (code_module) --[PACKAGED_BY]--> `devenv/zabbix80/docker-compose.yml` (container)
 - `devenv/zabbix70` (code_module) --[PACKAGED_BY]--> `devenv/zabbix70/docker-compose.yml` (container)
-- `devenv/zabbix70/bootstrap` (code_module) --[PACKAGED_BY]--> `.config/Dockerfile` (container)
-- `devenv/zabbix70/bootstrap` (code_module) --[PACKAGED_BY]--> `devenv/zabbix50/bootstrap/Dockerfile` (container)
 
 
 ## CI/CD Pipeline Topology

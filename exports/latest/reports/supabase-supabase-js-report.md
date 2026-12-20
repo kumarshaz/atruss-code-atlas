@@ -6,34 +6,34 @@ description: Arc42 and Pipeline report for supabase/supabase-js
 # Repository Architecture Analysis: supabase/supabase-js
 
 ## Metadata
-- **SHA**: `55f0ccbcc6053ef2f53b129ff11d5a50e810ea26`
+- **SHA**: `f8c16e3f1596f55ae26f922122b83b307f1ff775`
 - **Primary Ecosystem**: JavaScript/TypeScript
 
 ## Quality Metrics
 - **ast_engine**: tree-sitter
-- **avg_cognitive_complexity**: 2.9
-- **avg_cyclomatic_complexity**: 3.17
+- **avg_cognitive_complexity**: 2.87
+- **avg_cyclomatic_complexity**: 3.16
 - **component_count**: 45
 - **dead_code_count**: 16
 - **dead_code_symbols**: 16 entry(ies)
-- **duplication_pct**: 84.44
+- **duplication_pct**: 84.41
 - **file_complexities**: 25 entry(ies)
-- **files_analyzed**: 367
+- **files_analyzed**: 370
 - **fitness_passed**: False
 - **fitness_violation_count**: 13
 - **framework**: Next.js
 - **import_edges**: 100 entry(ies)
-- **loc**: 102599
+- **loc**: 103069
 - **max_cognitive_complexity**: 79
 - **max_cyclomatic_complexity**: 54
-- **sloc**: 71478
-- **test_file_count**: 268
+- **sloc**: 71845
+- **test_file_count**: 270
 
 # Architecture: supabase/supabase-js
 
 ## Context
 - **Repository**: `supabase/supabase-js`
-- **SHA**: `55f0ccbcc6053ef2f53b129ff11d5a50e810ea26`
+- **SHA**: `f8c16e3f1596f55ae26f922122b83b307f1ff775`
 - **Ecosystem**: JavaScript/TypeScript
 - **Framework**: Next.js
 
@@ -112,17 +112,17 @@ graph TD;
 
 ## 6-Dimension Repository Scorecard
 
-- **Overall Grade**: `F` (31.12/100)
-- **Technical Debt Score**: 68.88
-- **Estimated Remediation Effort**: 427.11h
+- **Overall Grade**: `F` (31.24/100)
+- **Technical Debt Score**: 68.76
+- **Estimated Remediation Effort**: 283.07h
 
 | Dimension | Grade | Score | Weight | Details |
 | :--- | :---: | :---: | :---: | :--- |
-| Code Quality | `F` | 29.32 | 0.20 | avg_cc=3.17, max_cc=54, duplication=84.44%, dead_code=16 |
-| Dependency Health | `A` | 98.39 | 0.15 | dependencies=1893, outdated=0, vulnerable=61, has_lockfile=True |
-| Maintainability | `F` | 0.00 | 0.15 | avg_cognitive=2.90, max_cognitive=79, fitness_violations=13, oversized_files=13 |
+| Code Quality | `F` | 29.36 | 0.20 | avg_cc=3.16, max_cc=54, duplication=84.41%, dead_code=16 |
+| Dependency Health | `A` | 99.15 | 0.15 | dependencies=1873, outdated=0, vulnerable=32, has_lockfile=True |
+| Maintainability | `F` | 0.00 | 0.15 | avg_cognitive=2.87, max_cognitive=79, fitness_violations=13, oversized_files=13 |
 | Pipeline Health | `F` | 0.00 | 0.15 | workflows=17, operational_antipatterns=41, parallel_branches=True |
-| Security | `F` | 0.00 | 0.20 | vulnerabilities=266, secrets=4, pipeline_security_findings=21 |
+| Security | `F` | 0.00 | 0.20 | vulnerabilities=120, secrets=5, pipeline_security_findings=21 |
 | Test Coverage | `C` | 70.00 | 0.15 | coverage=unavailable, ci_test_job=True, test_files_detected=True |
 
 ## Architecture Fitness & Workspace Boundaries
@@ -137,7 +137,7 @@ graph TD;
 - **[HIGH] `ATRUSS-ARCH-004` (CIRCULAR_DEPENDENCY)**: Circular dependency detected between architectural components. (GoTrueClient -> SIGN_OUT_SCOPES -> WebAuthnAbortService -> GoTrueClient)
 - **[HIGH] `ATRUSS-ARCH-004` (CIRCULAR_DEPENDENCY)**: Circular dependency detected between architectural components. (GoTrueClient -> WebAuthnAbortService -> GoTrueClient)
 - **[HIGH] `ATRUSS-ARCH-004` (CIRCULAR_DEPENDENCY)**: Circular dependency detected between architectural components. (SIGN_OUT_SCOPES -> WebAuthnAbortService -> SIGN_OUT_SCOPES)
-- **[MEDIUM] `ATRUSS-ARCH-005` (COMPLEXITY_THRESHOLD)**: Repository duplication_pct (84.44) exceeds policy threshold (15.0).
+- **[MEDIUM] `ATRUSS-ARCH-005` (COMPLEXITY_THRESHOLD)**: Repository duplication_pct (84.41) exceeds policy threshold (15.0).
 - **[MEDIUM] `ATRUSS-ARCH-005` (COMPLEXITY_THRESHOLD)**: Repository max_cognitive_complexity (79.0) exceeds policy threshold (25.0).
 - **[MEDIUM] `ATRUSS-ARCH-005` (COMPLEXITY_THRESHOLD)**: Repository max_cyclomatic_complexity (54.0) exceeds policy threshold (20.0).
 
@@ -155,60 +155,61 @@ graph TD;
 
 ## Supply Chain Dependencies, Vulnerabilities & Secrets
 
-- **Dependencies Parsed**: 1893 | **Vulnerabilities**: 266 | **Secrets**: 4
+- **Dependencies Parsed**: 1873 | **Vulnerabilities**: 120 | **Secrets**: 5
 
 ### Known Vulnerabilities (OSV)
 - **[MEDIUM] `GHSA-223j-4rm8-mrmf`** `next` `` (fixed: `none`, REACHABLE_FROM_RUNTIME)
-- **[MEDIUM] `GHSA-22jq-vg5j-6vgg`** `ip-address` `10.2.0` (fixed: `none`, UNREACHABLE_DORMANT)
-- **[MEDIUM] `GHSA-22p9-wv53-3rq4`** `linkify-it` `5.0.0` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-2464-fhr4-w9xw`** `next` `` (fixed: `none`, REACHABLE_FROM_RUNTIME)
-- **[MEDIUM] `GHSA-253c-mchw-3w2r`** `markdown-it` `14.1.1` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-25mp-g6fv-mqxx`** `next` `` (fixed: `none`, REACHABLE_FROM_RUNTIME)
 - **[MEDIUM] `GHSA-267c-6grr-h53f`** `next` `` (fixed: `none`, REACHABLE_FROM_RUNTIME)
 - **[MEDIUM] `GHSA-26hh-7cqf-hhc6`** `next` `` (fixed: `none`, REACHABLE_FROM_RUNTIME)
-- **[MEDIUM] `GHSA-2883-xcg3-v3hh`** `js-yaml` `3.14.2` (fixed: `none`, UNREACHABLE_DORMANT)
-- **[MEDIUM] `GHSA-2883-xcg3-v3hh`** `js-yaml` `4.1.1` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-2v37-7h3g-55p8`** `nanoid` `3.3.17` (fixed: `none`, REACHABLE_FROM_RUNTIME)
-- **[MEDIUM] `GHSA-2vr4-cq9g-pvrc`** `ip-address` `10.2.0` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-2xp9-vwfh-vxw4`** `next` `` (fixed: `none`, REACHABLE_FROM_RUNTIME)
-- **[MEDIUM] `GHSA-333x-w4r6-6crp`** `fast-uri` `3.1.2` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-36qx-fr4f-26g5`** `next` `` (fixed: `none`, REACHABLE_FROM_RUNTIME)
 - **[MEDIUM] `GHSA-37g9-w4hg-h9qr`** `ws` `8.18.0` (fixed: `none`, REACHABLE_FROM_RUNTIME)
-- **[MEDIUM] `GHSA-37g9-w4hg-h9qr`** `ws` `8.20.0` (fixed: `none`, REACHABLE_FROM_RUNTIME)
 - **[MEDIUM] `GHSA-39w2-rjm5-chcv`** `next` `` (fixed: `none`, REACHABLE_FROM_RUNTIME)
 - **[MEDIUM] `GHSA-3f5c-4qxj-vmpf`** `next` `` (fixed: `none`, REACHABLE_FROM_RUNTIME)
 - **[MEDIUM] `GHSA-3g3m-2fjr-6pw4`** `glob` `10.5.0` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-3g8h-86w9-wvmq`** `next` `` (fixed: `none`, REACHABLE_FROM_RUNTIME)
 - **[MEDIUM] `GHSA-3h52-269p-cp9r`** `next` `` (fixed: `none`, REACHABLE_FROM_RUNTIME)
-- **[MEDIUM] `GHSA-3jxr-9vmj-r5cp`** `brace-expansion` `1.1.14` (fixed: `none`, UNREACHABLE_DORMANT)
-- **[MEDIUM] `GHSA-3jxr-9vmj-r5cp`** `brace-expansion` `2.1.0` (fixed: `none`, UNREACHABLE_DORMANT)
-- **[MEDIUM] `GHSA-3jxr-9vmj-r5cp`** `brace-expansion` `5.0.6` (fixed: `none`, UNREACHABLE_DORMANT)
-- **[MEDIUM] `GHSA-3pq3-5fj3-cg6v`** `axios` `1.16.1` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-3w37-wq28-93x7`** `next` `` (fixed: `none`, REACHABLE_FROM_RUNTIME)
 - **[MEDIUM] `GHSA-3x4c-7xq6-9pq8`** `next` `` (fixed: `none`, REACHABLE_FROM_RUNTIME)
-- **[MEDIUM] `GHSA-42h9-826w-cgv3`** `axios` `1.16.1` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-4342-x723-ch2f`** `next` `` (fixed: `none`, REACHABLE_FROM_RUNTIME)
-- **[MEDIUM] `GHSA-44g4-m2mj-wpvx`** `axios` `1.16.1` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-4633-3j49-mh5q`** `next` `` (fixed: `none`, REACHABLE_FROM_RUNTIME)
 - **[MEDIUM] `GHSA-492v-c6pp-mqqv`** `next` `` (fixed: `none`, REACHABLE_FROM_RUNTIME)
 - **[MEDIUM] `GHSA-4c39-4ccg-62r3`** `next` `` (fixed: `none`, REACHABLE_FROM_RUNTIME)
-- **[MEDIUM] `GHSA-4c8g-83qw-93j6`** `fast-uri` `3.1.2` (fixed: `none`, UNREACHABLE_DORMANT)
-- **[MEDIUM] `GHSA-4hqw-qxg8-jxx2`** `axios` `1.16.1` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-4jqv-mc3x-m676`** `next` `` (fixed: `none`, REACHABLE_FROM_RUNTIME)
-- **[MEDIUM] `GHSA-4mjr-xmp4-gh2g`** `qs` `6.15.1` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-4x5r-pxfx-6jf8`** `@babel/core` `7.25.2` (fixed: `none`, UNREACHABLE_DORMANT)
-- **[MEDIUM] `GHSA-4xrf-jv44-h6hh`** `ip-address` `10.2.0` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-566m-qj78-rww5`** `postcss` `8` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-566m-qj78-rww5`** `postcss` `8` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-58qx-3vcg-4xpx`** `ws` `8.18.0` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-5f7q-jpqc-wp7h`** `next` `` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-5j59-xgg2-r9c4`** `next` `` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-5vj8-3v2h-h38v`** `next` `` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-5xrq-8626-4rwp`** `vitest` `` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-673q-mjm6-r5xr`** `next` `` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-67rr-84xm-4c7r`** `next` `` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-68g3-v927-f742`** `next` `` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-6g55-p6wh-862q`** `postcss` `8` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-6g55-p6wh-862q`** `postcss` `8` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-6gpp-xcg3-4w24`** `next` `` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-77r5-gw3j-2mpf`** `next` `` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-7fh5-64p2-3v2j`** `postcss` `8` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-7fh5-64p2-3v2j`** `postcss` `8` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-7gfc-8cq8-jh5f`** `next` `` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-7m27-7ghc-44w9`** `next` `` (fixed: `none`, REACHABLE_FROM_RUNTIME)
 
 ### Secret Findings (Redacted)
 - **[HIGH] `ATRUSS-SEC-005`** at `packages/core/auth-js/example/react/.env.local.ci:2` (`VITE_SUPABASE_PUBLISHABLE_DEFAULT_KEY=eyJh***REDACTED***`)
 - **[HIGH] `ATRUSS-SEC-005`** at `packages/core/auth-js/infra/docker-compose.yml:96` (`GOTRUE_JWT_SECRET: 'Z7-A***REDACTED***'`)
+- **[HIGH] `ATRUSS-SEC-005`** at `packages/core/auth-js/infra/docker-compose.yml:171` (`GOTRUE_JWT_SECRET: 'Z7-A***REDACTED***'`)
 - **[HIGH] `ATRUSS-SEC-005`** at `packages/core/realtime-js/example/.env.local.ci:2` (`NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY=eyJh***REDACTED***`)
 - **[HIGH] `ATRUSS-SEC-005`** at `packages/core/supabase-js/test/integration.browser.test.ts:23` (`const PUBLISHABLE_KEY = 'eyJh***REDACTED***'`)
 
 ### Inventory Sample
 - `@arethetypeswrong/cli` `*` (npm, `packages/core/realtime-js/package.json`)
 - `@arethetypeswrong/cli` `*` (npm, `packages/core/supabase-js/package.json`)
-- `@arethetypeswrong/cli` `0.18.2` (npm, `pnpm-lock.yaml`)
+- `@arethetypeswrong/cli` `0.18.5` (npm, `pnpm-lock.yaml`)
 - `@babel/core` `7.25.2` (npm, `packages/core/supabase-js/test/integration/expo/package.json`)
 - `@commitlint/cli` `19.8.1` (npm, `package.json`)
 - `@commitlint/cli` `19.8.1` (npm, `pnpm-lock.yaml`)
@@ -224,19 +225,19 @@ graph TD;
 - `@eslint/js` `9.39.1` (npm, `packages/core/auth-js/example/react/package.json`)
 - `@eslint/js` `9.39.4` (npm, `pnpm-lock.yaml`)
 - `@expo/vector-icons` `15.0.0` (npm, `packages/core/supabase-js/test/integration/expo/package.json`)
-- `@faker-js/faker` `9.9.0` (npm, `packages/core/auth-js/package.json`)
-- `@faker-js/faker` `9.9.0` (npm, `pnpm-lock.yaml`)
 - `@jest/globals` `*` (npm, `packages/core/supabase-js/package.json`)
 - `@jest/globals` `30.4.1` (npm, `pnpm-lock.yaml`)
 - `@jest/types` `*` (npm, `packages/core/functions-js/package.json`)
 - `@jest/types` `*` (npm, `packages/core/postgrest-js/package.json`)
 - `@jest/types` `*` (npm, `packages/core/supabase-js/package.json`)
 - `@jest/types` `30.4.1` (npm, `pnpm-lock.yaml`)
-- `@nx/eslint` `23.1.0` (npm, `package.json`)
-- `@nx/eslint` `23.1.0` (npm, `pnpm-lock.yaml`)
-- `@nx/eslint-plugin` `23.1.0` (npm, `package.json`)
-- `@nx/eslint-plugin` `23.1.0` (npm, `pnpm-lock.yaml`)
-- ... (+1863 more dependencies)
+- `@nx/eslint` `23.3.3` (npm, `package.json`)
+- `@nx/eslint` `23.3.3` (npm, `pnpm-lock.yaml`)
+- `@nx/eslint-plugin` `23.3.3` (npm, `package.json`)
+- `@nx/eslint-plugin` `23.3.3` (npm, `pnpm-lock.yaml`)
+- `@nx/jest` `23.3.3` (npm, `package.json`)
+- `@nx/jest` `23.3.3` (npm, `pnpm-lock.yaml`)
+- ... (+1843 more dependencies)
 
 ## Section 7: Code-to-Cloud Deployment Traceability
 

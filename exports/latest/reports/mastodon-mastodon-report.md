@@ -6,7 +6,7 @@ description: Arc42 and Pipeline report for mastodon/mastodon
 # Repository Architecture Analysis: mastodon/mastodon
 
 ## Metadata
-- **SHA**: `a86e3ea2f8f4cdaf5c6bb648703fb8b4c7fc8c9d`
+- **SHA**: `404178eb7d9a31ea55464c1811dff2eb26fcafe5`
 - **Primary Ecosystem**: Ruby
 
 ## Quality Metrics
@@ -18,22 +18,22 @@ description: Arc42 and Pipeline report for mastodon/mastodon
 - **dead_code_symbols**: 0 entry(ies)
 - **duplication_pct**: 0.43
 - **file_complexities**: 9 entry(ies)
-- **files_analyzed**: 3380
+- **files_analyzed**: 3394
 - **fitness_passed**: False
 - **fitness_violation_count**: 2
 - **framework**: Ruby on Rails
 - **import_edges**: 40 entry(ies)
-- **loc**: 198611
+- **loc**: 199260
 - **max_cognitive_complexity**: 287
 - **max_cyclomatic_complexity**: 110
-- **sloc**: 148707
+- **sloc**: 149187
 - **test_file_count**: 34
 
 # Architecture: mastodon/mastodon
 
 ## Context
 - **Repository**: `mastodon/mastodon`
-- **SHA**: `a86e3ea2f8f4cdaf5c6bb648703fb8b4c7fc8c9d`
+- **SHA**: `404178eb7d9a31ea55464c1811dff2eb26fcafe5`
 - **Ecosystem**: Ruby
 - **Framework**: Ruby on Rails
 
@@ -101,6 +101,7 @@ Showing top 60 representative components out of 255 across 3 module group(s):
 - **approvals_controller** (`app/controllers/admin/trends/approvals_controller.rb`): module
 - **apps_controller** (`app/controllers/api/v1/apps_controller.rb`): module
 - **authorize_interactions_controller** (`app/controllers/authorize_interactions_controller.rb`): module
+- **avatars_controller** (`app/controllers/admin/accounts/avatars_controller.rb`): module
 - **avatars_controller** (`app/controllers/api/v1/profile/avatars_controller.rb`): module
 - **backfill_requests_controller** (`app/controllers/api/fasp/data_sharing/v0/backfill_requests_controller.rb`): module
 - **backups_controller** (`app/controllers/backups_controller.rb`): module
@@ -126,13 +127,12 @@ Showing top 60 representative components out of 255 across 3 module group(s):
 - **collections_controller** (`app/controllers/admin/collections_controller.rb`): module
 - **collections_controller** (`app/controllers/api/v1/collections_controller.rb`): module
 - **collections_controller** (`app/controllers/collections_controller.rb`): module
+- **completions_controller** (`app/controllers/api/fasp/registration/completions_controller.rb`): module
 - **compose** (`.devcontainer/compose.yaml`): module
 - **confirmations_controller** (`app/controllers/admin/confirmations_controller.rb`): module
 - **confirmations_controller** (`app/controllers/api/v1/emails/confirmations_controller.rb`): module
 - **content_retention_controller** (`app/controllers/admin/settings/content_retention_controller.rb`): module
 - **contexts_controller** (`app/controllers/activitypub/contexts_controller.rb`): module
-- **contexts_controller** (`app/controllers/api/v1/statuses/contexts_controller.rb`): module
-- **continuations_controller** (`app/controllers/api/fasp/data_sharing/v0/continuations_controller.rb`): module
 
 ## 6-Dimension Repository Scorecard
 
@@ -253,7 +253,7 @@ flowchart LR
     classDef atlasTarget fill:#005227,stroke:#8bd99b,stroke-width:1.5px,color:#a7f6b6
     subgraph code_modules["Code Modules"]
         mod__devcontainer[".devcontainer"]:::atlasCategory
-        mod_bd72564c_d463_4428_9faa_9b52e76740ec["bd72564c-d463-4428-9faa-9b52e76740ec"]:::atlasCategory
+        mod_df3e1009_7298_4fcd_9dcf_dc85ef2d9907["df3e1009-7298-4fcd-9dcf-dc85ef2d9907"]:::atlasCategory
         mod_streaming["streaming"]:::atlasCategory
     end
     subgraph build_artifacts["Build Artifacts / Containers"]
@@ -268,10 +268,10 @@ flowchart LR
         job_test_ruby_yml_test_e2e["test-ruby.yml#test-e2e"]:::atlasJob
     end
     mod__devcontainer -->|PACKAGED_BY| art__devcontainer_Dockerfile
-    mod_bd72564c_d463_4428_9faa_9b52e76740ec -->|BUILT_BY| job_build_container_image_yml_build_image
-    mod_bd72564c_d463_4428_9faa_9b52e76740ec -->|PACKAGED_BY| art_____inputs_file_to_build___
-    mod_bd72564c_d463_4428_9faa_9b52e76740ec -->|PACKAGED_BY| art_Dockerfile
-    mod_bd72564c_d463_4428_9faa_9b52e76740ec -->|PACKAGED_BY| art_docker_compose_yml
+    mod_df3e1009_7298_4fcd_9dcf_dc85ef2d9907 -->|BUILT_BY| job_build_container_image_yml_build_image
+    mod_df3e1009_7298_4fcd_9dcf_dc85ef2d9907 -->|PACKAGED_BY| art_____inputs_file_to_build___
+    mod_df3e1009_7298_4fcd_9dcf_dc85ef2d9907 -->|PACKAGED_BY| art_Dockerfile
+    mod_df3e1009_7298_4fcd_9dcf_dc85ef2d9907 -->|PACKAGED_BY| art_docker_compose_yml
     mod_streaming -->|BUILT_BY| job_test_ruby_yml_test_e2e
     mod_streaming -->|PACKAGED_BY| art_docker_compose_yml
     mod_streaming -->|PACKAGED_BY| art_streaming_Dockerfile
@@ -279,10 +279,10 @@ flowchart LR
 ```
 
 - `.devcontainer` (code_module) --[PACKAGED_BY]--> `.devcontainer/Dockerfile` (container)
-- `bd72564c-d463-4428-9faa-9b52e76740ec` (code_module) --[BUILT_BY]--> `build-container-image.yml#build-image` (ci_job)
-- `bd72564c-d463-4428-9faa-9b52e76740ec` (code_module) --[PACKAGED_BY]--> `${{ inputs.file_to_build }}` (container)
-- `bd72564c-d463-4428-9faa-9b52e76740ec` (code_module) --[PACKAGED_BY]--> `Dockerfile` (container)
-- `bd72564c-d463-4428-9faa-9b52e76740ec` (code_module) --[PACKAGED_BY]--> `docker-compose.yml` (container)
+- `df3e1009-7298-4fcd-9dcf-dc85ef2d9907` (code_module) --[BUILT_BY]--> `build-container-image.yml#build-image` (ci_job)
+- `df3e1009-7298-4fcd-9dcf-dc85ef2d9907` (code_module) --[PACKAGED_BY]--> `${{ inputs.file_to_build }}` (container)
+- `df3e1009-7298-4fcd-9dcf-dc85ef2d9907` (code_module) --[PACKAGED_BY]--> `Dockerfile` (container)
+- `df3e1009-7298-4fcd-9dcf-dc85ef2d9907` (code_module) --[PACKAGED_BY]--> `docker-compose.yml` (container)
 - `streaming` (code_module) --[BUILT_BY]--> `test-ruby.yml#test-e2e` (ci_job)
 - `streaming` (code_module) --[PACKAGED_BY]--> `docker-compose.yml` (container)
 - `streaming` (code_module) --[PACKAGED_BY]--> `streaming/Dockerfile` (container)

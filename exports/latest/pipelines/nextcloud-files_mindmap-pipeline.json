@@ -1,8 +1,8 @@
 {
   "org": "nextcloud",
   "repository": "files_mindmap",
-  "sha": "f6f96d846b1d288a5b89ae867a2123bb85407e25",
-  "analyzed_at": "2026-12-13T22:37:44Z",
+  "sha": "016c0f54496928da72321119e9c2377eabc274de",
+  "analyzed_at": "2026-12-20T13:14:05Z",
   "workflows": [
     {
       "id": "ai-policy.yml",
@@ -476,16 +476,16 @@
     {
       "id": "pr-feedback.yml",
       "path": ".github/workflows/pr-feedback.yml",
-      "name": "Ask for feedback on PRs",
+      "name": "No-op please remove this workflow",
       "triggers": [
-        "schedule"
+        "pull_request"
       ],
       "jobs": [
         {
           "id": "pr-feedback",
           "name": "pr-feedback",
-          "runner": "${{ fromJSON(vars.RUNS_ON_UBUNTU_LATEST || '\"ubuntu-latest\"') }}",
-          "steps_count": 3,
+          "runner": "${{ fromJSON(vars.RUNS_ON_UBUNTU_LATEST_LOW || '\"ubuntu-latest-low\"') }}",
+          "steps_count": 1,
           "needs": []
         }
       ],
@@ -519,8 +519,8 @@
           "message": "Job 'pr-feedback' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/pr-feedback.yml",
-          "start_line": 23,
-          "end_line": 55,
+          "start_line": 27,
+          "end_line": 32,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         }
       ]

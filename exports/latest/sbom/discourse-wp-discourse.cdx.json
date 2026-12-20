@@ -2,7 +2,7 @@
   "$schema": "http://cyclonedx.org/schema/bom-1.6.schema.json",
   "bomFormat": "CycloneDX",
   "specVersion": "1.6",
-  "serialNumber": "urn:uuid:5ad147b0-d85e-4937-bad1-600b1a5cd361",
+  "serialNumber": "urn:uuid:b8c3b68e-2d29-44e4-9505-65bfafc08849",
   "version": 1,
   "metadata": {
     "tools": {
@@ -16,9 +16,9 @@
     },
     "component": {
       "type": "application",
-      "bom-ref": "pkg:github/discourse/wp-discourse@d42ef4f216fbee05a49eea2a218393ad4e87c63f",
+      "bom-ref": "pkg:github/discourse/wp-discourse@c69a8bea73f6324b45fc5dd343fbc184bc52d188",
       "name": "discourse/wp-discourse",
-      "version": "d42ef4f216fbee05a49eea2a218393ad4e87c63f"
+      "version": "c69a8bea73f6324b45fc5dd343fbc184bc52d188"
     }
   },
   "components": [
@@ -46,10 +46,10 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:composer/composer/installers@1.0",
+      "bom-ref": "pkg:composer/composer/installers@2.4",
       "name": "composer/installers",
-      "version": "1.0",
-      "purl": "pkg:composer/composer/installers@1.0",
+      "version": "2.4",
+      "purl": "pkg:composer/composer/installers@2.4",
       "scope": "required",
       "properties": [
         {
@@ -36392,9 +36392,9 @@
   ],
   "dependencies": [
     {
-      "ref": "pkg:github/discourse/wp-discourse@d42ef4f216fbee05a49eea2a218393ad4e87c63f",
+      "ref": "pkg:github/discourse/wp-discourse@c69a8bea73f6324b45fc5dd343fbc184bc52d188",
       "dependsOn": [
-        "pkg:composer/composer/installers@1.0",
+        "pkg:composer/composer/installers@2.4",
         "pkg:npm/%40wordpress/scripts@37.1.0",
         "pkg:npm/date-fns@4.1.0",
         "pkg:npm/date-fns@4.2.1",
@@ -36412,7 +36412,7 @@
       "dependsOn": []
     },
     {
-      "ref": "pkg:composer/composer/installers@1.0",
+      "ref": "pkg:composer/composer/installers@2.4",
       "dependsOn": []
     },
     {
@@ -42010,6 +42010,39 @@
         {
           "name": "atruss:manifest_file",
           "value": "admin/discourse-sidebar/package-lock.json"
+        }
+      ]
+    },
+    {
+      "id": "GHSA-rfgr-cjwv-66j6",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/GHSA-rfgr-cjwv-66j6"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:npm/semver@7.5.2",
+          "versions": [
+            {
+              "version": "7.5.2",
+              "status": "affected"
+            }
+          ]
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "REACHABLE_FROM_CI"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "package.json"
         }
       ]
     },

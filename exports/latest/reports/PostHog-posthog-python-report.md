@@ -6,34 +6,34 @@ description: Arc42 and Pipeline report for PostHog/posthog-python
 # Repository Architecture Analysis: PostHog/posthog-python
 
 ## Metadata
-- **SHA**: `30cc055e00ca06e9c942cfd3d75da174c760cf44`
+- **SHA**: `7e9009942691e233c381c35992b2de3d56d9ea3c`
 - **Primary Ecosystem**: Python
 
 ## Quality Metrics
 - **ast_engine**: tree-sitter
-- **avg_cognitive_complexity**: 1.54
-- **avg_cyclomatic_complexity**: 2.1
-- **component_count**: 48
+- **avg_cognitive_complexity**: 1.52
+- **avg_cyclomatic_complexity**: 2.09
+- **component_count**: 50
 - **dead_code_count**: 33
 - **dead_code_symbols**: 33 entry(ies)
-- **duplication_pct**: 82.97
+- **duplication_pct**: 83.17
 - **file_complexities**: 25 entry(ies)
-- **files_analyzed**: 435
+- **files_analyzed**: 443
 - **fitness_passed**: False
 - **fitness_violation_count**: 3
 - **framework**: FastAPI
 - **import_edges**: 100 entry(ies)
-- **loc**: 196060
-- **max_cognitive_complexity**: 69
+- **loc**: 200759
+- **max_cognitive_complexity**: 89
 - **max_cyclomatic_complexity**: 44
-- **sloc**: 161120
-- **test_file_count**: 284
+- **sloc**: 164875
+- **test_file_count**: 288
 
 # Architecture: PostHog/posthog-python
 
 ## Context
 - **Repository**: `PostHog/posthog-python`
-- **SHA**: `30cc055e00ca06e9c942cfd3d75da174c760cf44`
+- **SHA**: `7e9009942691e233c381c35992b2de3d56d9ea3c`
 - **Ecosystem**: Python
 - **Framework**: FastAPI
 
@@ -49,16 +49,16 @@ graph TD;
   classDef atlasTarget fill:#005227,stroke:#8bd99b,stroke-width:1.5px,color:#a7f6b6
   classDef atlasAlert fill:#93000a,stroke:#ffb4ab,stroke-width:1.5px,color:#ffdad6
   classDef atlasMore fill:#252a31,stroke:#8d9199,stroke-dasharray:4 4,color:#c3c6cf
-    repo_root(["PostHog/posthog-python (48 components)"]):::atlasRoot
-    subgraph sg_dir_0_posthog["posthog (24)"]
+    repo_root(["PostHog/posthog-python (50 components)"]):::atlasRoot
+    subgraph sg_dir_0_posthog["posthog (26)"]
       direction TB
-      dir_0_posthog["posthog (24)"]:::atlasCategory
-      sub_0_0_test["test (20)"]:::atlasWorkflow
+      dir_0_posthog["posthog (26)"]:::atlasCategory
+      sub_0_0_test["test (21)"]:::atlasWorkflow
       dir_0_posthog --> sub_0_0_test
-      sub_0_1_tracing["tracing (2)"]:::atlasWorkflow
-      dir_0_posthog --> sub_0_1_tracing
-      sub_0_2__module_root_["(module root) (1)"]:::atlasWorkflow
-      dir_0_posthog --> sub_0_2__module_root_
+      sub_0_1_ai["ai (2)"]:::atlasWorkflow
+      dir_0_posthog --> sub_0_1_ai
+      sub_0_2_tracing["tracing (2)"]:::atlasWorkflow
+      dir_0_posthog --> sub_0_2_tracing
       sub_0_more["+1 more submodules (1)"]:::atlasMore
       dir_0_posthog --> sub_0_more
     end
@@ -76,9 +76,9 @@ graph TD;
     repo_root --> dir_2_sdk_compliance_adapter
     dir_3_examples["examples (1)"]:::atlasCategory
     repo_root --> dir_3_examples
-    sub_0_0_test -.->|"2 deps"| sub_0_1_tracing
-    sub_0_0_test -.->|"2 deps"| sub_0_more
-    sub_0_more -.->|"1 dep"| sub_0_1_tracing
+    sub_0_0_test -.->|"4 deps"| sub_0_1_ai
+    sub_0_0_test -.->|"3 deps"| sub_0_2_tracing
+    sub_0_1_ai -.->|"2 deps"| sub_0_2_tracing
 ```
 
 ## Component Details
@@ -96,12 +96,14 @@ graph TD;
 - **root** (`playgrounds/fastapi-exception-capture/app.py`): API_ROUTE
 - **test_exception** (`playgrounds/fastapi-exception-capture/app.py`): API_ROUTE
 - **_GatedExporter** (`posthog/_metrics_autocapture.py`): SERVICE
+- **_PackingExporter** (`posthog/ai/otel/_size.py`): SERVICE (deps: SpanExporter)
 - **PostHogTraceExporter** (`posthog/ai/otel/exporter.py`): SERVICE (deps: SpanExporter)
 - **ModelV2** (`posthog/test/test_utils.py`): DATA_ACCESS_LAYER
 - **NestedModel** (`posthog/test/test_utils.py`): DATA_ACCESS_LAYER
 - **_Parsed** (`posthog/test/ai/test_privacy_mode.py`): DATA_ACCESS_LAYER (deps: PostHogTraceExporter)
 - **TestPostHogTraceExporter** (`posthog/test/ai/otel/test_exporter.py`): SERVICE (deps: PostHogTraceExporter)
-- **RecordingExporter** (`posthog/test/ai/otel/test_processor.py`): SERVICE (deps: SpanExporter)
+- **RecordingExporter** (`posthog/test/ai/otel/test_processor.py`): SERVICE (deps: SpanExporter, _PackingExporter)
+- **SizeRecordingExporter** (`posthog/test/ai/otel/test_processor.py`): SERVICE (deps: SpanExporter, _PackingExporter)
 - **view** (`posthog/test/integrations/test_flask_integration.py`): API_ROUTE
 - **privacy_failure** (`posthog/test/integrations/test_flask_integration.py`): API_ROUTE
 - **failure** (`posthog/test/integrations/test_flask_integration.py`): API_ROUTE
@@ -133,23 +135,23 @@ graph TD;
 
 ## 6-Dimension Repository Scorecard
 
-- **Overall Grade**: `F` (37.46/100)
-- **Technical Debt Score**: 62.54
-- **Estimated Remediation Effort**: 818.48h
+- **Overall Grade**: `F` (37.91/100)
+- **Technical Debt Score**: 62.09
+- **Estimated Remediation Effort**: 797.91h
 
 | Dimension | Grade | Score | Weight | Details |
 | :--- | :---: | :---: | :---: | :--- |
-| Code Quality | `F` | 30.00 | 0.20 | avg_cc=2.10, max_cc=44, duplication=82.97%, dead_code=33 |
-| Dependency Health | `A` | 92.73 | 0.15 | dependencies=2427, outdated=0, vulnerable=353, has_lockfile=True |
-| Maintainability | `F` | 37.00 | 0.15 | avg_cognitive=1.54, max_cognitive=69, fitness_violations=3, oversized_files=24 |
-| Pipeline Health | `F` | 10.00 | 0.15 | workflows=12, operational_antipatterns=24, parallel_branches=True |
-| Security | `F` | 0.00 | 0.20 | vulnerabilities=698, secrets=10, pipeline_security_findings=3 |
+| Code Quality | `F` | 30.00 | 0.20 | avg_cc=2.09, max_cc=44, duplication=83.17%, dead_code=33 |
+| Dependency Health | `A` | 92.72 | 0.15 | dependencies=2426, outdated=0, vulnerable=353, has_lockfile=True |
+| Maintainability | `F` | 37.00 | 0.15 | avg_cognitive=1.52, max_cognitive=89, fitness_violations=3, oversized_files=24 |
+| Pipeline Health | `F` | 13.00 | 0.15 | workflows=12, operational_antipatterns=23, parallel_branches=True |
+| Security | `F` | 0.00 | 0.20 | vulnerabilities=678, secrets=10, pipeline_security_findings=3 |
 | Test Coverage | `C` | 70.00 | 0.15 | coverage=unavailable, ci_test_job=True, test_files_detected=True |
 
 ## Architecture Fitness & Workspace Boundaries
 
-- **[MEDIUM] `ATRUSS-ARCH-005` (COMPLEXITY_THRESHOLD)**: Repository duplication_pct (82.97) exceeds policy threshold (15.0).
-- **[MEDIUM] `ATRUSS-ARCH-005` (COMPLEXITY_THRESHOLD)**: Repository max_cognitive_complexity (69.0) exceeds policy threshold (25.0).
+- **[MEDIUM] `ATRUSS-ARCH-005` (COMPLEXITY_THRESHOLD)**: Repository duplication_pct (83.17) exceeds policy threshold (15.0).
+- **[MEDIUM] `ATRUSS-ARCH-005` (COMPLEXITY_THRESHOLD)**: Repository max_cognitive_complexity (89.0) exceeds policy threshold (25.0).
 - **[MEDIUM] `ATRUSS-ARCH-005` (COMPLEXITY_THRESHOLD)**: Repository max_cyclomatic_complexity (44.0) exceeds policy threshold (20.0).
 
 ### Workspace Packages
@@ -157,7 +159,7 @@ graph TD;
 
 ## Supply Chain Dependencies, Vulnerabilities & Secrets
 
-- **Dependencies Parsed**: 2427 | **Vulnerabilities**: 698 | **Secrets**: 10
+- **Dependencies Parsed**: 2426 | **Vulnerabilities**: 678 | **Secrets**: 10
 
 ### Known Vulnerabilities (OSV)
 - **[MEDIUM] `GHSA-22hg-r758-rrw9`** `pillow` `12.3.0` (fixed: `none`, UNREACHABLE_DORMANT)
@@ -187,10 +189,7 @@ graph TD;
 - **[MEDIUM] `GHSA-2f9m-qhxg-w5v5`** `django` `5.2.15` (fixed: `none`, REACHABLE_FROM_RUNTIME)
 - **[MEDIUM] `GHSA-2g6r-c272-w58r`** `langchain-core` `1.0` (fixed: `none`, REACHABLE_FROM_RUNTIME)
 - **[MEDIUM] `GHSA-2m8g-3cmr-wg3w`** `djangorestframework` `3.15` (fixed: `none`, UNREACHABLE_DORMANT)
-- **[MEDIUM] `GHSA-2q44-jvmf-fqjp`** `django` `5.2.17` (fixed: `none`, REACHABLE_FROM_RUNTIME)
-- **[MEDIUM] `GHSA-2q44-jvmf-fqjp`** `django` `5.2.17` (fixed: `none`, REACHABLE_FROM_RUNTIME)
 - **[MEDIUM] `GHSA-2q44-jvmf-fqjp`** `django` `5.2.15` (fixed: `none`, REACHABLE_FROM_RUNTIME)
-- **[MEDIUM] `GHSA-2q44-jvmf-fqjp`** `django` `5.2.17` (fixed: `none`, REACHABLE_FROM_RUNTIME)
 - **[MEDIUM] `GHSA-2wm9-hf6c-p5cr`** `chromadb` `1.5.5` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-2xpw-w6gg-jr37`** `urllib3` `2.5.0` (fixed: `none`, REACHABLE_FROM_RUNTIME)
 - **[MEDIUM] `GHSA-2xpw-w6gg-jr37`** `urllib3` `1.26` (fixed: `none`, REACHABLE_FROM_RUNTIME)
@@ -200,24 +199,27 @@ graph TD;
 - **[MEDIUM] `GHSA-332p-7hrc-92wf`** `pillow` `12.3.0` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-33wh-fxxf-88vv`** `djangorestframework` `3.15` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-34jh-p97f-mpxf`** `urllib3` `1.26` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-3547-9m27-7rxg`** `djangorestframework` `3.15` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-36p7-vc44-83pf`** `chromadb` `1.5.5` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-386w-3w6q-9c53`** `filelock` `3.25.2` (fixed: `none`, UNREACHABLE_DORMANT)
 
 ### Secret Findings (Redacted)
 - **[CRITICAL] `ATRUSS-SEC-003`** at `posthog/test/mcp/test_error_properties.py:302` (`error=ValueError("auth failed for sk-p***REDACTED***"),`)
 - **[CRITICAL] `ATRUSS-SEC-004`** at `posthog/test/mcp/test_feedback.py:405` (`-----BEGIN ... PRIVATE KEY----- [REDACTED]`)
-- **[CRITICAL] `ATRUSS-SEC-004`** at `posthog/test/mcp/test_pipeline.py:270` (`-----BEGIN ... PRIVATE KEY----- [REDACTED]`)
-- **[CRITICAL] `ATRUSS-SEC-004`** at `posthog/test/mcp/test_pipeline.py:291` (`-----BEGIN ... PRIVATE KEY----- [REDACTED]`)
+- **[CRITICAL] `ATRUSS-SEC-004`** at `posthog/test/mcp/test_pipeline.py:274` (`-----BEGIN ... PRIVATE KEY----- [REDACTED]`)
+- **[CRITICAL] `ATRUSS-SEC-004`** at `posthog/test/mcp/test_pipeline.py:295` (`-----BEGIN ... PRIVATE KEY----- [REDACTED]`)
 - **[HIGH] `ATRUSS-SEC-005`** at `posthog/test/mcp/test_posthog_mcp.py:546` (`token = "phc_***REDACTED***"`)
 - **[HIGH] `ATRUSS-SEC-005`** at `posthog/test/test_code_variables.py:532` (`secret = "n8fK***REDACTED***"`)
 - **[CRITICAL] `ATRUSS-SEC-004`** at `posthog/test/test_code_variables.py:1214` (`-----BEGIN ... PRIVATE KEY----- [REDACTED]`)
 - **[CRITICAL] `ATRUSS-SEC-004`** at `posthog/test/test_code_variables.py:1215` (`-----BEGIN ... PRIVATE KEY----- [REDACTED]`)
 - **[HIGH] `ATRUSS-SEC-005`** at `posthog/test/test_code_variables.py:1369` (`secret = "n8fK***REDACTED***"`)
-- **[HIGH] `ATRUSS-SEC-005`** at `posthog/test/test_utils.py:22` (`TEST_API_KEY = "kOOl***REDACTED***"`)
+- **[HIGH] `ATRUSS-SEC-005`** at `posthog/test/test_utils.py:26` (`TEST_API_KEY = "kOOl***REDACTED***"`)
 
 ### Inventory Sample
 - `anthropic` `0.72` (PyPI, `pyproject.toml`)
 - `anthropic` `0.80.0` (PyPI, `examples/example-ai-anthropic/pyproject.toml`)
 - `anthropic` `0.87.0` (PyPI, `examples/example-ai-anthropic/uv.lock`)
-- `anthropic` `2.13.0` (PyPI, `uv.lock`)
+- `anthropic` `2.17.0` (PyPI, `uv.lock`)
 - `autogen-agentchat` `0.4.0` (PyPI, `examples/example-ai-autogen/pyproject.toml`)
 - `autogen-agentchat` `0.7.5` (PyPI, `examples/example-ai-autogen/uv.lock`)
 - `autogen-ext` `0.4.0` (PyPI, `examples/example-ai-autogen/pyproject.toml`)
@@ -238,13 +240,13 @@ graph TD;
 - `distro` `1.5.0` (PyPI, `pyproject.toml`)
 - `distro` `1.9.0` (PyPI, `uv.lock`)
 - `django` `5.2.15` (PyPI, `pyproject.toml`)
-- `django` `5.2.17` (PyPI, `integration_tests/django5/pyproject.toml`)
-- `django` `5.2.17` (PyPI, `integration_tests/django5/uv.lock`)
-- `django` `5.2.17` (PyPI, `uv.lock`)
+- `django` `5.2.20` (PyPI, `integration_tests/django5/pyproject.toml`)
+- `django` `5.2.20` (PyPI, `integration_tests/django5/uv.lock`)
+- `django` `5.2.20` (PyPI, `uv.lock`)
 - `django-stubs` `*` (PyPI, `pyproject.toml`)
 - `django-stubs` `5.2.1` (PyPI, `uv.lock`)
 - `djangorestframework` `3.15` (PyPI, `pyproject.toml`)
-- ... (+2397 more dependencies)
+- ... (+2396 more dependencies)
 
 ## Section 7: Code-to-Cloud Deployment Traceability
 
@@ -257,7 +259,7 @@ flowchart LR
     classDef atlasTarget fill:#005227,stroke:#8bd99b,stroke-width:1.5px,color:#a7f6b6
     subgraph code_modules["Code Modules"]
         mod_benchmarks["benchmarks"]:::atlasCategory
-        mod_f687adcc_d8e9_45c9_be6c_5ca3fec58821["f687adcc-d8e9-45c9-be6c-5ca3fec58821"]:::atlasCategory
+        mod_eebe3b10_226c_4f96_9766_c16b311e81d3["eebe3b10-226c-4f96-9766-c16b311e81d3"]:::atlasCategory
         mod_integration_tests_django5["integration_tests/django5"]:::atlasCategory
         mod_openfeature_provider["openfeature-provider"]:::atlasCategory
         mod_sdk_compliance_adapter["sdk_compliance_adapter"]:::atlasCategory
@@ -270,7 +272,7 @@ flowchart LR
         job_benchmarks_yml_benchmark["benchmarks.yml#benchmark"]:::atlasJob
         job_ci_yml_django5_integration["ci.yml#django5-integration"]:::atlasJob
         job_ci_yml_openfeature_provider["ci.yml#openfeature-provider"]:::atlasJob
-        job_release_yml_dry_run_testpypi["release.yml#dry-run-testpypi"]:::atlasJob
+        job_generate_references_yml_generate_references["generate-references.yml#generate-references"]:::atlasJob
         job_release_yml_version_bump["release.yml#version-bump"]:::atlasJob
         job_sdk_compliance_yml_adapter_tests["sdk-compliance.yml#adapter-tests"]:::atlasJob
         job_sdk_compliance_yml_compliance["sdk-compliance.yml#compliance"]:::atlasJob
@@ -278,12 +280,12 @@ flowchart LR
     subgraph runtime_envs["Runtime Environments"]
         env_Release["Release"]:::atlasTarget
     end
+    job_generate_references_yml_generate_references -->|DEPLOYS_TO| env_Release
     job_release_yml_version_bump -->|DEPLOYS_TO| env_Release
     mod_benchmarks -->|BUILT_BY| job_benchmarks_yml_benchmark
-    mod_f687adcc_d8e9_45c9_be6c_5ca3fec58821 -->|BUILT_BY| job_sdk_compliance_yml_compliance
+    mod_eebe3b10_226c_4f96_9766_c16b311e81d3 -->|BUILT_BY| job_sdk_compliance_yml_compliance
     mod_integration_tests_django5 -->|BUILT_BY| job_ci_yml_django5_integration
     mod_openfeature_provider -->|BUILT_BY| job_ci_yml_openfeature_provider
-    mod_openfeature_provider -->|DEPLOYED_BY| job_release_yml_dry_run_testpypi
     mod_openfeature_provider -->|DEPLOYED_BY| job_release_yml_version_bump
     mod_sdk_compliance_adapter -->|BUILT_BY| job_sdk_compliance_yml_adapter_tests
     mod_sdk_compliance_adapter -->|BUILT_BY| job_sdk_compliance_yml_compliance
@@ -295,12 +297,12 @@ flowchart LR
     art_sdk_compliance_adapter_docker_compose_yml -->|BUILT_BY| job_sdk_compliance_yml_compliance
 ```
 
+- `generate-references.yml#generate-references` (ci_job) --[DEPLOYS_TO]--> `Release` (environment)
 - `release.yml#version-bump` (ci_job) --[DEPLOYS_TO]--> `Release` (environment)
 - `benchmarks` (code_module) --[BUILT_BY]--> `benchmarks.yml#benchmark` (ci_job)
-- `f687adcc-d8e9-45c9-be6c-5ca3fec58821` (code_module) --[BUILT_BY]--> `sdk-compliance.yml#compliance` (ci_job)
+- `eebe3b10-226c-4f96-9766-c16b311e81d3` (code_module) --[BUILT_BY]--> `sdk-compliance.yml#compliance` (ci_job)
 - `integration_tests/django5` (code_module) --[BUILT_BY]--> `ci.yml#django5-integration` (ci_job)
 - `openfeature-provider` (code_module) --[BUILT_BY]--> `ci.yml#openfeature-provider` (ci_job)
-- `openfeature-provider` (code_module) --[DEPLOYED_BY]--> `release.yml#dry-run-testpypi` (ci_job)
 - `openfeature-provider` (code_module) --[DEPLOYED_BY]--> `release.yml#version-bump` (ci_job)
 - `sdk_compliance_adapter` (code_module) --[BUILT_BY]--> `sdk-compliance.yml#adapter-tests` (ci_job)
 - `sdk_compliance_adapter` (code_module) --[BUILT_BY]--> `sdk-compliance.yml#compliance` (ci_job)
@@ -357,7 +359,7 @@ graph TD;
     end
     pipeline_root --> wf_10_SDK_Compliance_Tests
   end
-  subgraph sg_grp_1_Release___Deploy["Release & Deploy (2 workflows · 9 jobs)"]
+  subgraph sg_grp_1_Release___Deploy["Release & Deploy (2 workflows · 8 jobs)"]
     direction TB
     subgraph sg_wf_8_Release_failure_notification["Release failure notification (1 jobs)"]
       direction TB
@@ -366,7 +368,7 @@ graph TD;
       wf_8_Release_failure_notification --> job_8_notify_failed
     end
     pipeline_root --> wf_8_Release_failure_notification
-    subgraph sg_wf_9_Release["Release (8 jobs)"]
+    subgraph sg_wf_9_Release["Release (7 jobs)"]
       direction TB
       wf_9_Release(["Trigger: Release"]):::atlasWorkflow
       job_9_check_changesets["check-changesets"]:::atlasJob

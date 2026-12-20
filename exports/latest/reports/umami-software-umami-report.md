@@ -234,7 +234,7 @@ flowchart LR
     classDef atlasJob fill:#171c22,stroke:#8d9199,stroke-width:1px,color:#dfe3eb
     classDef atlasTarget fill:#005227,stroke:#8bd99b,stroke-width:1.5px,color:#a7f6b6
     subgraph code_modules["Code Modules"]
-        mod_10df5607_0eac_4cc0_bb38_70c456393407["10df5607-0eac-4cc0-bb38-70c456393407"]:::atlasCategory
+        mod_54007070_2fc7_4489_95c7_39cc28d11a44["54007070-2fc7-4489-95c7-39cc28d11a44"]:::atlasCategory
         mod_packages_api_client["packages/api-client"]:::atlasCategory
         mod_packages_mcp["packages/mcp"]:::atlasCategory
         mod_tests_api["tests/api"]:::atlasCategory
@@ -247,10 +247,10 @@ flowchart LR
     subgraph ci_jobs["CI/CD Jobs"]
         job_cd_yml_build["cd.yml#build"]:::atlasJob
     end
-    mod_10df5607_0eac_4cc0_bb38_70c456393407 -->|DEPLOYED_BY| job_cd_yml_build
-    mod_10df5607_0eac_4cc0_bb38_70c456393407 -->|PACKAGED_BY| art_Dockerfile
-    mod_10df5607_0eac_4cc0_bb38_70c456393407 -->|PACKAGED_BY| art_docker_compose_test_yml
-    mod_10df5607_0eac_4cc0_bb38_70c456393407 -->|PACKAGED_BY| art_docker_compose_yml
+    mod_54007070_2fc7_4489_95c7_39cc28d11a44 -->|DEPLOYED_BY| job_cd_yml_build
+    mod_54007070_2fc7_4489_95c7_39cc28d11a44 -->|PACKAGED_BY| art_Dockerfile
+    mod_54007070_2fc7_4489_95c7_39cc28d11a44 -->|PACKAGED_BY| art_docker_compose_test_yml
+    mod_54007070_2fc7_4489_95c7_39cc28d11a44 -->|PACKAGED_BY| art_docker_compose_yml
     mod_packages_api_client -->|PACKAGED_BY| art_Dockerfile
     mod_packages_mcp -->|PACKAGED_BY| art_Dockerfile
     mod_tests_api -->|PACKAGED_BY| art_Dockerfile
@@ -259,10 +259,10 @@ flowchart LR
     art_Dockerfile -->|BUILT_BY| job_cd_yml_build
 ```
 
-- `10df5607-0eac-4cc0-bb38-70c456393407` (code_module) --[DEPLOYED_BY]--> `cd.yml#build` (ci_job)
-- `10df5607-0eac-4cc0-bb38-70c456393407` (code_module) --[PACKAGED_BY]--> `Dockerfile` (container)
-- `10df5607-0eac-4cc0-bb38-70c456393407` (code_module) --[PACKAGED_BY]--> `docker-compose.test.yml` (container)
-- `10df5607-0eac-4cc0-bb38-70c456393407` (code_module) --[PACKAGED_BY]--> `docker-compose.yml` (container)
+- `54007070-2fc7-4489-95c7-39cc28d11a44` (code_module) --[DEPLOYED_BY]--> `cd.yml#build` (ci_job)
+- `54007070-2fc7-4489-95c7-39cc28d11a44` (code_module) --[PACKAGED_BY]--> `Dockerfile` (container)
+- `54007070-2fc7-4489-95c7-39cc28d11a44` (code_module) --[PACKAGED_BY]--> `docker-compose.test.yml` (container)
+- `54007070-2fc7-4489-95c7-39cc28d11a44` (code_module) --[PACKAGED_BY]--> `docker-compose.yml` (container)
 - `packages/api-client` (code_module) --[PACKAGED_BY]--> `Dockerfile` (container)
 - `packages/mcp` (code_module) --[PACKAGED_BY]--> `Dockerfile` (container)
 - `tests/api` (code_module) --[PACKAGED_BY]--> `Dockerfile` (container)

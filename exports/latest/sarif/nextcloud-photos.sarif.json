@@ -294,10 +294,58 @@
               }
             },
             {
+              "id": "GHSA-p4f5-76q4-ffq7",
+              "name": "VULNERABILITY_GHSA-p4f5-76q4-ffq7",
+              "shortDescription": {
+                "text": "Known vulnerability GHSA-p4f5-76q4-ffq7 affecting vite."
+              },
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "properties": {
+                "tags": [
+                  "atruss",
+                  "vulnerability"
+                ]
+              }
+            },
+            {
               "id": "GHSA-r5fr-rjxr-66jc",
               "name": "VULNERABILITY_GHSA-r5fr-rjxr-66jc",
               "shortDescription": {
                 "text": "Known vulnerability GHSA-r5fr-rjxr-66jc affecting lodash."
+              },
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "properties": {
+                "tags": [
+                  "atruss",
+                  "vulnerability"
+                ]
+              }
+            },
+            {
+              "id": "GHSA-rfgr-cjwv-66j6",
+              "name": "VULNERABILITY_GHSA-rfgr-cjwv-66j6",
+              "shortDescription": {
+                "text": "Known vulnerability GHSA-rfgr-cjwv-66j6 affecting semver."
+              },
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "properties": {
+                "tags": [
+                  "atruss",
+                  "vulnerability"
+                ]
+              }
+            },
+            {
+              "id": "GHSA-vvj3-c3rp-c85p",
+              "name": "VULNERABILITY_GHSA-vvj3-c3rp-c85p",
+              "shortDescription": {
+                "text": "Known vulnerability GHSA-vvj3-c3rp-c85p affecting phpunit/phpunit."
               },
               "defaultConfiguration": {
                 "level": "warning"
@@ -356,6 +404,33 @@
                 "region": {
                   "startLine": 23,
                   "endLine": 57
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "LOW",
+            "category": "pipeline",
+            "repository": "nextcloud/photos",
+            "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
+          }
+        },
+        {
+          "ruleId": "ATRUSS-PIPE-012",
+          "level": "note",
+          "message": {
+            "text": "Job 'block-stable-migrations' omits 'timeout-minutes', risking 360-minute hung runners."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": ".github/workflows/block-stable-migrations.yml",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 25,
+                  "endLine": 46
                 }
               }
             }
@@ -894,8 +969,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 14,
-                  "endLine": 31
+                  "startLine": 18,
+                  "endLine": 35
                 }
               }
             }
@@ -1559,33 +1634,6 @@
           "ruleId": "ATRUSS-PIPE-012",
           "level": "note",
           "message": {
-            "text": "Job 'pr-feedback' omits 'timeout-minutes', risking 360-minute hung runners."
-          },
-          "locations": [
-            {
-              "physicalLocation": {
-                "artifactLocation": {
-                  "uri": ".github/workflows/pr-feedback.yml",
-                  "uriBaseId": "%SRCROOT%"
-                },
-                "region": {
-                  "startLine": 23,
-                  "endLine": 55
-                }
-              }
-            }
-          ],
-          "properties": {
-            "severity": "LOW",
-            "category": "pipeline",
-            "repository": "nextcloud/photos",
-            "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
-          }
-        },
-        {
-          "ruleId": "ATRUSS-PIPE-012",
-          "level": "note",
-          "message": {
             "text": "Job 'static-analysis' omits 'timeout-minutes', risking 360-minute hung runners."
           },
           "locations": [
@@ -1775,7 +1823,7 @@
           "ruleId": "ATRUSS-ARCH-005",
           "level": "warning",
           "message": {
-            "text": "Repository duplication_pct (83.69) exceeds policy threshold (15.0)."
+            "text": "Repository duplication_pct (85.19) exceeds policy threshold (15.0)."
           },
           "locations": [
             {
@@ -1827,7 +1875,7 @@
           "ruleId": "ATRUSS-ARCH-005",
           "level": "warning",
           "message": {
-            "text": "Repository max_cyclomatic_complexity (1363.0) exceeds policy threshold (20.0)."
+            "text": "Repository max_cyclomatic_complexity (1051.0) exceeds policy threshold (20.0)."
           },
           "locations": [
             {
@@ -1850,32 +1898,6 @@
           }
         },
         {
-          "ruleId": "GHSA-3924-r96c-gp9w",
-          "level": "warning",
-          "message": {
-            "text": "[GHSA-3924-r96c-gp9w] minimatch 11.0.9: Vulnerable package minimatch"
-          },
-          "locations": [
-            {
-              "physicalLocation": {
-                "artifactLocation": {
-                  "uri": "package-lock.json",
-                  "uriBaseId": "%SRCROOT%"
-                },
-                "region": {
-                  "startLine": 2440,
-                  "endLine": 2440
-                }
-              }
-            }
-          ],
-          "properties": {
-            "severity": "MEDIUM",
-            "category": "vulnerability",
-            "repository": "nextcloud/photos"
-          }
-        },
-        {
           "ruleId": "GHSA-f23m-r3pf-42rh",
           "level": "warning",
           "message": {
@@ -1889,8 +1911,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 2975,
-                  "endLine": 2975
+                  "startLine": 3060,
+                  "endLine": 3060
                 }
               }
             }
@@ -1915,8 +1937,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 2975,
-                  "endLine": 2975
+                  "startLine": 3060,
+                  "endLine": 3060
                 }
               }
             }
@@ -1941,8 +1963,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 2995,
-                  "endLine": 2995
+                  "startLine": 3080,
+                  "endLine": 3080
                 }
               }
             }
@@ -1967,8 +1989,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 2995,
-                  "endLine": 2995
+                  "startLine": 3080,
+                  "endLine": 3080
                 }
               }
             }
@@ -1993,8 +2015,34 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 2995,
-                  "endLine": 2995
+                  "startLine": 3080,
+                  "endLine": 3080
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "MEDIUM",
+            "category": "vulnerability",
+            "repository": "nextcloud/photos"
+          }
+        },
+        {
+          "ruleId": "GHSA-rfgr-cjwv-66j6",
+          "level": "warning",
+          "message": {
+            "text": "[GHSA-rfgr-cjwv-66j6] semver 7.5.4: Vulnerable package semver"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "package-lock.json",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 3093,
+                  "endLine": 3093
                 }
               }
             }
@@ -2019,8 +2067,60 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 3065,
-                  "endLine": 3065
+                  "startLine": 3150,
+                  "endLine": 3150
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "MEDIUM",
+            "category": "vulnerability",
+            "repository": "nextcloud/photos"
+          }
+        },
+        {
+          "ruleId": "GHSA-rfgr-cjwv-66j6",
+          "level": "warning",
+          "message": {
+            "text": "[GHSA-rfgr-cjwv-66j6] semver 7.8.5: Vulnerable package semver"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "package-lock.json",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 3342,
+                  "endLine": 3342
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "MEDIUM",
+            "category": "vulnerability",
+            "repository": "nextcloud/photos"
+          }
+        },
+        {
+          "ruleId": "GHSA-rfgr-cjwv-66j6",
+          "level": "warning",
+          "message": {
+            "text": "[GHSA-rfgr-cjwv-66j6] semver 7.8.5: Vulnerable package semver"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "package-lock.json",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 3368,
+                  "endLine": 3368
                 }
               }
             }
@@ -2045,8 +2145,34 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 4598,
-                  "endLine": 4598
+                  "startLine": 4683,
+                  "endLine": 4683
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "MEDIUM",
+            "category": "vulnerability",
+            "repository": "nextcloud/photos"
+          }
+        },
+        {
+          "ruleId": "GHSA-rfgr-cjwv-66j6",
+          "level": "warning",
+          "message": {
+            "text": "[GHSA-rfgr-cjwv-66j6] semver 7.5.4: Vulnerable package semver"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "package-lock.json",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 4735,
+                  "endLine": 4735
                 }
               }
             }
@@ -2071,8 +2197,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 5267,
-                  "endLine": 5267
+                  "startLine": 5358,
+                  "endLine": 5358
                 }
               }
             }
@@ -2097,8 +2223,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 5857,
-                  "endLine": 5857
+                  "startLine": 5930,
+                  "endLine": 5930
                 }
               }
             }
@@ -2123,8 +2249,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 5857,
-                  "endLine": 5857
+                  "startLine": 5930,
+                  "endLine": 5930
                 }
               }
             }
@@ -2149,8 +2275,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 8275,
-                  "endLine": 8275
+                  "startLine": 8363,
+                  "endLine": 8363
                 }
               }
             }
@@ -2175,8 +2301,34 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 8275,
-                  "endLine": 8275
+                  "startLine": 8363,
+                  "endLine": 8363
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "MEDIUM",
+            "category": "vulnerability",
+            "repository": "nextcloud/photos"
+          }
+        },
+        {
+          "ruleId": "GHSA-rfgr-cjwv-66j6",
+          "level": "warning",
+          "message": {
+            "text": "[GHSA-rfgr-cjwv-66j6] semver 7.8.5: Vulnerable package semver"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "package-lock.json",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 8379,
+                  "endLine": 8379
                 }
               }
             }
@@ -2201,8 +2353,60 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 8327,
-                  "endLine": 8327
+                  "startLine": 8415,
+                  "endLine": 8415
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "MEDIUM",
+            "category": "vulnerability",
+            "repository": "nextcloud/photos"
+          }
+        },
+        {
+          "ruleId": "GHSA-rfgr-cjwv-66j6",
+          "level": "warning",
+          "message": {
+            "text": "[GHSA-rfgr-cjwv-66j6] semver 7.8.5: Vulnerable package semver"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "package-lock.json",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 8882,
+                  "endLine": 8882
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "MEDIUM",
+            "category": "vulnerability",
+            "repository": "nextcloud/photos"
+          }
+        },
+        {
+          "ruleId": "GHSA-rfgr-cjwv-66j6",
+          "level": "warning",
+          "message": {
+            "text": "[GHSA-rfgr-cjwv-66j6] semver 7.8.5: Vulnerable package semver"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "package-lock.json",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 8961,
+                  "endLine": 8961
                 }
               }
             }
@@ -2227,8 +2431,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 8949,
-                  "endLine": 8949
+                  "startLine": 9037,
+                  "endLine": 9037
                 }
               }
             }
@@ -2253,8 +2457,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 9725,
-                  "endLine": 9725
+                  "startLine": 9819,
+                  "endLine": 9819
                 }
               }
             }
@@ -2279,8 +2483,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 9725,
-                  "endLine": 9725
+                  "startLine": 9819,
+                  "endLine": 9819
                 }
               }
             }
@@ -2305,8 +2509,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 9838,
-                  "endLine": 9838
+                  "startLine": 9932,
+                  "endLine": 9932
                 }
               }
             }
@@ -2331,8 +2535,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 9838,
-                  "endLine": 9838
+                  "startLine": 9932,
+                  "endLine": 9932
                 }
               }
             }
@@ -2357,8 +2561,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 12550,
-                  "endLine": 12550
+                  "startLine": 12684,
+                  "endLine": 12684
                 }
               }
             }
@@ -2383,8 +2587,138 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 12550,
-                  "endLine": 12550
+                  "startLine": 12684,
+                  "endLine": 12684
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "MEDIUM",
+            "category": "vulnerability",
+            "repository": "nextcloud/photos"
+          }
+        },
+        {
+          "ruleId": "GHSA-rfgr-cjwv-66j6",
+          "level": "warning",
+          "message": {
+            "text": "[GHSA-rfgr-cjwv-66j6] semver 6.3.1: Vulnerable package semver"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "package-lock.json",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 14644,
+                  "endLine": 14644
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "MEDIUM",
+            "category": "vulnerability",
+            "repository": "nextcloud/photos"
+          }
+        },
+        {
+          "ruleId": "GHSA-rfgr-cjwv-66j6",
+          "level": "warning",
+          "message": {
+            "text": "[GHSA-rfgr-cjwv-66j6] semver 7.8.5: Vulnerable package semver"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "package-lock.json",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 14926,
+                  "endLine": 14926
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "MEDIUM",
+            "category": "vulnerability",
+            "repository": "nextcloud/photos"
+          }
+        },
+        {
+          "ruleId": "GHSA-rfgr-cjwv-66j6",
+          "level": "warning",
+          "message": {
+            "text": "[GHSA-rfgr-cjwv-66j6] semver 7.8.5: Vulnerable package semver"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "package-lock.json",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 15629,
+                  "endLine": 15629
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "MEDIUM",
+            "category": "vulnerability",
+            "repository": "nextcloud/photos"
+          }
+        },
+        {
+          "ruleId": "GHSA-p4f5-76q4-ffq7",
+          "level": "warning",
+          "message": {
+            "text": "[GHSA-p4f5-76q4-ffq7] vite 7.3.7: Vulnerable package vite"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "package-lock.json",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 16866,
+                  "endLine": 16866
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "MEDIUM",
+            "category": "vulnerability",
+            "repository": "nextcloud/photos"
+          }
+        },
+        {
+          "ruleId": "GHSA-rfgr-cjwv-66j6",
+          "level": "warning",
+          "message": {
+            "text": "[GHSA-rfgr-cjwv-66j6] semver 7.8.5: Vulnerable package semver"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "package-lock.json",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 17670,
+                  "endLine": 17670
                 }
               }
             }
@@ -2409,8 +2743,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 17684,
-                  "endLine": 17684
+                  "startLine": 17868,
+                  "endLine": 17868
                 }
               }
             }
@@ -2435,8 +2769,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 17684,
-                  "endLine": 17684
+                  "startLine": 17868,
+                  "endLine": 17868
                 }
               }
             }
@@ -2461,8 +2795,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 17963,
-                  "endLine": 17963
+                  "startLine": 18147,
+                  "endLine": 18147
                 }
               }
             }
@@ -2487,8 +2821,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 17963,
-                  "endLine": 17963
+                  "startLine": 18147,
+                  "endLine": 18147
                 }
               }
             }
@@ -2513,8 +2847,60 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 18289,
-                  "endLine": 18289
+                  "startLine": 18473,
+                  "endLine": 18473
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "MEDIUM",
+            "category": "vulnerability",
+            "repository": "nextcloud/photos"
+          }
+        },
+        {
+          "ruleId": "GHSA-p4f5-76q4-ffq7",
+          "level": "warning",
+          "message": {
+            "text": "[GHSA-p4f5-76q4-ffq7] vite 7.3.7: Vulnerable package vite"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "package.json",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 94,
+                  "endLine": 94
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "MEDIUM",
+            "category": "vulnerability",
+            "repository": "nextcloud/photos"
+          }
+        },
+        {
+          "ruleId": "GHSA-vvj3-c3rp-c85p",
+          "level": "warning",
+          "message": {
+            "text": "[GHSA-vvj3-c3rp-c85p] phpunit/phpunit 11.5: Vulnerable package phpunit/phpunit"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "vendor-bin/phpunit/composer.json",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 8,
+                  "endLine": 8
                 }
               }
             }

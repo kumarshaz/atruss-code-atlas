@@ -1,11 +1,11 @@
 {
   "repository": "apache/camel-k",
-  "sha": "b1510fca3b8498db00094df996ed2778f97424b2",
+  "sha": "ab8f966c9553dd2cf617d96a43afff9d29e319b7",
   "ecosystem": "Go",
   "metrics": {
     "files_analyzed": 926,
-    "loc": 220475,
-    "sloc": 184178,
+    "loc": 220519,
+    "sloc": 184208,
     "component_count": 300,
     "avg_cyclomatic_complexity": 0.0,
     "max_cyclomatic_complexity": 0,
@@ -561,9 +561,13 @@
               "uses": "./.github/actions/infra-setting"
             },
             {
+              "name": "Install Maven Proxy",
+              "uses": "./.github/actions/install-maven-proxy"
+            },
+            {
               "name": "Install operator",
               "shell": "bash",
-              "run": "kubectl create ns camel\n# the extra configuration is required to run the container registry with secret\nkubectl create configmap camel-k-operator-configmap-configuration \\\n  --from-literal=ENABLE_DEV_REGISTRY_SECRET=\"true\" \\\n  --from-literal=MAVEN_REPOSITORIES_ALLOWED=\"https://maven.repository.redhat.com/ga@id=redhat\" \\\n  -n camel\n# make the test aware that each Integration requires a pull secret\nE2E_TEST_REGISTRY_SECRET_COPY=true\necho \"E2E_TEST_REGISTRY_SECRET_COPY=$E2E_TEST_REGISTRY_SECRET_COPY\" >> $GITHUB_ENV\necho \"Setting E2E_TEST_REGISTRY_SECRET_COPY=true in order to automate the copy of the pull secret and the setting in each test\"\n\nkubectl apply -k install/overlays/all-namespaces/ --server-side --force-conflicts\nkubectl wait --for=condition=available deployment/camel-k-operator -n camel --timeout=60s\n# Install Apache Kamelets catalog\nmvn -q dependency:copy -Dartifact=org.apache.camel.kamelets:camel-kamelets:4.22.0:jar -Dmdep.useBaseVersion=true -DoutputDirectory=/tmp\nunzip /tmp/camel-kamelets-4.22.0.jar -d /tmp && kubectl apply -f /tmp/kamelets -n camel\n"
+              "run": "# the extra configuration is required to run the container registry with secret\nkubectl create configmap camel-k-operator-configmap-configuration \\\n  --from-literal=ENABLE_DEV_REGISTRY_SECRET=\"true\" \\\n  --from-literal=MAVEN_REPOSITORIES_ALLOWED=\"https://maven.repository.redhat.com/ga@id=redhat\" \\\n  --from-literal=MAVEN_SETTINGS=\"configmap:camel-k-maven-proxy@settings.xml\" \\\n  -n camel\n# make the test aware that each Integration requires a pull secret\nE2E_TEST_REGISTRY_SECRET_COPY=true\necho \"E2E_TEST_REGISTRY_SECRET_COPY=$E2E_TEST_REGISTRY_SECRET_COPY\" >> $GITHUB_ENV\necho \"Setting E2E_TEST_REGISTRY_SECRET_COPY=true in order to automate the copy of the pull secret and the setting in each test\"\n\nkubectl apply -k install/overlays/all-namespaces/ --server-side --force-conflicts\nkubectl wait --for=condition=available deployment/camel-k-operator -n camel --timeout=60s\n# Install Apache Kamelets catalog\nmvn -q dependency:copy -Dartifact=org.apache.camel.kamelets:camel-kamelets:4.22.0:jar -Dmdep.useBaseVersion=true -DoutputDirectory=/tmp\nunzip /tmp/camel-kamelets-4.22.0.jar -d /tmp && kubectl apply -f /tmp/kamelets -n camel\n"
             },
             {
               "name": "Run test",
@@ -605,7 +609,7 @@
           "id": "common",
           "name": "common",
           "runner": "ubuntu-latest",
-          "steps_count": 4,
+          "steps_count": 5,
           "needs": [],
           "environment": null
         },
@@ -626,7 +630,7 @@
       },
       "findings": [
         "[MEDIUM] NO_CACHE: MEDIUM: Workflow installs dependencies without 'actions/cache' or setup action caching.",
-        "[CRITICAL] TEMPLATE_INJECTION: Job 'common' step 3 interpolates untrusted event context or writes untrusted data to $GITHUB_ENV/$GITHUB_PATH.",
+        "[CRITICAL] TEMPLATE_INJECTION: Job 'common' step 4 interpolates untrusted event context or writes untrusted data to $GITHUB_ENV/$GITHUB_PATH.",
         "[HIGH] EXCESSIVE_PERMISSIONS: Workflow omits explicit 'permissions:' block, inheriting default GITHUB_TOKEN permissions.",
         "[LOW] NO_TIMEOUT: Job 'common' omits 'timeout-minutes', risking 360-minute hung runners.",
         "[LOW] NO_TIMEOUT: Job 'advanced' omits 'timeout-minutes', risking 360-minute hung runners."
@@ -639,19 +643,19 @@
           "message": "MEDIUM: Workflow installs dependencies without 'actions/cache' or setup action caching.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/common.yml",
-          "start_line": 75,
-          "end_line": 92,
+          "start_line": 78,
+          "end_line": 95,
           "remediation": "Enable built-in caching on setup-* actions (e.g., cache: 'pip' or 'npm') or add an explicit actions/cache step."
         },
         {
           "rule_id": "ATRUSS-PIPE-009",
           "type": "TEMPLATE_INJECTION",
           "severity": "CRITICAL",
-          "message": "Job 'common' step 3 interpolates untrusted event context or writes untrusted data to $GITHUB_ENV/$GITHUB_PATH.",
+          "message": "Job 'common' step 4 interpolates untrusted event context or writes untrusted data to $GITHUB_ENV/$GITHUB_PATH.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/common.yml",
-          "start_line": 75,
-          "end_line": 92,
+          "start_line": 78,
+          "end_line": 95,
           "remediation": "Pass untrusted GitHub context values through intermediate step 'env:' variables, quote shell expansions, and avoid writing untrusted data to $GITHUB_ENV or $GITHUB_PATH."
         },
         {
@@ -673,7 +677,7 @@
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/common.yml",
           "start_line": 61,
-          "end_line": 97,
+          "end_line": 100,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         },
         {
@@ -683,8 +687,8 @@
           "message": "Job 'advanced' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/common.yml",
-          "start_line": 98,
-          "end_line": 118,
+          "start_line": 101,
+          "end_line": 121,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         }
       ],
@@ -4414,7 +4418,7 @@
         "score": 85.0,
         "grade": "B",
         "weight": 0.15,
-        "details": "dependencies=126, outdated=0, vulnerable=0, has_lockfile=False"
+        "details": "dependencies=124, outdated=0, vulnerable=0, has_lockfile=False"
       },
       "pipeline_health": {
         "name": "Pipeline Health",
@@ -4636,9 +4640,9 @@
     },
     {
       "name": "github.com/prometheus-operator/prometheus-operator/pkg/apis/monitoring",
-      "version": "0.95.2",
+      "version": "0.96.0",
       "ecosystem": "golang",
-      "purl": "pkg:golang/github.com/prometheus-operator/prometheus-operator/pkg/apis/monitoring@0.95.2",
+      "purl": "pkg:golang/github.com/prometheus-operator/prometheus-operator/pkg/apis/monitoring@0.96.0",
       "manifest_file": "go.mod",
       "line": 23,
       "is_direct": true,
@@ -4844,9 +4848,9 @@
     },
     {
       "name": "golang.org/x/term",
-      "version": "0.48.0",
+      "version": "0.49.0",
       "ecosystem": "golang",
-      "purl": "pkg:golang/golang.org/x/term@0.48.0",
+      "purl": "pkg:golang/golang.org/x/term@0.49.0",
       "manifest_file": "go.mod",
       "line": 39,
       "is_direct": true,
@@ -4857,9 +4861,9 @@
     },
     {
       "name": "golang.org/x/text",
-      "version": "0.44.0",
+      "version": "0.45.0",
       "ecosystem": "golang",
-      "purl": "pkg:golang/golang.org/x/text@0.44.0",
+      "purl": "pkg:golang/golang.org/x/text@0.45.0",
       "manifest_file": "go.mod",
       "line": 40,
       "is_direct": true,
@@ -4896,9 +4900,9 @@
     },
     {
       "name": "k8s.io/api",
-      "version": "0.37.2",
+      "version": "0.37.3",
       "ecosystem": "golang",
-      "purl": "pkg:golang/k8s.io/api@0.37.2",
+      "purl": "pkg:golang/k8s.io/api@0.37.3",
       "manifest_file": "go.mod",
       "line": 43,
       "is_direct": true,
@@ -4909,9 +4913,9 @@
     },
     {
       "name": "k8s.io/apimachinery",
-      "version": "0.37.2",
+      "version": "0.37.3",
       "ecosystem": "golang",
-      "purl": "pkg:golang/k8s.io/apimachinery@0.37.2",
+      "purl": "pkg:golang/k8s.io/apimachinery@0.37.3",
       "manifest_file": "go.mod",
       "line": 44,
       "is_direct": true,
@@ -4935,9 +4939,9 @@
     },
     {
       "name": "k8s.io/client-go",
-      "version": "0.37.2",
+      "version": "0.37.3",
       "ecosystem": "golang",
-      "purl": "pkg:golang/k8s.io/client-go@0.37.2",
+      "purl": "pkg:golang/k8s.io/client-go@0.37.3",
       "manifest_file": "go.mod",
       "line": 46,
       "is_direct": true,
@@ -5858,9 +5862,9 @@
     },
     {
       "name": "golang.org/x/mod",
-      "version": "0.42.0",
+      "version": "0.43.0",
       "ecosystem": "golang",
-      "purl": "pkg:golang/golang.org/x/mod@0.42.0",
+      "purl": "pkg:golang/golang.org/x/mod@0.43.0",
       "manifest_file": "go.mod",
       "line": 120,
       "is_direct": false,
@@ -5884,9 +5888,9 @@
     },
     {
       "name": "golang.org/x/sys",
-      "version": "0.50.0",
+      "version": "0.51.0",
       "ecosystem": "golang",
-      "purl": "pkg:golang/golang.org/x/sys@0.50.0",
+      "purl": "pkg:golang/golang.org/x/sys@0.51.0",
       "manifest_file": "go.mod",
       "line": 122,
       "is_direct": false,
@@ -5897,9 +5901,9 @@
     },
     {
       "name": "golang.org/x/tools",
-      "version": "0.52.0",
+      "version": "0.53.0",
       "ecosystem": "golang",
-      "purl": "pkg:golang/golang.org/x/tools@0.52.0",
+      "purl": "pkg:golang/golang.org/x/tools@0.53.0",
       "manifest_file": "go.mod",
       "line": 123,
       "is_direct": false,
@@ -5975,9 +5979,9 @@
     },
     {
       "name": "k8s.io/apiextensions-apiserver",
-      "version": "0.37.2",
+      "version": "0.37.3",
       "ecosystem": "golang",
-      "purl": "pkg:golang/k8s.io/apiextensions-apiserver@0.37.2",
+      "purl": "pkg:golang/k8s.io/apiextensions-apiserver@0.37.3",
       "manifest_file": "go.mod",
       "line": 129,
       "is_direct": false,
@@ -6001,9 +6005,9 @@
     },
     {
       "name": "k8s.io/streaming",
-      "version": "0.37.2",
+      "version": "0.37.3",
       "ecosystem": "golang",
-      "purl": "pkg:golang/k8s.io/streaming@0.37.2",
+      "purl": "pkg:golang/k8s.io/streaming@0.37.3",
       "manifest_file": "go.mod",
       "line": 131,
       "is_direct": false,
@@ -6033,32 +6037,6 @@
       "manifest_file": "go.mod",
       "line": 133,
       "is_direct": false,
-      "license": null,
-      "is_outdated": false,
-      "latest_version": null,
-      "vulnerability_ids": []
-    },
-    {
-      "name": "org.apache.camel.quarkus:camel-quarkus-core",
-      "version": "",
-      "ecosystem": "Maven",
-      "purl": "pkg:maven/org.apache.camel.quarkus/camel-quarkus-core",
-      "manifest_file": "script/camel-k-runtime-archetype/pom.xml",
-      "line": 42,
-      "is_direct": true,
-      "license": null,
-      "is_outdated": false,
-      "latest_version": null,
-      "vulnerability_ids": []
-    },
-    {
-      "name": "org.apache.camel.k:camel-k-runtime",
-      "version": "",
-      "ecosystem": "Maven",
-      "purl": "pkg:maven/org.apache.camel.k/camel-k-runtime",
-      "manifest_file": "script/camel-k-runtime-archetype/pom.xml",
-      "line": 46,
-      "is_direct": true,
       "license": null,
       "is_outdated": false,
       "latest_version": null,

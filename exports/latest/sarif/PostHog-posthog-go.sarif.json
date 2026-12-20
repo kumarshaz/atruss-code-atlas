@@ -10,6 +10,25 @@
           "informationUri": "https://github.com/kumarshaz/atruss-code-atlas",
           "rules": [
             {
+              "id": "ATRUSS-PIPE-001",
+              "name": "NO_TEST_GATE",
+              "shortDescription": {
+                "text": "Deployment job executes without an upstream test gate in its needs chain."
+              },
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "properties": {
+                "tags": [
+                  "atruss",
+                  "pipeline"
+                ]
+              },
+              "help": {
+                "text": "Add a 'needs:' dependency on a test or verification job before executing deployment steps."
+              }
+            },
+            {
               "id": "ATRUSS-PIPE-002",
               "name": "NO_CACHE",
               "shortDescription": {
@@ -137,10 +156,10 @@
               }
             },
             {
-              "id": "GHSA-pqg4-j6r4-53mv",
-              "name": "VULNERABILITY_GHSA-pqg4-j6r4-53mv",
+              "id": "GHSA-rfgr-cjwv-66j6",
+              "name": "VULNERABILITY_GHSA-rfgr-cjwv-66j6",
               "shortDescription": {
-                "text": "Known vulnerability GHSA-pqg4-j6r4-53mv affecting shell-quote."
+                "text": "Known vulnerability GHSA-rfgr-cjwv-66j6 affecting semver."
               },
               "defaultConfiguration": {
                 "level": "warning"
@@ -447,6 +466,33 @@
           }
         },
         {
+          "ruleId": "ATRUSS-PIPE-001",
+          "level": "error",
+          "message": {
+            "text": "CRITICAL: Job 'generate-references' performs deployment without upstream test gates ('needs:' block is empty)."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": ".github/workflows/generate-references.yml",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 11,
+                  "endLine": 62
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "CRITICAL",
+            "category": "pipeline",
+            "repository": "PostHog/posthog-go",
+            "remediation": "Add a 'needs:' dependency on a test or verification job before executing deployment steps."
+          }
+        },
+        {
           "ruleId": "ATRUSS-PIPE-012",
           "level": "note",
           "message": {
@@ -461,7 +507,7 @@
                 },
                 "region": {
                   "startLine": 11,
-                  "endLine": 60
+                  "endLine": 62
                 }
               }
             }
@@ -1140,10 +1186,10 @@
           }
         },
         {
-          "ruleId": "GHSA-pqg4-j6r4-53mv",
+          "ruleId": "GHSA-rfgr-cjwv-66j6",
           "level": "warning",
           "message": {
-            "text": "[GHSA-pqg4-j6r4-53mv] shell-quote 1.10.0: Vulnerable package shell-quote"
+            "text": "[GHSA-rfgr-cjwv-66j6] semver 7.8.5: Vulnerable package semver"
           },
           "locations": [
             {
@@ -1153,8 +1199,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 155,
-                  "endLine": 155
+                  "startLine": 150,
+                  "endLine": 150
                 }
               }
             }
@@ -1233,8 +1279,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 299,
-                  "endLine": 299
+                  "startLine": 314,
+                  "endLine": 314
                 }
               }
             }
@@ -1274,6 +1320,33 @@
           }
         },
         {
+          "ruleId": "ATRUSS-SEC-005",
+          "level": "error",
+          "message": {
+            "text": "High-entropy credential candidate (H=4.66 > 4.5) detected. Snippet: \"secret\": \"vort***REDACTED***\","
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "posthogmcp/sanitize_test.go",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 573,
+                  "endLine": 573
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "HIGH",
+            "category": "secret",
+            "repository": "PostHog/posthog-go",
+            "remediation": "Remove hardcoded credential and use secret management."
+          }
+        },
+        {
           "ruleId": "ATRUSS-SEC-004",
           "level": "error",
           "message": {
@@ -1287,8 +1360,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 41,
-                  "endLine": 41
+                  "startLine": 44,
+                  "endLine": 44
                 }
               }
             }
@@ -1314,14 +1387,68 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 42,
-                  "endLine": 42
+                  "startLine": 45,
+                  "endLine": 45
                 }
               }
             }
           ],
           "properties": {
             "severity": "CRITICAL",
+            "category": "secret",
+            "repository": "PostHog/posthog-go",
+            "remediation": "Remove hardcoded credential and use secret management."
+          }
+        },
+        {
+          "ruleId": "ATRUSS-SEC-005",
+          "level": "error",
+          "message": {
+            "text": "High-entropy credential candidate (H=4.83 > 4.5) detected. Snippet: const token = \"eyJz***REDACTED***\""
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "posthogmcpgo/client_conversation_test.go",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 310,
+                  "endLine": 310
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "HIGH",
+            "category": "secret",
+            "repository": "PostHog/posthog-go",
+            "remediation": "Remove hardcoded credential and use secret management."
+          }
+        },
+        {
+          "ruleId": "ATRUSS-SEC-005",
+          "level": "error",
+          "message": {
+            "text": "High-entropy credential candidate (H=4.84 > 4.5) detected. Snippet: const token = \"eyJz***REDACTED***\""
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "posthogmcpgo/client_conversation_test.go",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 327,
+                  "endLine": 327
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "HIGH",
             "category": "secret",
             "repository": "PostHog/posthog-go",
             "remediation": "Remove hardcoded credential and use secret management."
@@ -1351,6 +1478,87 @@
             "severity": "MEDIUM",
             "category": "vulnerability",
             "repository": "PostHog/posthog-go"
+          }
+        },
+        {
+          "ruleId": "ATRUSS-SEC-005",
+          "level": "error",
+          "message": {
+            "text": "High-entropy credential candidate (H=4.83 > 4.5) detected. Snippet: codexToken := \"eyJz***REDACTED***\""
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "posthogmcpsdk/client_conversation_test.go",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 332,
+                  "endLine": 332
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "HIGH",
+            "category": "secret",
+            "repository": "PostHog/posthog-go",
+            "remediation": "Remove hardcoded credential and use secret management."
+          }
+        },
+        {
+          "ruleId": "ATRUSS-SEC-005",
+          "level": "error",
+          "message": {
+            "text": "High-entropy credential candidate (H=5.00 > 4.5) detected. Snippet: const fullToken = \"eyJz***REDACTED***\""
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "posthogmcpsdk/client_conversation_test.go",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 416,
+                  "endLine": 416
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "HIGH",
+            "category": "secret",
+            "repository": "PostHog/posthog-go",
+            "remediation": "Remove hardcoded credential and use secret management."
+          }
+        },
+        {
+          "ruleId": "ATRUSS-SEC-005",
+          "level": "error",
+          "message": {
+            "text": "High-entropy credential candidate (H=5.00 > 4.5) detected. Snippet: const fullToken = \"eyJz***REDACTED***\""
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "posthogmcpsdk/client_conversation_test.go",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 442,
+                  "endLine": 442
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "HIGH",
+            "category": "secret",
+            "repository": "PostHog/posthog-go",
+            "remediation": "Remove hardcoded credential and use secret management."
           }
         }
       ]

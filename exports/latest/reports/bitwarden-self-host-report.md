@@ -6,7 +6,7 @@ description: Arc42 and Pipeline report for bitwarden/self-host
 # Repository Architecture Analysis: bitwarden/self-host
 
 ## Metadata
-- **SHA**: `7b1587fa2db6c3324a26b0ba24574aa2d938ac61`
+- **SHA**: `f8a61b5f0f6528afc40699e40b8f5404647b9436`
 - **Primary Ecosystem**: Container / Helm / IaC
 
 ## Quality Metrics
@@ -32,7 +32,7 @@ description: Arc42 and Pipeline report for bitwarden/self-host
 
 ## Context
 - **Repository**: `bitwarden/self-host`
-- **SHA**: `7b1587fa2db6c3324a26b0ba24574aa2d938ac61`
+- **SHA**: `f8a61b5f0f6528afc40699e40b8f5404647b9436`
 - **Ecosystem**: Container / Helm / IaC
 - **Framework**: Docker Compose
 

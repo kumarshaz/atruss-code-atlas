@@ -6,34 +6,34 @@ description: Arc42 and Pipeline report for PostHog/context-mill
 # Repository Architecture Analysis: PostHog/context-mill
 
 ## Metadata
-- **SHA**: `f779f22addff1f92f74d65e490c2d0783e9a0ed2`
+- **SHA**: `ea0dc067dda350e93420cdecca6ca4965f5ce42e`
 - **Primary Ecosystem**: JavaScript/TypeScript
 
 ## Quality Metrics
 - **ast_engine**: tree-sitter
-- **avg_cognitive_complexity**: 3.1
-- **avg_cyclomatic_complexity**: 3.02
-- **component_count**: 230
+- **avg_cognitive_complexity**: 3.09
+- **avg_cyclomatic_complexity**: 3.0
+- **component_count**: 232
 - **dead_code_count**: 17
 - **dead_code_symbols**: 17 entry(ies)
-- **duplication_pct**: 68.48
+- **duplication_pct**: 68.71
 - **file_complexities**: 25 entry(ies)
-- **files_analyzed**: 426
+- **files_analyzed**: 429
 - **fitness_passed**: False
 - **fitness_violation_count**: 20
 - **framework**: Next.js
 - **import_edges**: 100 entry(ies)
-- **loc**: 31808
+- **loc**: 32264
 - **max_cognitive_complexity**: 139
 - **max_cyclomatic_complexity**: 75
-- **sloc**: 25376
-- **test_file_count**: 52
+- **sloc**: 25739
+- **test_file_count**: 53
 
 # Architecture: PostHog/context-mill
 
 ## Context
 - **Repository**: `PostHog/context-mill`
-- **SHA**: `f779f22addff1f92f74d65e490c2d0783e9a0ed2`
+- **SHA**: `ea0dc067dda350e93420cdecca6ca4965f5ce42e`
 - **Ecosystem**: JavaScript/TypeScript
 - **Framework**: Next.js
 
@@ -49,33 +49,33 @@ graph TD;
   classDef atlasTarget fill:#005227,stroke:#8bd99b,stroke-width:1.5px,color:#a7f6b6
   classDef atlasAlert fill:#93000a,stroke:#ffb4ab,stroke-width:1.5px,color:#ffdad6
   classDef atlasMore fill:#252a31,stroke:#8d9199,stroke-dasharray:4 4,color:#c3c6cf
-    repo_root(["PostHog/context-mill (230 components)"]):::atlasRoot
-    subgraph sg_dir_0_example_apps["example-apps (229)"]
+    repo_root(["PostHog/context-mill (232 components)"]):::atlasRoot
+    subgraph sg_dir_0_example_apps["example-apps (231)"]
       direction TB
-      dir_0_example_apps["example-apps (229)"]:::atlasCategory
+      dir_0_example_apps["example-apps (231)"]:::atlasCategory
       sub_0_0_laravel["laravel (33)"]:::atlasWorkflow
       dir_0_example_apps --> sub_0_0_laravel
       sub_0_1_fastapi["fastapi (14)"]:::atlasWorkflow
       dir_0_example_apps --> sub_0_1_fastapi
       sub_0_2_elixir["elixir (12)"]:::atlasWorkflow
       dir_0_example_apps --> sub_0_2_elixir
-      sub_0_more["+36 more submodules (170)"]:::atlasMore
+      sub_0_more["+37 more submodules (172)"]:::atlasMore
       dir_0_example_apps --> sub_0_more
     end
     repo_root --> dir_0_example_apps
     dir_1__root_["(root) (1)"]:::atlasCategory
     repo_root --> dir_1__root_
     sub_0_1_fastapi -.->|"15 deps"| sub_0_0_laravel
+    sub_0_0_laravel -.->|"2 deps"| sub_0_more
     sub_0_more -.->|"2 deps"| sub_0_0_laravel
-    sub_0_0_laravel -.->|"1 dep"| sub_0_more
     linkStyle 6 stroke:#ba1a1a,stroke-width:2px,stroke-dasharray: 5 5
 ```
 
 ## Component Details
 
-Showing top 60 representative components out of 230 across 2 module group(s):
+Showing top 60 representative components out of 232 across 2 module group(s):
 
-- **Module `example-apps`** (229 components — UI_COMPONENT: 86, API_ROUTE: 54, module: 49)
+- **Module `example-apps`** (231 components — UI_COMPONENT: 86, API_ROUTE: 55, module: 49)
 - **Module `(root)`** (1 components — MODULE: 1)
 
 - **App** (`example-apps/react-react-router-7-framework/app/root.tsx`): UI_COMPONENT (deps: AuthProvider, ErrorBoundary, Header, Layout, Root, RootErrorBoundary (+1 more))
@@ -102,6 +102,7 @@ Showing top 60 representative components out of 230 across 2 module group(s):
 - **AuthService** (`example-apps/angular/src/app/services/auth.service.ts`): SERVICE (deps: PostHogService)
 - **Burrito** (`example-apps/react-vite/src/pages/Burrito.jsx`): UI_COMPONENT (deps: AuthProvider)
 - **Burrito** (`example-apps/remix/app/routes/burrito.tsx`): UI_COMPONENT (deps: AuthProvider)
+- **BurritoController** (`example-apps/java-spring-boot/src/main/java/com/posthog/example/controller/BurritoController.java`): API_ROUTE (deps: GlobalExceptionHandler)
 - **BurritoPage** (`example-apps/react-react-router-6/src/routes/Burrito.jsx`): UI_COMPONENT (deps: AuthProvider)
 - **BurritoPage** (`example-apps/react-react-router-7-data/app/routes/burrito.tsx`): UI_COMPONENT (deps: AuthProvider)
 - **BurritoPage** (`example-apps/react-react-router-7-declarative/src/routes/Burrito.tsx`): UI_COMPONENT (deps: AuthProvider)
@@ -120,6 +121,7 @@ Showing top 60 representative components out of 230 across 2 module group(s):
 - **Home** (`example-apps/react-vite/src/pages/Home.jsx`): UI_COMPONENT (deps: AuthProvider)
 - **HomeScreen** (`example-apps/expo/app/index.tsx`): UI_COMPONENT (deps: AuthProvider)
 - **Index** (`example-apps/remix/app/routes/_index.tsx`): UI_COMPONENT (deps: AuthProvider)
+- **PostHogConfiguration** (`example-apps/java-spring-boot/src/main/java/com/posthog/example/config/PostHogConfiguration.java`): CONFIG (deps: GlobalExceptionHandler)
 - **Profile** (`example-apps/react-vite/src/pages/Profile.jsx`): UI_COMPONENT (deps: AuthProvider)
 - **ProfilePage** (`example-apps/react-react-router-6/src/routes/Profile.jsx`): UI_COMPONENT (deps: AuthProvider)
 - **ProfilePage** (`example-apps/react-react-router-7-data/app/routes/profile.tsx`): UI_COMPONENT (deps: AuthProvider)
@@ -136,22 +138,20 @@ Showing top 60 representative components out of 230 across 2 module group(s):
 - **burrito** (`example-apps/flask/app/main/routes.py`): API_ROUTE (deps: User)
 - **dashboard** (`example-apps/fastapi/app/routers/main.py`): API_ROUTE (deps: User)
 - **dashboard** (`example-apps/flask/app/main/routes.py`): API_ROUTE (deps: User)
-- **home** (`example-apps/fastapi/app/routers/main.py`): API_ROUTE (deps: User)
-- **home** (`example-apps/flask/app/main/routes.py`): API_ROUTE (deps: User)
 
 ## 6-Dimension Repository Scorecard
 
-- **Overall Grade**: `F` (32.18/100)
-- **Technical Debt Score**: 67.82
-- **Estimated Remediation Effort**: 3353.40h
+- **Overall Grade**: `F` (32.16/100)
+- **Technical Debt Score**: 67.84
+- **Estimated Remediation Effort**: 3453.95h
 
 | Dimension | Grade | Score | Weight | Details |
 | :--- | :---: | :---: | :---: | :--- |
-| Code Quality | `F` | 29.92 | 0.20 | avg_cc=3.02, max_cc=75, duplication=68.48%, dead_code=17 |
-| Dependency Health | `A` | 96.65 | 0.15 | dependencies=13944, outdated=0, vulnerable=933, has_lockfile=True |
-| Maintainability | `F` | 0.00 | 0.15 | avg_cognitive=3.10, max_cognitive=139, fitness_violations=20, oversized_files=1 |
+| Code Quality | `F` | 30.00 | 0.20 | avg_cc=3.00, max_cc=75, duplication=68.71%, dead_code=17 |
+| Dependency Health | `A` | 96.39 | 0.15 | dependencies=13947, outdated=0, vulnerable=1006, has_lockfile=True |
+| Maintainability | `F` | 0.00 | 0.15 | avg_cognitive=3.09, max_cognitive=139, fitness_violations=20, oversized_files=2 |
 | Pipeline Health | `F` | 8.00 | 0.15 | workflows=8, operational_antipatterns=15, parallel_branches=True |
-| Security | `F` | 0.00 | 0.20 | vulnerabilities=3252, secrets=0, pipeline_security_findings=4 |
+| Security | `F` | 0.00 | 0.20 | vulnerabilities=3351, secrets=0, pipeline_security_findings=4 |
 | Test Coverage | `C` | 70.00 | 0.15 | coverage=unavailable, ci_test_job=True, test_files_detected=True |
 
 ## Architecture Fitness & Workspace Boundaries
@@ -173,13 +173,13 @@ Showing top 60 representative components out of 230 across 2 module group(s):
 - **[HIGH] `ATRUSS-ARCH-004` (CIRCULAR_DEPENDENCY)**: Circular dependency detected between architectural components. (ErrorBoundary -> Layout -> ErrorBoundary)
 - **[HIGH] `ATRUSS-ARCH-004` (CIRCULAR_DEPENDENCY)**: Circular dependency detected between architectural components. (HomeScreen -> RootNavigator -> HomeScreen)
 - **[HIGH] `ATRUSS-ARCH-004` (CIRCULAR_DEPENDENCY)**: Circular dependency detected between architectural components. (ProfileScreen -> RootNavigator -> ProfileScreen)
-- **[MEDIUM] `ATRUSS-ARCH-005` (COMPLEXITY_THRESHOLD)**: Repository duplication_pct (68.48) exceeds policy threshold (15.0).
+- **[MEDIUM] `ATRUSS-ARCH-005` (COMPLEXITY_THRESHOLD)**: Repository duplication_pct (68.71) exceeds policy threshold (15.0).
 - **[MEDIUM] `ATRUSS-ARCH-005` (COMPLEXITY_THRESHOLD)**: Repository max_cognitive_complexity (139.0) exceeds policy threshold (25.0).
 - **[MEDIUM] `ATRUSS-ARCH-005` (COMPLEXITY_THRESHOLD)**: Repository max_cyclomatic_complexity (75.0) exceeds policy threshold (20.0).
 
 ## Supply Chain Dependencies, Vulnerabilities & Secrets
 
-- **Dependencies Parsed**: 13944 | **Vulnerabilities**: 3252 | **Secrets**: 0
+- **Dependencies Parsed**: 13947 | **Vulnerabilities**: 3351 | **Secrets**: 0
 
 ### Known Vulnerabilities (OSV)
 - **[MEDIUM] `EEF-CVE-2026-105659`** `bandit` `1.5` (fixed: `none`, UNREACHABLE_DORMANT)
@@ -198,6 +198,7 @@ Showing top 60 representative components out of 230 across 2 module group(s):
 - **[MEDIUM] `EEF-CVE-2026-126334`** `phoenix_live_view` `1.0` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `EEF-CVE-2026-128361`** `phoenix` `1.7` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `EEF-CVE-2026-129344`** `phoenix` `1.7` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `EEF-CVE-2026-134907`** `phoenix_live_view` `1.0` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `EEF-CVE-2026-144442`** `phoenix_live_view` `1.0` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `EEF-CVE-2026-32689`** `phoenix` `1.7` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `EEF-CVE-2026-39803`** `bandit` `1.5` (fixed: `none`, UNREACHABLE_DORMANT)
@@ -218,7 +219,6 @@ Showing top 60 representative components out of 230 across 2 module group(s):
 - **[MEDIUM] `GHSA-22cc-p3c6-wpvm`** `h3` `1.15.5` (fixed: `none`, REACHABLE_FROM_RUNTIME)
 - **[MEDIUM] `GHSA-22cc-p3c6-wpvm`** `h3` `1.15.5` (fixed: `none`, REACHABLE_FROM_RUNTIME)
 - **[MEDIUM] `GHSA-22jm-h49p-29qw`** `@modelcontextprotocol/sdk` `1.26.0` (fixed: `none`, UNREACHABLE_DORMANT)
-- **[MEDIUM] `GHSA-2328-f5f3-gj25`** `node-forge` `1.3.3` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-2328-f5f3-gj25`** `node-forge` `1.3.3` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-2328-f5f3-gj25`** `node-forge` `1.3.3` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-2328-f5f3-gj25`** `node-forge` `1.3.3` (fixed: `none`, UNREACHABLE_DORMANT)
@@ -254,7 +254,7 @@ Showing top 60 representative components out of 230 across 2 module group(s):
 - `python-multipart` `0.0.9` (PyPI, `example-apps/fastapi/requirements.txt`)
 - `sqlalchemy` `2.0.0` (PyPI, `example-apps/fastapi/requirements.txt`)
 - `uvicorn` `0.27.0` (PyPI, `example-apps/fastapi/requirements.txt`)
-- ... (+13914 more dependencies)
+- ... (+13917 more dependencies)
 
 ## Section 7: Code-to-Cloud Deployment Traceability
 

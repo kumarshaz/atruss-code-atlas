@@ -2,7 +2,7 @@
   "$schema": "http://cyclonedx.org/schema/bom-1.6.schema.json",
   "bomFormat": "CycloneDX",
   "specVersion": "1.6",
-  "serialNumber": "urn:uuid:eeab322a-81bf-4611-995f-0b091ccf9715",
+  "serialNumber": "urn:uuid:5ab1494a-34a5-4d78-a101-0023665b5f62",
   "version": 1,
   "metadata": {
     "tools": {
@@ -16,9 +16,9 @@
     },
     "component": {
       "type": "application",
-      "bom-ref": "pkg:github/supabase/etl@16aa5703754bc78b303d04dffd2289c7382cb9c3",
+      "bom-ref": "pkg:github/supabase/etl@d8ca5dffbdeea3c4e12d15832f4150cebbc927c2",
       "name": "supabase/etl",
-      "version": "16aa5703754bc78b303d04dffd2289c7382cb9c3"
+      "version": "d8ca5dffbdeea3c4e12d15832f4150cebbc927c2"
     }
   },
   "components": [
@@ -1113,7 +1113,7 @@
         },
         {
           "name": "atruss:manifest_files",
-          "value": "crates/etl-destinations/Cargo.toml"
+          "value": "crates/etl-destinations/Cargo.toml,crates/etl-replicator/Cargo.toml"
         }
       ]
     },
@@ -3236,7 +3236,7 @@
         },
         {
           "name": "atruss:manifest_files",
-          "value": "crates/etl-benchmarks/Cargo.toml,crates/etl-destinations/Cargo.toml,crates/etl-examples/Cargo.toml,crates/etl-maintenance/Cargo.toml,crates/etl-postgres/Cargo.toml,crates/etl-replicator/Cargo.toml,crates/etl-telemetry/Cargo.toml,crates/etl/Cargo.toml,crates/xtask/Cargo.toml"
+          "value": "crates/etl-benchmarks/Cargo.toml,crates/etl-destinations/Cargo.toml,crates/etl-maintenance/Cargo.toml,crates/etl-postgres/Cargo.toml,crates/etl-replicator/Cargo.toml,crates/etl-telemetry/Cargo.toml,crates/etl/Cargo.toml,crates/xtask/Cargo.toml"
         }
       ]
     },
@@ -3387,7 +3387,7 @@
         },
         {
           "name": "atruss:manifest_files",
-          "value": "crates/etl-benchmarks/Cargo.toml,crates/etl-destinations/Cargo.toml,crates/etl/Cargo.toml"
+          "value": "crates/etl-destinations/Cargo.toml,crates/etl/Cargo.toml"
         }
       ]
     },
@@ -10899,7 +10899,7 @@
         },
         {
           "name": "atruss:manifest_files",
-          "value": "crates/etl-destinations/Cargo.toml"
+          "value": "crates/etl-destinations/Cargo.toml,crates/etl-replicator/Cargo.toml"
         }
       ]
     },
@@ -24314,7 +24314,7 @@
       "name": "cnfast",
       "version": "0.1.0",
       "purl": "pkg:npm/cnfast@0.1.0",
-      "scope": "required",
+      "scope": "optional",
       "licenses": [
         {
           "license": {
@@ -24329,11 +24329,11 @@
         },
         {
           "name": "atruss:is_direct",
-          "value": "true"
+          "value": "false"
         },
         {
           "name": "atruss:manifest_files",
-          "value": "site/package-lock.json,site/package.json"
+          "value": "site/package-lock.json"
         }
       ]
     },
@@ -38775,7 +38775,7 @@
   ],
   "dependencies": [
     {
-      "ref": "pkg:github/supabase/etl@16aa5703754bc78b303d04dffd2289c7382cb9c3",
+      "ref": "pkg:github/supabase/etl@d8ca5dffbdeea3c4e12d15832f4150cebbc927c2",
       "dependsOn": [
         "pkg:cargo/anyhow",
         "pkg:cargo/async-trait",
@@ -38868,7 +38868,6 @@
         "pkg:npm/%40types/react-dom@19.3.0",
         "pkg:npm/%40types/react@19.2.17",
         "pkg:npm/%40types/react@19.3.0",
-        "pkg:npm/cnfast@0.1.0",
         "pkg:npm/eslint-config-next@16.4.5",
         "pkg:npm/eslint@9.39.4",
         "pkg:npm/eslint@9.39.5",
@@ -45648,6 +45647,72 @@
         {
           "name": "atruss:reachability",
           "value": "UNREACHABLE_DORMANT"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "site/package-lock.json"
+        }
+      ]
+    },
+    {
+      "id": "GHSA-rfgr-cjwv-66j6",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/GHSA-rfgr-cjwv-66j6"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:npm/semver@6.3.1",
+          "versions": [
+            {
+              "version": "6.3.1",
+              "status": "affected"
+            }
+          ]
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "REACHABLE_FROM_CI"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "site/package-lock.json"
+        }
+      ]
+    },
+    {
+      "id": "GHSA-rfgr-cjwv-66j6",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/GHSA-rfgr-cjwv-66j6"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:npm/semver@7.8.5",
+          "versions": [
+            {
+              "version": "7.8.5",
+              "status": "affected"
+            }
+          ]
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "REACHABLE_FROM_CI"
         },
         {
           "name": "atruss:manifest_file",

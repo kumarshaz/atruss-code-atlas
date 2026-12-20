@@ -1,6 +1,6 @@
 {
   "repository": "zulip/docker-zulip",
-  "sha": "a47d2e4eb471bb7bde3b6772c0afd65e2008ee7f",
+  "sha": "c6f3587e674ad6cc463e2563612ae8c774cfeb36",
   "ecosystem": "JavaScript/TypeScript",
   "metrics": {
     "files_analyzed": 19,
@@ -426,6 +426,12 @@
             },
             {
               "uses": "hadolint/hadolint-action@2332a7b74a6de0dda2e2221d575162eba76ba5e5"
+            },
+            {
+              "uses": "hadolint/hadolint-action@2332a7b74a6de0dda2e2221d575162eba76ba5e5",
+              "with": {
+                "dockerfile": "postgresql/Dockerfile"
+              }
             }
           ]
         },
@@ -706,7 +712,7 @@
           "id": "lint",
           "name": "lint",
           "runner": "ubuntu-latest",
-          "steps_count": 2,
+          "steps_count": 3,
           "needs": [],
           "environment": null
         },
@@ -795,8 +801,8 @@
           "message": "HIGH: Job 'build' performs deployment without an upstream test job in its 'needs:' chain.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/dockerfile.yaml",
-          "start_line": 22,
-          "end_line": 57,
+          "start_line": 26,
+          "end_line": 61,
           "remediation": "Add a 'needs:' dependency on a test or verification job before executing deployment steps."
         },
         {
@@ -806,8 +812,8 @@
           "message": "CRITICAL: Job 'helm-lint' performs deployment without upstream test gates ('needs:' block is empty).",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/dockerfile.yaml",
-          "start_line": 82,
-          "end_line": 118,
+          "start_line": 86,
+          "end_line": 122,
           "remediation": "Add a 'needs:' dependency on a test or verification job before executing deployment steps."
         },
         {
@@ -817,8 +823,8 @@
           "message": "MEDIUM: Workflow installs dependencies without 'actions/cache' or setup action caching.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/dockerfile.yaml",
-          "start_line": 71,
-          "end_line": 71,
+          "start_line": 75,
+          "end_line": 75,
           "remediation": "Enable built-in caching on setup-* actions (e.g., cache: 'pip' or 'npm') or add an explicit actions/cache step."
         },
         {
@@ -828,8 +834,8 @@
           "message": "Job 'helm-test' step 6 interpolates untrusted event context or writes untrusted data to $GITHUB_ENV/$GITHUB_PATH.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/dockerfile.yaml",
-          "start_line": 157,
-          "end_line": 160,
+          "start_line": 161,
+          "end_line": 164,
           "remediation": "Pass untrusted GitHub context values through intermediate step 'env:' variables, quote shell expansions, and avoid writing untrusted data to $GITHUB_ENV or $GITHUB_PATH."
         },
         {
@@ -839,8 +845,8 @@
           "message": "Job 'helm-test' step 7 interpolates untrusted event context or writes untrusted data to $GITHUB_ENV/$GITHUB_PATH.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/dockerfile.yaml",
-          "start_line": 162,
-          "end_line": 167,
+          "start_line": 166,
+          "end_line": 171,
           "remediation": "Pass untrusted GitHub context values through intermediate step 'env:' variables, quote shell expansions, and avoid writing untrusted data to $GITHUB_ENV or $GITHUB_PATH."
         },
         {
@@ -851,7 +857,7 @@
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/dockerfile.yaml",
           "start_line": 12,
-          "end_line": 20,
+          "end_line": 24,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         },
         {
@@ -861,8 +867,8 @@
           "message": "Job 'build' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/dockerfile.yaml",
-          "start_line": 22,
-          "end_line": 57,
+          "start_line": 26,
+          "end_line": 61,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         },
         {
@@ -872,8 +878,8 @@
           "message": "Job 'helm-docs' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/dockerfile.yaml",
-          "start_line": 59,
-          "end_line": 81,
+          "start_line": 63,
+          "end_line": 85,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         },
         {
@@ -883,8 +889,8 @@
           "message": "Job 'helm-lint' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/dockerfile.yaml",
-          "start_line": 82,
-          "end_line": 118,
+          "start_line": 86,
+          "end_line": 122,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         },
         {
@@ -894,8 +900,8 @@
           "message": "Job 'helm-test' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/dockerfile.yaml",
-          "start_line": 120,
-          "end_line": 196,
+          "start_line": 124,
+          "end_line": 200,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         },
         {
@@ -905,8 +911,8 @@
           "message": "Job 'docker-compose-collect' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/dockerfile.yaml",
-          "start_line": 197,
-          "end_line": 208,
+          "start_line": 201,
+          "end_line": 212,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         },
         {
@@ -916,8 +922,8 @@
           "message": "Job 'docker-compose-test' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/dockerfile.yaml",
-          "start_line": 210,
-          "end_line": 288,
+          "start_line": 214,
+          "end_line": 292,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         }
       ],
@@ -1068,6 +1074,152 @@
         },
         "critical_nodes": [
           "push"
+        ],
+        "max_blast_radius": 0
+      }
+    },
+    {
+      "id": "postgresql-build.yaml",
+      "path": ".github/workflows/postgresql-build.yaml",
+      "name": "Build and push images to ghcr.io/zulip/zulip-postgresql",
+      "triggers": [
+        "schedule",
+        "workflow_dispatch",
+        "push",
+        "pull_request"
+      ],
+      "jobs": {
+        "build": {
+          "if": "github.repository_owner == 'zulip'",
+          "strategy": {
+            "fail-fast": false,
+            "matrix": {
+              "postgresql": [
+                18
+              ]
+            }
+          },
+          "runs-on": "ubuntu-latest",
+          "permissions": {
+            "contents": "read",
+            "packages": "write"
+          },
+          "steps": [
+            {
+              "name": "Checkout",
+              "uses": "actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0",
+              "with": {
+                "persist-credentials": false
+              }
+            },
+            {
+              "name": "Get the Zulip Server version",
+              "id": "zulip",
+              "run": "ref=$(sed -n 's/^ARG ZULIP_GIT_REF=//p' Dockerfile)\n[ -n \"$ref\" ]\necho \"ref=$ref\" >> \"$GITHUB_OUTPUT\"\n"
+            },
+            {
+              "name": "Set up QEMU",
+              "uses": "docker/setup-qemu-action@99012661954931238ded8c8b007157a8430204e1",
+              "with": {
+                "platforms": "arm64"
+              }
+            },
+            {
+              "name": "Set up Docker Buildx",
+              "uses": "docker/setup-buildx-action@d7f5e7f509e45cec5c76c4d5afdd7de93d0b3df5"
+            },
+            {
+              "name": "Log in to GHCR",
+              "if": "github.event_name != 'pull_request'",
+              "uses": "docker/login-action@650006c6eb7dba73a995cc03b0b2d7f5ca915bee",
+              "with": {
+                "registry": "ghcr.io",
+                "username": "${{ github.actor }}",
+                "password": "${{ secrets.GITHUB_TOKEN }}"
+              }
+            },
+            {
+              "name": "Build and push Docker image",
+              "uses": "docker/build-push-action@f9f3042f7e2789586610d6e8b85c8f03e5195baf",
+              "with": {
+                "context": "postgresql",
+                "platforms": "linux/amd64,linux/arm64",
+                "pull": true,
+                "push": "${{ github.event_name != 'pull_request' }}",
+                "tags": "${{ env.PACKAGE_NAME }}:${{ matrix.postgresql }}",
+                "build-args": "POSTGRESQL_VERSION=${{ matrix.postgresql }}\nZULIP_GIT_REF=${{ steps.zulip.outputs.ref }}\n",
+                "labels": "org.opencontainers.image.source=https://github.com/zulip/docker-zulip\norg.opencontainers.image.description=PostgreSQL ${{ matrix.postgresql }} for Zulip Server\n",
+                "annotations": "index:org.opencontainers.image.source=https://github.com/zulip/docker-zulip\nindex:org.opencontainers.image.description=PostgreSQL ${{ matrix.postgresql }} for Zulip Server\n"
+              }
+            },
+            {
+              "name": "Inspect image",
+              "if": "github.event_name != 'pull_request'",
+              "run": "docker buildx imagetools inspect \"${PACKAGE_NAME}:${POSTGRESQL_VERSION}\"",
+              "env": {
+                "POSTGRESQL_VERSION": "${{ matrix.postgresql }}"
+              }
+            }
+          ]
+        }
+      },
+      "job_nodes": [
+        {
+          "id": "build",
+          "name": "build",
+          "runner": "ubuntu-latest",
+          "steps_count": 7,
+          "needs": [],
+          "environment": null
+        }
+      ],
+      "dag_metrics": {
+        "node_count": 1,
+        "edge_count": 0,
+        "is_valid_dag": true,
+        "max_depth": 0
+      },
+      "findings": [
+        "[CRITICAL] NO_TEST_GATE: CRITICAL: Job 'build' performs deployment without upstream test gates ('needs:' block is empty).",
+        "[LOW] NO_TIMEOUT: Job 'build' omits 'timeout-minutes', risking 360-minute hung runners."
+      ],
+      "anti_patterns": [
+        {
+          "rule_id": "ATRUSS-PIPE-001",
+          "type": "NO_TEST_GATE",
+          "severity": "CRITICAL",
+          "message": "CRITICAL: Job 'build' performs deployment without upstream test gates ('needs:' block is empty).",
+          "entity_type": "PIPELINE",
+          "file_source": ".github/workflows/postgresql-build.yaml",
+          "start_line": 33,
+          "end_line": 102,
+          "remediation": "Add a 'needs:' dependency on a test or verification job before executing deployment steps."
+        },
+        {
+          "rule_id": "ATRUSS-PIPE-012",
+          "type": "NO_TIMEOUT",
+          "severity": "LOW",
+          "message": "Job 'build' omits 'timeout-minutes', risking 360-minute hung runners.",
+          "entity_type": "PIPELINE",
+          "file_source": ".github/workflows/postgresql-build.yaml",
+          "start_line": 33,
+          "end_line": 102,
+          "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
+        }
+      ],
+      "cross_workflow_edges": [],
+      "blast_radius": {
+        "betweenness_centrality": {
+          "build": 0.0
+        },
+        "pagerank": {
+          "build": 1.0
+        },
+        "downstream_impact": {
+          "build": []
+        },
+        "critical_nodes": [
+          "build"
         ],
         "max_blast_radius": 0
       }
@@ -1388,7 +1540,7 @@
   ],
   "architecture_components": [
     {
-      "name": "878de902-a8e0-4a76-b260-fb5153b67253",
+      "name": "50585743-ccc3-47be-9911-7064eacdc521",
       "type": "MODULE",
       "file": "package.json",
       "ecosystem": "react_ts_js",
@@ -1507,7 +1659,7 @@
     "overall_score": 56.33,
     "overall_grade": "F",
     "technical_debt_score": 43.67,
-    "remediation_hours": 67.92,
+    "remediation_hours": 70.42,
     "dimensions": {
       "code_quality": {
         "name": "Code Quality",
@@ -1549,7 +1701,7 @@
         "score": 0.0,
         "grade": "F",
         "weight": 0.15,
-        "details": "workflows=7, operational_antipatterns=22, parallel_branches=True"
+        "details": "workflows=8, operational_antipatterns=24, parallel_branches=True"
       }
     }
   },
@@ -2332,7 +2484,7 @@
       "severity": "MEDIUM",
       "cvss_score": null,
       "summary": "",
-      "reachability": "UNREACHABLE_DORMANT",
+      "reachability": "REACHABLE_FROM_CI",
       "manifest_file": "docs/uv.lock",
       "line": 286
     },
@@ -2345,7 +2497,7 @@
       "severity": "MEDIUM",
       "cvss_score": null,
       "summary": "",
-      "reachability": "UNREACHABLE_DORMANT",
+      "reachability": "REACHABLE_FROM_CI",
       "manifest_file": "docs/uv.lock",
       "line": 286
     },
@@ -2649,21 +2801,21 @@
       "relationship": "DEPLOYS_TO"
     },
     {
-      "source": "878de902-a8e0-4a76-b260-fb5153b67253",
+      "source": "50585743-ccc3-47be-9911-7064eacdc521",
       "source_type": "code_module",
       "target": "dockerfile-build.yaml#build",
       "target_type": "ci_job",
       "relationship": "BUILT_BY"
     },
     {
-      "source": "878de902-a8e0-4a76-b260-fb5153b67253",
+      "source": "50585743-ccc3-47be-9911-7064eacdc521",
       "source_type": "code_module",
       "target": "dockerfile.yaml#build",
       "target_type": "ci_job",
       "relationship": "BUILT_BY"
     },
     {
-      "source": "878de902-a8e0-4a76-b260-fb5153b67253",
+      "source": "50585743-ccc3-47be-9911-7064eacdc521",
       "source_type": "code_module",
       "target": "Dockerfile",
       "target_type": "container",
@@ -2680,6 +2832,13 @@
       "source": "ci/config",
       "source_type": "code_module",
       "target": ".github/workflows/dockerfile.yaml",
+      "target_type": "container",
+      "relationship": "PACKAGED_BY"
+    },
+    {
+      "source": "ci/config",
+      "source_type": "code_module",
+      "target": "postgresql/Dockerfile",
       "target_type": "container",
       "relationship": "PACKAGED_BY"
     },
@@ -2841,6 +3000,13 @@
       "source": "helm/zulip",
       "source_type": "code_module",
       "target": "Dockerfile",
+      "target_type": "container",
+      "relationship": "PACKAGED_BY"
+    },
+    {
+      "source": "helm/zulip",
+      "source_type": "code_module",
+      "target": "postgresql/Dockerfile",
       "target_type": "container",
       "relationship": "PACKAGED_BY"
     },
@@ -3069,6 +3235,167 @@
       "relationship": "PACKAGED_BY"
     },
     {
+      "source": "postgresql",
+      "source_type": "code_module",
+      "target": "dockerfile.yaml#lint",
+      "target_type": "ci_job",
+      "relationship": "BUILT_BY"
+    },
+    {
+      "source": "postgresql",
+      "source_type": "code_module",
+      "target": "postgresql-build.yaml#build",
+      "target_type": "ci_job",
+      "relationship": "BUILT_BY"
+    },
+    {
+      "source": "postgresql",
+      "source_type": "code_module",
+      "target": ".github/workflows/dockerfile.yaml",
+      "target_type": "container",
+      "relationship": "PACKAGED_BY"
+    },
+    {
+      "source": "postgresql",
+      "source_type": "code_module",
+      "target": "Dockerfile",
+      "target_type": "container",
+      "relationship": "PACKAGED_BY"
+    },
+    {
+      "source": "postgresql",
+      "source_type": "code_module",
+      "target": "postgresql/Dockerfile",
+      "target_type": "container",
+      "relationship": "PACKAGED_BY"
+    },
+    {
+      "source": "postgresql",
+      "source_type": "code_module",
+      "target": "helm/zulip/Chart.yaml",
+      "target_type": "iac",
+      "relationship": "PACKAGED_BY"
+    },
+    {
+      "source": "postgresql",
+      "source_type": "code_module",
+      "target": "helm/zulip/ci/certificates-values.yaml",
+      "target_type": "iac",
+      "relationship": "PACKAGED_BY"
+    },
+    {
+      "source": "postgresql",
+      "source_type": "code_module",
+      "target": "helm/zulip/ci/existing-pvc-values.yaml",
+      "target_type": "iac",
+      "relationship": "PACKAGED_BY"
+    },
+    {
+      "source": "postgresql",
+      "source_type": "code_module",
+      "target": "helm/zulip/ci/existing-secrets-values.yaml",
+      "target_type": "iac",
+      "relationship": "PACKAGED_BY"
+    },
+    {
+      "source": "postgresql",
+      "source_type": "code_module",
+      "target": "helm/zulip/ci/external-services-values.yaml",
+      "target_type": "iac",
+      "relationship": "PACKAGED_BY"
+    },
+    {
+      "source": "postgresql",
+      "source_type": "code_module",
+      "target": "helm/zulip/ci/external-valuefrom-values.yaml",
+      "target_type": "iac",
+      "relationship": "PACKAGED_BY"
+    },
+    {
+      "source": "postgresql",
+      "source_type": "code_module",
+      "target": "helm/zulip/ci/extra-objects-values.yaml",
+      "target_type": "iac",
+      "relationship": "PACKAGED_BY"
+    },
+    {
+      "source": "postgresql",
+      "source_type": "code_module",
+      "target": "helm/zulip/ci/ingress-values.yaml",
+      "target_type": "iac",
+      "relationship": "PACKAGED_BY"
+    },
+    {
+      "source": "postgresql",
+      "source_type": "code_module",
+      "target": "helm/zulip/ci/loadbalancer-values.yaml",
+      "target_type": "iac",
+      "relationship": "PACKAGED_BY"
+    },
+    {
+      "source": "postgresql",
+      "source_type": "code_module",
+      "target": "helm/zulip/ci/metadata-values.yaml",
+      "target_type": "iac",
+      "relationship": "PACKAGED_BY"
+    },
+    {
+      "source": "postgresql",
+      "source_type": "code_module",
+      "target": "helm/zulip/ci/persistence-values.yaml",
+      "target_type": "iac",
+      "relationship": "PACKAGED_BY"
+    },
+    {
+      "source": "postgresql",
+      "source_type": "code_module",
+      "target": "helm/zulip/ci/post-setup-values.yaml",
+      "target_type": "iac",
+      "relationship": "PACKAGED_BY"
+    },
+    {
+      "source": "postgresql",
+      "source_type": "code_module",
+      "target": "helm/zulip/ci/serviceaccount-values.yaml",
+      "target_type": "iac",
+      "relationship": "PACKAGED_BY"
+    },
+    {
+      "source": "postgresql",
+      "source_type": "code_module",
+      "target": "helm/zulip/ci/sidecar-values.yaml",
+      "target_type": "iac",
+      "relationship": "PACKAGED_BY"
+    },
+    {
+      "source": "postgresql",
+      "source_type": "code_module",
+      "target": "helm/zulip/ci/simple-values.yaml",
+      "target_type": "iac",
+      "relationship": "PACKAGED_BY"
+    },
+    {
+      "source": "postgresql",
+      "source_type": "code_module",
+      "target": "helm/zulip/ci/valuefrom-values.yaml",
+      "target_type": "iac",
+      "relationship": "PACKAGED_BY"
+    },
+    {
+      "source": "postgresql",
+      "source_type": "code_module",
+      "target": "helm/zulip/tests/subchart_propagation_test.yaml",
+      "target_type": "iac",
+      "relationship": "PACKAGED_BY"
+    },
+    {
+      "source": "postgresql",
+      "source_type": "code_module",
+      "target": "helm/zulip/values.yaml",
+      "target_type": "iac",
+      "relationship": "PACKAGED_BY"
+    },
+    {
       "source": "Dockerfile",
       "source_type": "container",
       "target": "dockerfile-build.yaml#build",
@@ -3084,6 +3411,153 @@
     },
     {
       "source": "Dockerfile",
+      "source_type": "container",
+      "target": "postgresql-build.yaml#build",
+      "target_type": "ci_job",
+      "relationship": "BUILT_BY"
+    },
+    {
+      "source": "Dockerfile",
+      "source_type": "container",
+      "target": "helm/zulip/values.yaml",
+      "target_type": "iac",
+      "relationship": "PACKAGED_BY"
+    },
+    {
+      "source": "postgresql/Dockerfile",
+      "source_type": "container",
+      "target": "dockerfile.yaml#lint",
+      "target_type": "ci_job",
+      "relationship": "BUILT_BY"
+    },
+    {
+      "source": "postgresql/Dockerfile",
+      "source_type": "container",
+      "target": "postgresql-build.yaml#build",
+      "target_type": "ci_job",
+      "relationship": "BUILT_BY"
+    },
+    {
+      "source": "postgresql/Dockerfile",
+      "source_type": "container",
+      "target": "helm/zulip/Chart.yaml",
+      "target_type": "iac",
+      "relationship": "PACKAGED_BY"
+    },
+    {
+      "source": "postgresql/Dockerfile",
+      "source_type": "container",
+      "target": "helm/zulip/ci/certificates-values.yaml",
+      "target_type": "iac",
+      "relationship": "PACKAGED_BY"
+    },
+    {
+      "source": "postgresql/Dockerfile",
+      "source_type": "container",
+      "target": "helm/zulip/ci/existing-pvc-values.yaml",
+      "target_type": "iac",
+      "relationship": "PACKAGED_BY"
+    },
+    {
+      "source": "postgresql/Dockerfile",
+      "source_type": "container",
+      "target": "helm/zulip/ci/existing-secrets-values.yaml",
+      "target_type": "iac",
+      "relationship": "PACKAGED_BY"
+    },
+    {
+      "source": "postgresql/Dockerfile",
+      "source_type": "container",
+      "target": "helm/zulip/ci/external-services-values.yaml",
+      "target_type": "iac",
+      "relationship": "PACKAGED_BY"
+    },
+    {
+      "source": "postgresql/Dockerfile",
+      "source_type": "container",
+      "target": "helm/zulip/ci/external-valuefrom-values.yaml",
+      "target_type": "iac",
+      "relationship": "PACKAGED_BY"
+    },
+    {
+      "source": "postgresql/Dockerfile",
+      "source_type": "container",
+      "target": "helm/zulip/ci/extra-objects-values.yaml",
+      "target_type": "iac",
+      "relationship": "PACKAGED_BY"
+    },
+    {
+      "source": "postgresql/Dockerfile",
+      "source_type": "container",
+      "target": "helm/zulip/ci/ingress-values.yaml",
+      "target_type": "iac",
+      "relationship": "PACKAGED_BY"
+    },
+    {
+      "source": "postgresql/Dockerfile",
+      "source_type": "container",
+      "target": "helm/zulip/ci/loadbalancer-values.yaml",
+      "target_type": "iac",
+      "relationship": "PACKAGED_BY"
+    },
+    {
+      "source": "postgresql/Dockerfile",
+      "source_type": "container",
+      "target": "helm/zulip/ci/metadata-values.yaml",
+      "target_type": "iac",
+      "relationship": "PACKAGED_BY"
+    },
+    {
+      "source": "postgresql/Dockerfile",
+      "source_type": "container",
+      "target": "helm/zulip/ci/persistence-values.yaml",
+      "target_type": "iac",
+      "relationship": "PACKAGED_BY"
+    },
+    {
+      "source": "postgresql/Dockerfile",
+      "source_type": "container",
+      "target": "helm/zulip/ci/post-setup-values.yaml",
+      "target_type": "iac",
+      "relationship": "PACKAGED_BY"
+    },
+    {
+      "source": "postgresql/Dockerfile",
+      "source_type": "container",
+      "target": "helm/zulip/ci/serviceaccount-values.yaml",
+      "target_type": "iac",
+      "relationship": "PACKAGED_BY"
+    },
+    {
+      "source": "postgresql/Dockerfile",
+      "source_type": "container",
+      "target": "helm/zulip/ci/sidecar-values.yaml",
+      "target_type": "iac",
+      "relationship": "PACKAGED_BY"
+    },
+    {
+      "source": "postgresql/Dockerfile",
+      "source_type": "container",
+      "target": "helm/zulip/ci/simple-values.yaml",
+      "target_type": "iac",
+      "relationship": "PACKAGED_BY"
+    },
+    {
+      "source": "postgresql/Dockerfile",
+      "source_type": "container",
+      "target": "helm/zulip/ci/valuefrom-values.yaml",
+      "target_type": "iac",
+      "relationship": "PACKAGED_BY"
+    },
+    {
+      "source": "postgresql/Dockerfile",
+      "source_type": "container",
+      "target": "helm/zulip/tests/subchart_propagation_test.yaml",
+      "target_type": "iac",
+      "relationship": "PACKAGED_BY"
+    },
+    {
+      "source": "postgresql/Dockerfile",
       "source_type": "container",
       "target": "helm/zulip/values.yaml",
       "target_type": "iac",

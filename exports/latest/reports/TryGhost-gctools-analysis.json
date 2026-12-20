@@ -1,18 +1,18 @@
 {
   "repository": "TryGhost/gctools",
-  "sha": "e2f4427720181d0c2242ef5bb25643e4ac4cbfdd",
+  "sha": "f7207277c88fd25ad0eeb7b58445675033b766f9",
   "ecosystem": "JavaScript/TypeScript",
   "metrics": {
     "files_analyzed": 194,
-    "loc": 29564,
-    "sloc": 24689,
+    "loc": 29954,
+    "sloc": 25010,
     "component_count": 1,
-    "avg_cyclomatic_complexity": 3.96,
+    "avg_cyclomatic_complexity": 3.97,
     "max_cyclomatic_complexity": 87,
     "ast_engine": "tree-sitter",
     "avg_cognitive_complexity": 5.23,
     "max_cognitive_complexity": 242,
-    "duplication_pct": 89.39,
+    "duplication_pct": 89.33,
     "dead_code_count": 0,
     "dead_code_symbols": [],
     "file_complexities": [
@@ -95,6 +95,12 @@
         "cognitive": 56
       },
       {
+        "file": "tasks/add-member-comp-from-csv.js",
+        "loc": 289,
+        "cyclomatic": 37,
+        "cognitive": 54
+      },
+      {
         "file": "tasks/add-preview.js",
         "loc": 218,
         "cyclomatic": 22,
@@ -159,12 +165,6 @@
         "loc": 266,
         "cyclomatic": 17,
         "cognitive": 36
-      },
-      {
-        "file": "commands/member-newsletter-backup.js",
-        "loc": 159,
-        "cyclomatic": 28,
-        "cognitive": 34
       }
     ],
     "import_edges": [
@@ -225,7 +225,22 @@
       },
       {
         "source_file": "commands/add-member-comp-from-csv.js",
+        "target_symbol": "email",
+        "confidence": 0.8
+      },
+      {
+        "source_file": "commands/add-member-comp-from-csv.js",
+        "target_symbol": "getDryRunTable",
+        "confidence": 0.8
+      },
+      {
+        "source_file": "commands/add-member-comp-from-csv.js",
         "target_symbol": "getTaskRunner",
+        "confidence": 0.8
+      },
+      {
+        "source_file": "commands/add-member-comp-from-csv.js",
+        "target_symbol": "isDryRun",
         "confidence": 0.8
       },
       {
@@ -652,21 +667,6 @@
         "source_file": "commands/content-stats.js",
         "target_symbol": "setup",
         "confidence": 0.8
-      },
-      {
-        "source_file": "commands/content-stats.js",
-        "target_symbol": "ui",
-        "confidence": 0.5
-      },
-      {
-        "source_file": "commands/dedupe-members-csv.js",
-        "target_symbol": "dedupeMembers",
-        "confidence": 0.5
-      },
-      {
-        "source_file": "commands/dedupe-members-csv.js",
-        "target_symbol": "getTaskRunner",
-        "confidence": 0.8
       }
     ],
     "test_file_count": 41,
@@ -827,17 +827,17 @@
     }
   ],
   "scorecard": {
-    "overall_score": 74.28,
+    "overall_score": 74.27,
     "overall_grade": "C",
-    "technical_debt_score": 25.72,
-    "remediation_hours": 31.31,
+    "technical_debt_score": 25.73,
+    "remediation_hours": 31.3,
     "dimensions": {
       "code_quality": {
         "name": "Code Quality",
-        "score": 46.16,
+        "score": 46.12,
         "grade": "F",
         "weight": 0.2,
-        "details": "avg_cc=3.96, max_cc=87, duplication=89.39%, dead_code=0"
+        "details": "avg_cc=3.97, max_cc=87, duplication=89.33%, dead_code=0"
       },
       "security": {
         "name": "Security",
@@ -879,9 +879,9 @@
   "dependencies": [
     {
       "name": "@inquirer/confirm",
-      "version": "7.0.0",
+      "version": "8.0.0",
       "ecosystem": "npm",
-      "purl": "pkg:npm/%40inquirer/confirm@7.0.0",
+      "purl": "pkg:npm/%40inquirer/confirm@8.0.0",
       "manifest_file": "package.json",
       "line": 28,
       "is_direct": true,
@@ -918,9 +918,9 @@
     },
     {
       "name": "@tryghost/listr-smart-renderer",
-      "version": "0.16.9",
+      "version": "0.16.11",
       "ecosystem": "npm",
-      "purl": "pkg:npm/%40tryghost/listr-smart-renderer@0.16.9",
+      "purl": "pkg:npm/%40tryghost/listr-smart-renderer@0.16.11",
       "manifest_file": "package.json",
       "line": 31,
       "is_direct": true,
@@ -931,9 +931,9 @@
     },
     {
       "name": "@tryghost/mg-assetscraper-db",
-      "version": "0.14.9",
+      "version": "0.14.11",
       "ecosystem": "npm",
-      "purl": "pkg:npm/%40tryghost/mg-assetscraper-db@0.14.9",
+      "purl": "pkg:npm/%40tryghost/mg-assetscraper-db@0.14.11",
       "manifest_file": "package.json",
       "line": 32,
       "is_direct": true,
@@ -944,9 +944,9 @@
     },
     {
       "name": "@tryghost/mg-fs-utils",
-      "version": "0.27.9",
+      "version": "0.27.11",
       "ecosystem": "npm",
-      "purl": "pkg:npm/%40tryghost/mg-fs-utils@0.27.9",
+      "purl": "pkg:npm/%40tryghost/mg-fs-utils@0.27.11",
       "manifest_file": "package.json",
       "line": 33,
       "is_direct": true,
@@ -957,9 +957,9 @@
     },
     {
       "name": "@tryghost/mg-ghost-authors",
-      "version": "0.11.9",
+      "version": "0.11.11",
       "ecosystem": "npm",
-      "purl": "pkg:npm/%40tryghost/mg-ghost-authors@0.11.9",
+      "purl": "pkg:npm/%40tryghost/mg-ghost-authors@0.11.11",
       "manifest_file": "package.json",
       "line": 34,
       "is_direct": true,
@@ -1087,9 +1087,9 @@
     },
     {
       "name": "glob",
-      "version": "15.0.3",
+      "version": "15.0.5",
       "ecosystem": "npm",
-      "purl": "pkg:npm/glob@15.0.3",
+      "purl": "pkg:npm/glob@15.0.5",
       "manifest_file": "package.json",
       "line": 44,
       "is_direct": true,
@@ -1113,9 +1113,9 @@
     },
     {
       "name": "inquirer",
-      "version": "15.0.0",
+      "version": "16.0.0",
       "ecosystem": "npm",
-      "purl": "pkg:npm/inquirer@15.0.0",
+      "purl": "pkg:npm/inquirer@16.0.0",
       "manifest_file": "package.json",
       "line": 46,
       "is_direct": true,
@@ -1230,9 +1230,9 @@
     },
     {
       "name": "oxfmt",
-      "version": "0.82.0",
+      "version": "0.83.0",
       "ecosystem": "npm",
-      "purl": "pkg:npm/oxfmt@0.82.0",
+      "purl": "pkg:npm/oxfmt@0.83.0",
       "manifest_file": "package.json",
       "line": 58,
       "is_direct": true,
@@ -1243,9 +1243,9 @@
     },
     {
       "name": "oxlint",
-      "version": "1.97.0",
+      "version": "1.98.0",
       "ecosystem": "npm",
-      "purl": "pkg:npm/oxlint@1.97.0",
+      "purl": "pkg:npm/oxlint@1.98.0",
       "manifest_file": "package.json",
       "line": 59,
       "is_direct": true,
@@ -1262,7 +1262,7 @@
       "rule_id": "ATRUSS-ARCH-005",
       "type": "COMPLEXITY_THRESHOLD",
       "severity": "MEDIUM",
-      "message": "Repository duplication_pct (89.39) exceeds policy threshold (15.0).",
+      "message": "Repository duplication_pct (89.33) exceeds policy threshold (15.0).",
       "source_component": "tasks/inline-media.js",
       "target_component": "duplication_pct",
       "source_layer": "REPOSITORY",
@@ -1300,14 +1300,14 @@
   ],
   "code_to_cloud_edges": [
     {
-      "source": "4c5c2218-8d64-4841-9b46-355dd20eb2f0",
+      "source": "afeb752c-5652-4e75-a31f-94668bbc3402",
       "source_type": "code_module",
       "target": "test.yml#build",
       "target_type": "ci_job",
       "relationship": "BUILT_BY"
     },
     {
-      "source": "4c5c2218-8d64-4841-9b46-355dd20eb2f0",
+      "source": "afeb752c-5652-4e75-a31f-94668bbc3402",
       "source_type": "code_module",
       "target": "test.yml#required-checks-pass",
       "target_type": "ci_job",

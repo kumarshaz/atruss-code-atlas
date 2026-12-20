@@ -6,34 +6,34 @@ description: Arc42 and Pipeline report for grafana/traces-drilldown
 # Repository Architecture Analysis: grafana/traces-drilldown
 
 ## Metadata
-- **SHA**: `611b0866797c5dacc40dc70fa603841987113a32`
+- **SHA**: `922cf7baccc8637ab2f2dd449bdedf0e6f9b63ea`
 - **Primary Ecosystem**: JavaScript/TypeScript
 
 ## Quality Metrics
 - **ast_engine**: tree-sitter
-- **avg_cognitive_complexity**: 2.61
-- **avg_cyclomatic_complexity**: 2.96
-- **component_count**: 59
+- **avg_cognitive_complexity**: 2.62
+- **avg_cyclomatic_complexity**: 2.99
+- **component_count**: 60
 - **dead_code_count**: 1
 - **dead_code_symbols**: 1 entry(ies)
-- **duplication_pct**: 76.26
+- **duplication_pct**: 76.34
 - **file_complexities**: 25 entry(ies)
-- **files_analyzed**: 226
+- **files_analyzed**: 230
 - **fitness_passed**: False
 - **fitness_violation_count**: 4
 - **framework**: React (Vite)
 - **import_edges**: 100 entry(ies)
-- **loc**: 30621
+- **loc**: 31465
 - **max_cognitive_complexity**: 99
 - **max_cyclomatic_complexity**: 62
-- **sloc**: 25519
-- **test_file_count**: 62
+- **sloc**: 26297
+- **test_file_count**: 64
 
 # Architecture: grafana/traces-drilldown
 
 ## Context
 - **Repository**: `grafana/traces-drilldown`
-- **SHA**: `611b0866797c5dacc40dc70fa603841987113a32`
+- **SHA**: `922cf7baccc8637ab2f2dd449bdedf0e6f9b63ea`
 - **Ecosystem**: JavaScript/TypeScript
 - **Framework**: React (Vite)
 
@@ -49,11 +49,11 @@ graph TD;
   classDef atlasTarget fill:#005227,stroke:#8bd99b,stroke-width:1.5px,color:#a7f6b6
   classDef atlasAlert fill:#93000a,stroke:#ffb4ab,stroke-width:1.5px,color:#ffdad6
   classDef atlasMore fill:#252a31,stroke:#8d9199,stroke-dasharray:4 4,color:#c3c6cf
-    repo_root(["grafana/traces-drilldown (59 components)"]):::atlasRoot
-    subgraph sg_dir_0_src["src (55)"]
+    repo_root(["grafana/traces-drilldown (60 components)"]):::atlasRoot
+    subgraph sg_dir_0_src["src (56)"]
       direction TB
-      dir_0_src["src (55)"]:::atlasCategory
-      sub_0_0_components["components (33)"]:::atlasWorkflow
+      dir_0_src["src (56)"]:::atlasCategory
+      sub_0_0_components["components (34)"]:::atlasWorkflow
       dir_0_src --> sub_0_0_components
       sub_0_1_exposedComponents["exposedComponents (6)"]:::atlasWorkflow
       dir_0_src --> sub_0_1_exposedComponents
@@ -96,6 +96,7 @@ graph TD;
 - **ExceptionAccordionContent** (`src/components/Explore/TracesByService/Tabs/Exceptions/accordion/ExceptionAccordion.tsx`): UI_COMPONENT (deps: ExceptionComparison, ExceptionTraceResults, ExceptionsTable)
 - **ExceptionComparison** (`src/components/Explore/TracesByService/Tabs/Exceptions/accordion/ExceptionComparison.tsx`): UI_COMPONENT
 - **ExceptionTraceResults** (`src/components/Explore/TracesByService/Tabs/Exceptions/accordion/ExceptionTraceResults.tsx`): UI_COMPONENT
+- **AddToNotebookModal** (`src/components/Explore/actions/AddToNotebookModal.tsx`): UI_COMPONENT
 - **IncludeExcludeButtons** (`src/components/Explore/actions/IncludeExcludeButtons.tsx`): UI_COMPONENT
 - **ShareExplorationAction** (`src/components/Explore/actions/ShareExplorationAction.tsx`): UI_COMPONENT
 - **AddToDashboardModal** (`src/components/Explore/actions/addToDashboard/AddToDashboardModal.tsx`): UI_COMPONENT
@@ -136,21 +137,21 @@ graph TD;
 
 - **Overall Grade**: `F` (48.33/100)
 - **Technical Debt Score**: 51.67
-- **Estimated Remediation Effort**: 62.92h
+- **Estimated Remediation Effort**: 62.94h
 
 | Dimension | Grade | Score | Weight | Details |
 | :--- | :---: | :---: | :---: | :--- |
-| Code Quality | `F` | 48.00 | 0.20 | avg_cc=2.96, max_cc=62, duplication=76.26%, dead_code=1 |
+| Code Quality | `F` | 48.00 | 0.20 | avg_cc=2.99, max_cc=62, duplication=76.34%, dead_code=1 |
 | Dependency Health | `A` | 99.88 | 0.15 | dependencies=1285, outdated=0, vulnerable=3, has_lockfile=True |
-| Maintainability | `F` | 25.00 | 0.15 | avg_cognitive=2.61, max_cognitive=99, fitness_violations=4, oversized_files=6 |
-| Pipeline Health | `F` | 2.00 | 0.15 | workflows=13, operational_antipatterns=10, parallel_branches=False |
+| Maintainability | `F` | 25.00 | 0.15 | avg_cognitive=2.62, max_cognitive=99, fitness_violations=4, oversized_files=6 |
+| Pipeline Health | `F` | 2.00 | 0.15 | workflows=14, operational_antipatterns=10, parallel_branches=False |
 | Security | `F` | 46.00 | 0.20 | vulnerabilities=6, secrets=0, pipeline_security_findings=1 |
 | Test Coverage | `C` | 70.00 | 0.15 | coverage=unavailable, ci_test_job=True, test_files_detected=True |
 
 ## Architecture Fitness & Workspace Boundaries
 
 - **[HIGH] `ATRUSS-ARCH-004` (CIRCULAR_DEPENDENCY)**: Circular dependency detected between architectural components. (ExceptionAccordionContent -> ExceptionsTable -> ExceptionAccordionContent)
-- **[MEDIUM] `ATRUSS-ARCH-005` (COMPLEXITY_THRESHOLD)**: Repository duplication_pct (76.26) exceeds policy threshold (15.0).
+- **[MEDIUM] `ATRUSS-ARCH-005` (COMPLEXITY_THRESHOLD)**: Repository duplication_pct (76.34) exceeds policy threshold (15.0).
 - **[MEDIUM] `ATRUSS-ARCH-005` (COMPLEXITY_THRESHOLD)**: Repository max_cognitive_complexity (99.0) exceeds policy threshold (25.0).
 - **[MEDIUM] `ATRUSS-ARCH-005` (COMPLEXITY_THRESHOLD)**: Repository max_cyclomatic_complexity (62.0) exceeds policy threshold (20.0).
 
@@ -210,7 +211,7 @@ flowchart LR
     classDef atlasTarget fill:#005227,stroke:#8bd99b,stroke-width:1.5px,color:#a7f6b6
     subgraph code_modules["Code Modules"]
         mod__config[".config"]:::atlasCategory
-        mod_9305b990_3d63_4f8c_8440_d9a687c72c50["9305b990-3d63-4f8c-8440-d9a687c72c50"]:::atlasCategory
+        mod_d29a2380_c941_43cf_a8ca_455404529b68["d29a2380-c941-43cf-a8ca-455404529b68"]:::atlasCategory
         mod_devenv["devenv"]:::atlasCategory
     end
     subgraph build_artifacts["Build Artifacts / Containers"]
@@ -222,7 +223,7 @@ flowchart LR
     mod__config -->|PACKAGED_BY| art__config_Dockerfile
     mod__config -->|PACKAGED_BY| art__config_docker_compose_base_yaml
     mod__config -->|PACKAGED_BY| art_devenv_docker_compose_yaml
-    mod_9305b990_3d63_4f8c_8440_d9a687c72c50 -->|PACKAGED_BY| art__config_docker_compose_base_yaml
+    mod_d29a2380_c941_43cf_a8ca_455404529b68 -->|PACKAGED_BY| art__config_docker_compose_base_yaml
     mod_devenv -->|PACKAGED_BY| art_devenv_docker_compose_e2e_yaml
     mod_devenv -->|PACKAGED_BY| art_devenv_docker_compose_yaml
 ```
@@ -230,7 +231,7 @@ flowchart LR
 - `.config` (code_module) --[PACKAGED_BY]--> `.config/Dockerfile` (container)
 - `.config` (code_module) --[PACKAGED_BY]--> `.config/docker-compose-base.yaml` (container)
 - `.config` (code_module) --[PACKAGED_BY]--> `devenv/docker-compose.yaml` (container)
-- `9305b990-3d63-4f8c-8440-d9a687c72c50` (code_module) --[PACKAGED_BY]--> `.config/docker-compose-base.yaml` (container)
+- `d29a2380-c941-43cf-a8ca-455404529b68` (code_module) --[PACKAGED_BY]--> `.config/docker-compose-base.yaml` (container)
 - `devenv` (code_module) --[PACKAGED_BY]--> `devenv/docker-compose.e2e.yaml` (container)
 - `devenv` (code_module) --[PACKAGED_BY]--> `devenv/docker-compose.yaml` (container)
 
@@ -247,7 +248,7 @@ graph TD;
   classDef atlasTarget fill:#005227,stroke:#8bd99b,stroke-width:1.5px,color:#a7f6b6
   classDef atlasAlert fill:#93000a,stroke:#ffb4ab,stroke-width:1.5px,color:#ffdad6
   classDef atlasMore fill:#252a31,stroke:#8d9199,stroke-dasharray:4 4,color:#c3c6cf
-  pipeline_root(["grafana/traces-drilldown (13 workflows)"]):::atlasRoot
+  pipeline_root(["grafana/traces-drilldown (14 workflows)"]):::atlasRoot
   subgraph sg_grp_0_Scheduled___Manual["Scheduled & Manual (6 workflows · 6 jobs)"]
     direction TB
     subgraph sg_wf_0_Bundle_Stats["Bundle Stats (1 jobs)"]
@@ -279,7 +280,7 @@ graph TD;
     end
     pipeline_root --> wf_6_Crowdin_Download_Action
   end
-  subgraph sg_grp_1_CI___Verification["CI & Verification (4 workflows · 4 jobs)"]
+  subgraph sg_grp_1_CI___Verification["CI & Verification (5 workflows · 5 jobs)"]
     direction TB
     subgraph sg_wf_3_Plugins_Platform___CI___CD["Plugins Platform - CI / CD (1 jobs)"]
       direction TB
@@ -312,24 +313,24 @@ graph TD;
       wf_2_Plugins_Platform_Publish___CD --> job_2_cd
     end
     pipeline_root --> wf_2_Plugins_Platform_Publish___CD
-    subgraph sg_wf_11_Release_Please["Release Please (1 jobs)"]
+    subgraph sg_wf_12_Release_Please["Release Please (1 jobs)"]
       direction TB
-      wf_11_Release_Please(["Trigger: Release Please"]):::atlasWorkflow
-      job_11_release_please["release-please"]:::atlasJob
-      wf_11_Release_Please --> job_11_release_please
+      wf_12_Release_Please(["Trigger: Release Please"]):::atlasWorkflow
+      job_12_release_please["release-please"]:::atlasJob
+      wf_12_Release_Please --> job_12_release_please
     end
-    pipeline_root --> wf_11_Release_Please
+    pipeline_root --> wf_12_Release_Please
   end
   subgraph sg_grp_3_Security___Governance["Security & Governance (1 workflows · 1 jobs)"]
     direction TB
-    subgraph sg_wf_12_Close_stale_issues_and_PRs["Close stale issues and PRs (1 jobs)"]
+    subgraph sg_wf_13_Close_stale_issues_and_PRs["Close stale issues and PRs (1 jobs)"]
       direction TB
-      wf_12_Close_stale_issues_and_PRs(["Trigger: Close stale issues and PRs"]):::atlasWorkflow
-      job_12_stale["stale"]:::atlasJob
-      wf_12_Close_stale_issues_and_PRs --> job_12_stale
+      wf_13_Close_stale_issues_and_PRs(["Trigger: Close stale issues and PRs"]):::atlasWorkflow
+      job_13_stale["stale"]:::atlasJob
+      wf_13_Close_stale_issues_and_PRs --> job_13_stale
     end
-    pipeline_root --> wf_12_Close_stale_issues_and_PRs
+    pipeline_root --> wf_13_Close_stale_issues_and_PRs
   end
-  wf_more["+3 more workflows"]:::atlasMore
+  wf_more["+4 more workflows"]:::atlasMore
   pipeline_root --> wf_more
 ```

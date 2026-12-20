@@ -141,7 +141,7 @@ Showing top 60 representative components out of 61 across 2 module group(s):
 
 - **Overall Grade**: `F` (52.24/100)
 - **Technical Debt Score**: 47.76
-- **Estimated Remediation Effort**: 102.68h
+- **Estimated Remediation Effort**: 103.68h
 
 | Dimension | Grade | Score | Weight | Details |
 | :--- | :---: | :---: | :---: | :--- |
@@ -149,7 +149,7 @@ Showing top 60 representative components out of 61 across 2 module group(s):
 | Dependency Health | `C` | 79.62 | 0.15 | dependencies=65, outdated=0, vulnerable=7, has_lockfile=False |
 | Maintainability | `A` | 94.00 | 0.15 | avg_cognitive=1.29, max_cognitive=17, fitness_violations=1, oversized_files=0 |
 | Pipeline Health | `F` | 40.00 | 0.15 | workflows=0 |
-| Security | `F` | 0.00 | 0.20 | vulnerabilities=72, secrets=0, pipeline_security_findings=0 |
+| Security | `F` | 0.00 | 0.20 | vulnerabilities=73, secrets=0, pipeline_security_findings=0 |
 | Test Coverage | `F` | 40.00 | 0.15 | coverage=unavailable, ci_test_job=False, test_files_detected=False |
 
 ## Architecture Fitness & Workspace Boundaries
@@ -158,7 +158,7 @@ Showing top 60 representative components out of 61 across 2 module group(s):
 
 ## Supply Chain Dependencies, Vulnerabilities & Secrets
 
-- **Dependencies Parsed**: 65 | **Vulnerabilities**: 72 | **Secrets**: 0
+- **Dependencies Parsed**: 65 | **Vulnerabilities**: 73 | **Secrets**: 0
 
 ### Known Vulnerabilities (OSV)
 - **[MEDIUM] `GHSA-2464-fhr4-w9xw`** `next` `14.1.4` (fixed: `none`, REACHABLE_FROM_RUNTIME)

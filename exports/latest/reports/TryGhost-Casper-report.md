@@ -6,7 +6,7 @@ description: Arc42 and Pipeline report for TryGhost/Casper
 # Repository Architecture Analysis: TryGhost/Casper
 
 ## Metadata
-- **SHA**: `2297ccffe8cf1f311d2f6664f203933c7b97dd05`
+- **SHA**: `44afce2fa896cf4f5da083ed08d69fcd7392a0f9`
 - **Primary Ecosystem**: JavaScript/TypeScript
 
 ## Quality Metrics
@@ -32,7 +32,7 @@ description: Arc42 and Pipeline report for TryGhost/Casper
 
 ## Context
 - **Repository**: `TryGhost/Casper`
-- **SHA**: `2297ccffe8cf1f311d2f6664f203933c7b97dd05`
+- **SHA**: `44afce2fa896cf4f5da083ed08d69fcd7392a0f9`
 - **Ecosystem**: JavaScript/TypeScript
 - **Framework**: Unknown
 
@@ -92,8 +92,8 @@ graph TD;
 - `gulp-postcss` `10.0.0` (npm, `package.json`)
 - `gulp-uglify` `3.0.2` (npm, `package.json`)
 - `gulp-zip` `6.1.0` (npm, `package.json`)
-- `inquirer` `15.0.0` (npm, `package.json`)
-- `postcss` `8.5.34` (npm, `package.json`)
+- `inquirer` `16.0.0` (npm, `package.json`)
+- `postcss` `8.5.35` (npm, `package.json`)
 - `postcss-color-mod-function` `4.1.1` (npm, `package.json`)
 - `postcss-import` `17.0.1` (npm, `package.json`)
 - `pump` `3.0.4` (npm, `package.json`)
@@ -108,18 +108,18 @@ flowchart LR
     classDef atlasJob fill:#171c22,stroke:#8d9199,stroke-width:1px,color:#dfe3eb
     classDef atlasTarget fill:#005227,stroke:#8bd99b,stroke-width:1.5px,color:#a7f6b6
     subgraph code_modules["Code Modules"]
-        mod_b5530955_fa3a_45ee_ac49_f7e0987469e4["b5530955-fa3a-45ee-ac49-f7e0987469e4"]:::atlasCategory
+        mod_57adcd9b_aa33_4b28_b67e_75e5c934dd49["57adcd9b-aa33-4b28-b67e-75e5c934dd49"]:::atlasCategory
     end
     subgraph ci_jobs["CI/CD Jobs"]
         job_test_yml_required_checks_pass["test.yml#required-checks-pass"]:::atlasJob
         job_test_yml_test["test.yml#test"]:::atlasJob
     end
-    mod_b5530955_fa3a_45ee_ac49_f7e0987469e4 -->|BUILT_BY| job_test_yml_required_checks_pass
-    mod_b5530955_fa3a_45ee_ac49_f7e0987469e4 -->|BUILT_BY| job_test_yml_test
+    mod_57adcd9b_aa33_4b28_b67e_75e5c934dd49 -->|BUILT_BY| job_test_yml_required_checks_pass
+    mod_57adcd9b_aa33_4b28_b67e_75e5c934dd49 -->|BUILT_BY| job_test_yml_test
 ```
 
-- `b5530955-fa3a-45ee-ac49-f7e0987469e4` (code_module) --[BUILT_BY]--> `test.yml#required-checks-pass` (ci_job)
-- `b5530955-fa3a-45ee-ac49-f7e0987469e4` (code_module) --[BUILT_BY]--> `test.yml#test` (ci_job)
+- `57adcd9b-aa33-4b28-b67e-75e5c934dd49` (code_module) --[BUILT_BY]--> `test.yml#required-checks-pass` (ci_job)
+- `57adcd9b-aa33-4b28-b67e-75e5c934dd49` (code_module) --[BUILT_BY]--> `test.yml#test` (ci_job)
 
 
 ## CI/CD Pipeline Topology

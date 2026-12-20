@@ -6,7 +6,7 @@ description: Arc42 and Pipeline report for mattermost/mattermost-plugin-starter-
 # Repository Architecture Analysis: mattermost/mattermost-plugin-starter-template
 
 ## Metadata
-- **SHA**: `32c0d25f55405d489aeabe4acb13efb0df126174`
+- **SHA**: `a812869362d1e3198d0fb9eb7f5eba23d8b52e5a`
 - **Primary Ecosystem**: Go
 
 ## Quality Metrics
@@ -33,7 +33,7 @@ description: Arc42 and Pipeline report for mattermost/mattermost-plugin-starter-
 
 ## Context
 - **Repository**: `mattermost/mattermost-plugin-starter-template`
-- **SHA**: `32c0d25f55405d489aeabe4acb13efb0df126174`
+- **SHA**: `a812869362d1e3198d0fb9eb7f5eba23d8b52e5a`
 - **Ecosystem**: Go
 - **Framework**: Go Service
 
@@ -107,17 +107,17 @@ graph TD;
 
 ## 6-Dimension Repository Scorecard
 
-- **Overall Grade**: `D` (67.72/100)
-- **Technical Debt Score**: 32.28
-- **Estimated Remediation Effort**: 40.37h
+- **Overall Grade**: `D` (67.67/100)
+- **Technical Debt Score**: 32.33
+- **Estimated Remediation Effort**: 46.38h
 
 | Dimension | Grade | Score | Weight | Details |
 | :--- | :---: | :---: | :---: | :--- |
 | Code Quality | `C` | 73.00 | 0.20 | avg_cc=2.08, max_cc=11, duplication=32.75%, dead_code=1 |
-| Dependency Health | `A` | 99.11 | 0.15 | dependencies=1014, outdated=0, vulnerable=18, has_lockfile=True |
+| Dependency Health | `A` | 98.82 | 0.15 | dependencies=1014, outdated=0, vulnerable=24, has_lockfile=True |
 | Maintainability | `B` | 89.00 | 0.15 | avg_cognitive=1.09, max_cognitive=10, fitness_violations=1, oversized_files=1 |
 | Pipeline Health | `A` | 96.00 | 0.15 | workflows=3, operational_antipatterns=3, parallel_branches=True |
-| Security | `F` | 0.00 | 0.20 | vulnerabilities=21, secrets=0, pipeline_security_findings=0 |
+| Security | `F` | 0.00 | 0.20 | vulnerabilities=27, secrets=0, pipeline_security_findings=0 |
 | Test Coverage | `C` | 70.00 | 0.15 | coverage=unavailable, ci_test_job=True, test_files_detected=True |
 
 ## Architecture Fitness & Workspace Boundaries
@@ -126,7 +126,7 @@ graph TD;
 
 ## Supply Chain Dependencies, Vulnerabilities & Secrets
 
-- **Dependencies Parsed**: 1014 | **Vulnerabilities**: 21 | **Secrets**: 0
+- **Dependencies Parsed**: 1014 | **Vulnerabilities**: 27 | **Secrets**: 0
 
 ### Known Vulnerabilities (OSV)
 - **[MEDIUM] `GHSA-37g9-w4hg-h9qr`** `ws` `8.22.0` (fixed: `none`, UNREACHABLE_DORMANT)
@@ -146,6 +146,12 @@ graph TD;
 - **[MEDIUM] `GHSA-ghv9-86vm-4v8m`** `cross-spawn` `7.0.6` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-m6qr-m48x-3xhh`** `cross-spawn` `7.0.6` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-qxr8-q827-836c`** `glob` `13.0.6` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-rfgr-cjwv-66j6`** `semver` `7.8.5` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-rfgr-cjwv-66j6`** `semver` `7.8.5` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-rfgr-cjwv-66j6`** `semver` `7.8.5` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-rfgr-cjwv-66j6`** `semver` `7.8.5` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-rfgr-cjwv-66j6`** `semver` `7.8.5` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-rfgr-cjwv-66j6`** `semver` `6.3.1` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-w3gc-668g-rf8f`** `cross-spawn` `7.0.6` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GO-2026-5932`** `golang.org/x/crypto` `0.58.0` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GO-2026-7051`** `golang.org/x/net` `0.62.0` (fixed: `none`, UNREACHABLE_DORMANT)
@@ -169,8 +175,8 @@ graph TD;
 - `@mattermost/client` `11.9.0` (npm, `webapp/package.json`)
 - `@mattermost/compass-icons` `0.1.67` (npm, `webapp/package-lock.json`)
 - `@mattermost/compass-icons` `0.1.67` (npm, `webapp/package.json`)
-- `@mattermost/compass-ui` `0.1.0-alpha.15` (npm, `webapp/package-lock.json`)
-- `@mattermost/compass-ui` `0.1.0-alpha.15` (npm, `webapp/package.json`)
+- `@mattermost/compass-ui` `0.1.0-alpha.37` (npm, `webapp/package-lock.json`)
+- `@mattermost/compass-ui` `0.1.0-alpha.37` (npm, `webapp/package.json`)
 - `@mattermost/eslint-plugin` `1.1.0-0` (npm, `webapp/package-lock.json`)
 - `@mattermost/eslint-plugin` `1.1.0-0` (npm, `webapp/package.json`)
 - `@mattermost/types` `11.9.0` (npm, `webapp/package-lock.json`)
@@ -181,7 +187,7 @@ graph TD;
 - `@testing-library/jest-dom` `6.10.0` (npm, `webapp/package.json`)
 - `@testing-library/react` `16.3.3` (npm, `webapp/package-lock.json`)
 - `@testing-library/react` `16.3.3` (npm, `webapp/package.json`)
-- `@testing-library/user-event` `14.6.13` (npm, `webapp/package-lock.json`)
+- `@testing-library/user-event` `14.6.15` (npm, `webapp/package-lock.json`)
 - ... (+984 more dependencies)
 
 

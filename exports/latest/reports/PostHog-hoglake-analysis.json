@@ -1,18 +1,18 @@
 {
   "repository": "PostHog/hoglake",
-  "sha": "8b3f8d2945ef2b267b3dc095338d6d9c72382645",
+  "sha": "c19e2cc4e828582cf6420e91963bb28c225d2ed9",
   "ecosystem": "Java",
   "metrics": {
-    "files_analyzed": 1079,
-    "loc": 451269,
-    "sloc": 341652,
-    "component_count": 61,
-    "avg_cyclomatic_complexity": 8.25,
-    "max_cyclomatic_complexity": 1022,
+    "files_analyzed": 1087,
+    "loc": 436031,
+    "sloc": 332197,
+    "component_count": 63,
+    "avg_cyclomatic_complexity": 7.8,
+    "max_cyclomatic_complexity": 480,
     "ast_engine": "tree-sitter",
-    "avg_cognitive_complexity": 6.46,
-    "max_cognitive_complexity": 626,
-    "duplication_pct": 81.45,
+    "avg_cognitive_complexity": 6.35,
+    "max_cognitive_complexity": 610,
+    "duplication_pct": 81.2,
     "dead_code_count": 1,
     "dead_code_symbols": [
       {
@@ -29,10 +29,10 @@
         "cognitive": 695
       },
       {
-        "file": "server/src/main/kotlin/com/posthog/hoglake/hoglite/HogliteCatalogStore.kt",
-        "loc": 5543,
-        "cyclomatic": 1022,
-        "cognitive": 626
+        "file": "server/src/main/kotlin/com/posthog/hoglake/commit/MetadataDbCommitService.kt",
+        "loc": 2569,
+        "cyclomatic": 365,
+        "cognitive": 610
       },
       {
         "file": "server/src/main/kotlin/com/posthog/hoglake/compaction/ParquetRewriter.kt",
@@ -53,10 +53,10 @@
         "cognitive": 470
       },
       {
-        "file": "server/src/main/kotlin/com/posthog/hoglake/hoglite/HogliteCommit.kt",
-        "loc": 2135,
-        "cyclomatic": 440,
-        "cognitive": 429
+        "file": "server/src/main/kotlin/com/posthog/hoglake/service/MetadataDbAlterBackend.kt",
+        "loc": 1858,
+        "cyclomatic": 212,
+        "cognitive": 411
       },
       {
         "file": "server/src/main/kotlin/com/posthog/hoglake/compaction/SortedReaderMemory.kt",
@@ -65,10 +65,22 @@
         "cognitive": 394
       },
       {
+        "file": "server/src/main/kotlin/com/posthog/hoglake/store/MetadataDbCatalogStore.kt",
+        "loc": 4173,
+        "cyclomatic": 447,
+        "cognitive": 387
+      },
+      {
         "file": "server/src/main/kotlin/com/posthog/hoglake/commit/CommitService.kt",
-        "loc": 2595,
-        "cyclomatic": 352,
-        "cognitive": 349
+        "loc": 2647,
+        "cyclomatic": 356,
+        "cognitive": 356
+      },
+      {
+        "file": "server/src/main/kotlin/com/posthog/hoglake/service/MetadataDbTableCreationBackend.kt",
+        "loc": 1944,
+        "cyclomatic": 197,
+        "cognitive": 350
       },
       {
         "file": "server/src/main/kotlin/com/posthog/hoglake/hydrator/FooterStats.kt",
@@ -84,20 +96,14 @@
       },
       {
         "file": "server/src/main/kotlin/com/posthog/hoglake/compaction/CompactionExecutor.kt",
-        "loc": 2635,
-        "cyclomatic": 332,
-        "cognitive": 300
-      },
-      {
-        "file": "server/src/test/kotlin/com/posthog/hoglake/hoglite/HogliteExtendedGuardRaceIntegrationTest.kt",
-        "loc": 2508,
-        "cyclomatic": 257,
-        "cognitive": 297
+        "loc": 2689,
+        "cyclomatic": 338,
+        "cognitive": 320
       },
       {
         "file": "server/src/test/kotlin/com/posthog/hoglake/store/RemoteSchemaClientTest.kt",
-        "loc": 1915,
-        "cyclomatic": 168,
+        "loc": 1917,
+        "cyclomatic": 170,
         "cognitive": 294
       },
       {
@@ -107,22 +113,28 @@
         "cognitive": 292
       },
       {
-        "file": "server/src/main/kotlin/com/posthog/hoglake/hoglite/HogliteClient.kt",
-        "loc": 2365,
-        "cyclomatic": 445,
-        "cognitive": 291
-      },
-      {
         "file": "server/src/test/kotlin/com/posthog/hoglake/fuzz/NestedAgreement.kt",
         "loc": 1062,
         "cyclomatic": 252,
         "cognitive": 277
       },
       {
+        "file": "server/src/main/kotlin/com/posthog/hoglake/service/CatalogService.kt",
+        "loc": 2553,
+        "cyclomatic": 390,
+        "cognitive": 265
+      },
+      {
         "file": "server/src/test/kotlin/com/posthog/hoglake/fuzz/NestedFuzz.kt",
         "loc": 1125,
         "cyclomatic": 199,
         "cognitive": 262
+      },
+      {
+        "file": "server/src/main/kotlin/com/posthog/hoglake/hoglite/HogliteClient.kt",
+        "loc": 2122,
+        "cyclomatic": 421,
+        "cognitive": 253
       },
       {
         "file": "server/src/main/kotlin/com/posthog/hoglake/auth/JwtVerifier.kt",
@@ -132,9 +144,15 @@
       },
       {
         "file": "server/src/main/kotlin/com/posthog/hoglake/auth/ReadSessionProfile.kt",
-        "loc": 567,
-        "cyclomatic": 231,
-        "cognitive": 242
+        "loc": 572,
+        "cyclomatic": 233,
+        "cognitive": 244
+      },
+      {
+        "file": "server/src/main/kotlin/com/posthog/hoglake/db/MetadataDb.kt",
+        "loc": 1267,
+        "cyclomatic": 214,
+        "cognitive": 240
       },
       {
         "file": "pyhoglake/src/pyhoglake/parquet_schema.py",
@@ -143,34 +161,16 @@
         "cognitive": 238
       },
       {
-        "file": "server/src/main/kotlin/com/posthog/hoglake/hoglite/HogliteScopedNamespaceRead.kt",
-        "loc": 800,
-        "cyclomatic": 183,
-        "cognitive": 222
+        "file": "server/src/test/kotlin/com/posthog/hoglake/auth/ScopedNamespaceDispatchTest.kt",
+        "loc": 1815,
+        "cyclomatic": 226,
+        "cognitive": 237
       },
       {
-        "file": "server/src/main/kotlin/com/posthog/hoglake/service/CatalogService.kt",
-        "loc": 2245,
-        "cyclomatic": 322,
-        "cognitive": 215
-      },
-      {
-        "file": "server/src/main/kotlin/com/posthog/hoglake/store/CatalogStoreSelector.kt",
-        "loc": 1424,
-        "cyclomatic": 305,
-        "cognitive": 210
-      },
-      {
-        "file": "millrace/config.py",
-        "loc": 1060,
-        "cyclomatic": 155,
-        "cognitive": 209
-      },
-      {
-        "file": "server/src/main/kotlin/com/posthog/hoglake/hoglite/HogliteAlters.kt",
-        "loc": 1429,
-        "cyclomatic": 255,
-        "cognitive": 208
+        "file": "server/src/test/kotlin/com/posthog/hoglake/store/BoundStoreTest.kt",
+        "loc": 1009,
+        "cyclomatic": 134,
+        "cognitive": 220
       }
     ],
     "import_edges": [
@@ -675,7 +675,7 @@
         "confidence": 1.0
       }
     ],
-    "test_file_count": 1877,
+    "test_file_count": 1863,
     "framework": "Unknown",
     "fitness_passed": false,
     "fitness_violation_count": 3
@@ -1112,7 +1112,7 @@
               }
             },
             {
-              "uses": "astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d"
+              "uses": "astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951"
             },
             {
               "run": "uv sync --locked"
@@ -1146,7 +1146,7 @@
               }
             },
             {
-              "uses": "astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d"
+              "uses": "astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951"
             },
             {
               "run": "uv sync --locked"
@@ -1529,7 +1529,7 @@
             {
               "name": "Configure AWS credentials",
               "if": "needs.gate.outputs.dry-run != 'true'",
-              "uses": "aws-actions/configure-aws-credentials@45666896f5d8e0f10ae255413f3a4cdd03bdc8f5",
+              "uses": "aws-actions/configure-aws-credentials@dc15517bef6b1d2dbba9c6871a971c61ecfbc08e",
               "with": {
                 "role-to-assume": "${{ secrets.HOGLAKE_AWS_ECR_PUBLISH_IAM_ROLE }}",
                 "aws-region": "${{ env.AWS_REGION }}"
@@ -1738,9 +1738,23 @@
               "uses": "actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880",
               "with": {
                 "distribution": "temurin",
-                "java-version": "25",
-                "cache": "gradle"
+                "java-version": "25"
               }
+            },
+            {
+              "name": "Restore Gradle cache",
+              "id": "gradle-cache",
+              "uses": "actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9",
+              "with": {
+                "path": "~/.gradle/caches\n~/.gradle/wrapper\n",
+                "key": "gradle-${{ runner.os }}-${{ runner.arch }}-${{ github.workflow }}-${{ github.job }}-${{ hashFiles('**/*.gradle*', '**/gradle-wrapper.properties', '**/gradle/libs.versions.toml') }}",
+                "restore-keys": "gradle-${{ runner.os }}-${{ runner.arch }}-${{ github.workflow }}-${{ github.job }}-\ngradle-${{ runner.os }}-${{ runner.arch }}-\n"
+              }
+            },
+            {
+              "name": "Warn on a Gradle cache miss",
+              "if": "steps.gradle-cache.outputs.cache-matched-key == ''",
+              "run": "echo \"::warning title=Gradle cache miss::No Gradle cache for this job yet, so dependencies come from Maven Central. A 429 (Too Many Requests) from repo.maven.apache.org in the Gradle step is a cold-cache flake, not a code problem: re-run the job. See the Gradle cache comment in server.yml (#820).\""
             },
             {
               "name": "Restore accumulated corpus",
@@ -1759,6 +1773,15 @@
                 "SWEEP_SECONDS": "${{ github.event.inputs.sweep_seconds || '60' }}"
               },
               "run": "case \"$FUZZ_SECONDS\" in\n  ''|*[!0-9]*) echo \"fuzz_seconds must be an integer, got '$FUZZ_SECONDS'\" >&2; exit 1 ;;\nesac\ncase \"$SWEEP_SECONDS\" in\n  ''|*[!0-9]*) echo \"sweep_seconds must be an integer, got '$SWEEP_SECONDS'\" >&2; exit 1 ;;\nesac\n# tee for the triage job below; bash runs with pipefail, so\n# the gradle exit code survives the pipe.\n./gradlew --no-daemon fuzz \\\n  -PfuzzSeconds=\"$FUZZ_SECONDS\" -PfuzzSweepSeconds=\"$SWEEP_SECONDS\" 2>&1 | tee ../fuzz-run.log\n"
+            },
+            {
+              "name": "Save Gradle cache",
+              "if": "success() && github.ref == 'refs/heads/main' && steps.gradle-cache.outputs.cache-hit != 'true'",
+              "uses": "actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9",
+              "with": {
+                "path": "~/.gradle/caches\n~/.gradle/wrapper\n",
+                "key": "${{ steps.gradle-cache.outputs.cache-primary-key }}"
+              }
             },
             {
               "name": "Collect findings",
@@ -1853,7 +1876,7 @@
           "id": "fuzz",
           "name": "fuzz",
           "runner": "ubuntu-latest",
-          "steps_count": 6,
+          "steps_count": 9,
           "needs": [],
           "environment": null
         },
@@ -2476,7 +2499,7 @@
               }
             },
             {
-              "uses": "astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d"
+              "uses": "astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951"
             },
             {
               "uses": "actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333",
@@ -2719,7 +2742,7 @@
               }
             },
             {
-              "uses": "astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d"
+              "uses": "astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951"
             },
             {
               "run": "uv sync --locked"
@@ -2763,7 +2786,7 @@
               }
             },
             {
-              "uses": "astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d"
+              "uses": "astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951"
             },
             {
               "run": "uv sync --locked"
@@ -2804,7 +2827,7 @@
               }
             },
             {
-              "uses": "astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d"
+              "uses": "astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951"
             },
             {
               "run": "uv sync --locked"
@@ -2855,7 +2878,7 @@
               }
             },
             {
-              "uses": "astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d"
+              "uses": "astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951"
             },
             {
               "uses": "actions-rust-lang/setup-rust-toolchain@a188e68d0fd2bd36ad51dccb2b07ba6e75105f30",
@@ -2903,7 +2926,7 @@
               }
             },
             {
-              "uses": "astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d"
+              "uses": "astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951"
             },
             {
               "name": "Tag must match the package version",
@@ -3082,16 +3105,39 @@
               "uses": "actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880",
               "with": {
                 "distribution": "temurin",
-                "java-version": "25",
-                "cache": "gradle"
+                "java-version": "25"
               }
             },
             {
-              "uses": "astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d"
+              "name": "Restore Gradle cache",
+              "id": "gradle-cache",
+              "uses": "actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9",
+              "with": {
+                "path": "~/.gradle/caches\n~/.gradle/wrapper\n",
+                "key": "gradle-${{ runner.os }}-${{ runner.arch }}-${{ github.workflow }}-${{ github.job }}-${{ hashFiles('**/*.gradle*', '**/gradle-wrapper.properties', '**/gradle/libs.versions.toml') }}",
+                "restore-keys": "gradle-${{ runner.os }}-${{ runner.arch }}-${{ github.workflow }}-${{ github.job }}-\ngradle-${{ runner.os }}-${{ runner.arch }}-\n"
+              }
+            },
+            {
+              "name": "Warn on a Gradle cache miss",
+              "if": "steps.gradle-cache.outputs.cache-matched-key == ''",
+              "run": "echo \"::warning title=Gradle cache miss::No Gradle cache for this job yet, so dependencies come from Maven Central. A 429 (Too Many Requests) from repo.maven.apache.org in the Gradle step is a cold-cache flake, not a code problem: re-run the job. See the Gradle cache comment in server.yml (#820).\""
+            },
+            {
+              "uses": "astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951"
             },
             {
               "name": "Live client suites",
               "run": "bash ci/live-python.sh"
+            },
+            {
+              "name": "Save Gradle cache",
+              "if": "success() && github.ref == 'refs/heads/main' && steps.gradle-cache.outputs.cache-hit != 'true'",
+              "uses": "actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9",
+              "with": {
+                "path": "~/.gradle/caches\n~/.gradle/wrapper\n",
+                "key": "${{ steps.gradle-cache.outputs.cache-primary-key }}"
+              }
             },
             {
               "name": "Test reports and service logs",
@@ -3108,7 +3154,16 @@
         },
         "live-millrace": {
           "runs-on": "ubuntu-latest",
-          "timeout-minutes": 45,
+          "timeout-minutes": 30,
+          "strategy": {
+            "fail-fast": false,
+            "matrix": {
+              "shard": [
+                1,
+                2
+              ]
+            }
+          },
           "env": {
             "UV_PYTHON": "3.13"
           },
@@ -3123,23 +3178,49 @@
               "uses": "actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880",
               "with": {
                 "distribution": "temurin",
-                "java-version": "25",
-                "cache": "gradle"
+                "java-version": "25"
               }
             },
             {
-              "uses": "astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d"
+              "name": "Restore Gradle cache",
+              "id": "gradle-cache",
+              "uses": "actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9",
+              "with": {
+                "path": "~/.gradle/caches\n~/.gradle/wrapper\n",
+                "key": "gradle-${{ runner.os }}-${{ runner.arch }}-${{ github.workflow }}-${{ github.job }}-${{ hashFiles('**/*.gradle*', '**/gradle-wrapper.properties', '**/gradle/libs.versions.toml') }}",
+                "restore-keys": "gradle-${{ runner.os }}-${{ runner.arch }}-${{ github.workflow }}-${{ github.job }}-\ngradle-${{ runner.os }}-${{ runner.arch }}-\n"
+              }
             },
             {
-              "name": "Live millrace suite",
+              "name": "Warn on a Gradle cache miss",
+              "if": "steps.gradle-cache.outputs.cache-matched-key == ''",
+              "run": "echo \"::warning title=Gradle cache miss::No Gradle cache for this job yet, so dependencies come from Maven Central. A 429 (Too Many Requests) from repo.maven.apache.org in the Gradle step is a cold-cache flake, not a code problem: re-run the job. See the Gradle cache comment in server.yml (#820).\""
+            },
+            {
+              "uses": "astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951"
+            },
+            {
+              "name": "Live millrace suite (shard ${{ matrix.shard }}/2)",
+              "env": {
+                "MILLRACE_LIVE_SHARD": "${{ matrix.shard }}/2"
+              },
               "run": "bash ci/live-millrace.sh"
+            },
+            {
+              "name": "Save Gradle cache",
+              "if": "success() && github.ref == 'refs/heads/main' && matrix.shard == 1 && steps.gradle-cache.outputs.cache-hit != 'true'",
+              "uses": "actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9",
+              "with": {
+                "path": "~/.gradle/caches\n~/.gradle/wrapper\n",
+                "key": "${{ steps.gradle-cache.outputs.cache-primary-key }}"
+              }
             },
             {
               "name": "Test reports and service logs",
               "if": "always()",
               "uses": "actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9",
               "with": {
-                "name": "live-millrace-${{ github.workflow }}-${{ github.run_id }}-${{ github.run_attempt }}",
+                "name": "live-millrace-shard-${{ matrix.shard }}-${{ github.workflow }}-${{ github.run_id }}-${{ github.run_attempt }}",
                 "path": ".artifacts/live-millrace/",
                 "include-hidden-files": true,
                 "if-no-files-found": "error"
@@ -3153,7 +3234,7 @@
           "id": "live",
           "name": "live",
           "runner": "ubuntu-latest",
-          "steps_count": 5,
+          "steps_count": 8,
           "needs": [],
           "environment": null
         },
@@ -3161,7 +3242,7 @@
           "id": "live-millrace",
           "name": "live-millrace",
           "runner": "ubuntu-latest",
-          "steps_count": 5,
+          "steps_count": 8,
           "needs": [],
           "environment": null
         }
@@ -3425,11 +3506,11 @@
               }
             },
             {
-              "uses": "astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d"
+              "uses": "astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951"
             },
             {
               "name": "Install Rust",
-              "uses": "dtolnay/rust-toolchain@683b588c487a69d01f6c6ddf40f036ff682cc2c8",
+              "uses": "dtolnay/rust-toolchain@d915a31d3cb64096b97269d1c7dd6373c82e7d31",
               "with": {
                 "toolchain": "1.91.1",
                 "components": "cargo"
@@ -3663,11 +3744,11 @@
               }
             },
             {
-              "uses": "astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d"
+              "uses": "astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951"
             },
             {
               "name": "Install Rust",
-              "uses": "dtolnay/rust-toolchain@683b588c487a69d01f6c6ddf40f036ff682cc2c8",
+              "uses": "dtolnay/rust-toolchain@d915a31d3cb64096b97269d1c7dd6373c82e7d31",
               "with": {
                 "toolchain": "1.91.1",
                 "components": "cargo"
@@ -4132,7 +4213,8 @@
           "if": "always() && (needs.changes.result != 'success' || needs.changes.outputs.server == 'true')",
           "needs": [
             "changes",
-            "server-test",
+            "server-unit-lint",
+            "server-integration",
             "python-live",
             "hoglite-live",
             "image"
@@ -4144,22 +4226,23 @@
               "env": {
                 "EVENT": "${{ github.event_name }}",
                 "CHANGES_RESULT": "${{ needs.changes.result }}",
-                "SERVER_RESULT": "${{ needs.server-test.result }}",
+                "UNIT_LINT_RESULT": "${{ needs.server-unit-lint.result }}",
+                "INTEGRATION_RESULT": "${{ needs.server-integration.result }}",
                 "LIVE_RESULT": "${{ needs.python-live.result }}",
                 "HOGLITE_RESULT": "${{ needs.hoglite-live.result }}",
                 "IMAGE_RESULT": "${{ needs.image.result }}"
               },
-              "run": "test \"$CHANGES_RESULT\" = success &&\n  test \"$SERVER_RESULT\" = success &&\n  test \"$LIVE_RESULT\" = success &&\n  test \"$HOGLITE_RESULT\" = success &&\n  { test \"$EVENT\" != merge_group || test \"$IMAGE_RESULT\" = success; }\n"
+              "run": "test \"$CHANGES_RESULT\" = success &&\n  test \"$UNIT_LINT_RESULT\" = success &&\n  test \"$INTEGRATION_RESULT\" = success &&\n  test \"$LIVE_RESULT\" = success &&\n  test \"$HOGLITE_RESULT\" = success &&\n  { test \"$EVENT\" != merge_group || test \"$IMAGE_RESULT\" = success; }\n"
             }
           ]
         },
-        "server-test": {
+        "server-unit-lint": {
           "needs": "changes",
           "if": "needs.changes.outputs.server == 'true'",
           "runs-on": "ubuntu-latest",
-          "timeout-minutes": 45,
+          "timeout-minutes": 20,
           "concurrency": {
-            "group": "server-test-${{ github.ref }}",
+            "group": "server-unit-lint-${{ github.ref }}",
             "cancel-in-progress": true
           },
           "steps": [
@@ -4173,14 +4256,125 @@
               "uses": "actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880",
               "with": {
                 "distribution": "temurin",
-                "java-version": "25",
-                "cache": "gradle"
+                "java-version": "25"
               }
             },
             {
-              "name": "Server tests + ktlint",
+              "name": "Restore Gradle cache",
+              "id": "gradle-cache",
+              "uses": "actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9",
+              "with": {
+                "path": "~/.gradle/caches\n~/.gradle/wrapper\n",
+                "key": "gradle-${{ runner.os }}-${{ runner.arch }}-${{ github.workflow }}-${{ github.job }}-${{ hashFiles('**/*.gradle*', '**/gradle-wrapper.properties', '**/gradle/libs.versions.toml') }}",
+                "restore-keys": "gradle-${{ runner.os }}-${{ runner.arch }}-${{ github.workflow }}-${{ github.job }}-\ngradle-${{ runner.os }}-${{ runner.arch }}-\n"
+              }
+            },
+            {
+              "name": "Warn on a Gradle cache miss",
+              "if": "steps.gradle-cache.outputs.cache-matched-key == ''",
+              "run": "echo \"::warning title=Gradle cache miss::No Gradle cache for this job yet, so dependencies come from Maven Central. A 429 (Too Many Requests) from repo.maven.apache.org in the Gradle step is a cold-cache flake, not a code problem: re-run the job. See the Gradle cache comment in server.yml (#820).\""
+            },
+            {
+              "name": "Server unit tests + ktlint",
               "working-directory": "server",
-              "run": "./gradlew --no-daemon :test :ktlintCheck :checkOpenapiVersion"
+              "run": "./gradlew --no-daemon -PunitOnly -PtestForks=3 :test :ktlintCheck :checkOpenapiVersion"
+            },
+            {
+              "name": "Save Gradle cache",
+              "if": "success() && github.ref == 'refs/heads/main' && steps.gradle-cache.outputs.cache-hit != 'true'",
+              "uses": "actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9",
+              "with": {
+                "path": "~/.gradle/caches\n~/.gradle/wrapper\n",
+                "key": "${{ steps.gradle-cache.outputs.cache-primary-key }}"
+              }
+            },
+            {
+              "name": "Upload test reports",
+              "if": "failure()",
+              "uses": "actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9",
+              "with": {
+                "name": "server-unit-lint-reports",
+                "path": "server/build/reports/tests/test",
+                "retention-days": 7
+              }
+            }
+          ]
+        },
+        "server-integration": {
+          "needs": "changes",
+          "if": "needs.changes.outputs.server == 'true'",
+          "runs-on": "ubuntu-latest",
+          "timeout-minutes": 30,
+          "strategy": {
+            "fail-fast": false,
+            "matrix": {
+              "shard": [
+                1,
+                2,
+                3,
+                4
+              ]
+            }
+          },
+          "concurrency": {
+            "group": "server-integration-${{ github.ref }}-${{ matrix.shard }}",
+            "cancel-in-progress": true
+          },
+          "steps": [
+            {
+              "uses": "actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+              "with": {
+                "persist-credentials": false
+              }
+            },
+            {
+              "uses": "actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880",
+              "with": {
+                "distribution": "temurin",
+                "java-version": "25"
+              }
+            },
+            {
+              "name": "Restore Gradle cache",
+              "id": "gradle-cache",
+              "uses": "actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9",
+              "with": {
+                "path": "~/.gradle/caches\n~/.gradle/wrapper\n",
+                "key": "gradle-${{ runner.os }}-${{ runner.arch }}-${{ github.workflow }}-${{ github.job }}-${{ hashFiles('**/*.gradle*', '**/gradle-wrapper.properties', '**/gradle/libs.versions.toml') }}",
+                "restore-keys": "gradle-${{ runner.os }}-${{ runner.arch }}-${{ github.workflow }}-${{ github.job }}-\ngradle-${{ runner.os }}-${{ runner.arch }}-\n"
+              }
+            },
+            {
+              "name": "Warn on a Gradle cache miss",
+              "if": "steps.gradle-cache.outputs.cache-matched-key == ''",
+              "run": "echo \"::warning title=Gradle cache miss::No Gradle cache for this job yet, so dependencies come from Maven Central. A 429 (Too Many Requests) from repo.maven.apache.org in the Gradle step is a cold-cache flake, not a code problem: re-run the job. See the Gradle cache comment in server.yml (#820).\""
+            },
+            {
+              "name": "Server integration tests (shard ${{ matrix.shard }}/4)",
+              "working-directory": "server",
+              "env": {
+                "SHARD": "${{ matrix.shard }}"
+              },
+              "run": "./gradlew --no-daemon -PintegrationOnly -PtestForks=2 -PtestShard=\"${SHARD}/4\" :test"
+            },
+            {
+              "name": "Save Gradle cache",
+              "if": "success() && github.ref == 'refs/heads/main' && matrix.shard == 1 && steps.gradle-cache.outputs.cache-hit != 'true'",
+              "uses": "actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9",
+              "with": {
+                "path": "~/.gradle/caches\n~/.gradle/wrapper\n",
+                "key": "${{ steps.gradle-cache.outputs.cache-primary-key }}"
+              }
+            },
+            {
+              "name": "Upload test reports",
+              "if": "failure()",
+              "uses": "actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9",
+              "with": {
+                "name": "server-integration-reports-shard-${{ matrix.shard }}",
+                "path": "server/build/reports/tests/test",
+                "retention-days": 7
+              }
             }
           ]
         },
@@ -4188,9 +4382,18 @@
           "needs": "changes",
           "if": "needs.changes.outputs.server == 'true'",
           "runs-on": "ubuntu-latest",
-          "timeout-minutes": 30,
+          "timeout-minutes": 25,
+          "strategy": {
+            "fail-fast": false,
+            "matrix": {
+              "shard": [
+                1,
+                2
+              ]
+            }
+          },
           "concurrency": {
-            "group": "hoglite-live-${{ github.ref }}",
+            "group": "hoglite-live-${{ github.ref }}-${{ matrix.shard }}",
             "cancel-in-progress": true
           },
           "steps": [
@@ -4204,24 +4407,48 @@
               "uses": "actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880",
               "with": {
                 "distribution": "temurin",
-                "java-version": "25",
-                "cache": "gradle"
+                "java-version": "25"
               }
             },
             {
-              "name": "Fetch the newest hoglited build",
+              "name": "Restore Gradle cache",
+              "id": "gradle-cache",
+              "uses": "actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9",
+              "with": {
+                "path": "~/.gradle/caches\n~/.gradle/wrapper\n",
+                "key": "gradle-${{ runner.os }}-${{ runner.arch }}-${{ github.workflow }}-${{ github.job }}-${{ hashFiles('**/*.gradle*', '**/gradle-wrapper.properties', '**/gradle/libs.versions.toml') }}",
+                "restore-keys": "gradle-${{ runner.os }}-${{ runner.arch }}-${{ github.workflow }}-${{ github.job }}-\ngradle-${{ runner.os }}-${{ runner.arch }}-\n"
+              }
+            },
+            {
+              "name": "Warn on a Gradle cache miss",
+              "if": "steps.gradle-cache.outputs.cache-matched-key == ''",
+              "run": "echo \"::warning title=Gradle cache miss::No Gradle cache for this job yet, so dependencies come from Maven Central. A 429 (Too Many Requests) from repo.maven.apache.org in the Gradle step is a cold-cache flake, not a code problem: re-run the job. See the Gradle cache comment in server.yml (#820).\""
+            },
+            {
+              "name": "Fetch pinned hoglited build",
               "env": {
                 "GH_TOKEN": "${{ github.token }}"
               },
               "run": "ci/fetch-hoglited.sh \"$RUNNER_TEMP/hoglite\""
             },
             {
-              "name": "hoglite live tests",
+              "name": "hoglite live tests (shard ${{ matrix.shard }}/2)",
               "working-directory": "server",
               "env": {
-                "HOGLITE_REQUIRED": "1"
+                "HOGLITE_REQUIRED": "1",
+                "SHARD": "${{ matrix.shard }}"
               },
-              "run": "./gradlew --no-daemon :test --tests 'com.posthog.hoglake.hoglite.*IntegrationTest'"
+              "run": "./gradlew --no-daemon -PtestShard=\"${SHARD}/2\" :test --tests 'com.posthog.hoglake.hoglite.*IntegrationTest'"
+            },
+            {
+              "name": "Save Gradle cache",
+              "if": "success() && github.ref == 'refs/heads/main' && matrix.shard == 1 && steps.gradle-cache.outputs.cache-hit != 'true'",
+              "uses": "actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9",
+              "with": {
+                "path": "~/.gradle/caches\n~/.gradle/wrapper\n",
+                "key": "${{ steps.gradle-cache.outputs.cache-primary-key }}"
+              }
             },
             {
               "name": "Require executed live tests",
@@ -4232,7 +4459,7 @@
               "if": "failure()",
               "uses": "actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9",
               "with": {
-                "name": "hoglite-live-reports",
+                "name": "hoglite-live-reports-shard-${{ matrix.shard }}",
                 "path": "server/build/reports/tests/test",
                 "retention-days": 7
               }
@@ -4256,9 +4483,23 @@
               "uses": "actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880",
               "with": {
                 "distribution": "temurin",
-                "java-version": "25",
-                "cache": "gradle"
+                "java-version": "25"
               }
+            },
+            {
+              "name": "Restore Gradle cache",
+              "id": "gradle-cache",
+              "uses": "actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9",
+              "with": {
+                "path": "~/.gradle/caches\n~/.gradle/wrapper\n",
+                "key": "gradle-${{ runner.os }}-${{ runner.arch }}-${{ github.workflow }}-${{ github.job }}-${{ hashFiles('**/*.gradle*', '**/gradle-wrapper.properties', '**/gradle/libs.versions.toml') }}",
+                "restore-keys": "gradle-${{ runner.os }}-${{ runner.arch }}-${{ github.workflow }}-${{ github.job }}-\ngradle-${{ runner.os }}-${{ runner.arch }}-\n"
+              }
+            },
+            {
+              "name": "Warn on a Gradle cache miss",
+              "if": "steps.gradle-cache.outputs.cache-matched-key == ''",
+              "run": "echo \"::warning title=Gradle cache miss::No Gradle cache for this job yet, so dependencies come from Maven Central. A 429 (Too Many Requests) from repo.maven.apache.org in the Gradle step is a cold-cache flake, not a code problem: re-run the job. See the Gradle cache comment in server.yml (#820).\""
             },
             {
               "name": "Resolve Trino image",
@@ -4275,6 +4516,15 @@
                 "HOGLAKE_TRINO_IMAGE": "${{ steps.image.outputs.ref }}"
               },
               "run": "./gradlew --no-daemon :trino:test"
+            },
+            {
+              "name": "Save Gradle cache",
+              "if": "success() && github.ref == 'refs/heads/main' && steps.gradle-cache.outputs.cache-hit != 'true'",
+              "uses": "actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9",
+              "with": {
+                "path": "~/.gradle/caches\n~/.gradle/wrapper\n",
+                "key": "${{ steps.gradle-cache.outputs.cache-primary-key }}"
+              }
             }
           ]
         },
@@ -4410,7 +4660,8 @@
           "steps_count": 1,
           "needs": [
             "changes",
-            "server-test",
+            "server-unit-lint",
+            "server-integration",
             "python-live",
             "hoglite-live",
             "image"
@@ -4418,10 +4669,20 @@
           "environment": null
         },
         {
-          "id": "server-test",
-          "name": "server-test",
+          "id": "server-unit-lint",
+          "name": "server-unit-lint",
           "runner": "ubuntu-latest",
-          "steps_count": 3,
+          "steps_count": 7,
+          "needs": [
+            "changes"
+          ],
+          "environment": null
+        },
+        {
+          "id": "server-integration",
+          "name": "server-integration",
+          "runner": "ubuntu-latest",
+          "steps_count": 7,
           "needs": [
             "changes"
           ],
@@ -4431,7 +4692,7 @@
           "id": "hoglite-live",
           "name": "hoglite-live",
           "runner": "ubuntu-latest",
-          "steps_count": 6,
+          "steps_count": 9,
           "needs": [
             "changes"
           ],
@@ -4441,7 +4702,7 @@
           "id": "trino-test",
           "name": "trino-test",
           "runner": "ubuntu-24.04-arm",
-          "steps_count": 4,
+          "steps_count": 7,
           "needs": [
             "changes"
           ],
@@ -4469,8 +4730,8 @@
         }
       ],
       "dag_metrics": {
-        "node_count": 8,
-        "edge_count": 11,
+        "node_count": 9,
+        "edge_count": 13,
         "is_valid_dag": true,
         "max_depth": 3
       },
@@ -4486,8 +4747,8 @@
           "message": "HIGH: Job 'image' performs deployment without an upstream test job in its 'needs:' chain.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/server.yml",
-          "start_line": 210,
-          "end_line": 265,
+          "start_line": 414,
+          "end_line": 469,
           "remediation": "Add a 'needs:' dependency on a test or verification job before executing deployment steps."
         },
         {
@@ -4498,7 +4759,7 @@
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/server.yml",
           "start_line": 67,
-          "end_line": 86,
+          "end_line": 88,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         }
       ],
@@ -4517,19 +4778,21 @@
           "hoglite-live": 0.0,
           "image": 0.0,
           "python-live": 0.0,
-          "server-checks": 0.119048,
-          "server-test": 0.0,
+          "server-checks": 0.107143,
+          "server-integration": 0.0,
+          "server-unit-lint": 0.0,
           "trino-test": 0.0
         },
         "pagerank": {
-          "changes": 0.058819,
-          "deploy": 0.309963,
-          "hoglite-live": 0.067151,
-          "image": 0.067151,
-          "python-live": 0.067151,
-          "server-checks": 0.295463,
-          "server-test": 0.067151,
-          "trino-test": 0.067151
+          "changes": 0.050967,
+          "deploy": 0.306029,
+          "hoglite-live": 0.057156,
+          "image": 0.057156,
+          "python-live": 0.057156,
+          "server-checks": 0.300069,
+          "server-integration": 0.057156,
+          "server-unit-lint": 0.057156,
+          "trino-test": 0.057156
         },
         "downstream_impact": {
           "changes": [
@@ -4538,7 +4801,8 @@
             "image",
             "python-live",
             "server-checks",
-            "server-test",
+            "server-integration",
+            "server-unit-lint",
             "trino-test"
           ],
           "deploy": [],
@@ -4557,7 +4821,11 @@
           "server-checks": [
             "deploy"
           ],
-          "server-test": [
+          "server-integration": [
+            "deploy",
+            "server-checks"
+          ],
+          "server-unit-lint": [
             "deploy",
             "server-checks"
           ],
@@ -4569,11 +4837,12 @@
           "hoglite-live",
           "image",
           "python-live",
-          "server-test",
+          "server-integration",
+          "server-unit-lint",
           "trino-test",
           "changes"
         ],
-        "max_blast_radius": 7
+        "max_blast_radius": 8
       }
     },
     {
@@ -4684,7 +4953,7 @@
               }
             },
             {
-              "uses": "astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d"
+              "uses": "astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951"
             },
             {
               "uses": "actions-rust-lang/setup-rust-toolchain@a188e68d0fd2bd36ad51dccb2b07ba6e75105f30",
@@ -4790,7 +5059,7 @@
               }
             },
             {
-              "uses": "astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d"
+              "uses": "astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951"
             },
             {
               "uses": "actions-rust-lang/setup-rust-toolchain@a188e68d0fd2bd36ad51dccb2b07ba6e75105f30",
@@ -4952,7 +5221,7 @@
               }
             },
             {
-              "uses": "actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1",
+              "uses": "actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce",
               "with": {
                 "node-version": "22",
                 "cache": "npm",
@@ -5286,7 +5555,8 @@
         "MetricsPage",
         "NamespacePage",
         "PartitionsPage",
-        "TablePage"
+        "TablePage",
+        "ViewPage"
       ]
     },
     {
@@ -5351,6 +5621,13 @@
       ]
     },
     {
+      "name": "KindIcon",
+      "type": "UI_COMPONENT",
+      "file": "webui/src/components/KindIcon.tsx",
+      "ecosystem": "react_ts_js",
+      "dependencies": []
+    },
+    {
       "name": "Layout",
       "type": "UI_COMPONENT",
       "file": "webui/src/components/Layout.tsx",
@@ -5358,6 +5635,7 @@
       "dependencies": [
         "AuthStatus",
         "EXPIRY_WARNING_SECONDS",
+        "KindIcon",
         "OperatorTokenNotice",
         "ProxyAuthStatus",
         "SignInPanel"
@@ -5665,6 +5943,7 @@
         "ChangeBadge",
         "ClampedText",
         "ErrorBox",
+        "KindIcon",
         "OperatorTokenNotice",
         "ProxyAuthStatus",
         "RemoteBadge",
@@ -5699,6 +5978,7 @@
         "ClampedText",
         "CopyButton",
         "ErrorBox",
+        "KindIcon",
         "PartitionLookupPanel",
         "PathCell",
         "RemoteBadge",
@@ -5709,34 +5989,48 @@
         "SortableTh",
         "StatsStateBadge"
       ]
+    },
+    {
+      "name": "ViewPage",
+      "type": "UI_COMPONENT",
+      "file": "webui/src/pages/ViewPage.tsx",
+      "ecosystem": "react_ts_js",
+      "dependencies": [
+        "ClampedText",
+        "CopyButton",
+        "ErrorBox",
+        "KindIcon",
+        "SkeletonBlock",
+        "SkeletonRows"
+      ]
     }
   ],
   "scorecard": {
-    "overall_score": 35.57,
+    "overall_score": 35.98,
     "overall_grade": "F",
-    "technical_debt_score": 64.43,
-    "remediation_hours": 338.65,
+    "technical_debt_score": 64.02,
+    "remediation_hours": 334.5,
     "dimensions": {
       "code_quality": {
         "name": "Code Quality",
-        "score": 27.0,
+        "score": 28.8,
         "grade": "F",
         "weight": 0.2,
-        "details": "avg_cc=8.25, max_cc=1022, duplication=81.45%, dead_code=1"
+        "details": "avg_cc=7.80, max_cc=480, duplication=81.20%, dead_code=1"
       },
       "security": {
         "name": "Security",
         "score": 0.0,
         "grade": "F",
         "weight": 0.2,
-        "details": "vulnerabilities=26, secrets=107, pipeline_security_findings=1"
+        "details": "vulnerabilities=26, secrets=105, pipeline_security_findings=1"
       },
       "maintainability": {
         "name": "Maintainability",
-        "score": 32.62,
+        "score": 32.95,
         "grade": "F",
         "weight": 0.15,
-        "details": "avg_cognitive=6.46, max_cognitive=626, fitness_violations=3, oversized_files=25"
+        "details": "avg_cognitive=6.35, max_cognitive=610, fitness_violations=3, oversized_files=25"
       },
       "test_coverage": {
         "name": "Test Coverage",
@@ -5750,7 +6044,7 @@
         "score": 98.5,
         "grade": "A",
         "weight": 0.15,
-        "details": "dependencies=534, outdated=0, vulnerable=16, has_lockfile=True"
+        "details": "dependencies=535, outdated=0, vulnerable=16, has_lockfile=True"
       },
       "pipeline_health": {
         "name": "Pipeline Health",
@@ -5816,9 +6110,9 @@
     },
     {
       "name": "faker",
-      "version": "30.0",
+      "version": "40.69.0",
       "ecosystem": "PyPI",
-      "purl": "pkg:pypi/faker@30.0",
+      "purl": "pkg:pypi/faker@40.69.0",
       "manifest_file": "bench/pyproject.toml",
       "line": 15,
       "is_direct": true,
@@ -6085,9 +6379,9 @@
     },
     {
       "name": "hypothesis",
-      "version": "6.170.22",
+      "version": "6.170.28",
       "ecosystem": "PyPI",
-      "purl": "pkg:pypi/hypothesis@6.170.22",
+      "purl": "pkg:pypi/hypothesis@6.170.28",
       "manifest_file": "millrace/pyproject.toml",
       "line": 39,
       "is_direct": true,
@@ -8971,9 +9265,9 @@
     },
     {
       "name": "boto3",
-      "version": "1.44.13",
+      "version": "1.44.19",
       "ecosystem": "PyPI",
-      "purl": "pkg:pypi/boto3@1.44.13",
+      "purl": "pkg:pypi/boto3@1.44.19",
       "manifest_file": "pyhoglake/pyproject.toml",
       "line": 56,
       "is_direct": true,
@@ -9069,7 +9363,7 @@
       "ecosystem": "Maven",
       "purl": "pkg:maven/org.jetbrains.kotlinx/kotlinx-coroutines-core@1.11.0",
       "manifest_file": "server/build.gradle.kts",
-      "line": 36,
+      "line": 48,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -9082,7 +9376,7 @@
       "ecosystem": "Maven",
       "purl": "pkg:maven/io.ktor/ktor-server-core@3.6.2",
       "manifest_file": "server/build.gradle.kts",
-      "line": 39,
+      "line": 51,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -9095,7 +9389,7 @@
       "ecosystem": "Maven",
       "purl": "pkg:maven/io.ktor/ktor-server-netty@3.6.2",
       "manifest_file": "server/build.gradle.kts",
-      "line": 40,
+      "line": 52,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -9108,7 +9402,7 @@
       "ecosystem": "Maven",
       "purl": "pkg:maven/io.ktor/ktor-server-content-negotiation@3.6.2",
       "manifest_file": "server/build.gradle.kts",
-      "line": 41,
+      "line": 53,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -9121,7 +9415,7 @@
       "ecosystem": "Maven",
       "purl": "pkg:maven/io.ktor/ktor-serialization-jackson@3.6.2",
       "manifest_file": "server/build.gradle.kts",
-      "line": 42,
+      "line": 54,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -9134,7 +9428,7 @@
       "ecosystem": "Maven",
       "purl": "pkg:maven/io.ktor/ktor-server-status-pages@3.6.2",
       "manifest_file": "server/build.gradle.kts",
-      "line": 43,
+      "line": 55,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -9147,7 +9441,7 @@
       "ecosystem": "Maven",
       "purl": "pkg:maven/io.ktor/ktor-server-call-logging@3.6.2",
       "manifest_file": "server/build.gradle.kts",
-      "line": 44,
+      "line": 56,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -9160,7 +9454,7 @@
       "ecosystem": "Maven",
       "purl": "pkg:maven/io.ktor/ktor-server-compression@3.6.2",
       "manifest_file": "server/build.gradle.kts",
-      "line": 45,
+      "line": 57,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -9173,7 +9467,7 @@
       "ecosystem": "Maven",
       "purl": "pkg:maven/com.fasterxml.jackson.module/jackson-module-kotlin@2.23.0",
       "manifest_file": "server/build.gradle.kts",
-      "line": 46,
+      "line": 58,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -9186,7 +9480,7 @@
       "ecosystem": "Maven",
       "purl": "pkg:maven/com.fasterxml.jackson.datatype/jackson-datatype-jsr310@2.23.0",
       "manifest_file": "server/build.gradle.kts",
-      "line": 47,
+      "line": 59,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -9199,7 +9493,7 @@
       "ecosystem": "Maven",
       "purl": "pkg:maven/org.postgresql/postgresql@42.7.15",
       "manifest_file": "server/build.gradle.kts",
-      "line": 50,
+      "line": 62,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -9212,7 +9506,7 @@
       "ecosystem": "Maven",
       "purl": "pkg:maven/com.zaxxer/HikariCP@7.1.0",
       "manifest_file": "server/build.gradle.kts",
-      "line": 51,
+      "line": 63,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -9225,7 +9519,7 @@
       "ecosystem": "Maven",
       "purl": "pkg:maven/org.jdbi/jdbi3-core@3.55.0",
       "manifest_file": "server/build.gradle.kts",
-      "line": 52,
+      "line": 64,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -9238,7 +9532,7 @@
       "ecosystem": "Maven",
       "purl": "pkg:maven/org.jdbi/jdbi3-kotlin@3.55.0",
       "manifest_file": "server/build.gradle.kts",
-      "line": 53,
+      "line": 65,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -9251,7 +9545,7 @@
       "ecosystem": "Maven",
       "purl": "pkg:maven/org.jdbi/jdbi3-postgres@3.55.0",
       "manifest_file": "server/build.gradle.kts",
-      "line": 54,
+      "line": 66,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -9264,7 +9558,7 @@
       "ecosystem": "Maven",
       "purl": "pkg:maven/org.flywaydb/flyway-core@13.13.0",
       "manifest_file": "server/build.gradle.kts",
-      "line": 55,
+      "line": 67,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -9277,7 +9571,7 @@
       "ecosystem": "Maven",
       "purl": "pkg:maven/org.flywaydb/flyway-database-postgresql@13.13.0",
       "manifest_file": "server/build.gradle.kts",
-      "line": 56,
+      "line": 68,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -9286,11 +9580,11 @@
     },
     {
       "name": "software.amazon.awssdk:s3",
-      "version": "2.59.11",
+      "version": "2.60.0",
       "ecosystem": "Maven",
-      "purl": "pkg:maven/software.amazon.awssdk/s3@2.59.11",
+      "purl": "pkg:maven/software.amazon.awssdk/s3@2.60.0",
       "manifest_file": "server/build.gradle.kts",
-      "line": 85,
+      "line": 97,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -9299,11 +9593,11 @@
     },
     {
       "name": "software.amazon.awssdk:sts",
-      "version": "2.59.11",
+      "version": "2.60.0",
       "ecosystem": "Maven",
-      "purl": "pkg:maven/software.amazon.awssdk/sts@2.59.11",
+      "purl": "pkg:maven/software.amazon.awssdk/sts@2.60.0",
       "manifest_file": "server/build.gradle.kts",
-      "line": 86,
+      "line": 98,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -9316,7 +9610,7 @@
       "ecosystem": "Maven",
       "purl": "pkg:maven/org.apache.parquet/parquet-hadoop@1.18.2",
       "manifest_file": "server/build.gradle.kts",
-      "line": 94,
+      "line": 106,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -9329,7 +9623,7 @@
       "ecosystem": "Maven",
       "purl": "pkg:maven/org.apache.hadoop/hadoop-client-api@3.5.0",
       "manifest_file": "server/build.gradle.kts",
-      "line": 95,
+      "line": 107,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -9342,7 +9636,7 @@
       "ecosystem": "Maven",
       "purl": "pkg:maven/org.apache.hadoop/hadoop-client-runtime@3.5.0",
       "manifest_file": "server/build.gradle.kts",
-      "line": 96,
+      "line": 108,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -9351,11 +9645,11 @@
     },
     {
       "name": "org.roaringbitmap:RoaringBitmap",
-      "version": "1.6.30",
+      "version": "1.6.31",
       "ecosystem": "Maven",
-      "purl": "pkg:maven/org.roaringbitmap/RoaringBitmap@1.6.30",
+      "purl": "pkg:maven/org.roaringbitmap/RoaringBitmap@1.6.31",
       "manifest_file": "server/build.gradle.kts",
-      "line": 103,
+      "line": 115,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -9368,7 +9662,7 @@
       "ecosystem": "Maven",
       "purl": "pkg:maven/ch.qos.logback/logback-classic@1.6.8",
       "manifest_file": "server/build.gradle.kts",
-      "line": 106,
+      "line": 118,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -9381,7 +9675,7 @@
       "ecosystem": "Maven",
       "purl": "pkg:maven/io.github.oshai/kotlin-logging-jvm@8.0.7",
       "manifest_file": "server/build.gradle.kts",
-      "line": 107,
+      "line": 119,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -9394,7 +9688,7 @@
       "ecosystem": "Maven",
       "purl": "pkg:maven/net.logstash.logback/logstash-logback-encoder@8.1",
       "manifest_file": "server/build.gradle.kts",
-      "line": 108,
+      "line": 120,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -9407,7 +9701,7 @@
       "ecosystem": "Maven",
       "purl": "pkg:maven/io.ktor/ktor-server-metrics-micrometer@3.6.2",
       "manifest_file": "server/build.gradle.kts",
-      "line": 109,
+      "line": 121,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -9420,7 +9714,7 @@
       "ecosystem": "Maven",
       "purl": "pkg:maven/io.micrometer/micrometer-registry-prometheus@1.18.0",
       "manifest_file": "server/build.gradle.kts",
-      "line": 110,
+      "line": 122,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -9433,7 +9727,7 @@
       "ecosystem": "Maven",
       "purl": "pkg:maven/org.junit.jupiter/junit-jupiter@6.1.3",
       "manifest_file": "server/build.gradle.kts",
-      "line": 114,
+      "line": 126,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -9446,7 +9740,7 @@
       "ecosystem": "Maven",
       "purl": "pkg:maven/org.junit.platform/junit-platform-launcher",
       "manifest_file": "server/build.gradle.kts",
-      "line": 115,
+      "line": 127,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -9459,7 +9753,7 @@
       "ecosystem": "Maven",
       "purl": "pkg:maven/org.assertj/assertj-core@3.27.7",
       "manifest_file": "server/build.gradle.kts",
-      "line": 116,
+      "line": 128,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -9472,7 +9766,7 @@
       "ecosystem": "Maven",
       "purl": "pkg:maven/org.testcontainers/testcontainers@1.21.4",
       "manifest_file": "server/build.gradle.kts",
-      "line": 117,
+      "line": 129,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -9485,7 +9779,7 @@
       "ecosystem": "Maven",
       "purl": "pkg:maven/org.testcontainers/postgresql@1.21.4",
       "manifest_file": "server/build.gradle.kts",
-      "line": 118,
+      "line": 130,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -9498,7 +9792,7 @@
       "ecosystem": "Maven",
       "purl": "pkg:maven/org.testcontainers/minio@1.21.4",
       "manifest_file": "server/build.gradle.kts",
-      "line": 119,
+      "line": 131,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -9511,7 +9805,7 @@
       "ecosystem": "Maven",
       "purl": "pkg:maven/org.testcontainers/junit-jupiter@1.21.4",
       "manifest_file": "server/build.gradle.kts",
-      "line": 120,
+      "line": 132,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -9524,7 +9818,7 @@
       "ecosystem": "Maven",
       "purl": "pkg:maven/io.ktor/ktor-server-test-host@3.6.2",
       "manifest_file": "server/build.gradle.kts",
-      "line": 121,
+      "line": 133,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -9537,7 +9831,7 @@
       "ecosystem": "Maven",
       "purl": "pkg:maven/io.ktor/ktor-client-content-negotiation@3.6.2",
       "manifest_file": "server/build.gradle.kts",
-      "line": 122,
+      "line": 134,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -9550,7 +9844,7 @@
       "ecosystem": "Maven",
       "purl": "pkg:maven/org.awaitility/awaitility@4.4.0",
       "manifest_file": "server/build.gradle.kts",
-      "line": 123,
+      "line": 135,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -9563,7 +9857,20 @@
       "ecosystem": "Maven",
       "purl": "pkg:maven/io.kotest/kotest-property@6.2.7",
       "manifest_file": "server/build.gradle.kts",
-      "line": 124,
+      "line": 136,
+      "is_direct": true,
+      "license": null,
+      "is_outdated": false,
+      "latest_version": null,
+      "vulnerability_ids": []
+    },
+    {
+      "name": "com.networknt:json-schema-validator",
+      "version": "2.0.8",
+      "ecosystem": "Maven",
+      "purl": "pkg:maven/com.networknt/json-schema-validator@2.0.8",
+      "manifest_file": "server/build.gradle.kts",
+      "line": 138,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -9576,7 +9883,7 @@
       "ecosystem": "Maven",
       "purl": "pkg:maven/com.code-intelligence/jazzer-junit@0.30.0",
       "manifest_file": "server/build.gradle.kts",
-      "line": 131,
+      "line": 145,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -9780,9 +10087,9 @@
     },
     {
       "name": "software.amazon.awssdk:s3",
-      "version": "2.59.11",
+      "version": "2.60.0",
       "ecosystem": "Maven",
-      "purl": "pkg:maven/software.amazon.awssdk/s3@2.59.11",
+      "purl": "pkg:maven/software.amazon.awssdk/s3@2.60.0",
       "manifest_file": "server/trino/build.gradle.kts",
       "line": 44,
       "is_direct": true,
@@ -9793,9 +10100,9 @@
     },
     {
       "name": "org.roaringbitmap:RoaringBitmap",
-      "version": "1.6.30",
+      "version": "1.6.31",
       "ecosystem": "Maven",
-      "purl": "pkg:maven/org.roaringbitmap/RoaringBitmap@1.6.30",
+      "purl": "pkg:maven/org.roaringbitmap/RoaringBitmap@1.6.31",
       "manifest_file": "server/trino/build.gradle.kts",
       "line": 49,
       "is_direct": true,
@@ -9832,9 +10139,9 @@
     },
     {
       "name": "boto3",
-      "version": "1.44.13",
+      "version": "1.44.19",
       "ecosystem": "PyPI",
-      "purl": "pkg:pypi/boto3@1.44.13",
+      "purl": "pkg:pypi/boto3@1.44.19",
       "manifest_file": "uv.lock",
       "line": 99,
       "is_direct": false,
@@ -9936,9 +10243,9 @@
     },
     {
       "name": "faker",
-      "version": "40.63.0",
+      "version": "40.69.0",
       "ecosystem": "PyPI",
-      "purl": "pkg:pypi/faker@40.63.0",
+      "purl": "pkg:pypi/faker@40.69.0",
       "manifest_file": "uv.lock",
       "line": 326,
       "is_direct": false,
@@ -10014,9 +10321,9 @@
     },
     {
       "name": "hypothesis",
-      "version": "6.170.22",
+      "version": "6.170.28",
       "ecosystem": "PyPI",
-      "purl": "pkg:pypi/hypothesis@6.170.22",
+      "purl": "pkg:pypi/hypothesis@6.170.28",
       "manifest_file": "uv.lock",
       "line": 457,
       "is_direct": false,
@@ -10898,9 +11205,9 @@
     },
     {
       "name": "@rolldown/pluginutils",
-      "version": "1.0.1",
+      "version": "1.1.1",
       "ecosystem": "npm",
-      "purl": "pkg:npm/%40rolldown/pluginutils@1.0.1",
+      "purl": "pkg:npm/%40rolldown/pluginutils@1.1.1",
       "manifest_file": "webui/package-lock.json",
       "line": 421,
       "is_direct": false,
@@ -10989,9 +11296,9 @@
     },
     {
       "name": "@testing-library/user-event",
-      "version": "14.6.13",
+      "version": "14.6.14",
       "ecosystem": "npm",
-      "purl": "pkg:npm/%40testing-library/user-event@14.6.13",
+      "purl": "pkg:npm/%40testing-library/user-event@14.6.14",
       "manifest_file": "webui/package-lock.json",
       "line": 545,
       "is_direct": true,
@@ -11353,9 +11660,9 @@
     },
     {
       "name": "@vitejs/plugin-react",
-      "version": "6.3.0",
+      "version": "6.3.1",
       "ecosystem": "npm",
-      "purl": "pkg:npm/%40vitejs/plugin-react@6.3.0",
+      "purl": "pkg:npm/%40vitejs/plugin-react@6.3.1",
       "manifest_file": "webui/package-lock.json",
       "line": 962,
       "is_direct": true,
@@ -12419,9 +12726,9 @@
     },
     {
       "name": "vite",
-      "version": "8.4.0",
+      "version": "8.4.1",
       "ecosystem": "npm",
-      "purl": "pkg:npm/vite@8.4.0",
+      "purl": "pkg:npm/vite@8.4.1",
       "manifest_file": "webui/package-lock.json",
       "line": 2144,
       "is_direct": true,
@@ -12627,9 +12934,9 @@
     },
     {
       "name": "@testing-library/user-event",
-      "version": "14.6.13",
+      "version": "14.6.14",
       "ecosystem": "npm",
-      "purl": "pkg:npm/%40testing-library/user-event@14.6.13",
+      "purl": "pkg:npm/%40testing-library/user-event@14.6.14",
       "manifest_file": "webui/package.json",
       "line": 24,
       "is_direct": true,
@@ -12679,9 +12986,9 @@
     },
     {
       "name": "@vitejs/plugin-react",
-      "version": "6.3.0",
+      "version": "6.3.1",
       "ecosystem": "npm",
-      "purl": "pkg:npm/%40vitejs/plugin-react@6.3.0",
+      "purl": "pkg:npm/%40vitejs/plugin-react@6.3.1",
       "manifest_file": "webui/package.json",
       "line": 28,
       "is_direct": true,
@@ -12718,9 +13025,9 @@
     },
     {
       "name": "vite",
-      "version": "8.4.0",
+      "version": "8.4.1",
       "ecosystem": "npm",
-      "purl": "pkg:npm/vite@8.4.0",
+      "purl": "pkg:npm/vite@8.4.1",
       "manifest_file": "webui/package.json",
       "line": 31,
       "is_direct": true,
@@ -13105,28 +13412,6 @@
       "redacted_snippet": "private const val KEY_Y = \"HIhw***REDACTED***\"",
       "entropy": 4.8795,
       "message": "High-entropy credential candidate (H=4.88 > 4.5) detected."
-    },
-    {
-      "rule_id": "ATRUSS-SEC-005",
-      "type": "HIGH_ENTROPY_SECRET",
-      "severity": "HIGH",
-      "file_source": "server/src/test/kotlin/com/posthog/hoglake/hoglite/HogliteScopedNamespaceClientTest.kt",
-      "start_line": 1075,
-      "end_line": 1075,
-      "redacted_snippet": "private const val TOKEN = \"eyJh***REDACTED***\"",
-      "entropy": 4.6435,
-      "message": "High-entropy credential candidate (H=4.64 > 4.5) detected."
-    },
-    {
-      "rule_id": "ATRUSS-SEC-005",
-      "type": "HIGH_ENTROPY_SECRET",
-      "severity": "HIGH",
-      "file_source": "server/src/test/kotlin/com/posthog/hoglake/hoglite/HogliteScopedNamespaceClientTest.kt",
-      "start_line": 1076,
-      "end_line": 1076,
-      "redacted_snippet": "private const val OTHER_TOKEN = \"eyJh***REDACTED***\"",
-      "entropy": 4.5925,
-      "message": "High-entropy credential candidate (H=4.59 > 4.5) detected."
     },
     {
       "rule_id": "ATRUSS-SEC-005",
@@ -14267,7 +14552,7 @@
       "rule_id": "ATRUSS-ARCH-005",
       "type": "COMPLEXITY_THRESHOLD",
       "severity": "MEDIUM",
-      "message": "Repository duplication_pct (81.45) exceeds policy threshold (15.0).",
+      "message": "Repository duplication_pct (81.2) exceeds policy threshold (15.0).",
       "source_component": "pyhoglake/src/pyhoglake/_variant_codec.py",
       "target_component": "duplication_pct",
       "source_layer": "REPOSITORY",
@@ -14280,7 +14565,7 @@
       "rule_id": "ATRUSS-ARCH-005",
       "type": "COMPLEXITY_THRESHOLD",
       "severity": "MEDIUM",
-      "message": "Repository max_cognitive_complexity (626.0) exceeds policy threshold (25.0).",
+      "message": "Repository max_cognitive_complexity (610.0) exceeds policy threshold (25.0).",
       "source_component": "pyhoglake/src/pyhoglake/_variant_codec.py",
       "target_component": "max_cognitive_complexity",
       "source_layer": "REPOSITORY",
@@ -14293,7 +14578,7 @@
       "rule_id": "ATRUSS-ARCH-005",
       "type": "COMPLEXITY_THRESHOLD",
       "severity": "MEDIUM",
-      "message": "Repository max_cyclomatic_complexity (1022.0) exceeds policy threshold (20.0).",
+      "message": "Repository max_cyclomatic_complexity (480.0) exceeds policy threshold (20.0).",
       "source_component": "pyhoglake/src/pyhoglake/_variant_codec.py",
       "target_component": "max_cyclomatic_complexity",
       "source_layer": "REPOSITORY",
@@ -14338,6 +14623,48 @@
       "target": "Release",
       "target_type": "environment",
       "relationship": "DEPLOYS_TO"
+    },
+    {
+      "source": "34fbb772-2188-481b-a24b-15ad1861a587",
+      "source_type": "code_module",
+      "target": "bench-image.yml#image",
+      "target_type": "ci_job",
+      "relationship": "BUILT_BY"
+    },
+    {
+      "source": "34fbb772-2188-481b-a24b-15ad1861a587",
+      "source_type": "code_module",
+      "target": "millrace-image.yml#image",
+      "target_type": "ci_job",
+      "relationship": "BUILT_BY"
+    },
+    {
+      "source": "34fbb772-2188-481b-a24b-15ad1861a587",
+      "source_type": "code_module",
+      "target": "webui.yml#webui-test",
+      "target_type": "ci_job",
+      "relationship": "BUILT_BY"
+    },
+    {
+      "source": "34fbb772-2188-481b-a24b-15ad1861a587",
+      "source_type": "code_module",
+      "target": "bench-image.yml#publish",
+      "target_type": "ci_job",
+      "relationship": "DEPLOYED_BY"
+    },
+    {
+      "source": "34fbb772-2188-481b-a24b-15ad1861a587",
+      "source_type": "code_module",
+      "target": "millrace-image.yml#publish",
+      "target_type": "ci_job",
+      "relationship": "DEPLOYED_BY"
+    },
+    {
+      "source": "34fbb772-2188-481b-a24b-15ad1861a587",
+      "source_type": "code_module",
+      "target": "server/docker-compose.yml",
+      "target_type": "container",
+      "relationship": "PACKAGED_BY"
     },
     {
       "source": "bench",
@@ -14405,6 +14732,13 @@
     {
       "source": "ci",
       "source_type": "code_module",
+      "target": "fuzz.yml#fuzz",
+      "target_type": "ci_job",
+      "relationship": "BUILT_BY"
+    },
+    {
+      "source": "ci",
+      "source_type": "code_module",
       "target": "millrace-image.yml#image",
       "target_type": "ci_job",
       "relationship": "BUILT_BY"
@@ -14462,6 +14796,27 @@
       "source": "ci",
       "source_type": "code_module",
       "target": "server.yml#image",
+      "target_type": "ci_job",
+      "relationship": "BUILT_BY"
+    },
+    {
+      "source": "ci",
+      "source_type": "code_module",
+      "target": "server.yml#server-integration",
+      "target_type": "ci_job",
+      "relationship": "BUILT_BY"
+    },
+    {
+      "source": "ci",
+      "source_type": "code_module",
+      "target": "server.yml#server-unit-lint",
+      "target_type": "ci_job",
+      "relationship": "BUILT_BY"
+    },
+    {
+      "source": "ci",
+      "source_type": "code_module",
+      "target": "server.yml#trino-test",
       "target_type": "ci_job",
       "relationship": "BUILT_BY"
     },
@@ -14553,48 +14908,6 @@
       "source": "ci",
       "source_type": "code_module",
       "target": "webui/Dockerfile",
-      "target_type": "container",
-      "relationship": "PACKAGED_BY"
-    },
-    {
-      "source": "d4617435-8752-4a5e-b5bd-7547751374c6",
-      "source_type": "code_module",
-      "target": "bench-image.yml#image",
-      "target_type": "ci_job",
-      "relationship": "BUILT_BY"
-    },
-    {
-      "source": "d4617435-8752-4a5e-b5bd-7547751374c6",
-      "source_type": "code_module",
-      "target": "millrace-image.yml#image",
-      "target_type": "ci_job",
-      "relationship": "BUILT_BY"
-    },
-    {
-      "source": "d4617435-8752-4a5e-b5bd-7547751374c6",
-      "source_type": "code_module",
-      "target": "webui.yml#webui-test",
-      "target_type": "ci_job",
-      "relationship": "BUILT_BY"
-    },
-    {
-      "source": "d4617435-8752-4a5e-b5bd-7547751374c6",
-      "source_type": "code_module",
-      "target": "bench-image.yml#publish",
-      "target_type": "ci_job",
-      "relationship": "DEPLOYED_BY"
-    },
-    {
-      "source": "d4617435-8752-4a5e-b5bd-7547751374c6",
-      "source_type": "code_module",
-      "target": "millrace-image.yml#publish",
-      "target_type": "ci_job",
-      "relationship": "DEPLOYED_BY"
-    },
-    {
-      "source": "d4617435-8752-4a5e-b5bd-7547751374c6",
-      "source_type": "code_module",
-      "target": "server/docker-compose.yml",
       "target_type": "container",
       "relationship": "PACKAGED_BY"
     },
@@ -14930,6 +15243,20 @@
     {
       "source": "server",
       "source_type": "code_module",
+      "target": "python-live.yml#live",
+      "target_type": "ci_job",
+      "relationship": "BUILT_BY"
+    },
+    {
+      "source": "server",
+      "source_type": "code_module",
+      "target": "python-live.yml#live-millrace",
+      "target_type": "ci_job",
+      "relationship": "BUILT_BY"
+    },
+    {
+      "source": "server",
+      "source_type": "code_module",
       "target": "release.yml#dry-run",
       "target_type": "ci_job",
       "relationship": "BUILT_BY"
@@ -14965,7 +15292,14 @@
     {
       "source": "server",
       "source_type": "code_module",
-      "target": "server.yml#server-test",
+      "target": "server.yml#server-integration",
+      "target_type": "ci_job",
+      "relationship": "BUILT_BY"
+    },
+    {
+      "source": "server",
+      "source_type": "code_module",
+      "target": "server.yml#server-unit-lint",
       "target_type": "ci_job",
       "relationship": "BUILT_BY"
     },
@@ -15294,7 +15628,14 @@
     {
       "source": "server/Dockerfile",
       "source_type": "container",
-      "target": "server.yml#server-test",
+      "target": "server.yml#server-integration",
+      "target_type": "ci_job",
+      "relationship": "BUILT_BY"
+    },
+    {
+      "source": "server/Dockerfile",
+      "source_type": "container",
+      "target": "server.yml#server-unit-lint",
       "target_type": "ci_job",
       "relationship": "BUILT_BY"
     },
@@ -15350,7 +15691,14 @@
     {
       "source": "server/docker-compose.yml",
       "source_type": "container",
-      "target": "server.yml#server-test",
+      "target": "server.yml#server-integration",
+      "target_type": "ci_job",
+      "relationship": "BUILT_BY"
+    },
+    {
+      "source": "server/docker-compose.yml",
+      "source_type": "container",
+      "target": "server.yml#server-unit-lint",
       "target_type": "ci_job",
       "relationship": "BUILT_BY"
     },

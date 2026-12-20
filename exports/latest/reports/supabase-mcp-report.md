@@ -6,34 +6,34 @@ description: Arc42 and Pipeline report for supabase/mcp
 # Repository Architecture Analysis: supabase/mcp
 
 ## Metadata
-- **SHA**: `85d9d8601d7c6a1399ecc924a4124d5080961e32`
+- **SHA**: `33e00c9091d9bb9228b8769f13f3742f874ecd43`
 - **Primary Ecosystem**: JavaScript/TypeScript
 
 ## Quality Metrics
 - **ast_engine**: tree-sitter
-- **avg_cognitive_complexity**: 3.53
+- **avg_cognitive_complexity**: 3.46
 - **avg_cyclomatic_complexity**: 3.25
-- **component_count**: 37
+- **component_count**: 44
 - **dead_code_count**: 0
 - **dead_code_symbols**: 0 entry(ies)
-- **duplication_pct**: 86.01
+- **duplication_pct**: 86.02
 - **file_complexities**: 25 entry(ies)
-- **files_analyzed**: 221
+- **files_analyzed**: 240
 - **fitness_passed**: False
 - **fitness_violation_count**: 3
 - **framework**: React (Vite)
 - **import_edges**: 100 entry(ies)
-- **loc**: 84617
-- **max_cognitive_complexity**: 132
-- **max_cyclomatic_complexity**: 86
-- **sloc**: 70145
-- **test_file_count**: 86
+- **loc**: 89562
+- **max_cognitive_complexity**: 135
+- **max_cyclomatic_complexity**: 87
+- **sloc**: 73856
+- **test_file_count**: 96
 
 # Architecture: supabase/mcp
 
 ## Context
 - **Repository**: `supabase/mcp`
-- **SHA**: `85d9d8601d7c6a1399ecc924a4124d5080961e32`
+- **SHA**: `33e00c9091d9bb9228b8769f13f3742f874ecd43`
 - **Ecosystem**: JavaScript/TypeScript
 - **Framework**: React (Vite)
 
@@ -49,11 +49,11 @@ graph TD;
   classDef atlasTarget fill:#005227,stroke:#8bd99b,stroke-width:1.5px,color:#a7f6b6
   classDef atlasAlert fill:#93000a,stroke:#ffb4ab,stroke-width:1.5px,color:#ffdad6
   classDef atlasMore fill:#252a31,stroke:#8d9199,stroke-dasharray:4 4,color:#c3c6cf
-    repo_root(["supabase/mcp (37 components)"]):::atlasRoot
-    subgraph sg_dir_0_packages["packages (36)"]
+    repo_root(["supabase/mcp (44 components)"]):::atlasRoot
+    subgraph sg_dir_0_packages["packages (43)"]
       direction TB
-      dir_0_packages["packages (36)"]:::atlasCategory
-      sub_0_0_mcp_ui["mcp-ui (32)"]:::atlasWorkflow
+      dir_0_packages["packages (43)"]:::atlasCategory
+      sub_0_0_mcp_ui["mcp-ui (39)"]:::atlasWorkflow
       dir_0_packages --> sub_0_0_mcp_ui
       sub_0_1_mcp_server_supabase["mcp-server-supabase (2)"]:::atlasWorkflow
       dir_0_packages --> sub_0_1_mcp_server_supabase
@@ -68,7 +68,7 @@ graph TD;
 ```
 
 ## Component Details
-- **5ca87113-1121-4e14-9c05-9a8e1b074ea3** (`package.json`): MODULE
+- **2dc735b1-b405-4ffe-81a3-a58f1c76c721** (`package.json`): MODULE
 - **@supabase/mcp-server-postgrest** (`packages/mcp-server-postgrest/package.json`): MODULE
 - **@supabase/mcp-server-supabase** (`packages/mcp-server-supabase/package.json`): MODULE
 - **@supabase/mcp-ui** (`packages/mcp-ui/package.json`): MODULE
@@ -77,12 +77,13 @@ graph TD;
 - **Announcer** (`packages/mcp-ui/src/shared/Announcer.tsx`): UI_COMPONENT
 - **AnnouncerProvider** (`packages/mcp-ui/src/shared/Announcer.tsx`): UI_COMPONENT
 - **Badge** (`packages/mcp-ui/src/shared/Badge.tsx`): UI_COMPONENT
-- **ConnectionDetails** (`packages/mcp-ui/src/shared/ConnectionDetails.tsx`): UI_COMPONENT (deps: Announcer, AnnouncerProvider, CheckIcon, ChevronIcon, ChevronLeftIcon, ChevronRightIcon, CopyField, CopyIcon, ExternalLinkIcon, Message, RefreshIcon, SpinnerIcon, XCircleIcon)
-- **CopyField** (`packages/mcp-ui/src/shared/CopyField.tsx`): UI_COMPONENT (deps: Announcer, AnnouncerProvider, CheckIcon, ChevronIcon, ChevronLeftIcon, ChevronRightIcon, CopyIcon, ExternalLinkIcon, RefreshIcon, SpinnerIcon, XCircleIcon)
+- **ConnectionDetails** (`packages/mcp-ui/src/shared/ConnectionDetails.tsx`): UI_COMPONENT (deps: Announcer, AnnouncerProvider, CheckIcon, ChevronIcon, ChevronLeftIcon, ChevronRightIcon, CopyField, CopyIcon, ExpandIcon, ExternalLinkIcon, Message, RefreshIcon, SpinnerIcon, XCircleIcon)
+- **CopyField** (`packages/mcp-ui/src/shared/CopyField.tsx`): UI_COMPONENT (deps: Announcer, AnnouncerProvider, CheckIcon, ChevronIcon, ChevronLeftIcon, ChevronRightIcon, CopyIcon, ExpandIcon, ExternalLinkIcon, RefreshIcon, SpinnerIcon, XCircleIcon)
 - **Message** (`packages/mcp-ui/src/shared/Message.tsx`): UI_COMPONENT
-- **ProjectCard** (`packages/mcp-ui/src/shared/ProjectCard.tsx`): UI_COMPONENT (deps: Badge, CheckIcon, ChevronIcon, ChevronLeftIcon, ChevronRightIcon, CopyIcon, ExternalLinkIcon, RefreshIcon, SpinnerIcon, XCircleIcon)
+- **ProjectCard** (`packages/mcp-ui/src/shared/ProjectCard.tsx`): UI_COMPONENT (deps: Badge, CheckIcon, ChevronIcon, ChevronLeftIcon, ChevronRightIcon, CopyIcon, ExpandIcon, ExternalLinkIcon, RefreshIcon, SpinnerIcon, XCircleIcon)
 - **SpinnerIcon** (`packages/mcp-ui/src/shared/icons.tsx`): UI_COMPONENT
 - **RefreshIcon** (`packages/mcp-ui/src/shared/icons.tsx`): UI_COMPONENT
+- **ExpandIcon** (`packages/mcp-ui/src/shared/icons.tsx`): UI_COMPONENT
 - **XCircleIcon** (`packages/mcp-ui/src/shared/icons.tsx`): UI_COMPONENT
 - **CheckIcon** (`packages/mcp-ui/src/shared/icons.tsx`): UI_COMPONENT
 - **CopyIcon** (`packages/mcp-ui/src/shared/icons.tsx`): UI_COMPONENT
@@ -93,39 +94,45 @@ graph TD;
 - **POLL_INTERVAL_MS** (`packages/mcp-ui/src/shared/use-creation-status.ts`): UI_COMPONENT (deps: Announcer, AnnouncerProvider, Badge, ProjectCard)
 - **POLL_TIMEOUT_MS** (`packages/mcp-ui/src/shared/use-creation-status.ts`): UI_COMPONENT (deps: Announcer, AnnouncerProvider, Badge, ProjectCard)
 - **POLL_MAX_RETRIES** (`packages/mcp-ui/src/shared/use-creation-status.ts`): UI_COMPONENT (deps: Announcer, AnnouncerProvider, Badge, ProjectCard)
+- **DISPLAY_MODES_META_NAME** (`packages/mcp-ui/src/shared/use-display-mode.ts`): UI_COMPONENT
 - **VIEWS_CHANNEL_PREFIX** (`packages/mcp-ui/src/shared/use-supersession.ts`): UI_COMPONENT
 - **CreateBranch** (`packages/mcp-ui/src/views/create-branch/CreateBranch.tsx`): UI_COMPONENT (deps: ConnectionDetails, POLL_INTERVAL_MS, POLL_MAX_RETRIES, POLL_TIMEOUT_MS, ProjectCard)
 - **CreateProject** (`packages/mcp-ui/src/views/create-project/CreateProject.tsx`): UI_COMPONENT (deps: ConnectionDetails, POLL_INTERVAL_MS, POLL_MAX_RETRIES, POLL_TIMEOUT_MS, ProjectCard)
+- **ROW_SELECTORS** (`packages/mcp-ui/src/views/show-issues/IssueRow.tsx`): UI_COMPONENT (deps: SeverityIndicator)
 - **IssueRow** (`packages/mcp-ui/src/views/show-issues/IssueRow.tsx`): UI_COMPONENT (deps: SeverityIndicator)
-- **IssuesList** (`packages/mcp-ui/src/views/show-issues/IssuesList.tsx`): UI_COMPONENT (deps: CheckIcon, ChevronIcon, ChevronLeftIcon, ChevronRightIcon, CopyIcon, ExternalLinkIcon, IssueRow, Message, RefreshIcon, SpinnerIcon, XCircleIcon)
-- **Pager** (`packages/mcp-ui/src/views/show-issues/Pager.tsx`): UI_COMPONENT (deps: CheckIcon, ChevronIcon, ChevronLeftIcon, ChevronRightIcon, CopyIcon, ExternalLinkIcon, RefreshIcon, SpinnerIcon, XCircleIcon)
-- **SelectionBar** (`packages/mcp-ui/src/views/show-issues/SelectionBar.tsx`): UI_COMPONENT (deps: CheckIcon, ChevronIcon, ChevronLeftIcon, ChevronRightIcon, CopyIcon, ExternalLinkIcon, RefreshIcon, SpinnerIcon, XCircleIcon)
+- **IssuesList** (`packages/mcp-ui/src/views/show-issues/IssuesList.tsx`): UI_COMPONENT (deps: CheckIcon, ChevronIcon, ChevronLeftIcon, ChevronRightIcon, CopyIcon, ExpandIcon, ExternalLinkIcon, IssueRow, Message, ROW_SELECTORS, RefreshIcon, SpinnerIcon, XCircleIcon)
+- **LOAD_MORE_SELECTORS** (`packages/mcp-ui/src/views/show-issues/LoadMore.tsx`): UI_COMPONENT (deps: CheckIcon, ChevronIcon, ChevronLeftIcon, ChevronRightIcon, CopyIcon, ExpandIcon, ExternalLinkIcon, Message, RefreshIcon, SpinnerIcon, XCircleIcon)
+- **LoadMore** (`packages/mcp-ui/src/views/show-issues/LoadMore.tsx`): UI_COMPONENT (deps: CheckIcon, ChevronIcon, ChevronLeftIcon, ChevronRightIcon, CopyIcon, ExpandIcon, ExternalLinkIcon, Message, RefreshIcon, SpinnerIcon, XCircleIcon)
+- **Pager** (`packages/mcp-ui/src/views/show-issues/Pager.tsx`): UI_COMPONENT (deps: CheckIcon, ChevronIcon, ChevronLeftIcon, ChevronRightIcon, CopyIcon, ExpandIcon, ExternalLinkIcon, RefreshIcon, SpinnerIcon, XCircleIcon)
+- **SelectionBar** (`packages/mcp-ui/src/views/show-issues/SelectionBar.tsx`): UI_COMPONENT (deps: CheckIcon, ChevronIcon, ChevronLeftIcon, ChevronRightIcon, CopyIcon, ExpandIcon, ExternalLinkIcon, RefreshIcon, SpinnerIcon, XCircleIcon)
 - **SeverityIndicator** (`packages/mcp-ui/src/views/show-issues/SeverityIndicator.tsx`): UI_COMPONENT
-- **RETIRED_NOTICE** (`packages/mcp-ui/src/views/show-issues/ShowIssues.tsx`): UI_COMPONENT (deps: Announcer, AnnouncerProvider, CheckIcon, ChevronIcon, ChevronLeftIcon, ChevronRightIcon, CopyIcon, ExternalLinkIcon, IssuesList, Pager, RefreshIcon, SEND_FAILED_MESSAGE, SelectionBar, SpinnerIcon, TOO_LONG_MESSAGE, XCircleIcon)
-- **ShowIssues** (`packages/mcp-ui/src/views/show-issues/ShowIssues.tsx`): UI_COMPONENT (deps: Announcer, AnnouncerProvider, CheckIcon, ChevronIcon, ChevronLeftIcon, ChevronRightIcon, CopyIcon, ExternalLinkIcon, IssuesList, Pager, RefreshIcon, SEND_FAILED_MESSAGE, SelectionBar, SpinnerIcon, TOO_LONG_MESSAGE, XCircleIcon)
-- **TOO_LONG_MESSAGE** (`packages/mcp-ui/src/views/show-issues/use-issues.ts`): UI_COMPONENT (deps: VIEWS_CHANNEL_PREFIX)
-- **SEND_FAILED_MESSAGE** (`packages/mcp-ui/src/views/show-issues/use-issues.ts`): UI_COMPONENT (deps: VIEWS_CHANNEL_PREFIX)
+- **RETIRED_NOTICE** (`packages/mcp-ui/src/views/show-issues/ShowIssues.tsx`): UI_COMPONENT (deps: Announcer, AnnouncerProvider, CheckIcon, ChevronIcon, ChevronLeftIcon, ChevronRightIcon, CopyIcon, DISPLAY_MODES_META_NAME, ExpandIcon, ExternalLinkIcon, IssuesList, LOAD_MORE_SELECTORS, LoadMore, Pager, RefreshIcon, SelectionBar, SpinnerIcon, XCircleIcon)
+- **ShowIssues** (`packages/mcp-ui/src/views/show-issues/ShowIssues.tsx`): UI_COMPONENT (deps: Announcer, AnnouncerProvider, CheckIcon, ChevronIcon, ChevronLeftIcon, ChevronRightIcon, CopyIcon, DISPLAY_MODES_META_NAME, ExpandIcon, ExternalLinkIcon, IssuesList, LOAD_MORE_SELECTORS, LoadMore, Pager, RefreshIcon, SelectionBar, SpinnerIcon, XCircleIcon)
+- **PROJECT** (`packages/mcp-ui/src/views/show-issues/test-harness.tsx`): UI_COMPONENT (deps: Announcer, AnnouncerProvider, RETIRED_NOTICE, ShowIssues)
+- **FILL** (`packages/mcp-ui/src/views/show-issues/test-harness.tsx`): UI_COMPONENT (deps: Announcer, AnnouncerProvider, RETIRED_NOTICE, ShowIssues)
+- **FILL_NARROW** (`packages/mcp-ui/src/views/show-issues/test-harness.tsx`): UI_COMPONENT (deps: Announcer, AnnouncerProvider, RETIRED_NOTICE, ShowIssues)
+- **FIT** (`packages/mcp-ui/src/views/show-issues/test-harness.tsx`): UI_COMPONENT (deps: Announcer, AnnouncerProvider, RETIRED_NOTICE, ShowIssues)
 
 ## 6-Dimension Repository Scorecard
 
-- **Overall Grade**: `F` (40.13/100)
-- **Technical Debt Score**: 59.87
-- **Estimated Remediation Effort**: 263.17h
+- **Overall Grade**: `F` (40.12/100)
+- **Technical Debt Score**: 59.88
+- **Estimated Remediation Effort**: 268.17h
 
 | Dimension | Grade | Score | Weight | Details |
 | :--- | :---: | :---: | :---: | :--- |
-| Code Quality | `F` | 49.00 | 0.20 | avg_cc=3.25, max_cc=86, duplication=86.01%, dead_code=0 |
-| Dependency Health | `A` | 95.21 | 0.15 | dependencies=678, outdated=0, vulnerable=65, has_lockfile=True |
-| Maintainability | `F` | 37.00 | 0.15 | avg_cognitive=3.53, max_cognitive=132, fitness_violations=3, oversized_files=9 |
-| Pipeline Health | `F` | 0.00 | 0.15 | workflows=7, operational_antipatterns=17, parallel_branches=True |
-| Security | `F` | 0.00 | 0.20 | vulnerabilities=185, secrets=5, pipeline_security_findings=2 |
+| Code Quality | `F` | 49.00 | 0.20 | avg_cc=3.25, max_cc=87, duplication=86.02%, dead_code=0 |
+| Dependency Health | `A` | 95.13 | 0.15 | dependencies=678, outdated=0, vulnerable=66, has_lockfile=True |
+| Maintainability | `F` | 37.00 | 0.15 | avg_cognitive=3.46, max_cognitive=135, fitness_violations=3, oversized_files=9 |
+| Pipeline Health | `F` | 0.00 | 0.15 | workflows=10, operational_antipatterns=19, parallel_branches=True |
+| Security | `F` | 0.00 | 0.20 | vulnerabilities=189, secrets=5, pipeline_security_findings=2 |
 | Test Coverage | `C` | 70.00 | 0.15 | coverage=unavailable, ci_test_job=True, test_files_detected=True |
 
 ## Architecture Fitness & Workspace Boundaries
 
-- **[MEDIUM] `ATRUSS-ARCH-005` (COMPLEXITY_THRESHOLD)**: Repository duplication_pct (86.01) exceeds policy threshold (15.0).
-- **[MEDIUM] `ATRUSS-ARCH-005` (COMPLEXITY_THRESHOLD)**: Repository max_cognitive_complexity (132.0) exceeds policy threshold (25.0).
-- **[MEDIUM] `ATRUSS-ARCH-005` (COMPLEXITY_THRESHOLD)**: Repository max_cyclomatic_complexity (86.0) exceeds policy threshold (20.0).
+- **[MEDIUM] `ATRUSS-ARCH-005` (COMPLEXITY_THRESHOLD)**: Repository duplication_pct (86.02) exceeds policy threshold (15.0).
+- **[MEDIUM] `ATRUSS-ARCH-005` (COMPLEXITY_THRESHOLD)**: Repository max_cognitive_complexity (135.0) exceeds policy threshold (25.0).
+- **[MEDIUM] `ATRUSS-ARCH-005` (COMPLEXITY_THRESHOLD)**: Repository max_cyclomatic_complexity (87.0) exceeds policy threshold (20.0).
 
 ### Workspace Packages
 - **@supabase/mcp-server-postgrest** (`packages/mcp-server-postgrest`, react_ts_js, pnpm) -> internal deps: `@supabase/mcp-utils`
@@ -135,7 +142,7 @@ graph TD;
 
 ## Supply Chain Dependencies, Vulnerabilities & Secrets
 
-- **Dependencies Parsed**: 678 | **Vulnerabilities**: 185 | **Secrets**: 5
+- **Dependencies Parsed**: 678 | **Vulnerabilities**: 189 | **Secrets**: 5
 
 ### Known Vulnerabilities (OSV)
 - **[MEDIUM] `GHSA-23c5-xmqv-rm74`** `minimatch` `5.1.6` (fixed: `none`, UNREACHABLE_DORMANT)
@@ -182,7 +189,7 @@ graph TD;
 ### Secret Findings (Redacted)
 - **[HIGH] `ATRUSS-SEC-005`** at `packages/mcp-server-supabase/dev/mock-api.ts:516` (`api_key: 'eyJh***REDACTED***',`)
 - **[HIGH] `ATRUSS-SEC-005`** at `packages/mcp-server-supabase/dev/mock-api.ts:522` (`api_key: 'sb_p***REDACTED***',`)
-- **[HIGH] `ATRUSS-SEC-005`** at `packages/mcp-server-supabase/src/management-api/types.ts:3818` (`password_required_characters: "abcd***REDACTED***" | "abcdefghijklmnopqrstuvwxyz:ABCDEFGH...`)
+- **[HIGH] `ATRUSS-SEC-005`** at `packages/mcp-server-supabase/src/management-api/types.ts:3902` (`password_required_characters: "abcd***REDACTED***" | "abcdefghijklmnopqrstuvwxyz:ABCDEFGH...`)
 - **[HIGH] `ATRUSS-SEC-005`** at `packages/mcp-server-supabase/src/platform/feedback.ts:9` (`key: 'sb_p***REDACTED***',`)
 - **[HIGH] `ATRUSS-SEC-005`** at `packages/mcp-server-supabase/src/platform/feedback.ts:13` (`key: 'sb_p***REDACTED***',`)
 
@@ -229,7 +236,7 @@ flowchart LR
     classDef atlasJob fill:#171c22,stroke:#8d9199,stroke-width:1px,color:#dfe3eb
     classDef atlasTarget fill:#005227,stroke:#8bd99b,stroke-width:1.5px,color:#a7f6b6
     subgraph code_modules["Code Modules"]
-        mod_5ca87113_1121_4e14_9c05_9a8e1b074ea3["5ca87113-1121-4e14-9c05-9a8e1b074ea3"]:::atlasCategory
+        mod_2dc735b1_b405_4ffe_81a3_a58f1c76c721["2dc735b1-b405-4ffe-81a3-a58f1c76c721"]:::atlasCategory
         mod_packages_mcp_server_supabase["packages/mcp-server-supabase"]:::atlasCategory
         mod_packages_mcp_utils["packages/mcp-utils"]:::atlasCategory
     end
@@ -250,8 +257,8 @@ flowchart LR
     end
     job_auto_approve_management_api_types_yml_approve_and_merge -->|DEPLOYS_TO| env_auto_approve
     job_release_yml_published -->|DEPLOYS_TO| env_production
-    mod_5ca87113_1121_4e14_9c05_9a8e1b074ea3 -->|BUILT_BY| job_tests_yml_coveralls
-    mod_5ca87113_1121_4e14_9c05_9a8e1b074ea3 -->|PACKAGED_BY| art_lcov_info
+    mod_2dc735b1_b405_4ffe_81a3_a58f1c76c721 -->|BUILT_BY| job_tests_yml_coveralls
+    mod_2dc735b1_b405_4ffe_81a3_a58f1c76c721 -->|PACKAGED_BY| art_lcov_info
     mod_packages_mcp_server_supabase -->|BUILT_BY| job_check_management_api_types_yml_check
     mod_packages_mcp_server_supabase -->|BUILT_BY| job_publish_preview_yml_preview
     mod_packages_mcp_server_supabase -->|DEPLOYED_BY| job_auto_approve_management_api_types_yml_approve_and_merge
@@ -262,8 +269,8 @@ flowchart LR
 
 - `auto-approve-management-api-types.yml#approve-and-merge` (ci_job) --[DEPLOYS_TO]--> `auto-approve` (environment)
 - `release.yml#published` (ci_job) --[DEPLOYS_TO]--> `production` (environment)
-- `5ca87113-1121-4e14-9c05-9a8e1b074ea3` (code_module) --[BUILT_BY]--> `tests.yml#coveralls` (ci_job)
-- `5ca87113-1121-4e14-9c05-9a8e1b074ea3` (code_module) --[PACKAGED_BY]--> `lcov.info` (container)
+- `2dc735b1-b405-4ffe-81a3-a58f1c76c721` (code_module) --[BUILT_BY]--> `tests.yml#coveralls` (ci_job)
+- `2dc735b1-b405-4ffe-81a3-a58f1c76c721` (code_module) --[PACKAGED_BY]--> `lcov.info` (container)
 - `packages/mcp-server-supabase` (code_module) --[BUILT_BY]--> `check-management-api-types.yml#check` (ci_job)
 - `packages/mcp-server-supabase` (code_module) --[BUILT_BY]--> `publish-preview.yml#preview` (ci_job)
 - `packages/mcp-server-supabase` (code_module) --[DEPLOYED_BY]--> `auto-approve-management-api-types.yml#approve-and-merge` (ci_job)
@@ -284,8 +291,8 @@ graph TD;
   classDef atlasTarget fill:#005227,stroke:#8bd99b,stroke-width:1.5px,color:#a7f6b6
   classDef atlasAlert fill:#93000a,stroke:#ffb4ab,stroke-width:1.5px,color:#ffdad6
   classDef atlasMore fill:#252a31,stroke:#8d9199,stroke-dasharray:4 4,color:#c3c6cf
-  pipeline_root(["supabase/mcp (7 workflows)"]):::atlasRoot
-  subgraph sg_grp_0_CI___Verification["CI & Verification (4 workflows · 7 jobs)"]
+  pipeline_root(["supabase/mcp (10 workflows)"]):::atlasRoot
+  subgraph sg_grp_0_CI___Verification["CI & Verification (5 workflows · 8 jobs)"]
     direction TB
     subgraph sg_wf_0_Auto_approve_Management_API_Types_PR["Auto-approve Management API Types PR (1 jobs)"]
       direction TB
@@ -308,45 +315,69 @@ graph TD;
       wf_2_Check_Management_API_Types --> job_2_check
     end
     pipeline_root --> wf_2_Check_Management_API_Types
-    subgraph sg_wf_6_Tests["Tests (4 jobs)"]
+    subgraph sg_wf_3_Label_Team_PRs_for_AI_Review["Label Team PRs for AI Review (1 jobs)"]
       direction TB
-      wf_6_Tests(["Trigger: Tests"]):::atlasWorkflow
-      job_6_test["test"]:::atlasJob
-      job_6_e2e["e2e"]:::atlasJob
-      job_6_ui_test["ui-test"]:::atlasJob
-      wf_6_Tests --> job_6_test
-      wf_6_Tests --> job_6_e2e
-      wf_6_Tests --> job_6_ui_test
+      wf_3_Label_Team_PRs_for_AI_Review(["Trigger: Label Team PRs for AI Review"]):::atlasWorkflow
+      job_3_label["label"]:::atlasJob
+      wf_3_Label_Team_PRs_for_AI_Review --> job_3_label
     end
-    pipeline_root --> wf_6_Tests
+    pipeline_root --> wf_3_Label_Team_PRs_for_AI_Review
+    subgraph sg_wf_7_Tests["Tests (4 jobs)"]
+      direction TB
+      wf_7_Tests(["Trigger: Tests"]):::atlasWorkflow
+      job_7_test["test"]:::atlasJob
+      job_7_e2e["e2e"]:::atlasJob
+      job_7_ui_test["ui-test"]:::atlasJob
+      wf_7_Tests --> job_7_test
+      wf_7_Tests --> job_7_e2e
+      wf_7_Tests --> job_7_ui_test
+    end
+    pipeline_root --> wf_7_Tests
   end
   subgraph sg_grp_1_Release___Deploy["Release & Deploy (2 workflows · 3 jobs)"]
     direction TB
-    subgraph sg_wf_3_Publish_preview["Publish preview (1 jobs)"]
+    subgraph sg_wf_4_Publish_preview["Publish preview (1 jobs)"]
       direction TB
-      wf_3_Publish_preview(["Trigger: Publish preview"]):::atlasWorkflow
-      job_3_preview["preview"]:::atlasJob
-      wf_3_Publish_preview --> job_3_preview
+      wf_4_Publish_preview(["Trigger: Publish preview"]):::atlasWorkflow
+      job_4_preview["preview"]:::atlasJob
+      wf_4_Publish_preview --> job_4_preview
     end
-    pipeline_root --> wf_3_Publish_preview
-    subgraph sg_wf_4_Release["Release (2 jobs)"]
+    pipeline_root --> wf_4_Publish_preview
+    subgraph sg_wf_5_Release["Release (2 jobs)"]
       direction TB
-      wf_4_Release(["Trigger: Release"]):::atlasWorkflow
-      job_4_release_please["release-please"]:::atlasJob
-      job_4_published["published"]:::atlasJob
-      wf_4_Release --> job_4_release_please
-      job_4_release_please --> job_4_published
+      wf_5_Release(["Trigger: Release"]):::atlasWorkflow
+      job_5_release_please["release-please"]:::atlasJob
+      job_5_published["published"]:::atlasJob
+      wf_5_Release --> job_5_release_please
+      job_5_release_please --> job_5_published
     end
-    pipeline_root --> wf_4_Release
+    pipeline_root --> wf_5_Release
   end
-  subgraph sg_grp_2_Scheduled___Manual["Scheduled & Manual (1 workflows · 1 jobs)"]
+  subgraph sg_grp_2_Scheduled___Manual["Scheduled & Manual (2 workflows · 2 jobs)"]
     direction TB
-    subgraph sg_wf_5_Sync_Management_API_Types["Sync Management API Types (1 jobs)"]
+    subgraph sg_wf_6_Sync_Management_API_Types["Sync Management API Types (1 jobs)"]
       direction TB
-      wf_5_Sync_Management_API_Types(["Trigger: Sync Management API Types"]):::atlasWorkflow
-      job_5_sync["sync"]:::atlasJob
-      wf_5_Sync_Management_API_Types --> job_5_sync
+      wf_6_Sync_Management_API_Types(["Trigger: Sync Management API Types"]):::atlasWorkflow
+      job_6_sync["sync"]:::atlasJob
+      wf_6_Sync_Management_API_Types --> job_6_sync
     end
-    pipeline_root --> wf_5_Sync_Management_API_Types
+    pipeline_root --> wf_6_Sync_Management_API_Types
+    subgraph sg_wf_9_Close_community_PRs_without_a_linked_issue["Close community PRs without a linked issue (1 jobs)"]
+      direction TB
+      wf_9_Close_community_PRs_without_a_linked_issue(["Trigger: Close community PRs without a linked issue"]):::atlasWorkflow
+      job_9_check["check"]:::atlasJob
+      wf_9_Close_community_PRs_without_a_linked_issue --> job_9_check
+    end
+    pipeline_root --> wf_9_Close_community_PRs_without_a_linked_issue
+  end
+  subgraph sg_grp_3_Automation___Other["Automation & Other (1 workflows · 1 jobs)"]
+    direction TB
+    subgraph sg_wf_8_Validate_community_issues["Validate community issues (1 jobs)"]
+      direction TB
+      wf_8_Validate_community_issues(["Trigger: Validate community issues"]):::atlasWorkflow
+      job_8_validate["validate"]:::atlasJob
+      wf_8_Validate_community_issues --> job_8_validate
+    end
+    pipeline_root --> wf_8_Validate_community_issues
   end
 ```

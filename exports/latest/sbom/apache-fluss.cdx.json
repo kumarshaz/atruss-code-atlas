@@ -2,7 +2,7 @@
   "$schema": "http://cyclonedx.org/schema/bom-1.6.schema.json",
   "bomFormat": "CycloneDX",
   "specVersion": "1.6",
-  "serialNumber": "urn:uuid:15a52825-eb2c-4a26-bf4b-3420e00d99a6",
+  "serialNumber": "urn:uuid:bfdd1b49-0880-4f9b-93f1-1ebf76e9a70d",
   "version": 1,
   "metadata": {
     "tools": {
@@ -16,9 +16,9 @@
     },
     "component": {
       "type": "application",
-      "bom-ref": "pkg:github/apache/fluss@dd248463db64278c618b658442c997deac992858",
+      "bom-ref": "pkg:github/apache/fluss@9d07c498db5ade4352d3e874738df14ad8d08f42",
       "name": "apache/fluss",
-      "version": "dd248463db64278c618b658442c997deac992858"
+      "version": "9d07c498db5ade4352d3e874738df14ad8d08f42"
     }
   },
   "components": [
@@ -1211,6 +1211,72 @@
     },
     {
       "type": "library",
+      "bom-ref": "pkg:cargo/asn1-rs-derive@0.6.0",
+      "name": "asn1-rs-derive",
+      "version": "0.6.0",
+      "purl": "pkg:cargo/asn1-rs-derive@0.6.0",
+      "scope": "optional",
+      "properties": [
+        {
+          "name": "atruss:ecosystem",
+          "value": "cargo"
+        },
+        {
+          "name": "atruss:is_direct",
+          "value": "false"
+        },
+        {
+          "name": "atruss:manifest_files",
+          "value": "fluss-rust/Cargo.lock"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:cargo/asn1-rs-impl@0.2.0",
+      "name": "asn1-rs-impl",
+      "version": "0.2.0",
+      "purl": "pkg:cargo/asn1-rs-impl@0.2.0",
+      "scope": "optional",
+      "properties": [
+        {
+          "name": "atruss:ecosystem",
+          "value": "cargo"
+        },
+        {
+          "name": "atruss:is_direct",
+          "value": "false"
+        },
+        {
+          "name": "atruss:manifest_files",
+          "value": "fluss-rust/Cargo.lock"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:cargo/asn1-rs@0.7.2",
+      "name": "asn1-rs",
+      "version": "0.7.2",
+      "purl": "pkg:cargo/asn1-rs@0.7.2",
+      "scope": "optional",
+      "properties": [
+        {
+          "name": "atruss:ecosystem",
+          "value": "cargo"
+        },
+        {
+          "name": "atruss:is_direct",
+          "value": "false"
+        },
+        {
+          "name": "atruss:manifest_files",
+          "value": "fluss-rust/Cargo.lock"
+        }
+      ]
+    },
+    {
+      "type": "library",
       "bom-ref": "pkg:cargo/astral-tokio-tar@0.6.0",
       "name": "astral-tokio-tar",
       "version": "0.6.0",
@@ -1786,6 +1852,28 @@
       "name": "bindgen",
       "version": "0.72.1",
       "purl": "pkg:cargo/bindgen@0.72.1",
+      "scope": "optional",
+      "properties": [
+        {
+          "name": "atruss:ecosystem",
+          "value": "cargo"
+        },
+        {
+          "name": "atruss:is_direct",
+          "value": "false"
+        },
+        {
+          "name": "atruss:manifest_files",
+          "value": "fluss-rust/Cargo.lock"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:cargo/bit-vec@0.9.1",
+      "name": "bit-vec",
+      "version": "0.9.1",
+      "purl": "pkg:cargo/bit-vec@0.9.1",
       "scope": "optional",
       "properties": [
         {
@@ -3183,7 +3271,7 @@
         },
         {
           "name": "atruss:manifest_files",
-          "value": "fluss-rust/Cargo.lock"
+          "value": "fluss-gateway/Cargo.lock,fluss-rust/Cargo.lock"
         }
       ]
     },
@@ -3981,6 +4069,28 @@
     },
     {
       "type": "library",
+      "bom-ref": "pkg:cargo/data-encoding@2.11.1",
+      "name": "data-encoding",
+      "version": "2.11.1",
+      "purl": "pkg:cargo/data-encoding@2.11.1",
+      "scope": "optional",
+      "properties": [
+        {
+          "name": "atruss:ecosystem",
+          "value": "cargo"
+        },
+        {
+          "name": "atruss:is_direct",
+          "value": "false"
+        },
+        {
+          "name": "atruss:manifest_files",
+          "value": "fluss-rust/Cargo.lock"
+        }
+      ]
+    },
+    {
+      "type": "library",
       "bom-ref": "pkg:cargo/datasketches@0.2.0",
       "name": "datasketches",
       "version": "0.2.0",
@@ -4086,6 +4196,28 @@
         {
           "name": "atruss:manifest_files",
           "value": "fluss-gateway/Cargo.lock,fluss-rust/Cargo.lock,fluss-rust/crates/fluss/Cargo.toml"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:cargo/der-parser@10.0.0",
+      "name": "der-parser",
+      "version": "10.0.0",
+      "purl": "pkg:cargo/der-parser@10.0.0",
+      "scope": "optional",
+      "properties": [
+        {
+          "name": "atruss:ecosystem",
+          "value": "cargo"
+        },
+        {
+          "name": "atruss:is_direct",
+          "value": "false"
+        },
+        {
+          "name": "atruss:manifest_files",
+          "value": "fluss-rust/Cargo.lock"
         }
       ]
     },
@@ -4838,6 +4970,27 @@
     },
     {
       "type": "library",
+      "bom-ref": "pkg:cargo/fluss-lake",
+      "name": "fluss-lake",
+      "purl": "pkg:cargo/fluss-lake",
+      "scope": "required",
+      "properties": [
+        {
+          "name": "atruss:ecosystem",
+          "value": "cargo"
+        },
+        {
+          "name": "atruss:is_direct",
+          "value": "true"
+        },
+        {
+          "name": "atruss:manifest_files",
+          "value": "fluss-rust/bindings/cpp/Cargo.toml"
+        }
+      ]
+    },
+    {
+      "type": "library",
       "bom-ref": "pkg:cargo/fluss-lake@1.0.0",
       "name": "fluss-lake",
       "version": "1.0.0",
@@ -5557,7 +5710,7 @@
         },
         {
           "name": "atruss:manifest_files",
-          "value": "fluss-rust/crates/fluss-lake/Cargo.toml,fluss-rust/crates/fluss/Cargo.toml"
+          "value": "fluss-rust/bindings/cpp/Cargo.toml,fluss-rust/crates/fluss-lake/Cargo.toml,fluss-rust/crates/fluss/Cargo.toml"
         }
       ]
     },
@@ -9653,6 +9806,28 @@
     },
     {
       "type": "library",
+      "bom-ref": "pkg:cargo/oid-registry@0.8.1",
+      "name": "oid-registry",
+      "version": "0.8.1",
+      "purl": "pkg:cargo/oid-registry@0.8.1",
+      "scope": "optional",
+      "properties": [
+        {
+          "name": "atruss:ecosystem",
+          "value": "cargo"
+        },
+        {
+          "name": "atruss:is_direct",
+          "value": "false"
+        },
+        {
+          "name": "atruss:manifest_files",
+          "value": "fluss-rust/Cargo.lock"
+        }
+      ]
+    },
+    {
+      "type": "library",
       "bom-ref": "pkg:cargo/once_cell@1.21.4",
       "name": "once_cell",
       "version": "1.21.4",
@@ -9911,7 +10086,7 @@
         },
         {
           "name": "atruss:manifest_files",
-          "value": "fluss-rust/Cargo.lock"
+          "value": "fluss-gateway/Cargo.lock,fluss-rust/Cargo.lock"
         }
       ]
     },
@@ -10374,6 +10549,28 @@
         {
           "name": "atruss:manifest_files",
           "value": "fluss-gateway/Cargo.lock,fluss-rust/Cargo.lock"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:cargo/pem@4.0.0",
+      "name": "pem",
+      "version": "4.0.0",
+      "purl": "pkg:cargo/pem@4.0.0",
+      "scope": "optional",
+      "properties": [
+        {
+          "name": "atruss:ecosystem",
+          "value": "cargo"
+        },
+        {
+          "name": "atruss:is_direct",
+          "value": "false"
+        },
+        {
+          "name": "atruss:manifest_files",
+          "value": "fluss-rust/Cargo.lock"
         }
       ]
     },
@@ -11143,7 +11340,7 @@
         },
         {
           "name": "atruss:manifest_files",
-          "value": "fluss-rust/crates/fluss-lake/Cargo.toml,fluss-rust/crates/fluss/Cargo.toml"
+          "value": "fluss-rust/bindings/cpp/Cargo.toml,fluss-rust/crates/fluss-lake/Cargo.toml,fluss-rust/crates/fluss/Cargo.toml"
         }
       ]
     },
@@ -12139,6 +12336,50 @@
     },
     {
       "type": "library",
+      "bom-ref": "pkg:cargo/rcgen@0.14",
+      "name": "rcgen",
+      "version": "0.14",
+      "purl": "pkg:cargo/rcgen@0.14",
+      "scope": "required",
+      "properties": [
+        {
+          "name": "atruss:ecosystem",
+          "value": "cargo"
+        },
+        {
+          "name": "atruss:is_direct",
+          "value": "true"
+        },
+        {
+          "name": "atruss:manifest_files",
+          "value": "fluss-rust/crates/fluss-test-cluster/Cargo.toml"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:cargo/rcgen@0.14.12",
+      "name": "rcgen",
+      "version": "0.14.12",
+      "purl": "pkg:cargo/rcgen@0.14.12",
+      "scope": "optional",
+      "properties": [
+        {
+          "name": "atruss:ecosystem",
+          "value": "cargo"
+        },
+        {
+          "name": "atruss:is_direct",
+          "value": "false"
+        },
+        {
+          "name": "atruss:manifest_files",
+          "value": "fluss-rust/Cargo.lock"
+        }
+      ]
+    },
+    {
+      "type": "library",
       "bom-ref": "pkg:cargo/redox_syscall@0.5.18",
       "name": "redox_syscall",
       "version": "0.5.18",
@@ -12799,6 +13040,28 @@
     },
     {
       "type": "library",
+      "bom-ref": "pkg:cargo/rusticata-macros@4.1.0",
+      "name": "rusticata-macros",
+      "version": "4.1.0",
+      "purl": "pkg:cargo/rusticata-macros@4.1.0",
+      "scope": "optional",
+      "properties": [
+        {
+          "name": "atruss:ecosystem",
+          "value": "cargo"
+        },
+        {
+          "name": "atruss:is_direct",
+          "value": "false"
+        },
+        {
+          "name": "atruss:manifest_files",
+          "value": "fluss-rust/Cargo.lock"
+        }
+      ]
+    },
+    {
+      "type": "library",
       "bom-ref": "pkg:cargo/rustix@1.1.4",
       "name": "rustix",
       "version": "1.1.4",
@@ -12887,6 +13150,28 @@
     },
     {
       "type": "library",
+      "bom-ref": "pkg:cargo/rustls-native-certs@0.8",
+      "name": "rustls-native-certs",
+      "version": "0.8",
+      "purl": "pkg:cargo/rustls-native-certs@0.8",
+      "scope": "required",
+      "properties": [
+        {
+          "name": "atruss:ecosystem",
+          "value": "cargo"
+        },
+        {
+          "name": "atruss:is_direct",
+          "value": "true"
+        },
+        {
+          "name": "atruss:manifest_files",
+          "value": "fluss-rust/crates/fluss/Cargo.toml"
+        }
+      ]
+    },
+    {
+      "type": "library",
       "bom-ref": "pkg:cargo/rustls-native-certs@0.8.3",
       "name": "rustls-native-certs",
       "version": "0.8.3",
@@ -12903,7 +13188,7 @@
         },
         {
           "name": "atruss:manifest_files",
-          "value": "fluss-rust/Cargo.lock"
+          "value": "fluss-gateway/Cargo.lock,fluss-rust/Cargo.lock"
         }
       ]
     },
@@ -13211,7 +13496,7 @@
         },
         {
           "name": "atruss:manifest_files",
-          "value": "fluss-rust/Cargo.lock"
+          "value": "fluss-gateway/Cargo.lock,fluss-rust/Cargo.lock"
         }
       ]
     },
@@ -13321,7 +13606,7 @@
         },
         {
           "name": "atruss:manifest_files",
-          "value": "fluss-rust/Cargo.lock"
+          "value": "fluss-gateway/Cargo.lock,fluss-rust/Cargo.lock"
         }
       ]
     },
@@ -13343,7 +13628,7 @@
         },
         {
           "name": "atruss:manifest_files",
-          "value": "fluss-rust/Cargo.lock"
+          "value": "fluss-gateway/Cargo.lock,fluss-rust/Cargo.lock"
         }
       ]
     },
@@ -13627,7 +13912,7 @@
         },
         {
           "name": "atruss:manifest_files",
-          "value": "fluss-rust/crates/fluss-lake/Cargo.toml,fluss-rust/crates/fluss-test-cluster/Cargo.toml,fluss-rust/crates/fluss/Cargo.toml"
+          "value": "fluss-rust/bindings/cpp/Cargo.toml,fluss-rust/crates/fluss-lake/Cargo.toml,fluss-rust/crates/fluss-test-cluster/Cargo.toml,fluss-rust/crates/fluss/Cargo.toml"
         }
       ]
     },
@@ -16069,6 +16354,28 @@
         {
           "name": "atruss:manifest_files",
           "value": "fluss-rust/Cargo.lock"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:cargo/tokio-rustls@0.26",
+      "name": "tokio-rustls",
+      "version": "0.26",
+      "purl": "pkg:cargo/tokio-rustls@0.26",
+      "scope": "required",
+      "properties": [
+        {
+          "name": "atruss:ecosystem",
+          "value": "cargo"
+        },
+        {
+          "name": "atruss:is_direct",
+          "value": "true"
+        },
+        {
+          "name": "atruss:manifest_files",
+          "value": "fluss-rust/crates/fluss/Cargo.toml"
         }
       ]
     },
@@ -18912,6 +19219,28 @@
     },
     {
       "type": "library",
+      "bom-ref": "pkg:cargo/x509-parser@0.18.1",
+      "name": "x509-parser",
+      "version": "0.18.1",
+      "purl": "pkg:cargo/x509-parser@0.18.1",
+      "scope": "optional",
+      "properties": [
+        {
+          "name": "atruss:ecosystem",
+          "value": "cargo"
+        },
+        {
+          "name": "atruss:is_direct",
+          "value": "false"
+        },
+        {
+          "name": "atruss:manifest_files",
+          "value": "fluss-rust/Cargo.lock"
+        }
+      ]
+    },
+    {
+      "type": "library",
       "bom-ref": "pkg:cargo/xattr@1.6.1",
       "name": "xattr",
       "version": "1.6.1",
@@ -18938,6 +19267,28 @@
       "name": "yansi",
       "version": "1.0.1",
       "purl": "pkg:cargo/yansi@1.0.1",
+      "scope": "optional",
+      "properties": [
+        {
+          "name": "atruss:ecosystem",
+          "value": "cargo"
+        },
+        {
+          "name": "atruss:is_direct",
+          "value": "false"
+        },
+        {
+          "name": "atruss:manifest_files",
+          "value": "fluss-rust/Cargo.lock"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:cargo/yasna@0.6.0",
+      "name": "yasna",
+      "version": "0.6.0",
+      "purl": "pkg:cargo/yasna@0.6.0",
       "scope": "optional",
       "properties": [
         {
@@ -25075,7 +25426,7 @@
   ],
   "dependencies": [
     {
-      "ref": "pkg:github/apache/fluss@dd248463db64278c618b658442c997deac992858",
+      "ref": "pkg:github/apache/fluss@9d07c498db5ade4352d3e874738df14ad8d08f42",
       "dependsOn": [
         "pkg:cargo/anyhow@1.0",
         "pkg:cargo/arc-swap@1.9",
@@ -25098,6 +25449,7 @@
         "pkg:cargo/dashmap@6.1.0",
         "pkg:cargo/delegate@0.13.5",
         "pkg:cargo/fluss",
+        "pkg:cargo/fluss-lake",
         "pkg:cargo/futures-util@0.3",
         "pkg:cargo/futures@0.3",
         "pkg:cargo/hyper-util@0.1",
@@ -25121,9 +25473,11 @@
         "pkg:cargo/pyo3-async-runtimes@0.28.0",
         "pkg:cargo/pyo3@0.28.0",
         "pkg:cargo/rand@0.9.3",
+        "pkg:cargo/rcgen@0.14",
         "pkg:cargo/reqwest@0.12",
         "pkg:cargo/rocksdb@0.24",
         "pkg:cargo/rustler@0.38",
+        "pkg:cargo/rustls-native-certs@0.8",
         "pkg:cargo/scopeguard@1.2.0",
         "pkg:cargo/serde",
         "pkg:cargo/serde@1.0",
@@ -25139,6 +25493,7 @@
         "pkg:cargo/testcontainers@0.27.2",
         "pkg:cargo/thiserror@1.0",
         "pkg:cargo/tokio",
+        "pkg:cargo/tokio-rustls@0.26",
         "pkg:cargo/tokio-util@0.7",
         "pkg:cargo/tokio@1.44.2",
         "pkg:cargo/url@2.5.7",
@@ -25623,6 +25978,18 @@
       "dependsOn": []
     },
     {
+      "ref": "pkg:cargo/asn1-rs-derive@0.6.0",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:cargo/asn1-rs-impl@0.2.0",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:cargo/asn1-rs@0.7.2",
+      "dependsOn": []
+    },
+    {
       "ref": "pkg:cargo/astral-tokio-tar@0.6.0",
       "dependsOn": []
     },
@@ -25728,6 +26095,10 @@
     },
     {
       "ref": "pkg:cargo/bindgen@0.72.1",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:cargo/bit-vec@0.9.1",
       "dependsOn": []
     },
     {
@@ -26127,6 +26498,10 @@
       "dependsOn": []
     },
     {
+      "ref": "pkg:cargo/data-encoding@2.11.1",
+      "dependsOn": []
+    },
+    {
       "ref": "pkg:cargo/datasketches@0.2.0",
       "dependsOn": []
     },
@@ -26144,6 +26519,10 @@
     },
     {
       "ref": "pkg:cargo/delegate@0.13.5",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:cargo/der-parser@10.0.0",
       "dependsOn": []
     },
     {
@@ -26280,6 +26659,10 @@
     },
     {
       "ref": "pkg:cargo/fluss-gateway@1.1.0-SNAPSHOT",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:cargo/fluss-lake",
       "dependsOn": []
     },
     {
@@ -27159,6 +27542,10 @@
       "dependsOn": []
     },
     {
+      "ref": "pkg:cargo/oid-registry@0.8.1",
+      "dependsOn": []
+    },
+    {
       "ref": "pkg:cargo/once_cell@1.21.4",
       "dependsOn": []
     },
@@ -27288,6 +27675,10 @@
     },
     {
       "ref": "pkg:cargo/paste@1.0.15",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:cargo/pem@4.0.0",
       "dependsOn": []
     },
     {
@@ -27611,6 +28002,14 @@
       "dependsOn": []
     },
     {
+      "ref": "pkg:cargo/rcgen@0.14",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:cargo/rcgen@0.14.12",
+      "dependsOn": []
+    },
+    {
       "ref": "pkg:cargo/redox_syscall@0.5.18",
       "dependsOn": []
     },
@@ -27731,6 +28130,10 @@
       "dependsOn": []
     },
     {
+      "ref": "pkg:cargo/rusticata-macros@4.1.0",
+      "dependsOn": []
+    },
+    {
       "ref": "pkg:cargo/rustix@1.1.4",
       "dependsOn": []
     },
@@ -27744,6 +28147,10 @@
     },
     {
       "ref": "pkg:cargo/rustler_codegen@0.38.0",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:cargo/rustls-native-certs@0.8",
       "dependsOn": []
     },
     {
@@ -28327,6 +28734,10 @@
       "dependsOn": []
     },
     {
+      "ref": "pkg:cargo/tokio-rustls@0.26",
+      "dependsOn": []
+    },
+    {
       "ref": "pkg:cargo/tokio-rustls@0.26.4",
       "dependsOn": []
     },
@@ -28843,11 +29254,19 @@
       "dependsOn": []
     },
     {
+      "ref": "pkg:cargo/x509-parser@0.18.1",
+      "dependsOn": []
+    },
+    {
       "ref": "pkg:cargo/xattr@1.6.1",
       "dependsOn": []
     },
     {
       "ref": "pkg:cargo/yansi@1.0.1",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:cargo/yasna@0.6.0",
       "dependsOn": []
     },
     {
@@ -37000,7 +37419,7 @@
         },
         {
           "name": "atruss:manifest_file",
-          "value": "fluss-rust/crates/fluss-lake/Cargo.toml"
+          "value": "fluss-rust/bindings/cpp/Cargo.toml"
         }
       ]
     },
@@ -37093,7 +37512,7 @@
         },
         {
           "name": "atruss:manifest_file",
-          "value": "fluss-rust/crates/fluss-lake/Cargo.toml"
+          "value": "fluss-rust/bindings/cpp/Cargo.toml"
         }
       ]
     },
@@ -37186,7 +37605,7 @@
         },
         {
           "name": "atruss:manifest_file",
-          "value": "fluss-rust/crates/fluss-lake/Cargo.toml"
+          "value": "fluss-rust/bindings/cpp/Cargo.toml"
         }
       ]
     },

@@ -6,34 +6,34 @@ description: Arc42 and Pipeline report for saleor/saleor
 # Repository Architecture Analysis: saleor/saleor
 
 ## Metadata
-- **SHA**: `7131a970fdf1170822d2a31ff88b7366e0ac6266`
+- **SHA**: `32422bc0e03eb6f099eaa327feba817a6a549190`
 - **Primary Ecosystem**: Python
 
 ## Quality Metrics
 - **ast_engine**: tree-sitter
-- **avg_cognitive_complexity**: 0.95
-- **avg_cyclomatic_complexity**: 1.7
+- **avg_cognitive_complexity**: 0.96
+- **avg_cyclomatic_complexity**: 1.71
 - **component_count**: 97
 - **dead_code_count**: 85
 - **dead_code_symbols**: 50 entry(ies)
-- **duplication_pct**: 93.17
+- **duplication_pct**: 93.12
 - **file_complexities**: 25 entry(ies)
-- **files_analyzed**: 4399
+- **files_analyzed**: 4405
 - **fitness_passed**: False
 - **fitness_violation_count**: 3
 - **framework**: Django
 - **import_edges**: 100 entry(ies)
-- **loc**: 872410
+- **loc**: 873955
 - **max_cognitive_complexity**: 84
 - **max_cyclomatic_complexity**: 37
-- **sloc**: 714786
+- **sloc**: 716070
 - **test_file_count**: 1880
 
 # Architecture: saleor/saleor
 
 ## Context
 - **Repository**: `saleor/saleor`
-- **SHA**: `7131a970fdf1170822d2a31ff88b7366e0ac6266`
+- **SHA**: `32422bc0e03eb6f099eaa327feba817a6a549190`
 - **Ecosystem**: Python
 - **Framework**: Django
 
@@ -144,28 +144,28 @@ Showing top 60 representative components out of 97 across 3 module group(s):
 
 ## 6-Dimension Repository Scorecard
 
-- **Overall Grade**: `F` (36.88/100)
-- **Technical Debt Score**: 63.12
-- **Estimated Remediation Effort**: 260.66h
+- **Overall Grade**: `F` (36.86/100)
+- **Technical Debt Score**: 63.14
+- **Estimated Remediation Effort**: 261.66h
 
 | Dimension | Grade | Score | Weight | Details |
 | :--- | :---: | :---: | :---: | :--- |
-| Code Quality | `F` | 30.00 | 0.20 | avg_cc=1.70, max_cc=37, duplication=93.17%, dead_code=85 |
-| Dependency Health | `A` | 98.85 | 0.15 | dependencies=564, outdated=0, vulnerable=13, has_lockfile=True |
-| Maintainability | `F` | 37.00 | 0.15 | avg_cognitive=0.95, max_cognitive=84, fitness_violations=3, oversized_files=21 |
+| Code Quality | `F` | 30.00 | 0.20 | avg_cc=1.71, max_cc=37, duplication=93.12%, dead_code=85 |
+| Dependency Health | `A` | 98.76 | 0.15 | dependencies=566, outdated=0, vulnerable=14, has_lockfile=True |
+| Maintainability | `F` | 37.00 | 0.15 | avg_cognitive=0.96, max_cognitive=84, fitness_violations=3, oversized_files=21 |
 | Pipeline Health | `F` | 0.00 | 0.15 | workflows=22, operational_antipatterns=54, parallel_branches=True |
-| Security | `F` | 0.00 | 0.20 | vulnerabilities=111, secrets=1, pipeline_security_findings=2 |
+| Security | `F` | 0.00 | 0.20 | vulnerabilities=112, secrets=1, pipeline_security_findings=2 |
 | Test Coverage | `C` | 70.00 | 0.15 | coverage=unavailable, ci_test_job=True, test_files_detected=True |
 
 ## Architecture Fitness & Workspace Boundaries
 
-- **[MEDIUM] `ATRUSS-ARCH-005` (COMPLEXITY_THRESHOLD)**: Repository duplication_pct (93.17) exceeds policy threshold (15.0).
+- **[MEDIUM] `ATRUSS-ARCH-005` (COMPLEXITY_THRESHOLD)**: Repository duplication_pct (93.12) exceeds policy threshold (15.0).
 - **[MEDIUM] `ATRUSS-ARCH-005` (COMPLEXITY_THRESHOLD)**: Repository max_cognitive_complexity (84.0) exceeds policy threshold (25.0).
 - **[MEDIUM] `ATRUSS-ARCH-005` (COMPLEXITY_THRESHOLD)**: Repository max_cyclomatic_complexity (37.0) exceeds policy threshold (20.0).
 
 ## Supply Chain Dependencies, Vulnerabilities & Secrets
 
-- **Dependencies Parsed**: 564 | **Vulnerabilities**: 111 | **Secrets**: 1
+- **Dependencies Parsed**: 566 | **Vulnerabilities**: 112 | **Secrets**: 1
 
 ### Known Vulnerabilities (OSV)
 - **[MEDIUM] `GHSA-22jq-vg5j-6vgg`** `ip-address` `10.2.0` (fixed: `none`, UNREACHABLE_DORMANT)
@@ -243,7 +243,7 @@ Showing top 60 representative components out of 97 across 3 module group(s):
 - `dj-email-url` `1` (PyPI, `pyproject.toml`)
 - `dj-email-url` `1.0.6` (PyPI, `uv.lock`)
 - `django` `5.2.20` (PyPI, `pyproject.toml`)
-- ... (+534 more dependencies)
+- ... (+536 more dependencies)
 
 ## Section 7: Code-to-Cloud Deployment Traceability
 
@@ -257,7 +257,7 @@ flowchart LR
     subgraph code_modules["Code Modules"]
         mod__devcontainer[".devcontainer"]:::atlasCategory
         mod__worktree_container[".worktree-container"]:::atlasCategory
-        mod_eb15ed9a_2204_410f_98da_503be6e75a68["eb15ed9a-2204-410f-98da-503be6e75a68"]:::atlasCategory
+        mod_cfb3a086_18b2_4ed7_8822_97d090340f0c["cfb3a086-18b2-4ed7-8822-97d090340f0c"]:::atlasCategory
     end
     subgraph build_artifacts["Build Artifacts / Containers"]
         art__devcontainer_Dockerfile[".devcontainer/Dockerfile"]:::atlasWorkflow
@@ -303,7 +303,7 @@ flowchart LR
     mod__devcontainer -->|PACKAGED_BY| art__devcontainer_docker_compose_yml
     mod__devcontainer -->|PACKAGED_BY| art__worktree_container_docker_compose_yml
     mod__worktree_container -->|PACKAGED_BY| art__worktree_container_docker_compose_yml
-    mod_eb15ed9a_2204_410f_98da_503be6e75a68 -->|PACKAGED_BY| art_Dockerfile
+    mod_cfb3a086_18b2_4ed7_8822_97d090340f0c -->|PACKAGED_BY| art_Dockerfile
 ```
 
 - `create-tag-with-release-pr.yml#deploy` (ci_job) --[DEPLOYS_TO]--> `release-deploy` (environment)
@@ -321,7 +321,7 @@ flowchart LR
 - `.devcontainer` (code_module) --[PACKAGED_BY]--> `.devcontainer/docker-compose.yml` (container)
 - `.devcontainer` (code_module) --[PACKAGED_BY]--> `.worktree-container/docker-compose.yml` (container)
 - `.worktree-container` (code_module) --[PACKAGED_BY]--> `.worktree-container/docker-compose.yml` (container)
-- `eb15ed9a-2204-410f-98da-503be6e75a68` (code_module) --[PACKAGED_BY]--> `Dockerfile` (container)
+- `cfb3a086-18b2-4ed7-8822-97d090340f0c` (code_module) --[PACKAGED_BY]--> `Dockerfile` (container)
 
 
 ## CI/CD Pipeline Topology

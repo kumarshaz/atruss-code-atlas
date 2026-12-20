@@ -1,8 +1,8 @@
 {
   "org": "getsentry",
   "repository": "sentry-dotnet",
-  "sha": "5b695d8d4fc007cc993d977af024cf77b0c3caa2",
-  "analyzed_at": "2026-12-13T22:37:43Z",
+  "sha": "16523e0dee5c2c5b30415ed868a7d6d494c26d87",
+  "analyzed_at": "2026-12-20T13:14:04Z",
   "workflows": [
     {
       "id": "alpine.yml",
@@ -89,14 +89,23 @@
           "id": "build-sentry",
           "name": ".NET (${{ matrix.rid }})",
           "runner": "${{ matrix.os }}",
-          "steps_count": 34,
+          "steps_count": 35,
           "needs": [
             "build-sentry-native"
           ]
         },
         {
+          "id": "coverage",
+          "name": "Code coverage",
+          "runner": "ubuntu-24.04",
+          "steps_count": 3,
+          "needs": [
+            "build-sentry"
+          ]
+        },
+        {
           "id": "integration-test",
-          "name": "Integration test (${{ matrix.rid }})",
+          "name": "Integration test (${{ matrix.rid }}${{ matrix.cliv4 && ', Sentry CLI 4' || '' }})",
           "runner": "${{ matrix.os }}",
           "steps_count": 9,
           "needs": [
@@ -139,67 +148,140 @@
         }
       ],
       "dag_metrics": {
-        "node_count": 7,
-        "edge_count": 5,
+        "node_count": 8,
+        "edge_count": 6,
         "is_valid_dag": true,
-        "max_depth": 1
+        "max_depth": 2
       },
       "cross_workflow_edges": [],
       "blast_radius": {
         "betweenness_centrality": {
           "build-samples": 0.0,
-          "build-sentry": 0.0,
+          "build-sentry": 0.02381,
           "build-sentry-native": 0.0,
+          "coverage": 0.0,
           "integration-test": 0.0,
           "ms-build": 0.0,
           "test-solution-filters": 0.0,
           "trim-analysis": 0.0
         },
         "pagerank": {
-          "build-samples": 0.149045,
-          "build-sentry": 0.149045,
-          "build-sentry-native": 0.127389,
-          "integration-test": 0.149045,
-          "ms-build": 0.149045,
-          "test-solution-filters": 0.127389,
-          "trim-analysis": 0.149045
+          "build-samples": 0.118848,
+          "build-sentry": 0.118848,
+          "build-sentry-native": 0.101579,
+          "coverage": 0.2026,
+          "integration-test": 0.118848,
+          "ms-build": 0.118848,
+          "test-solution-filters": 0.101579,
+          "trim-analysis": 0.118848
         },
         "downstream_impact": {
           "build-samples": [],
-          "build-sentry": [],
+          "build-sentry": [
+            "coverage"
+          ],
           "build-sentry-native": [
             "build-samples",
             "build-sentry",
+            "coverage",
             "integration-test",
             "ms-build",
             "trim-analysis"
           ],
+          "coverage": [],
           "integration-test": [],
           "ms-build": [],
           "test-solution-filters": [],
           "trim-analysis": []
         },
         "critical_nodes": [
-          "build-samples",
+          "coverage",
           "build-sentry",
+          "build-samples",
           "integration-test",
           "ms-build",
           "trim-analysis",
           "build-sentry-native",
           "test-solution-filters"
         ],
-        "max_blast_radius": 5
+        "max_blast_radius": 6
       },
       "anti_patterns": [
         {
           "rule_id": "ATRUSS-PIPE-011",
           "type": "EXCESSIVE_PERMISSIONS",
           "severity": "HIGH",
-          "message": "Workflow omits explicit 'permissions:' block, inheriting default GITHUB_TOKEN permissions.",
+          "message": "Job 'build-sentry-native' omits least-privilege 'permissions:' or sets write-all.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/build.yml",
-          "start_line": 3,
-          "end_line": 11,
+          "start_line": 31,
+          "end_line": 90,
+          "remediation": "Declare explicit least-privilege 'permissions:' (for example, contents: read) at the workflow or job level."
+        },
+        {
+          "rule_id": "ATRUSS-PIPE-011",
+          "type": "EXCESSIVE_PERMISSIONS",
+          "severity": "HIGH",
+          "message": "Job 'build-sentry' omits least-privilege 'permissions:' or sets write-all.",
+          "entity_type": "PIPELINE",
+          "file_source": ".github/workflows/build.yml",
+          "start_line": 92,
+          "end_line": 389,
+          "remediation": "Declare explicit least-privilege 'permissions:' (for example, contents: read) at the workflow or job level."
+        },
+        {
+          "rule_id": "ATRUSS-PIPE-011",
+          "type": "EXCESSIVE_PERMISSIONS",
+          "severity": "HIGH",
+          "message": "Job 'integration-test' omits least-privilege 'permissions:' or sets write-all.",
+          "entity_type": "PIPELINE",
+          "file_source": ".github/workflows/build.yml",
+          "start_line": 430,
+          "end_line": 520,
+          "remediation": "Declare explicit least-privilege 'permissions:' (for example, contents: read) at the workflow or job level."
+        },
+        {
+          "rule_id": "ATRUSS-PIPE-011",
+          "type": "EXCESSIVE_PERMISSIONS",
+          "severity": "HIGH",
+          "message": "Job 'ms-build' omits least-privilege 'permissions:' or sets write-all.",
+          "entity_type": "PIPELINE",
+          "file_source": ".github/workflows/build.yml",
+          "start_line": 522,
+          "end_line": 574,
+          "remediation": "Declare explicit least-privilege 'permissions:' (for example, contents: read) at the workflow or job level."
+        },
+        {
+          "rule_id": "ATRUSS-PIPE-011",
+          "type": "EXCESSIVE_PERMISSIONS",
+          "severity": "HIGH",
+          "message": "Job 'trim-analysis' omits least-privilege 'permissions:' or sets write-all.",
+          "entity_type": "PIPELINE",
+          "file_source": ".github/workflows/build.yml",
+          "start_line": 576,
+          "end_line": 631,
+          "remediation": "Declare explicit least-privilege 'permissions:' (for example, contents: read) at the workflow or job level."
+        },
+        {
+          "rule_id": "ATRUSS-PIPE-011",
+          "type": "EXCESSIVE_PERMISSIONS",
+          "severity": "HIGH",
+          "message": "Job 'build-samples' omits least-privilege 'permissions:' or sets write-all.",
+          "entity_type": "PIPELINE",
+          "file_source": ".github/workflows/build.yml",
+          "start_line": 634,
+          "end_line": 694,
+          "remediation": "Declare explicit least-privilege 'permissions:' (for example, contents: read) at the workflow or job level."
+        },
+        {
+          "rule_id": "ATRUSS-PIPE-011",
+          "type": "EXCESSIVE_PERMISSIONS",
+          "severity": "HIGH",
+          "message": "Job 'test-solution-filters' omits least-privilege 'permissions:' or sets write-all.",
+          "entity_type": "PIPELINE",
+          "file_source": ".github/workflows/build.yml",
+          "start_line": 696,
+          "end_line": 711,
           "remediation": "Declare explicit least-privilege 'permissions:' (for example, contents: read) at the workflow or job level."
         },
         {
@@ -221,7 +303,18 @@
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/build.yml",
           "start_line": 92,
-          "end_line": 382,
+          "end_line": 389,
+          "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
+        },
+        {
+          "rule_id": "ATRUSS-PIPE-012",
+          "type": "NO_TIMEOUT",
+          "severity": "LOW",
+          "message": "Job 'coverage' omits 'timeout-minutes', risking 360-minute hung runners.",
+          "entity_type": "PIPELINE",
+          "file_source": ".github/workflows/build.yml",
+          "start_line": 391,
+          "end_line": 421,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         },
         {
@@ -231,8 +324,8 @@
           "message": "Job 'integration-test' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/build.yml",
-          "start_line": 390,
-          "end_line": 459,
+          "start_line": 430,
+          "end_line": 520,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         },
         {
@@ -242,8 +335,8 @@
           "message": "Job 'ms-build' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/build.yml",
-          "start_line": 461,
-          "end_line": 513,
+          "start_line": 522,
+          "end_line": 574,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         },
         {
@@ -253,8 +346,8 @@
           "message": "Job 'trim-analysis' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/build.yml",
-          "start_line": 515,
-          "end_line": 571,
+          "start_line": 576,
+          "end_line": 631,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         },
         {
@@ -264,8 +357,8 @@
           "message": "Job 'build-samples' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/build.yml",
-          "start_line": 574,
-          "end_line": 634,
+          "start_line": 634,
+          "end_line": 694,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         },
         {
@@ -275,8 +368,8 @@
           "message": "Job 'test-solution-filters' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/build.yml",
-          "start_line": 636,
-          "end_line": 651,
+          "start_line": 696,
+          "end_line": 711,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         },
         {
@@ -297,8 +390,8 @@
           "message": "Job 'ms-build' runs actions/checkout without 'persist-credentials: false' and uploads build artifacts.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/build.yml",
-          "start_line": 468,
-          "end_line": 468,
+          "start_line": 529,
+          "end_line": 529,
           "remediation": "Set 'with: persist-credentials: false' on actions/checkout steps in jobs that upload artifacts."
         },
         {
@@ -308,8 +401,8 @@
           "message": "Job 'build-samples' runs actions/checkout without 'persist-credentials: false' and uploads build artifacts.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/build.yml",
-          "start_line": 597,
-          "end_line": 597,
+          "start_line": 657,
+          "end_line": 657,
           "remediation": "Set 'with: persist-credentials: false' on actions/checkout steps in jobs that upload artifacts."
         }
       ]
@@ -797,7 +890,7 @@
           "id": "format-code",
           "name": "Format Code",
           "runner": "xcode-27",
-          "steps_count": 7,
+          "steps_count": 9,
           "needs": []
         }
       ],
@@ -831,19 +924,30 @@
           "message": "MEDIUM: Workflow installs dependencies without 'actions/cache' or setup action caching.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/format-code.yml",
-          "start_line": 39,
-          "end_line": 39,
+          "start_line": 44,
+          "end_line": 44,
           "remediation": "Enable built-in caching on setup-* actions (e.g., cache: 'pip' or 'npm') or add an explicit actions/cache step."
         },
         {
           "rule_id": "ATRUSS-PIPE-009",
           "type": "TEMPLATE_INJECTION",
           "severity": "CRITICAL",
-          "message": "Job 'format-code' step 7 interpolates untrusted event context or writes untrusted data to $GITHUB_ENV/$GITHUB_PATH.",
+          "message": "Job 'format-code' step 5 interpolates untrusted event context or writes untrusted data to $GITHUB_ENV/$GITHUB_PATH.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/format-code.yml",
-          "start_line": 75,
-          "end_line": 85,
+          "start_line": 62,
+          "end_line": 73,
+          "remediation": "Pass untrusted GitHub context values through intermediate step 'env:' variables, quote shell expansions, and avoid writing untrusted data to $GITHUB_ENV or $GITHUB_PATH."
+        },
+        {
+          "rule_id": "ATRUSS-PIPE-009",
+          "type": "TEMPLATE_INJECTION",
+          "severity": "CRITICAL",
+          "message": "Job 'format-code' step 9 interpolates untrusted event context or writes untrusted data to $GITHUB_ENV/$GITHUB_PATH.",
+          "entity_type": "PIPELINE",
+          "file_source": ".github/workflows/format-code.yml",
+          "start_line": 98,
+          "end_line": 109,
           "remediation": "Pass untrusted GitHub context values through intermediate step 'env:' variables, quote shell expansions, and avoid writing untrusted data to $GITHUB_ENV or $GITHUB_PATH."
         },
         {
@@ -854,7 +958,7 @@
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/format-code.yml",
           "start_line": 2,
-          "end_line": 8,
+          "end_line": 13,
           "remediation": "Declare explicit least-privilege 'permissions:' (for example, contents: read) at the workflow or job level."
         },
         {
@@ -864,8 +968,8 @@
           "message": "Job 'format-code' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/format-code.yml",
-          "start_line": 15,
-          "end_line": 85,
+          "start_line": 20,
+          "end_line": 109,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         },
         {
@@ -875,8 +979,8 @@
           "message": "Job 'format-code' runs actions/checkout without 'persist-credentials: false' and uploads build artifacts.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/format-code.yml",
-          "start_line": 28,
-          "end_line": 28,
+          "start_line": 33,
+          "end_line": 33,
           "remediation": "Set 'with: persist-credentials: false' on actions/checkout steps in jobs that upload artifacts."
         }
       ]
@@ -1260,7 +1364,7 @@
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/update-deps.yml",
           "start_line": 16,
-          "end_line": 37,
+          "end_line": 41,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         }
       ]

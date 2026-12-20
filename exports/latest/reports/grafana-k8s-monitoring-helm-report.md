@@ -6,7 +6,7 @@ description: Arc42 and Pipeline report for grafana/k8s-monitoring-helm
 # Repository Architecture Analysis: grafana/k8s-monitoring-helm
 
 ## Metadata
-- **SHA**: `40bf2ef1e661205a3433cc26252095eb34d6acc7`
+- **SHA**: `48e51466badb860a6a562b5164db4c82a1fea420`
 - **Primary Ecosystem**: Container / Helm / IaC
 
 ## Quality Metrics
@@ -18,22 +18,22 @@ description: Arc42 and Pipeline report for grafana/k8s-monitoring-helm
 - **dead_code_symbols**: 0 entry(ies)
 - **duplication_pct**: 0.0
 - **file_complexities**: 0 entry(ies)
-- **files_analyzed**: 891
+- **files_analyzed**: 894
 - **fitness_passed**: True
 - **fitness_violation_count**: 0
 - **framework**: Helm Chart
 - **import_edges**: 0 entry(ies)
-- **loc**: 335661
+- **loc**: 335931
 - **max_cognitive_complexity**: 0
 - **max_cyclomatic_complexity**: 0
-- **sloc**: 287753
-- **test_file_count**: 856
+- **sloc**: 287961
+- **test_file_count**: 862
 
 # Architecture: grafana/k8s-monitoring-helm
 
 ## Context
 - **Repository**: `grafana/k8s-monitoring-helm`
-- **SHA**: `40bf2ef1e661205a3433cc26252095eb34d6acc7`
+- **SHA**: `48e51466badb860a6a562b5164db4c82a1fea420`
 - **Ecosystem**: Container / Helm / IaC
 - **Framework**: Helm Chart
 
@@ -50,16 +50,16 @@ graph TD;
   classDef atlasAlert fill:#93000a,stroke:#ffb4ab,stroke-width:1.5px,color:#ffdad6
   classDef atlasMore fill:#252a31,stroke:#8d9199,stroke-dasharray:4 4,color:#c3c6cf
     repo_root(["grafana/k8s-monitoring-helm (250 components)"]):::atlasRoot
-    subgraph sg_dir_0_charts_k8s_monitoring_charts["charts/k8s-monitoring/charts (212)"]
+    subgraph sg_dir_0_charts_k8s_monitoring_charts["charts/k8s-monitoring/charts (215)"]
       direction TB
-      dir_0_charts_k8s_monitoring_charts["charts/k8s-monitoring/charts (212)"]:::atlasCategory
+      dir_0_charts_k8s_monitoring_charts["charts/k8s-monitoring/charts (215)"]:::atlasCategory
       sub_0_0_feature_integrations["feature-integrations (39)"]:::atlasWorkflow
       dir_0_charts_k8s_monitoring_charts --> sub_0_0_feature_integrations
       sub_0_1_feature_cluster_metrics["feature-cluster-metrics (22)"]:::atlasWorkflow
       dir_0_charts_k8s_monitoring_charts --> sub_0_1_feature_cluster_metrics
       sub_0_2_feature_host_metrics["feature-host-metrics (16)"]:::atlasWorkflow
       dir_0_charts_k8s_monitoring_charts --> sub_0_2_feature_host_metrics
-      sub_0_more["+18 more submodules (135)"]:::atlasMore
+      sub_0_more["+18 more submodules (138)"]:::atlasMore
       dir_0_charts_k8s_monitoring_charts --> sub_0_more
     end
     repo_root --> dir_0_charts_k8s_monitoring_charts
@@ -76,10 +76,10 @@ graph TD;
     repo_root --> dir_1_charts_k8s_monitoring_collectors
     dir_2_charts_k8s_monitoring["charts/k8s-monitoring (4)"]:::atlasCategory
     repo_root --> dir_2_charts_k8s_monitoring
-    dir_3_charts_k8s_monitoring_destinations["charts/k8s-monitoring/destinations (4)"]:::atlasCategory
-    repo_root --> dir_3_charts_k8s_monitoring_destinations
-    dir_4_charts_k8s_monitoring_dataProcessors["charts/k8s-monitoring/dataProcessors (3)"]:::atlasCategory
-    repo_root --> dir_4_charts_k8s_monitoring_dataProcessors
+    dir_3_charts_k8s_monitoring_dataProcessors["charts/k8s-monitoring/dataProcessors (3)"]:::atlasCategory
+    repo_root --> dir_3_charts_k8s_monitoring_dataProcessors
+    dir_4_charts_k8s_monitoring_default_remove_lists["charts/k8s-monitoring/default-remove-lists (1)"]:::atlasCategory
+    repo_root --> dir_4_charts_k8s_monitoring_default_remove_lists
     dir_other_modules["+1 more modules (1)"]:::atlasMore
     repo_root --> dir_other_modules
 ```
@@ -88,12 +88,12 @@ graph TD;
 
 Showing top 60 representative components out of 250 across 6 module group(s):
 
-- **Module `charts/k8s-monitoring/charts`** (212 components — module: 212)
+- **Module `charts/k8s-monitoring/charts`** (215 components — module: 215)
 - **Module `charts/k8s-monitoring/collectors`** (26 components — module: 26)
 - **Module `charts/k8s-monitoring`** (4 components — module: 4)
-- **Module `charts/k8s-monitoring/destinations`** (4 components — module: 4)
 - **Module `charts/k8s-monitoring/dataProcessors`** (3 components — module: 3)
 - **Module `charts/k8s-monitoring/default-remove-lists`** (1 components — module: 1)
+- **Module `charts/k8s-monitoring/destinations`** (1 components — module: 1)
 
 - **.ct** (`charts/k8s-monitoring/.ct.yaml`): module
 - **.ct** (`charts/k8s-monitoring/charts/feature-prometheus-operator-objects/.ct.yaml`): module

@@ -172,6 +172,38 @@
               }
             },
             {
+              "id": "EEF-CVE-2026-134907",
+              "name": "VULNERABILITY_EEF-CVE-2026-134907",
+              "shortDescription": {
+                "text": "Known vulnerability EEF-CVE-2026-134907 affecting phoenix_live_view."
+              },
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "properties": {
+                "tags": [
+                  "atruss",
+                  "vulnerability"
+                ]
+              }
+            },
+            {
+              "id": "EEF-CVE-2026-139965",
+              "name": "VULNERABILITY_EEF-CVE-2026-139965",
+              "shortDescription": {
+                "text": "Known vulnerability EEF-CVE-2026-139965 affecting postgrex."
+              },
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "properties": {
+                "tags": [
+                  "atruss",
+                  "vulnerability"
+                ]
+              }
+            },
+            {
               "id": "EEF-CVE-2026-140329",
               "name": "VULNERABILITY_EEF-CVE-2026-140329",
               "shortDescription": {
@@ -752,7 +784,7 @@
                 },
                 "region": {
                   "startLine": 2,
-                  "endLine": 9
+                  "endLine": 10
                 }
               }
             }
@@ -778,8 +810,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 22,
-                  "endLine": 42
+                  "startLine": 23,
+                  "endLine": 61
                 }
               }
             }
@@ -805,8 +837,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 44,
-                  "endLine": 63
+                  "startLine": 63,
+                  "endLine": 82
                 }
               }
             }
@@ -832,8 +864,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 65,
-                  "endLine": 91
+                  "startLine": 84,
+                  "endLine": 119
                 }
               }
             }
@@ -859,8 +891,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 93,
-                  "endLine": 142
+                  "startLine": 121,
+                  "endLine": 181
                 }
               }
             }
@@ -886,8 +918,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 144,
-                  "endLine": 213
+                  "startLine": 183,
+                  "endLine": 263
                 }
               }
             }
@@ -913,8 +945,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 215,
-                  "endLine": 224
+                  "startLine": 265,
+                  "endLine": 274
                 }
               }
             }
@@ -940,8 +972,35 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 226,
-                  "endLine": 279
+                  "startLine": 276,
+                  "endLine": 340
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "LOW",
+            "category": "pipeline",
+            "repository": "supabase/supavisor",
+            "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
+          }
+        },
+        {
+          "ruleId": "ATRUSS-PIPE-012",
+          "level": "note",
+          "message": {
+            "text": "Job 'forward-port' omits 'timeout-minutes', risking 360-minute hung runners."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": ".github/workflows/forward_port.yml",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 21,
+                  "endLine": 68
                 }
               }
             }
@@ -1304,6 +1363,32 @@
           }
         },
         {
+          "ruleId": "EEF-CVE-2026-139965",
+          "level": "warning",
+          "message": {
+            "text": "[EEF-CVE-2026-139965] postgrex 0.22.1: Vulnerable package postgrex"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "mix.exs",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 56,
+                  "endLine": 56
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "MEDIUM",
+            "category": "vulnerability",
+            "repository": "supabase/supavisor"
+          }
+        },
+        {
           "ruleId": "EEF-CVE-2026-32687",
           "level": "warning",
           "message": {
@@ -1412,6 +1497,32 @@
           "level": "warning",
           "message": {
             "text": "[EEF-CVE-2026-126334] phoenix_live_view 1.0: Vulnerable package phoenix_live_view"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "mix.exs",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 58,
+                  "endLine": 58
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "MEDIUM",
+            "category": "vulnerability",
+            "repository": "supabase/supavisor"
+          }
+        },
+        {
+          "ruleId": "EEF-CVE-2026-134907",
+          "level": "warning",
+          "message": {
+            "text": "[EEF-CVE-2026-134907] phoenix_live_view 1.0: Vulnerable package phoenix_live_view"
           },
           "locations": [
             {

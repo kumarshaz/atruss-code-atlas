@@ -6,34 +6,34 @@ description: Arc42 and Pipeline report for bitwarden/passwordless-server
 # Repository Architecture Analysis: bitwarden/passwordless-server
 
 ## Metadata
-- **SHA**: `8fd89569afcc0361a42bb02427d6c725cbc80ffa`
+- **SHA**: `d0ada98996f74a195e85ab78ac7cabeec88ec819`
 - **Primary Ecosystem**: .NET
 
 ## Quality Metrics
 - **ast_engine**: tree-sitter
-- **avg_cognitive_complexity**: 0.61
+- **avg_cognitive_complexity**: 0.6
 - **avg_cyclomatic_complexity**: 1.51
 - **component_count**: 83
-- **dead_code_count**: 130
+- **dead_code_count**: 129
 - **dead_code_symbols**: 50 entry(ies)
-- **duplication_pct**: 92.19
+- **duplication_pct**: 91.94
 - **file_complexities**: 25 entry(ies)
-- **files_analyzed**: 663
+- **files_analyzed**: 666
 - **fitness_passed**: False
 - **fitness_violation_count**: 10
 - **framework**: ASP.NET Core
 - **import_edges**: 100 entry(ies)
-- **loc**: 56103
+- **loc**: 56268
 - **max_cognitive_complexity**: 46
 - **max_cyclomatic_complexity**: 24
-- **sloc**: 42301
-- **test_file_count**: 113
+- **sloc**: 42428
+- **test_file_count**: 116
 
 # Architecture: bitwarden/passwordless-server
 
 ## Context
 - **Repository**: `bitwarden/passwordless-server`
-- **SHA**: `8fd89569afcc0361a42bb02427d6c725cbc80ffa`
+- **SHA**: `d0ada98996f74a195e85ab78ac7cabeec88ec819`
 - **Ecosystem**: .NET
 - **Framework**: ASP.NET Core
 
@@ -153,13 +153,13 @@ Showing top 60 representative components out of 83 across 3 module group(s):
 
 - **Overall Grade**: `F` (35.32/100)
 - **Technical Debt Score**: 64.68
-- **Estimated Remediation Effort**: 160.11h
+- **Estimated Remediation Effort**: 159.81h
 
 | Dimension | Grade | Score | Weight | Details |
 | :--- | :---: | :---: | :---: | :--- |
-| Code Quality | `F` | 41.50 | 0.20 | avg_cc=1.51, max_cc=24, duplication=92.19%, dead_code=130 |
+| Code Quality | `F` | 41.50 | 0.20 | avg_cc=1.51, max_cc=24, duplication=91.94%, dead_code=129 |
 | Dependency Health | `A` | 97.14 | 0.15 | dependencies=297, outdated=0, vulnerable=17, has_lockfile=True |
-| Maintainability | `F` | 0.00 | 0.15 | avg_cognitive=0.61, max_cognitive=46, fitness_violations=10, oversized_files=3 |
+| Maintainability | `F` | 0.00 | 0.15 | avg_cognitive=0.60, max_cognitive=46, fitness_violations=10, oversized_files=3 |
 | Pipeline Health | `F` | 13.00 | 0.15 | workflows=8, operational_antipatterns=14, parallel_branches=True |
 | Security | `F` | 0.00 | 0.20 | vulnerabilities=37, secrets=7, pipeline_security_findings=2 |
 | Test Coverage | `C` | 70.00 | 0.15 | coverage=unavailable, ci_test_job=True, test_files_detected=True |
@@ -173,7 +173,7 @@ Showing top 60 representative components out of 83 across 3 module group(s):
 - **[HIGH] `ATRUSS-ARCH-004` (CIRCULAR_DEPENDENCY)**: Circular dependency detected between architectural components. (HttpRequestExceptionResponseHandler -> OkResponseHandler -> NotFoundResponseHandler -> HttpRequestExceptionResponseHandler)
 - **[HIGH] `ATRUSS-ARCH-004` (CIRCULAR_DEPENDENCY)**: Circular dependency detected between architectural components. (MsSqlContextFactory -> SqliteContextFactory -> MsSqlContextFactory)
 - **[HIGH] `ATRUSS-ARCH-004` (CIRCULAR_DEPENDENCY)**: Circular dependency detected between architectural components. (NotFoundResponseHandler -> OkResponseHandler -> NotFoundResponseHandler)
-- **[MEDIUM] `ATRUSS-ARCH-005` (COMPLEXITY_THRESHOLD)**: Repository duplication_pct (92.19) exceeds policy threshold (15.0).
+- **[MEDIUM] `ATRUSS-ARCH-005` (COMPLEXITY_THRESHOLD)**: Repository duplication_pct (91.94) exceeds policy threshold (15.0).
 - **[MEDIUM] `ATRUSS-ARCH-005` (COMPLEXITY_THRESHOLD)**: Repository max_cognitive_complexity (46.0) exceeds policy threshold (25.0).
 - **[MEDIUM] `ATRUSS-ARCH-005` (COMPLEXITY_THRESHOLD)**: Repository max_cyclomatic_complexity (24.0) exceeds policy threshold (20.0).
 
@@ -272,7 +272,7 @@ flowchart LR
     classDef atlasJob fill:#171c22,stroke:#8d9199,stroke-width:1px,color:#dfe3eb
     classDef atlasTarget fill:#005227,stroke:#8bd99b,stroke-width:1.5px,color:#a7f6b6
     subgraph code_modules["Code Modules"]
-        mod_f045809c_a4ff_4579_a34a_7f9413a1615a["f045809c-a4ff-4579-a34a-7f9413a1615a"]:::atlasCategory
+        mod_d05409ff_a03b_46b5_b5f6_09aeedada8ca["d05409ff-a03b-46b5-b5f6-09aeedada8ca"]:::atlasCategory
         mod_self_host["self-host"]:::atlasCategory
         mod_self_host_examples_traefik_simple_example["self-host/examples/traefik/simple-example"]:::atlasCategory
         mod_src_AdminConsole["src/AdminConsole"]:::atlasCategory
@@ -290,9 +290,9 @@ flowchart LR
         job_docker_yml_deploy["docker.yml#deploy"]:::atlasJob
         job_docker_yml_pack["docker.yml#pack"]:::atlasJob
     end
-    mod_f045809c_a4ff_4579_a34a_7f9413a1615a -->|BUILT_BY| job_docker_yml_pack
-    mod_f045809c_a4ff_4579_a34a_7f9413a1615a -->|DEPLOYED_BY| job_docker_yml_deploy
-    mod_f045809c_a4ff_4579_a34a_7f9413a1615a -->|PACKAGED_BY| art_____matrix_dockerfile___
+    mod_d05409ff_a03b_46b5_b5f6_09aeedada8ca -->|BUILT_BY| job_docker_yml_pack
+    mod_d05409ff_a03b_46b5_b5f6_09aeedada8ca -->|DEPLOYED_BY| job_docker_yml_deploy
+    mod_d05409ff_a03b_46b5_b5f6_09aeedada8ca -->|PACKAGED_BY| art_____matrix_dockerfile___
     mod_self_host -->|PACKAGED_BY| art_self_host_Dockerfile
     mod_self_host -->|PACKAGED_BY| art_self_host_docker_compose_yml
     mod_self_host -->|PACKAGED_BY| art_self_host_examples_traefik_simple_example_docker_compose_yml
@@ -303,9 +303,9 @@ flowchart LR
     mod_src_Service -->|PACKAGED_BY| art_self_host_Dockerfile
 ```
 
-- `f045809c-a4ff-4579-a34a-7f9413a1615a` (code_module) --[BUILT_BY]--> `docker.yml#pack` (ci_job)
-- `f045809c-a4ff-4579-a34a-7f9413a1615a` (code_module) --[DEPLOYED_BY]--> `docker.yml#deploy` (ci_job)
-- `f045809c-a4ff-4579-a34a-7f9413a1615a` (code_module) --[PACKAGED_BY]--> `${{ matrix.dockerfile }}` (container)
+- `d05409ff-a03b-46b5-b5f6-09aeedada8ca` (code_module) --[BUILT_BY]--> `docker.yml#pack` (ci_job)
+- `d05409ff-a03b-46b5-b5f6-09aeedada8ca` (code_module) --[DEPLOYED_BY]--> `docker.yml#deploy` (ci_job)
+- `d05409ff-a03b-46b5-b5f6-09aeedada8ca` (code_module) --[PACKAGED_BY]--> `${{ matrix.dockerfile }}` (container)
 - `self-host` (code_module) --[PACKAGED_BY]--> `self-host/Dockerfile` (container)
 - `self-host` (code_module) --[PACKAGED_BY]--> `self-host/docker-compose.yml` (container)
 - `self-host` (code_module) --[PACKAGED_BY]--> `self-host/examples/traefik/simple-example/docker-compose.yml` (container)

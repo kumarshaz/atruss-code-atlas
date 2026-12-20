@@ -1,8 +1,8 @@
 {
   "org": "directus",
   "repository": "rstore",
-  "sha": "672cec38c64164ecc665d3baa42c3f1bb2378053",
-  "analyzed_at": "2026-11-29T16:13:09Z",
+  "sha": "e854317796d8bd136fef85476625373c09671152",
+  "analyzed_at": "2026-12-20T13:14:04Z",
   "workflows": [
     {
       "id": "ci.yml",
@@ -375,17 +375,6 @@
       },
       "anti_patterns": [
         {
-          "rule_id": "ATRUSS-PIPE-008",
-          "type": "UNPINNED_ACTION",
-          "severity": "HIGH",
-          "message": "Job 'check-title' step 1 uses unpinned action 'amannn/action-semantic-pull-request@v3.4.2'. Pin to a 40-character commit SHA.",
-          "entity_type": "PIPELINE",
-          "file_source": ".github/workflows/pr-title.yml",
-          "start_line": 16,
-          "end_line": 16,
-          "remediation": "Pin third-party actions to a full 40-character commit SHA (for example, uses: owner/action@<40-hex-sha> # v1.2.3)."
-        },
-        {
           "rule_id": "ATRUSS-PIPE-011",
           "type": "EXCESSIVE_PERMISSIONS",
           "severity": "HIGH",
@@ -404,7 +393,7 @@
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/pr-title.yml",
           "start_line": 11,
-          "end_line": 18,
+          "end_line": 24,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         }
       ]

@@ -2,7 +2,7 @@
   "$schema": "http://cyclonedx.org/schema/bom-1.6.schema.json",
   "bomFormat": "CycloneDX",
   "specVersion": "1.6",
-  "serialNumber": "urn:uuid:00c5d16a-3017-4ed9-9fe0-7622c896b2a4",
+  "serialNumber": "urn:uuid:2a827700-2308-4dfe-82f0-9cd56ead2e77",
   "version": 1,
   "metadata": {
     "tools": {
@@ -16,9 +16,9 @@
     },
     "component": {
       "type": "application",
-      "bom-ref": "pkg:github/apache/wicket@c7e6a691c1e1fc0998103ea723e53e6942008863",
+      "bom-ref": "pkg:github/apache/wicket@797cafa92ced67a06cee447f2349f5b462cac14a",
       "name": "apache/wicket",
-      "version": "c7e6a691c1e1fc0998103ea723e53e6942008863"
+      "version": "797cafa92ced67a06cee447f2349f5b462cac14a"
     }
   },
   "components": [
@@ -715,7 +715,7 @@
         },
         {
           "name": "atruss:manifest_files",
-          "value": "archetypes/quickstart/pom.xml,archetypes/quickstart/src/main/resources/archetype-resources/pom.xml,testing/wicket-arquillian/pom.xml,testing/wicket-common-tests/pom.xml,testing/wicket-threadtest/pom.xml,wicket-auth-roles/pom.xml,wicket-bean-validation/pom.xml,wicket-benchmarks/pom.xml,wicket-cdi/pom.xml,wicket-coverage/pom.xml,wicket-devutils/pom.xml,wicket-examples/pom.xml,wicket-experimental/wicket-dbsc/pom.xml,wicket-experimental/wicket-islands/pom.xml,wicket-experimental/wicket-metrics/pom.xml,wicket-experimental/wicket-resumable-upload/pom.xml,wicket-extensions-tester/pom.xml,wicket-extensions/pom.xml,wicket-guice/pom.xml,wicket-ioc/pom.xml,wicket-jmx/pom.xml,wicket-native-websocket/wicket-native-websocket-core/pom.xml,wicket-native-websocket/wicket-native-websocket-tester/pom.xml,wicket-objectsizeof-agent/pom.xml,wicket-spring/pom.xml,wicket-tester/pom.xml,wicket-velocity/pom.xml,wicket/pom.xml"
+          "value": "archetypes/quickstart/pom.xml,archetypes/quickstart/src/main/resources/archetype-resources/pom.xml,testing/wicket-arquillian/pom.xml,testing/wicket-browser-tests/pom.xml,testing/wicket-common-tests/pom.xml,testing/wicket-threadtest/pom.xml,wicket-auth-roles/pom.xml,wicket-bean-validation/pom.xml,wicket-benchmarks/pom.xml,wicket-cdi/pom.xml,wicket-coverage/pom.xml,wicket-devutils/pom.xml,wicket-examples/pom.xml,wicket-experimental/wicket-dbsc/pom.xml,wicket-experimental/wicket-islands/pom.xml,wicket-experimental/wicket-metrics/pom.xml,wicket-experimental/wicket-resumable-upload/pom.xml,wicket-extensions-tester/pom.xml,wicket-extensions/pom.xml,wicket-guice/pom.xml,wicket-ioc/pom.xml,wicket-jmx/pom.xml,wicket-native-websocket/wicket-native-websocket-core/pom.xml,wicket-native-websocket/wicket-native-websocket-tester/pom.xml,wicket-objectsizeof-agent/pom.xml,wicket-spring/pom.xml,wicket-tester/pom.xml,wicket-velocity/pom.xml,wicket/pom.xml"
         }
       ]
     },
@@ -904,7 +904,7 @@
         },
         {
           "name": "atruss:manifest_files",
-          "value": "archetypes/quickstart/pom.xml,archetypes/quickstart/src/main/resources/archetype-resources/pom.xml,testing/wicket-common-tests/pom.xml,wicket-coverage/pom.xml,wicket-examples/pom.xml"
+          "value": "archetypes/quickstart/pom.xml,archetypes/quickstart/src/main/resources/archetype-resources/pom.xml,testing/wicket-browser-tests/pom.xml,testing/wicket-common-tests/pom.xml,wicket-coverage/pom.xml,wicket-examples/pom.xml"
         }
       ]
     },
@@ -1178,7 +1178,7 @@
         },
         {
           "name": "atruss:manifest_files",
-          "value": "archetypes/quickstart/src/main/resources/archetype-resources/pom.xml,wicket-examples/pom.xml,wicket-native-websocket/wicket-native-websocket-javax/pom.xml"
+          "value": "archetypes/quickstart/src/main/resources/archetype-resources/pom.xml,testing/wicket-browser-tests/pom.xml,wicket-examples/pom.xml,wicket-native-websocket/wicket-native-websocket-javax/pom.xml"
         }
       ]
     },
@@ -1200,6 +1200,48 @@
         {
           "name": "atruss:manifest_files",
           "value": "archetypes/quickstart/src/main/resources/archetype-resources/pom.xml,testing/wicket-js-tests/pom.xml,testing/wicket-threadtest/pom.xml,wicket-examples/pom.xml,wicket-native-websocket/wicket-native-websocket-javax/pom.xml"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:maven/org.eclipse.jetty.http2/jetty-http2-server",
+      "name": "org.eclipse.jetty.http2:jetty-http2-server",
+      "purl": "pkg:maven/org.eclipse.jetty.http2/jetty-http2-server",
+      "scope": "required",
+      "properties": [
+        {
+          "name": "atruss:ecosystem",
+          "value": "Maven"
+        },
+        {
+          "name": "atruss:is_direct",
+          "value": "true"
+        },
+        {
+          "name": "atruss:manifest_files",
+          "value": "testing/wicket-browser-tests/pom.xml"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:maven/org.eclipse.jetty/jetty-alpn-java-server",
+      "name": "org.eclipse.jetty:jetty-alpn-java-server",
+      "purl": "pkg:maven/org.eclipse.jetty/jetty-alpn-java-server",
+      "scope": "required",
+      "properties": [
+        {
+          "name": "atruss:ecosystem",
+          "value": "Maven"
+        },
+        {
+          "name": "atruss:is_direct",
+          "value": "true"
+        },
+        {
+          "name": "atruss:manifest_files",
+          "value": "testing/wicket-browser-tests/pom.xml"
         }
       ]
     },
@@ -1241,7 +1283,7 @@
         },
         {
           "name": "atruss:manifest_files",
-          "value": "archetypes/quickstart/src/main/resources/archetype-resources/pom.xml,testing/wicket-js-tests/pom.xml,testing/wicket-threadtest/pom.xml,wicket-examples/pom.xml,wicket-native-websocket/wicket-native-websocket-javax/pom.xml"
+          "value": "archetypes/quickstart/src/main/resources/archetype-resources/pom.xml,testing/wicket-browser-tests/pom.xml,testing/wicket-js-tests/pom.xml,testing/wicket-threadtest/pom.xml,wicket-examples/pom.xml,wicket-native-websocket/wicket-native-websocket-javax/pom.xml"
         }
       ]
     },
@@ -1537,7 +1579,7 @@
         },
         {
           "name": "atruss:manifest_files",
-          "value": "wicket-auth-roles/pom.xml,wicket-core-tests/pom.xml,wicket-examples/pom.xml,wicket-extensions/pom.xml,wicket-request/pom.xml,wicket-spring/pom.xml"
+          "value": "testing/wicket-browser-tests/pom.xml,wicket-auth-roles/pom.xml,wicket-core-tests/pom.xml,wicket-examples/pom.xml,wicket-extensions/pom.xml,wicket-request/pom.xml,wicket-spring/pom.xml"
         }
       ]
     },
@@ -1750,7 +1792,7 @@
         },
         {
           "name": "atruss:manifest_files",
-          "value": "wicket-examples/pom.xml"
+          "value": "testing/wicket-browser-tests/pom.xml,wicket-examples/pom.xml"
         }
       ]
     },
@@ -1836,7 +1878,7 @@
         },
         {
           "name": "atruss:manifest_files",
-          "value": "archetypes/quickstart/src/main/resources/archetype-resources/pom.xml,testing/wicket-js-tests/pom.xml,wicket-examples/pom.xml"
+          "value": "archetypes/quickstart/src/main/resources/archetype-resources/pom.xml,testing/wicket-browser-tests/pom.xml,testing/wicket-js-tests/pom.xml,wicket-examples/pom.xml"
         }
       ]
     },
@@ -23087,7 +23129,7 @@
   ],
   "dependencies": [
     {
-      "ref": "pkg:github/apache/wicket@c7e6a691c1e1fc0998103ea723e53e6942008863",
+      "ref": "pkg:github/apache/wicket@797cafa92ced67a06cee447f2349f5b462cac14a",
       "dependsOn": [
         "pkg:maven/com.github.axet/kaptcha@0.0.9",
         "pkg:maven/com.github.cage/cage@1.0",
@@ -23145,6 +23187,8 @@
         "pkg:maven/org.danekja/jdk-serializable-functional",
         "pkg:maven/org.eclipse.jetty.ee11.websocket/jetty-ee11-websocket-jakarta-server",
         "pkg:maven/org.eclipse.jetty.ee11/jetty-ee11-webapp",
+        "pkg:maven/org.eclipse.jetty.http2/jetty-http2-server",
+        "pkg:maven/org.eclipse.jetty/jetty-alpn-java-server",
         "pkg:maven/org.eclipse.jetty/jetty-jmx",
         "pkg:maven/org.eclipse.jetty/jetty-server",
         "pkg:maven/org.glassfish/jakarta.el",
@@ -23457,6 +23501,14 @@
     },
     {
       "ref": "pkg:maven/org.eclipse.jetty.ee11/jetty-ee11-webapp",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:maven/org.eclipse.jetty.http2/jetty-http2-server",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:maven/org.eclipse.jetty/jetty-alpn-java-server",
       "dependsOn": []
     },
     {
@@ -29836,6 +29888,72 @@
       ]
     },
     {
+      "id": "GHSA-p4f5-76q4-ffq7",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/GHSA-p4f5-76q4-ffq7"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:npm/vite@7.1.0",
+          "versions": [
+            {
+              "version": "7.1.0",
+              "status": "affected"
+            }
+          ]
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "REACHABLE_FROM_RUNTIME"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "wicket-examples/src/main/frontend/package.json"
+        }
+      ]
+    },
+    {
+      "id": "GHSA-p4f5-76q4-ffq7",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/GHSA-p4f5-76q4-ffq7"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:npm/vite@7.3.7",
+          "versions": [
+            {
+              "version": "7.3.7",
+              "status": "affected"
+            }
+          ]
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "REACHABLE_FROM_RUNTIME"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "wicket-examples/src/main/frontend/package-lock.json"
+        }
+      ]
+    },
+    {
       "id": "GHSA-p93r-85wp-75v3",
       "source": {
         "name": "OSV",
@@ -30190,6 +30308,33 @@
       ]
     },
     {
+      "id": "GHSA-qppj-fm5r-hxr3",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/GHSA-qppj-fm5r-hxr3"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:maven/org.eclipse.jetty.http2/jetty-http2-server"
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "REACHABLE_FROM_RUNTIME"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "testing/wicket-browser-tests/pom.xml"
+        }
+      ]
+    },
+    {
       "id": "GHSA-qw69-rqj8-6qw8",
       "source": {
         "name": "OSV",
@@ -30426,6 +30571,72 @@
         {
           "name": "atruss:manifest_file",
           "value": "wicket-examples/src/main/frontend/package.json"
+        }
+      ]
+    },
+    {
+      "id": "GHSA-rfgr-cjwv-66j6",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/GHSA-rfgr-cjwv-66j6"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:npm/semver@6.3.1",
+          "versions": [
+            {
+              "version": "6.3.1",
+              "status": "affected"
+            }
+          ]
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "UNREACHABLE_DORMANT"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "testing/wicket-js-tests/package-lock.json"
+        }
+      ]
+    },
+    {
+      "id": "GHSA-rfgr-cjwv-66j6",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/GHSA-rfgr-cjwv-66j6"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:npm/semver@7.5.4",
+          "versions": [
+            {
+              "version": "7.5.4",
+              "status": "affected"
+            }
+          ]
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "UNREACHABLE_DORMANT"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "testing/wicket-js-tests/package-lock.json"
         }
       ]
     },

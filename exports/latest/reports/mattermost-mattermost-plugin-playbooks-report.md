@@ -6,34 +6,34 @@ description: Arc42 and Pipeline report for mattermost/mattermost-plugin-playbook
 # Repository Architecture Analysis: mattermost/mattermost-plugin-playbooks
 
 ## Metadata
-- **SHA**: `33757d6baec58c17b322e1737a5d1e9f5e91bfa3`
+- **SHA**: `aaac5de761bd34543503df4e1968777221941494`
 - **Primary Ecosystem**: JavaScript/TypeScript
 
 ## Quality Metrics
 - **ast_engine**: tree-sitter
-- **avg_cognitive_complexity**: 3.33
-- **avg_cyclomatic_complexity**: 3.39
-- **component_count**: 285
+- **avg_cognitive_complexity**: 3.41
+- **avg_cyclomatic_complexity**: 3.44
+- **component_count**: 286
 - **dead_code_count**: 2
 - **dead_code_symbols**: 2 entry(ies)
-- **duplication_pct**: 87.4
+- **duplication_pct**: 86.86
 - **file_complexities**: 25 entry(ies)
-- **files_analyzed**: 803
+- **files_analyzed**: 812
 - **fitness_passed**: False
 - **fitness_violation_count**: 3
 - **framework**: React (Vite)
 - **import_edges**: 100 entry(ies)
-- **loc**: 145076
-- **max_cognitive_complexity**: 283
-- **max_cyclomatic_complexity**: 212
-- **sloc**: 110031
-- **test_file_count**: 620
+- **loc**: 146481
+- **max_cognitive_complexity**: 295
+- **max_cyclomatic_complexity**: 226
+- **sloc**: 111353
+- **test_file_count**: 644
 
 # Architecture: mattermost/mattermost-plugin-playbooks
 
 ## Context
 - **Repository**: `mattermost/mattermost-plugin-playbooks`
-- **SHA**: `33757d6baec58c17b322e1737a5d1e9f5e91bfa3`
+- **SHA**: `aaac5de761bd34543503df4e1968777221941494`
 - **Ecosystem**: JavaScript/TypeScript
 - **Framework**: React (Vite)
 
@@ -49,11 +49,11 @@ graph TD;
   classDef atlasTarget fill:#005227,stroke:#8bd99b,stroke-width:1.5px,color:#a7f6b6
   classDef atlasAlert fill:#93000a,stroke:#ffb4ab,stroke-width:1.5px,color:#ffdad6
   classDef atlasMore fill:#252a31,stroke:#8d9199,stroke-dasharray:4 4,color:#c3c6cf
-    repo_root(["mattermost/mattermost-plugin-playbooks (285 components)"]):::atlasRoot
-    subgraph sg_dir_0_webapp["webapp (252)"]
+    repo_root(["mattermost/mattermost-plugin-playbooks (286 components)"]):::atlasRoot
+    subgraph sg_dir_0_webapp["webapp (253)"]
       direction TB
-      dir_0_webapp["webapp (252)"]:::atlasCategory
-      sub_0_0_src["src (251)"]:::atlasWorkflow
+      dir_0_webapp["webapp (253)"]:::atlasCategory
+      sub_0_0_src["src (252)"]:::atlasWorkflow
       dir_0_webapp --> sub_0_0_src
       sub_0_1__module_root_["(module root) (1)"]:::atlasWorkflow
       dir_0_webapp --> sub_0_1__module_root_
@@ -69,9 +69,9 @@ graph TD;
 
 ## Component Details
 
-Showing top 60 representative components out of 285 across 4 module group(s):
+Showing top 60 representative components out of 286 across 4 module group(s):
 
-- **Module `webapp`** (252 components — UI_COMPONENT: 251, MODULE: 1)
+- **Module `webapp`** (253 components — UI_COMPONENT: 252, MODULE: 1)
 - **Module `client`** (28 components — module: 28)
 - **Module `e2e-tests`** (4 components — MODULE: 2, SERVICE: 1, API_ROUTE: 1)
 - **Module `loadtest`** (1 components — MODULE: 1)
@@ -114,7 +114,6 @@ Showing top 60 representative components out of 285 across 4 module group(s):
 - **ActionsContainer** (`webapp/src/components/actions_modal.tsx`): UI_COMPONENT
 - **AltHeading** (`webapp/src/components/backstage/playbook_list.tsx`): UI_COMPONENT
 - **AnchorLinkTitle** (`webapp/src/components/backstage/playbook_runs/shared.tsx`): UI_COMPONENT
-- **ApolloWrapper** (`webapp/src/graphql/apollo.tsx`): UI_COMPONENT
 - **AssigneeOnlyCompleteControl** (`webapp/src/components/checklist_item/assignee_only_complete_control.tsx`): UI_COMPONENT
 - **AssigneeTypeCreator** (`webapp/src/types/playbook.ts`): UI_COMPONENT
 - **AssigneeTypeOwner** (`webapp/src/types/playbook.ts`): UI_COMPONENT
@@ -136,31 +135,32 @@ Showing top 60 representative components out of 285 across 4 module group(s):
 - **Banner** (`webapp/src/components/backstage/styles.tsx`): UI_COMPONENT
 - **BarButton** (`webapp/src/components/checklist/multi_select_action_bar.tsx`): UI_COMPONENT
 - **BaseInput** (`webapp/src/components/assets/inputs.tsx`): UI_COMPONENT
+- **BaseTextArea** (`webapp/src/components/assets/inputs.tsx`): UI_COMPONENT
 
 ## 6-Dimension Repository Scorecard
 
-- **Overall Grade**: `F` (44.30/100)
-- **Technical Debt Score**: 55.70
-- **Estimated Remediation Effort**: 813.90h
+- **Overall Grade**: `F` (44.31/100)
+- **Technical Debt Score**: 55.69
+- **Estimated Remediation Effort**: 741.79h
 
 | Dimension | Grade | Score | Weight | Details |
 | :--- | :---: | :---: | :---: | :--- |
-| Code Quality | `F` | 44.44 | 0.20 | avg_cc=3.39, max_cc=212, duplication=87.40%, dead_code=2 |
-| Dependency Health | `A` | 96.10 | 0.15 | dependencies=3170, outdated=0, vulnerable=247, has_lockfile=True |
-| Maintainability | `F` | 37.00 | 0.15 | avg_cognitive=3.33, max_cognitive=283, fitness_violations=3, oversized_files=12 |
+| Code Quality | `F` | 44.24 | 0.20 | avg_cc=3.44, max_cc=226, duplication=86.86%, dead_code=2 |
+| Dependency Health | `A` | 96.40 | 0.15 | dependencies=2899, outdated=0, vulnerable=209, has_lockfile=True |
+| Maintainability | `F` | 37.00 | 0.15 | avg_cognitive=3.41, max_cognitive=295, fitness_violations=3, oversized_files=12 |
 | Pipeline Health | `F` | 33.00 | 0.15 | workflows=4, operational_antipatterns=18, parallel_branches=True |
-| Security | `F` | 0.00 | 0.20 | vulnerabilities=706, secrets=2, pipeline_security_findings=24 |
+| Security | `F` | 0.00 | 0.20 | vulnerabilities=634, secrets=2, pipeline_security_findings=24 |
 | Test Coverage | `C` | 70.00 | 0.15 | coverage=unavailable, ci_test_job=True, test_files_detected=True |
 
 ## Architecture Fitness & Workspace Boundaries
 
-- **[MEDIUM] `ATRUSS-ARCH-005` (COMPLEXITY_THRESHOLD)**: Repository duplication_pct (87.4) exceeds policy threshold (15.0).
-- **[MEDIUM] `ATRUSS-ARCH-005` (COMPLEXITY_THRESHOLD)**: Repository max_cognitive_complexity (283.0) exceeds policy threshold (25.0).
-- **[MEDIUM] `ATRUSS-ARCH-005` (COMPLEXITY_THRESHOLD)**: Repository max_cyclomatic_complexity (212.0) exceeds policy threshold (20.0).
+- **[MEDIUM] `ATRUSS-ARCH-005` (COMPLEXITY_THRESHOLD)**: Repository duplication_pct (86.86) exceeds policy threshold (15.0).
+- **[MEDIUM] `ATRUSS-ARCH-005` (COMPLEXITY_THRESHOLD)**: Repository max_cognitive_complexity (295.0) exceeds policy threshold (25.0).
+- **[MEDIUM] `ATRUSS-ARCH-005` (COMPLEXITY_THRESHOLD)**: Repository max_cyclomatic_complexity (226.0) exceeds policy threshold (20.0).
 
 ## Supply Chain Dependencies, Vulnerabilities & Secrets
 
-- **Dependencies Parsed**: 3170 | **Vulnerabilities**: 706 | **Secrets**: 2
+- **Dependencies Parsed**: 2899 | **Vulnerabilities**: 634 | **Secrets**: 2
 
 ### Known Vulnerabilities (OSV)
 - **[MEDIUM] `GHSA-2328-f5f3-gj25`** `node-forge` `1.3.1` (fixed: `none`, UNREACHABLE_DORMANT)
@@ -170,7 +170,6 @@ Showing top 60 representative components out of 285 across 4 module group(s):
 - **[MEDIUM] `GHSA-23c5-xmqv-rm74`** `minimatch` `3.1.2` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-23c5-xmqv-rm74`** `minimatch` `9.0.5` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-23c5-xmqv-rm74`** `minimatch` `9.0.3` (fixed: `none`, UNREACHABLE_DORMANT)
-- **[MEDIUM] `GHSA-23c5-xmqv-rm74`** `minimatch` `4.2.1` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-23c5-xmqv-rm74`** `minimatch` `3.1.2` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-259r-337f-4rfw`** `github.com/klauspost/compress` `1.18.6` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-25h7-pfq9-p65f`** `flatted` `3.2.1` (fixed: `none`, UNREACHABLE_DORMANT)
@@ -180,7 +179,6 @@ Showing top 60 representative components out of 285 across 4 module group(s):
 - **[MEDIUM] `GHSA-27r3-jxmh-p828`** `body-parser` `1.20.3` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-2883-xcg3-v3hh`** `js-yaml` `4.1.0` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-2883-xcg3-v3hh`** `js-yaml` `4.1.1` (fixed: `none`, UNREACHABLE_DORMANT)
-- **[MEDIUM] `GHSA-2883-xcg3-v3hh`** `js-yaml` `4.1.0` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-2883-xcg3-v3hh`** `js-yaml` `4.1.0` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-2883-xcg3-v3hh`** `js-yaml` `4.1.0` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-2883-xcg3-v3hh`** `js-yaml` `3.14.1` (fixed: `none`, UNREACHABLE_DORMANT)
@@ -197,12 +195,14 @@ Showing top 60 representative components out of 285 across 4 module group(s):
 - **[MEDIUM] `GHSA-2g4f-4pwh-qvx6`** `ajv` `8.17.1` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-2g4f-4pwh-qvx6`** `ajv` `8.17.1` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-2g4f-4pwh-qvx6`** `ajv` `8.8.2` (fixed: `none`, UNREACHABLE_DORMANT)
-- **[MEDIUM] `GHSA-2m5v-pch6-74hx`** `undici` `5.12.0` (fixed: `none`, UNREACHABLE_DORMANT)
-- **[MEDIUM] `GHSA-2mjp-6q6p-2qxm`** `undici` `5.12.0` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-2v37-7h3g-55p8`** `nanoid` `3.3.3` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-2v37-7h3g-55p8`** `nanoid` `3.3.11` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-2vgq-wchc-25w7`** `node-forge` `1.3.1` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-2wm5-q62r-hmrv`** `colord` `2.9.3` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-32h7-7j94-8fc2`** `github.com/mattermost/mattermost/server/v8` `8.0.0-20260626143749-f31c2869bad3` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-333x-w4r6-6crp`** `fast-uri` `3.1.0` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-333x-w4r6-6crp`** `fast-uri` `3.0.6` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-3487-3j7c-7gwj`** `github.com/mattermost/mattermost/server/v8` `8.0.0-20260626143749-f31c2869bad3` (fixed: `none`, UNREACHABLE_DORMANT)
 
 ### Secret Findings (Redacted)
 - **[HIGH] `ATRUSS-SEC-005`** at `e2e-tests/cypress/package.json:36` (`"client-oauth2": "gith***REDACTED***",`)
@@ -239,7 +239,7 @@ Showing top 60 representative components out of 285 across 4 module group(s):
 - `github.com/sirupsen/logrus` `1.9.4` (golang, `go.mod`)
 - `github.com/stretchr/testify` `1.10.0` (golang, `client/go.mod`)
 - `github.com/stretchr/testify` `1.11.1` (golang, `go.mod`)
-- ... (+3140 more dependencies)
+- ... (+2869 more dependencies)
 
 ## Section 7: Code-to-Cloud Deployment Traceability
 

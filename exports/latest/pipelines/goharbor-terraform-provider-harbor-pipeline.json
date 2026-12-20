@@ -1,8 +1,8 @@
 {
   "org": "goharbor",
   "repository": "terraform-provider-harbor",
-  "sha": "68455b209ec955b7abae5445625fff7b74d788ca",
-  "analyzed_at": "2026-11-29T16:13:11Z",
+  "sha": "6134bb8e2e95b515d9a69e86ee1ae02ed4ae3d5b",
+  "analyzed_at": "2026-12-20T13:14:06Z",
   "workflows": [
     {
       "id": "codeql.yml",
@@ -49,7 +49,7 @@
           "rule_id": "ATRUSS-PIPE-008",
           "type": "UNPINNED_ACTION",
           "severity": "HIGH",
-          "message": "Job 'analyze' step 3 uses unpinned action 'github/codeql-action/init@v4.39.1'. Pin to a 40-character commit SHA.",
+          "message": "Job 'analyze' step 3 uses unpinned action 'github/codeql-action/init@v4.39.5'. Pin to a 40-character commit SHA.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/codeql.yml",
           "start_line": 32,
@@ -60,7 +60,7 @@
           "rule_id": "ATRUSS-PIPE-008",
           "type": "UNPINNED_ACTION",
           "severity": "HIGH",
-          "message": "Job 'analyze' step 5 uses unpinned action 'github/codeql-action/analyze@v4.39.1'. Pin to a 40-character commit SHA.",
+          "message": "Job 'analyze' step 5 uses unpinned action 'github/codeql-action/analyze@v4.39.5'. Pin to a 40-character commit SHA.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/codeql.yml",
           "start_line": 40,
@@ -188,7 +188,7 @@
           "rule_id": "ATRUSS-PIPE-008",
           "type": "UNPINNED_ACTION",
           "severity": "HIGH",
-          "message": "Job 'analysis' step 4 uses unpinned action 'github/codeql-action/upload-sarif@v4.39.1'. Pin to a 40-character commit SHA.",
+          "message": "Job 'analysis' step 4 uses unpinned action 'github/codeql-action/upload-sarif@v4.39.5'. Pin to a 40-character commit SHA.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/scorecard.yml",
           "start_line": 76,
@@ -235,7 +235,7 @@
           "id": "test",
           "name": "Matrix Test",
           "runner": "ubuntu-latest",
-          "steps_count": 12,
+          "steps_count": 11,
           "needs": [
             "build"
           ]
@@ -281,7 +281,7 @@
           "message": "Workflow has build and deploy stages without artifact handoff (upload-artifact / container push).",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/test.yml",
-          "start_line": 70,
+          "start_line": 74,
           "end_line": 189,
           "remediation": "Publish immutable build outputs with actions/upload-artifact or push signed container images before deploying."
         },
@@ -292,29 +292,29 @@
           "message": "Potential hardcoded credential in job 'test' env 'HARBOR_PASSWORD'. Use GitHub Secrets instead.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/test.yml",
-          "start_line": 79,
-          "end_line": 79,
+          "start_line": 83,
+          "end_line": 83,
           "remediation": "Remove literal secret values and reference encrypted GitHub Secrets via ${{ secrets.SECRET_NAME }} or OIDC federation."
         },
         {
           "rule_id": "ATRUSS-PIPE-009",
           "type": "TEMPLATE_INJECTION",
           "severity": "CRITICAL",
-          "message": "Job 'test' step 4 interpolates untrusted event context or writes untrusted data to $GITHUB_ENV/$GITHUB_PATH.",
+          "message": "Job 'test' step 3 interpolates untrusted event context or writes untrusted data to $GITHUB_ENV/$GITHUB_PATH.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/test.yml",
-          "start_line": 112,
-          "end_line": 124,
+          "start_line": 111,
+          "end_line": 123,
           "remediation": "Pass untrusted GitHub context values through intermediate step 'env:' variables, quote shell expansions, and avoid writing untrusted data to $GITHUB_ENV or $GITHUB_PATH."
         },
         {
           "rule_id": "ATRUSS-PIPE-009",
           "type": "TEMPLATE_INJECTION",
           "severity": "CRITICAL",
-          "message": "Job 'test' step 6 interpolates untrusted event context or writes untrusted data to $GITHUB_ENV/$GITHUB_PATH.",
+          "message": "Job 'test' step 5 interpolates untrusted event context or writes untrusted data to $GITHUB_ENV/$GITHUB_PATH.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/test.yml",
-          "start_line": 131,
+          "start_line": 130,
           "end_line": 144,
           "remediation": "Pass untrusted GitHub context values through intermediate step 'env:' variables, quote shell expansions, and avoid writing untrusted data to $GITHUB_ENV or $GITHUB_PATH."
         },
@@ -325,8 +325,8 @@
           "message": "Job 'generate' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/test.yml",
-          "start_line": 55,
-          "end_line": 68,
+          "start_line": 59,
+          "end_line": 72,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         }
       ]

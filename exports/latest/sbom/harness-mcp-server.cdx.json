@@ -2,7 +2,7 @@
   "$schema": "http://cyclonedx.org/schema/bom-1.6.schema.json",
   "bomFormat": "CycloneDX",
   "specVersion": "1.6",
-  "serialNumber": "urn:uuid:8c16c5b3-fe57-43cf-b10d-c69ca8e11e4b",
+  "serialNumber": "urn:uuid:b804af09-d589-40e0-894c-736d7b7e3b57",
   "version": 1,
   "metadata": {
     "tools": {
@@ -16,9 +16,9 @@
     },
     "component": {
       "type": "application",
-      "bom-ref": "pkg:github/harness/mcp-server@0dfaa5ec0f66ce90a03b01e7879879624c787a2e",
+      "bom-ref": "pkg:github/harness/mcp-server@5261d46666e5281b078a50ce14e3dcd79c3ccb9c",
       "name": "harness/mcp-server",
-      "version": "0dfaa5ec0f66ce90a03b01e7879879624c787a2e"
+      "version": "5261d46666e5281b078a50ce14e3dcd79c3ccb9c"
     }
   },
   "components": [
@@ -5634,10 +5634,10 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:npm/protobufjs@8.7.1",
+      "bom-ref": "pkg:npm/protobufjs@8.8.1",
       "name": "protobufjs",
-      "version": "8.7.1",
-      "purl": "pkg:npm/protobufjs@8.7.1",
+      "version": "8.8.1",
+      "purl": "pkg:npm/protobufjs@8.8.1",
       "scope": "optional",
       "properties": [
         {
@@ -5854,32 +5854,10 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:npm/semver@7.7.4",
+      "bom-ref": "pkg:npm/semver@7.8.6",
       "name": "semver",
-      "version": "7.7.4",
-      "purl": "pkg:npm/semver@7.7.4",
-      "scope": "optional",
-      "properties": [
-        {
-          "name": "atruss:ecosystem",
-          "value": "npm"
-        },
-        {
-          "name": "atruss:is_direct",
-          "value": "false"
-        },
-        {
-          "name": "atruss:manifest_files",
-          "value": "pnpm-lock.yaml"
-        }
-      ]
-    },
-    {
-      "type": "library",
-      "bom-ref": "pkg:npm/semver@7.8.5",
-      "name": "semver",
-      "version": "7.8.5",
-      "purl": "pkg:npm/semver@7.8.5",
+      "version": "7.8.6",
+      "purl": "pkg:npm/semver@7.8.6",
       "scope": "optional",
       "properties": [
         {
@@ -6558,10 +6536,10 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:npm/vite@7.3.7",
+      "bom-ref": "pkg:npm/vite@7.3.8",
       "name": "vite",
-      "version": "7.3.7",
-      "purl": "pkg:npm/vite@7.3.7",
+      "version": "7.3.8",
+      "purl": "pkg:npm/vite@7.3.8",
       "scope": "required",
       "properties": [
         {
@@ -6735,7 +6713,7 @@
   ],
   "dependencies": [
     {
-      "ref": "pkg:github/harness/mcp-server@0dfaa5ec0f66ce90a03b01e7879879624c787a2e",
+      "ref": "pkg:github/harness/mcp-server@5261d46666e5281b078a50ce14e3dcd79c3ccb9c",
       "dependsOn": [
         "pkg:npm/%40hono/node-server@2.1.6",
         "pkg:npm/%40hono/node-server@2.1.8",
@@ -6764,7 +6742,7 @@
         "pkg:npm/redis@6.3.0",
         "pkg:npm/typescript@5.7.3",
         "pkg:npm/typescript@5.9.3",
-        "pkg:npm/vite@7.3.7",
+        "pkg:npm/vite@7.3.8",
         "pkg:npm/vitest@4.1.12",
         "pkg:npm/yaml@2.8.3",
         "pkg:npm/zod@4.6.6",
@@ -7792,7 +7770,7 @@
       "dependsOn": []
     },
     {
-      "ref": "pkg:npm/protobufjs@8.7.1",
+      "ref": "pkg:npm/protobufjs@8.8.1",
       "dependsOn": []
     },
     {
@@ -7832,11 +7810,7 @@
       "dependsOn": []
     },
     {
-      "ref": "pkg:npm/semver@7.7.4",
-      "dependsOn": []
-    },
-    {
-      "ref": "pkg:npm/semver@7.8.5",
+      "ref": "pkg:npm/semver@7.8.6",
       "dependsOn": []
     },
     {
@@ -7960,7 +7934,7 @@
       "dependsOn": []
     },
     {
-      "ref": "pkg:npm/vite@7.3.7",
+      "ref": "pkg:npm/vite@7.3.8",
       "dependsOn": []
     },
     {
@@ -7992,105 +7966,5 @@
       "dependsOn": []
     }
   ],
-  "vulnerabilities": [
-    {
-      "id": "GHSA-85hq-9rm8-3w8q",
-      "source": {
-        "name": "OSV",
-        "url": "https://osv.dev/vulnerability/GHSA-85hq-9rm8-3w8q"
-      },
-      "ratings": [
-        {
-          "severity": "medium"
-        }
-      ],
-      "affects": [
-        {
-          "ref": "pkg:npm/protobufjs@8.7.1",
-          "versions": [
-            {
-              "version": "8.7.1",
-              "status": "affected"
-            }
-          ]
-        }
-      ],
-      "properties": [
-        {
-          "name": "atruss:reachability",
-          "value": "UNREACHABLE_DORMANT"
-        },
-        {
-          "name": "atruss:manifest_file",
-          "value": "pnpm-lock.yaml"
-        }
-      ]
-    },
-    {
-      "id": "GHSA-v773-3wx6-qc35",
-      "source": {
-        "name": "OSV",
-        "url": "https://osv.dev/vulnerability/GHSA-v773-3wx6-qc35"
-      },
-      "ratings": [
-        {
-          "severity": "medium"
-        }
-      ],
-      "affects": [
-        {
-          "ref": "pkg:npm/protobufjs@8.7.1",
-          "versions": [
-            {
-              "version": "8.7.1",
-              "status": "affected"
-            }
-          ]
-        }
-      ],
-      "properties": [
-        {
-          "name": "atruss:reachability",
-          "value": "UNREACHABLE_DORMANT"
-        },
-        {
-          "name": "atruss:manifest_file",
-          "value": "pnpm-lock.yaml"
-        }
-      ]
-    },
-    {
-      "id": "GHSA-vr58-973w-rrxh",
-      "source": {
-        "name": "OSV",
-        "url": "https://osv.dev/vulnerability/GHSA-vr58-973w-rrxh"
-      },
-      "ratings": [
-        {
-          "severity": "medium"
-        }
-      ],
-      "affects": [
-        {
-          "ref": "pkg:npm/protobufjs@8.7.1",
-          "versions": [
-            {
-              "version": "8.7.1",
-              "status": "affected"
-            }
-          ]
-        }
-      ],
-      "properties": [
-        {
-          "name": "atruss:reachability",
-          "value": "UNREACHABLE_DORMANT"
-        },
-        {
-          "name": "atruss:manifest_file",
-          "value": "pnpm-lock.yaml"
-        }
-      ]
-    }
-  ]
+  "vulnerabilities": []
 }

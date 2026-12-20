@@ -6,7 +6,7 @@ description: Arc42 and Pipeline report for supabase/auth
 # Repository Architecture Analysis: supabase/auth
 
 ## Metadata
-- **SHA**: `3272cc4d3e9abbacc11c7699ecaa76ca0015119f`
+- **SHA**: `2732acc2ae3ded09b71f5964decc631b8a2fe6bb`
 - **Primary Ecosystem**: Go
 
 ## Quality Metrics
@@ -23,17 +23,17 @@ description: Arc42 and Pipeline report for supabase/auth
 - **fitness_violation_count**: 0
 - **framework**: Go Service
 - **import_edges**: 0 entry(ies)
-- **loc**: 107250
+- **loc**: 107528
 - **max_cognitive_complexity**: 0
 - **max_cyclomatic_complexity**: 0
-- **sloc**: 83592
+- **sloc**: 83823
 - **test_file_count**: 173
 
 # Architecture: supabase/auth
 
 ## Context
 - **Repository**: `supabase/auth`
-- **SHA**: `3272cc4d3e9abbacc11c7699ecaa76ca0015119f`
+- **SHA**: `2732acc2ae3ded09b71f5964decc631b8a2fe6bb`
 - **Ecosystem**: Go
 - **Framework**: Go Service
 
@@ -215,7 +215,7 @@ Showing top 60 representative components out of 250 across 6 module group(s):
 - **[HIGH] `ATRUSS-SEC-005`** at `internal/api/admin_test.go:459` (`"password_hash": "$2y$***REDACTED***",`)
 - **[HIGH] `ATRUSS-SEC-005`** at `internal/api/admin_test.go:725` (`"password_hash": "$2y$***REDACTED***",`)
 - **[HIGH] `ATRUSS-SEC-005`** at `internal/api/admin_test.go:1145` (`"password_hash": "$2y$***REDACTED***",`)
-- **[HIGH] `ATRUSS-SEC-005`** at `internal/api/auth_test.go:69` (`token := "eyJh***REDACTED***"`)
+- **[HIGH] `ATRUSS-SEC-005`** at `internal/api/auth_test.go:73` (`token := "eyJh***REDACTED***"`)
 - **[HIGH] `ATRUSS-SEC-005`** at `internal/api/password_test.go:117` (`Password:           "zZgX***REDACTED***",`)
 - **[HIGH] `ATRUSS-SEC-005`** at `internal/api/provider/oidc_test.go:73` (`AccessToken: "ya29***REDACTED***",`)
 - **[HIGH] `ATRUSS-SEC-005`** at `internal/api/provider/oidc_test.go:74` (`IDToken:     "eyJh***REDACTED***",`)
@@ -278,7 +278,7 @@ flowchart LR
     classDef atlasJob fill:#171c22,stroke:#8d9199,stroke-width:1px,color:#dfe3eb
     classDef atlasTarget fill:#005227,stroke:#8bd99b,stroke-width:1.5px,color:#a7f6b6
     subgraph code_modules["Code Modules"]
-        mod_a829cf6e_91fb_4570_82a2_458f36d89e12["a829cf6e-91fb-4570-82a2-458f36d89e12"]:::atlasCategory
+        mod_4f2f4993_e2b4_4418_ae5e_159a99bd0070["4f2f4993-e2b4-4418-ae5e-159a99bd0070"]:::atlasCategory
         mod_internal_forks_godotenv["internal/forks/godotenv"]:::atlasCategory
     end
     subgraph build_artifacts["Build Artifacts / Containers"]
@@ -295,11 +295,11 @@ flowchart LR
         env_aws["aws"]:::atlasTarget
     end
     job_release_yml_release_please -->|DEPLOYS_TO| env_aws
-    mod_a829cf6e_91fb_4570_82a2_458f36d89e12 -->|DEPLOYED_BY| job_publish_yml_publish
-    mod_a829cf6e_91fb_4570_82a2_458f36d89e12 -->|PACKAGED_BY| art_Dockerfile
-    mod_a829cf6e_91fb_4570_82a2_458f36d89e12 -->|PACKAGED_BY| art_Dockerfile_dev
-    mod_a829cf6e_91fb_4570_82a2_458f36d89e12 -->|PACKAGED_BY| art_Dockerfile_postgres_dev
-    mod_a829cf6e_91fb_4570_82a2_458f36d89e12 -->|PACKAGED_BY| art_docker_compose_dev_yml
+    mod_4f2f4993_e2b4_4418_ae5e_159a99bd0070 -->|DEPLOYED_BY| job_publish_yml_publish
+    mod_4f2f4993_e2b4_4418_ae5e_159a99bd0070 -->|PACKAGED_BY| art_Dockerfile
+    mod_4f2f4993_e2b4_4418_ae5e_159a99bd0070 -->|PACKAGED_BY| art_Dockerfile_dev
+    mod_4f2f4993_e2b4_4418_ae5e_159a99bd0070 -->|PACKAGED_BY| art_Dockerfile_postgres_dev
+    mod_4f2f4993_e2b4_4418_ae5e_159a99bd0070 -->|PACKAGED_BY| art_docker_compose_dev_yml
     mod_internal_forks_godotenv -->|PACKAGED_BY| art_Dockerfile
     mod_internal_forks_godotenv -->|PACKAGED_BY| art_Dockerfile_dev
     art_Dockerfile -->|BUILT_BY| job_publish_yml_publish
@@ -307,11 +307,11 @@ flowchart LR
 ```
 
 - `release.yml#release_please` (ci_job) --[DEPLOYS_TO]--> `aws` (environment)
-- `a829cf6e-91fb-4570-82a2-458f36d89e12` (code_module) --[DEPLOYED_BY]--> `publish.yml#publish` (ci_job)
-- `a829cf6e-91fb-4570-82a2-458f36d89e12` (code_module) --[PACKAGED_BY]--> `Dockerfile` (container)
-- `a829cf6e-91fb-4570-82a2-458f36d89e12` (code_module) --[PACKAGED_BY]--> `Dockerfile.dev` (container)
-- `a829cf6e-91fb-4570-82a2-458f36d89e12` (code_module) --[PACKAGED_BY]--> `Dockerfile.postgres.dev` (container)
-- `a829cf6e-91fb-4570-82a2-458f36d89e12` (code_module) --[PACKAGED_BY]--> `docker-compose-dev.yml` (container)
+- `4f2f4993-e2b4-4418-ae5e-159a99bd0070` (code_module) --[DEPLOYED_BY]--> `publish.yml#publish` (ci_job)
+- `4f2f4993-e2b4-4418-ae5e-159a99bd0070` (code_module) --[PACKAGED_BY]--> `Dockerfile` (container)
+- `4f2f4993-e2b4-4418-ae5e-159a99bd0070` (code_module) --[PACKAGED_BY]--> `Dockerfile.dev` (container)
+- `4f2f4993-e2b4-4418-ae5e-159a99bd0070` (code_module) --[PACKAGED_BY]--> `Dockerfile.postgres.dev` (container)
+- `4f2f4993-e2b4-4418-ae5e-159a99bd0070` (code_module) --[PACKAGED_BY]--> `docker-compose-dev.yml` (container)
 - `internal/forks/godotenv` (code_module) --[PACKAGED_BY]--> `Dockerfile` (container)
 - `internal/forks/godotenv` (code_module) --[PACKAGED_BY]--> `Dockerfile.dev` (container)
 - `Dockerfile` (container) --[BUILT_BY]--> `publish.yml#publish` (ci_job)

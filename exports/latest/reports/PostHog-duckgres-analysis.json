@@ -1,18 +1,18 @@
 {
   "repository": "PostHog/duckgres",
-  "sha": "7f25d9b937099c129a03fcae4b67092f00824561",
+  "sha": "0db9dd679c92273c289e4f3b333222f9892b86f4",
   "ecosystem": "Go",
   "metrics": {
     "files_analyzed": 1041,
-    "loc": 331958,
-    "sloc": 265064,
+    "loc": 334366,
+    "sloc": 266981,
     "component_count": 322,
     "avg_cyclomatic_complexity": 4.45,
     "max_cyclomatic_complexity": 92,
     "ast_engine": "tree-sitter",
     "avg_cognitive_complexity": 5.14,
     "max_cognitive_complexity": 730,
-    "duplication_pct": 4.75,
+    "duplication_pct": 4.72,
     "dead_code_count": 0,
     "dead_code_symbols": [],
     "file_complexities": [
@@ -1558,22 +1558,25 @@
               "run": "digest=$(docker buildx imagetools inspect --raw ${{ env.ECR_REGISTRY }}/${{ env.IMAGE_NAME }}:${{ github.sha }} | sha256sum | awk '{print \"sha256:\"$1}')\necho \"digest=${digest}\" >> \"$GITHUB_OUTPUT\"\n"
             },
             {
-              "name": "Get deployer token",
-              "id": "deployer",
-              "uses": "getsentry/action-github-app-token@d4b5da6c5e37703f8c3b3e43abb5705b46e159cc",
-              "with": {
-                "app_id": "${{ secrets.GH_APP_CHARTS_DEPLOYER_APP_ID }}",
-                "private_key": "${{ secrets.GH_APP_CHARTS_DEPLOYER_PRIVATE_KEY }}"
-              }
+              "name": "Build dispatch payload",
+              "id": "payload",
+              "env": {
+                "IMAGE_SHA": "${{ github.sha }}@${{ steps.digest.outputs.digest }}",
+                "COMMIT_JSON": "${{ toJson(github.event.head_commit) }}",
+                "REPOSITORY": "${{ github.repository }}",
+                "TIMESTAMP": "${{ github.event.head_commit.timestamp }}"
+              },
+              "run": "set -euo pipefail\npayload=\"$(jq -cn \\\n    --arg sha \"$IMAGE_SHA\" \\\n    --argjson commit \"${COMMIT_JSON:-null}\" \\\n    --arg repository \"$REPOSITORY\" \\\n    --arg timestamp \"$TIMESTAMP\" \\\n    '{values: {image: {sha: $sha}}, release: \"duckgres-cache-proxy\", commit: $commit, repository: $repository, labels: [], timestamp: $timestamp}')\"\ninputs=\"$(jq -cn --arg payload \"$payload\" '{payload: $payload}')\"\nprintf 'inputs=%s\\n' \"$inputs\" >> \"$GITHUB_OUTPUT\"\n"
             },
             {
               "name": "Trigger deployment via Charts repo",
-              "uses": "peter-evans/repository-dispatch@28959ce8df70de7be546dd1250a005dd32156697",
+              "uses": "PostHog/.github/.github/actions/dispatch-workflow@32098cf0995cb57a131857b019b9044ae5296e89",
               "with": {
-                "token": "${{ steps.deployer.outputs.token }}",
-                "repository": "PostHog/charts",
-                "event-type": "commit_state_update",
-                "client-payload": "{\n  \"values\": {\n    \"image\": {\n      \"sha\": \"${{ github.sha }}@${{ steps.digest.outputs.digest }}\"\n    }\n  },\n  \"release\": \"duckgres-cache-proxy\",\n  \"commit\": ${{ toJson(github.event.head_commit) }},\n  \"repository\": ${{ toJson(github.repository) }},\n  \"labels\": [],\n  \"timestamp\": \"${{ github.event.head_commit.timestamp }}\"\n}\n"
+                "role-arn": "${{ secrets.AWS_CHARTS_DISPATCH_IAM_ROLE }}",
+                "secret-id": "ci/charts/dispatch-app",
+                "repository": "charts",
+                "workflow": "state-update.yml",
+                "inputs": "${{ steps.payload.outputs.inputs }}"
               }
             }
           ]
@@ -1787,22 +1790,25 @@
               "run": "for tag in \"${{ github.sha }}\" \"latest\"; do\n    docker buildx imagetools create --tag ${{ env.GHCR_REGISTRY }}/posthog/${{ env.IMAGE_NAME }}:${tag} \\\n        ${{ env.GHCR_REGISTRY }}/posthog/${{ env.IMAGE_NAME }}:${{ github.sha }}-arm64 \\\n        ${{ env.GHCR_REGISTRY }}/posthog/${{ env.IMAGE_NAME }}:${{ github.sha }}-amd64\ndone\n"
             },
             {
-              "name": "Get deployer token",
-              "id": "deployer",
-              "uses": "getsentry/action-github-app-token@d4b5da6c5e37703f8c3b3e43abb5705b46e159cc",
-              "with": {
-                "app_id": "${{ secrets.GH_APP_CHARTS_DEPLOYER_APP_ID }}",
-                "private_key": "${{ secrets.GH_APP_CHARTS_DEPLOYER_PRIVATE_KEY }}"
-              }
+              "name": "Build dispatch payload",
+              "id": "payload",
+              "env": {
+                "IMAGE_SHA": "${{ github.sha }}@${{ steps.ecr-manifest.outputs.digest }}",
+                "COMMIT_JSON": "${{ toJson(github.event.head_commit) }}",
+                "REPOSITORY": "${{ github.repository }}",
+                "TIMESTAMP": "${{ github.event.head_commit.timestamp }}"
+              },
+              "run": "set -euo pipefail\npayload=\"$(jq -cn \\\n    --arg sha \"$IMAGE_SHA\" \\\n    --argjson commit \"${COMMIT_JSON:-null}\" \\\n    --arg repository \"$REPOSITORY\" \\\n    --arg timestamp \"$TIMESTAMP\" \\\n    '{values: {image: {sha: $sha}}, release: \"duckgres\", commit: $commit, repository: $repository, labels: [], timestamp: $timestamp}')\"\ninputs=\"$(jq -cn --arg payload \"$payload\" '{payload: $payload}')\"\nprintf 'inputs=%s\\n' \"$inputs\" >> \"$GITHUB_OUTPUT\"\n"
             },
             {
               "name": "Trigger deployment via Charts repo",
-              "uses": "peter-evans/repository-dispatch@28959ce8df70de7be546dd1250a005dd32156697",
+              "uses": "PostHog/.github/.github/actions/dispatch-workflow@32098cf0995cb57a131857b019b9044ae5296e89",
               "with": {
-                "token": "${{ steps.deployer.outputs.token }}",
-                "repository": "PostHog/charts",
-                "event-type": "commit_state_update",
-                "client-payload": "{\n  \"values\": {\n    \"image\": {\n      \"sha\": \"${{ github.sha }}@${{ steps.ecr-manifest.outputs.digest }}\"\n    }\n  },\n  \"release\": \"duckgres\",\n  \"commit\": ${{ toJson(github.event.head_commit) }},\n  \"repository\": ${{ toJson(github.repository) }},\n  \"labels\": [],\n  \"timestamp\": \"${{ github.event.head_commit.timestamp }}\"\n}\n"
+                "role-arn": "${{ secrets.AWS_CHARTS_DISPATCH_IAM_ROLE }}",
+                "secret-id": "ci/charts/dispatch-app",
+                "repository": "charts",
+                "workflow": "state-update.yml",
+                "inputs": "${{ steps.payload.outputs.inputs }}"
               }
             }
           ]
@@ -2185,7 +2191,7 @@
                   "go": "v2.10505.0",
                   "bindings": "v0.10505.0",
                   "httpfs": "v1.5.5-cred-refresh-write-retry",
-                  "ducklake": "v1.0-posthog.7",
+                  "ducklake": "v1.0-posthog.9",
                   "pg_scanner_tag": "v1.5.5-a3516c0",
                   "default": true
                 }
@@ -2378,7 +2384,7 @@
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/container-image-worker-cd.yml",
           "start_line": 57,
-          "end_line": 267,
+          "end_line": 272,
           "remediation": "Add a 'needs:' dependency on a test or verification job before executing deployment steps."
         },
         {
@@ -2388,8 +2394,8 @@
           "message": "HIGH: Job 'manifest' performs deployment without an upstream test job in its 'needs:' chain.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/container-image-worker-cd.yml",
-          "start_line": 268,
-          "end_line": 336,
+          "start_line": 273,
+          "end_line": 341,
           "remediation": "Add a 'needs:' dependency on a test or verification job before executing deployment steps."
         },
         {
@@ -2400,7 +2406,7 @@
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/container-image-worker-cd.yml",
           "start_line": 36,
-          "end_line": 336,
+          "end_line": 341,
           "remediation": "Parallelize independent jobs such as linting, unit testing, and security scanning to reduce pipeline cycle time."
         },
         {
@@ -2433,7 +2439,7 @@
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/container-image-worker-cd.yml",
           "start_line": 57,
-          "end_line": 267,
+          "end_line": 272,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         },
         {
@@ -2443,8 +2449,8 @@
           "message": "Job 'manifest' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/container-image-worker-cd.yml",
-          "start_line": 268,
-          "end_line": 336,
+          "start_line": 273,
+          "end_line": 341,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         }
       ],
@@ -2497,7 +2503,7 @@
             "tag": "pr-${{ github.event.pull_request.number || github.run_id }}-${{ github.sha }}-arm64",
             "platform": "linux/arm64",
             "cache-scope": "e2e-duckgres-arm64",
-            "build-args": "DUCKDB_EXTENSION_VERSION=1.5.5\nHTTPFS_EXTENSION_TAG=v1.5.5-cred-refresh-write-retry\nDUCKLAKE_EXTENSION_TAG=v1.0-posthog.7\nDUCKDB_EXTENSION_REPOSITORY=https://extensions.duckdb.org\nPOSTGRES_SCANNER_TAG=v1.5.5-a3516c0\n"
+            "build-args": "DUCKDB_EXTENSION_VERSION=1.5.5\nHTTPFS_EXTENSION_TAG=v1.5.5-cred-refresh-write-retry\nDUCKLAKE_EXTENSION_TAG=v1.0-posthog.9\nDUCKDB_EXTENSION_REPOSITORY=https://extensions.duckdb.org\nPOSTGRES_SCANNER_TAG=v1.5.5-a3516c0\n"
           },
           "secrets": {
             "ecr-role": "${{ vars.AWS_ECR_SHARED_SERVICES_PRS_PUBLISH_IAM_ROLE }}"
@@ -3221,7 +3227,7 @@
             "tag": "scenario-duckgres-${{ github.run_id }}-${{ github.run_attempt }}-arm64",
             "platform": "linux/arm64",
             "cache-scope": "scenario-duckgres-arm64",
-            "build-args": "DUCKDB_EXTENSION_VERSION=1.5.5\nHTTPFS_EXTENSION_TAG=v1.5.5-cred-refresh-write-retry\nDUCKLAKE_EXTENSION_TAG=v1.0-posthog.7\nDUCKDB_EXTENSION_REPOSITORY=https://extensions.duckdb.org\nPOSTGRES_SCANNER_TAG=v1.5.5-a3516c0\n"
+            "build-args": "DUCKDB_EXTENSION_VERSION=1.5.5\nHTTPFS_EXTENSION_TAG=v1.5.5-cred-refresh-write-retry\nDUCKLAKE_EXTENSION_TAG=v1.0-posthog.9\nDUCKDB_EXTENSION_REPOSITORY=https://extensions.duckdb.org\nPOSTGRES_SCANNER_TAG=v1.5.5-a3516c0\n"
           },
           "secrets": {
             "ecr-role": "${{ vars.AWS_ECR_SHARED_SERVICES_PRS_PUBLISH_IAM_ROLE }}"
@@ -5611,24 +5617,24 @@
     }
   ],
   "scorecard": {
-    "overall_score": 43.92,
+    "overall_score": 43.9,
     "overall_grade": "F",
-    "technical_debt_score": 56.08,
-    "remediation_hours": 162.47,
+    "technical_debt_score": 56.1,
+    "remediation_hours": 167.47,
     "dimensions": {
       "code_quality": {
         "name": "Code Quality",
-        "score": 62.08,
+        "score": 62.12,
         "grade": "D",
         "weight": 0.2,
-        "details": "avg_cc=4.45, max_cc=92, duplication=4.75%, dead_code=0"
+        "details": "avg_cc=4.45, max_cc=92, duplication=4.72%, dead_code=0"
       },
       "security": {
         "name": "Security",
         "score": 0.0,
         "grade": "F",
         "weight": 0.2,
-        "details": "vulnerabilities=99, secrets=1, pipeline_security_findings=3"
+        "details": "vulnerabilities=104, secrets=1, pipeline_security_findings=3"
       },
       "maintainability": {
         "name": "Maintainability",
@@ -5646,10 +5652,10 @@
       },
       "dependency_health": {
         "name": "Dependency Health",
-        "score": 97.43,
+        "score": 97.24,
         "grade": "A",
         "weight": 0.15,
-        "details": "dependencies=779, outdated=0, vulnerable=40, has_lockfile=True"
+        "details": "dependencies=779, outdated=0, vulnerable=43, has_lockfile=True"
       },
       "pipeline_health": {
         "name": "Pipeline Health",
@@ -8138,7 +8144,9 @@
       "license": "ISC",
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "GHSA-rfgr-cjwv-66j6"
+      ]
     },
     {
       "name": "@typescript-eslint/utils",
@@ -10615,7 +10623,9 @@
       "license": "ISC",
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "GHSA-rfgr-cjwv-66j6"
+      ]
     },
     {
       "name": "math-intrinsics",
@@ -11605,7 +11615,9 @@
       "license": "ISC",
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "GHSA-rfgr-cjwv-66j6"
+      ]
     },
     {
       "name": "shebang-command",
@@ -12377,6 +12389,7 @@
         "GHSA-587h-7wmj-h5pm",
         "GHSA-698v-4r3x-3vcv",
         "GHSA-9jrq-w75r-8gcw",
+        "GHSA-p4f5-76q4-ffq7",
         "GHSA-r825-w8mm-5pxw",
         "GHSA-rq7h-c2jc-7f22"
       ]
@@ -13172,6 +13185,7 @@
         "GHSA-587h-7wmj-h5pm",
         "GHSA-698v-4r3x-3vcv",
         "GHSA-9jrq-w75r-8gcw",
+        "GHSA-p4f5-76q4-ffq7",
         "GHSA-r825-w8mm-5pxw",
         "GHSA-rq7h-c2jc-7f22"
       ]
@@ -16018,6 +16032,19 @@
       "line": 2913
     },
     {
+      "id": "GHSA-rfgr-cjwv-66j6",
+      "package": "semver",
+      "purl": "pkg:npm/semver@7.8.5",
+      "installed_version": "7.8.5",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "controlplane/admin/ui/package-lock.json",
+      "line": 2929
+    },
+    {
       "id": "GHSA-82fw-gwwq-j7x9",
       "package": "@vitest/mocker",
       "purl": "pkg:npm/%40vitest/mocker@3.2.7",
@@ -16330,6 +16357,19 @@
       "line": 5061
     },
     {
+      "id": "GHSA-rfgr-cjwv-66j6",
+      "package": "semver",
+      "purl": "pkg:npm/semver@7.8.5",
+      "installed_version": "7.8.5",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "controlplane/admin/ui/package-lock.json",
+      "line": 5332
+    },
+    {
       "id": "GHSA-28wg-ghj8-5hjv",
       "package": "nanoid",
       "purl": "pkg:npm/nanoid@3.3.15",
@@ -16458,6 +16498,19 @@
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "controlplane/admin/ui/package-lock.json",
       "line": 6079
+    },
+    {
+      "id": "GHSA-rfgr-cjwv-66j6",
+      "package": "semver",
+      "purl": "pkg:npm/semver@6.3.1",
+      "installed_version": "6.3.1",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "controlplane/admin/ui/package-lock.json",
+      "line": 6367
     },
     {
       "id": "GHSA-68fv-2mgg-jv7q",
@@ -16629,6 +16682,19 @@
       "line": 7124
     },
     {
+      "id": "GHSA-p4f5-76q4-ffq7",
+      "package": "vite",
+      "purl": "pkg:npm/vite@6.4.3",
+      "installed_version": "6.4.3",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "controlplane/admin/ui/package-lock.json",
+      "line": 7124
+    },
+    {
       "id": "GHSA-r825-w8mm-5pxw",
       "package": "vite",
       "purl": "pkg:npm/vite@6.4.3",
@@ -16760,6 +16826,19 @@
     },
     {
       "id": "GHSA-9jrq-w75r-8gcw",
+      "package": "vite",
+      "purl": "pkg:npm/vite@6.4.3",
+      "installed_version": "6.4.3",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "controlplane/admin/ui/package.json",
+      "line": 56
+    },
+    {
+      "id": "GHSA-p4f5-76q4-ffq7",
       "package": "vite",
       "purl": "pkg:npm/vite@6.4.3",
       "installed_version": "6.4.3",
@@ -17285,84 +17364,84 @@
       "relationship": "DEPLOYS_TO"
     },
     {
-      "source": "4d2196e2-a230-4e15-81b5-76bed22ca7e9",
+      "source": "76157669-4507-4d87-bf7f-90bc67a9fb4a",
       "source_type": "code_module",
       "target": "_image-build.yml#build",
       "target_type": "ci_job",
       "relationship": "DEPLOYED_BY"
     },
     {
-      "source": "4d2196e2-a230-4e15-81b5-76bed22ca7e9",
+      "source": "76157669-4507-4d87-bf7f-90bc67a9fb4a",
       "source_type": "code_module",
       "target": "container-image-cache-proxy-cd.yml#build",
       "target_type": "ci_job",
       "relationship": "DEPLOYED_BY"
     },
     {
-      "source": "4d2196e2-a230-4e15-81b5-76bed22ca7e9",
+      "source": "76157669-4507-4d87-bf7f-90bc67a9fb4a",
       "source_type": "code_module",
       "target": "container-image-cd.yml#build",
       "target_type": "ci_job",
       "relationship": "DEPLOYED_BY"
     },
     {
-      "source": "4d2196e2-a230-4e15-81b5-76bed22ca7e9",
+      "source": "76157669-4507-4d87-bf7f-90bc67a9fb4a",
       "source_type": "code_module",
       "target": "container-image-controlplane-cd.yml#build",
       "target_type": "ci_job",
       "relationship": "DEPLOYED_BY"
     },
     {
-      "source": "4d2196e2-a230-4e15-81b5-76bed22ca7e9",
+      "source": "76157669-4507-4d87-bf7f-90bc67a9fb4a",
       "source_type": "code_module",
       "target": "container-image-worker-cd.yml#build",
       "target_type": "ci_job",
       "relationship": "DEPLOYED_BY"
     },
     {
-      "source": "4d2196e2-a230-4e15-81b5-76bed22ca7e9",
+      "source": "76157669-4507-4d87-bf7f-90bc67a9fb4a",
       "source_type": "code_module",
       "target": "${{ inputs.dockerfile }}",
       "target_type": "container",
       "relationship": "PACKAGED_BY"
     },
     {
-      "source": "4d2196e2-a230-4e15-81b5-76bed22ca7e9",
+      "source": "76157669-4507-4d87-bf7f-90bc67a9fb4a",
       "source_type": "code_module",
       "target": "Dockerfile",
       "target_type": "container",
       "relationship": "PACKAGED_BY"
     },
     {
-      "source": "4d2196e2-a230-4e15-81b5-76bed22ca7e9",
+      "source": "76157669-4507-4d87-bf7f-90bc67a9fb4a",
       "source_type": "code_module",
       "target": "Dockerfile.controlplane",
       "target_type": "container",
       "relationship": "PACKAGED_BY"
     },
     {
-      "source": "4d2196e2-a230-4e15-81b5-76bed22ca7e9",
+      "source": "76157669-4507-4d87-bf7f-90bc67a9fb4a",
       "source_type": "code_module",
       "target": "Dockerfile.worker",
       "target_type": "container",
       "relationship": "PACKAGED_BY"
     },
     {
-      "source": "4d2196e2-a230-4e15-81b5-76bed22ca7e9",
+      "source": "76157669-4507-4d87-bf7f-90bc67a9fb4a",
       "source_type": "code_module",
       "target": "docker-compose.yaml",
       "target_type": "container",
       "relationship": "PACKAGED_BY"
     },
     {
-      "source": "4d2196e2-a230-4e15-81b5-76bed22ca7e9",
+      "source": "76157669-4507-4d87-bf7f-90bc67a9fb4a",
       "source_type": "code_module",
       "target": "scripts/client-compat/docker-compose.yml",
       "target_type": "container",
       "relationship": "PACKAGED_BY"
     },
     {
-      "source": "4d2196e2-a230-4e15-81b5-76bed22ca7e9",
+      "source": "76157669-4507-4d87-bf7f-90bc67a9fb4a",
       "source_type": "code_module",
       "target": "tests/integration/docker-compose.yml",
       "target_type": "container",

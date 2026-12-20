@@ -1,8 +1,8 @@
 {
   "org": "TryGhost",
   "repository": "gscan",
-  "sha": "b0b1c0d5f825a38a1040ce1db5e47e2ae380531b",
-  "analyzed_at": "2026-12-13T22:37:47Z",
+  "sha": "54ee4c928aa15de92c1db019bbf5227964b24eea",
+  "analyzed_at": "2026-12-20T13:14:07Z",
   "workflows": [
     {
       "id": "check-links.yml",
@@ -133,69 +133,6 @@
           "file_source": ".github/workflows/ci.yml",
           "start_line": 47,
           "end_line": 58,
-          "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
-        }
-      ]
-    },
-    {
-      "id": "deploy.yml",
-      "path": ".github/workflows/deploy.yml",
-      "name": "Deploy",
-      "triggers": [
-        "push"
-      ],
-      "jobs": [
-        {
-          "id": "build-and-push",
-          "name": "Build and Push",
-          "runner": "ubuntu-latest",
-          "steps_count": 5,
-          "needs": []
-        }
-      ],
-      "dag_metrics": {
-        "node_count": 1,
-        "edge_count": 0,
-        "is_valid_dag": true,
-        "max_depth": 0
-      },
-      "cross_workflow_edges": [],
-      "blast_radius": {
-        "betweenness_centrality": {
-          "build-and-push": 0.0
-        },
-        "pagerank": {
-          "build-and-push": 1.0
-        },
-        "downstream_impact": {
-          "build-and-push": []
-        },
-        "critical_nodes": [
-          "build-and-push"
-        ],
-        "max_blast_radius": 0
-      },
-      "anti_patterns": [
-        {
-          "rule_id": "ATRUSS-PIPE-009",
-          "type": "TEMPLATE_INJECTION",
-          "severity": "CRITICAL",
-          "message": "Job 'build-and-push' step 2 interpolates untrusted event context or writes untrusted data to $GITHUB_ENV/$GITHUB_PATH.",
-          "entity_type": "PIPELINE",
-          "file_source": ".github/workflows/deploy.yml",
-          "start_line": 23,
-          "end_line": 23,
-          "remediation": "Pass untrusted GitHub context values through intermediate step 'env:' variables, quote shell expansions, and avoid writing untrusted data to $GITHUB_ENV or $GITHUB_PATH."
-        },
-        {
-          "rule_id": "ATRUSS-PIPE-012",
-          "type": "NO_TIMEOUT",
-          "severity": "LOW",
-          "message": "Job 'build-and-push' omits 'timeout-minutes', risking 360-minute hung runners.",
-          "entity_type": "PIPELINE",
-          "file_source": ".github/workflows/deploy.yml",
-          "start_line": 11,
-          "end_line": 41,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         }
       ]

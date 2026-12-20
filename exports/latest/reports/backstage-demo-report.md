@@ -6,34 +6,34 @@ description: Arc42 and Pipeline report for backstage/demo
 # Repository Architecture Analysis: backstage/demo
 
 ## Metadata
-- **SHA**: `92e45ffa0f45a709d6f047b6c343a41884164e2c`
+- **SHA**: `9c59b8cc3be4e86baff7a4918a18fd3bc4ef19bd`
 - **Primary Ecosystem**: JavaScript/TypeScript
 
 ## Quality Metrics
 - **ast_engine**: tree-sitter
-- **avg_cognitive_complexity**: 0.65
-- **avg_cyclomatic_complexity**: 1.58
-- **component_count**: 15
+- **avg_cognitive_complexity**: 0.62
+- **avg_cyclomatic_complexity**: 1.56
+- **component_count**: 16
 - **dead_code_count**: 0
 - **dead_code_symbols**: 0 entry(ies)
-- **duplication_pct**: 54.42
+- **duplication_pct**: 55.18
 - **file_complexities**: 25 entry(ies)
-- **files_analyzed**: 46
+- **files_analyzed**: 48
 - **fitness_passed**: False
 - **fitness_violation_count**: 1
 - **framework**: React (Vite)
 - **import_edges**: 100 entry(ies)
-- **loc**: 1578
+- **loc**: 1590
 - **max_cognitive_complexity**: 5
 - **max_cyclomatic_complexity**: 6
-- **sloc**: 1331
+- **sloc**: 1341
 - **test_file_count**: 2
 
 # Architecture: backstage/demo
 
 ## Context
 - **Repository**: `backstage/demo`
-- **SHA**: `92e45ffa0f45a709d6f047b6c343a41884164e2c`
+- **SHA**: `9c59b8cc3be4e86baff7a4918a18fd3bc4ef19bd`
 - **Ecosystem**: JavaScript/TypeScript
 - **Framework**: React (Vite)
 
@@ -53,6 +53,7 @@ graph TD;
     app["app : MODULE"]:::atlasJob
     backend["backend : MODULE"]:::atlasJob
     _internal_plugin_catalog_backend_module_example_processor["@internal/plugin-catalog-backend-module-example-processor : MODULE"]:::atlasJob
+    _internal_plugin_notifications_tester["@internal/plugin-notifications-tester : MODULE"]:::atlasJob
     _internal_plugin_notifications_tester_backend["@internal/plugin-notifications-tester-backend : MODULE"]:::atlasJob
     ApertureLogoFull["ApertureLogoFull : UI_COMPONENT"]:::atlasJob
     ApertureLogoIcon["ApertureLogoIcon : UI_COMPONENT"]:::atlasJob
@@ -68,6 +69,7 @@ graph TD;
     repo_root --> NotificationSettings
     repo_root --> POST_test
     repo_root --> _internal_plugin_catalog_backend_module_example_processor
+    repo_root --> _internal_plugin_notifications_tester
     repo_root --> _internal_plugin_notifications_tester_backend
     repo_root --> app
     repo_root --> backend
@@ -86,12 +88,13 @@ graph TD;
 - **app** (`packages/app/package.json`): MODULE
 - **backend** (`packages/backend/package.json`): MODULE
 - **@internal/plugin-catalog-backend-module-example-processor** (`plugins/catalog-backend-module-example-processor/package.json`): MODULE
+- **@internal/plugin-notifications-tester** (`plugins/notifications-tester/package.json`): MODULE
 - **@internal/plugin-notifications-tester-backend** (`plugins/notifications-tester-backend/package.json`): MODULE
 - **ApertureLogoFull** (`packages/app/src/components/Root/ApertureLogoFull.tsx`): UI_COMPONENT
 - **ApertureLogoIcon** (`packages/app/src/components/Root/ApertureLogoIcon.tsx`): UI_COMPONENT
 - **SidebarContent** (`packages/app/src/components/Root/Sidebar.tsx`): UI_COMPONENT (deps: SidebarLogo)
 - **SidebarLogo** (`packages/app/src/components/Root/SidebarLogo.tsx`): UI_COMPONENT (deps: ApertureLogoFull, ApertureLogoIcon)
-- **NotificationSettings** (`packages/app/src/components/settings/NotificationSettings.tsx`): UI_COMPONENT
+- **NotificationSettings** (`plugins/notifications-tester/src/components/NotificationSettings.tsx`): UI_COMPONENT
 - **POST_test** (`plugins/notifications-tester-backend/src/router.ts`): API_ROUTE
 - **docker-compose** (`open-telemetry/docker-compose.yaml`): module
 - **prometheus** (`open-telemetry/prometheus.yml`): module
@@ -102,30 +105,31 @@ graph TD;
 
 - **Overall Grade**: `F` (57.26/100)
 - **Technical Debt Score**: 42.74
-- **Estimated Remediation Effort**: 96.57h
+- **Estimated Remediation Effort**: 97.72h
 
 | Dimension | Grade | Score | Weight | Details |
 | :--- | :---: | :---: | :---: | :--- |
-| Code Quality | `C` | 75.00 | 0.20 | avg_cc=1.58, max_cc=6, duplication=54.42%, dead_code=0 |
-| Dependency Health | `C` | 78.75 | 0.15 | dependencies=120, outdated=0, vulnerable=15, has_lockfile=False |
-| Maintainability | `A` | 94.00 | 0.15 | avg_cognitive=0.65, max_cognitive=5, fitness_violations=1, oversized_files=0 |
+| Code Quality | `C` | 75.00 | 0.20 | avg_cc=1.56, max_cc=6, duplication=55.18%, dead_code=0 |
+| Dependency Health | `C` | 78.75 | 0.15 | dependencies=128, outdated=0, vulnerable=16, has_lockfile=False |
+| Maintainability | `A` | 94.00 | 0.15 | avg_cognitive=0.62, max_cognitive=5, fitness_violations=1, oversized_files=0 |
 | Pipeline Health | `F` | 39.00 | 0.15 | workflows=5, operational_antipatterns=8, parallel_branches=False |
-| Security | `F` | 0.00 | 0.20 | vulnerabilities=60, secrets=0, pipeline_security_findings=4 |
+| Security | `F` | 0.00 | 0.20 | vulnerabilities=61, secrets=0, pipeline_security_findings=4 |
 | Test Coverage | `C` | 70.00 | 0.15 | coverage=unavailable, ci_test_job=False, test_files_detected=True |
 
 ## Architecture Fitness & Workspace Boundaries
 
-- **[MEDIUM] `ATRUSS-ARCH-005` (COMPLEXITY_THRESHOLD)**: Repository duplication_pct (54.42) exceeds policy threshold (15.0).
+- **[MEDIUM] `ATRUSS-ARCH-005` (COMPLEXITY_THRESHOLD)**: Repository duplication_pct (55.18) exceeds policy threshold (15.0).
 
 ### Workspace Packages
-- **app** (`packages/app`, react_ts_js, yarn)
+- **app** (`packages/app`, react_ts_js, yarn) -> internal deps: `@internal/plugin-notifications-tester`
 - **backend** (`packages/backend`, react_ts_js, yarn) -> internal deps: `@internal/plugin-catalog-backend-module-example-processor, @internal/plugin-notifications-tester-backend, app`
 - **@internal/plugin-catalog-backend-module-example-processor** (`plugins/catalog-backend-module-example-processor`, react_ts_js, yarn)
+- **@internal/plugin-notifications-tester** (`plugins/notifications-tester`, react_ts_js, yarn)
 - **@internal/plugin-notifications-tester-backend** (`plugins/notifications-tester-backend`, react_ts_js, yarn)
 
 ## Supply Chain Dependencies, Vulnerabilities & Secrets
 
-- **Dependencies Parsed**: 120 | **Vulnerabilities**: 60 | **Secrets**: 0
+- **Dependencies Parsed**: 128 | **Vulnerabilities**: 61 | **Secrets**: 0
 
 ### Known Vulnerabilities (OSV)
 - **[MEDIUM] `GHSA-29gx-h2m3-xw44`** `@backstage/plugin-scaffolder-backend` `` (fixed: `none`, REACHABLE_FROM_RUNTIME)
@@ -145,6 +149,7 @@ graph TD;
 - **[MEDIUM] `GHSA-7649-wm97-w3j3`** `@backstage/backend-defaults` `` (fixed: `none`, REACHABLE_FROM_RUNTIME)
 - **[MEDIUM] `GHSA-7hfw-grcm-cqm6`** `@backstage/plugin-scaffolder-backend` `` (fixed: `none`, REACHABLE_FROM_RUNTIME)
 - **[MEDIUM] `GHSA-7hv8-3fr9-j2hv`** `@backstage/catalog-model` `` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-7hv8-3fr9-j2hv`** `@backstage/core-components` `` (fixed: `none`, REACHABLE_FROM_RUNTIME)
 - **[MEDIUM] `GHSA-7hv8-3fr9-j2hv`** `@backstage/core-components` `` (fixed: `none`, REACHABLE_FROM_RUNTIME)
 - **[MEDIUM] `GHSA-7hv8-3fr9-j2hv`** `@backstage/plugin-catalog-backend` `` (fixed: `none`, REACHABLE_FROM_RUNTIME)
 - **[MEDIUM] `GHSA-7mfx-xg57-53c9`** `@backstage/plugin-techdocs-backend` `` (fixed: `none`, REACHABLE_FROM_RUNTIME)
@@ -167,7 +172,6 @@ graph TD;
 - **[MEDIUM] `GHSA-p75x-jh7p-ppcx`** `@backstage/plugin-techdocs-node` `` (fixed: `none`, REACHABLE_FROM_RUNTIME)
 - **[MEDIUM] `GHSA-p795-mqf2-36mf`** `@backstage/plugin-kubernetes-backend` `` (fixed: `none`, REACHABLE_FROM_RUNTIME)
 - **[MEDIUM] `GHSA-pcmq-25r3-5w9v`** `@backstage/plugin-catalog-backend` `` (fixed: `none`, REACHABLE_FROM_RUNTIME)
-- **[MEDIUM] `GHSA-pvv8-8fx9-h673`** `@backstage/plugin-scaffolder-backend` `` (fixed: `none`, REACHABLE_FROM_RUNTIME)
 
 ### Inventory Sample
 - `@backstage-community/plugin-badges` `1.0.0` (npm, `packages/app/package.json`)
@@ -190,17 +194,17 @@ graph TD;
 - `@backstage/cli` `*` (npm, `packages/backend/package.json`)
 - `@backstage/cli` `*` (npm, `plugins/catalog-backend-module-example-processor/package.json`)
 - `@backstage/cli` `*` (npm, `plugins/notifications-tester-backend/package.json`)
+- `@backstage/cli` `*` (npm, `plugins/notifications-tester/package.json`)
 - `@backstage/cli-defaults` `*` (npm, `package.json`)
+- `@backstage/cli-module-ai` `*` (npm, `package.json`)
+- `@backstage/cli-module-plugin-analyzer` `*` (npm, `package.json`)
 - `@backstage/config` `*` (npm, `plugins/notifications-tester-backend/package.json`)
 - `@backstage/core-compat-api` `*` (npm, `packages/app/package.json`)
 - `@backstage/core-components` `*` (npm, `packages/app/package.json`)
+- `@backstage/core-components` `*` (npm, `plugins/notifications-tester/package.json`)
 - `@backstage/e2e-test-utils` `*` (npm, `package.json`)
 - `@backstage/frontend-defaults` `*` (npm, `packages/app/package.json`)
-- `@backstage/frontend-plugin-api` `*` (npm, `packages/app/package.json`)
-- `@backstage/plugin-api-docs` `*` (npm, `packages/app/package.json`)
-- `@backstage/plugin-app` `*` (npm, `packages/app/package.json`)
-- `@backstage/plugin-app-backend` `*` (npm, `packages/backend/package.json`)
-- ... (+90 more dependencies)
+- ... (+98 more dependencies)
 
 ## Section 7: Code-to-Cloud Deployment Traceability
 
@@ -212,7 +216,7 @@ flowchart LR
     classDef atlasJob fill:#171c22,stroke:#8d9199,stroke-width:1px,color:#dfe3eb
     classDef atlasTarget fill:#005227,stroke:#8bd99b,stroke-width:1.5px,color:#a7f6b6
     subgraph code_modules["Code Modules"]
-        mod_0cdfd581_5c79_4e64_89ae_6ce37c99cc64["0cdfd581-5c79-4e64-89ae-6ce37c99cc64"]:::atlasCategory
+        mod_712f5f89_ae34_4da9_9654_b192d90d1ee4["712f5f89-ae34-4da9-9654-b192d90d1ee4"]:::atlasCategory
         mod_open_telemetry["open-telemetry"]:::atlasCategory
         mod_packages_app["packages/app"]:::atlasCategory
         mod_packages_backend["packages/backend"]:::atlasCategory
@@ -229,16 +233,16 @@ flowchart LR
         env_github_pages["github-pages"]:::atlasTarget
     end
     job_pages_yml_deploy -->|DEPLOYS_TO| env_github_pages
-    mod_0cdfd581_5c79_4e64_89ae_6ce37c99cc64 -->|BUILT_BY| job_pull_yml_build
-    mod_0cdfd581_5c79_4e64_89ae_6ce37c99cc64 -->|PACKAGED_BY| art_Dockerfile
+    mod_712f5f89_ae34_4da9_9654_b192d90d1ee4 -->|BUILT_BY| job_pull_yml_build
+    mod_712f5f89_ae34_4da9_9654_b192d90d1ee4 -->|PACKAGED_BY| art_Dockerfile
     mod_open_telemetry -->|PACKAGED_BY| art_open_telemetry_docker_compose_yaml
     mod_packages_app -->|PACKAGED_BY| art_Dockerfile
     mod_packages_backend -->|PACKAGED_BY| art_Dockerfile
 ```
 
 - `pages.yml#deploy` (ci_job) --[DEPLOYS_TO]--> `github-pages` (environment)
-- `0cdfd581-5c79-4e64-89ae-6ce37c99cc64` (code_module) --[BUILT_BY]--> `pull.yml#build` (ci_job)
-- `0cdfd581-5c79-4e64-89ae-6ce37c99cc64` (code_module) --[PACKAGED_BY]--> `Dockerfile` (container)
+- `712f5f89-ae34-4da9-9654-b192d90d1ee4` (code_module) --[BUILT_BY]--> `pull.yml#build` (ci_job)
+- `712f5f89-ae34-4da9-9654-b192d90d1ee4` (code_module) --[PACKAGED_BY]--> `Dockerfile` (container)
 - `open-telemetry` (code_module) --[PACKAGED_BY]--> `open-telemetry/docker-compose.yaml` (container)
 - `packages/app` (code_module) --[PACKAGED_BY]--> `Dockerfile` (container)
 - `packages/backend` (code_module) --[PACKAGED_BY]--> `Dockerfile` (container)

@@ -6,34 +6,34 @@ description: Arc42 and Pipeline report for bitwarden/sdk-internal
 # Repository Architecture Analysis: bitwarden/sdk-internal
 
 ## Metadata
-- **SHA**: `3bc960095e35f0adfcfe4d24079a9cebe1b10481`
+- **SHA**: `69320d32075c0dc27a893e35ecaecbc7671b3e7e`
 - **Primary Ecosystem**: Rust
 
 ## Quality Metrics
 - **ast_engine**: tree-sitter
-- **avg_cognitive_complexity**: 2.1
-- **avg_cyclomatic_complexity**: 3.49
+- **avg_cognitive_complexity**: 2.13
+- **avg_cyclomatic_complexity**: 3.35
 - **component_count**: 258
 - **dead_code_count**: 7
 - **dead_code_symbols**: 7 entry(ies)
-- **duplication_pct**: 3.74
+- **duplication_pct**: 4.26
 - **file_complexities**: 25 entry(ies)
-- **files_analyzed**: 2055
+- **files_analyzed**: 2115
 - **fitness_passed**: False
 - **fitness_violation_count**: 1
 - **framework**: Rust Cargo
 - **import_edges**: 100 entry(ies)
-- **loc**: 343477
+- **loc**: 353498
 - **max_cognitive_complexity**: 19
 - **max_cyclomatic_complexity**: 27
-- **sloc**: 250540
-- **test_file_count**: 245
+- **sloc**: 259243
+- **test_file_count**: 252
 
 # Architecture: bitwarden/sdk-internal
 
 ## Context
 - **Repository**: `bitwarden/sdk-internal`
-- **SHA**: `3bc960095e35f0adfcfe4d24079a9cebe1b10481`
+- **SHA**: `69320d32075c0dc27a893e35ecaecbc7671b3e7e`
 - **Ecosystem**: Rust
 - **Framework**: Rust Cargo
 
@@ -50,10 +50,10 @@ graph TD;
   classDef atlasAlert fill:#93000a,stroke:#ffb4ab,stroke-width:1.5px,color:#ffdad6
   classDef atlasMore fill:#252a31,stroke:#8d9199,stroke-dasharray:4 4,color:#c3c6cf
     repo_root(["bitwarden/sdk-internal (258 components)"]):::atlasRoot
-    subgraph sg_dir_0_crates["crates (133)"]
+    subgraph sg_dir_0_crates["crates (132)"]
       direction TB
-      dir_0_crates["crates (133)"]:::atlasCategory
-      sub_0_0_bitwarden_api_api["bitwarden-api-api (117)"]:::atlasWorkflow
+      dir_0_crates["crates (132)"]:::atlasCategory
+      sub_0_0_bitwarden_api_api["bitwarden-api-api (116)"]:::atlasWorkflow
       dir_0_crates --> sub_0_0_bitwarden_api_api
       sub_0_1_bitwarden_access_token_crypto["bitwarden-access-token-crypto (8)"]:::atlasWorkflow
       dir_0_crates --> sub_0_1_bitwarden_access_token_crypto
@@ -63,16 +63,16 @@ graph TD;
       dir_0_crates --> sub_0_more
     end
     repo_root --> dir_0_crates
-    subgraph sg_dir_1_bitwarden_license["bitwarden_license (119)"]
+    subgraph sg_dir_1_bitwarden_license["bitwarden_license (120)"]
       direction TB
-      dir_1_bitwarden_license["bitwarden_license (119)"]:::atlasCategory
+      dir_1_bitwarden_license["bitwarden_license (120)"]:::atlasCategory
       sub_1_0_bitwarden_access_connector["bitwarden-access-connector (51)"]:::atlasWorkflow
       dir_1_bitwarden_license --> sub_1_0_bitwarden_access_connector
       sub_1_1_bitwarden_pam["bitwarden-pam (34)"]:::atlasWorkflow
       dir_1_bitwarden_license --> sub_1_1_bitwarden_pam
       sub_1_2_bitwarden_sm["bitwarden-sm (21)"]:::atlasWorkflow
       dir_1_bitwarden_license --> sub_1_2_bitwarden_sm
-      sub_1_more["+4 more submodules (13)"]:::atlasMore
+      sub_1_more["+4 more submodules (14)"]:::atlasMore
       dir_1_bitwarden_license --> sub_1_more
     end
     repo_root --> dir_1_bitwarden_license
@@ -84,8 +84,8 @@ graph TD;
 
 Showing top 60 representative components out of 258 across 3 module group(s):
 
-- **Module `crates`** (133 components — module: 131, MODULE: 2)
-- **Module `bitwarden_license`** (119 components — module: 119)
+- **Module `crates`** (132 components — module: 130, MODULE: 2)
+- **Module `bitwarden_license`** (120 components — module: 120)
 - **Module `e2e`** (6 components — DATA_ACCESS_LAYER: 5, MODULE: 1)
 
 - **MasterPasswordUnlockAndAuthenticationDataModel** (`e2e/wasm/server-emulator/dto/key-rotation.ts`): DATA_ACCESS_LAYER (deps: KdfModel, MasterPasswordAuthenticationDataModel, MasterPasswordUnlockDataModel)
@@ -131,9 +131,7 @@ Showing top 60 representative components out of 258 across 3 module group(s):
 - **access_token_create_request_model** (`crates/bitwarden-api-api/src/models/access_token_create_request_model.rs`): module
 - **access_token_creation_response_model** (`crates/bitwarden-api-api/src/models/access_token_creation_response_model.rs`): module
 - **access_token_response_model** (`crates/bitwarden-api-api/src/models/access_token_response_model.rs`): module
-- **access_token_response_model_list_response_model** (`crates/bitwarden-api-api/src/models/access_token_response_model_list_response_model.rs`): module
 - **account_billing_v_next_api** (`crates/bitwarden-api-api/src/apis/account_billing_v_next_api.rs`): module
-- **account_data_request_model** (`crates/bitwarden-api-api/src/models/account_data_request_model.rs`): module
 - **accounts_api** (`crates/bitwarden-api-api/src/apis/accounts_api.rs`): module
 - **accounts_billing_api** (`crates/bitwarden-api-api/src/apis/accounts_billing_api.rs`): module
 - **accounts_key_management_api** (`crates/bitwarden-api-api/src/apis/accounts_key_management_api.rs`): module
@@ -148,20 +146,22 @@ Showing top 60 representative components out of 258 across 3 module group(s):
 - **ciphers_api** (`crates/bitwarden-api-api/src/apis/ciphers_api.rs`): module
 - **claim** (`bitwarden_license/bitwarden-pam/src/rotation/claim.rs`): module
 - **classify** (`bitwarden_license/bitwarden-access-connector/src/integrations/active_directory/classify.rs`): module
+- **cli** (`bitwarden_license/bitwarden-access-connector/src/cli.rs`): module
+- **cli_exit_codes** (`bitwarden_license/bitwarden-access-connector/tests/cli_exit_codes.rs`): module
 
 ## 6-Dimension Repository Scorecard
 
-- **Overall Grade**: `F` (49.50/100)
-- **Technical Debt Score**: 50.50
-- **Estimated Remediation Effort**: 1188.12h
+- **Overall Grade**: `F` (48.70/100)
+- **Technical Debt Score**: 51.30
+- **Estimated Remediation Effort**: 1168.43h
 
 | Dimension | Grade | Score | Weight | Details |
 | :--- | :---: | :---: | :---: | :--- |
-| Code Quality | `D` | 60.43 | 0.20 | avg_cc=3.49, max_cc=27, duplication=3.74%, dead_code=7 |
-| Dependency Health | `A` | 95.41 | 0.15 | dependencies=2386, outdated=0, vulnerable=219, has_lockfile=True |
-| Maintainability | `B` | 84.00 | 0.15 | avg_cognitive=2.10, max_cognitive=19, fitness_violations=1, oversized_files=2 |
-| Pipeline Health | `F` | 0.00 | 0.15 | workflows=26, operational_antipatterns=54, parallel_branches=True |
-| Security | `F` | 0.00 | 0.20 | vulnerabilities=800, secrets=126, pipeline_security_findings=52 |
+| Code Quality | `D` | 60.21 | 0.20 | avg_cc=3.35, max_cc=27, duplication=4.26%, dead_code=7 |
+| Dependency Health | `A` | 95.42 | 0.15 | dependencies=2367, outdated=0, vulnerable=217, has_lockfile=True |
+| Maintainability | `C` | 79.00 | 0.15 | avg_cognitive=2.13, max_cognitive=19, fitness_violations=1, oversized_files=3 |
+| Pipeline Health | `F` | 0.00 | 0.15 | workflows=26, operational_antipatterns=53, parallel_branches=True |
+| Security | `F` | 0.00 | 0.20 | vulnerabilities=795, secrets=118, pipeline_security_findings=52 |
 | Test Coverage | `C` | 70.00 | 0.15 | coverage=unavailable, ci_test_job=True, test_files_detected=True |
 
 ## Architecture Fitness & Workspace Boundaries
@@ -172,7 +172,7 @@ Showing top 60 representative components out of 258 across 3 module group(s):
 - **bitwarden-access-connector** (`bitwarden_license/bitwarden-access-connector`, rust, cargo) -> internal deps: `bitwarden-access-token, bitwarden-api-api, bitwarden-api-base, bitwarden-commercial-marker, bitwarden-core, bitwarden-crypto, bitwarden-encoding, bitwarden-generators, bitwarden-pam, bitwarden-pam-sealed, bitwarden-sensitive-value, bitwarden-state, bitwarden-test, bitwarden-threading, bitwarden-vault`
 - **bitwarden-commercial-marker** (`bitwarden_license/bitwarden-commercial-marker`, rust, cargo)
 - **bitwarden-commercial-vault** (`bitwarden_license/bitwarden-commercial-vault`, rust, cargo) -> internal deps: `bitwarden-commercial-marker, bitwarden-core, bitwarden-ffi`
-- **bitwarden-organization-device-approvals** (`bitwarden_license/bitwarden-organization-device-approvals`, rust, cargo) -> internal deps: `bitwarden-api-api, bitwarden-commercial-marker, bitwarden-core, bitwarden-crypto, bitwarden-encoding, bitwarden-error, bitwarden-ffi, bitwarden-organizations, bitwarden-uuid`
+- **bitwarden-organization-device-approvals** (`bitwarden_license/bitwarden-organization-device-approvals`, rust, cargo) -> internal deps: `bitwarden-api-api, bitwarden-commercial-marker, bitwarden-core, bitwarden-crypto, bitwarden-encoding, bitwarden-error, bitwarden-ffi, bitwarden-organization-account-recovery, bitwarden-organization-crypto, bitwarden-organizations, bitwarden-uuid`
 - **bitwarden-pam** (`bitwarden_license/bitwarden-pam`, rust, cargo) -> internal deps: `bitwarden-access-token, bitwarden-api-api, bitwarden-collections, bitwarden-commercial-marker, bitwarden-core, bitwarden-crypto, bitwarden-error, bitwarden-ffi, bitwarden-generators, bitwarden-pam-sealed, bitwarden-sensitive-value, bitwarden-uuid, bitwarden-vault`
 - **bitwarden-pam-sealed** (`bitwarden_license/bitwarden-pam-sealed`, rust, cargo) -> internal deps: `bitwarden-commercial-marker, bitwarden-crypto, bitwarden-encoding, bitwarden-generators`
 - **bitwarden-sm** (`bitwarden_license/bitwarden-sm`, rust, cargo) -> internal deps: `bitwarden-api-api, bitwarden-auth, bitwarden-commercial-marker, bitwarden-core, bitwarden-crypto, bitwarden-generators`
@@ -188,16 +188,16 @@ Showing top 60 representative components out of 258 across 3 module group(s):
 - **bitwarden-collections** (`crates/bitwarden-collections`, rust, cargo) -> internal deps: `bitwarden-api-api, bitwarden-core, bitwarden-crypto, bitwarden-error, bitwarden-ffi, bitwarden-uuid`
 - **bitwarden-core** (`crates/bitwarden-core`, rust, cargo) -> internal deps: `bitwarden-api-api, bitwarden-api-base, bitwarden-api-identity, bitwarden-api-key-connector, bitwarden-core-macro, bitwarden-crypto, bitwarden-encoding, bitwarden-error, bitwarden-ffi, bitwarden-logging, bitwarden-managed-settings-types, bitwarden-random, bitwarden-state, bitwarden-state-bridge-macro, bitwarden-test, bitwarden-threading, bitwarden-uniffi-error, bitwarden-uuid`
 - **bitwarden-core-macro** (`crates/bitwarden-core-macro`, rust, cargo)
-- **bitwarden-crypto** (`crates/bitwarden-crypto`, rust, cargo) -> internal deps: `bitwarden-api-key-connector, bitwarden-crypto-primitives, bitwarden-encoding, bitwarden-error, bitwarden-ffi, bitwarden-logging, bitwarden-random, bitwarden-sensitive-value, bitwarden-uniffi-error`
+- **bitwarden-crypto** (`crates/bitwarden-crypto`, rust, cargo) -> internal deps: `bitwarden-api-key-connector, bitwarden-crypto-primitives, bitwarden-encoding, bitwarden-error, bitwarden-ffi, bitwarden-logging, bitwarden-random, bitwarden-sensitive-value, bitwarden-uniffi-error, bitwarden-uuid`
 - **bitwarden-crypto-cipher-suite** (`crates/bitwarden-crypto-cipher-suite`, rust, cargo) -> internal deps: `bitwarden-core, bitwarden-crypto, bitwarden-ffi`
 - **bitwarden-crypto-primitives** (`crates/bitwarden-crypto-primitives`, rust, cargo) -> internal deps: `bitwarden-encoding`
-- **bitwarden-crypto-sync-handler** (`crates/bitwarden-crypto-sync-handler`, rust, cargo) -> internal deps: `bitwarden-api-api, bitwarden-core, bitwarden-crypto, bitwarden-encrypted-migrator, bitwarden-ffi, bitwarden-sync`
+- **bitwarden-crypto-sync-handler** (`crates/bitwarden-crypto-sync-handler`, rust, cargo) -> internal deps: `bitwarden-api-api, bitwarden-core, bitwarden-crypto, bitwarden-encrypted-migrator, bitwarden-error, bitwarden-ffi, bitwarden-sync`
 - **bitwarden-emergency-access** (`crates/bitwarden-emergency-access`, rust, cargo) -> internal deps: `bitwarden-api-api, bitwarden-core, bitwarden-crypto, bitwarden-encoding, bitwarden-error, bitwarden-ffi, bitwarden-policies, bitwarden-uuid, bitwarden-vault`
 - **bitwarden-encoding** (`crates/bitwarden-encoding`, rust, cargo) -> internal deps: `bitwarden-ffi, bitwarden-uniffi-error`
-- **bitwarden-encrypted-migrator** (`crates/bitwarden-encrypted-migrator`, rust, cargo) -> internal deps: `bitwarden-api-api, bitwarden-core, bitwarden-crypto, bitwarden-organization-account-recovery, bitwarden-organizations, bitwarden-sensitive-value, bitwarden-state, bitwarden-test, bitwarden-threading`
+- **bitwarden-encrypted-migrator** (`crates/bitwarden-encrypted-migrator`, rust, cargo) -> internal deps: `bitwarden-api-api, bitwarden-core, bitwarden-crypto, bitwarden-ffi, bitwarden-organization-account-recovery, bitwarden-organizations, bitwarden-sensitive-value, bitwarden-state, bitwarden-test, bitwarden-threading`
 - **bitwarden-error** (`crates/bitwarden-error`, rust, cargo) -> internal deps: `bitwarden-error-macro`
 - **bitwarden-error-macro** (`crates/bitwarden-error-macro`, rust, cargo)
-- **bitwarden-exporters** (`crates/bitwarden-exporters`, rust, cargo) -> internal deps: `bitwarden-collections, bitwarden-core, bitwarden-crypto, bitwarden-encoding, bitwarden-error, bitwarden-ffi, bitwarden-fido, bitwarden-ssh, bitwarden-vault`
+- **bitwarden-exporters** (`crates/bitwarden-exporters`, rust, cargo) -> internal deps: `bitwarden-collections, bitwarden-core, bitwarden-crypto, bitwarden-crypto-primitives, bitwarden-encoding, bitwarden-error, bitwarden-ffi, bitwarden-fido, bitwarden-ssh, bitwarden-vault`
 - **bitwarden-ffi** (`crates/bitwarden-ffi`, rust, cargo) -> internal deps: `bitwarden-error, bitwarden-ffi-macro`
 - **bitwarden-ffi-macro** (`crates/bitwarden-ffi-macro`, rust, cargo)
 - **bitwarden-fido** (`crates/bitwarden-fido`, rust, cargo) -> internal deps: `bitwarden-api-api, bitwarden-core, bitwarden-crypto, bitwarden-crypto-primitives, bitwarden-encoding, bitwarden-random, bitwarden-vault`
@@ -212,7 +212,7 @@ Showing top 60 representative components out of 258 across 3 module group(s):
 
 ## Supply Chain Dependencies, Vulnerabilities & Secrets
 
-- **Dependencies Parsed**: 2386 | **Vulnerabilities**: 800 | **Secrets**: 126
+- **Dependencies Parsed**: 2367 | **Vulnerabilities**: 795 | **Secrets**: 118
 
 ### Known Vulnerabilities (OSV)
 - **[MEDIUM] `GHSA-2grh-hm3w-w7hv`** `tokio` `` (fixed: `none`, UNREACHABLE_DORMANT)
@@ -292,11 +292,11 @@ Showing top 60 representative components out of 258 across 3 module group(s):
 - **[HIGH] `ATRUSS-SEC-005`** at `crates/bitwarden-auth/src/login/models/webauthn_prf_user_decryption_option.rs:63` (`encrypted_private_key: "2.fk***REDACTED***".parse().unwrap(),`)
 - **[HIGH] `ATRUSS-SEC-005`** at `crates/bitwarden-auth/src/login/models/webauthn_prf_user_decryption_option.rs:64` (`encrypted_user_key: "4.DM***REDACTED***".parse().unwrap(),`)
 - **[HIGH] `ATRUSS-SEC-005`** at `crates/bitwarden-core/src/auth/access_token.rs:96` (`let access_token = "0.ec***REDACTED***";`)
-- **[HIGH] `ATRUSS-SEC-005`** at `crates/bitwarden-core/src/auth/auth_request.rs:159` (`let user_key = "2.Q/***REDACTED***".parse().unwrap();`)
-- **[HIGH] `ATRUSS-SEC-005`** at `crates/bitwarden-core/src/auth/auth_request.rs:160` (`let private_key ="2.yN***REDACTED***".parse().unwrap();`)
-- **[HIGH] `ATRUSS-SEC-005`** at `crates/bitwarden-core/src/auth/auth_request.rs:190` (`let private_key = "MIIE***REDACTED***".parse()`)
-- **[HIGH] `ATRUSS-SEC-005`** at `crates/bitwarden-core/src/auth/auth_request.rs:193` (`let enc_user_key = "4.dx***REDACTED***".parse().unwrap();`)
-- **[HIGH] `ATRUSS-SEC-005`** at `crates/bitwarden-core/src/auth/auth_request.rs:207` (`let private_key = "MIIE***REDACTED***".parse().unwrap();`)
+- **[HIGH] `ATRUSS-SEC-005`** at `crates/bitwarden-core/src/auth/auth_request.rs:168` (`let user_key = "2.Q/***REDACTED***".parse().unwrap();`)
+- **[HIGH] `ATRUSS-SEC-005`** at `crates/bitwarden-core/src/auth/auth_request.rs:169` (`let private_key ="2.yN***REDACTED***".parse().unwrap();`)
+- **[HIGH] `ATRUSS-SEC-005`** at `crates/bitwarden-core/src/auth/auth_request.rs:199` (`let private_key = "MIIE***REDACTED***".parse()`)
+- **[HIGH] `ATRUSS-SEC-005`** at `crates/bitwarden-core/src/auth/auth_request.rs:202` (`let enc_user_key = "4.dx***REDACTED***".parse().unwrap();`)
+- **[HIGH] `ATRUSS-SEC-005`** at `crates/bitwarden-core/src/auth/auth_request.rs:259` (`let user_key = "2.Q/***REDACTED***".parse().unwrap();`)
 
 ### Inventory Sample
 - `androidx.activity:activity-compose` `1.13.0` (Maven, `crates/bitwarden-uniffi/kotlin/app/build.gradle`)
@@ -329,7 +329,7 @@ Showing top 60 representative components out of 258 across 3 module group(s):
 - `async-trait` `*` (cargo, `bitwarden_license/bitwarden-access-connector/Cargo.toml`)
 - `async-trait` `*` (cargo, `crates/bitwarden-api-api/Cargo.toml`)
 - `async-trait` `*` (cargo, `crates/bitwarden-api-identity/Cargo.toml`)
-- ... (+2356 more dependencies)
+- ... (+2337 more dependencies)
 
 ## Section 7: Code-to-Cloud Deployment Traceability
 
@@ -341,7 +341,6 @@ flowchart LR
     classDef atlasJob fill:#171c22,stroke:#8d9199,stroke-width:1px,color:#dfe3eb
     classDef atlasTarget fill:#005227,stroke:#8bd99b,stroke-width:1.5px,color:#a7f6b6
     subgraph code_modules["Code Modules"]
-        mod_b805613e_eadb_42b8_b0bd_4f7accc34414["b805613e-eadb-42b8-b0bd-4f7accc34414"]:::atlasCategory
         mod_bitwarden_license_bitwarden_access_connector["bitwarden_license/bitwarden-access-connector"]:::atlasCategory
         mod_crates_bitwarden_api_api["crates/bitwarden-api-api"]:::atlasCategory
         mod_crates_bitwarden_api_identity["crates/bitwarden-api-identity"]:::atlasCategory
@@ -354,6 +353,7 @@ flowchart LR
         mod_crates_memory_testing["crates/memory-testing"]:::atlasCategory
         mod_e2e_kotlin["e2e/kotlin"]:::atlasCategory
         mod_e2e_wasm["e2e/wasm"]:::atlasCategory
+        mod_eca2c5f0_23ab_4012_a24c_d7f12e2a2d4b["eca2c5f0-23ab-4012-a24c-d7f12e2a2d4b"]:::atlasCategory
     end
     subgraph build_artifacts["Build Artifacts / Containers"]
         art_____env__DOCKERFILE___["${{ env._DOCKERFILE }}"]:::atlasWorkflow
@@ -380,9 +380,6 @@ flowchart LR
     end
     job_rustdoc_yml_deploy -->|DEPLOYS_TO| env_github_pages
     job_rustdoc_yml_rustdoc -->|DEPLOYS_TO| env_github_pages
-    mod_b805613e_eadb_42b8_b0bd_4f7accc34414 -->|BUILT_BY| job_detect_breaking_changes_yml_detect_breaking_changes
-    mod_b805613e_eadb_42b8_b0bd_4f7accc34414 -->|BUILT_BY| job_update_api_bindings_yml_download
-    mod_b805613e_eadb_42b8_b0bd_4f7accc34414 -->|PACKAGED_BY| art_____env__DOCKERFILE___
     mod_bitwarden_license_bitwarden_access_connector -->|BUILT_BY| job_build_access_connector_yml_build
     mod_bitwarden_license_bitwarden_access_connector -->|PACKAGED_BY| art_bitwarden_license_bitwarden_access_connector_Dockerfile
     mod_crates_bitwarden_api_api -->|BUILT_BY| job_update_api_bindings_yml_download
@@ -402,6 +399,9 @@ flowchart LR
     mod_e2e_kotlin -->|BUILT_BY| job_build_android_yml_e2e_tests
     mod_e2e_wasm -->|BUILT_BY| job_build_wasm_internal_yml_build
     mod_e2e_wasm -->|BUILT_BY| job_build_wasm_internal_yml_e2e_tests
+    mod_eca2c5f0_23ab_4012_a24c_d7f12e2a2d4b -->|BUILT_BY| job_detect_breaking_changes_yml_detect_breaking_changes
+    mod_eca2c5f0_23ab_4012_a24c_d7f12e2a2d4b -->|BUILT_BY| job_update_api_bindings_yml_download
+    mod_eca2c5f0_23ab_4012_a24c_d7f12e2a2d4b -->|PACKAGED_BY| art_____env__DOCKERFILE___
     art_bitwarden_license_bitwarden_access_connector_Dockerfile -->|BUILT_BY| job_build_access_connector_yml_build
     art_crates_memory_testing_Dockerfile -->|BUILT_BY| job_memory_testing_yml_memory_test
     art_crates_memory_testing_Dockerfile_dockerignore -->|BUILT_BY| job_memory_testing_yml_memory_test
@@ -409,9 +409,6 @@ flowchart LR
 
 - `rustdoc.yml#deploy` (ci_job) --[DEPLOYS_TO]--> `github-pages` (environment)
 - `rustdoc.yml#rustdoc` (ci_job) --[DEPLOYS_TO]--> `github-pages` (environment)
-- `b805613e-eadb-42b8-b0bd-4f7accc34414` (code_module) --[BUILT_BY]--> `detect-breaking-changes.yml#detect-breaking-changes` (ci_job)
-- `b805613e-eadb-42b8-b0bd-4f7accc34414` (code_module) --[BUILT_BY]--> `update-api-bindings.yml#download` (ci_job)
-- `b805613e-eadb-42b8-b0bd-4f7accc34414` (code_module) --[PACKAGED_BY]--> `${{ env._DOCKERFILE }}` (container)
 - `bitwarden_license/bitwarden-access-connector` (code_module) --[BUILT_BY]--> `build-access-connector.yml#build` (ci_job)
 - `bitwarden_license/bitwarden-access-connector` (code_module) --[PACKAGED_BY]--> `bitwarden_license/bitwarden-access-connector/Dockerfile` (container)
 - `crates/bitwarden-api-api` (code_module) --[BUILT_BY]--> `update-api-bindings.yml#download` (ci_job)
@@ -431,6 +428,9 @@ flowchart LR
 - `e2e/kotlin` (code_module) --[BUILT_BY]--> `build-android.yml#e2e-tests` (ci_job)
 - `e2e/wasm` (code_module) --[BUILT_BY]--> `build-wasm-internal.yml#build` (ci_job)
 - `e2e/wasm` (code_module) --[BUILT_BY]--> `build-wasm-internal.yml#e2e-tests` (ci_job)
+- `eca2c5f0-23ab-4012-a24c-d7f12e2a2d4b` (code_module) --[BUILT_BY]--> `detect-breaking-changes.yml#detect-breaking-changes` (ci_job)
+- `eca2c5f0-23ab-4012-a24c-d7f12e2a2d4b` (code_module) --[BUILT_BY]--> `update-api-bindings.yml#download` (ci_job)
+- `eca2c5f0-23ab-4012-a24c-d7f12e2a2d4b` (code_module) --[PACKAGED_BY]--> `${{ env._DOCKERFILE }}` (container)
 - `bitwarden_license/bitwarden-access-connector/Dockerfile` (container) --[BUILT_BY]--> `build-access-connector.yml#build` (ci_job)
 - `crates/memory-testing/Dockerfile` (container) --[BUILT_BY]--> `memory-testing.yml#memory-test` (ci_job)
 - `crates/memory-testing/Dockerfile.dockerignore` (container) --[BUILT_BY]--> `memory-testing.yml#memory-test` (ci_job)

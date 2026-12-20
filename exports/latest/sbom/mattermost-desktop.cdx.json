@@ -2,7 +2,7 @@
   "$schema": "http://cyclonedx.org/schema/bom-1.6.schema.json",
   "bomFormat": "CycloneDX",
   "specVersion": "1.6",
-  "serialNumber": "urn:uuid:aaacfd24-a902-4d43-b163-79bc1cf67687",
+  "serialNumber": "urn:uuid:d1365faf-9a01-44a6-a139-7e6a899d0e12",
   "version": 1,
   "metadata": {
     "tools": {
@@ -16,9 +16,9 @@
     },
     "component": {
       "type": "application",
-      "bom-ref": "pkg:github/mattermost/desktop@0de0e5e663021c4ce96c3dff9dde7064e48771bd",
+      "bom-ref": "pkg:github/mattermost/desktop@5ee33b8698c53b033afb973a1c8b570edf63848d",
       "name": "mattermost/desktop",
-      "version": "0de0e5e663021c4ce96c3dff9dde7064e48771bd"
+      "version": "5ee33b8698c53b033afb973a1c8b570edf63848d"
     }
   },
   "components": [
@@ -4485,7 +4485,14 @@
       "name": "@formatjs/intl-localematcher",
       "version": "0.5.4",
       "purl": "pkg:npm/%40formatjs/intl-localematcher@0.5.4",
-      "scope": "optional",
+      "scope": "required",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ],
       "properties": [
         {
           "name": "atruss:ecosystem",
@@ -4493,11 +4500,11 @@
         },
         {
           "name": "atruss:is_direct",
-          "value": "false"
+          "value": "true"
         },
         {
           "name": "atruss:manifest_files",
-          "value": "package-lock.json"
+          "value": "package-lock.json,package.json"
         }
       ]
     },
@@ -15543,10 +15550,10 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:npm/electron@45.2.1",
+      "bom-ref": "pkg:npm/electron@45.8.0",
       "name": "electron",
-      "version": "45.2.1",
-      "purl": "pkg:npm/electron@45.2.1",
+      "version": "45.8.0",
+      "purl": "pkg:npm/electron@45.8.0",
       "scope": "required",
       "licenses": [
         {
@@ -33713,7 +33720,7 @@
   ],
   "dependencies": [
     {
-      "ref": "pkg:github/mattermost/desktop@0de0e5e663021c4ce96c3dff9dde7064e48771bd",
+      "ref": "pkg:github/mattermost/desktop@5ee33b8698c53b033afb973a1c8b570edf63848d",
       "dependsOn": [
         "pkg:npm/%40babel/preset-env@7.24.0",
         "pkg:npm/%40babel/preset-react@7.23.3",
@@ -33723,6 +33730,7 @@
         "pkg:npm/%40floating-ui/react@0.26.28",
         "pkg:npm/%40formatjs/cli@6.7.4",
         "pkg:npm/%40formatjs/icu-messageformat-parser@2.7.6",
+        "pkg:npm/%40formatjs/intl-localematcher@0.5.4",
         "pkg:npm/%40mattermost/compass-icons@0.1.45",
         "pkg:npm/%40mattermost/desktop-api",
         "pkg:npm/%40mattermost/eslint-plugin@1.1.0-0",
@@ -33749,7 +33757,7 @@
         "pkg:npm/electron-devtools-installer@4.0.0",
         "pkg:npm/electron-is-dev@2.0.0",
         "pkg:npm/electron-log@5.2.0",
-        "pkg:npm/electron@45.2.1",
+        "pkg:npm/electron@45.8.0",
         "pkg:npm/eslint-import-resolver-webpack@0.13.8",
         "pkg:npm/eslint-plugin-formatjs@4.12.2",
         "pkg:npm/eslint-plugin-no-only-tests@3.1.0",
@@ -36291,7 +36299,7 @@
       "dependsOn": []
     },
     {
-      "ref": "pkg:npm/electron@45.2.1",
+      "ref": "pkg:npm/electron@45.8.0",
       "dependsOn": []
     },
     {
@@ -45803,6 +45811,171 @@
         {
           "name": "atruss:reachability",
           "value": "UNREACHABLE_DORMANT"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "package-lock.json"
+        }
+      ]
+    },
+    {
+      "id": "GHSA-rfgr-cjwv-66j6",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/GHSA-rfgr-cjwv-66j6"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:npm/semver@5.7.2",
+          "versions": [
+            {
+              "version": "5.7.2",
+              "status": "affected"
+            }
+          ]
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "REACHABLE_FROM_RUNTIME"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "package-lock.json"
+        }
+      ]
+    },
+    {
+      "id": "GHSA-rfgr-cjwv-66j6",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/GHSA-rfgr-cjwv-66j6"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:npm/semver@6.3.1",
+          "versions": [
+            {
+              "version": "6.3.1",
+              "status": "affected"
+            }
+          ]
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "REACHABLE_FROM_RUNTIME"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "package-lock.json"
+        }
+      ]
+    },
+    {
+      "id": "GHSA-rfgr-cjwv-66j6",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/GHSA-rfgr-cjwv-66j6"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:npm/semver@7.6.0",
+          "versions": [
+            {
+              "version": "7.6.0",
+              "status": "affected"
+            }
+          ]
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "REACHABLE_FROM_RUNTIME"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "package-lock.json"
+        }
+      ]
+    },
+    {
+      "id": "GHSA-rfgr-cjwv-66j6",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/GHSA-rfgr-cjwv-66j6"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:npm/semver@7.7.3",
+          "versions": [
+            {
+              "version": "7.7.3",
+              "status": "affected"
+            }
+          ]
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "REACHABLE_FROM_RUNTIME"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "package-lock.json"
+        }
+      ]
+    },
+    {
+      "id": "GHSA-rfgr-cjwv-66j6",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/GHSA-rfgr-cjwv-66j6"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:npm/semver@7.8.5",
+          "versions": [
+            {
+              "version": "7.8.5",
+              "status": "affected"
+            }
+          ]
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "REACHABLE_FROM_RUNTIME"
         },
         {
           "name": "atruss:manifest_file",

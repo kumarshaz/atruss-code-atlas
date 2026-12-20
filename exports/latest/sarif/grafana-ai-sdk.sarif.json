@@ -196,6 +196,22 @@
                   "vulnerability"
                 ]
               }
+            },
+            {
+              "id": "GHSA-rfgr-cjwv-66j6",
+              "name": "VULNERABILITY_GHSA-rfgr-cjwv-66j6",
+              "shortDescription": {
+                "text": "Known vulnerability GHSA-rfgr-cjwv-66j6 affecting semver."
+              },
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "properties": {
+                "tags": [
+                  "atruss",
+                  "vulnerability"
+                ]
+              }
             }
           ]
         }
@@ -324,7 +340,34 @@
                 },
                 "region": {
                   "startLine": 166,
-                  "endLine": 211
+                  "endLine": 178
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "LOW",
+            "category": "pipeline",
+            "repository": "grafana/ai-sdk",
+            "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
+          }
+        },
+        {
+          "ruleId": "ATRUSS-PIPE-012",
+          "level": "note",
+          "message": {
+            "text": "Job 'race-shard' omits 'timeout-minutes', risking 360-minute hung runners."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": ".github/workflows/ci.yml",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 180,
+                  "endLine": 234
                 }
               }
             }
@@ -350,8 +393,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 213,
-                  "endLine": 228
+                  "startLine": 236,
+                  "endLine": 251
                 }
               }
             }
@@ -377,8 +420,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 230,
-                  "endLine": 275
+                  "startLine": 253,
+                  "endLine": 298
                 }
               }
             }
@@ -404,8 +447,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 277,
-                  "endLine": 332
+                  "startLine": 300,
+                  "endLine": 355
                 }
               }
             }
@@ -431,8 +474,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 334,
-                  "endLine": 373
+                  "startLine": 357,
+                  "endLine": 396
                 }
               }
             }
@@ -458,8 +501,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 375,
-                  "endLine": 404
+                  "startLine": 398,
+                  "endLine": 427
                 }
               }
             }
@@ -485,8 +528,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 406,
-                  "endLine": 531
+                  "startLine": 429,
+                  "endLine": 554
                 }
               }
             }
@@ -512,8 +555,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 533,
-                  "endLine": 573
+                  "startLine": 556,
+                  "endLine": 596
                 }
               }
             }
@@ -539,8 +582,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 575,
-                  "endLine": 637
+                  "startLine": 598,
+                  "endLine": 685
                 }
               }
             }
@@ -566,8 +609,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 739,
-                  "endLine": 754
+                  "startLine": 788,
+                  "endLine": 803
                 }
               }
             }
@@ -769,6 +812,32 @@
           }
         },
         {
+          "ruleId": "GHSA-rfgr-cjwv-66j6",
+          "level": "warning",
+          "message": {
+            "text": "[GHSA-rfgr-cjwv-66j6] semver 7.7.0: Vulnerable package semver"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "ai-gateway/package.json",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 59,
+                  "endLine": 59
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "MEDIUM",
+            "category": "vulnerability",
+            "repository": "grafana/ai-sdk"
+          }
+        },
+        {
           "ruleId": "ATRUSS-SEC-004",
           "level": "error",
           "message": {
@@ -826,7 +895,7 @@
           "ruleId": "ATRUSS-ARCH-005",
           "level": "warning",
           "message": {
-            "text": "Repository max_cognitive_complexity (411.0) exceeds policy threshold (25.0)."
+            "text": "Repository max_cognitive_complexity (459.0) exceeds policy threshold (25.0)."
           },
           "locations": [
             {
@@ -852,7 +921,7 @@
           "ruleId": "ATRUSS-ARCH-005",
           "level": "warning",
           "message": {
-            "text": "Repository max_cyclomatic_complexity (112.0) exceeds policy threshold (20.0)."
+            "text": "Repository max_cyclomatic_complexity (123.0) exceeds policy threshold (20.0)."
           },
           "locations": [
             {
@@ -1032,6 +1101,58 @@
           }
         },
         {
+          "ruleId": "GHSA-rfgr-cjwv-66j6",
+          "level": "warning",
+          "message": {
+            "text": "[GHSA-rfgr-cjwv-66j6] semver 5.7.2: Vulnerable package semver"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "release/tooling/package-lock.json",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 1360,
+                  "endLine": 1360
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "MEDIUM",
+            "category": "vulnerability",
+            "repository": "grafana/ai-sdk"
+          }
+        },
+        {
+          "ruleId": "GHSA-rfgr-cjwv-66j6",
+          "level": "warning",
+          "message": {
+            "text": "[GHSA-rfgr-cjwv-66j6] semver 7.8.5: Vulnerable package semver"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "release/tooling/package-lock.json",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 1475,
+                  "endLine": 1475
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "MEDIUM",
+            "category": "vulnerability",
+            "repository": "grafana/ai-sdk"
+          }
+        },
+        {
           "ruleId": "GHSA-48c2-rrv3-qjmp",
           "level": "warning",
           "message": {
@@ -1045,8 +1166,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 34,
-                  "endLine": 34
+                  "startLine": 35,
+                  "endLine": 35
                 }
               }
             }

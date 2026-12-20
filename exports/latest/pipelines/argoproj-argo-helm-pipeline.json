@@ -1,8 +1,8 @@
 {
   "org": "argoproj",
   "repository": "argo-helm",
-  "sha": "b4e4387cc72b557e4814cb264b3c7eeda64823d2",
-  "analyzed_at": "2026-12-13T22:37:40Z",
+  "sha": "2d73eed66fed618510c1b750324ecd433ac545ce",
+  "analyzed_at": "2026-12-20T13:14:01Z",
   "workflows": [
     {
       "id": "actions-lint.yaml",
@@ -120,7 +120,7 @@
           "id": "chart-test",
           "name": "chart-test",
           "runner": "ubuntu-latest",
-          "steps_count": 18,
+          "steps_count": 19,
           "needs": []
         }
       ],
@@ -159,7 +159,7 @@
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/lint-and-test.yml",
           "start_line": 35,
-          "end_line": 151,
+          "end_line": 154,
           "remediation": "Add a 'needs:' dependency on a test or verification job before executing deployment steps."
         },
         {
@@ -170,7 +170,7 @@
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/lint-and-test.yml",
           "start_line": 35,
-          "end_line": 151,
+          "end_line": 154,
           "remediation": "Publish immutable build outputs with actions/upload-artifact or push signed container images before deploying."
         },
         {
@@ -192,7 +192,7 @@
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/lint-and-test.yml",
           "start_line": 35,
-          "end_line": 151,
+          "end_line": 154,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         }
       ]
@@ -509,7 +509,7 @@
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/publish.yml",
           "start_line": 87,
-          "end_line": 226,
+          "end_line": 229,
           "remediation": "Add a 'needs:' dependency on a test or verification job before executing deployment steps."
         },
         {
@@ -519,8 +519,8 @@
           "message": "HIGH: Job 'release' performs deployment without an upstream test job in its 'needs:' chain.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/publish.yml",
-          "start_line": 228,
-          "end_line": 307,
+          "start_line": 231,
+          "end_line": 310,
           "remediation": "Add a 'needs:' dependency on a test or verification job before executing deployment steps."
         },
         {
@@ -542,7 +542,7 @@
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/publish.yml",
           "start_line": 87,
-          "end_line": 226,
+          "end_line": 229,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         },
         {
@@ -552,8 +552,8 @@
           "message": "Job 'release' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/publish.yml",
-          "start_line": 228,
-          "end_line": 307,
+          "start_line": 231,
+          "end_line": 310,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         }
       ]

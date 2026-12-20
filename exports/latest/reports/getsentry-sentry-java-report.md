@@ -6,34 +6,34 @@ description: Arc42 and Pipeline report for getsentry/sentry-java
 # Repository Architecture Analysis: getsentry/sentry-java
 
 ## Metadata
-- **SHA**: `b0e637b43fb19f914cc102d3815e7e01f79902d1`
+- **SHA**: `3b397e1550a2036c05d1b4ffd22562d8d154b130`
 - **Primary Ecosystem**: Java
 
 ## Quality Metrics
 - **ast_engine**: tree-sitter
-- **avg_cognitive_complexity**: 1.78
-- **avg_cyclomatic_complexity**: 2.98
+- **avg_cognitive_complexity**: 1.82
+- **avg_cyclomatic_complexity**: 3.08
 - **component_count**: 344
-- **dead_code_count**: 79
+- **dead_code_count**: 78
 - **dead_code_symbols**: 50 entry(ies)
-- **duplication_pct**: 90.96
+- **duplication_pct**: 90.49
 - **file_complexities**: 25 entry(ies)
-- **files_analyzed**: 2395
+- **files_analyzed**: 2469
 - **fitness_passed**: False
 - **fitness_violation_count**: 53
 - **framework**: Spring Boot
 - **import_edges**: 100 entry(ies)
-- **loc**: 385518
-- **max_cognitive_complexity**: 167
+- **loc**: 404125
+- **max_cognitive_complexity**: 174
 - **max_cyclomatic_complexity**: 256
-- **sloc**: 305453
-- **test_file_count**: 848
+- **sloc**: 319050
+- **test_file_count**: 888
 
 # Architecture: getsentry/sentry-java
 
 ## Context
 - **Repository**: `getsentry/sentry-java`
-- **SHA**: `b0e637b43fb19f914cc102d3815e7e01f79902d1`
+- **SHA**: `3b397e1550a2036c05d1b4ffd22562d8d154b130`
 - **Ecosystem**: Java
 - **Framework**: Spring Boot
 
@@ -191,17 +191,17 @@ Showing top 60 representative components out of 344 across 7 module group(s):
 
 ## 6-Dimension Repository Scorecard
 
-- **Overall Grade**: `F` (28.74/100)
-- **Technical Debt Score**: 71.26
-- **Estimated Remediation Effort**: 401.76h
+- **Overall Grade**: `F` (28.68/100)
+- **Technical Debt Score**: 71.32
+- **Estimated Remediation Effort**: 403.43h
 
 | Dimension | Grade | Score | Weight | Details |
 | :--- | :---: | :---: | :---: | :--- |
-| Code Quality | `F` | 30.00 | 0.20 | avg_cc=2.98, max_cc=256, duplication=90.96%, dead_code=79 |
-| Dependency Health | `B` | 81.57 | 0.15 | dependencies=175, outdated=0, vulnerable=12, has_lockfile=False |
-| Maintainability | `F` | 0.00 | 0.15 | avg_cognitive=1.78, max_cognitive=167, fitness_violations=53, oversized_files=21 |
-| Pipeline Health | `F` | 0.00 | 0.15 | workflows=24, operational_antipatterns=34, parallel_branches=False |
-| Security | `F` | 0.00 | 0.20 | vulnerabilities=120, secrets=0, pipeline_security_findings=27 |
+| Code Quality | `F` | 29.68 | 0.20 | avg_cc=3.08, max_cc=256, duplication=90.49%, dead_code=78 |
+| Dependency Health | `B` | 81.61 | 0.15 | dependencies=177, outdated=0, vulnerable=12, has_lockfile=False |
+| Maintainability | `F` | 0.00 | 0.15 | avg_cognitive=1.82, max_cognitive=174, fitness_violations=53, oversized_files=21 |
+| Pipeline Health | `F` | 0.00 | 0.15 | workflows=25, operational_antipatterns=35, parallel_branches=False |
+| Security | `F` | 0.00 | 0.20 | vulnerabilities=120, secrets=0, pipeline_security_findings=28 |
 | Test Coverage | `C` | 70.00 | 0.15 | coverage=unavailable, ci_test_job=True, test_files_detected=True |
 
 ## Architecture Fitness & Workspace Boundaries
@@ -250,7 +250,7 @@ Showing top 60 representative components out of 344 across 7 module group(s):
 
 ## Supply Chain Dependencies, Vulnerabilities & Secrets
 
-- **Dependencies Parsed**: 175 | **Vulnerabilities**: 120 | **Secrets**: 0
+- **Dependencies Parsed**: 177 | **Vulnerabilities**: 120 | **Secrets**: 0
 
 ### Known Vulnerabilities (OSV)
 - **[MEDIUM] `GHSA-293q-567p-wmwq`** `org.springframework.security:spring-security-web` `` (fixed: `none`, REACHABLE_FROM_RUNTIME)
@@ -305,12 +305,14 @@ Showing top 60 representative components out of 344 across 7 module group(s):
 - `io.sentry:sentry-android` `*` (Maven, `sentry-android-integration-tests/sentry-samples-android/build.gradle.kts`)
 - `io.sentry:sentry-android` `*` (Maven, `sentry-android-integration-tests/sentry-uitest-android/build.gradle.kts`)
 - `io.sentry:sentry-android` `*` (Maven, `sentry-android-integration-tests/test-app-size/build.gradle.kts`)
+- `io.sentry:sentry-android-core` `*` (Maven, `sentry-android-integration-tests/nav3-built-in-mappers-r8-app/build.gradle.kts`)
 - `io.sentry:sentry-android-core` `*` (Maven, `sentry-android-integration-tests/sentry-uitest-android-critical/build.gradle.kts`)
 - `io.sentry:sentry-android-core` `*` (Maven, `sentry-android-integration-tests/sentry-uitest-android/build.gradle.kts`)
 - `io.sentry:sentry-android-distribution` `*` (Maven, `sentry-android-integration-tests/sentry-samples-android/build.gradle.kts`)
 - `io.sentry:sentry-android-fragment` `*` (Maven, `sentry-android-integration-tests/sentry-samples-android/build.gradle.kts`)
 - `io.sentry:sentry-android-fragment` `*` (Maven, `sentry-android-integration-tests/test-app-size/build.gradle.kts`)
 - `io.sentry:sentry-android-navigation` `*` (Maven, `sentry-android-integration-tests/sentry-samples-android/build.gradle.kts`)
+- `io.sentry:sentry-android-navigation3` `*` (Maven, `sentry-android-integration-tests/nav3-built-in-mappers-r8-app/build.gradle.kts`)
 - `io.sentry:sentry-android-navigation3` `*` (Maven, `sentry-android-integration-tests/sentry-samples-android/build.gradle.kts`)
 - `io.sentry:sentry-android-sqlite` `*` (Maven, `sentry-android-integration-tests/sentry-samples-android/build.gradle.kts`)
 - `io.sentry:sentry-android-sqlite` `*` (Maven, `sentry-android-integration-tests/test-app-size/build.gradle.kts`)
@@ -323,9 +325,7 @@ Showing top 60 representative components out of 344 across 7 module group(s):
 - `io.sentry:sentry-async-profiler` `*` (Maven, `sentry-samples/sentry-samples-spring-boot-4-log4j2/build.gradle.kts`)
 - `io.sentry:sentry-async-profiler` `*` (Maven, `sentry-samples/sentry-samples-spring-boot-4-opentelemetry-noagent/build.gradle.kts`)
 - `io.sentry:sentry-async-profiler` `*` (Maven, `sentry-samples/sentry-samples-spring-boot-4-opentelemetry/build.gradle.kts`)
-- `io.sentry:sentry-async-profiler` `*` (Maven, `sentry-samples/sentry-samples-spring-boot-4-otlp/build.gradle.kts`)
-- `io.sentry:sentry-async-profiler` `*` (Maven, `sentry-samples/sentry-samples-spring-boot-4-webflux/build.gradle.kts`)
-- ... (+145 more dependencies)
+- ... (+147 more dependencies)
 
 ## Section 7: Code-to-Cloud Deployment Traceability
 
@@ -353,6 +353,7 @@ flowchart LR
     subgraph ci_jobs["CI/CD Jobs"]
         job_agp_matrix_yml_agp_matrix_compatibility["agp-matrix.yml#agp-matrix-compatibility"]:::atlasJob
         job_build_yml_build["build.yml#build"]:::atlasJob
+        job_integration_tests_nav3_r8_yml_check["integration-tests-nav3-r8.yml#check"]:::atlasJob
         job_integration_tests_size_yml_build["integration-tests-size.yml#build"]:::atlasJob
         job_integration_tests_yml_integration_tests["integration-tests.yml#integration-tests"]:::atlasJob
         job_spring_boot_2_matrix_yml_spring_boot_2_matrix["spring-boot-2-matrix.yml#spring-boot-2-matrix"]:::atlasJob
@@ -360,6 +361,7 @@ flowchart LR
         job_spring_boot_4_matrix_yml_spring_boot_4_matrix["spring-boot-4-matrix.yml#spring-boot-4-matrix"]:::atlasJob
     end
     mod_sentry -->|BUILT_BY| job_build_yml_build
+    mod_sentry -->|BUILT_BY| job_integration_tests_nav3_r8_yml_check
     mod_sentry -->|BUILT_BY| job_integration_tests_size_yml_build
     mod_sentry -->|BUILT_BY| job_integration_tests_yml_integration_tests
     mod_sentry -->|BUILT_BY| job_spring_boot_2_matrix_yml_spring_boot_2_matrix
@@ -367,9 +369,11 @@ flowchart LR
     mod_sentry -->|BUILT_BY| job_spring_boot_4_matrix_yml_spring_boot_4_matrix
     mod_sentry -->|DEPLOYED_BY| job_agp_matrix_yml_agp_matrix_compatibility
     mod_sentry_android -->|BUILT_BY| job_build_yml_build
+    mod_sentry_android -->|BUILT_BY| job_integration_tests_nav3_r8_yml_check
     mod_sentry_android -->|BUILT_BY| job_integration_tests_size_yml_build
     mod_sentry_android -->|DEPLOYED_BY| job_agp_matrix_yml_agp_matrix_compatibility
     mod_sentry_android_core -->|BUILT_BY| job_build_yml_build
+    mod_sentry_android_integration_tests -->|BUILT_BY| job_integration_tests_nav3_r8_yml_check
     mod_sentry_android_integration_tests -->|BUILT_BY| job_integration_tests_size_yml_build
     mod_sentry_android_replay -->|DEPLOYED_BY| job_agp_matrix_yml_agp_matrix_compatibility
     mod_sentry_servlet -->|BUILT_BY| job_integration_tests_yml_integration_tests
@@ -386,6 +390,7 @@ flowchart LR
 ```
 
 - `sentry` (code_module) --[BUILT_BY]--> `build.yml#build` (ci_job)
+- `sentry` (code_module) --[BUILT_BY]--> `integration-tests-nav3-r8.yml#check` (ci_job)
 - `sentry` (code_module) --[BUILT_BY]--> `integration-tests-size.yml#build` (ci_job)
 - `sentry` (code_module) --[BUILT_BY]--> `integration-tests.yml#integration-tests` (ci_job)
 - `sentry` (code_module) --[BUILT_BY]--> `spring-boot-2-matrix.yml#spring-boot-2-matrix` (ci_job)
@@ -393,9 +398,11 @@ flowchart LR
 - `sentry` (code_module) --[BUILT_BY]--> `spring-boot-4-matrix.yml#spring-boot-4-matrix` (ci_job)
 - `sentry` (code_module) --[DEPLOYED_BY]--> `agp-matrix.yml#agp-matrix-compatibility` (ci_job)
 - `sentry-android` (code_module) --[BUILT_BY]--> `build.yml#build` (ci_job)
+- `sentry-android` (code_module) --[BUILT_BY]--> `integration-tests-nav3-r8.yml#check` (ci_job)
 - `sentry-android` (code_module) --[BUILT_BY]--> `integration-tests-size.yml#build` (ci_job)
 - `sentry-android` (code_module) --[DEPLOYED_BY]--> `agp-matrix.yml#agp-matrix-compatibility` (ci_job)
 - `sentry-android-core` (code_module) --[BUILT_BY]--> `build.yml#build` (ci_job)
+- `sentry-android-integration-tests` (code_module) --[BUILT_BY]--> `integration-tests-nav3-r8.yml#check` (ci_job)
 - `sentry-android-integration-tests` (code_module) --[BUILT_BY]--> `integration-tests-size.yml#build` (ci_job)
 - `sentry-android-replay` (code_module) --[DEPLOYED_BY]--> `agp-matrix.yml#agp-matrix-compatibility` (ci_job)
 - `sentry-servlet` (code_module) --[BUILT_BY]--> `integration-tests.yml#integration-tests` (ci_job)
@@ -423,8 +430,8 @@ graph TD;
   classDef atlasTarget fill:#005227,stroke:#8bd99b,stroke-width:1.5px,color:#a7f6b6
   classDef atlasAlert fill:#93000a,stroke:#ffb4ab,stroke-width:1.5px,color:#ffdad6
   classDef atlasMore fill:#252a31,stroke:#8d9199,stroke-dasharray:4 4,color:#c3c6cf
-  pipeline_root(["getsentry/sentry-java (24 workflows)"]):::atlasRoot
-  subgraph sg_grp_0_CI___Verification["CI & Verification (17 workflows · 19 jobs)"]
+  pipeline_root(["getsentry/sentry-java (25 workflows)"]):::atlasRoot
+  subgraph sg_grp_0_CI___Verification["CI & Verification (18 workflows · 20 jobs)"]
     direction TB
     subgraph sg_wf_0_Add_Platform_Label["Add Platform Label (1 jobs)"]
       direction TB
@@ -449,15 +456,15 @@ graph TD;
       job_4_files_changed --> job_4_validate_high_risk_code
     end
     pipeline_root --> wf_4_Changes_In_High_Risk_Code
-    subgraph sg_wf_12_UI_Tests_Critical["UI Tests Critical (2 jobs)"]
+    subgraph sg_wf_13_UI_Tests_Critical["UI Tests Critical (2 jobs)"]
       direction TB
-      wf_12_UI_Tests_Critical(["Trigger: UI Tests Critical"]):::atlasWorkflow
-      job_12_build["build"]:::atlasJob
-      job_12_run_maestro_tests["run-maestro-tests"]:::atlasJob
-      wf_12_UI_Tests_Critical --> job_12_build
-      job_12_build --> job_12_run_maestro_tests
+      wf_13_UI_Tests_Critical(["Trigger: UI Tests Critical"]):::atlasWorkflow
+      job_13_build["build"]:::atlasJob
+      job_13_run_maestro_tests["run-maestro-tests"]:::atlasJob
+      wf_13_UI_Tests_Critical --> job_13_build
+      job_13_build --> job_13_run_maestro_tests
     end
-    pipeline_root --> wf_12_UI_Tests_Critical
+    pipeline_root --> wf_13_UI_Tests_Critical
   end
   subgraph sg_grp_1_Release___Deploy["Release & Deploy (4 workflows · 4 jobs)"]
     direction TB
@@ -468,20 +475,20 @@ graph TD;
       wf_10_Generate_Javadocs --> job_10_build_and_deploy_javadocs
     end
     pipeline_root --> wf_10_Generate_Javadocs
-    subgraph sg_wf_15_Build_Release_Artifacts["Build Release Artifacts (1 jobs)"]
+    subgraph sg_wf_16_Build_Release_Artifacts["Build Release Artifacts (1 jobs)"]
       direction TB
-      wf_15_Build_Release_Artifacts(["Trigger: Build Release Artifacts"]):::atlasWorkflow
-      job_15_release["release"]:::atlasJob
-      wf_15_Build_Release_Artifacts --> job_15_release
+      wf_16_Build_Release_Artifacts(["Trigger: Build Release Artifacts"]):::atlasWorkflow
+      job_16_release["release"]:::atlasJob
+      wf_16_Build_Release_Artifacts --> job_16_release
     end
-    pipeline_root --> wf_15_Build_Release_Artifacts
-    subgraph sg_wf_16_Automation__Notify_issues_for_release["Automation: Notify issues for release (1 jobs)"]
+    pipeline_root --> wf_16_Build_Release_Artifacts
+    subgraph sg_wf_17_Automation__Notify_issues_for_release["Automation: Notify issues for release (1 jobs)"]
       direction TB
-      wf_16_Automation__Notify_issues_for_release(["Trigger: Automation: Notify issues for release"]):::atlasWorkflow
-      job_16_release_comment_issues["release-comment-issues"]:::atlasJob
-      wf_16_Automation__Notify_issues_for_release --> job_16_release_comment_issues
+      wf_17_Automation__Notify_issues_for_release(["Trigger: Automation: Notify issues for release"]):::atlasWorkflow
+      job_17_release_comment_issues["release-comment-issues"]:::atlasJob
+      wf_17_Automation__Notify_issues_for_release --> job_17_release_comment_issues
     end
-    pipeline_root --> wf_16_Automation__Notify_issues_for_release
+    pipeline_root --> wf_17_Automation__Notify_issues_for_release
   end
   subgraph sg_grp_2_Scheduled___Manual["Scheduled & Manual (2 workflows · 2 jobs)"]
     direction TB
@@ -492,13 +499,13 @@ graph TD;
       wf_5_Check_Tombstone_Proto_Schema --> job_5_check
     end
     pipeline_root --> wf_5_Check_Tombstone_Proto_Schema
-    subgraph sg_wf_22_Update_Dependencies["Update Dependencies (1 jobs)"]
+    subgraph sg_wf_23_Update_Dependencies["Update Dependencies (1 jobs)"]
       direction TB
-      wf_22_Update_Dependencies(["Trigger: Update Dependencies"]):::atlasWorkflow
-      job_22_native["native"]:::atlasJob
-      wf_22_Update_Dependencies --> job_22_native
+      wf_23_Update_Dependencies(["Trigger: Update Dependencies"]):::atlasWorkflow
+      job_23_native["native"]:::atlasJob
+      wf_23_Update_Dependencies --> job_23_native
     end
-    pipeline_root --> wf_22_Update_Dependencies
+    pipeline_root --> wf_23_Update_Dependencies
   end
   subgraph sg_grp_3_Security___Governance["Security & Governance (1 workflows · 1 jobs)"]
     direction TB
@@ -510,6 +517,6 @@ graph TD;
     end
     pipeline_root --> wf_6_CodeQL
   end
-  wf_more["+14 more workflows"]:::atlasMore
+  wf_more["+15 more workflows"]:::atlasMore
   pipeline_root --> wf_more
 ```

@@ -1,8 +1,8 @@
 {
   "org": "getsentry",
   "repository": "sentry-symfony",
-  "sha": "ff3377d6938837c5623fc19c247bef3b920ad1e7",
-  "analyzed_at": "2026-12-13T22:37:43Z",
+  "sha": "2568367715163cbc65e199a932f71f8227d8414a",
+  "analyzed_at": "2026-12-20T13:14:04Z",
   "workflows": [
     {
       "id": "pr-classifiers.yml",
@@ -90,8 +90,8 @@
           "message": "CRITICAL: Job 'release' performs deployment without upstream test gates ('needs:' block is empty).",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/publish-release.yaml",
-          "start_line": 17,
-          "end_line": 40,
+          "start_line": 21,
+          "end_line": 45,
           "remediation": "Add a 'needs:' dependency on a test or verification job before executing deployment steps."
         },
         {
@@ -101,8 +101,8 @@
           "message": "Job 'release' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/publish-release.yaml",
-          "start_line": 17,
-          "end_line": 40,
+          "start_line": 21,
+          "end_line": 45,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         }
       ]

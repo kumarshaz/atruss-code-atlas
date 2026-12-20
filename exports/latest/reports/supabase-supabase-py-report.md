@@ -6,34 +6,34 @@ description: Arc42 and Pipeline report for supabase/supabase-py
 # Repository Architecture Analysis: supabase/supabase-py
 
 ## Metadata
-- **SHA**: `f84f0be1f1b7e8b432e3cbac048efd1298781cba`
+- **SHA**: `0e7d8bd9dcf4d8043459dcd860d60a04f3ffebbd`
 - **Primary Ecosystem**: Python
 
 ## Quality Metrics
 - **ast_engine**: tree-sitter
-- **avg_cognitive_complexity**: 0.59
-- **avg_cyclomatic_complexity**: 1.49
-- **component_count**: 263
-- **dead_code_count**: 20
-- **dead_code_symbols**: 20 entry(ies)
-- **duplication_pct**: 88.02
+- **avg_cognitive_complexity**: 0.6
+- **avg_cyclomatic_complexity**: 1.5
+- **component_count**: 275
+- **dead_code_count**: 19
+- **dead_code_symbols**: 19 entry(ies)
+- **duplication_pct**: 87.89
 - **file_complexities**: 25 entry(ies)
-- **files_analyzed**: 391
+- **files_analyzed**: 408
 - **fitness_passed**: False
-- **fitness_violation_count**: 73
+- **fitness_violation_count**: 63
 - **framework**: FastAPI
 - **import_edges**: 100 entry(ies)
-- **loc**: 101740
+- **loc**: 107325
 - **max_cognitive_complexity**: 53
-- **max_cyclomatic_complexity**: 25
-- **sloc**: 82856
-- **test_file_count**: 277
+- **max_cyclomatic_complexity**: 26
+- **sloc**: 87667
+- **test_file_count**: 289
 
 # Architecture: supabase/supabase-py
 
 ## Context
 - **Repository**: `supabase/supabase-py`
-- **SHA**: `f84f0be1f1b7e8b432e3cbac048efd1298781cba`
+- **SHA**: `0e7d8bd9dcf4d8043459dcd860d60a04f3ffebbd`
 - **Ecosystem**: Python
 - **Framework**: FastAPI
 
@@ -49,61 +49,59 @@ graph TD;
   classDef atlasTarget fill:#005227,stroke:#8bd99b,stroke-width:1.5px,color:#a7f6b6
   classDef atlasAlert fill:#93000a,stroke:#ffb4ab,stroke-width:1.5px,color:#ffdad6
   classDef atlasMore fill:#252a31,stroke:#8d9199,stroke-dasharray:4 4,color:#c3c6cf
-    repo_root(["supabase/supabase-py (263 components)"]):::atlasRoot
-    subgraph sg_dir_0_src["src (234)"]
+    repo_root(["supabase/supabase-py (275 components)"]):::atlasRoot
+    subgraph sg_dir_0_src["src (244)"]
       direction TB
-      dir_0_src["src (234)"]:::atlasCategory
-      sub_0_0_auth["auth (62)"]:::atlasWorkflow
+      dir_0_src["src (244)"]:::atlasCategory
+      sub_0_0_auth["auth (63)"]:::atlasWorkflow
       dir_0_src --> sub_0_0_auth
-      sub_0_1_typegen["typegen (45)"]:::atlasWorkflow
-      dir_0_src --> sub_0_1_typegen
-      sub_0_2_realtime["realtime (42)"]:::atlasWorkflow
-      dir_0_src --> sub_0_2_realtime
-      sub_0_more["+5 more submodules (85)"]:::atlasMore
+      sub_0_1_realtime["realtime (46)"]:::atlasWorkflow
+      dir_0_src --> sub_0_1_realtime
+      sub_0_2_postgrest["postgrest (45)"]:::atlasWorkflow
+      dir_0_src --> sub_0_2_postgrest
+      sub_0_more["+5 more submodules (90)"]:::atlasMore
       dir_0_src --> sub_0_more
     end
     repo_root --> dir_0_src
-    dir_1_examples["examples (29)"]:::atlasCategory
+    dir_1_examples["examples (31)"]:::atlasCategory
     repo_root --> dir_1_examples
-    dir_1_examples -.->|"15 deps"| sub_0_1_typegen
-    sub_0_more -.->|"8 deps"| sub_0_1_typegen
-    dir_1_examples -.->|"4 deps"| sub_0_more
-    sub_0_1_typegen -.->|"4 deps"| sub_0_2_realtime
-    sub_0_1_typegen -.->|"3 deps"| sub_0_more
-    sub_0_more -.->|"1 dep"| sub_0_2_realtime
+    dir_1_examples -.->|"14 deps"| sub_0_1_realtime
+    dir_1_examples -.->|"12 deps"| sub_0_more
+    sub_0_2_postgrest -.->|"9 deps"| sub_0_1_realtime
+    dir_1_examples -.->|"5 deps"| sub_0_2_postgrest
+    sub_0_1_realtime -.->|"2 deps"| sub_0_2_postgrest
     linkStyle 6 stroke:#ba1a1a,stroke-width:2px,stroke-dasharray: 5 5
+    linkStyle 7 stroke:#ba1a1a,stroke-width:2px,stroke-dasharray: 5 5
 ```
 
 ## Component Details
 
-Showing top 60 representative components out of 263 across 2 module group(s):
+Showing top 60 representative components out of 275 across 2 module group(s):
 
-- **Module `src`** (234 components — DATA_ACCESS_LAYER: 232, SERVICE: 2)
-- **Module `examples`** (29 components — DATA_ACCESS_LAYER: 19, API_ROUTE: 10)
+- **Module `src`** (244 components — DATA_ACCESS_LAYER: 242, SERVICE: 2)
+- **Module `examples`** (31 components — DATA_ACCESS_LAYER: 20, API_ROUTE: 10, SERVICE: 1)
 
 - **_PendingSecureEmailChange** (`src/auth/src/supabase_auth/helpers.py`): DATA_ACCESS_LAYER (deps: AuthOtpResponse, AuthResponse, GenerateLinkProperties, GenerateLinkResponse, JWK, JWKSet (+9 more))
 - **_UploadJsonResponse** (`src/storage/src/storage3/file_api.py`): DATA_ACCESS_LAYER (deps: CreateSignedUrlBody, CreateSignedUrlsBody, FileObject, ListBody, ListResult, MessageResponse (+3 more))
-- **CommentIn** (`examples/taskboard/src/taskboard/api.py`): DATA_ACCESS_LAYER (deps: ProfilesRow, ProjectMembersRow, ProjectOverviewRow, ProjectsRow, ProjectsSettings, TaskCommentsRow (+1 more))
-- **InviteIn** (`examples/taskboard/src/taskboard/api.py`): DATA_ACCESS_LAYER (deps: ProfilesRow, ProjectMembersRow, ProjectOverviewRow, ProjectsRow, ProjectsSettings, TaskCommentsRow (+1 more))
-- **ProjectIn** (`examples/taskboard/src/taskboard/api.py`): DATA_ACCESS_LAYER (deps: ProfilesRow, ProjectMembersRow, ProjectOverviewRow, ProjectsRow, ProjectsSettings, TaskCommentsRow (+1 more))
-- **TaskIn** (`examples/taskboard/src/taskboard/api.py`): DATA_ACCESS_LAYER (deps: ProfilesRow, ProjectMembersRow, ProjectOverviewRow, ProjectsRow, ProjectsSettings, TaskCommentsRow (+1 more))
-- **TaskPatch** (`examples/taskboard/src/taskboard/api.py`): DATA_ACCESS_LAYER (deps: ProfilesRow, ProjectMembersRow, ProjectOverviewRow, ProjectsRow, ProjectsSettings, TaskCommentsRow (+1 more))
-- **add_task** (`examples/taskboard/src/taskboard/api.py`): API_ROUTE (deps: ProfilesRow, ProjectMembersRow, ProjectOverviewRow, ProjectsRow, ProjectsSettings, TaskCommentsRow (+1 more))
-- **comment** (`examples/taskboard/src/taskboard/api.py`): API_ROUTE (deps: ProfilesRow, ProjectMembersRow, ProjectOverviewRow, ProjectsRow, ProjectsSettings, TaskCommentsRow (+1 more))
-- **create_project** (`examples/taskboard/src/taskboard/api.py`): API_ROUTE (deps: ProfilesRow, ProjectMembersRow, ProjectOverviewRow, ProjectsRow, ProjectsSettings, TaskCommentsRow (+1 more))
-- **get_board** (`examples/taskboard/src/taskboard/api.py`): API_ROUTE (deps: ProfilesRow, ProjectMembersRow, ProjectOverviewRow, ProjectsRow, ProjectsSettings, TaskCommentsRow (+1 more))
-- **get_task** (`examples/taskboard/src/taskboard/api.py`): API_ROUTE (deps: ProfilesRow, ProjectMembersRow, ProjectOverviewRow, ProjectsRow, ProjectsSettings, TaskCommentsRow (+1 more))
-- **invite** (`examples/taskboard/src/taskboard/api.py`): API_ROUTE (deps: ProfilesRow, ProjectMembersRow, ProjectOverviewRow, ProjectsRow, ProjectsSettings, TaskCommentsRow (+1 more))
-- **list_projects** (`examples/taskboard/src/taskboard/api.py`): API_ROUTE (deps: ProfilesRow, ProjectMembersRow, ProjectOverviewRow, ProjectsRow, ProjectsSettings, TaskCommentsRow (+1 more))
-- **me** (`examples/taskboard/src/taskboard/api.py`): API_ROUTE (deps: ProfilesRow, ProjectMembersRow, ProjectOverviewRow, ProjectsRow, ProjectsSettings, TaskCommentsRow (+1 more))
-- **search** (`examples/taskboard/src/taskboard/api.py`): API_ROUTE (deps: ProfilesRow, ProjectMembersRow, ProjectOverviewRow, ProjectsRow, ProjectsSettings, TaskCommentsRow (+1 more))
-- **update_task** (`examples/taskboard/src/taskboard/api.py`): API_ROUTE (deps: ProfilesRow, ProjectMembersRow, ProjectOverviewRow, ProjectsRow, ProjectsSettings, TaskCommentsRow (+1 more))
+- **Invite** (`examples/taskboard/src/taskboard/api.py`): DATA_ACCESS_LAYER (deps: ProfilesRow, ProjectMembersRow, ProjectOverviewRow, ProjectsRow, TaskCommentsRow, TasksRow)
+- **NewComment** (`examples/taskboard/src/taskboard/api.py`): DATA_ACCESS_LAYER (deps: ProfilesRow, ProjectMembersRow, ProjectOverviewRow, ProjectsRow, TaskCommentsRow, TasksRow)
+- **add_task** (`examples/taskboard/src/taskboard/api.py`): API_ROUTE (deps: ProfilesRow, ProjectMembersRow, ProjectOverviewRow, ProjectsRow, TaskCommentsRow, TasksRow)
+- **comment** (`examples/taskboard/src/taskboard/api.py`): API_ROUTE (deps: ProfilesRow, ProjectMembersRow, ProjectOverviewRow, ProjectsRow, TaskCommentsRow, TasksRow)
+- **create_project** (`examples/taskboard/src/taskboard/api.py`): API_ROUTE (deps: ProfilesRow, ProjectMembersRow, ProjectOverviewRow, ProjectsRow, TaskCommentsRow, TasksRow)
+- **get_board** (`examples/taskboard/src/taskboard/api.py`): API_ROUTE (deps: ProfilesRow, ProjectMembersRow, ProjectOverviewRow, ProjectsRow, TaskCommentsRow, TasksRow)
+- **get_task** (`examples/taskboard/src/taskboard/api.py`): API_ROUTE (deps: ProfilesRow, ProjectMembersRow, ProjectOverviewRow, ProjectsRow, TaskCommentsRow, TasksRow)
+- **invite** (`examples/taskboard/src/taskboard/api.py`): API_ROUTE (deps: ProfilesRow, ProjectMembersRow, ProjectOverviewRow, ProjectsRow, TaskCommentsRow, TasksRow)
+- **list_projects** (`examples/taskboard/src/taskboard/api.py`): API_ROUTE (deps: ProfilesRow, ProjectMembersRow, ProjectOverviewRow, ProjectsRow, TaskCommentsRow, TasksRow)
+- **me** (`examples/taskboard/src/taskboard/api.py`): API_ROUTE (deps: ProfilesRow, ProjectMembersRow, ProjectOverviewRow, ProjectsRow, TaskCommentsRow, TasksRow)
+- **search** (`examples/taskboard/src/taskboard/api.py`): API_ROUTE (deps: ProfilesRow, ProjectMembersRow, ProjectOverviewRow, ProjectsRow, TaskCommentsRow, TasksRow)
+- **update_task** (`examples/taskboard/src/taskboard/api.py`): API_ROUTE (deps: ProfilesRow, ProjectMembersRow, ProjectOverviewRow, ProjectsRow, TaskCommentsRow, TasksRow)
 - **CreateMsgResponse** (`src/realtime/tests/test_connection.py`): DATA_ACCESS_LAYER (deps: BroadcastMessage, ChannelCloseMessage, Message, PostgresChangesMessage, SystemMessage)
 - **CreateTodoResponse** (`src/realtime/tests/test_connection.py`): DATA_ACCESS_LAYER (deps: BroadcastMessage, ChannelCloseMessage, Message, PostgresChangesMessage, SystemMessage)
 - **MessagesRow** (`src/realtime/tests/test_connection.py`): DATA_ACCESS_LAYER (deps: BroadcastMessage, ChannelCloseMessage, Message, PostgresChangesMessage, SystemMessage)
 - **SignupMessageResponse** (`src/realtime/tests/test_connection.py`): DATA_ACCESS_LAYER (deps: BroadcastMessage, ChannelCloseMessage, Message, PostgresChangesMessage, SystemMessage)
 - **AccessTokenMessage** (`src/realtime/src/realtime/message.py`): DATA_ACCESS_LAYER (deps: BroadcastPayload, PostgresChangesPayload, RawPresenceDiff, RealtimeChannelOptionsPayload)
 - **AccessTokenPayload** (`src/realtime/src/realtime/message.py`): DATA_ACCESS_LAYER (deps: BroadcastPayload, PostgresChangesPayload, RawPresenceDiff, RealtimeChannelOptionsPayload)
+- **BroadcastEvent** (`src/realtime/src/realtime/message.py`): DATA_ACCESS_LAYER (deps: BroadcastPayload, PostgresChangesPayload, RawPresenceDiff, RealtimeChannelOptionsPayload)
 - **BroadcastMessage** (`src/realtime/src/realtime/message.py`): DATA_ACCESS_LAYER (deps: BroadcastPayload, PostgresChangesPayload, RawPresenceDiff, RealtimeChannelOptionsPayload)
 - **ChannelCloseMessage** (`src/realtime/src/realtime/message.py`): DATA_ACCESS_LAYER (deps: BroadcastPayload, PostgresChangesPayload, RawPresenceDiff, RealtimeChannelOptionsPayload)
 - **ChannelErrorMessage** (`src/realtime/src/realtime/message.py`): DATA_ACCESS_LAYER (deps: BroadcastPayload, PostgresChangesPayload, RawPresenceDiff, RealtimeChannelOptionsPayload)
@@ -124,6 +122,9 @@ Showing top 60 representative components out of 263 across 2 module group(s):
 - **SuccessReplyMessage** (`src/realtime/src/realtime/message.py`): DATA_ACCESS_LAYER (deps: BroadcastPayload, PostgresChangesPayload, RawPresenceDiff, RealtimeChannelOptionsPayload)
 - **SuccessSystemPayload** (`src/realtime/src/realtime/message.py`): DATA_ACCESS_LAYER (deps: BroadcastPayload, PostgresChangesPayload, RawPresenceDiff, RealtimeChannelOptionsPayload)
 - **SystemMessage** (`src/realtime/src/realtime/message.py`): DATA_ACCESS_LAYER (deps: BroadcastPayload, PostgresChangesPayload, RawPresenceDiff, RealtimeChannelOptionsPayload)
+- **NotesRow** (`src/realtime/tests/test_channel_streams.py`): DATA_ACCESS_LAYER (deps: BroadcastEvent, BroadcastMessage, Message)
+- **TaskTitlesRow** (`src/realtime/tests/test_channel_streams.py`): DATA_ACCESS_LAYER (deps: BroadcastEvent, BroadcastMessage, Message)
+- **TasksRow** (`src/realtime/tests/test_channel_streams.py`): DATA_ACCESS_LAYER (deps: BroadcastEvent, BroadcastMessage, Message)
 - **_AsyncSessionManager** (`src/auth/src/supabase_auth/session.py`): SERVICE (deps: Session, Subscription, UserResponse)
 - **_SyncSessionManager** (`src/auth/src/supabase_auth/session.py`): SERVICE (deps: Session, Subscription, UserResponse)
 - **AuthorCard** (`src/postgrest/tests/_async/test_relation_integration.py`): DATA_ACCESS_LAYER (deps: AuthorsRow, Projection)
@@ -132,6 +133,7 @@ Showing top 60 representative components out of 263 across 2 module group(s):
 - **BooksRow** (`src/realtime/tests/test_typed_postgres_changes.py`): DATA_ACCESS_LAYER (deps: Message, PostgresChangesMessage)
 - **Cover** (`src/postgrest/tests/test_typed_builder.py`): DATA_ACCESS_LAYER (deps: BooksRow, Projection)
 - **Insert** (`src/postgrest/tests/test_typed_builder.py`): DATA_ACCESS_LAYER (deps: BooksRow, Projection)
+- **OneLineExporter** (`examples/taskboard/src/taskboard/__main__.py`): SERVICE (deps: TasksRow, Viewer)
 - **TicketsRow** (`src/postgrest/tests/test_typed_builder.py`): DATA_ACCESS_LAYER (deps: BooksRow, Projection)
 - **APIErrorFromJSON** (`src/postgrest/src/postgrest/exceptions.py`): DATA_ACCESS_LAYER (deps: Message)
 - **AliasedRow** (`src/postgrest/tests/test_partial_row.py`): DATA_ACCESS_LAYER (deps: BooksRow)
@@ -139,22 +141,20 @@ Showing top 60 representative components out of 263 across 2 module group(s):
 - **AuthorBirth** (`src/postgrest/tests/test_projection.py`): DATA_ACCESS_LAYER (deps: Projection)
 - **AuthorName** (`src/postgrest/tests/test_projection.py`): DATA_ACCESS_LAYER (deps: Projection)
 - **AuthorName** (`src/postgrest/tests/typecheck/projections.py`): DATA_ACCESS_LAYER (deps: Projection)
-- **AuthorsColumnRow** (`src/postgrest/tests/test_projection.py`): DATA_ACCESS_LAYER (deps: Projection)
-- **AuthorsRow** (`src/postgrest/tests/test_projection.py`): DATA_ACCESS_LAYER (deps: Projection)
 
 ## 6-Dimension Repository Scorecard
 
-- **Overall Grade**: `F` (42.63/100)
-- **Technical Debt Score**: 57.37
-- **Estimated Remediation Effort**: 262.45h
+- **Overall Grade**: `F` (42.30/100)
+- **Technical Debt Score**: 57.70
+- **Estimated Remediation Effort**: 241.25h
 
 | Dimension | Grade | Score | Weight | Details |
 | :--- | :---: | :---: | :---: | :--- |
-| Code Quality | `F` | 40.00 | 0.20 | avg_cc=1.49, max_cc=25, duplication=88.02%, dead_code=20 |
-| Dependency Health | `A` | 97.85 | 0.15 | dependencies=233, outdated=0, vulnerable=10, has_lockfile=True |
-| Maintainability | `F` | 0.00 | 0.15 | avg_cognitive=0.59, max_cognitive=53, fitness_violations=73, oversized_files=14 |
+| Code Quality | `F` | 38.50 | 0.20 | avg_cc=1.50, max_cc=26, duplication=87.89%, dead_code=19 |
+| Dependency Health | `A` | 97.70 | 0.15 | dependencies=239, outdated=0, vulnerable=11, has_lockfile=True |
+| Maintainability | `F` | 0.00 | 0.15 | avg_cognitive=0.60, max_cognitive=53, fitness_violations=63, oversized_files=14 |
 | Pipeline Health | `D` | 63.00 | 0.15 | workflows=7, operational_antipatterns=13, parallel_branches=True |
-| Security | `F` | 0.00 | 0.20 | vulnerabilities=4, secrets=7, pipeline_security_findings=0 |
+| Security | `F` | 0.00 | 0.20 | vulnerabilities=6, secrets=8, pipeline_security_findings=0 |
 | Test Coverage | `C` | 70.00 | 0.15 | coverage=unavailable, ci_test_job=True, test_files_detected=True |
 
 ## Architecture Fitness & Workspace Boundaries
@@ -163,43 +163,43 @@ Showing top 60 representative components out of 263 across 2 module group(s):
 - **[HIGH] `ATRUSS-ARCH-001` (LAYER_VIOLATION)**: API_ROUTE cannot directly import DATA_ACCESS_LAYER when SERVICE components exist. (add_task -> ProjectMembersRow)
 - **[HIGH] `ATRUSS-ARCH-001` (LAYER_VIOLATION)**: API_ROUTE cannot directly import DATA_ACCESS_LAYER when SERVICE components exist. (add_task -> ProjectOverviewRow)
 - **[HIGH] `ATRUSS-ARCH-001` (LAYER_VIOLATION)**: API_ROUTE cannot directly import DATA_ACCESS_LAYER when SERVICE components exist. (add_task -> ProjectsRow)
-- **[HIGH] `ATRUSS-ARCH-001` (LAYER_VIOLATION)**: API_ROUTE cannot directly import DATA_ACCESS_LAYER when SERVICE components exist. (add_task -> ProjectsSettings)
 - **[HIGH] `ATRUSS-ARCH-001` (LAYER_VIOLATION)**: API_ROUTE cannot directly import DATA_ACCESS_LAYER when SERVICE components exist. (add_task -> TaskCommentsRow)
 - **[HIGH] `ATRUSS-ARCH-001` (LAYER_VIOLATION)**: API_ROUTE cannot directly import DATA_ACCESS_LAYER when SERVICE components exist. (add_task -> TasksRow)
 - **[HIGH] `ATRUSS-ARCH-001` (LAYER_VIOLATION)**: API_ROUTE cannot directly import DATA_ACCESS_LAYER when SERVICE components exist. (comment -> ProfilesRow)
 - **[HIGH] `ATRUSS-ARCH-001` (LAYER_VIOLATION)**: API_ROUTE cannot directly import DATA_ACCESS_LAYER when SERVICE components exist. (comment -> ProjectMembersRow)
 - **[HIGH] `ATRUSS-ARCH-001` (LAYER_VIOLATION)**: API_ROUTE cannot directly import DATA_ACCESS_LAYER when SERVICE components exist. (comment -> ProjectOverviewRow)
 - **[HIGH] `ATRUSS-ARCH-001` (LAYER_VIOLATION)**: API_ROUTE cannot directly import DATA_ACCESS_LAYER when SERVICE components exist. (comment -> ProjectsRow)
-- **[HIGH] `ATRUSS-ARCH-001` (LAYER_VIOLATION)**: API_ROUTE cannot directly import DATA_ACCESS_LAYER when SERVICE components exist. (comment -> ProjectsSettings)
 - **[HIGH] `ATRUSS-ARCH-001` (LAYER_VIOLATION)**: API_ROUTE cannot directly import DATA_ACCESS_LAYER when SERVICE components exist. (comment -> TaskCommentsRow)
 - **[HIGH] `ATRUSS-ARCH-001` (LAYER_VIOLATION)**: API_ROUTE cannot directly import DATA_ACCESS_LAYER when SERVICE components exist. (comment -> TasksRow)
 - **[HIGH] `ATRUSS-ARCH-001` (LAYER_VIOLATION)**: API_ROUTE cannot directly import DATA_ACCESS_LAYER when SERVICE components exist. (create_project -> ProfilesRow)
 - **[HIGH] `ATRUSS-ARCH-001` (LAYER_VIOLATION)**: API_ROUTE cannot directly import DATA_ACCESS_LAYER when SERVICE components exist. (create_project -> ProjectMembersRow)
 - **[HIGH] `ATRUSS-ARCH-001` (LAYER_VIOLATION)**: API_ROUTE cannot directly import DATA_ACCESS_LAYER when SERVICE components exist. (create_project -> ProjectOverviewRow)
 - **[HIGH] `ATRUSS-ARCH-001` (LAYER_VIOLATION)**: API_ROUTE cannot directly import DATA_ACCESS_LAYER when SERVICE components exist. (create_project -> ProjectsRow)
-- **[HIGH] `ATRUSS-ARCH-001` (LAYER_VIOLATION)**: API_ROUTE cannot directly import DATA_ACCESS_LAYER when SERVICE components exist. (create_project -> ProjectsSettings)
 - **[HIGH] `ATRUSS-ARCH-001` (LAYER_VIOLATION)**: API_ROUTE cannot directly import DATA_ACCESS_LAYER when SERVICE components exist. (create_project -> TaskCommentsRow)
 - **[HIGH] `ATRUSS-ARCH-001` (LAYER_VIOLATION)**: API_ROUTE cannot directly import DATA_ACCESS_LAYER when SERVICE components exist. (create_project -> TasksRow)
 - **[HIGH] `ATRUSS-ARCH-001` (LAYER_VIOLATION)**: API_ROUTE cannot directly import DATA_ACCESS_LAYER when SERVICE components exist. (get_board -> ProfilesRow)
 - **[HIGH] `ATRUSS-ARCH-001` (LAYER_VIOLATION)**: API_ROUTE cannot directly import DATA_ACCESS_LAYER when SERVICE components exist. (get_board -> ProjectMembersRow)
 - **[HIGH] `ATRUSS-ARCH-001` (LAYER_VIOLATION)**: API_ROUTE cannot directly import DATA_ACCESS_LAYER when SERVICE components exist. (get_board -> ProjectOverviewRow)
 - **[HIGH] `ATRUSS-ARCH-001` (LAYER_VIOLATION)**: API_ROUTE cannot directly import DATA_ACCESS_LAYER when SERVICE components exist. (get_board -> ProjectsRow)
-- **[HIGH] `ATRUSS-ARCH-001` (LAYER_VIOLATION)**: API_ROUTE cannot directly import DATA_ACCESS_LAYER when SERVICE components exist. (get_board -> ProjectsSettings)
 - **[HIGH] `ATRUSS-ARCH-001` (LAYER_VIOLATION)**: API_ROUTE cannot directly import DATA_ACCESS_LAYER when SERVICE components exist. (get_board -> TaskCommentsRow)
 - **[HIGH] `ATRUSS-ARCH-001` (LAYER_VIOLATION)**: API_ROUTE cannot directly import DATA_ACCESS_LAYER when SERVICE components exist. (get_board -> TasksRow)
 - **[HIGH] `ATRUSS-ARCH-001` (LAYER_VIOLATION)**: API_ROUTE cannot directly import DATA_ACCESS_LAYER when SERVICE components exist. (get_task -> ProfilesRow)
 - **[HIGH] `ATRUSS-ARCH-001` (LAYER_VIOLATION)**: API_ROUTE cannot directly import DATA_ACCESS_LAYER when SERVICE components exist. (get_task -> ProjectMembersRow)
 - **[HIGH] `ATRUSS-ARCH-001` (LAYER_VIOLATION)**: API_ROUTE cannot directly import DATA_ACCESS_LAYER when SERVICE components exist. (get_task -> ProjectOverviewRow)
 - **[HIGH] `ATRUSS-ARCH-001` (LAYER_VIOLATION)**: API_ROUTE cannot directly import DATA_ACCESS_LAYER when SERVICE components exist. (get_task -> ProjectsRow)
-- **[HIGH] `ATRUSS-ARCH-001` (LAYER_VIOLATION)**: API_ROUTE cannot directly import DATA_ACCESS_LAYER when SERVICE components exist. (get_task -> ProjectsSettings)
 - **[HIGH] `ATRUSS-ARCH-001` (LAYER_VIOLATION)**: API_ROUTE cannot directly import DATA_ACCESS_LAYER when SERVICE components exist. (get_task -> TaskCommentsRow)
 - **[HIGH] `ATRUSS-ARCH-001` (LAYER_VIOLATION)**: API_ROUTE cannot directly import DATA_ACCESS_LAYER when SERVICE components exist. (get_task -> TasksRow)
 - **[HIGH] `ATRUSS-ARCH-001` (LAYER_VIOLATION)**: API_ROUTE cannot directly import DATA_ACCESS_LAYER when SERVICE components exist. (invite -> ProfilesRow)
 - **[HIGH] `ATRUSS-ARCH-001` (LAYER_VIOLATION)**: API_ROUTE cannot directly import DATA_ACCESS_LAYER when SERVICE components exist. (invite -> ProjectMembersRow)
 - **[HIGH] `ATRUSS-ARCH-001` (LAYER_VIOLATION)**: API_ROUTE cannot directly import DATA_ACCESS_LAYER when SERVICE components exist. (invite -> ProjectOverviewRow)
 - **[HIGH] `ATRUSS-ARCH-001` (LAYER_VIOLATION)**: API_ROUTE cannot directly import DATA_ACCESS_LAYER when SERVICE components exist. (invite -> ProjectsRow)
-- **[HIGH] `ATRUSS-ARCH-001` (LAYER_VIOLATION)**: API_ROUTE cannot directly import DATA_ACCESS_LAYER when SERVICE components exist. (invite -> ProjectsSettings)
-- ... (+33 more fitness violations)
+- **[HIGH] `ATRUSS-ARCH-001` (LAYER_VIOLATION)**: API_ROUTE cannot directly import DATA_ACCESS_LAYER when SERVICE components exist. (invite -> TaskCommentsRow)
+- **[HIGH] `ATRUSS-ARCH-001` (LAYER_VIOLATION)**: API_ROUTE cannot directly import DATA_ACCESS_LAYER when SERVICE components exist. (invite -> TasksRow)
+- **[HIGH] `ATRUSS-ARCH-001` (LAYER_VIOLATION)**: API_ROUTE cannot directly import DATA_ACCESS_LAYER when SERVICE components exist. (list_projects -> ProfilesRow)
+- **[HIGH] `ATRUSS-ARCH-001` (LAYER_VIOLATION)**: API_ROUTE cannot directly import DATA_ACCESS_LAYER when SERVICE components exist. (list_projects -> ProjectMembersRow)
+- **[HIGH] `ATRUSS-ARCH-001` (LAYER_VIOLATION)**: API_ROUTE cannot directly import DATA_ACCESS_LAYER when SERVICE components exist. (list_projects -> ProjectOverviewRow)
+- **[HIGH] `ATRUSS-ARCH-001` (LAYER_VIOLATION)**: API_ROUTE cannot directly import DATA_ACCESS_LAYER when SERVICE components exist. (list_projects -> ProjectsRow)
+- ... (+23 more fitness violations)
 
 ### Workspace Packages
 - **taskboard** (`examples/taskboard`, python, uv) -> internal deps: `supabase`
@@ -214,21 +214,24 @@ Showing top 60 representative components out of 263 across 2 module group(s):
 
 ## Supply Chain Dependencies, Vulnerabilities & Secrets
 
-- **Dependencies Parsed**: 233 | **Vulnerabilities**: 4 | **Secrets**: 7
+- **Dependencies Parsed**: 239 | **Vulnerabilities**: 6 | **Secrets**: 8
 
 ### Known Vulnerabilities (OSV)
-- **[MEDIUM] `GHSA-mf5v-w3w3-f6cg`** `opentelemetry-api` `1.27.0` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-mf5v-w3w3-f6cg`** `opentelemetry-api` `1.30.0` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-mf5v-w3w3-f6cg`** `opentelemetry-api` `1.30.0` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-mr82-8j83-vxmv`** `pydantic` `2` (fixed: `none`, REACHABLE_FROM_RUNTIME)
-- **[MEDIUM] `GHSA-xcq7-p3pf-p88h`** `opentelemetry-api` `1.27.0` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-xcq7-p3pf-p88h`** `opentelemetry-api` `1.30.0` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-xcq7-p3pf-p88h`** `opentelemetry-api` `1.30.0` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `PYSEC-2026-1812`** `pydantic` `2` (fixed: `none`, REACHABLE_FROM_RUNTIME)
 
 ### Secret Findings (Redacted)
-- **[HIGH] `ATRUSS-SEC-005`** at `src/functions/tests/_async/test_function_client.py:107` (`valid_token = "eyJh***REDACTED***"`)
-- **[HIGH] `ATRUSS-SEC-005`** at `src/functions/tests/_sync/test_function_client.py:103` (`valid_token = "eyJh***REDACTED***"`)
+- **[HIGH] `ATRUSS-SEC-005`** at `src/functions/tests/_async/test_function_client.py:105` (`valid_token = "eyJh***REDACTED***"`)
+- **[HIGH] `ATRUSS-SEC-005`** at `src/functions/tests/_sync/test_function_client.py:101` (`valid_token = "eyJh***REDACTED***"`)
 - **[HIGH] `ATRUSS-SEC-005`** at `src/functions/tests/integration.py:7` (`SERVICE_ROLE_KEY = "eyJh***REDACTED***"`)
 - **[HIGH] `ATRUSS-SEC-005`** at `src/functions/tests/integration.py:8` (`ANON_KEY = "eyJh***REDACTED***"`)
 - **[HIGH] `ATRUSS-SEC-005`** at `src/storage/tests/tests.env:2` (`SUPABASE_TEST_KEY="eyJh***REDACTED***"`)
 - **[HIGH] `ATRUSS-SEC-005`** at `src/supabase/tests/live_stack.py:16` (`PUBLISHABLE_KEY = "sb_p***REDACTED***"`)
+- **[HIGH] `ATRUSS-SEC-005`** at `src/supabase/tests/live_stack.py:17` (`SERVICE_ROLE_KEY = "eyJh***REDACTED***"`)
 - **[HIGH] `ATRUSS-SEC-005`** at `src/supabase/tests/tests.env:1` (`SUPABASE_TEST_KEY="eyJh***REDACTED***"`)
 
 ### Inventory Sample
@@ -239,10 +242,13 @@ Showing top 60 representative components out of 263 across 2 module group(s):
 - `httpx` `0.28` (PyPI, `src/utils/pyproject.toml`)
 - `mypy` `2.4.1` (PyPI, `src/postgrest/pyproject.toml`)
 - `mypy` `2.4.1` (PyPI, `src/typegen/pyproject.toml`)
-- `opentelemetry-api` `1.27.0` (PyPI, `src/supabase/pyproject.toml`)
-- `postgrest` `3.0.0-a3` (PyPI, `src/realtime/pyproject.toml`)
-- `postgrest` `3.0.0-a3` (PyPI, `src/supabase/pyproject.toml`)
-- `postgrest` `3.0.0-a3` (PyPI, `src/typegen/pyproject.toml`)
+- `opentelemetry-api` `1.30.0` (PyPI, `src/postgrest/pyproject.toml`)
+- `opentelemetry-api` `1.30.0` (PyPI, `src/supabase/pyproject.toml`)
+- `opentelemetry-sdk` `1.27.0` (PyPI, `examples/taskboard/pyproject.toml`)
+- `opentelemetry-sdk` `1.30.0` (PyPI, `src/postgrest/pyproject.toml`)
+- `postgrest` `3.0.0-a6` (PyPI, `src/realtime/pyproject.toml`)
+- `postgrest` `3.0.0-a6` (PyPI, `src/supabase/pyproject.toml`)
+- `postgrest` `3.0.0-a6` (PyPI, `src/typegen/pyproject.toml`)
 - `pudb` `2025.1.5` (PyPI, `src/realtime/pyproject.toml`)
 - `pydantic` `2` (PyPI, `src/auth/pyproject.toml`)
 - `pydantic` `2.11.7` (PyPI, `src/realtime/pyproject.toml`)
@@ -259,10 +265,7 @@ Showing top 60 representative components out of 263 across 2 module group(s):
 - `pydoclint` `0.12.0` (PyPI, `src/supabase/pyproject.toml`)
 - `pyiceberg` `0.11.0` (PyPI, `src/storage/pyproject.toml`)
 - `pyjwt` `2.15.1` (PyPI, `src/auth/pyproject.toml`)
-- `pyjwt` `2.15.1` (PyPI, `src/functions/pyproject.toml`)
-- `pyotp` `2.9.0` (PyPI, `src/auth/pyproject.toml`)
-- `pyrefly` `1.4.0` (PyPI, `examples/taskboard/pyproject.toml`)
-- ... (+203 more dependencies)
+- ... (+209 more dependencies)
 
 ## Section 7: Code-to-Cloud Deployment Traceability
 

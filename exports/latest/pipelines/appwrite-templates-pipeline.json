@@ -1,8 +1,8 @@
 {
   "org": "appwrite",
   "repository": "templates",
-  "sha": "5c171c96e2fcd1a170023743898726baa05bfe19",
-  "analyzed_at": "2026-12-13T22:37:45Z",
+  "sha": "6e3f6f3deb93aead45701ad195c2eaf2e0afff58",
+  "analyzed_at": "2026-12-20T13:14:05Z",
   "workflows": [
     {
       "id": "audit.yml",
@@ -579,17 +579,6 @@
           "start_line": 24,
           "end_line": 28,
           "remediation": "Enable built-in caching on setup-* actions (e.g., cache: 'pip' or 'npm') or add an explicit actions/cache step."
-        },
-        {
-          "rule_id": "ATRUSS-PIPE-008",
-          "type": "UNPINNED_ACTION",
-          "severity": "HIGH",
-          "message": "Job 'readme-generator' step 4 uses unpinned action 'stefanzweifel/git-auto-commit-action@v5'. Pin to a 40-character commit SHA.",
-          "entity_type": "PIPELINE",
-          "file_source": ".github/workflows/markdown-table-workflow.yml",
-          "start_line": 30,
-          "end_line": 30,
-          "remediation": "Pin third-party actions to a full 40-character commit SHA (for example, uses: owner/action@<40-hex-sha> # v1.2.3)."
         },
         {
           "rule_id": "ATRUSS-PIPE-012",

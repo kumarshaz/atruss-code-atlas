@@ -6,34 +6,34 @@ description: Arc42 and Pipeline report for getsentry/sentry-dotnet
 # Repository Architecture Analysis: getsentry/sentry-dotnet
 
 ## Metadata
-- **SHA**: `5b695d8d4fc007cc993d977af024cf77b0c3caa2`
+- **SHA**: `16523e0dee5c2c5b30415ed868a7d6d494c26d87`
 - **Primary Ecosystem**: .NET
 
 ## Quality Metrics
 - **ast_engine**: tree-sitter
 - **avg_cognitive_complexity**: 0.66
-- **avg_cyclomatic_complexity**: 1.63
+- **avg_cyclomatic_complexity**: 1.62
 - **component_count**: 157
-- **dead_code_count**: 519
+- **dead_code_count**: 523
 - **dead_code_symbols**: 50 entry(ies)
-- **duplication_pct**: 88.79
+- **duplication_pct**: 88.75
 - **file_complexities**: 25 entry(ies)
-- **files_analyzed**: 1425
+- **files_analyzed**: 1430
 - **fitness_passed**: False
 - **fitness_violation_count**: 5
 - **framework**: ASP.NET Core
 - **import_edges**: 100 entry(ies)
-- **loc**: 167315
-- **max_cognitive_complexity**: 41
+- **loc**: 168345
+- **max_cognitive_complexity**: 37
 - **max_cyclomatic_complexity**: 54
-- **sloc**: 122244
-- **test_file_count**: 857
+- **sloc**: 122991
+- **test_file_count**: 860
 
 # Architecture: getsentry/sentry-dotnet
 
 ## Context
 - **Repository**: `getsentry/sentry-dotnet`
-- **SHA**: `5b695d8d4fc007cc993d977af024cf77b0c3caa2`
+- **SHA**: `16523e0dee5c2c5b30415ed868a7d6d494c26d87`
 - **Ecosystem**: .NET
 - **Framework**: ASP.NET Core
 
@@ -121,6 +121,7 @@ Showing top 60 representative components out of 157 across 5 module group(s):
 - **Sentry.Maui.Device.TestApp** (`test/Sentry.Maui.Device.TestApp/Sentry.Maui.Device.TestApp.csproj`): MODULE (deps: Sentry.Android.AssemblyReader.Tests, Sentry.Compiler.Extensions, Sentry.Extensions.Logging.Tests, Sentry.Maui.CommunityToolkit.Mvvm.Tests, Sentry.Maui.Tests, Sentry.Tests)
 - **Sentry.AspNetCore.Tests** (`test/Sentry.AspNetCore.Tests/Sentry.AspNetCore.Tests.csproj`): MODULE (deps: Sentry.AspNetCore, Sentry.AspNetCore.TestUtils, Sentry.Extensions.Hosting, Sentry.Testing)
 - **Sentry.DiagnosticSource.IntegrationTests** (`test/Sentry.DiagnosticSource.IntegrationTests/Sentry.DiagnosticSource.IntegrationTests.csproj`): MODULE (deps: Sentry, Sentry.DiagnosticSource, Sentry.Extensions.Logging, Sentry.Testing)
+- **Sentry.Profiling.Tests** (`test/Sentry.Profiling.Tests/Sentry.Profiling.Tests.csproj`): MODULE (deps: FastSerialization, Sentry.Profiling, Sentry.Testing, TraceEvent)
 - **Sentry.Benchmarks** (`benchmarks/Sentry.Benchmarks/Sentry.Benchmarks.csproj`): MODULE (deps: Sentry, Sentry.Profiling, Sentry.Testing)
 - **Sentry.Compiler.Extensions.Tests** (`test/Sentry.Compiler.Extensions.Tests/Sentry.Compiler.Extensions.Tests.csproj`): MODULE (deps: Sentry, Sentry.Compiler.Extensions, Sentry.Testing)
 - **Sentry.DiagnosticSource.Tests** (`test/Sentry.DiagnosticSource.Tests/Sentry.DiagnosticSource.Tests.csproj`): MODULE (deps: Sentry, Sentry.DiagnosticSource, Sentry.Testing)
@@ -157,7 +158,6 @@ Showing top 60 representative components out of 157 across 5 module group(s):
 - **Sentry.MauiTrimTest** (`test/Sentry.MauiTrimTest/Sentry.MauiTrimTest.csproj`): MODULE (deps: Sentry, Sentry.Maui)
 - **Sentry.NLog.Tests** (`test/Sentry.NLog.Tests/Sentry.NLog.Tests.csproj`): MODULE (deps: Sentry.NLog, Sentry.Testing)
 - **Sentry.Profiling** (`src/Sentry.Profiling/Sentry.Profiling.csproj`): MODULE (deps: Sentry, TraceEvent)
-- **Sentry.Profiling.Tests** (`test/Sentry.Profiling.Tests/Sentry.Profiling.Tests.csproj`): MODULE (deps: Sentry.Profiling, Sentry.Testing)
 - **Sentry.Quartz** (`src/Sentry.Quartz/Sentry.Quartz.csproj`): MODULE (deps: Sentry, Sentry.Extensions.Logging)
 - **Sentry.Quartz3.Tests** (`test/Sentry.Quartz3.Tests/Sentry.Quartz3.Tests.csproj`): MODULE (deps: Sentry.Quartz3, Sentry.Testing)
 - **Sentry.Samples.AspNetCore.NLog** (`samples/Sentry.Samples.AspNetCore.NLog/Sentry.Samples.AspNetCore.NLog.csproj`): MODULE (deps: Sentry.AspNetCore, Sentry.NLog)
@@ -182,28 +182,28 @@ Showing top 60 representative components out of 157 across 5 module group(s):
 
 - **Overall Grade**: `F` (30.87/100)
 - **Technical Debt Score**: 69.13
-- **Estimated Remediation Effort**: 257.79h
+- **Estimated Remediation Effort**: 270.28h
 
 | Dimension | Grade | Score | Weight | Details |
 | :--- | :---: | :---: | :---: | :--- |
-| Code Quality | `F` | 30.00 | 0.20 | avg_cc=1.63, max_cc=54, duplication=88.79%, dead_code=519 |
-| Dependency Health | `B` | 82.83 | 0.15 | dependencies=253, outdated=0, vulnerable=11, has_lockfile=False |
-| Maintainability | `F` | 13.00 | 0.15 | avg_cognitive=0.66, max_cognitive=41, fitness_violations=5, oversized_files=13 |
-| Pipeline Health | `F` | 0.00 | 0.15 | workflows=19, operational_antipatterns=34, parallel_branches=True |
-| Security | `F` | 0.00 | 0.20 | vulnerabilities=3, secrets=6, pipeline_security_findings=20 |
+| Code Quality | `F` | 30.00 | 0.20 | avg_cc=1.62, max_cc=54, duplication=88.75%, dead_code=523 |
+| Dependency Health | `B` | 82.78 | 0.15 | dependencies=248, outdated=0, vulnerable=11, has_lockfile=False |
+| Maintainability | `F` | 13.00 | 0.15 | avg_cognitive=0.66, max_cognitive=37, fitness_violations=5, oversized_files=13 |
+| Pipeline Health | `F` | 0.00 | 0.15 | workflows=19, operational_antipatterns=35, parallel_branches=True |
+| Security | `F` | 0.00 | 0.20 | vulnerabilities=3, secrets=6, pipeline_security_findings=27 |
 | Test Coverage | `C` | 70.00 | 0.15 | coverage=unavailable, ci_test_job=True, test_files_detected=True |
 
 ## Architecture Fitness & Workspace Boundaries
 
 - **[HIGH] `ATRUSS-ARCH-004` (CIRCULAR_DEPENDENCY)**: Circular dependency detected between architectural components. (BlazorSentryIntegration -> SentryCircuitHandler -> BlazorSentryIntegration)
 - **[HIGH] `ATRUSS-ARCH-004` (CIRCULAR_DEPENDENCY)**: Circular dependency detected between architectural components. (TransactionController -> VersionController -> TransactionController)
-- **[MEDIUM] `ATRUSS-ARCH-005` (COMPLEXITY_THRESHOLD)**: Repository duplication_pct (88.79) exceeds policy threshold (15.0).
-- **[MEDIUM] `ATRUSS-ARCH-005` (COMPLEXITY_THRESHOLD)**: Repository max_cognitive_complexity (41.0) exceeds policy threshold (25.0).
+- **[MEDIUM] `ATRUSS-ARCH-005` (COMPLEXITY_THRESHOLD)**: Repository duplication_pct (88.75) exceeds policy threshold (15.0).
+- **[MEDIUM] `ATRUSS-ARCH-005` (COMPLEXITY_THRESHOLD)**: Repository max_cognitive_complexity (37.0) exceeds policy threshold (25.0).
 - **[MEDIUM] `ATRUSS-ARCH-005` (COMPLEXITY_THRESHOLD)**: Repository max_cyclomatic_complexity (54.0) exceeds policy threshold (20.0).
 
 ## Supply Chain Dependencies, Vulnerabilities & Secrets
 
-- **Dependencies Parsed**: 253 | **Vulnerabilities**: 3 | **Secrets**: 6
+- **Dependencies Parsed**: 248 | **Vulnerabilities**: 3 | **Secrets**: 6
 
 ### Known Vulnerabilities (OSV)
 - **[MEDIUM] `GHSA-4625-4j76-fww9`** `OpenTelemetry.Exporter.OpenTelemetryProtocol` `1.12.0` (fixed: `none`, UNREACHABLE_DORMANT)
@@ -249,7 +249,7 @@ Showing top 60 representative components out of 157 across 5 module group(s):
 - `GraphQL` `7.6.0` (NuGet, `samples/Sentry.Samples.GraphQL.Server/Sentry.Samples.GraphQL.Server.csproj`)
 - `GraphQL.Client` `6.0.0` (NuGet, `samples/Sentry.Samples.GraphQL.Client.Http/Sentry.Samples.GraphQL.Client.Http.csproj`)
 - `GraphQL.Client` `6.0.0` (NuGet, `samples/Sentry.Samples.GraphQL.Server/Sentry.Samples.GraphQL.Server.csproj`)
-- ... (+223 more dependencies)
+- ... (+218 more dependencies)
 
 ## Section 7: Code-to-Cloud Deployment Traceability
 
@@ -317,17 +317,17 @@ graph TD;
   classDef atlasAlert fill:#93000a,stroke:#ffb4ab,stroke-width:1.5px,color:#ffdad6
   classDef atlasMore fill:#252a31,stroke:#8d9199,stroke-dasharray:4 4,color:#c3c6cf
   pipeline_root(["getsentry/sentry-dotnet (19 workflows)"]):::atlasRoot
-  subgraph sg_grp_0_Scheduled___Manual["Scheduled & Manual (9 workflows · 18 jobs)"]
+  subgraph sg_grp_0_Scheduled___Manual["Scheduled & Manual (9 workflows · 19 jobs)"]
     direction TB
-    subgraph sg_wf_1_build["build (7 jobs)"]
+    subgraph sg_wf_1_build["build (8 jobs)"]
       direction TB
       wf_1_build(["Trigger: build"]):::atlasWorkflow
       job_1_build_sentry_native["build-sentry-native"]:::atlasJob
       job_1_build_sentry["build-sentry"]:::atlasJob
-      job_1_integration_test["integration-test"]:::atlasJob
+      job_1_coverage["coverage"]:::atlasJob
       wf_1_build --> job_1_build_sentry_native
       job_1_build_sentry_native --> job_1_build_sentry
-      job_1_build_sentry_native --> job_1_integration_test
+      job_1_build_sentry --> job_1_coverage
     end
     pipeline_root --> wf_1_build
     subgraph sg_wf_6_Android_Device_Tests["Android Device Tests (3 jobs)"]

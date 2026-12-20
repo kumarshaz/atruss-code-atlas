@@ -1,18 +1,18 @@
 {
   "repository": "argoproj/argo-ui",
-  "sha": "b179d542ad350b0727ad03c2fe393f5b708f7ea8",
+  "sha": "5ba1b3343c486ea7ee0feb07fa7cd5f493391af0",
   "ecosystem": "JavaScript/TypeScript",
   "metrics": {
     "files_analyzed": 107,
-    "loc": 7393,
-    "sloc": 6350,
+    "loc": 7558,
+    "sloc": 6486,
     "component_count": 102,
-    "avg_cyclomatic_complexity": 3.15,
+    "avg_cyclomatic_complexity": 3.11,
     "max_cyclomatic_complexity": 47,
     "ast_engine": "tree-sitter",
-    "avg_cognitive_complexity": 3.58,
+    "avg_cognitive_complexity": 3.53,
     "max_cognitive_complexity": 100,
-    "duplication_pct": 61.66,
+    "duplication_pct": 62.18,
     "dead_code_count": 2,
     "dead_code_symbols": [
       {
@@ -82,6 +82,12 @@
         "cognitive": 36
       },
       {
+        "file": "src/components/data-loader.tsx",
+        "loc": 153,
+        "cyclomatic": 25,
+        "cognitive": 35
+      },
+      {
         "file": "src/components/select/select.tsx",
         "loc": 162,
         "cyclomatic": 26,
@@ -92,12 +98,6 @@
         "loc": 131,
         "cyclomatic": 18,
         "cognitive": 32
-      },
-      {
-        "file": "src/components/data-loader.tsx",
-        "loc": 144,
-        "cyclomatic": 21,
-        "cognitive": 31
       },
       {
         "file": "v2/utils/utils.tsx",
@@ -416,12 +416,32 @@
       },
       {
         "source_file": "src/components/data-loader.test.tsx",
+        "target_symbol": "BehaviorSubject",
+        "confidence": 0.5
+      },
+      {
+        "source_file": "src/components/data-loader.test.tsx",
         "target_symbol": "DataLoader",
         "confidence": 1.0
       },
       {
         "source_file": "src/components/data-loader.test.tsx",
         "target_symbol": "React",
+        "confidence": 0.5
+      },
+      {
+        "source_file": "src/components/data-loader.test.tsx",
+        "target_symbol": "Subject",
+        "confidence": 0.5
+      },
+      {
+        "source_file": "src/components/data-loader.test.tsx",
+        "target_symbol": "act",
+        "confidence": 0.8
+      },
+      {
+        "source_file": "src/components/data-loader.test.tsx",
+        "target_symbol": "of",
         "confidence": 0.5
       },
       {
@@ -658,26 +678,6 @@
         "source_file": "src/components/duration.tsx",
         "target_symbol": "formatDuration",
         "confidence": 1.0
-      },
-      {
-        "source_file": "src/components/duration.tsx",
-        "target_symbol": "props",
-        "confidence": 0.8
-      },
-      {
-        "source_file": "src/components/error-notification.tsx",
-        "target_symbol": "React",
-        "confidence": 0.5
-      },
-      {
-        "source_file": "src/components/error-notification.tsx",
-        "target_symbol": "props",
-        "confidence": 0.8
-      },
-      {
-        "source_file": "src/components/form-field/form-field.tsx",
-        "target_symbol": "FieldApi",
-        "confidence": 0.8
       }
     ],
     "test_file_count": 8,
@@ -2303,31 +2303,31 @@
     }
   ],
   "scorecard": {
-    "overall_score": 47.24,
+    "overall_score": 47.25,
     "overall_grade": "F",
-    "technical_debt_score": 52.76,
-    "remediation_hours": 236.02,
+    "technical_debt_score": 52.75,
+    "remediation_hours": 239.12,
     "dimensions": {
       "code_quality": {
         "name": "Code Quality",
-        "score": 45.4,
+        "score": 45.56,
         "grade": "F",
         "weight": 0.2,
-        "details": "avg_cc=3.15, max_cc=47, duplication=61.66%, dead_code=2"
+        "details": "avg_cc=3.11, max_cc=47, duplication=62.18%, dead_code=2"
       },
       "security": {
         "name": "Security",
         "score": 0.0,
         "grade": "F",
         "weight": 0.2,
-        "details": "vulnerabilities=189, secrets=0, pipeline_security_findings=5"
+        "details": "vulnerabilities=192, secrets=0, pipeline_security_findings=5"
       },
       "maintainability": {
         "name": "Maintainability",
         "score": 57.0,
         "grade": "F",
         "weight": 0.15,
-        "details": "avg_cognitive=3.58, max_cognitive=100, fitness_violations=3, oversized_files=0"
+        "details": "avg_cognitive=3.53, max_cognitive=100, fitness_violations=3, oversized_files=0"
       },
       "test_coverage": {
         "name": "Test Coverage",
@@ -2338,10 +2338,10 @@
       },
       "dependency_health": {
         "name": "Dependency Health",
-        "score": 97.38,
+        "score": 97.26,
         "grade": "A",
         "weight": 0.15,
-        "details": "dependencies=1204, outdated=0, vulnerable=63, has_lockfile=True"
+        "details": "dependencies=1204, outdated=0, vulnerable=66, has_lockfile=True"
       },
       "pipeline_health": {
         "name": "Pipeline Health",
@@ -15559,7 +15559,9 @@
       "license": null,
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "GHSA-rfgr-cjwv-66j6"
+      ]
     },
     {
       "name": "semver",
@@ -15572,7 +15574,9 @@
       "license": null,
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "GHSA-rfgr-cjwv-66j6"
+      ]
     },
     {
       "name": "semver",
@@ -15585,7 +15589,9 @@
       "license": null,
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "GHSA-rfgr-cjwv-66j6"
+      ]
     },
     {
       "name": "serialize-javascript",
@@ -19894,6 +19900,45 @@
       "line": 3805
     },
     {
+      "id": "GHSA-rfgr-cjwv-66j6",
+      "package": "semver",
+      "purl": "pkg:npm/semver@5.7.2",
+      "installed_version": "5.7.2",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "pnpm-lock.yaml",
+      "line": 4082
+    },
+    {
+      "id": "GHSA-rfgr-cjwv-66j6",
+      "package": "semver",
+      "purl": "pkg:npm/semver@6.3.1",
+      "installed_version": "6.3.1",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "pnpm-lock.yaml",
+      "line": 4086
+    },
+    {
+      "id": "GHSA-rfgr-cjwv-66j6",
+      "package": "semver",
+      "purl": "pkg:npm/semver@7.7.4",
+      "installed_version": "7.7.4",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "pnpm-lock.yaml",
+      "line": 4090
+    },
+    {
       "id": "GHSA-5c6j-r48x-rmvq",
       "package": "serialize-javascript",
       "purl": "pkg:npm/serialize-javascript@1.9.1",
@@ -20719,7 +20764,7 @@
       "rule_id": "ATRUSS-ARCH-005",
       "type": "COMPLEXITY_THRESHOLD",
       "severity": "MEDIUM",
-      "message": "Repository duplication_pct (61.66) exceeds policy threshold (15.0).",
+      "message": "Repository duplication_pct (62.18) exceeds policy threshold (15.0).",
       "source_component": "v2/components/autocomplete/autocomplete.tsx",
       "target_component": "duplication_pct",
       "source_layer": "REPOSITORY",
@@ -20757,42 +20802,42 @@
   ],
   "code_to_cloud_edges": [
     {
-      "source": "25005b17-1ef2-4b54-812b-d83e60e01a4b",
+      "source": "1ccf2eea-e80a-4baa-a6e7-4b5a600e7ca8",
       "source_type": "code_module",
       "target": "build-docs.yml#build-docs",
       "target_type": "ci_job",
       "relationship": "BUILT_BY"
     },
     {
-      "source": "25005b17-1ef2-4b54-812b-d83e60e01a4b",
+      "source": "1ccf2eea-e80a-4baa-a6e7-4b5a600e7ca8",
       "source_type": "code_module",
       "target": "build-v1.yml#build",
       "target_type": "ci_job",
       "relationship": "BUILT_BY"
     },
     {
-      "source": "25005b17-1ef2-4b54-812b-d83e60e01a4b",
+      "source": "1ccf2eea-e80a-4baa-a6e7-4b5a600e7ca8",
       "source_type": "code_module",
       "target": "dependabot-reviewer.yml#review",
       "target_type": "ci_job",
       "relationship": "BUILT_BY"
     },
     {
-      "source": "25005b17-1ef2-4b54-812b-d83e60e01a4b",
+      "source": "1ccf2eea-e80a-4baa-a6e7-4b5a600e7ca8",
       "source_type": "code_module",
       "target": "stale.yml#stale",
       "target_type": "ci_job",
       "relationship": "BUILT_BY"
     },
     {
-      "source": "25005b17-1ef2-4b54-812b-d83e60e01a4b",
+      "source": "1ccf2eea-e80a-4baa-a6e7-4b5a600e7ca8",
       "source_type": "code_module",
       "target": "npm-publish-v1.yml#publish",
       "target_type": "ci_job",
       "relationship": "DEPLOYED_BY"
     },
     {
-      "source": "25005b17-1ef2-4b54-812b-d83e60e01a4b",
+      "source": "1ccf2eea-e80a-4baa-a6e7-4b5a600e7ca8",
       "source_type": "code_module",
       "target": "npm-publish.yml#publish",
       "target_type": "ci_job",

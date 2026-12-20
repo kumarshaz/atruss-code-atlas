@@ -6,34 +6,34 @@ description: Arc42 and Pipeline report for mattermost/mattermost-plugin-agents
 # Repository Architecture Analysis: mattermost/mattermost-plugin-agents
 
 ## Metadata
-- **SHA**: `f30bb0050259035438c1c0fd251d43af77e66110`
+- **SHA**: `8693c3b220e6c2f83cc1b95970826978b0aa056a`
 - **Primary Ecosystem**: Go
 
 ## Quality Metrics
 - **ast_engine**: tree-sitter
 - **avg_cognitive_complexity**: 2.43
-- **avg_cyclomatic_complexity**: 2.98
-- **component_count**: 449
+- **avg_cyclomatic_complexity**: 2.99
+- **component_count**: 448
 - **dead_code_count**: 2
 - **dead_code_symbols**: 2 entry(ies)
-- **duplication_pct**: 27.13
+- **duplication_pct**: 26.11
 - **file_complexities**: 25 entry(ies)
-- **files_analyzed**: 1397
+- **files_analyzed**: 1432
 - **fitness_passed**: False
 - **fitness_violation_count**: 5
 - **framework**: Go Gin / Echo / Fiber
 - **import_edges**: 100 entry(ies)
-- **loc**: 392427
+- **loc**: 408442
 - **max_cognitive_complexity**: 345
 - **max_cyclomatic_complexity**: 251
-- **sloc**: 317533
-- **test_file_count**: 699
+- **sloc**: 331917
+- **test_file_count**: 719
 
 # Architecture: mattermost/mattermost-plugin-agents
 
 ## Context
 - **Repository**: `mattermost/mattermost-plugin-agents`
-- **SHA**: `f30bb0050259035438c1c0fd251d43af77e66110`
+- **SHA**: `8693c3b220e6c2f83cc1b95970826978b0aa056a`
 - **Ecosystem**: Go
 - **Framework**: Go Gin / Echo / Fiber
 
@@ -49,11 +49,11 @@ graph TD;
   classDef atlasTarget fill:#005227,stroke:#8bd99b,stroke-width:1.5px,color:#a7f6b6
   classDef atlasAlert fill:#93000a,stroke:#ffb4ab,stroke-width:1.5px,color:#ffdad6
   classDef atlasMore fill:#252a31,stroke:#8d9199,stroke-dasharray:4 4,color:#c3c6cf
-    repo_root(["mattermost/mattermost-plugin-agents (449 components)"]):::atlasRoot
-    subgraph sg_dir_0_webapp["webapp (181)"]
+    repo_root(["mattermost/mattermost-plugin-agents (448 components)"]):::atlasRoot
+    subgraph sg_dir_0_webapp["webapp (180)"]
       direction TB
-      dir_0_webapp["webapp (181)"]:::atlasCategory
-      sub_0_0_src["src (176)"]:::atlasWorkflow
+      dir_0_webapp["webapp (180)"]:::atlasCategory
+      sub_0_0_src["src (175)"]:::atlasWorkflow
       dir_0_webapp --> sub_0_0_src
       sub_0_1_tests["tests (2)"]:::atlasWorkflow
       dir_0_webapp --> sub_0_1_tests
@@ -63,53 +63,50 @@ graph TD;
       dir_0_webapp --> sub_0_more
     end
     repo_root --> dir_0_webapp
-    dir_1_api["api (92)"]:::atlasCategory
+    dir_1_api["api (93)"]:::atlasCategory
     repo_root --> dir_1_api
-    dir_2_bifrost["bifrost (51)"]:::atlasCategory
+    dir_2_bifrost["bifrost (53)"]:::atlasCategory
     repo_root --> dir_2_bifrost
     dir_3_config["config (26)"]:::atlasCategory
     repo_root --> dir_3_config
     dir_4_bots["bots (20)"]:::atlasCategory
     repo_root --> dir_4_bots
-    dir_other_modules["+11 more modules (79)"]:::atlasMore
+    dir_other_modules["+11 more modules (76)"]:::atlasMore
     repo_root --> dir_other_modules
 ```
 
 ## Component Details
 
-Showing top 60 representative components out of 449 across 16 module group(s):
+Showing top 60 representative components out of 448 across 16 module group(s):
 
-- **Module `webapp`** (181 components — UI_COMPONENT: 179, MODULE: 2)
-- **Module `api`** (92 components — module: 92)
-- **Module `bifrost`** (51 components — module: 51)
+- **Module `webapp`** (180 components — UI_COMPONENT: 178, MODULE: 2)
+- **Module `api`** (93 components — module: 93)
+- **Module `bifrost`** (53 components — module: 53)
 - **Module `config`** (26 components — module: 26)
 - **Module `bots`** (20 components — module: 20)
-- **Module `conversation`** (19 components — module: 19)
 - **Module `e2e`** (15 components — UI_COMPONENT: 14, MODULE: 1)
 - **Module `accesscontrol`** (11 components — module: 11)
 - **Module `cmd`** (11 components — module: 11)
+- **Module `conversation`** (11 components — module: 11)
 - **Module `audit`** (7 components — module: 7)
-- **Module `autoreply`** (4 components — module: 4)
-- **Module `chunking`** (4 components — module: 4)
+- **Module `autoreply`** (6 components — module: 6)
+- **Module `agents`** (4 components — module: 4)
 
 - **LLMBotPost** (`webapp/src/components/llmbot_post/llmbot_post.tsx`): UI_COMPONENT (deps: AGENT_CHAT_SURFACE, AgentChatSurfaceContext, BACKLOG_DRAIN_MS, COPY_FEEDBACK_MS, ControlsBarComponent, FLUSH_MAX_MS (+23 more))
 - **STALE_STREAM_TIMEOUT_MS** (`webapp/src/components/llmbot_post/llmbot_post.tsx`): UI_COMPONENT (deps: AGENT_CHAT_SURFACE, AgentChatSurfaceContext, BACKLOG_DRAIN_MS, COPY_FEEDBACK_MS, ControlsBarComponent, FLUSH_MAX_MS (+23 more))
-- **ChunkingOptionsConfig** (`webapp/src/components/system_console/embedding_search/chunking_options.tsx`): UI_COMPONENT (deps: BooleanItem, ComboboxItem, CompactFieldControlRow, CompactItemLabel, CopyableTextItem, FieldControlRow (+20 more))
-- **ReindexSection** (`webapp/src/components/system_console/embedding_search/reindex_section.tsx`): UI_COMPONENT (deps: BooleanItem, ComboboxItem, CompactFieldControlRow, CompactItemLabel, CopyableTextItem, FieldControlRow (+19 more))
-- **ChannelAccessLevelItem** (`webapp/src/components/system_console/llm_access.tsx`): UI_COMPONENT (deps: BooleanItem, ComboboxItem, CompactFieldControlRow, CompactItemLabel, CopyableTextItem, FieldControlRow (+18 more))
-- **NativeToolsItem** (`webapp/src/components/system_console/bot.tsx`): UI_COMPONENT (deps: BooleanItem, ChannelAccessLevelItem, Client4, ComboboxItem, CompactFieldControlRow, CompactItemLabel (+18 more))
-- **OpenAICompatibleProviderConfig** (`webapp/src/components/system_console/embedding_search/provider_configs.tsx`): UI_COMPONENT (deps: BooleanItem, ComboboxItem, CompactFieldControlRow, CompactItemLabel, CopyableTextItem, FieldControlRow (+18 more))
-- **OpenAIProviderConfig** (`webapp/src/components/system_console/embedding_search/provider_configs.tsx`): UI_COMPONENT (deps: BooleanItem, ComboboxItem, CompactFieldControlRow, CompactItemLabel, CopyableTextItem, FieldControlRow (+18 more))
-- **UserAccessLevelItem** (`webapp/src/components/system_console/llm_access.tsx`): UI_COMPONENT (deps: BooleanItem, ComboboxItem, CompactFieldControlRow, CompactItemLabel, CopyableTextItem, FieldControlRow (+18 more))
-- **ServiceFields** (`webapp/src/components/system_console/service.tsx`): UI_COMPONENT (deps: BooleanItem, Client4, ComboboxItem, CompactFieldControlRow, CompactItemLabel, CopyableTextItem (+16 more))
-- **DEFAULT_DICTATION_MODEL** (`webapp/src/components/system_console/dictation_panel.tsx`): UI_COMPONENT (deps: BooleanItem, ComboboxItem, CompactFieldControlRow, CompactItemLabel, CopyableTextItem, FieldControlRow (+15 more))
-- **MAX_MCP_SERVER_DESCRIPTION_LENGTH** (`webapp/src/components/system_console/mcp_server_description.tsx`): UI_COMPONENT (deps: BooleanItem, Client4, ComboboxItem, CompactFieldControlRow, CompactItemLabel, CopyableTextItem (+15 more))
-- **SelectChannel** (`webapp/src/components/select.tsx`): UI_COMPONENT (deps: BooleanItem, Client4, ComboboxItem, CompactFieldControlRow, CompactItemLabel, CopyableTextItem (+14 more))
-- **SelectUser** (`webapp/src/components/select.tsx`): UI_COMPONENT (deps: BooleanItem, Client4, ComboboxItem, CompactFieldControlRow, CompactItemLabel, CopyableTextItem (+14 more))
-- **SelectUsers** (`webapp/src/components/select.tsx`): UI_COMPONENT (deps: BooleanItem, Client4, ComboboxItem, CompactFieldControlRow, CompactItemLabel, CopyableTextItem (+14 more))
-- **FloatItem** (`webapp/src/components/system_console/number_items.tsx`): UI_COMPONENT (deps: BooleanItem, ComboboxItem, CompactFieldControlRow, CompactItemLabel, CopyableTextItem, FieldControlRow (+13 more))
-- **IntItem** (`webapp/src/components/system_console/number_items.tsx`): UI_COMPONENT (deps: BooleanItem, ComboboxItem, CompactFieldControlRow, CompactItemLabel, CopyableTextItem, FieldControlRow (+13 more))
-- **CopyableTextItem** (`webapp/src/components/system_console/copyable_text_item.tsx`): UI_COMPONENT (deps: BooleanItem, ComboboxItem, CompactFieldControlRow, CompactItemLabel, FieldControlRow, FormRow (+12 more))
+- **ChunkingOptionsConfig** (`webapp/src/components/system_console/embedding_search/chunking_options.tsx`): UI_COMPONENT (deps: BooleanItem, ComboboxItem, CompactFieldControlRow, CompactItemLabel, CopyableTextItem, FieldControlRow (+19 more))
+- **ReindexSection** (`webapp/src/components/system_console/embedding_search/reindex_section.tsx`): UI_COMPONENT (deps: BooleanItem, ComboboxItem, CompactFieldControlRow, CompactItemLabel, CopyableTextItem, FieldControlRow (+18 more))
+- **ChannelAccessLevelItem** (`webapp/src/components/system_console/llm_access.tsx`): UI_COMPONENT (deps: BooleanItem, ComboboxItem, CompactFieldControlRow, CompactItemLabel, CopyableTextItem, FieldControlRow (+17 more))
+- **NativeToolsItem** (`webapp/src/components/system_console/bot.tsx`): UI_COMPONENT (deps: BooleanItem, ChannelAccessLevelItem, Client4, ComboboxItem, CompactFieldControlRow, CompactItemLabel (+17 more))
+- **OpenAICompatibleProviderConfig** (`webapp/src/components/system_console/embedding_search/provider_configs.tsx`): UI_COMPONENT (deps: BooleanItem, ComboboxItem, CompactFieldControlRow, CompactItemLabel, CopyableTextItem, FieldControlRow (+17 more))
+- **OpenAIProviderConfig** (`webapp/src/components/system_console/embedding_search/provider_configs.tsx`): UI_COMPONENT (deps: BooleanItem, ComboboxItem, CompactFieldControlRow, CompactItemLabel, CopyableTextItem, FieldControlRow (+17 more))
+- **UserAccessLevelItem** (`webapp/src/components/system_console/llm_access.tsx`): UI_COMPONENT (deps: BooleanItem, ComboboxItem, CompactFieldControlRow, CompactItemLabel, CopyableTextItem, FieldControlRow (+17 more))
+- **ServiceFields** (`webapp/src/components/system_console/service.tsx`): UI_COMPONENT (deps: BooleanItem, Client4, ComboboxItem, CompactFieldControlRow, CompactItemLabel, CopyableTextItem (+15 more))
+- **DEFAULT_DICTATION_MODEL** (`webapp/src/components/system_console/dictation_panel.tsx`): UI_COMPONENT (deps: BooleanItem, ComboboxItem, CompactFieldControlRow, CompactItemLabel, CopyableTextItem, FieldControlRow (+14 more))
+- **MAX_MCP_SERVER_DESCRIPTION_LENGTH** (`webapp/src/components/system_console/mcp_server_description.tsx`): UI_COMPONENT (deps: BooleanItem, Client4, ComboboxItem, CompactFieldControlRow, CompactItemLabel, CopyableTextItem (+14 more))
+- **FloatItem** (`webapp/src/components/system_console/number_items.tsx`): UI_COMPONENT (deps: BooleanItem, ComboboxItem, CompactFieldControlRow, CompactItemLabel, CopyableTextItem, FieldControlRow (+12 more))
+- **IntItem** (`webapp/src/components/system_console/number_items.tsx`): UI_COMPONENT (deps: BooleanItem, ComboboxItem, CompactFieldControlRow, CompactItemLabel, CopyableTextItem, FieldControlRow (+12 more))
+- **CopyableTextItem** (`webapp/src/components/system_console/copyable_text_item.tsx`): UI_COMPONENT (deps: BooleanItem, ComboboxItem, CompactFieldControlRow, CompactItemLabel, FieldControlRow, FormRow (+11 more))
 - **PREFERENCE_CATEGORY_AGENTS** (`webapp/src/bots.tsx`): UI_COMPONENT (deps: AIThreadRemoved, AIThreadTitleSet, AIThreadsFailed, AIThreadsReceived, AIThreadsRequested, BotsHandler (+5 more))
 - **PREFERENCE_NAME_SELECTED_AGENT** (`webapp/src/bots.tsx`): UI_COMPONENT (deps: AIThreadRemoved, AIThreadTitleSet, AIThreadsFailed, AIThreadsReceived, AIThreadsRequested, BotsHandler (+5 more))
 - **AIThreadRemoved** (`webapp/src/redux.tsx`): UI_COMPONENT (deps: AVAILABILITY_REFRESH_DEBOUNCE_MS, AVAILABILITY_RETRY_DELAYS_MS, Client4, HNSW_DEFAULTS, PLAIN_TEXT_LINK_POLICY, RECENCY_DEFAULTS (+4 more))
@@ -120,12 +117,12 @@ Showing top 60 representative components out of 449 across 16 module group(s):
 - **BotsHandler** (`webapp/src/redux.tsx`): UI_COMPONENT (deps: AVAILABILITY_REFRESH_DEBOUNCE_MS, AVAILABILITY_RETRY_DELAYS_MS, Client4, HNSW_DEFAULTS, PLAIN_TEXT_LINK_POLICY, RECENCY_DEFAULTS (+4 more))
 - **COPY_FEEDBACK_MS** (`webapp/src/components/llmbot_post/controls_bar.tsx`): UI_COMPONENT (deps: BUBBLE_CONTROLS_ATTRIBUTE, BUBBLE_CONTROLS_BELOW, BUBBLE_HUG_ATTRIBUTE, CHAT_COLUMN_PADDING, CHAT_CONTENT_MAX_WIDTH, CHAT_PANEL_PADDING (+4 more))
 - **ControlsBarComponent** (`webapp/src/components/llmbot_post/controls_bar.tsx`): UI_COMPONENT (deps: BUBBLE_CONTROLS_ATTRIBUTE, BUBBLE_CONTROLS_BELOW, BUBBLE_HUG_ATTRIBUTE, CHAT_COLUMN_PADDING, CHAT_CONTENT_MAX_WIDTH, CHAT_PANEL_PADDING (+4 more))
-- **CustomPromptsHandler** (`webapp/src/redux.tsx`): UI_COMPONENT (deps: AVAILABILITY_REFRESH_DEBOUNCE_MS, AVAILABILITY_RETRY_DELAYS_MS, Client4, HNSW_DEFAULTS, PLAIN_TEXT_LINK_POLICY, RECENCY_DEFAULTS (+4 more))
 - **NEW_CHAT_GREETINGS** (`webapp/src/components/agent_chat/agent_new_chat.tsx`): UI_COMPONENT (deps: BUBBLE_CONTROLS_ATTRIBUTE, BUBBLE_CONTROLS_BELOW, BUBBLE_HUG_ATTRIBUTE, CHAT_COLUMN_PADDING, CHAT_CONTENT_MAX_WIDTH, CHAT_PANEL_PADDING (+4 more))
-- **PinnedPromptIdsHandler** (`webapp/src/redux.tsx`): UI_COMPONENT (deps: AVAILABILITY_REFRESH_DEBOUNCE_MS, AVAILABILITY_RETRY_DELAYS_MS, Client4, HNSW_DEFAULTS, PLAIN_TEXT_LINK_POLICY, RECENCY_DEFAULTS (+4 more))
+- **PinnedSkillIdsHandler** (`webapp/src/redux.tsx`): UI_COMPONENT (deps: AVAILABILITY_REFRESH_DEBOUNCE_MS, AVAILABILITY_RETRY_DELAYS_MS, Client4, HNSW_DEFAULTS, PLAIN_TEXT_LINK_POLICY, RECENCY_DEFAULTS (+4 more))
 - **SCROLLED_UP_THRESHOLD_PX** (`webapp/src/components/agent_chat/use_thread_scroll.ts`): UI_COMPONENT (deps: BUBBLE_CONTROLS_ATTRIBUTE, BUBBLE_CONTROLS_BELOW, BUBBLE_HUG_ATTRIBUTE, CHAT_COLUMN_PADDING, CHAT_CONTENT_MAX_WIDTH, CHAT_PANEL_PADDING (+4 more))
 - **SetLinkPolicyHandler** (`webapp/src/redux.tsx`): UI_COMPONENT (deps: AVAILABILITY_REFRESH_DEBOUNCE_MS, AVAILABILITY_RETRY_DELAYS_MS, Client4, HNSW_DEFAULTS, PLAIN_TEXT_LINK_POLICY, RECENCY_DEFAULTS (+4 more))
-- **ShowCustomPromptsModalHandler** (`webapp/src/redux.tsx`): UI_COMPONENT (deps: AVAILABILITY_REFRESH_DEBOUNCE_MS, AVAILABILITY_RETRY_DELAYS_MS, Client4, HNSW_DEFAULTS, PLAIN_TEXT_LINK_POLICY, RECENCY_DEFAULTS (+4 more))
+- **ShowSkillsModalHandler** (`webapp/src/redux.tsx`): UI_COMPONENT (deps: AVAILABILITY_REFRESH_DEBOUNCE_MS, AVAILABILITY_RETRY_DELAYS_MS, Client4, HNSW_DEFAULTS, PLAIN_TEXT_LINK_POLICY, RECENCY_DEFAULTS (+4 more))
+- **SkillsHandler** (`webapp/src/redux.tsx`): UI_COMPONENT (deps: AVAILABILITY_REFRESH_DEBOUNCE_MS, AVAILABILITY_RETRY_DELAYS_MS, Client4, HNSW_DEFAULTS, PLAIN_TEXT_LINK_POLICY, RECENCY_DEFAULTS (+4 more))
 - **AgentThreadsSection** (`webapp/src/components/agents/product_sidebar.tsx`): UI_COMPONENT (deps: AGENTS_ROUTE, AGENTS_SUBMENU_MAX_HEIGHT, ALL_AGENTS_PATH, ChatActionsDialogs, NEW_AGENT_PATH, PROMPTS_PATH (+3 more))
 - **CitationComponent** (`webapp/src/components/citations/citation_component.tsx`): UI_COMPONENT (deps: CitationBase, CitationWrapper, HNSW_DEFAULTS, RECENCY_DEFAULTS, REINDEX_DEFAULTS, REINDEX_INDEX_STRATEGY (+1 more))
 - **AGENTS_SUBMENU_MAX_HEIGHT** (`webapp/src/components/agents/sidebar_add_menu.tsx`): UI_COMPONENT (deps: AGENTS_ROUTE, ALL_AGENTS_PATH, NEW_AGENT_PATH, PROMPTS_PATH, SETTINGS_PATH)
@@ -152,75 +149,64 @@ Showing top 60 representative components out of 449 across 16 module group(s):
 - **RoundView** (`webapp/src/components/llmbot_post/round_view.tsx`): UI_COMPONENT (deps: MinimalReasoningContainer, ReasoningDisplay)
 - **AutoReplyAgentPicker** (`webapp/src/components/channel_settings/autoreply_agent_picker.tsx`): UI_COMPONENT (deps: MAX_INSTRUCTIONS_RUNES)
 - **AutoReplyInstructionsField** (`webapp/src/components/channel_settings/autoreply_ambient_fields.tsx`): UI_COMPONENT (deps: MAX_INSTRUCTIONS_RUNES)
+- **BooleanItem** (`webapp/src/components/system_console/item.tsx`): UI_COMPONENT (deps: SettingsReadOnlyContext)
+- **ComboboxItem** (`webapp/src/components/system_console/item.tsx`): UI_COMPONENT (deps: SettingsReadOnlyContext)
+- **CompactFieldControlRow** (`webapp/src/components/system_console/item.tsx`): UI_COMPONENT (deps: SettingsReadOnlyContext)
 
 ## 6-Dimension Repository Scorecard
 
-- **Overall Grade**: `F` (38.33/100)
-- **Technical Debt Score**: 61.67
-- **Estimated Remediation Effort**: 153.34h
+- **Overall Grade**: `F` (38.34/100)
+- **Technical Debt Score**: 61.66
+- **Estimated Remediation Effort**: 127.14h
 
 | Dimension | Grade | Score | Weight | Details |
 | :--- | :---: | :---: | :---: | :--- |
-| Code Quality | `F` | 46.00 | 0.20 | avg_cc=2.98, max_cc=251, duplication=27.13%, dead_code=2 |
-| Dependency Health | `A` | 99.17 | 0.15 | dependencies=1678, outdated=0, vulnerable=28, has_lockfile=True |
+| Code Quality | `F` | 46.00 | 0.20 | avg_cc=2.99, max_cc=251, duplication=26.11%, dead_code=2 |
+| Dependency Health | `A` | 99.29 | 0.15 | dependencies=1612, outdated=0, vulnerable=23, has_lockfile=True |
 | Maintainability | `F` | 13.00 | 0.15 | avg_cognitive=2.43, max_cognitive=345, fitness_violations=5, oversized_files=15 |
 | Pipeline Health | `F` | 12.00 | 0.15 | workflows=11, operational_antipatterns=19, parallel_branches=True |
-| Security | `F` | 0.00 | 0.20 | vulnerabilities=52, secrets=11, pipeline_security_findings=9 |
+| Security | `F` | 0.00 | 0.20 | vulnerabilities=26, secrets=11, pipeline_security_findings=9 |
 | Test Coverage | `C` | 70.00 | 0.15 | coverage=unavailable, ci_test_job=True, test_files_detected=True |
 
 ## Architecture Fitness & Workspace Boundaries
 
 - **[HIGH] `ATRUSS-ARCH-004` (CIRCULAR_DEPENDENCY)**: Circular dependency detected between architectural components. (ChannelAccessLevelItem -> NativeToolsItem -> ChannelAccessLevelItem)
 - **[HIGH] `ATRUSS-ARCH-004` (CIRCULAR_DEPENDENCY)**: Circular dependency detected between architectural components. (NativeToolsItem -> UserAccessLevelItem -> NativeToolsItem)
-- **[MEDIUM] `ATRUSS-ARCH-005` (COMPLEXITY_THRESHOLD)**: Repository duplication_pct (27.13) exceeds policy threshold (15.0).
+- **[MEDIUM] `ATRUSS-ARCH-005` (COMPLEXITY_THRESHOLD)**: Repository duplication_pct (26.11) exceeds policy threshold (15.0).
 - **[MEDIUM] `ATRUSS-ARCH-005` (COMPLEXITY_THRESHOLD)**: Repository max_cognitive_complexity (345.0) exceeds policy threshold (25.0).
 - **[MEDIUM] `ATRUSS-ARCH-005` (COMPLEXITY_THRESHOLD)**: Repository max_cyclomatic_complexity (251.0) exceeds policy threshold (20.0).
 
 ## Supply Chain Dependencies, Vulnerabilities & Secrets
 
-- **Dependencies Parsed**: 1678 | **Vulnerabilities**: 52 | **Secrets**: 11
+- **Dependencies Parsed**: 1612 | **Vulnerabilities**: 26 | **Secrets**: 11
 
 ### Known Vulnerabilities (OSV)
 - **[MEDIUM] `GHSA-37g9-w4hg-h9qr`** `ws` `8.22.1` (fixed: `none`, UNREACHABLE_DORMANT)
-- **[MEDIUM] `GHSA-3g3m-2fjr-6pw4`** `glob` `10.5.0` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-3g3m-2fjr-6pw4`** `glob` `13.0.6` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-3g3m-2fjr-6pw4`** `glob` `13.0.6` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-3g3m-2fjr-6pw4`** `glob` `13.0.6` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-3g3m-2fjr-6pw4`** `glob` `10.5.0` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-6jpm-p5cq-9q44`** `terser` `5.51.2` (fixed: `none`, UNREACHABLE_DORMANT)
-- **[MEDIUM] `GHSA-6m9p-4h64-m6vh`** `github.com/docker/docker` `28.5.2+incompatible` (fixed: `none`, UNREACHABLE_DORMANT)
-- **[MEDIUM] `GHSA-c6wh-w8c3-cv3g`** `glob` `10.5.0` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-c6wh-w8c3-cv3g`** `glob` `13.0.6` (fixed: `none`, UNREACHABLE_DORMANT)
-- **[MEDIUM] `GHSA-c6wh-w8c3-cv3g`** `glob` `14.0.3` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-c6wh-w8c3-cv3g`** `glob` `13.0.6` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-c6wh-w8c3-cv3g`** `glob` `13.0.6` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-c6wh-w8c3-cv3g`** `glob` `10.5.0` (fixed: `none`, UNREACHABLE_DORMANT)
-- **[MEDIUM] `GHSA-c859-jr93-m5j4`** `minimatch` `9.0.9` (fixed: `none`, UNREACHABLE_DORMANT)
-- **[MEDIUM] `GHSA-c859-jr93-m5j4`** `minimatch` `10.2.6` (fixed: `none`, UNREACHABLE_DORMANT)
-- **[MEDIUM] `GHSA-c859-jr93-m5j4`** `minimatch` `11.0.4` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-c859-jr93-m5j4`** `minimatch` `10.2.6` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-c859-jr93-m5j4`** `minimatch` `9.0.9` (fixed: `none`, UNREACHABLE_DORMANT)
-- **[MEDIUM] `GHSA-cf2h-pxjq-68xw`** `minimatch` `11.0.4` (fixed: `none`, UNREACHABLE_DORMANT)
-- **[MEDIUM] `GHSA-g3hv-75wg-m249`** `minimatch` `9.0.9` (fixed: `none`, UNREACHABLE_DORMANT)
-- **[MEDIUM] `GHSA-g3hv-75wg-m249`** `minimatch` `10.2.6` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-g3hv-75wg-m249`** `minimatch` `10.2.6` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-g3hv-75wg-m249`** `minimatch` `9.0.9` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-ghv9-86vm-4v8m`** `cross-spawn` `7.0.6` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-ghv9-86vm-4v8m`** `cross-spawn` `7.0.6` (fixed: `none`, UNREACHABLE_DORMANT)
-- **[MEDIUM] `GHSA-hqmv-qgp3-jx75`** `minimatch` `11.0.4` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-m6qr-m48x-3xhh`** `cross-spawn` `7.0.6` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-m6qr-m48x-3xhh`** `cross-spawn` `7.0.6` (fixed: `none`, UNREACHABLE_DORMANT)
-- **[MEDIUM] `GHSA-pxq6-2prw-chj9`** `github.com/docker/docker` `28.5.2+incompatible` (fixed: `none`, UNREACHABLE_DORMANT)
-- **[MEDIUM] `GHSA-qxr8-q827-836c`** `glob` `13.0.6` (fixed: `none`, UNREACHABLE_DORMANT)
-- **[MEDIUM] `GHSA-qxr8-q827-836c`** `glob` `14.0.3` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-qxr8-q827-836c`** `glob` `13.0.6` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-qxr8-q827-836c`** `glob` `13.0.6` (fixed: `none`, UNREACHABLE_DORMANT)
-- **[MEDIUM] `GHSA-rg2x-37c3-w2rh`** `github.com/docker/docker` `28.5.2+incompatible` (fixed: `none`, UNREACHABLE_DORMANT)
-- **[MEDIUM] `GHSA-vp62-88p7-qqf5`** `github.com/docker/docker` `28.5.2+incompatible` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-qxr8-q827-836c`** `glob` `13.0.6` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-w3gc-668g-rf8f`** `cross-spawn` `7.0.6` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-w3gc-668g-rf8f`** `cross-spawn` `7.0.6` (fixed: `none`, UNREACHABLE_DORMANT)
-- **[MEDIUM] `GHSA-x86f-5xw2-fm2r`** `github.com/docker/docker` `28.5.2+incompatible` (fixed: `none`, UNREACHABLE_DORMANT)
-- **[MEDIUM] `GO-2026-4883`** `github.com/docker/docker` `28.5.2+incompatible` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GO-2026-6911`** `github.com/mark3labs/mcp-go` `1.5.0` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GO-2026-7051`** `golang.org/x/net` `0.63.0` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GO-2026-7052`** `golang.org/x/net` `0.63.0` (fixed: `none`, UNREACHABLE_DORMANT)
 
 ### Secret Findings (Redacted)
 - **[HIGH] `ATRUSS-SEC-005`** at `bifrost/errors_test.go:108` (`const apiKey = "sk-p***REDACTED***"`)
@@ -236,37 +222,37 @@ Showing top 60 representative components out of 449 across 16 module group(s):
 - **[HIGH] `ATRUSS-SEC-005`** at `llm/provider_error_test.go:116` (`fallbackKey := "AIza***REDACTED***"`)
 
 ### Inventory Sample
-- `charm.land/bubbles/v2` `2.2.1` (golang, `cmd/evalviewer/go.mod`)
-- `charm.land/bubbletea/v2` `2.1.1` (golang, `cmd/evalviewer/go.mod`)
-- `charm.land/lipgloss/v2` `2.0.6` (golang, `cmd/evalviewer/go.mod`)
+- `charm.land/bubbles/v2` `2.2.2` (golang, `cmd/evalviewer/go.mod`)
+- `charm.land/bubbletea/v2` `2.4.1` (golang, `cmd/evalviewer/go.mod`)
+- `charm.land/lipgloss/v2` `2.1.1` (golang, `cmd/evalviewer/go.mod`)
 - `github.com/Masterminds/squirrel` `1.5.4` (golang, `go.mod`)
 - `github.com/asticode/go-astisub` `0.45.0` (golang, `go.mod`)
 - `github.com/blang/semver` `3.5.1+incompatible` (golang, `loadtest/controller/go.mod`)
 - `github.com/gin-gonic/gin` `1.12.0` (golang, `go.mod`)
 - `github.com/go-shiori/go-readability` `0.0.0-20251205110129-5db1dc9836f0` (golang, `go.mod`)
-- `github.com/google/jsonschema-go` `0.4.3` (golang, `go.mod`)
+- `github.com/google/jsonschema-go` `0.4.4` (golang, `go.mod`)
 - `github.com/gorilla/websocket` `1.5.3` (golang, `go.mod`)
 - `github.com/jmoiron/sqlx` `1.4.0` (golang, `go.mod`)
 - `github.com/lib/pq` `1.12.3` (golang, `go.mod`)
 - `github.com/mattermost/mattermost-load-test-ng` `1.33.0` (golang, `loadtest/controller/go.mod`)
-- `github.com/mattermost/mattermost/server/public` `0.6.1-0.20261025013445-80c85f72c5f4` (golang, `go.mod`)
-- `github.com/mattermost/mattermost/server/public` `0.6.1-0.20261025013445-80c85f72c5f4` (golang, `loadtest/controller/go.mod`)
+- `github.com/mattermost/mattermost/server/public` `0.6.2-0.20261210165121-97eb93f8a388` (golang, `go.mod`)
+- `github.com/mattermost/mattermost/server/public` `0.6.2-0.20261210165121-97eb93f8a388` (golang, `loadtest/controller/go.mod`)
 - `github.com/mattermost/mattermost/tools/mattermost-govet` `0.0.0-20261103132713-77a94b45a35b` (golang, `go.mod`)
 - `github.com/mattermost/morph` `1.1.0` (golang, `go.mod`)
-- `github.com/maximhq/bifrost/core` `1.14.1` (golang, `go.mod`)
-- `github.com/modelcontextprotocol/go-sdk` `1.8.0` (golang, `go.mod`)
+- `github.com/maximhq/bifrost/core` `1.20.0` (golang, `go.mod`)
+- `github.com/modelcontextprotocol/go-sdk` `1.9.1` (golang, `go.mod`)
 - `github.com/pgvector/pgvector-go` `0.4.1` (golang, `go.mod`)
 - `github.com/prometheus/client_golang` `1.25.0` (golang, `go.mod`)
 - `github.com/spf13/cobra` `1.10.2` (golang, `cmd/evalviewer/go.mod`)
 - `github.com/stretchr/testify` `1.12.1` (golang, `go.mod`)
 - `github.com/stretchr/testify` `1.12.1` (golang, `loadtest/controller/go.mod`)
-- `github.com/testcontainers/testcontainers-go` `0.44.0` (golang, `go.mod`)
-- `github.com/testcontainers/testcontainers-go/modules/postgres` `0.44.0` (golang, `go.mod`)
-- `go.opentelemetry.io/contrib/instrumentation/github.com/gin-gonic/gin/otelgin` `0.72.0` (golang, `go.mod`)
-- `go.opentelemetry.io/otel` `1.47.0` (golang, `go.mod`)
-- `go.opentelemetry.io/otel/exporters/otlp/otlptrace/otlptracegrpc` `1.47.0` (golang, `go.mod`)
-- `go.opentelemetry.io/otel/sdk` `1.47.0` (golang, `go.mod`)
-- ... (+1648 more dependencies)
+- `github.com/testcontainers/testcontainers-go` `0.45.0` (golang, `go.mod`)
+- `github.com/testcontainers/testcontainers-go/modules/postgres` `0.45.0` (golang, `go.mod`)
+- `go.opentelemetry.io/contrib/instrumentation/github.com/gin-gonic/gin/otelgin` `0.73.0` (golang, `go.mod`)
+- `go.opentelemetry.io/otel` `1.48.0` (golang, `go.mod`)
+- `go.opentelemetry.io/otel/exporters/otlp/otlptrace/otlptracegrpc` `1.48.0` (golang, `go.mod`)
+- `go.opentelemetry.io/otel/sdk` `1.48.0` (golang, `go.mod`)
+- ... (+1582 more dependencies)
 
 ## Section 7: Code-to-Cloud Deployment Traceability
 

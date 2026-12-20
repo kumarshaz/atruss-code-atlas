@@ -1,8 +1,8 @@
 {
   "org": "home-assistant",
   "repository": "frontend",
-  "sha": "0302df6d222575e917fff55844d7f6e7de6a536a",
-  "analyzed_at": "2026-12-13T22:37:40Z",
+  "sha": "d9abfed1477585610483fc77f96560705a6c6747",
+  "analyzed_at": "2026-12-20T13:14:01Z",
   "workflows": [
     {
       "id": "actionlint.yaml",
@@ -63,7 +63,7 @@
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/actionlint.yaml",
           "start_line": 27,
-          "end_line": 43,
+          "end_line": 42,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         },
         {
@@ -73,8 +73,8 @@
           "message": "Job 'zizmor' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/actionlint.yaml",
-          "start_line": 44,
-          "end_line": 61,
+          "start_line": 43,
+          "end_line": 59,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         }
       ]
@@ -665,7 +665,7 @@
           "id": "copilot-setup-steps",
           "name": "copilot-setup-steps",
           "runner": "ubuntu-latest",
-          "steps_count": 9,
+          "steps_count": 10,
           "needs": []
         }
       ],
@@ -700,7 +700,7 @@
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/copilot-setup-steps.yml",
           "start_line": 15,
-          "end_line": 69,
+          "end_line": 81,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         }
       ]
@@ -1970,8 +1970,8 @@
           "message": "CRITICAL: Job 'release-landing-page' performs deployment without upstream test gates ('needs:' block is empty).",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/release.yaml",
-          "start_line": 137,
-          "end_line": 169,
+          "start_line": 136,
+          "end_line": 168,
           "remediation": "Add a 'needs:' dependency on a test or verification job before executing deployment steps."
         },
         {
@@ -2014,8 +2014,8 @@
           "message": "Job 'release-landing-page' step 2 uses unpinned action '$/.github/actions/setup'. Pin to a 40-character commit SHA.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/release.yaml",
-          "start_line": 149,
-          "end_line": 149,
+          "start_line": 148,
+          "end_line": 148,
           "remediation": "Pin third-party actions to a full 40-character commit SHA (for example, uses: owner/action@<40-hex-sha> # v1.2.3)."
         },
         {
@@ -2037,7 +2037,7 @@
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/release.yaml",
           "start_line": 98,
-          "end_line": 135,
+          "end_line": 134,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         },
         {
@@ -2047,8 +2047,8 @@
           "message": "Job 'release-landing-page' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/release.yaml",
-          "start_line": 137,
-          "end_line": 169,
+          "start_line": 136,
+          "end_line": 168,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         }
       ]

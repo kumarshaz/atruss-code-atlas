@@ -6,7 +6,7 @@ description: Arc42 and Pipeline report for TryGhost/express-hbs
 # Repository Architecture Analysis: TryGhost/express-hbs
 
 ## Metadata
-- **SHA**: `c4e40f9d77c984fd17298028f644715c85fdae43`
+- **SHA**: `451cdc7d9ead235c3259c26b2e945c85c089403d`
 - **Primary Ecosystem**: JavaScript/TypeScript
 
 ## Quality Metrics
@@ -33,7 +33,7 @@ description: Arc42 and Pipeline report for TryGhost/express-hbs
 
 ## Context
 - **Repository**: `TryGhost/express-hbs`
-- **SHA**: `c4e40f9d77c984fd17298028f644715c85fdae43`
+- **SHA**: `451cdc7d9ead235c3259c26b2e945c85c089403d`
 - **Ecosystem**: JavaScript/TypeScript
 - **Framework**: Express / Node API
 
@@ -157,8 +157,8 @@ graph TD;
 - `lodash` `4.18.1` (npm, `package.json`)
 - `mocha` `12.0.3` (npm, `package.json`)
 - `nyc` `18.0.0` (npm, `package.json`)
-- `oxfmt` `0.82.0` (npm, `package.json`)
-- `oxlint` `1.97.0` (npm, `package.json`)
+- `oxfmt` `0.83.0` (npm, `package.json`)
+- `oxlint` `1.98.0` (npm, `package.json`)
 - `readdirp` `3.6.0` (npm, `package.json`)
 - `rewire` `9.0.1` (npm, `package.json`)
 - `supertest` `7.3.2` (npm, `package.json`)

@@ -6,7 +6,7 @@ description: Arc42 and Pipeline report for apache/auron
 # Repository Architecture Analysis: apache/auron
 
 ## Metadata
-- **SHA**: `2f6c04e186d92be3ff8e640a25d13522f23d04c0`
+- **SHA**: `9dec210677a89ec416dc5c1ac3e1e1108901ea5d`
 - **Primary Ecosystem**: Java
 
 ## Quality Metrics
@@ -16,24 +16,24 @@ description: Arc42 and Pipeline report for apache/auron
 - **component_count**: 249
 - **dead_code_count**: 0
 - **dead_code_symbols**: 0 entry(ies)
-- **duplication_pct**: 16.84
+- **duplication_pct**: 16.65
 - **file_complexities**: 25 entry(ies)
 - **files_analyzed**: 360
 - **fitness_passed**: False
 - **fitness_violation_count**: 3
 - **framework**: Java Maven/Gradle
 - **import_edges**: 100 entry(ies)
-- **loc**: 112410
+- **loc**: 113829
 - **max_cognitive_complexity**: 40
 - **max_cyclomatic_complexity**: 34
-- **sloc**: 88444
-- **test_file_count**: 597
+- **sloc**: 89748
+- **test_file_count**: 598
 
 # Architecture: apache/auron
 
 ## Context
 - **Repository**: `apache/auron`
-- **SHA**: `2f6c04e186d92be3ff8e640a25d13522f23d04c0`
+- **SHA**: `9dec210677a89ec416dc5c1ac3e1e1108901ea5d`
 - **Ecosystem**: Java
 - **Framework**: Java Maven/Gradle
 
@@ -166,13 +166,13 @@ Showing top 60 representative components out of 249 across 13 module group(s):
 
 ## 6-Dimension Repository Scorecard
 
-- **Overall Grade**: `F` (48.76/100)
-- **Technical Debt Score**: 51.24
-- **Estimated Remediation Effort**: 309.68h
+- **Overall Grade**: `F` (48.77/100)
+- **Technical Debt Score**: 51.23
+- **Estimated Remediation Effort**: 309.64h
 
 | Dimension | Grade | Score | Weight | Details |
 | :--- | :---: | :---: | :---: | :--- |
-| Code Quality | `F` | 50.00 | 0.20 | avg_cc=1.47, max_cc=34, duplication=16.84%, dead_code=0 |
+| Code Quality | `F` | 50.03 | 0.20 | avg_cc=1.47, max_cc=34, duplication=16.65%, dead_code=0 |
 | Dependency Health | `A` | 94.40 | 0.15 | dependencies=875, outdated=0, vulnerable=98, has_lockfile=True |
 | Maintainability | `F` | 37.00 | 0.15 | avg_cognitive=0.59, max_cognitive=40, fitness_violations=3, oversized_files=5 |
 | Pipeline Health | `F` | 57.00 | 0.15 | workflows=18, operational_antipatterns=16, parallel_branches=True |
@@ -181,7 +181,7 @@ Showing top 60 representative components out of 249 across 13 module group(s):
 
 ## Architecture Fitness & Workspace Boundaries
 
-- **[MEDIUM] `ATRUSS-ARCH-005` (COMPLEXITY_THRESHOLD)**: Repository duplication_pct (16.84) exceeds policy threshold (15.0).
+- **[MEDIUM] `ATRUSS-ARCH-005` (COMPLEXITY_THRESHOLD)**: Repository duplication_pct (16.65) exceeds policy threshold (15.0).
 - **[MEDIUM] `ATRUSS-ARCH-005` (COMPLEXITY_THRESHOLD)**: Repository max_cognitive_complexity (40.0) exceeds policy threshold (25.0).
 - **[MEDIUM] `ATRUSS-ARCH-005` (COMPLEXITY_THRESHOLD)**: Repository max_cyclomatic_complexity (34.0) exceeds policy threshold (20.0).
 

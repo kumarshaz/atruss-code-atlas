@@ -160,7 +160,7 @@ Showing top 60 representative components out of 232 across 5 module group(s):
 
 - **Overall Grade**: `F` (40.73/100)
 - **Technical Debt Score**: 59.27
-- **Estimated Remediation Effort**: 962.34h
+- **Estimated Remediation Effort**: 966.34h
 
 | Dimension | Grade | Score | Weight | Details |
 | :--- | :---: | :---: | :---: | :--- |
@@ -168,7 +168,7 @@ Showing top 60 representative components out of 232 across 5 module group(s):
 | Dependency Health | `A` | 95.85 | 0.15 | dependencies=2505, outdated=0, vulnerable=208, has_lockfile=True |
 | Maintainability | `F` | 37.00 | 0.15 | avg_cognitive=2.07, max_cognitive=53, fitness_violations=3, oversized_files=4 |
 | Pipeline Health | `F` | 26.00 | 0.15 | workflows=3, operational_antipatterns=13, parallel_branches=True |
-| Security | `F` | 0.00 | 0.20 | vulnerabilities=853, secrets=2, pipeline_security_findings=34 |
+| Security | `F` | 0.00 | 0.20 | vulnerabilities=857, secrets=2, pipeline_security_findings=34 |
 | Test Coverage | `C` | 70.00 | 0.15 | coverage=unavailable, ci_test_job=True, test_files_detected=True |
 
 ## Architecture Fitness & Workspace Boundaries
@@ -197,7 +197,7 @@ Showing top 60 representative components out of 232 across 5 module group(s):
 
 ## Supply Chain Dependencies, Vulnerabilities & Secrets
 
-- **Dependencies Parsed**: 2505 | **Vulnerabilities**: 853 | **Secrets**: 2
+- **Dependencies Parsed**: 2505 | **Vulnerabilities**: 857 | **Secrets**: 2
 
 ### Known Vulnerabilities (OSV)
 - **[MEDIUM] `GHSA-2328-f5f3-gj25`** `node-forge` `1.3.1` (fixed: `none`, UNREACHABLE_DORMANT)
@@ -288,11 +288,11 @@ flowchart LR
     classDef atlasJob fill:#171c22,stroke:#8d9199,stroke-width:1px,color:#dfe3eb
     classDef atlasTarget fill:#005227,stroke:#8bd99b,stroke-width:1.5px,color:#a7f6b6
     subgraph code_modules["Code Modules"]
-        mod_10bc3516_c894_41a9_853a_8c43b2667919["10bc3516-c894-41a9-853a-8c43b2667919"]:::atlasCategory
         mod_apps_logs["apps/logs"]:::atlasCategory
         mod_apps_logs_test["apps/logs/test"]:::atlasCategory
         mod_apps_proxy_test["apps/proxy/test"]:::atlasCategory
         mod_apps_webapp["apps/webapp"]:::atlasCategory
+        mod_d1027675_5d00_4990_9b6d_325485ea3c84["d1027675-5d00-4990-9b6d-325485ea3c84"]:::atlasCategory
         mod_packages_apihero_node["packages/apihero-node"]:::atlasCategory
         mod_packages_internal_logs["packages/internal-logs"]:::atlasCategory
     end
@@ -310,10 +310,6 @@ flowchart LR
         job_webapp_yml_build["webapp.yml#build"]:::atlasJob
         job_webapp_yml_deploy["webapp.yml#deploy"]:::atlasJob
     end
-    mod_10bc3516_c894_41a9_853a_8c43b2667919 -->|BUILT_BY| job_logs_yml_build
-    mod_10bc3516_c894_41a9_853a_8c43b2667919 -->|BUILT_BY| job_webapp_yml_build
-    mod_10bc3516_c894_41a9_853a_8c43b2667919 -->|PACKAGED_BY| art_docker_compose_ci_yml
-    mod_10bc3516_c894_41a9_853a_8c43b2667919 -->|PACKAGED_BY| art_docker_compose_yml
     mod_apps_logs -->|BUILT_BY| job_logs_yml_build
     mod_apps_logs -->|DEPLOYED_BY| job_logs_yml_deploy
     mod_apps_logs -->|PACKAGED_BY| art_apps_logs_Dockerfile
@@ -328,6 +324,10 @@ flowchart LR
     mod_apps_webapp -->|DEPLOYED_BY| job_webapp_yml_deploy
     mod_apps_webapp -->|PACKAGED_BY| art_apps_webapp_Dockerfile
     mod_apps_webapp -->|PACKAGED_BY| art_apps_webapp_fly_toml
+    mod_d1027675_5d00_4990_9b6d_325485ea3c84 -->|BUILT_BY| job_logs_yml_build
+    mod_d1027675_5d00_4990_9b6d_325485ea3c84 -->|BUILT_BY| job_webapp_yml_build
+    mod_d1027675_5d00_4990_9b6d_325485ea3c84 -->|PACKAGED_BY| art_docker_compose_ci_yml
+    mod_d1027675_5d00_4990_9b6d_325485ea3c84 -->|PACKAGED_BY| art_docker_compose_yml
     mod_packages_apihero_node -->|PACKAGED_BY| art_apps_webapp_Dockerfile
     mod_packages_internal_logs -->|PACKAGED_BY| art_apps_logs_Dockerfile
     mod_packages_internal_logs -->|PACKAGED_BY| art_apps_webapp_Dockerfile
@@ -335,10 +335,6 @@ flowchart LR
     art_apps_webapp_Dockerfile -->|BUILT_BY| job_webapp_yml_build
 ```
 
-- `10bc3516-c894-41a9-853a-8c43b2667919` (code_module) --[BUILT_BY]--> `logs.yml#build` (ci_job)
-- `10bc3516-c894-41a9-853a-8c43b2667919` (code_module) --[BUILT_BY]--> `webapp.yml#build` (ci_job)
-- `10bc3516-c894-41a9-853a-8c43b2667919` (code_module) --[PACKAGED_BY]--> `docker-compose-ci.yml` (container)
-- `10bc3516-c894-41a9-853a-8c43b2667919` (code_module) --[PACKAGED_BY]--> `docker-compose.yml` (container)
 - `apps/logs` (code_module) --[BUILT_BY]--> `logs.yml#build` (ci_job)
 - `apps/logs` (code_module) --[DEPLOYED_BY]--> `logs.yml#deploy` (ci_job)
 - `apps/logs` (code_module) --[PACKAGED_BY]--> `apps/logs/Dockerfile` (container)
@@ -353,6 +349,10 @@ flowchart LR
 - `apps/webapp` (code_module) --[DEPLOYED_BY]--> `webapp.yml#deploy` (ci_job)
 - `apps/webapp` (code_module) --[PACKAGED_BY]--> `apps/webapp/Dockerfile` (container)
 - `apps/webapp` (code_module) --[PACKAGED_BY]--> `apps/webapp/fly.toml` (container)
+- `d1027675-5d00-4990-9b6d-325485ea3c84` (code_module) --[BUILT_BY]--> `logs.yml#build` (ci_job)
+- `d1027675-5d00-4990-9b6d-325485ea3c84` (code_module) --[BUILT_BY]--> `webapp.yml#build` (ci_job)
+- `d1027675-5d00-4990-9b6d-325485ea3c84` (code_module) --[PACKAGED_BY]--> `docker-compose-ci.yml` (container)
+- `d1027675-5d00-4990-9b6d-325485ea3c84` (code_module) --[PACKAGED_BY]--> `docker-compose.yml` (container)
 - `packages/apihero-node` (code_module) --[PACKAGED_BY]--> `apps/webapp/Dockerfile` (container)
 - `packages/internal-logs` (code_module) --[PACKAGED_BY]--> `apps/logs/Dockerfile` (container)
 - `packages/internal-logs` (code_module) --[PACKAGED_BY]--> `apps/webapp/Dockerfile` (container)

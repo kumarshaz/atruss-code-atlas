@@ -1439,6 +1439,22 @@
               }
             },
             {
+              "id": "GHSA-p4f5-76q4-ffq7",
+              "name": "VULNERABILITY_GHSA-p4f5-76q4-ffq7",
+              "shortDescription": {
+                "text": "Known vulnerability GHSA-p4f5-76q4-ffq7 affecting vite."
+              },
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "properties": {
+                "tags": [
+                  "atruss",
+                  "vulnerability"
+                ]
+              }
+            },
+            {
               "id": "GHSA-p88m-4jfj-68fv",
               "name": "VULNERABILITY_GHSA-p88m-4jfj-68fv",
               "shortDescription": {
@@ -1715,6 +1731,22 @@
               "name": "VULNERABILITY_GHSA-r825-w8mm-5pxw",
               "shortDescription": {
                 "text": "Known vulnerability GHSA-r825-w8mm-5pxw affecting vite."
+              },
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "properties": {
+                "tags": [
+                  "atruss",
+                  "vulnerability"
+                ]
+              }
+            },
+            {
+              "id": "GHSA-rfgr-cjwv-66j6",
+              "name": "VULNERABILITY_GHSA-rfgr-cjwv-66j6",
+              "shortDescription": {
+                "text": "Known vulnerability GHSA-rfgr-cjwv-66j6 affecting semver."
               },
               "defaultConfiguration": {
                 "level": "warning"
@@ -2173,6 +2205,33 @@
           "ruleId": "ATRUSS-PIPE-012",
           "level": "note",
           "message": {
+            "text": "Job 'label' omits 'timeout-minutes', risking 360-minute hung runners."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": ".github/workflows/label-ai-review.yml",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 10,
+                  "endLine": 34
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "LOW",
+            "category": "pipeline",
+            "repository": "supabase/mcp",
+            "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
+          }
+        },
+        {
+          "ruleId": "ATRUSS-PIPE-012",
+          "level": "note",
+          "message": {
             "text": "Job 'preview' omits 'timeout-minutes', risking 360-minute hung runners."
           },
           "locations": [
@@ -2507,8 +2566,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 18,
-                  "endLine": 18
+                  "startLine": 20,
+                  "endLine": 20
                 }
               }
             }
@@ -2534,8 +2593,35 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 67,
-                  "endLine": 82
+                  "startLine": 69,
+                  "endLine": 84
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "LOW",
+            "category": "pipeline",
+            "repository": "supabase/mcp",
+            "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
+          }
+        },
+        {
+          "ruleId": "ATRUSS-PIPE-012",
+          "level": "note",
+          "message": {
+            "text": "Job 'validate' omits 'timeout-minutes', risking 360-minute hung runners."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": ".github/workflows/validate-issues.yml",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 12,
+                  "endLine": 94
                 }
               }
             }
@@ -3382,6 +3468,32 @@
           }
         },
         {
+          "ruleId": "GHSA-p4f5-76q4-ffq7",
+          "level": "warning",
+          "message": {
+            "text": "[GHSA-p4f5-76q4-ffq7] vite 5.4.19: Vulnerable package vite"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "packages/mcp-server-supabase/package.json",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 102,
+                  "endLine": 102
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "MEDIUM",
+            "category": "vulnerability",
+            "repository": "supabase/mcp"
+          }
+        },
+        {
           "ruleId": "GHSA-r825-w8mm-5pxw",
           "level": "warning",
           "message": {
@@ -3577,8 +3689,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 3818,
-                  "endLine": 3818
+                  "startLine": 3902,
+                  "endLine": 3902
                 }
               }
             }
@@ -3648,7 +3760,7 @@
           "ruleId": "ATRUSS-ARCH-005",
           "level": "warning",
           "message": {
-            "text": "Repository duplication_pct (86.01) exceeds policy threshold (15.0)."
+            "text": "Repository duplication_pct (86.02) exceeds policy threshold (15.0)."
           },
           "locations": [
             {
@@ -3674,7 +3786,7 @@
           "ruleId": "ATRUSS-ARCH-005",
           "level": "warning",
           "message": {
-            "text": "Repository max_cognitive_complexity (132.0) exceeds policy threshold (25.0)."
+            "text": "Repository max_cognitive_complexity (135.0) exceeds policy threshold (25.0)."
           },
           "locations": [
             {
@@ -3700,7 +3812,7 @@
           "ruleId": "ATRUSS-ARCH-005",
           "level": "warning",
           "message": {
-            "text": "Repository max_cyclomatic_complexity (86.0) exceeds policy threshold (20.0)."
+            "text": "Repository max_cyclomatic_complexity (87.0) exceeds policy threshold (20.0)."
           },
           "locations": [
             {
@@ -4065,6 +4177,32 @@
           "level": "warning",
           "message": {
             "text": "[GHSA-fx2h-pf6j-xcff] vite 8.0.0: Vulnerable package vite"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "packages/mcp-ui/package.json",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 37,
+                  "endLine": 37
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "MEDIUM",
+            "category": "vulnerability",
+            "repository": "supabase/mcp"
+          }
+        },
+        {
+          "ruleId": "GHSA-p4f5-76q4-ffq7",
+          "level": "warning",
+          "message": {
+            "text": "[GHSA-p4f5-76q4-ffq7] vite 8.0.0: Vulnerable package vite"
           },
           "locations": [
             {
@@ -5985,6 +6123,32 @@
           }
         },
         {
+          "ruleId": "GHSA-rfgr-cjwv-66j6",
+          "level": "warning",
+          "message": {
+            "text": "[GHSA-rfgr-cjwv-66j6] semver 7.7.2: Vulnerable package semver"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "pnpm-lock.yaml",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 2523,
+                  "endLine": 2523
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "MEDIUM",
+            "category": "vulnerability",
+            "repository": "supabase/mcp"
+          }
+        },
+        {
           "ruleId": "GHSA-68fv-2mgg-jv7q",
           "level": "warning",
           "message": {
@@ -7341,6 +7505,32 @@
           "level": "warning",
           "message": {
             "text": "[GHSA-jqfw-vq24-v9c3] vite 5.4.19: Vulnerable package vite"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "pnpm-lock.yaml",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 2823,
+                  "endLine": 2823
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "MEDIUM",
+            "category": "vulnerability",
+            "repository": "supabase/mcp"
+          }
+        },
+        {
+          "ruleId": "GHSA-p4f5-76q4-ffq7",
+          "level": "warning",
+          "message": {
+            "text": "[GHSA-p4f5-76q4-ffq7] vite 5.4.19: Vulnerable package vite"
           },
           "locations": [
             {

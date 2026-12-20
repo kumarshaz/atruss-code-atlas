@@ -1,8 +1,8 @@
 {
   "org": "zulip",
   "repository": "zulip-terminal",
-  "sha": "5578ed83a63f867385b252326cdd0aa942152ed5",
-  "analyzed_at": "2026-12-13T22:37:43Z",
+  "sha": "262087dada61e1fecd4d44ff4c7ca35059e62be4",
+  "analyzed_at": "2026-12-20T13:14:04Z",
   "workflows": [
     {
       "id": "codeql-analysis.yml",
@@ -17,7 +17,7 @@
         {
           "id": "analyse",
           "name": "Analyse",
-          "runner": "ubuntu-24.04",
+          "runner": "ubuntu-latest",
           "steps_count": 5,
           "needs": []
         }
@@ -104,70 +104,70 @@
         {
           "id": "mypy",
           "name": "Lint - Type consistency (mypy)",
-          "runner": "ubuntu-24.04",
+          "runner": "ubuntu-latest",
           "steps_count": 4,
           "needs": []
         },
         {
           "id": "ruff",
           "name": "Lint - PEP8 & more (ruff)",
-          "runner": "ubuntu-24.04",
+          "runner": "ubuntu-latest",
           "steps_count": 4,
           "needs": []
         },
         {
           "id": "isort",
           "name": "Lint - Import order (isort)",
-          "runner": "ubuntu-24.04",
+          "runner": "ubuntu-latest",
           "steps_count": 4,
           "needs": []
         },
         {
           "id": "black",
           "name": "Lint - Code format (black)",
-          "runner": "ubuntu-24.04",
+          "runner": "ubuntu-latest",
           "steps_count": 4,
           "needs": []
         },
         {
           "id": "spellcheck",
           "name": "Lint - Spellcheck (codespell, typos)",
-          "runner": "ubuntu-24.04",
+          "runner": "ubuntu-latest",
           "steps_count": 4,
           "needs": []
         },
         {
           "id": "hotkeys",
           "name": "Lint - Hotkeys & docs sync (lint-hotkeys)",
-          "runner": "ubuntu-24.04",
+          "runner": "ubuntu-latest",
           "steps_count": 4,
           "needs": []
         },
         {
           "id": "docstrings",
           "name": "Lint - Docstrings & docs sync (lint-docstring)",
-          "runner": "ubuntu-24.04",
+          "runner": "ubuntu-latest",
           "steps_count": 4,
           "needs": []
         },
         {
           "id": "gitlint",
           "name": "Lint - Commit text format (gitlint)",
-          "runner": "ubuntu-24.04",
+          "runner": "ubuntu-latest",
           "steps_count": 5,
           "needs": []
         },
         {
           "id": "base_pytest",
-          "name": "Install & test - CPython 3.7 (ubuntu), codecov",
-          "runner": "ubuntu-22.04",
+          "name": "Install & test - CPython 3.11 (ubuntu), codecov",
+          "runner": "ubuntu-latest",
           "steps_count": 8,
           "needs": []
         },
         {
           "id": "isolated-commits",
           "name": "Ensure isolated PR commits",
-          "runner": "ubuntu-24.04",
+          "runner": "ubuntu-latest",
           "steps_count": 3,
           "needs": [
             "mypy",
@@ -440,7 +440,7 @@
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/lint-and-test.yml",
           "start_line": 232,
-          "end_line": 279,
+          "end_line": 276,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         }
       ]

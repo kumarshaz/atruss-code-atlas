@@ -1,11 +1,11 @@
 {
   "repository": "grafana/k8s-monitoring-helm",
-  "sha": "40bf2ef1e661205a3433cc26252095eb34d6acc7",
+  "sha": "48e51466badb860a6a562b5164db4c82a1fea420",
   "ecosystem": "Container / Helm / IaC",
   "metrics": {
-    "files_analyzed": 891,
-    "loc": 335661,
-    "sloc": 287753,
+    "files_analyzed": 894,
+    "loc": 335931,
+    "sloc": 287961,
     "component_count": 250,
     "avg_cyclomatic_complexity": 0.0,
     "max_cyclomatic_complexity": 0,
@@ -17,7 +17,7 @@
     "dead_code_symbols": [],
     "file_complexities": [],
     "import_edges": [],
-    "test_file_count": 856,
+    "test_file_count": 862,
     "framework": "Helm Chart",
     "fitness_passed": true,
     "fitness_violation_count": 0
@@ -63,6 +63,10 @@
           "needs": "list-tests",
           "runs-on": "ubuntu-latest",
           "if": "needs.list-tests.outputs.tests != '[]'",
+          "permissions": {
+            "contents": "read",
+            "id-token": "write"
+          },
           "strategy": {
             "matrix": {
               "test": "${{ fromJson(needs.list-tests.outputs.tests) }}"
@@ -88,12 +92,17 @@
               }
             },
             {
+              "name": "Login to Docker Hub",
+              "if": "${{ github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository }}",
+              "uses": "grafana/shared-workflows/actions/dockerhub-login@3e6b757dee9d45b7c1b16d7f53b8cab2c9532ccb"
+            },
+            {
               "name": "Set up Helm",
               "uses": "azure/setup-helm@2f5e7bc67f1f9972ab16657bb795f36d8f04de0e"
             },
             {
               "name": "Install Flux CLI",
-              "uses": "fluxcd/flux2/action@23dcfe98fe672acdf44ecd9c60cbac41b57f5de8"
+              "uses": "fluxcd/flux2/action@efb8df68d7ecc2ad693d86f8472d27f6b65236ac"
             },
             {
               "name": "Check for cluster config",
@@ -156,7 +165,7 @@
           "id": "run-tests",
           "name": "Integration Test",
           "runner": "ubuntu-latest",
-          "steps_count": 10,
+          "steps_count": 11,
           "needs": [
             "list-tests"
           ],
@@ -183,7 +192,7 @@
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/integration-test.yml",
           "start_line": 56,
-          "end_line": 124,
+          "end_line": 134,
           "remediation": "Publish immutable build outputs with actions/upload-artifact or push signed container images before deploying."
         },
         {
@@ -205,7 +214,7 @@
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/integration-test.yml",
           "start_line": 56,
-          "end_line": 124,
+          "end_line": 134,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         }
       ],
@@ -245,12 +254,21 @@
         "markdown": {
           "name": "Markdown",
           "runs-on": "ubuntu-latest",
+          "permissions": {
+            "contents": "read",
+            "id-token": "write"
+          },
           "steps": [
             {
               "uses": "actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
               "with": {
                 "persist-credentials": "false"
               }
+            },
+            {
+              "name": "Login to Docker Hub",
+              "if": "${{ github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository }}",
+              "uses": "grafana/shared-workflows/actions/dockerhub-login@3e6b757dee9d45b7c1b16d7f53b8cab2c9532ccb"
             },
             {
               "name": "Lint markdown files",
@@ -281,12 +299,21 @@
         "alex": {
           "name": "Alex",
           "runs-on": "ubuntu-latest",
+          "permissions": {
+            "contents": "read",
+            "id-token": "write"
+          },
           "steps": [
             {
               "uses": "actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
               "with": {
                 "persist-credentials": "false"
               }
+            },
+            {
+              "name": "Login to Docker Hub",
+              "if": "${{ github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository }}",
+              "uses": "grafana/shared-workflows/actions/dockerhub-login@3e6b757dee9d45b7c1b16d7f53b8cab2c9532ccb"
             },
             {
               "name": "Check files for inappropriate language",
@@ -364,12 +391,21 @@
         "textlint": {
           "name": "Text files",
           "runs-on": "ubuntu-latest",
+          "permissions": {
+            "contents": "read",
+            "id-token": "write"
+          },
           "steps": [
             {
               "uses": "actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
               "with": {
                 "persist-credentials": "false"
               }
+            },
+            {
+              "name": "Login to Docker Hub",
+              "if": "${{ github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository }}",
+              "uses": "grafana/shared-workflows/actions/dockerhub-login@3e6b757dee9d45b7c1b16d7f53b8cab2c9532ccb"
             },
             {
               "name": "Lint text files",
@@ -403,7 +439,7 @@
           "id": "markdown",
           "name": "Markdown",
           "runner": "ubuntu-latest",
-          "steps_count": 2,
+          "steps_count": 3,
           "needs": [],
           "environment": null
         },
@@ -419,7 +455,7 @@
           "id": "alex",
           "name": "Alex",
           "runner": "ubuntu-latest",
-          "steps_count": 2,
+          "steps_count": 3,
           "needs": [],
           "environment": null
         },
@@ -459,7 +495,7 @@
           "id": "textlint",
           "name": "Text files",
           "runner": "ubuntu-latest",
-          "steps_count": 2,
+          "steps_count": 3,
           "needs": [],
           "environment": null
         },
@@ -498,7 +534,7 @@
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/lint.yaml",
           "start_line": 15,
-          "end_line": 23,
+          "end_line": 34,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         },
         {
@@ -508,8 +544,8 @@
           "message": "Job 'misspell' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/lint.yaml",
-          "start_line": 25,
-          "end_line": 35,
+          "start_line": 36,
+          "end_line": 46,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         },
         {
@@ -519,29 +555,7 @@
           "message": "Job 'alex' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/lint.yaml",
-          "start_line": 37,
-          "end_line": 45,
-          "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
-        },
-        {
-          "rule_id": "ATRUSS-PIPE-012",
-          "type": "NO_TIMEOUT",
-          "severity": "LOW",
-          "message": "Job 'shellcheck' omits 'timeout-minutes', risking 360-minute hung runners.",
-          "entity_type": "PIPELINE",
-          "file_source": ".github/workflows/lint.yaml",
-          "start_line": 47,
-          "end_line": 55,
-          "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
-        },
-        {
-          "rule_id": "ATRUSS-PIPE-012",
-          "type": "NO_TIMEOUT",
-          "severity": "LOW",
-          "message": "Job 'terraform' omits 'timeout-minutes', risking 360-minute hung runners.",
-          "entity_type": "PIPELINE",
-          "file_source": ".github/workflows/lint.yaml",
-          "start_line": 57,
+          "start_line": 48,
           "end_line": 67,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         },
@@ -549,7 +563,7 @@
           "rule_id": "ATRUSS-PIPE-012",
           "type": "NO_TIMEOUT",
           "severity": "LOW",
-          "message": "Job 'yamllint' omits 'timeout-minutes', risking 360-minute hung runners.",
+          "message": "Job 'shellcheck' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/lint.yaml",
           "start_line": 69,
@@ -560,11 +574,33 @@
           "rule_id": "ATRUSS-PIPE-012",
           "type": "NO_TIMEOUT",
           "severity": "LOW",
-          "message": "Job 'actionlint' omits 'timeout-minutes', risking 360-minute hung runners.",
+          "message": "Job 'terraform' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/lint.yaml",
           "start_line": 79,
-          "end_line": 86,
+          "end_line": 89,
+          "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
+        },
+        {
+          "rule_id": "ATRUSS-PIPE-012",
+          "type": "NO_TIMEOUT",
+          "severity": "LOW",
+          "message": "Job 'yamllint' omits 'timeout-minutes', risking 360-minute hung runners.",
+          "entity_type": "PIPELINE",
+          "file_source": ".github/workflows/lint.yaml",
+          "start_line": 91,
+          "end_line": 99,
+          "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
+        },
+        {
+          "rule_id": "ATRUSS-PIPE-012",
+          "type": "NO_TIMEOUT",
+          "severity": "LOW",
+          "message": "Job 'actionlint' omits 'timeout-minutes', risking 360-minute hung runners.",
+          "entity_type": "PIPELINE",
+          "file_source": ".github/workflows/lint.yaml",
+          "start_line": 101,
+          "end_line": 108,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         },
         {
@@ -574,8 +610,8 @@
           "message": "Job 'textlint' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/lint.yaml",
-          "start_line": 88,
-          "end_line": 96,
+          "start_line": 110,
+          "end_line": 129,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         },
         {
@@ -585,8 +621,8 @@
           "message": "Job 'alloy' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/lint.yaml",
-          "start_line": 98,
-          "end_line": 115,
+          "start_line": 131,
+          "end_line": 148,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         }
       ],
@@ -659,12 +695,11 @@
             {
               "name": "Fetch GCP Credentials from Vault",
               "id": "get-gcp-service-account-token",
-              "uses": "grafana/shared-workflows/actions/get-vault-secrets@a37de51f3d713a30a9e4b21bcdfbd38170020593",
+              "uses": "grafana/shared-workflows/actions/get-vault-secrets@9db747257befb42b5a69e806d2eb3f722110e0e0",
               "env": {
                 "VAULT_REPO_SECRET_NAME": "gcp"
               },
               "with": {
-                "export_env": false,
                 "repo_secrets": "GCP_SERVICE_ACCOUNT_TOKEN=${{ env.VAULT_REPO_SECRET_NAME }}:service-account-token"
               }
             },
@@ -709,18 +744,17 @@
             {
               "name": "Fetch AWS Credentials from Vault",
               "id": "get-aws-credentials",
-              "uses": "grafana/shared-workflows/actions/get-vault-secrets@a37de51f3d713a30a9e4b21bcdfbd38170020593",
+              "uses": "grafana/shared-workflows/actions/get-vault-secrets@9db747257befb42b5a69e806d2eb3f722110e0e0",
               "env": {
                 "VAULT_REPO_SECRET_NAME": "aws"
               },
               "with": {
-                "export_env": false,
                 "repo_secrets": "AWS_ACCESS_KEY_ID=${{ env.VAULT_REPO_SECRET_NAME }}:access-key-id\nAWS_SECRET_ACCESS_KEY=${{ env.VAULT_REPO_SECRET_NAME }}:secret-access-key\n"
               }
             },
             {
               "name": "Configure AWS Credentials",
-              "uses": "aws-actions/configure-aws-credentials@dc15517bef6b1d2dbba9c6871a971c61ecfbc08e",
+              "uses": "aws-actions/configure-aws-credentials@789683517d297d8e6dae7a179e3ab5483a61a739",
               "with": {
                 "aws-access-key-id": "${{ fromJSON(steps.get-aws-credentials.outputs.secrets).AWS_ACCESS_KEY_ID }}",
                 "aws-secret-access-key": "${{ fromJSON(steps.get-aws-credentials.outputs.secrets).AWS_SECRET_ACCESS_KEY }}",
@@ -744,12 +778,11 @@
             {
               "name": "Fetch Azure Credentials from Vault",
               "id": "get-azure-credentials",
-              "uses": "grafana/shared-workflows/actions/get-vault-secrets@a37de51f3d713a30a9e4b21bcdfbd38170020593",
+              "uses": "grafana/shared-workflows/actions/get-vault-secrets@9db747257befb42b5a69e806d2eb3f722110e0e0",
               "env": {
                 "VAULT_REPO_SECRET_NAME": "azure"
               },
               "with": {
-                "export_env": false,
                 "repo_secrets": "AZURE_CLIENT_ID=${{ env.VAULT_REPO_SECRET_NAME }}:client-id\nAZURE_CLIENT_SECRET=${{ env.VAULT_REPO_SECRET_NAME }}:client-secret\nAZURE_SUBSCRIPTION_ID=${{ env.VAULT_REPO_SECRET_NAME }}:subscription-id\nAZURE_TENANT_ID=${{ env.VAULT_REPO_SECRET_NAME }}:tenant-id\nAZURE_RESOURCE_GROUP=${{ env.VAULT_REPO_SECRET_NAME }}:resource-group\n"
               }
             },
@@ -825,8 +858,8 @@
           "message": "CRITICAL: Job 'eks' performs deployment without upstream test gates ('needs:' block is empty).",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/platform-test-cleanup.yml",
-          "start_line": 81,
-          "end_line": 134,
+          "start_line": 80,
+          "end_line": 132,
           "remediation": "Add a 'needs:' dependency on a test or verification job before executing deployment steps."
         },
         {
@@ -836,8 +869,8 @@
           "message": "CRITICAL: Job 'aks' performs deployment without upstream test gates ('needs:' block is empty).",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/platform-test-cleanup.yml",
-          "start_line": 135,
-          "end_line": 190,
+          "start_line": 133,
+          "end_line": 187,
           "remediation": "Add a 'needs:' dependency on a test or verification job before executing deployment steps."
         },
         {
@@ -847,8 +880,8 @@
           "message": "Workflow has build and deploy stages without artifact handoff (upload-artifact / container push).",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/platform-test-cleanup.yml",
-          "start_line": 81,
-          "end_line": 134,
+          "start_line": 80,
+          "end_line": 132,
           "remediation": "Publish immutable build outputs with actions/upload-artifact or push signed container images before deploying."
         },
         {
@@ -859,7 +892,7 @@
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/platform-test-cleanup.yml",
           "start_line": 38,
-          "end_line": 80,
+          "end_line": 79,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         },
         {
@@ -869,8 +902,8 @@
           "message": "Job 'eks' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/platform-test-cleanup.yml",
-          "start_line": 81,
-          "end_line": 134,
+          "start_line": 80,
+          "end_line": 132,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         },
         {
@@ -880,8 +913,8 @@
           "message": "Job 'aks' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/platform-test-cleanup.yml",
-          "start_line": 135,
-          "end_line": 190,
+          "start_line": 133,
+          "end_line": 187,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         },
         {
@@ -891,8 +924,8 @@
           "message": "Job 'gke' step 2 uses cloud authentication without OIDC 'id-token: write' or relies on static cloud keys.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/platform-test-cleanup.yml",
-          "start_line": 55,
-          "end_line": 55,
+          "start_line": 54,
+          "end_line": 54,
           "remediation": "Configure short-lived OIDC federation with 'permissions: id-token: write' and replace long-lived static cloud keys."
         },
         {
@@ -902,8 +935,8 @@
           "message": "Job 'eks' step 3 uses cloud authentication without OIDC 'id-token: write' or relies on static cloud keys.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/platform-test-cleanup.yml",
-          "start_line": 111,
-          "end_line": 111,
+          "start_line": 109,
+          "end_line": 109,
           "remediation": "Configure short-lived OIDC federation with 'permissions: id-token: write' and replace long-lived static cloud keys."
         },
         {
@@ -913,8 +946,8 @@
           "message": "Job 'aks' step 2 uses cloud authentication without OIDC 'id-token: write' or relies on static cloud keys.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/platform-test-cleanup.yml",
-          "start_line": 157,
-          "end_line": 157,
+          "start_line": 154,
+          "end_line": 154,
           "remediation": "Configure short-lived OIDC federation with 'permissions: id-token: write' and replace long-lived static cloud keys."
         }
       ],
@@ -1017,12 +1050,16 @@
               }
             },
             {
+              "name": "Login to Docker Hub",
+              "uses": "grafana/shared-workflows/actions/dockerhub-login@3e6b757dee9d45b7c1b16d7f53b8cab2c9532ccb"
+            },
+            {
               "name": "Set up Helm",
               "uses": "azure/setup-helm@2f5e7bc67f1f9972ab16657bb795f36d8f04de0e"
             },
             {
               "name": "Setup Flux CLI",
-              "uses": "fluxcd/flux2/action@23dcfe98fe672acdf44ecd9c60cbac41b57f5de8"
+              "uses": "fluxcd/flux2/action@efb8df68d7ecc2ad693d86f8472d27f6b65236ac"
             },
             {
               "name": "Check for cluster config",
@@ -1045,12 +1082,11 @@
               "name": "Fetch Azure Credentials from Vault",
               "if": "${{ steps.check-cluster-config.outputs.cluster-type == 'aks' }}",
               "id": "get-azure-credentials",
-              "uses": "grafana/shared-workflows/actions/get-vault-secrets@a37de51f3d713a30a9e4b21bcdfbd38170020593",
+              "uses": "grafana/shared-workflows/actions/get-vault-secrets@9db747257befb42b5a69e806d2eb3f722110e0e0",
               "env": {
                 "VAULT_REPO_SECRET_NAME": "azure"
               },
               "with": {
-                "export_env": false,
                 "repo_secrets": "AZURE_CLIENT_ID=${{ env.VAULT_REPO_SECRET_NAME }}:client-id\nAZURE_CLIENT_SECRET=${{ env.VAULT_REPO_SECRET_NAME }}:client-secret\nAZURE_SUBSCRIPTION_ID=${{ env.VAULT_REPO_SECRET_NAME }}:subscription-id\nAZURE_TENANT_ID=${{ env.VAULT_REPO_SECRET_NAME }}:tenant-id\nAZURE_RESOURCE_GROUP=${{ env.VAULT_REPO_SECRET_NAME }}:resource-group\n"
               }
             },
@@ -1059,7 +1095,7 @@
               "if": "${{ steps.check-cluster-config.outputs.cluster-type == 'aks' }}",
               "uses": "azure/login@a641126d1b8aa4d1fa005f4f92df94a3a4c4c906",
               "with": {
-                "creds": "{\"clientId\":\"${{ fromJSON(steps.get-azure-credentials.outputs.secrets).AZURE_CLIENT_ID }}\", \"clientSecret\":\"${{ fromJSON(steps.get-azure-credentials.outputs.secrets).AZURE_CLIENT_SECRET }}\", \"tenantId\":\"${{ fromJSON(steps.get-azure-credentials.outputs.secrets).AZURE_TENANT_ID }}\", \"subscriptionId\":\"${{ fromJSON(steps.get-azure-credentials.outputs.secrets).AZURE_SUBSCRIPTION_ID }}\"}"
+                "creds": "{\"clientId\":\"${{ fromJSON(steps.get-azure-credentials.outputs.secrets || '{}').AZURE_CLIENT_ID }}\", \"clientSecret\":\"${{ fromJSON(steps.get-azure-credentials.outputs.secrets || '{}').AZURE_CLIENT_SECRET }}\", \"tenantId\":\"${{ fromJSON(steps.get-azure-credentials.outputs.secrets || '{}').AZURE_TENANT_ID }}\", \"subscriptionId\":\"${{ fromJSON(steps.get-azure-credentials.outputs.secrets || '{}').AZURE_SUBSCRIPTION_ID }}\"}"
               }
             },
             {
@@ -1082,22 +1118,21 @@
               "name": "Fetch AWS Credentials from Vault",
               "if": "${{ steps.check-cluster-config.outputs.cluster-type == 'eks' }}",
               "id": "get-aws-credentials",
-              "uses": "grafana/shared-workflows/actions/get-vault-secrets@a37de51f3d713a30a9e4b21bcdfbd38170020593",
+              "uses": "grafana/shared-workflows/actions/get-vault-secrets@9db747257befb42b5a69e806d2eb3f722110e0e0",
               "env": {
                 "VAULT_REPO_SECRET_NAME": "aws"
               },
               "with": {
-                "export_env": false,
                 "repo_secrets": "AWS_ACCESS_KEY_ID=${{ env.VAULT_REPO_SECRET_NAME }}:access-key-id\nAWS_SECRET_ACCESS_KEY=${{ env.VAULT_REPO_SECRET_NAME }}:secret-access-key\n"
               }
             },
             {
               "name": "Configure AWS Credentials",
               "if": "${{ steps.check-cluster-config.outputs.cluster-type == 'eks' }}",
-              "uses": "aws-actions/configure-aws-credentials@dc15517bef6b1d2dbba9c6871a971c61ecfbc08e",
+              "uses": "aws-actions/configure-aws-credentials@789683517d297d8e6dae7a179e3ab5483a61a739",
               "with": {
-                "aws-access-key-id": "${{ fromJSON(steps.get-aws-credentials.outputs.secrets).AWS_ACCESS_KEY_ID }}",
-                "aws-secret-access-key": "${{ fromJSON(steps.get-aws-credentials.outputs.secrets).AWS_SECRET_ACCESS_KEY }}",
+                "aws-access-key-id": "${{ fromJSON(steps.get-aws-credentials.outputs.secrets || '{}').AWS_ACCESS_KEY_ID }}",
+                "aws-secret-access-key": "${{ fromJSON(steps.get-aws-credentials.outputs.secrets || '{}').AWS_SECRET_ACCESS_KEY }}",
                 "aws-region": "ap-northeast-2"
               }
             },
@@ -1113,12 +1148,11 @@
               "name": "Fetch GCP Credentials from Vault",
               "if": "${{ steps.check-cluster-config.outputs.cluster-type == 'gke' || steps.check-cluster-config.outputs.cluster-type == 'gke-autopilot' ||steps.check-cluster-config.outputs.cluster-type == 'openshift' }}",
               "id": "get-gcp-service-account-token",
-              "uses": "grafana/shared-workflows/actions/get-vault-secrets@a37de51f3d713a30a9e4b21bcdfbd38170020593",
+              "uses": "grafana/shared-workflows/actions/get-vault-secrets@9db747257befb42b5a69e806d2eb3f722110e0e0",
               "env": {
                 "VAULT_REPO_SECRET_NAME": "gcp"
               },
               "with": {
-                "export_env": false,
                 "repo_secrets": "GCP_SERVICE_ACCOUNT_TOKEN=${{ env.VAULT_REPO_SECRET_NAME }}:service-account-token"
               }
             },
@@ -1127,7 +1161,7 @@
               "if": "${{ steps.check-cluster-config.outputs.cluster-type == 'gke' || steps.check-cluster-config.outputs.cluster-type == 'gke-autopilot' || steps.check-cluster-config.outputs.cluster-type == 'openshift' }}",
               "uses": "google-github-actions/auth@7c6bc770dae815cd3e89ee6cdf493a5fab2cc093",
               "with": {
-                "credentials_json": "${{ fromJSON(steps.get-gcp-service-account-token.outputs.secrets).GCP_SERVICE_ACCOUNT_TOKEN }}"
+                "credentials_json": "${{ fromJSON(steps.get-gcp-service-account-token.outputs.secrets || '{}').GCP_SERVICE_ACCOUNT_TOKEN }}"
               }
             },
             {
@@ -1141,7 +1175,8 @@
             },
             {
               "name": "Fetch Grafana Cloud Credentials from Vault",
-              "uses": "grafana/shared-workflows/actions/get-vault-secrets@a37de51f3d713a30a9e4b21bcdfbd38170020593",
+              "id": "get-grafana-cloud-secrets",
+              "uses": "grafana/shared-workflows/actions/get-vault-secrets@9db747257befb42b5a69e806d2eb3f722110e0e0",
               "env": {
                 "VAULT_REPO_SECRET_NAME": "grafana-cloud"
               },
@@ -1151,8 +1186,9 @@
             },
             {
               "name": "Fetch Fleet Management provisioning credentials from Vault",
+              "id": "get-fleet-secrets",
               "if": "${{ startsWith(matrix.test, 'grafana-cloud/ihub') }}",
-              "uses": "grafana/shared-workflows/actions/get-vault-secrets@a37de51f3d713a30a9e4b21bcdfbd38170020593",
+              "uses": "grafana/shared-workflows/actions/get-vault-secrets@9db747257befb42b5a69e806d2eb3f722110e0e0",
               "env": {
                 "VAULT_REPO_SECRET_NAME": "grafana-cloud"
               },
@@ -1184,7 +1220,16 @@
                 "KUBECONFIG": "${{ github.workspace }}/source/charts/k8s-monitoring/tests/platform/${{ matrix.test }}/kubeconfig.yaml",
                 "TEST_DIRECTORY": "source/charts/k8s-monitoring/tests/platform/${{ matrix.test }}",
                 "CREATE_CLUSTER": false,
-                "DELETE_CLUSTER": false
+                "DELETE_CLUSTER": false,
+                "GRAFANA_CLOUD_FLEET_MGMT_USER": "${{ fromJSON(steps.get-grafana-cloud-secrets.outputs.secrets).GRAFANA_CLOUD_FLEET_MGMT_USER }}",
+                "GRAFANA_CLOUD_FLEET_MGMT_TOKEN": "${{ fromJSON(steps.get-grafana-cloud-secrets.outputs.secrets).GRAFANA_CLOUD_FLEET_MGMT_TOKEN }}",
+                "GRAFANA_CLOUD_METRICS_USERNAME": "${{ fromJSON(steps.get-grafana-cloud-secrets.outputs.secrets).GRAFANA_CLOUD_METRICS_USERNAME }}",
+                "GRAFANA_CLOUD_LOGS_USERNAME": "${{ fromJSON(steps.get-grafana-cloud-secrets.outputs.secrets).GRAFANA_CLOUD_LOGS_USERNAME }}",
+                "GRAFANA_CLOUD_TRACES_USERNAME": "${{ fromJSON(steps.get-grafana-cloud-secrets.outputs.secrets).GRAFANA_CLOUD_TRACES_USERNAME }}",
+                "GRAFANA_CLOUD_OTLP_USERNAME": "${{ fromJSON(steps.get-grafana-cloud-secrets.outputs.secrets).GRAFANA_CLOUD_OTLP_USERNAME }}",
+                "GRAFANA_CLOUD_RW_POLICY_TOKEN": "${{ fromJSON(steps.get-grafana-cloud-secrets.outputs.secrets).GRAFANA_CLOUD_RW_POLICY_TOKEN }}",
+                "GRAFANA_TOKEN": "${{ fromJSON(steps.get-fleet-secrets.outputs.secrets || '{}').GRAFANA_TOKEN }}",
+                "GRAFANA_CLOUD_TOKEN": "${{ fromJSON(steps.get-fleet-secrets.outputs.secrets || '{}').GRAFANA_CLOUD_TOKEN }}"
               },
               "run": "make -C \"${TEST_DIRECTORY}\" clean all\nhelm-chart-toolbox/tools/helm-test/helm-test \"${TEST_DIRECTORY}\"\n"
             },
@@ -1213,7 +1258,9 @@
               "name": "Teardown Fleet Management pipelines",
               "if": "${{ always() && startsWith(matrix.test, 'grafana-cloud/ihub') }}",
               "env": {
-                "TEST_DIRECTORY": "source/charts/k8s-monitoring/tests/platform/${{ matrix.test }}"
+                "TEST_DIRECTORY": "source/charts/k8s-monitoring/tests/platform/${{ matrix.test }}",
+                "GRAFANA_TOKEN": "${{ fromJSON(steps.get-fleet-secrets.outputs.secrets || '{}').GRAFANA_TOKEN }}",
+                "GRAFANA_CLOUD_TOKEN": "${{ fromJSON(steps.get-fleet-secrets.outputs.secrets || '{}').GRAFANA_CLOUD_TOKEN }}"
               },
               "run": "make -C \"${TEST_DIRECTORY}\" teardown"
             }
@@ -1233,7 +1280,7 @@
           "id": "run-tests",
           "name": "Platform Test",
           "runner": "ubuntu-latest",
-          "steps_count": 24,
+          "steps_count": 25,
           "needs": [
             "list-tests"
           ],
@@ -1252,9 +1299,9 @@
         "[CRITICAL] HARDCODED_SECRET: Potential hardcoded credential in job 'run-tests' step env 'VAULT_REPO_SECRET_NAME'. Use GitHub Secrets instead.",
         "[LOW] NO_TIMEOUT: Job 'list-tests' omits 'timeout-minutes', risking 360-minute hung runners.",
         "[LOW] NO_TIMEOUT: Job 'run-tests' omits 'timeout-minutes', risking 360-minute hung runners.",
-        "[HIGH] STATIC_CLOUD_CREDENTIALS: Job 'run-tests' step 8 uses cloud authentication without OIDC 'id-token: write' or relies on static cloud keys.",
-        "[HIGH] STATIC_CLOUD_CREDENTIALS: Job 'run-tests' step 12 uses cloud authentication without OIDC 'id-token: write' or relies on static cloud keys.",
-        "[HIGH] STATIC_CLOUD_CREDENTIALS: Job 'run-tests' step 15 uses cloud authentication without OIDC 'id-token: write' or relies on static cloud keys."
+        "[HIGH] STATIC_CLOUD_CREDENTIALS: Job 'run-tests' step 9 uses cloud authentication without OIDC 'id-token: write' or relies on static cloud keys.",
+        "[HIGH] STATIC_CLOUD_CREDENTIALS: Job 'run-tests' step 13 uses cloud authentication without OIDC 'id-token: write' or relies on static cloud keys.",
+        "[HIGH] STATIC_CLOUD_CREDENTIALS: Job 'run-tests' step 16 uses cloud authentication without OIDC 'id-token: write' or relies on static cloud keys."
       ],
       "anti_patterns": [
         {
@@ -1265,7 +1312,7 @@
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/platform-test.yml",
           "start_line": 65,
-          "end_line": 318,
+          "end_line": 332,
           "remediation": "Publish immutable build outputs with actions/upload-artifact or push signed container images before deploying."
         },
         {
@@ -1275,8 +1322,8 @@
           "message": "Potential hardcoded credential in job 'run-tests' step env 'VAULT_REPO_SECRET_NAME'. Use GitHub Secrets instead.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/platform-test.yml",
-          "start_line": 217,
-          "end_line": 217,
+          "start_line": 219,
+          "end_line": 219,
           "remediation": "Remove literal secret values and reference encrypted GitHub Secrets via ${{ secrets.SECRET_NAME }} or OIDC federation."
         },
         {
@@ -1286,8 +1333,8 @@
           "message": "Potential hardcoded credential in job 'run-tests' step env 'VAULT_REPO_SECRET_NAME'. Use GitHub Secrets instead.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/platform-test.yml",
-          "start_line": 232,
-          "end_line": 232,
+          "start_line": 235,
+          "end_line": 235,
           "remediation": "Remove literal secret values and reference encrypted GitHub Secrets via ${{ secrets.SECRET_NAME }} or OIDC federation."
         },
         {
@@ -1309,40 +1356,40 @@
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/platform-test.yml",
           "start_line": 65,
-          "end_line": 318,
+          "end_line": 332,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         },
         {
           "rule_id": "ATRUSS-PIPE-014",
           "type": "STATIC_CLOUD_CREDENTIALS",
           "severity": "HIGH",
-          "message": "Job 'run-tests' step 8 uses cloud authentication without OIDC 'id-token: write' or relies on static cloud keys.",
+          "message": "Job 'run-tests' step 9 uses cloud authentication without OIDC 'id-token: write' or relies on static cloud keys.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/platform-test.yml",
-          "start_line": 135,
-          "end_line": 135,
+          "start_line": 138,
+          "end_line": 138,
           "remediation": "Configure short-lived OIDC federation with 'permissions: id-token: write' and replace long-lived static cloud keys."
         },
         {
           "rule_id": "ATRUSS-PIPE-014",
           "type": "STATIC_CLOUD_CREDENTIALS",
           "severity": "HIGH",
-          "message": "Job 'run-tests' step 12 uses cloud authentication without OIDC 'id-token: write' or relies on static cloud keys.",
+          "message": "Job 'run-tests' step 13 uses cloud authentication without OIDC 'id-token: write' or relies on static cloud keys.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/platform-test.yml",
-          "start_line": 174,
-          "end_line": 174,
+          "start_line": 176,
+          "end_line": 176,
           "remediation": "Configure short-lived OIDC federation with 'permissions: id-token: write' and replace long-lived static cloud keys."
         },
         {
           "rule_id": "ATRUSS-PIPE-014",
           "type": "STATIC_CLOUD_CREDENTIALS",
           "severity": "HIGH",
-          "message": "Job 'run-tests' step 15 uses cloud authentication without OIDC 'id-token: write' or relies on static cloud keys.",
+          "message": "Job 'run-tests' step 16 uses cloud authentication without OIDC 'id-token: write' or relies on static cloud keys.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/platform-test.yml",
-          "start_line": 202,
-          "end_line": 202,
+          "start_line": 203,
+          "end_line": 203,
           "remediation": "Configure short-lived OIDC federation with 'permissions: id-token: write' and replace long-lived static cloud keys."
         }
       ],
@@ -1871,6 +1918,10 @@
           "name": "Unit Test",
           "needs": "detect-changed-charts",
           "runs-on": "ubuntu-latest",
+          "permissions": {
+            "contents": "read",
+            "id-token": "write"
+          },
           "strategy": {
             "matrix": {
               "dir": "${{ fromJson(needs.detect-changed-charts.outputs.changed_charts) }}"
@@ -1885,6 +1936,11 @@
               "with": {
                 "persist-credentials": "false"
               }
+            },
+            {
+              "name": "Login to Docker Hub",
+              "if": "${{ github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository }}",
+              "uses": "grafana/shared-workflows/actions/dockerhub-login@3e6b757dee9d45b7c1b16d7f53b8cab2c9532ccb"
             },
             {
               "name": "Set up Helm",
@@ -1903,6 +1959,10 @@
           "name": "Lint Helm",
           "needs": "detect-changed-charts",
           "runs-on": "ubuntu-latest",
+          "permissions": {
+            "contents": "read",
+            "id-token": "write"
+          },
           "strategy": {
             "matrix": {
               "dir": "${{ fromJson(needs.detect-changed-charts.outputs.changed_charts) }}"
@@ -1917,6 +1977,11 @@
               "with": {
                 "persist-credentials": "false"
               }
+            },
+            {
+              "name": "Login to Docker Hub",
+              "if": "${{ github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository }}",
+              "uses": "grafana/shared-workflows/actions/dockerhub-login@3e6b757dee9d45b7c1b16d7f53b8cab2c9532ccb"
             },
             {
               "name": "Set up Helm",
@@ -1975,6 +2040,10 @@
           "name": "Test Feature Charts",
           "needs": "detect-changed-charts",
           "runs-on": "ubuntu-latest",
+          "permissions": {
+            "contents": "read",
+            "id-token": "write"
+          },
           "strategy": {
             "matrix": {
               "dir": "${{ fromJson(needs.detect-changed-charts.outputs.changed_charts) }}"
@@ -1989,6 +2058,11 @@
               "with": {
                 "persist-credentials": "false"
               }
+            },
+            {
+              "name": "Login to Docker Hub",
+              "if": "${{ github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository }}",
+              "uses": "grafana/shared-workflows/actions/dockerhub-login@3e6b757dee9d45b7c1b16d7f53b8cab2c9532ccb"
             },
             {
               "name": "Set up Helm",
@@ -2011,6 +2085,10 @@
           "name": "Check Generated Files",
           "needs": "detect-changed-charts",
           "runs-on": "ubuntu-latest",
+          "permissions": {
+            "contents": "read",
+            "id-token": "write"
+          },
           "strategy": {
             "matrix": {
               "dir": "${{ fromJson(needs.detect-changed-charts.outputs.changed_charts) }}"
@@ -2025,6 +2103,11 @@
               "with": {
                 "persist-credentials": "false"
               }
+            },
+            {
+              "name": "Login to Docker Hub",
+              "if": "${{ github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository }}",
+              "uses": "grafana/shared-workflows/actions/dockerhub-login@3e6b757dee9d45b7c1b16d7f53b8cab2c9532ccb"
             },
             {
               "name": "Set up Helm",
@@ -2064,7 +2147,7 @@
           "id": "unittest",
           "name": "Unit Test",
           "runner": "ubuntu-latest",
-          "steps_count": 3,
+          "steps_count": 4,
           "needs": [
             "detect-changed-charts"
           ],
@@ -2074,7 +2157,7 @@
           "id": "lint-helm",
           "name": "Lint Helm",
           "runner": "ubuntu-latest",
-          "steps_count": 4,
+          "steps_count": 5,
           "needs": [
             "detect-changed-charts"
           ],
@@ -2094,7 +2177,7 @@
           "id": "test-features",
           "name": "Test Feature Charts",
           "runner": "ubuntu-latest",
-          "steps_count": 4,
+          "steps_count": 5,
           "needs": [
             "detect-changed-charts"
           ],
@@ -2104,7 +2187,7 @@
           "id": "check-generated-files",
           "name": "Check Generated Files",
           "runner": "ubuntu-latest",
-          "steps_count": 5,
+          "steps_count": 6,
           "needs": [
             "detect-changed-charts"
           ],
@@ -2136,8 +2219,8 @@
           "message": "HIGH: Job 'lint-helm' performs deployment without an upstream test job in its 'needs:' chain.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/unit-test.yml",
-          "start_line": 103,
-          "end_line": 127,
+          "start_line": 113,
+          "end_line": 147,
           "remediation": "Add a 'needs:' dependency on a test or verification job before executing deployment steps."
         },
         {
@@ -2147,8 +2230,8 @@
           "message": "HIGH: Job 'lint-configs' performs deployment without an upstream test job in its 'needs:' chain.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/unit-test.yml",
-          "start_line": 129,
-          "end_line": 160,
+          "start_line": 149,
+          "end_line": 180,
           "remediation": "Add a 'needs:' dependency on a test or verification job before executing deployment steps."
         },
         {
@@ -2159,7 +2242,7 @@
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/unit-test.yml",
           "start_line": 80,
-          "end_line": 101,
+          "end_line": 111,
           "remediation": "Publish immutable build outputs with actions/upload-artifact or push signed container images before deploying."
         },
         {
@@ -2181,7 +2264,7 @@
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/unit-test.yml",
           "start_line": 80,
-          "end_line": 101,
+          "end_line": 111,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         },
         {
@@ -2191,8 +2274,8 @@
           "message": "Job 'lint-helm' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/unit-test.yml",
-          "start_line": 103,
-          "end_line": 127,
+          "start_line": 113,
+          "end_line": 147,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         },
         {
@@ -2202,8 +2285,8 @@
           "message": "Job 'lint-configs' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/unit-test.yml",
-          "start_line": 129,
-          "end_line": 160,
+          "start_line": 149,
+          "end_line": 180,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         },
         {
@@ -2213,8 +2296,8 @@
           "message": "Job 'test-features' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/unit-test.yml",
-          "start_line": 162,
-          "end_line": 186,
+          "start_line": 182,
+          "end_line": 216,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         },
         {
@@ -2224,8 +2307,8 @@
           "message": "Job 'check-generated-files' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/unit-test.yml",
-          "start_line": 188,
-          "end_line": 241,
+          "start_line": 218,
+          "end_line": 281,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         }
       ],
@@ -3251,6 +3334,12 @@
       "line": 1
     },
     {
+      "name": "cri_test",
+      "type": "module",
+      "file": "charts/k8s-monitoring/charts/feature-pod-logs-objects/tests/cri_test.yaml",
+      "line": 1
+    },
+    {
       "name": "default_test",
       "type": "module",
       "file": "charts/k8s-monitoring/charts/feature-pod-logs-objects/tests/default_test.yaml",
@@ -3278,6 +3367,12 @@
       "name": "collector_validation_test",
       "type": "module",
       "file": "charts/k8s-monitoring/charts/feature-pod-logs-via-kubernetes-api/tests/collector_validation_test.yaml",
+      "line": 1
+    },
+    {
+      "name": "cri_test",
+      "type": "module",
+      "file": "charts/k8s-monitoring/charts/feature-pod-logs-via-kubernetes-api/tests/cri_test.yaml",
       "line": 1
     },
     {
@@ -3326,6 +3421,12 @@
       "name": "collector_validation_test",
       "type": "module",
       "file": "charts/k8s-monitoring/charts/feature-pod-logs-via-loki/tests/collector_validation_test.yaml",
+      "line": 1
+    },
+    {
+      "name": "cri_test",
+      "type": "module",
+      "file": "charts/k8s-monitoring/charts/feature-pod-logs-via-loki/tests/cri_test.yaml",
       "line": 1
     },
     {
@@ -3830,24 +3931,6 @@
       "name": "custom-values",
       "type": "module",
       "file": "charts/k8s-monitoring/destinations/custom-values.yaml",
-      "line": 1
-    },
-    {
-      "name": "loki-stdout-values",
-      "type": "module",
-      "file": "charts/k8s-monitoring/destinations/loki-stdout-values.yaml",
-      "line": 1
-    },
-    {
-      "name": "loki-values",
-      "type": "module",
-      "file": "charts/k8s-monitoring/destinations/loki-values.yaml",
-      "line": 1
-    },
-    {
-      "name": "nop-values",
-      "type": "module",
-      "file": "charts/k8s-monitoring/destinations/nop-values.yaml",
       "line": 1
     }
   ],

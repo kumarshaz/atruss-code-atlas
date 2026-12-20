@@ -2,7 +2,7 @@
   "$schema": "http://cyclonedx.org/schema/bom-1.6.schema.json",
   "bomFormat": "CycloneDX",
   "specVersion": "1.6",
-  "serialNumber": "urn:uuid:864e02cc-3ac5-46fa-8604-40a9c6fbf7a0",
+  "serialNumber": "urn:uuid:12561825-9d1f-48cf-84b9-2c06b1fcaeef",
   "version": 1,
   "metadata": {
     "tools": {
@@ -16,9 +16,9 @@
     },
     "component": {
       "type": "application",
-      "bom-ref": "pkg:github/nextcloud/user_saml@2e4d08ed3898ad5b01ee09664af24bbcfc1635b3",
+      "bom-ref": "pkg:github/nextcloud/user_saml@8d16984b129843209517c056d083a9069157f078",
       "name": "nextcloud/user_saml",
-      "version": "2e4d08ed3898ad5b01ee09664af24bbcfc1635b3"
+      "version": "8d16984b129843209517c056d083a9069157f078"
     }
   },
   "components": [
@@ -28,7 +28,7 @@
       "name": "bamarni/composer-bin-plugin",
       "version": "1.8",
       "purl": "pkg:composer/bamarni/composer-bin-plugin@1.8",
-      "scope": "optional",
+      "scope": "required",
       "properties": [
         {
           "name": "atruss:ecosystem",
@@ -36,7 +36,7 @@
         },
         {
           "name": "atruss:is_direct",
-          "value": "false"
+          "value": "true"
         },
         {
           "name": "atruss:manifest_files",
@@ -107,6 +107,28 @@
         {
           "name": "atruss:manifest_files",
           "value": "tests/integration/composer.json"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:composer/humbug/php-scoper@0.18.7",
+      "name": "humbug/php-scoper",
+      "version": "0.18.7",
+      "purl": "pkg:composer/humbug/php-scoper@0.18.7",
+      "scope": "required",
+      "properties": [
+        {
+          "name": "atruss:ecosystem",
+          "value": "composer"
+        },
+        {
+          "name": "atruss:is_direct",
+          "value": "true"
+        },
+        {
+          "name": "atruss:manifest_files",
+          "value": "vendor-bin/php-scoper/composer.json"
         }
       ]
     },
@@ -23844,10 +23866,10 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:npm/vite@7.3.7",
+      "bom-ref": "pkg:npm/vite@7.3.8",
       "name": "vite",
-      "version": "7.3.7",
-      "purl": "pkg:npm/vite@7.3.7",
+      "version": "7.3.8",
+      "purl": "pkg:npm/vite@7.3.8",
       "scope": "required",
       "licenses": [
         {
@@ -24570,9 +24592,11 @@
   ],
   "dependencies": [
     {
-      "ref": "pkg:github/nextcloud/user_saml@2e4d08ed3898ad5b01ee09664af24bbcfc1635b3",
+      "ref": "pkg:github/nextcloud/user_saml@8d16984b129843209517c056d083a9069157f078",
       "dependsOn": [
+        "pkg:composer/bamarni/composer-bin-plugin@1.8",
         "pkg:composer/firebase/php-jwt@7.0",
+        "pkg:composer/humbug/php-scoper@0.18.7",
         "pkg:composer/onelogin/php-saml@4.2",
         "pkg:npm/%40nextcloud/axios@2.5.2",
         "pkg:npm/%40nextcloud/browserslist-config@3.1.2",
@@ -24594,7 +24618,7 @@
         "pkg:npm/ts-node@10.9.2",
         "pkg:npm/tslib@2.8.1",
         "pkg:npm/typescript@5.9.3",
-        "pkg:npm/vite@7.3.7",
+        "pkg:npm/vite@7.3.8",
         "pkg:npm/vue-material-design-icons@5.3.1",
         "pkg:npm/vue@3.5.44"
       ]
@@ -24613,6 +24637,10 @@
     },
     {
       "ref": "pkg:composer/guzzlehttp/guzzle@8.0",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:composer/humbug/php-scoper@0.18.7",
       "dependsOn": []
     },
     {
@@ -27900,7 +27928,7 @@
       "dependsOn": []
     },
     {
-      "ref": "pkg:npm/vite@7.3.7",
+      "ref": "pkg:npm/vite@7.3.8",
       "dependsOn": []
     },
     {
@@ -28315,6 +28343,72 @@
           "versions": [
             {
               "version": "9.0.9",
+              "status": "affected"
+            }
+          ]
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "UNREACHABLE_DORMANT"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "package-lock.json"
+        }
+      ]
+    },
+    {
+      "id": "GHSA-rfgr-cjwv-66j6",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/GHSA-rfgr-cjwv-66j6"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:npm/semver@7.5.4",
+          "versions": [
+            {
+              "version": "7.5.4",
+              "status": "affected"
+            }
+          ]
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "UNREACHABLE_DORMANT"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "package-lock.json"
+        }
+      ]
+    },
+    {
+      "id": "GHSA-rfgr-cjwv-66j6",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/GHSA-rfgr-cjwv-66j6"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:npm/semver@7.7.4",
+          "versions": [
+            {
+              "version": "7.7.4",
               "status": "affected"
             }
           ]

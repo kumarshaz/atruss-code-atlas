@@ -6,7 +6,7 @@ description: Arc42 and Pipeline report for bitwarden/directory-connector
 # Repository Architecture Analysis: bitwarden/directory-connector
 
 ## Metadata
-- **SHA**: `b765632fd7b61d4e8b3c179a970313f2a1357f37`
+- **SHA**: `78fbcc78029096fa665b3e8037267cbaefa653a0`
 - **Primary Ecosystem**: JavaScript/TypeScript
 
 ## Quality Metrics
@@ -33,7 +33,7 @@ description: Arc42 and Pipeline report for bitwarden/directory-connector
 
 ## Context
 - **Repository**: `bitwarden/directory-connector`
-- **SHA**: `b765632fd7b61d4e8b3c179a970313f2a1357f37`
+- **SHA**: `78fbcc78029096fa665b3e8037267cbaefa653a0`
 - **Ecosystem**: JavaScript/TypeScript
 - **Framework**: Angular
 
@@ -155,17 +155,17 @@ Showing top 60 representative components out of 72 across 6 module group(s):
 
 ## 6-Dimension Repository Scorecard
 
-- **Overall Grade**: `F` (38.13/100)
-- **Technical Debt Score**: 61.87
-- **Estimated Remediation Effort**: 311.95h
+- **Overall Grade**: `F` (38.06/100)
+- **Technical Debt Score**: 61.94
+- **Estimated Remediation Effort**: 330.97h
 
 | Dimension | Grade | Score | Weight | Details |
 | :--- | :---: | :---: | :---: | :--- |
 | Code Quality | `F` | 30.00 | 0.20 | avg_cc=2.82, max_cc=36, duplication=73.66%, dead_code=15 |
-| Dependency Health | `A` | 99.18 | 0.15 | dependencies=2263, outdated=0, vulnerable=37, has_lockfile=True |
+| Dependency Health | `A` | 98.76 | 0.15 | dependencies=2257, outdated=0, vulnerable=56, has_lockfile=True |
 | Maintainability | `F` | 0.00 | 0.15 | avg_cognitive=2.37, max_cognitive=66, fitness_violations=53, oversized_files=4 |
 | Pipeline Health | `F` | 45.00 | 0.15 | workflows=11, operational_antipatterns=18, parallel_branches=True |
-| Security | `F` | 0.00 | 0.20 | vulnerabilities=81, secrets=7, pipeline_security_findings=25 |
+| Security | `F` | 0.00 | 0.20 | vulnerabilities=100, secrets=7, pipeline_security_findings=25 |
 | Test Coverage | `C` | 70.00 | 0.15 | coverage=unavailable, ci_test_job=True, test_files_detected=True |
 
 ## Architecture Fitness & Workspace Boundaries
@@ -214,7 +214,7 @@ Showing top 60 representative components out of 72 across 6 module group(s):
 
 ## Supply Chain Dependencies, Vulnerabilities & Secrets
 
-- **Dependencies Parsed**: 2263 | **Vulnerabilities**: 81 | **Secrets**: 7
+- **Dependencies Parsed**: 2257 | **Vulnerabilities**: 100 | **Secrets**: 7
 
 ### Known Vulnerabilities (OSV)
 - **[MEDIUM] `GHSA-25mm-r35j-6hgm`** `tar` `7.5.22` (fixed: `none`, UNREACHABLE_DORMANT)
@@ -298,7 +298,7 @@ Showing top 60 representative components out of 72 across 6 module group(s):
 - `@angular/router` `21.2.25` (npm, `package.json`)
 - `@electron/notarize` `3.1.1` (npm, `package-lock.json`)
 - `@electron/notarize` `3.1.1` (npm, `package.json`)
-- ... (+2233 more dependencies)
+- ... (+2227 more dependencies)
 
 ## Section 7: Code-to-Cloud Deployment Traceability
 
@@ -310,7 +310,7 @@ flowchart LR
     classDef atlasJob fill:#171c22,stroke:#8d9199,stroke-width:1px,color:#dfe3eb
     classDef atlasTarget fill:#005227,stroke:#8bd99b,stroke-width:1.5px,color:#a7f6b6
     subgraph code_modules["Code Modules"]
-        mod_3ebda71f_673b_4341_934d_d6de2f425cd8["3ebda71f-673b-4341-934d-d6de2f425cd8"]:::atlasCategory
+        mod_1d473438_625a_4f9f_8845_0b3b61d788af["1d473438-625a-4f9f-8845-0b3b61d788af"]:::atlasCategory
         mod_native["native"]:::atlasCategory
     end
     subgraph build_artifacts["Build Artifacts / Containers"]
@@ -323,7 +323,7 @@ flowchart LR
         job_test_yml_rust["test.yml#rust"]:::atlasJob
         job_test_yml_testing["test.yml#testing"]:::atlasJob
     end
-    mod_3ebda71f_673b_4341_934d_d6de2f425cd8 -->|PACKAGED_BY| art_docker_compose_yml
+    mod_1d473438_625a_4f9f_8845_0b3b61d788af -->|PACKAGED_BY| art_docker_compose_yml
     mod_native -->|BUILT_BY| job_build_yml_linux_cli
     mod_native -->|BUILT_BY| job_build_yml_macos_arm64_cli
     mod_native -->|BUILT_BY| job_build_yml_windows_cli
@@ -331,7 +331,7 @@ flowchart LR
     mod_native -->|BUILT_BY| job_test_yml_testing
 ```
 
-- `3ebda71f-673b-4341-934d-d6de2f425cd8` (code_module) --[PACKAGED_BY]--> `docker-compose.yml` (container)
+- `1d473438-625a-4f9f-8845-0b3b61d788af` (code_module) --[PACKAGED_BY]--> `docker-compose.yml` (container)
 - `native` (code_module) --[BUILT_BY]--> `build.yml#linux-cli` (ci_job)
 - `native` (code_module) --[BUILT_BY]--> `build.yml#macos-arm64-cli` (ci_job)
 - `native` (code_module) --[BUILT_BY]--> `build.yml#windows-cli` (ci_job)

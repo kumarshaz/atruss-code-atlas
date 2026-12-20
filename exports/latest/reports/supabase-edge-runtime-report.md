@@ -6,34 +6,34 @@ description: Arc42 and Pipeline report for supabase/edge-runtime
 # Repository Architecture Analysis: supabase/edge-runtime
 
 ## Metadata
-- **SHA**: `466c315f91310390546dfeb96d9cdc2e6ba50164`
+- **SHA**: `3f1966ee823f6aa65df54668859afd386dab6ff7`
 - **Primary Ecosystem**: JavaScript/TypeScript
 
 ## Quality Metrics
 - **ast_engine**: tree-sitter
-- **avg_cognitive_complexity**: 3.87
-- **avg_cyclomatic_complexity**: 3.32
+- **avg_cognitive_complexity**: 3.88
+- **avg_cyclomatic_complexity**: 3.33
 - **component_count**: 131
-- **dead_code_count**: 203
+- **dead_code_count**: 199
 - **dead_code_symbols**: 50 entry(ies)
-- **duplication_pct**: 54.69
+- **duplication_pct**: 54.6
 - **file_complexities**: 25 entry(ies)
-- **files_analyzed**: 650
+- **files_analyzed**: 643
 - **fitness_passed**: False
 - **fitness_violation_count**: 3
 - **framework**: React (Vite)
 - **import_edges**: 100 entry(ies)
-- **loc**: 121997
+- **loc**: 121509
 - **max_cognitive_complexity**: 462
 - **max_cyclomatic_complexity**: 117
-- **sloc**: 93975
+- **sloc**: 93628
 - **test_file_count**: 810
 
 # Architecture: supabase/edge-runtime
 
 ## Context
 - **Repository**: `supabase/edge-runtime`
-- **SHA**: `466c315f91310390546dfeb96d9cdc2e6ba50164`
+- **SHA**: `3f1966ee823f6aa65df54668859afd386dab6ff7`
 - **Ecosystem**: JavaScript/TypeScript
 - **Framework**: React (Vite)
 
@@ -160,22 +160,22 @@ Showing top 60 representative components out of 131 across 6 module group(s):
 
 ## 6-Dimension Repository Scorecard
 
-- **Overall Grade**: `F` (35.57/100)
-- **Technical Debt Score**: 64.43
-- **Estimated Remediation Effort**: 1438.80h
+- **Overall Grade**: `F` (35.55/100)
+- **Technical Debt Score**: 64.45
+- **Estimated Remediation Effort**: 1440.78h
 
 | Dimension | Grade | Score | Weight | Details |
 | :--- | :---: | :---: | :---: | :--- |
-| Code Quality | `F` | 28.72 | 0.20 | avg_cc=3.32, max_cc=117, duplication=54.69%, dead_code=203 |
-| Dependency Health | `A` | 91.87 | 0.15 | dependencies=1643, outdated=0, vulnerable=267, has_lockfile=True |
-| Maintainability | `F` | 37.00 | 0.15 | avg_cognitive=3.87, max_cognitive=462, fitness_violations=3, oversized_files=21 |
+| Code Quality | `F` | 28.68 | 0.20 | avg_cc=3.33, max_cc=117, duplication=54.60%, dead_code=199 |
+| Dependency Health | `A` | 91.79 | 0.15 | dependencies=1644, outdated=0, vulnerable=270, has_lockfile=True |
+| Maintainability | `F` | 37.00 | 0.15 | avg_cognitive=3.88, max_cognitive=462, fitness_violations=3, oversized_files=21 |
 | Pipeline Health | `F` | 0.00 | 0.15 | workflows=6, operational_antipatterns=20, parallel_branches=True |
-| Security | `F` | 0.00 | 0.20 | vulnerabilities=1298, secrets=5, pipeline_security_findings=0 |
+| Security | `F` | 0.00 | 0.20 | vulnerabilities=1301, secrets=5, pipeline_security_findings=0 |
 | Test Coverage | `C` | 70.00 | 0.15 | coverage=unavailable, ci_test_job=True, test_files_detected=True |
 
 ## Architecture Fitness & Workspace Boundaries
 
-- **[MEDIUM] `ATRUSS-ARCH-005` (COMPLEXITY_THRESHOLD)**: Repository duplication_pct (54.69) exceeds policy threshold (15.0).
+- **[MEDIUM] `ATRUSS-ARCH-005` (COMPLEXITY_THRESHOLD)**: Repository duplication_pct (54.6) exceeds policy threshold (15.0).
 - **[MEDIUM] `ATRUSS-ARCH-005` (COMPLEXITY_THRESHOLD)**: Repository max_cognitive_complexity (462.0) exceeds policy threshold (25.0).
 - **[MEDIUM] `ATRUSS-ARCH-005` (COMPLEXITY_THRESHOLD)**: Repository max_cyclomatic_complexity (117.0) exceeds policy threshold (20.0).
 
@@ -201,7 +201,7 @@ Showing top 60 representative components out of 131 across 6 module group(s):
 
 ## Supply Chain Dependencies, Vulnerabilities & Secrets
 
-- **Dependencies Parsed**: 1643 | **Vulnerabilities**: 1298 | **Secrets**: 5
+- **Dependencies Parsed**: 1644 | **Vulnerabilities**: 1301 | **Secrets**: 5
 
 ### Known Vulnerabilities (OSV)
 - **[MEDIUM] `GHSA-2367-c296-3mp2`** `tar` `` (fixed: `none`, REACHABLE_FROM_CI)
@@ -283,7 +283,7 @@ Showing top 60 representative components out of 131 across 6 module group(s):
 - `aws-credential-types` `1.2` (cargo, `crates/fs/Cargo.toml`)
 - `aws-sdk-s3` `1.2` (cargo, `crates/fs/Cargo.toml`)
 - `aws-smithy-runtime` `1.7` (cargo, `crates/fs/Cargo.toml`)
-- ... (+1613 more dependencies)
+- ... (+1614 more dependencies)
 
 ## Section 7: Code-to-Cloud Deployment Traceability
 
@@ -296,7 +296,7 @@ flowchart LR
     classDef atlasTarget fill:#005227,stroke:#8bd99b,stroke-width:1.5px,color:#a7f6b6
     subgraph code_modules["Code Modules"]
         mod__devcontainer[".devcontainer"]:::atlasCategory
-        mod_627447d6_2d21_46df_a7a0_5799ae76fcbb["627447d6-2d21-46df-a7a0-5799ae76fcbb"]:::atlasCategory
+        mod_1f5dd095_50ed_41d5_b164_b4648da07d9f["1f5dd095-50ed-41d5-b164-b4648da07d9f"]:::atlasCategory
         mod_cli["cli"]:::atlasCategory
         mod_crates_base["crates/base"]:::atlasCategory
         mod_crates_base_test_cases_commonjs_workspace_cat["crates/base/test_cases/commonjs-workspace/cat"]:::atlasCategory
@@ -314,8 +314,8 @@ flowchart LR
         job_release_yml_publish_arm["release.yml#publish_arm"]:::atlasJob
     end
     mod__devcontainer -->|PACKAGED_BY| art__devcontainer_Dockerfile
-    mod_627447d6_2d21_46df_a7a0_5799ae76fcbb -->|DEPLOYED_BY| job_release_yml_publish_arm
-    mod_627447d6_2d21_46df_a7a0_5799ae76fcbb -->|PACKAGED_BY| art_Dockerfile
+    mod_1f5dd095_50ed_41d5_b164_b4648da07d9f -->|DEPLOYED_BY| job_release_yml_publish_arm
+    mod_1f5dd095_50ed_41d5_b164_b4648da07d9f -->|PACKAGED_BY| art_Dockerfile
     mod_cli -->|BUILT_BY| job_ci_yml_cargo_clippy
     mod_crates_base -->|BUILT_BY| job_ci_yml_cargo_test
     mod_crates_base -->|PACKAGED_BY| art_Dockerfile
@@ -326,8 +326,8 @@ flowchart LR
 ```
 
 - `.devcontainer` (code_module) --[PACKAGED_BY]--> `.devcontainer/Dockerfile` (container)
-- `627447d6-2d21-46df-a7a0-5799ae76fcbb` (code_module) --[DEPLOYED_BY]--> `release.yml#publish_arm` (ci_job)
-- `627447d6-2d21-46df-a7a0-5799ae76fcbb` (code_module) --[PACKAGED_BY]--> `Dockerfile` (container)
+- `1f5dd095-50ed-41d5-b164-b4648da07d9f` (code_module) --[DEPLOYED_BY]--> `release.yml#publish_arm` (ci_job)
+- `1f5dd095-50ed-41d5-b164-b4648da07d9f` (code_module) --[PACKAGED_BY]--> `Dockerfile` (container)
 - `cli` (code_module) --[BUILT_BY]--> `ci.yml#cargo-clippy` (ci_job)
 - `crates/base` (code_module) --[BUILT_BY]--> `ci.yml#cargo-test` (ci_job)
 - `crates/base` (code_module) --[PACKAGED_BY]--> `Dockerfile` (container)

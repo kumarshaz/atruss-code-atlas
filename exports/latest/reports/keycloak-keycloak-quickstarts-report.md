@@ -6,7 +6,7 @@ description: Arc42 and Pipeline report for keycloak/keycloak-quickstarts
 # Repository Architecture Analysis: keycloak/keycloak-quickstarts
 
 ## Metadata
-- **SHA**: `03002a69bbca820d47bf3f548b36d64dcc96973a`
+- **SHA**: `8d042030e88159847b1f5312d38e6e90c0008369`
 - **Primary Ecosystem**: Java
 
 ## Quality Metrics
@@ -33,7 +33,7 @@ description: Arc42 and Pipeline report for keycloak/keycloak-quickstarts
 
 ## Context
 - **Repository**: `keycloak/keycloak-quickstarts`
-- **SHA**: `03002a69bbca820d47bf3f548b36d64dcc96973a`
+- **SHA**: `8d042030e88159847b1f5312d38e6e90c0008369`
 - **Ecosystem**: Java
 - **Framework**: Spring Boot
 
@@ -140,17 +140,17 @@ graph TD;
 
 ## 6-Dimension Repository Scorecard
 
-- **Overall Grade**: `D` (62.56/100)
-- **Technical Debt Score**: 37.44
-- **Estimated Remediation Effort**: 1204.91h
+- **Overall Grade**: `D` (62.54/100)
+- **Technical Debt Score**: 37.46
+- **Estimated Remediation Effort**: 1210.91h
 
 | Dimension | Grade | Score | Weight | Details |
 | :--- | :---: | :---: | :---: | :--- |
 | Code Quality | `C` | 75.00 | 0.20 | avg_cc=1.26, max_cc=7, duplication=72.74%, dead_code=0 |
-| Dependency Health | `A` | 95.04 | 0.15 | dependencies=917, outdated=0, vulnerable=91, has_lockfile=True |
+| Dependency Health | `A` | 94.93 | 0.15 | dependencies=917, outdated=0, vulnerable=93, has_lockfile=True |
 | Maintainability | `B` | 89.00 | 0.15 | avg_cognitive=0.67, max_cognitive=9, fitness_violations=1, oversized_files=1 |
 | Pipeline Health | `D` | 63.00 | 0.15 | workflows=6, operational_antipatterns=14, parallel_branches=True |
-| Security | `F` | 0.00 | 0.20 | vulnerabilities=1136, secrets=8, pipeline_security_findings=12 |
+| Security | `F` | 0.00 | 0.20 | vulnerabilities=1142, secrets=8, pipeline_security_findings=12 |
 | Test Coverage | `C` | 70.00 | 0.15 | coverage=unavailable, ci_test_job=True, test_files_detected=True |
 
 ## Architecture Fitness & Workspace Boundaries
@@ -159,7 +159,7 @@ graph TD;
 
 ## Supply Chain Dependencies, Vulnerabilities & Secrets
 
-- **Dependencies Parsed**: 917 | **Vulnerabilities**: 1136 | **Secrets**: 8
+- **Dependencies Parsed**: 917 | **Vulnerabilities**: 1142 | **Secrets**: 8
 
 ### Known Vulnerabilities (OSV)
 - **[MEDIUM] `GHSA-22rm-wp4x-v5cx`** `org.keycloak:keycloak-services` `` (fixed: `none`, REACHABLE_FROM_RUNTIME)
@@ -256,7 +256,7 @@ flowchart LR
     classDef atlasJob fill:#171c22,stroke:#8d9199,stroke-width:1px,color:#dfe3eb
     classDef atlasTarget fill:#005227,stroke:#8bd99b,stroke-width:1.5px,color:#a7f6b6
     subgraph code_modules["Code Modules"]
-        mod_b35bdaef_3fe2_40f8_ba06_5863cf4b0f7e["b35bdaef-3fe2-40f8-ba06-5863cf4b0f7e"]:::atlasCategory
+        mod_79baf1cd_7f4d_4446_a361_39efc7cdffe0["79baf1cd-7f4d-4446-a361-39efc7cdffe0"]:::atlasCategory
         mod_device["device"]:::atlasCategory
         mod_ldap_389ds_ppolicy["ldap/389ds-ppolicy"]:::atlasCategory
         mod_ldap_openldap_ppolicy["ldap/openldap-ppolicy"]:::atlasCategory
@@ -284,8 +284,8 @@ flowchart LR
         job_workflow_ci_yml_tests_traefik_passthrough["workflow-ci.yml#tests-traefik-passthrough"]:::atlasJob
         job_workflow_ci_yml_tests_traefik_reencrypt["workflow-ci.yml#tests-traefik-reencrypt"]:::atlasJob
     end
-    mod_b35bdaef_3fe2_40f8_ba06_5863cf4b0f7e -->|PACKAGED_BY| art_ldap_389ds_ppolicy_docker_compose_yml
-    mod_b35bdaef_3fe2_40f8_ba06_5863cf4b0f7e -->|PACKAGED_BY| art_ldap_openldap_ppolicy_docker_compose_yml
+    mod_79baf1cd_7f4d_4446_a361_39efc7cdffe0 -->|PACKAGED_BY| art_ldap_389ds_ppolicy_docker_compose_yml
+    mod_79baf1cd_7f4d_4446_a361_39efc7cdffe0 -->|PACKAGED_BY| art_ldap_openldap_ppolicy_docker_compose_yml
     mod_device -->|BUILT_BY| job_workflow_ci_yml_tests_device
     mod_ldap_389ds_ppolicy -->|PACKAGED_BY| art_ldap_389ds_ppolicy_Dockerfile
     mod_ldap_389ds_ppolicy -->|PACKAGED_BY| art_ldap_389ds_ppolicy_docker_compose_yml
@@ -306,8 +306,8 @@ flowchart LR
     art_proxy_traefik_reencrypt_docker_compose_yaml -->|BUILT_BY| job_workflow_ci_yml_tests_traefik_reencrypt
 ```
 
-- `b35bdaef-3fe2-40f8-ba06-5863cf4b0f7e` (code_module) --[PACKAGED_BY]--> `ldap/389ds-ppolicy/docker-compose.yml` (container)
-- `b35bdaef-3fe2-40f8-ba06-5863cf4b0f7e` (code_module) --[PACKAGED_BY]--> `ldap/openldap-ppolicy/docker-compose.yml` (container)
+- `79baf1cd-7f4d-4446-a361-39efc7cdffe0` (code_module) --[PACKAGED_BY]--> `ldap/389ds-ppolicy/docker-compose.yml` (container)
+- `79baf1cd-7f4d-4446-a361-39efc7cdffe0` (code_module) --[PACKAGED_BY]--> `ldap/openldap-ppolicy/docker-compose.yml` (container)
 - `device` (code_module) --[BUILT_BY]--> `workflow-ci.yml#tests-device` (ci_job)
 - `ldap/389ds-ppolicy` (code_module) --[PACKAGED_BY]--> `ldap/389ds-ppolicy/Dockerfile` (container)
 - `ldap/389ds-ppolicy` (code_module) --[PACKAGED_BY]--> `ldap/389ds-ppolicy/docker-compose.yml` (container)

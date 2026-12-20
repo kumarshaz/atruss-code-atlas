@@ -1,6 +1,6 @@
 {
   "repository": "keycloak/keycloak-oauth-sig",
-  "sha": "cdd657011a463e92630d87b7b466f7fca5567c73",
+  "sha": "80d67f48a10f517a5e0d1b399d4f7af43754bd07",
   "ecosystem": "Go",
   "metrics": {
     "files_analyzed": 8,
@@ -62,13 +62,13 @@
               "run": "set +e\nset -o pipefail\ndocker compose -p keycloak-fapi -f conformance-tests-env/docker-compose.yml up --build --exit-code-from test_runner | tee ${{ github.workspace }}/outputs.txt\nEXIT_CODE=$?\nif [ $EXIT_CODE -ne 0 ]; then\n  echo \"failed\" > ${{ github.workspace }}/test-result.txt\n  REASON=$(grep \"test_runner-1 exited with code\" ${{ github.workspace }}/outputs.txt || echo \"test_runner exited with code $EXIT_CODE\")\n  echo \"$REASON\" >> ${{ github.workspace }}/test-result.txt\nelse\n  echo \"success\" > ${{ github.workspace }}/test-result.txt\nfi\nexit $EXIT_CODE\n",
               "env": {
                 "OPENID_GIT_URL": "https://gitlab.com/openid/conformance-suite.git",
-                "OPENID_GIT_TAG": "release-v5.3.4",
+                "OPENID_GIT_TAG": "release-v5.3.5",
                 "RESOURCE_FQDN": "rs.keycloak-fapi.org",
                 "CONSENT_FQDN": "cs.keycloak-fapi.org",
                 "CONFORMANCE_SUITE_FQDN": "conformance-suite.keycloak-fapi.org",
                 "AUTOMATE_TESTS": true,
                 "TEST_PLAN": "--${{ matrix.profile }}-all-ci",
-                "KEYCLOAK_BASE_IMAGE": "quay.io/keycloak/keycloak:26.8.2",
+                "KEYCLOAK_BASE_IMAGE": "quay.io/keycloak/keycloak:26.8.3",
                 "KEYCLOAK_REALM": "test",
                 "KEYCLOAK_USER": "admin",
                 "KEYCLOAK_PASSWORD": "admin",

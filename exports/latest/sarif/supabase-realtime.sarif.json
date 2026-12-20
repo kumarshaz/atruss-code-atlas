@@ -290,6 +290,38 @@
               }
             },
             {
+              "id": "EEF-CVE-2026-134907",
+              "name": "VULNERABILITY_EEF-CVE-2026-134907",
+              "shortDescription": {
+                "text": "Known vulnerability EEF-CVE-2026-134907 affecting phoenix_live_view."
+              },
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "properties": {
+                "tags": [
+                  "atruss",
+                  "vulnerability"
+                ]
+              }
+            },
+            {
+              "id": "EEF-CVE-2026-139965",
+              "name": "VULNERABILITY_EEF-CVE-2026-139965",
+              "shortDescription": {
+                "text": "Known vulnerability EEF-CVE-2026-139965 affecting postgrex."
+              },
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "properties": {
+                "tags": [
+                  "atruss",
+                  "vulnerability"
+                ]
+              }
+            },
+            {
               "id": "EEF-CVE-2026-140329",
               "name": "VULNERABILITY_EEF-CVE-2026-140329",
               "shortDescription": {
@@ -802,6 +834,22 @@
               }
             },
             {
+              "id": "GHSA-c59h-fq4p-r36r",
+              "name": "VULNERABILITY_GHSA-c59h-fq4p-r36r",
+              "shortDescription": {
+                "text": "Known vulnerability GHSA-c59h-fq4p-r36r affecting mint."
+              },
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "properties": {
+                "tags": [
+                  "atruss",
+                  "vulnerability"
+                ]
+              }
+            },
+            {
               "id": "GHSA-g586-ccqf-7x4r",
               "name": "VULNERABILITY_GHSA-g586-ccqf-7x4r",
               "shortDescription": {
@@ -1019,7 +1067,7 @@
                 },
                 "region": {
                   "startLine": 36,
-                  "endLine": 60
+                  "endLine": 59
                 }
               }
             }
@@ -1045,8 +1093,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 49,
-                  "endLine": 49
+                  "startLine": 48,
+                  "endLine": 48
                 }
               }
             }
@@ -1072,8 +1120,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 64,
-                  "endLine": 78
+                  "startLine": 63,
+                  "endLine": 77
                 }
               }
             }
@@ -1099,8 +1147,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 71,
-                  "endLine": 71
+                  "startLine": 70,
+                  "endLine": 70
                 }
               }
             }
@@ -2287,8 +2335,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 71,
-                  "endLine": 108
+                  "startLine": 70,
+                  "endLine": 107
                 }
               }
             }
@@ -2314,8 +2362,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 91,
-                  "endLine": 91
+                  "startLine": 90,
+                  "endLine": 90
                 }
               }
             }
@@ -2909,7 +2957,7 @@
                 },
                 "region": {
                   "startLine": 21,
-                  "endLine": 69
+                  "endLine": 79
                 }
               }
             }
@@ -2937,6 +2985,33 @@
                 "region": {
                   "startLine": 31,
                   "endLine": 31
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "HIGH",
+            "category": "pipeline",
+            "repository": "supabase/realtime",
+            "remediation": "Pin third-party actions to a full 40-character commit SHA (for example, uses: owner/action@<40-hex-sha> # v1.2.3)."
+          }
+        },
+        {
+          "ruleId": "ATRUSS-PIPE-008",
+          "level": "error",
+          "message": {
+            "text": "Job 'tests' step 8 uses unpinned action 'jdx/mise-action@v4.0.1'. Pin to a 40-character commit SHA."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": ".github/workflows/rollcall_tests.yml",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 53,
+                  "endLine": 53
                 }
               }
             }
@@ -3865,6 +3940,32 @@
           }
         },
         {
+          "ruleId": "EEF-CVE-2026-139965",
+          "level": "warning",
+          "message": {
+            "text": "[EEF-CVE-2026-139965] postgrex 0.22: Vulnerable package postgrex"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "mix.exs",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 81,
+                  "endLine": 81
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "MEDIUM",
+            "category": "vulnerability",
+            "repository": "supabase/realtime"
+          }
+        },
+        {
           "ruleId": "EEF-CVE-2026-32687",
           "level": "warning",
           "message": {
@@ -3878,8 +3979,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 87,
-                  "endLine": 87
+                  "startLine": 81,
+                  "endLine": 81
                 }
               }
             }
@@ -3904,8 +4005,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 87,
-                  "endLine": 87
+                  "startLine": 81,
+                  "endLine": 81
                 }
               }
             }
@@ -3930,8 +4031,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 87,
-                  "endLine": 87
+                  "startLine": 81,
+                  "endLine": 81
                 }
               }
             }
@@ -3956,8 +4057,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 87,
-                  "endLine": 87
+                  "startLine": 81,
+                  "endLine": 81
                 }
               }
             }
@@ -3982,8 +4083,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 88,
-                  "endLine": 88
+                  "startLine": 82,
+                  "endLine": 82
                 }
               }
             }
@@ -4008,8 +4109,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 89,
-                  "endLine": 89
+                  "startLine": 83,
+                  "endLine": 83
                 }
               }
             }
@@ -4034,8 +4135,34 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 90,
-                  "endLine": 90
+                  "startLine": 84,
+                  "endLine": 84
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "MEDIUM",
+            "category": "vulnerability",
+            "repository": "supabase/realtime"
+          }
+        },
+        {
+          "ruleId": "EEF-CVE-2026-134907",
+          "level": "warning",
+          "message": {
+            "text": "[EEF-CVE-2026-134907] phoenix_live_view 1.0: Vulnerable package phoenix_live_view"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "mix.exs",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 84,
+                  "endLine": 84
                 }
               }
             }
@@ -4060,8 +4187,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 90,
-                  "endLine": 90
+                  "startLine": 84,
+                  "endLine": 84
                 }
               }
             }
@@ -4086,8 +4213,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 90,
-                  "endLine": 90
+                  "startLine": 84,
+                  "endLine": 84
                 }
               }
             }
@@ -4112,8 +4239,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 103,
-                  "endLine": 103
+                  "startLine": 97,
+                  "endLine": 97
                 }
               }
             }
@@ -4138,8 +4265,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 103,
-                  "endLine": 103
+                  "startLine": 97,
+                  "endLine": 97
                 }
               }
             }
@@ -4164,8 +4291,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 113,
-                  "endLine": 113
+                  "startLine": 107,
+                  "endLine": 107
                 }
               }
             }
@@ -4190,8 +4317,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 113,
-                  "endLine": 113
+                  "startLine": 107,
+                  "endLine": 107
                 }
               }
             }
@@ -4216,8 +4343,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 113,
-                  "endLine": 113
+                  "startLine": 107,
+                  "endLine": 107
                 }
               }
             }
@@ -4242,8 +4369,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 113,
-                  "endLine": 113
+                  "startLine": 107,
+                  "endLine": 107
                 }
               }
             }
@@ -4268,8 +4395,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 113,
-                  "endLine": 113
+                  "startLine": 107,
+                  "endLine": 107
                 }
               }
             }
@@ -4294,8 +4421,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 113,
-                  "endLine": 113
+                  "startLine": 107,
+                  "endLine": 107
                 }
               }
             }
@@ -4320,8 +4447,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 113,
-                  "endLine": 113
+                  "startLine": 107,
+                  "endLine": 107
                 }
               }
             }
@@ -4346,8 +4473,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 113,
-                  "endLine": 113
+                  "startLine": 107,
+                  "endLine": 107
                 }
               }
             }
@@ -4372,8 +4499,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 113,
-                  "endLine": 113
+                  "startLine": 107,
+                  "endLine": 107
                 }
               }
             }
@@ -4398,8 +4525,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 113,
-                  "endLine": 113
+                  "startLine": 107,
+                  "endLine": 107
                 }
               }
             }
@@ -4424,8 +4551,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 113,
-                  "endLine": 113
+                  "startLine": 107,
+                  "endLine": 107
                 }
               }
             }
@@ -4450,8 +4577,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 113,
-                  "endLine": 113
+                  "startLine": 107,
+                  "endLine": 107
                 }
               }
             }
@@ -4476,8 +4603,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 113,
-                  "endLine": 113
+                  "startLine": 107,
+                  "endLine": 107
                 }
               }
             }
@@ -4502,8 +4629,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 113,
-                  "endLine": 113
+                  "startLine": 107,
+                  "endLine": 107
                 }
               }
             }
@@ -4528,8 +4655,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 113,
-                  "endLine": 113
+                  "startLine": 107,
+                  "endLine": 107
                 }
               }
             }
@@ -4554,8 +4681,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 113,
-                  "endLine": 113
+                  "startLine": 107,
+                  "endLine": 107
                 }
               }
             }
@@ -4580,8 +4707,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 113,
-                  "endLine": 113
+                  "startLine": 107,
+                  "endLine": 107
                 }
               }
             }
@@ -4606,8 +4733,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 113,
-                  "endLine": 113
+                  "startLine": 107,
+                  "endLine": 107
                 }
               }
             }
@@ -4632,8 +4759,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 113,
-                  "endLine": 113
+                  "startLine": 107,
+                  "endLine": 107
                 }
               }
             }
@@ -4658,8 +4785,34 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 113,
-                  "endLine": 113
+                  "startLine": 107,
+                  "endLine": 107
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "MEDIUM",
+            "category": "vulnerability",
+            "repository": "supabase/realtime"
+          }
+        },
+        {
+          "ruleId": "GHSA-c59h-fq4p-r36r",
+          "level": "warning",
+          "message": {
+            "text": "[GHSA-c59h-fq4p-r36r] mint 1.4: Vulnerable package mint"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "mix.exs",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 107,
+                  "endLine": 107
                 }
               }
             }
@@ -4684,8 +4837,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 113,
-                  "endLine": 113
+                  "startLine": 107,
+                  "endLine": 107
                 }
               }
             }
@@ -4710,8 +4863,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 113,
-                  "endLine": 113
+                  "startLine": 107,
+                  "endLine": 107
                 }
               }
             }
@@ -4736,8 +4889,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 135,
-                  "endLine": 135
+                  "startLine": 129,
+                  "endLine": 129
                 }
               }
             }
@@ -4762,8 +4915,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 154,
-                  "endLine": 154
+                  "startLine": 148,
+                  "endLine": 148
                 }
               }
             }
@@ -4788,8 +4941,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 154,
-                  "endLine": 154
+                  "startLine": 148,
+                  "endLine": 148
                 }
               }
             }
@@ -4814,8 +4967,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 154,
-                  "endLine": 154
+                  "startLine": 148,
+                  "endLine": 148
                 }
               }
             }
@@ -4840,8 +4993,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 154,
-                  "endLine": 154
+                  "startLine": 148,
+                  "endLine": 148
                 }
               }
             }
@@ -4866,8 +5019,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 154,
-                  "endLine": 154
+                  "startLine": 148,
+                  "endLine": 148
                 }
               }
             }
@@ -4892,8 +5045,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 154,
-                  "endLine": 154
+                  "startLine": 148,
+                  "endLine": 148
                 }
               }
             }
@@ -4918,8 +5071,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 154,
-                  "endLine": 154
+                  "startLine": 148,
+                  "endLine": 148
                 }
               }
             }
@@ -4944,8 +5097,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 154,
-                  "endLine": 154
+                  "startLine": 148,
+                  "endLine": 148
                 }
               }
             }
@@ -4970,8 +5123,34 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 154,
-                  "endLine": 154
+                  "startLine": 148,
+                  "endLine": 148
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "MEDIUM",
+            "category": "vulnerability",
+            "repository": "supabase/realtime"
+          }
+        },
+        {
+          "ruleId": "EEF-CVE-2026-139965",
+          "level": "warning",
+          "message": {
+            "text": "[EEF-CVE-2026-139965] postgrex 0.22: Vulnerable package postgrex"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "policy_eval/mix.exs",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 44,
+                  "endLine": 44
                 }
               }
             }

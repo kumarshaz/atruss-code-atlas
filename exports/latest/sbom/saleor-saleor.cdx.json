@@ -2,7 +2,7 @@
   "$schema": "http://cyclonedx.org/schema/bom-1.6.schema.json",
   "bomFormat": "CycloneDX",
   "specVersion": "1.6",
-  "serialNumber": "urn:uuid:82b8940f-c724-4a70-b71f-573cb0261eb7",
+  "serialNumber": "urn:uuid:8a0b8362-09a8-4be7-9304-02cc93fc92a0",
   "version": 1,
   "metadata": {
     "tools": {
@@ -16,9 +16,9 @@
     },
     "component": {
       "type": "application",
-      "bom-ref": "pkg:github/saleor/saleor@7131a970fdf1170822d2a31ff88b7366e0ac6266",
+      "bom-ref": "pkg:github/saleor/saleor@32422bc0e03eb6f099eaa327feba817a6a549190",
       "name": "saleor/saleor",
-      "version": "7131a970fdf1170822d2a31ff88b7366e0ac6266"
+      "version": "32422bc0e03eb6f099eaa327feba817a6a549190"
     }
   },
   "components": [
@@ -8830,6 +8830,28 @@
     },
     {
       "type": "library",
+      "bom-ref": "pkg:pypi/jiter@0.19.0",
+      "name": "jiter",
+      "version": "0.19.0",
+      "purl": "pkg:pypi/jiter@0.19.0",
+      "scope": "required",
+      "properties": [
+        {
+          "name": "atruss:ecosystem",
+          "value": "PyPI"
+        },
+        {
+          "name": "atruss:is_direct",
+          "value": "true"
+        },
+        {
+          "name": "atruss:manifest_files",
+          "value": "pyproject.toml,uv.lock"
+        }
+      ]
+    },
+    {
+      "type": "library",
       "bom-ref": "pkg:pypi/jmespath@1.0.1",
       "name": "jmespath",
       "version": "1.0.1",
@@ -12439,7 +12461,7 @@
   ],
   "dependencies": [
     {
-      "ref": "pkg:github/saleor/saleor@7131a970fdf1170822d2a31ff88b7366e0ac6266",
+      "ref": "pkg:github/saleor/saleor@32422bc0e03eb6f099eaa327feba817a6a549190",
       "dependsOn": [
         "pkg:npm/%40release-it/bumper@7.0.5",
         "pkg:npm/release-it@19.0.4",
@@ -12496,6 +12518,7 @@
         "pkg:pypi/graphql-relay@2.0.1",
         "pkg:pypi/idna@3.18",
         "pkg:pypi/ipdb@0.13.13",
+        "pkg:pypi/jiter@0.19.0",
         "pkg:pypi/kombu@4.6.11",
         "pkg:pypi/kombu@5.6.2",
         "pkg:pypi/lxml@6.1.1",
@@ -13899,6 +13922,10 @@
     },
     {
       "ref": "pkg:pypi/jinja2@3.1.6",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:pypi/jiter@0.19.0",
       "dependsOn": []
     },
     {
@@ -17456,6 +17483,39 @@
         {
           "name": "atruss:reachability",
           "value": "UNREACHABLE_DORMANT"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "package-lock.json"
+        }
+      ]
+    },
+    {
+      "id": "GHSA-rfgr-cjwv-66j6",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/GHSA-rfgr-cjwv-66j6"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:npm/semver@7.7.2",
+          "versions": [
+            {
+              "version": "7.7.2",
+              "status": "affected"
+            }
+          ]
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "REACHABLE_FROM_CI"
         },
         {
           "name": "atruss:manifest_file",

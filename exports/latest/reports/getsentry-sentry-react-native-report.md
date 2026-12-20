@@ -6,34 +6,34 @@ description: Arc42 and Pipeline report for getsentry/sentry-react-native
 # Repository Architecture Analysis: getsentry/sentry-react-native
 
 ## Metadata
-- **SHA**: `4b50a295dc459485f10c18286d71f7b09570608b`
+- **SHA**: `2abe6b26a811cdaddb7880a765b87809e7e74c84`
 - **Primary Ecosystem**: JavaScript/TypeScript
 
 ## Quality Metrics
 - **ast_engine**: tree-sitter
-- **avg_cognitive_complexity**: 1.86
-- **avg_cyclomatic_complexity**: 2.75
+- **avg_cognitive_complexity**: 1.9
+- **avg_cyclomatic_complexity**: 2.81
 - **component_count**: 135
 - **dead_code_count**: 26
 - **dead_code_symbols**: 26 entry(ies)
-- **duplication_pct**: 83.22
+- **duplication_pct**: 83.11
 - **file_complexities**: 25 entry(ies)
-- **files_analyzed**: 615
+- **files_analyzed**: 623
 - **fitness_passed**: False
 - **fitness_violation_count**: 13
 - **framework**: React (Vite)
 - **import_edges**: 100 entry(ies)
-- **loc**: 107205
+- **loc**: 108534
 - **max_cognitive_complexity**: 216
 - **max_cyclomatic_complexity**: 97
-- **sloc**: 82522
-- **test_file_count**: 249
+- **sloc**: 83536
+- **test_file_count**: 253
 
 # Architecture: getsentry/sentry-react-native
 
 ## Context
 - **Repository**: `getsentry/sentry-react-native`
-- **SHA**: `4b50a295dc459485f10c18286d71f7b09570608b`
+- **SHA**: `2abe6b26a811cdaddb7880a765b87809e7e74c84`
 - **Ecosystem**: JavaScript/TypeScript
 - **Framework**: React (Vite)
 
@@ -153,14 +153,14 @@ Showing top 60 representative components out of 135 across 4 module group(s):
 
 - **Overall Grade**: `F` (28.67/100)
 - **Technical Debt Score**: 71.33
-- **Estimated Remediation Effort**: 189.48h
+- **Estimated Remediation Effort**: 190.45h
 
 | Dimension | Grade | Score | Weight | Details |
 | :--- | :---: | :---: | :---: | :--- |
-| Code Quality | `F` | 30.00 | 0.20 | avg_cc=2.75, max_cc=97, duplication=83.22%, dead_code=26 |
+| Code Quality | `F` | 30.00 | 0.20 | avg_cc=2.81, max_cc=97, duplication=83.11%, dead_code=26 |
 | Dependency Health | `B` | 81.11 | 0.15 | dependencies=296, outdated=0, vulnerable=23, has_lockfile=False |
-| Maintainability | `F` | 0.00 | 0.15 | avg_cognitive=1.86, max_cognitive=216, fitness_violations=13, oversized_files=9 |
-| Pipeline Health | `F` | 0.00 | 0.15 | workflows=25, operational_antipatterns=51, parallel_branches=True |
+| Maintainability | `F` | 0.00 | 0.15 | avg_cognitive=1.90, max_cognitive=216, fitness_violations=13, oversized_files=9 |
+| Pipeline Health | `F` | 0.00 | 0.15 | workflows=26, operational_antipatterns=52, parallel_branches=True |
 | Security | `F` | 0.00 | 0.20 | vulnerabilities=29, secrets=0, pipeline_security_findings=35 |
 | Test Coverage | `C` | 70.00 | 0.15 | coverage=unavailable, ci_test_job=True, test_files_detected=True |
 
@@ -176,7 +176,7 @@ Showing top 60 representative components out of 135 across 4 module group(s):
 - **[HIGH] `ATRUSS-ARCH-004` (CIRCULAR_DEPENDENCY)**: Circular dependency detected between architectural components. (SENTRY_DISCARD_REASON_ATTRIBUTE -> SPAN_THREAD_NAME -> SENTRY_DISCARD_REASON_ATTRIBUTE)
 - **[HIGH] `ATRUSS-ARCH-004` (CIRCULAR_DEPENDENCY)**: Circular dependency detected between architectural components. (SENTRY_DISCARD_REASON_ATTRIBUTE -> SPAN_THREAD_NAME_JAVASCRIPT -> SENTRY_DISCARD_REASON_ATTRIBUTE)
 - **[HIGH] `ATRUSS-ARCH-004` (CIRCULAR_DEPENDENCY)**: Circular dependency detected between architectural components. (SENTRY_DISCARD_REASON_ATTRIBUTE -> SPAN_THREAD_NAME_MAIN -> SENTRY_DISCARD_REASON_ATTRIBUTE)
-- **[MEDIUM] `ATRUSS-ARCH-005` (COMPLEXITY_THRESHOLD)**: Repository duplication_pct (83.22) exceeds policy threshold (15.0).
+- **[MEDIUM] `ATRUSS-ARCH-005` (COMPLEXITY_THRESHOLD)**: Repository duplication_pct (83.11) exceeds policy threshold (15.0).
 - **[MEDIUM] `ATRUSS-ARCH-005` (COMPLEXITY_THRESHOLD)**: Repository max_cognitive_complexity (216.0) exceeds policy threshold (25.0).
 - **[MEDIUM] `ATRUSS-ARCH-005` (COMPLEXITY_THRESHOLD)**: Repository max_cyclomatic_complexity (97.0) exceeds policy threshold (20.0).
 
@@ -244,11 +244,11 @@ Showing top 60 representative components out of 135 across 4 module group(s):
 - `com.facebook.react:react-native-gradle-plugin` `*` (Maven, `samples/react-native/android/build.gradle`)
 - `com.google.android.material:material` `1.5.0` (Maven, `packages/core/RNSentryAndroidTester/app/build.gradle`)
 - `com.google.android:android` `4.1.1.4` (Maven, `packages/core/android/expo-stubs/build.gradle`)
-- `io.sentry:sentry` `8.68.0` (Maven, `packages/core/android/replay-stubs/build.gradle`)
-- `io.sentry:sentry-android` `8.68.0` (Maven, `packages/core/android/build.gradle`)
-- `io.sentry:sentry-android` `8.68.0` (Maven, `packages/core/android/expo-handler/build.gradle`)
+- `io.sentry:sentry` `8.69.0` (Maven, `packages/core/android/replay-stubs/build.gradle`)
+- `io.sentry:sentry-android` `8.69.0` (Maven, `packages/core/android/build.gradle`)
+- `io.sentry:sentry-android` `8.69.0` (Maven, `packages/core/android/expo-handler/build.gradle`)
 - `io.sentry:sentry-android-gradle-plugin` `6.29.0` (Maven, `samples/react-native/android/build.gradle`)
-- `io.sentry:sentry-spotlight` `8.68.0` (Maven, `packages/core/android/build.gradle`)
+- `io.sentry:sentry-spotlight` `8.69.0` (Maven, `packages/core/android/build.gradle`)
 - `junit:junit` `4.13.2` (Maven, `packages/core/RNSentryAndroidTester/app/build.gradle`)
 - `junit:junit` `4.13.2` (Maven, `packages/core/android/build.gradle`)
 - `org.jetbrains.kotlin:kotlin-gradle-plugin` `*` (Maven, `samples/react-native-tvos/android/build.gradle`)
@@ -352,7 +352,7 @@ graph TD;
   classDef atlasTarget fill:#005227,stroke:#8bd99b,stroke-width:1.5px,color:#a7f6b6
   classDef atlasAlert fill:#93000a,stroke:#ffb4ab,stroke-width:1.5px,color:#ffdad6
   classDef atlasMore fill:#252a31,stroke:#8d9199,stroke-dasharray:4 4,color:#c3c6cf
-  pipeline_root(["getsentry/sentry-react-native (25 workflows)"]):::atlasRoot
+  pipeline_root(["getsentry/sentry-react-native (26 workflows)"]):::atlasRoot
   subgraph sg_grp_0_CI___Verification["CI & Verification (17 workflows · 59 jobs)"]
     direction TB
     subgraph sg_wf_1_Build___Test["Build & Test (11 jobs)"]
@@ -389,7 +389,7 @@ graph TD;
     end
     pipeline_root --> wf_17_Sample_Application
   end
-  subgraph sg_grp_1_Scheduled___Manual["Scheduled & Manual (3 workflows · 12 jobs)"]
+  subgraph sg_grp_1_Scheduled___Manual["Scheduled & Manual (4 workflows · 13 jobs)"]
     direction TB
     subgraph sg_wf_10_iOS_Crash_Screenshot_No_Freeze["iOS Crash Screenshot No-Freeze (2 jobs)"]
       direction TB
@@ -441,6 +441,6 @@ graph TD;
     wf_6_CodeQL["CodeQL (2 jobs)"]:::atlasWorkflow
     pipeline_root --> wf_6_CodeQL
   end
-  wf_more["+15 more workflows"]:::atlasMore
+  wf_more["+16 more workflows"]:::atlasMore
   pipeline_root --> wf_more
 ```

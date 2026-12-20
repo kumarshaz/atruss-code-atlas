@@ -6,7 +6,7 @@ description: Arc42 and Pipeline report for goharbor/harbor-cli
 # Repository Architecture Analysis: goharbor/harbor-cli
 
 ## Metadata
-- **SHA**: `334ec1b9b67a594d311b0dff0d1aed90f34e874f`
+- **SHA**: `2cfb1484238b5c41e6718f84fe7d99325349aaed`
 - **Primary Ecosystem**: Go
 
 ## Quality Metrics
@@ -18,22 +18,22 @@ description: Arc42 and Pipeline report for goharbor/harbor-cli
 - **dead_code_symbols**: 0 entry(ies)
 - **duplication_pct**: 0.0
 - **file_complexities**: 0 entry(ies)
-- **files_analyzed**: 403
+- **files_analyzed**: 406
 - **fitness_passed**: True
 - **fitness_violation_count**: 0
 - **framework**: Go Service
 - **import_edges**: 0 entry(ies)
-- **loc**: 43416
+- **loc**: 43986
 - **max_cognitive_complexity**: 0
 - **max_cyclomatic_complexity**: 0
-- **sloc**: 32068
-- **test_file_count**: 67
+- **sloc**: 32523
+- **test_file_count**: 70
 
 # Architecture: goharbor/harbor-cli
 
 ## Context
 - **Repository**: `goharbor/harbor-cli`
-- **SHA**: `334ec1b9b67a594d311b0dff0d1aed90f34e874f`
+- **SHA**: `2cfb1484238b5c41e6718f84fe7d99325349aaed`
 - **Ecosystem**: Go
 - **Framework**: Go Service
 
@@ -50,10 +50,10 @@ graph TD;
   classDef atlasAlert fill:#93000a,stroke:#ffb4ab,stroke-width:1.5px,color:#ffdad6
   classDef atlasMore fill:#252a31,stroke:#8d9199,stroke-dasharray:4 4,color:#c3c6cf
     repo_root(["goharbor/harbor-cli (254 components)"]):::atlasRoot
-    subgraph sg_dir_0_cmd["cmd (190)"]
+    subgraph sg_dir_0_cmd["cmd (191)"]
       direction TB
-      dir_0_cmd["cmd (190)"]:::atlasCategory
-      sub_0_0_harbor_root["harbor/root (188)"]:::atlasWorkflow
+      dir_0_cmd["cmd (191)"]:::atlasCategory
+      sub_0_0_harbor_root["harbor/root (189)"]:::atlasWorkflow
       dir_0_cmd --> sub_0_0_harbor_root
       sub_0_1_harbor["harbor (1)"]:::atlasWorkflow
       dir_0_cmd --> sub_0_1_harbor
@@ -61,15 +61,13 @@ graph TD;
       dir_0_cmd --> sub_0_2_harbor_internal
     end
     repo_root --> dir_0_cmd
-    subgraph sg_dir_1_pkg["pkg (41)"]
+    subgraph sg_dir_1_pkg["pkg (40)"]
       direction TB
-      dir_1_pkg["pkg (41)"]:::atlasCategory
+      dir_1_pkg["pkg (40)"]:::atlasCategory
       sub_1_0_api["api (37)"]:::atlasWorkflow
       dir_1_pkg --> sub_1_0_api
       sub_1_1_config["config (3)"]:::atlasWorkflow
       dir_1_pkg --> sub_1_1_config
-      sub_1_2_constants["constants (1)"]:::atlasWorkflow
-      dir_1_pkg --> sub_1_2_constants
     end
     repo_root --> dir_1_pkg
     dir_2__dagger[".dagger (16)"]:::atlasCategory
@@ -84,8 +82,8 @@ graph TD;
 
 Showing top 60 representative components out of 254 across 5 module group(s):
 
-- **Module `cmd`** (190 components — module: 190)
-- **Module `pkg`** (41 components — module: 41)
+- **Module `cmd`** (191 components — module: 191)
+- **Module `pkg`** (40 components — module: 40)
 - **Module `.dagger`** (16 components — module: 16)
 - **Module `test`** (4 components — module: 4)
 - **Module `doc`** (3 components — module: 3)
@@ -134,7 +132,6 @@ Showing top 60 representative components out of 254 across 5 module group(s):
 - **config** (`test/harbor/config/registryctl/config.yml`): module
 - **config_cmd_test** (`cmd/harbor/root/context/config_cmd_test.go`): module
 - **configurations_handler** (`pkg/api/configurations_handler.go`): module
-- **constants** (`pkg/constants/constants.go`): module
 - **create** (`cmd/harbor/root/artifact/tags/create.go`): module
 - **create** (`cmd/harbor/root/instance/create.go`): module
 - **create** (`cmd/harbor/root/labels/create.go`): module
@@ -150,25 +147,26 @@ Showing top 60 representative components out of 254 across 5 module group(s):
 - **create** (`cmd/harbor/root/tag/retention/create.go`): module
 - **create** (`cmd/harbor/root/user/create.go`): module
 - **create** (`cmd/harbor/root/webhook/create.go`): module
+- **create_test** (`cmd/harbor/root/labels/create_test.go`): module
 
 ## 6-Dimension Repository Scorecard
 
-- **Overall Grade**: `C` (70.25/100)
-- **Technical Debt Score**: 29.75
-- **Estimated Remediation Effort**: 28.94h
+- **Overall Grade**: `C` (70.97/100)
+- **Technical Debt Score**: 29.03
+- **Estimated Remediation Effort**: 24.76h
 
 | Dimension | Grade | Score | Weight | Details |
 | :--- | :---: | :---: | :---: | :--- |
 | Code Quality | `A` | 100.00 | 0.20 | avg_cc=0.00, max_cc=0, duplication=0.00%, dead_code=0 |
-| Dependency Health | `B` | 80.97 | 0.15 | dependencies=124, outdated=0, vulnerable=10, has_lockfile=False |
+| Dependency Health | `B` | 81.77 | 0.15 | dependencies=124, outdated=0, vulnerable=8, has_lockfile=False |
 | Maintainability | `A` | 100.00 | 0.15 | avg_cognitive=0.00, max_cognitive=0, fitness_violations=0, oversized_files=0 |
 | Pipeline Health | `B` | 84.00 | 0.15 | workflows=2, operational_antipatterns=7, parallel_branches=True |
-| Security | `F` | 0.00 | 0.20 | vulnerabilities=17, secrets=0, pipeline_security_findings=1 |
+| Security | `F` | 3.00 | 0.20 | vulnerabilities=13, secrets=0, pipeline_security_findings=1 |
 | Test Coverage | `C` | 70.00 | 0.15 | coverage=unavailable, ci_test_job=True, test_files_detected=True |
 
 ## Supply Chain Dependencies, Vulnerabilities & Secrets
 
-- **Dependencies Parsed**: 124 | **Vulnerabilities**: 17 | **Secrets**: 0
+- **Dependencies Parsed**: 124 | **Vulnerabilities**: 13 | **Secrets**: 0
 
 ### Known Vulnerabilities (OSV)
 - **[MEDIUM] `GHSA-hjf4-fphr-2h65`** `go.opentelemetry.io/otel/sdk/log` `0.17.0` (fixed: `none`, UNREACHABLE_DORMANT)
@@ -184,10 +182,6 @@ Showing top 60 representative components out of 254 across 5 module group(s):
 - **[MEDIUM] `GO-2026-6974`** `go.opentelemetry.io/otel/sdk/log` `0.17.0` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GO-2026-6974`** `go.opentelemetry.io/otel/trace` `1.46.0` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GO-2026-6975`** `go.opentelemetry.io/otel` `1.46.0` (fixed: `none`, UNREACHABLE_DORMANT)
-- **[MEDIUM] `GO-2026-7051`** `golang.org/x/net` `0.63.0` (fixed: `none`, UNREACHABLE_DORMANT)
-- **[MEDIUM] `GO-2026-7051`** `golang.org/x/net` `0.63.0` (fixed: `none`, UNREACHABLE_DORMANT)
-- **[MEDIUM] `GO-2026-7052`** `golang.org/x/net` `0.63.0` (fixed: `none`, UNREACHABLE_DORMANT)
-- **[MEDIUM] `GO-2026-7052`** `golang.org/x/net` `0.63.0` (fixed: `none`, UNREACHABLE_DORMANT)
 
 ### Inventory Sample
 - `github.com/Khan/genqlient` `0.8.1` (golang, `.dagger/go.mod`)

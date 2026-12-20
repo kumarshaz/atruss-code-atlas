@@ -6,7 +6,7 @@ description: Arc42 and Pipeline report for TryGhost/Ghost
 # Repository Architecture Analysis: TryGhost/Ghost
 
 ## Metadata
-- **SHA**: `877e954cfe981244cbb5d24c826e7ec4463df4b6`
+- **SHA**: `7fd13bcbced2e074e4b3ea1598f19a09174c0875`
 - **Primary Ecosystem**: JavaScript/TypeScript
 
 ## Quality Metrics
@@ -18,22 +18,22 @@ description: Arc42 and Pipeline report for TryGhost/Ghost
 - **dead_code_symbols**: 18 entry(ies)
 - **duplication_pct**: 88.99
 - **file_complexities**: 25 entry(ies)
-- **files_analyzed**: 8127
+- **files_analyzed**: 8135
 - **fitness_passed**: False
 - **fitness_violation_count**: 85
 - **framework**: React (Vite)
 - **import_edges**: 100 entry(ies)
-- **loc**: 1402081
+- **loc**: 1403656
 - **max_cognitive_complexity**: 361
 - **max_cyclomatic_complexity**: 127
-- **sloc**: 1153320
-- **test_file_count**: 3297
+- **sloc**: 1154603
+- **test_file_count**: 3302
 
 # Architecture: TryGhost/Ghost
 
 ## Context
 - **Repository**: `TryGhost/Ghost`
-- **SHA**: `877e954cfe981244cbb5d24c826e7ec4463df4b6`
+- **SHA**: `7fd13bcbced2e074e4b3ea1598f19a09174c0875`
 - **Ecosystem**: JavaScript/TypeScript
 - **Framework**: React (Vite)
 
@@ -204,17 +204,17 @@ Showing top 60 representative components out of 2168 across 11 module group(s):
 
 ## 6-Dimension Repository Scorecard
 
-- **Overall Grade**: `F` (29.70/100)
-- **Technical Debt Score**: 70.30
-- **Estimated Remediation Effort**: 1827.37h
+- **Overall Grade**: `F` (29.71/100)
+- **Technical Debt Score**: 70.29
+- **Estimated Remediation Effort**: 1836.37h
 
 | Dimension | Grade | Score | Weight | Details |
 | :--- | :---: | :---: | :---: | :--- |
 | Code Quality | `F` | 26.28 | 0.20 | avg_cc=3.93, max_cc=127, duplication=88.99%, dead_code=18 |
-| Dependency Health | `A` | 92.95 | 0.15 | dependencies=1446, outdated=0, vulnerable=204, has_lockfile=True |
+| Dependency Health | `A` | 93.02 | 0.15 | dependencies=1433, outdated=0, vulnerable=200, has_lockfile=True |
 | Maintainability | `F` | 0.00 | 0.15 | avg_cognitive=4.13, max_cognitive=361, fitness_violations=85, oversized_files=25 |
 | Pipeline Health | `F` | 0.00 | 0.15 | workflows=27, operational_antipatterns=81, parallel_branches=True |
-| Security | `F` | 0.00 | 0.20 | vulnerabilities=1445, secrets=0, pipeline_security_findings=20 |
+| Security | `F` | 0.00 | 0.20 | vulnerabilities=1456, secrets=0, pipeline_security_findings=19 |
 | Test Coverage | `C` | 70.00 | 0.15 | coverage=unavailable, ci_test_job=True, test_files_detected=True |
 
 ## Architecture Fitness & Workspace Boundaries
@@ -305,7 +305,7 @@ Showing top 60 representative components out of 2168 across 11 module group(s):
 
 ## Supply Chain Dependencies, Vulnerabilities & Secrets
 
-- **Dependencies Parsed**: 1446 | **Vulnerabilities**: 1445 | **Secrets**: 0
+- **Dependencies Parsed**: 1433 | **Vulnerabilities**: 1456 | **Secrets**: 0
 
 ### Known Vulnerabilities (OSV)
 - **[MEDIUM] `GHSA-2234-fmw7-43wr`** `hono` `` (fixed: `none`, REACHABLE_FROM_RUNTIME)
@@ -350,9 +350,9 @@ Showing top 60 representative components out of 2168 across 11 module group(s):
 - **[MEDIUM] `GHSA-34rq-ghfm-r98r`** `html-minifier-next` `` (fixed: `none`, REACHABLE_FROM_RUNTIME)
 
 ### Inventory Sample
-- `@anthropic-ai/sdk` `1.19.0` (npm, `.github/scripts/i18n-review/package-lock.json`)
-- `@anthropic-ai/sdk` `1.19.0` (npm, `.github/scripts/i18n-review/package.json`)
-- `@aws-sdk/client-s3` `3.1188.0` (npm, `ghost/package.json`)
+- `@anthropic-ai/sdk` `1.22.0` (npm, `.github/scripts/i18n-review/package-lock.json`)
+- `@anthropic-ai/sdk` `1.22.0` (npm, `.github/scripts/i18n-review/package.json`)
+- `@aws-sdk/client-s3` `3.1192.0` (npm, `ghost/package.json`)
 - `@better-auth/core` `*` (npm, `ghost/package.json`)
 - `@better-auth/oauth-provider` `*` (npm, `ghost/package.json`)
 - `@better-auth/test-utils` `*` (npm, `ghost/package.json`)
@@ -380,7 +380,7 @@ Showing top 60 representative components out of 2168 across 11 module group(s):
 - `@dnd-kit/sortable` `*` (npm, `clients/shade/package.json`)
 - `@dnd-kit/utilities` `*` (npm, `clients/admin/package.json`)
 - `@dnd-kit/utilities` `*` (npm, `clients/shade/package.json`)
-- ... (+1416 more dependencies)
+- ... (+1403 more dependencies)
 
 ## Section 7: Code-to-Cloud Deployment Traceability
 
@@ -393,7 +393,7 @@ flowchart LR
     classDef atlasTarget fill:#005227,stroke:#8bd99b,stroke-width:1.5px,color:#a7f6b6
     subgraph code_modules["Code Modules"]
         mod__github_scripts_i18n_review[".github/scripts/i18n-review"]:::atlasCategory
-        mod_46b4c1a2_fe13_44d0_8c07_03ca9b16cf65["46b4c1a2-fe13-44d0-8c07-03ca9b16cf65"]:::atlasCategory
+        mod_ade2cb8c_c78b_42a7_b765_acaacbfd6e1d["ade2cb8c-c78b-42a7-b765-acaacbfd6e1d"]:::atlasCategory
         mod_clients_admin["clients/admin"]:::atlasCategory
         mod_clients_admin_toolbar["clients/admin-toolbar"]:::atlasCategory
         mod_clients_admin_toolbar_test["clients/admin-toolbar/test"]:::atlasCategory
@@ -535,13 +535,13 @@ flowchart LR
     job_publish_packages_yml_publish -->|DEPLOYS_TO| env_npm_release
     mod__github_scripts_i18n_review -->|BUILT_BY| job_i18n_review_checks_yml_check
     mod__github_scripts_i18n_review -->|BUILT_BY| job_translation_review_yml_review
-    mod_46b4c1a2_fe13_44d0_8c07_03ca9b16cf65 -->|BUILT_BY| job_ci_yml_job_docker
-    mod_46b4c1a2_fe13_44d0_8c07_03ca9b16cf65 -->|BUILT_BY| job_docker_nightly_yml_build
-    mod_46b4c1a2_fe13_44d0_8c07_03ca9b16cf65 -->|BUILT_BY| job_e2e_scheduled_yml_build
-    mod_46b4c1a2_fe13_44d0_8c07_03ca9b16cf65 -->|BUILT_BY| job_e2e_tests_yml_tests
-    mod_46b4c1a2_fe13_44d0_8c07_03ca9b16cf65 -->|DEPLOYED_BY| job_e2e_runner_image_yml_publish
-    mod_46b4c1a2_fe13_44d0_8c07_03ca9b16cf65 -->|DEPLOYED_BY| job_publish_tb_cli_yml_publish
-    mod_46b4c1a2_fe13_44d0_8c07_03ca9b16cf65 -->|PACKAGED_BY| art_Dockerfile_production
+    mod_ade2cb8c_c78b_42a7_b765_acaacbfd6e1d -->|BUILT_BY| job_ci_yml_job_docker
+    mod_ade2cb8c_c78b_42a7_b765_acaacbfd6e1d -->|BUILT_BY| job_docker_nightly_yml_build
+    mod_ade2cb8c_c78b_42a7_b765_acaacbfd6e1d -->|BUILT_BY| job_e2e_scheduled_yml_build
+    mod_ade2cb8c_c78b_42a7_b765_acaacbfd6e1d -->|BUILT_BY| job_e2e_tests_yml_tests
+    mod_ade2cb8c_c78b_42a7_b765_acaacbfd6e1d -->|DEPLOYED_BY| job_e2e_runner_image_yml_publish
+    mod_ade2cb8c_c78b_42a7_b765_acaacbfd6e1d -->|DEPLOYED_BY| job_publish_tb_cli_yml_publish
+    mod_ade2cb8c_c78b_42a7_b765_acaacbfd6e1d -->|PACKAGED_BY| art_Dockerfile_production
     mod_clients_admin -->|BUILT_BY| job_ci_yml_job_upload_sourcemaps
     mod_clients_admin -->|DEPLOYED_BY| job_ci_yml_job_apps_acceptance_tests
     mod_clients_admin -->|DEPLOYED_BY| job_ci_yml_job_nx_cloud_acceptance
@@ -804,13 +804,13 @@ flowchart LR
 - `publish-packages.yml#publish` (ci_job) --[DEPLOYS_TO]--> `npm-release` (environment)
 - `.github/scripts/i18n-review` (code_module) --[BUILT_BY]--> `i18n-review-checks.yml#check` (ci_job)
 - `.github/scripts/i18n-review` (code_module) --[BUILT_BY]--> `translation-review.yml#review` (ci_job)
-- `46b4c1a2-fe13-44d0-8c07-03ca9b16cf65` (code_module) --[BUILT_BY]--> `ci.yml#job_docker` (ci_job)
-- `46b4c1a2-fe13-44d0-8c07-03ca9b16cf65` (code_module) --[BUILT_BY]--> `docker-nightly.yml#build` (ci_job)
-- `46b4c1a2-fe13-44d0-8c07-03ca9b16cf65` (code_module) --[BUILT_BY]--> `e2e-scheduled.yml#build` (ci_job)
-- `46b4c1a2-fe13-44d0-8c07-03ca9b16cf65` (code_module) --[BUILT_BY]--> `e2e-tests.yml#tests` (ci_job)
-- `46b4c1a2-fe13-44d0-8c07-03ca9b16cf65` (code_module) --[DEPLOYED_BY]--> `e2e-runner-image.yml#publish` (ci_job)
-- `46b4c1a2-fe13-44d0-8c07-03ca9b16cf65` (code_module) --[DEPLOYED_BY]--> `publish-tb-cli.yml#publish` (ci_job)
-- `46b4c1a2-fe13-44d0-8c07-03ca9b16cf65` (code_module) --[PACKAGED_BY]--> `Dockerfile.production` (container)
+- `ade2cb8c-c78b-42a7-b765-acaacbfd6e1d` (code_module) --[BUILT_BY]--> `ci.yml#job_docker` (ci_job)
+- `ade2cb8c-c78b-42a7-b765-acaacbfd6e1d` (code_module) --[BUILT_BY]--> `docker-nightly.yml#build` (ci_job)
+- `ade2cb8c-c78b-42a7-b765-acaacbfd6e1d` (code_module) --[BUILT_BY]--> `e2e-scheduled.yml#build` (ci_job)
+- `ade2cb8c-c78b-42a7-b765-acaacbfd6e1d` (code_module) --[BUILT_BY]--> `e2e-tests.yml#tests` (ci_job)
+- `ade2cb8c-c78b-42a7-b765-acaacbfd6e1d` (code_module) --[DEPLOYED_BY]--> `e2e-runner-image.yml#publish` (ci_job)
+- `ade2cb8c-c78b-42a7-b765-acaacbfd6e1d` (code_module) --[DEPLOYED_BY]--> `publish-tb-cli.yml#publish` (ci_job)
+- `ade2cb8c-c78b-42a7-b765-acaacbfd6e1d` (code_module) --[PACKAGED_BY]--> `Dockerfile.production` (container)
 - `clients/admin` (code_module) --[BUILT_BY]--> `ci.yml#job_upload_sourcemaps` (ci_job)
 - `clients/admin` (code_module) --[DEPLOYED_BY]--> `ci.yml#job_apps_acceptance-tests` (ci_job)
 - `clients/admin` (code_module) --[DEPLOYED_BY]--> `ci.yml#job_nx_cloud_acceptance` (ci_job)

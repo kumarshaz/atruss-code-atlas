@@ -6,7 +6,7 @@ description: Arc42 and Pipeline report for argoproj/argo-helm
 # Repository Architecture Analysis: argoproj/argo-helm
 
 ## Metadata
-- **SHA**: `b4e4387cc72b557e4814cb264b3c7eeda64823d2`
+- **SHA**: `2d73eed66fed618510c1b750324ecd433ac545ce`
 - **Primary Ecosystem**: Python
 
 ## Quality Metrics
@@ -23,16 +23,16 @@ description: Arc42 and Pipeline report for argoproj/argo-helm
 - **fitness_violation_count**: 0
 - **framework**: Unknown
 - **import_edges**: 20 entry(ies)
-- **loc**: 92315
+- **loc**: 92368
 - **max_cognitive_complexity**: 16
 - **max_cyclomatic_complexity**: 11
-- **sloc**: 86526
+- **sloc**: 86567
 
 # Architecture: argoproj/argo-helm
 
 ## Context
 - **Repository**: `argoproj/argo-helm`
-- **SHA**: `b4e4387cc72b557e4814cb264b3c7eeda64823d2`
+- **SHA**: `2d73eed66fed618510c1b750324ecd433ac545ce`
 - **Ecosystem**: Python
 - **Framework**: Unknown
 

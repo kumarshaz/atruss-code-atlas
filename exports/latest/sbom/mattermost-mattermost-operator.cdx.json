@@ -2,7 +2,7 @@
   "$schema": "http://cyclonedx.org/schema/bom-1.6.schema.json",
   "bomFormat": "CycloneDX",
   "specVersion": "1.6",
-  "serialNumber": "urn:uuid:ec096a73-f409-44c5-a66a-2058ff55f149",
+  "serialNumber": "urn:uuid:b9ee8eaf-2cf2-4cdf-8143-b7ac217bb887",
   "version": 1,
   "metadata": {
     "tools": {
@@ -16,9 +16,9 @@
     },
     "component": {
       "type": "application",
-      "bom-ref": "pkg:github/mattermost/mattermost-operator@70425df4d937f2db47677324a9f14c5e223d378f",
+      "bom-ref": "pkg:github/mattermost/mattermost-operator@67d88e415aca0740f6ab54be82e928ecc8718254",
       "name": "mattermost/mattermost-operator",
-      "version": "70425df4d937f2db47677324a9f14c5e223d378f"
+      "version": "67d88e415aca0740f6ab54be82e928ecc8718254"
     }
   },
   "components": [
@@ -310,10 +310,54 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:golang/github.com/go-openapi/jsonpointer@1.0.2",
+      "bom-ref": "pkg:golang/github.com/go-openapi/core/json@0.0.5",
+      "name": "github.com/go-openapi/core/json",
+      "version": "0.0.5",
+      "purl": "pkg:golang/github.com/go-openapi/core/json@0.0.5",
+      "scope": "optional",
+      "properties": [
+        {
+          "name": "atruss:ecosystem",
+          "value": "golang"
+        },
+        {
+          "name": "atruss:is_direct",
+          "value": "false"
+        },
+        {
+          "name": "atruss:manifest_files",
+          "value": "go.mod"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:golang/github.com/go-openapi/go-yaml@0.0.6",
+      "name": "github.com/go-openapi/go-yaml",
+      "version": "0.0.6",
+      "purl": "pkg:golang/github.com/go-openapi/go-yaml@0.0.6",
+      "scope": "optional",
+      "properties": [
+        {
+          "name": "atruss:ecosystem",
+          "value": "golang"
+        },
+        {
+          "name": "atruss:is_direct",
+          "value": "false"
+        },
+        {
+          "name": "atruss:manifest_files",
+          "value": "go.mod"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:golang/github.com/go-openapi/jsonpointer@1.0.4",
       "name": "github.com/go-openapi/jsonpointer",
-      "version": "1.0.2",
-      "purl": "pkg:golang/github.com/go-openapi/jsonpointer@1.0.2",
+      "version": "1.0.4",
+      "purl": "pkg:golang/github.com/go-openapi/jsonpointer@1.0.4",
       "scope": "optional",
       "properties": [
         {
@@ -332,10 +376,10 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:golang/github.com/go-openapi/jsonreference@1.0.3",
+      "bom-ref": "pkg:golang/github.com/go-openapi/jsonreference@1.0.4",
       "name": "github.com/go-openapi/jsonreference",
-      "version": "1.0.3",
-      "purl": "pkg:golang/github.com/go-openapi/jsonreference@1.0.3",
+      "version": "1.0.4",
+      "purl": "pkg:golang/github.com/go-openapi/jsonreference@1.0.4",
       "scope": "optional",
       "properties": [
         {
@@ -354,10 +398,10 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:golang/github.com/go-openapi/swag/cmdutils@0.29.2",
+      "bom-ref": "pkg:golang/github.com/go-openapi/swag/cmdutils@0.30.1",
       "name": "github.com/go-openapi/swag/cmdutils",
-      "version": "0.29.2",
-      "purl": "pkg:golang/github.com/go-openapi/swag/cmdutils@0.29.2",
+      "version": "0.30.1",
+      "purl": "pkg:golang/github.com/go-openapi/swag/cmdutils@0.30.1",
       "scope": "optional",
       "properties": [
         {
@@ -376,10 +420,10 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:golang/github.com/go-openapi/swag/conv@0.29.2",
+      "bom-ref": "pkg:golang/github.com/go-openapi/swag/conv@0.30.0",
       "name": "github.com/go-openapi/swag/conv",
-      "version": "0.29.2",
-      "purl": "pkg:golang/github.com/go-openapi/swag/conv@0.29.2",
+      "version": "0.30.0",
+      "purl": "pkg:golang/github.com/go-openapi/swag/conv@0.30.0",
       "scope": "optional",
       "properties": [
         {
@@ -398,10 +442,10 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:golang/github.com/go-openapi/swag/fileutils@0.29.2",
+      "bom-ref": "pkg:golang/github.com/go-openapi/swag/fileutils@0.30.1",
       "name": "github.com/go-openapi/swag/fileutils",
-      "version": "0.29.2",
-      "purl": "pkg:golang/github.com/go-openapi/swag/fileutils@0.29.2",
+      "version": "0.30.1",
+      "purl": "pkg:golang/github.com/go-openapi/swag/fileutils@0.30.1",
       "scope": "optional",
       "properties": [
         {
@@ -420,10 +464,10 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:golang/github.com/go-openapi/swag/jsonutils@0.29.2",
+      "bom-ref": "pkg:golang/github.com/go-openapi/swag/jsonutils@0.30.0",
       "name": "github.com/go-openapi/swag/jsonutils",
-      "version": "0.29.2",
-      "purl": "pkg:golang/github.com/go-openapi/swag/jsonutils@0.29.2",
+      "version": "0.30.0",
+      "purl": "pkg:golang/github.com/go-openapi/swag/jsonutils@0.30.0",
       "scope": "optional",
       "properties": [
         {
@@ -442,10 +486,10 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:golang/github.com/go-openapi/swag/loading@0.29.2",
+      "bom-ref": "pkg:golang/github.com/go-openapi/swag/loading@0.30.0",
       "name": "github.com/go-openapi/swag/loading",
-      "version": "0.29.2",
-      "purl": "pkg:golang/github.com/go-openapi/swag/loading@0.29.2",
+      "version": "0.30.0",
+      "purl": "pkg:golang/github.com/go-openapi/swag/loading@0.30.0",
       "scope": "optional",
       "properties": [
         {
@@ -464,10 +508,10 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:golang/github.com/go-openapi/swag/mangling@0.29.2",
+      "bom-ref": "pkg:golang/github.com/go-openapi/swag/mangling@0.30.1",
       "name": "github.com/go-openapi/swag/mangling",
-      "version": "0.29.2",
-      "purl": "pkg:golang/github.com/go-openapi/swag/mangling@0.29.2",
+      "version": "0.30.1",
+      "purl": "pkg:golang/github.com/go-openapi/swag/mangling@0.30.1",
       "scope": "optional",
       "properties": [
         {
@@ -486,10 +530,10 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:golang/github.com/go-openapi/swag/netutils@0.29.2",
+      "bom-ref": "pkg:golang/github.com/go-openapi/swag/netutils@0.30.1",
       "name": "github.com/go-openapi/swag/netutils",
-      "version": "0.29.2",
-      "purl": "pkg:golang/github.com/go-openapi/swag/netutils@0.29.2",
+      "version": "0.30.1",
+      "purl": "pkg:golang/github.com/go-openapi/swag/netutils@0.30.1",
       "scope": "optional",
       "properties": [
         {
@@ -508,10 +552,10 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:golang/github.com/go-openapi/swag/pools@0.29.2",
+      "bom-ref": "pkg:golang/github.com/go-openapi/swag/pools@0.30.1",
       "name": "github.com/go-openapi/swag/pools",
-      "version": "0.29.2",
-      "purl": "pkg:golang/github.com/go-openapi/swag/pools@0.29.2",
+      "version": "0.30.1",
+      "purl": "pkg:golang/github.com/go-openapi/swag/pools@0.30.1",
       "scope": "optional",
       "properties": [
         {
@@ -530,10 +574,10 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:golang/github.com/go-openapi/swag/stringutils@0.29.2",
+      "bom-ref": "pkg:golang/github.com/go-openapi/swag/stringutils@0.30.1",
       "name": "github.com/go-openapi/swag/stringutils",
-      "version": "0.29.2",
-      "purl": "pkg:golang/github.com/go-openapi/swag/stringutils@0.29.2",
+      "version": "0.30.1",
+      "purl": "pkg:golang/github.com/go-openapi/swag/stringutils@0.30.1",
       "scope": "optional",
       "properties": [
         {
@@ -552,10 +596,10 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:golang/github.com/go-openapi/swag/typeutils@0.29.2",
+      "bom-ref": "pkg:golang/github.com/go-openapi/swag/typeutils@0.30.0",
       "name": "github.com/go-openapi/swag/typeutils",
-      "version": "0.29.2",
-      "purl": "pkg:golang/github.com/go-openapi/swag/typeutils@0.29.2",
+      "version": "0.30.0",
+      "purl": "pkg:golang/github.com/go-openapi/swag/typeutils@0.30.0",
       "scope": "optional",
       "properties": [
         {
@@ -574,10 +618,10 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:golang/github.com/go-openapi/swag/yamlutils@0.29.2",
+      "bom-ref": "pkg:golang/github.com/go-openapi/swag/yamlutils@0.30.0",
       "name": "github.com/go-openapi/swag/yamlutils",
-      "version": "0.29.2",
-      "purl": "pkg:golang/github.com/go-openapi/swag/yamlutils@0.29.2",
+      "version": "0.30.0",
+      "purl": "pkg:golang/github.com/go-openapi/swag/yamlutils@0.30.0",
       "scope": "optional",
       "properties": [
         {
@@ -596,10 +640,10 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:golang/github.com/go-openapi/swag@0.29.2",
+      "bom-ref": "pkg:golang/github.com/go-openapi/swag@0.30.0",
       "name": "github.com/go-openapi/swag",
-      "version": "0.29.2",
-      "purl": "pkg:golang/github.com/go-openapi/swag@0.29.2",
+      "version": "0.30.0",
+      "purl": "pkg:golang/github.com/go-openapi/swag@0.30.0",
       "scope": "optional",
       "properties": [
         {
@@ -640,10 +684,10 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:golang/github.com/google/gnostic-models@0.7.1",
+      "bom-ref": "pkg:golang/github.com/google/gnostic-models@0.7.3",
       "name": "github.com/google/gnostic-models",
-      "version": "0.7.1",
-      "purl": "pkg:golang/github.com/google/gnostic-models@0.7.1",
+      "version": "0.7.3",
+      "purl": "pkg:golang/github.com/google/gnostic-models@0.7.3",
       "scope": "optional",
       "properties": [
         {
@@ -1080,10 +1124,10 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:golang/github.com/prometheus/common@0.73.1",
+      "bom-ref": "pkg:golang/github.com/prometheus/common@0.74.0",
       "name": "github.com/prometheus/common",
-      "version": "0.73.1",
-      "purl": "pkg:golang/github.com/prometheus/common@0.73.1",
+      "version": "0.74.0",
+      "purl": "pkg:golang/github.com/prometheus/common@0.74.0",
       "scope": "optional",
       "properties": [
         {
@@ -1168,10 +1212,10 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:golang/github.com/spf13/pflag@1.0.10",
+      "bom-ref": "pkg:golang/github.com/spf13/pflag@1.1.0",
       "name": "github.com/spf13/pflag",
-      "version": "1.0.10",
-      "purl": "pkg:golang/github.com/spf13/pflag@1.0.10",
+      "version": "1.1.0",
+      "purl": "pkg:golang/github.com/spf13/pflag@1.1.0",
       "scope": "optional",
       "properties": [
         {
@@ -1344,10 +1388,10 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:golang/golang.org/x/mod@0.42.0",
+      "bom-ref": "pkg:golang/golang.org/x/mod@0.44.0",
       "name": "golang.org/x/mod",
-      "version": "0.42.0",
-      "purl": "pkg:golang/golang.org/x/mod@0.42.0",
+      "version": "0.44.0",
+      "purl": "pkg:golang/golang.org/x/mod@0.44.0",
       "scope": "optional",
       "properties": [
         {
@@ -1366,10 +1410,10 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:golang/golang.org/x/net@0.62.0",
+      "bom-ref": "pkg:golang/golang.org/x/net@0.65.0",
       "name": "golang.org/x/net",
-      "version": "0.62.0",
-      "purl": "pkg:golang/golang.org/x/net@0.62.0",
+      "version": "0.65.0",
+      "purl": "pkg:golang/golang.org/x/net@0.65.0",
       "scope": "required",
       "properties": [
         {
@@ -1388,10 +1432,10 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:golang/golang.org/x/oauth2@0.37.0",
+      "bom-ref": "pkg:golang/golang.org/x/oauth2@0.38.0",
       "name": "golang.org/x/oauth2",
-      "version": "0.37.0",
-      "purl": "pkg:golang/golang.org/x/oauth2@0.37.0",
+      "version": "0.38.0",
+      "purl": "pkg:golang/golang.org/x/oauth2@0.38.0",
       "scope": "optional",
       "properties": [
         {
@@ -1410,10 +1454,10 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:golang/golang.org/x/sync@0.24.0",
+      "bom-ref": "pkg:golang/golang.org/x/sync@0.25.0",
       "name": "golang.org/x/sync",
-      "version": "0.24.0",
-      "purl": "pkg:golang/golang.org/x/sync@0.24.0",
+      "version": "0.25.0",
+      "purl": "pkg:golang/golang.org/x/sync@0.25.0",
       "scope": "optional",
       "properties": [
         {
@@ -1432,10 +1476,10 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:golang/golang.org/x/sys@0.49.0",
+      "bom-ref": "pkg:golang/golang.org/x/sys@0.51.0",
       "name": "golang.org/x/sys",
-      "version": "0.49.0",
-      "purl": "pkg:golang/golang.org/x/sys@0.49.0",
+      "version": "0.51.0",
+      "purl": "pkg:golang/golang.org/x/sys@0.51.0",
       "scope": "optional",
       "properties": [
         {
@@ -1454,10 +1498,10 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:golang/golang.org/x/term@0.47.0",
+      "bom-ref": "pkg:golang/golang.org/x/term@0.49.0",
       "name": "golang.org/x/term",
-      "version": "0.47.0",
-      "purl": "pkg:golang/golang.org/x/term@0.47.0",
+      "version": "0.49.0",
+      "purl": "pkg:golang/golang.org/x/term@0.49.0",
       "scope": "optional",
       "properties": [
         {
@@ -1476,10 +1520,10 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:golang/golang.org/x/text@0.43.0",
+      "bom-ref": "pkg:golang/golang.org/x/text@0.45.0",
       "name": "golang.org/x/text",
-      "version": "0.43.0",
-      "purl": "pkg:golang/golang.org/x/text@0.43.0",
+      "version": "0.45.0",
+      "purl": "pkg:golang/golang.org/x/text@0.45.0",
       "scope": "optional",
       "properties": [
         {
@@ -1520,10 +1564,10 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:golang/golang.org/x/tools@0.52.0",
+      "bom-ref": "pkg:golang/golang.org/x/tools@0.54.0",
       "name": "golang.org/x/tools",
-      "version": "0.52.0",
-      "purl": "pkg:golang/golang.org/x/tools@0.52.0",
+      "version": "0.54.0",
+      "purl": "pkg:golang/golang.org/x/tools@0.54.0",
       "scope": "optional",
       "properties": [
         {
@@ -1674,10 +1718,10 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:golang/k8s.io/api@0.37.2",
+      "bom-ref": "pkg:golang/k8s.io/api@0.37.4",
       "name": "k8s.io/api",
-      "version": "0.37.2",
-      "purl": "pkg:golang/k8s.io/api@0.37.2",
+      "version": "0.37.4",
+      "purl": "pkg:golang/k8s.io/api@0.37.4",
       "scope": "required",
       "properties": [
         {
@@ -1696,10 +1740,10 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:golang/k8s.io/apiextensions-apiserver@0.37.2",
+      "bom-ref": "pkg:golang/k8s.io/apiextensions-apiserver@0.37.4",
       "name": "k8s.io/apiextensions-apiserver",
-      "version": "0.37.2",
-      "purl": "pkg:golang/k8s.io/apiextensions-apiserver@0.37.2",
+      "version": "0.37.4",
+      "purl": "pkg:golang/k8s.io/apiextensions-apiserver@0.37.4",
       "scope": "optional",
       "properties": [
         {
@@ -1718,10 +1762,10 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:golang/k8s.io/apimachinery@0.37.2",
+      "bom-ref": "pkg:golang/k8s.io/apimachinery@0.37.4",
       "name": "k8s.io/apimachinery",
-      "version": "0.37.2",
-      "purl": "pkg:golang/k8s.io/apimachinery@0.37.2",
+      "version": "0.37.4",
+      "purl": "pkg:golang/k8s.io/apimachinery@0.37.4",
       "scope": "required",
       "properties": [
         {
@@ -1740,10 +1784,10 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:golang/k8s.io/client-go@0.37.2",
+      "bom-ref": "pkg:golang/k8s.io/client-go@0.37.4",
       "name": "k8s.io/client-go",
-      "version": "0.37.2",
-      "purl": "pkg:golang/k8s.io/client-go@0.37.2",
+      "version": "0.37.4",
+      "purl": "pkg:golang/k8s.io/client-go@0.37.4",
       "scope": "required",
       "properties": [
         {
@@ -1762,10 +1806,10 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:golang/k8s.io/code-generator@0.37.2",
+      "bom-ref": "pkg:golang/k8s.io/code-generator@0.37.4",
       "name": "k8s.io/code-generator",
-      "version": "0.37.2",
-      "purl": "pkg:golang/k8s.io/code-generator@0.37.2",
+      "version": "0.37.4",
+      "purl": "pkg:golang/k8s.io/code-generator@0.37.4",
       "scope": "required",
       "properties": [
         {
@@ -1784,10 +1828,10 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:golang/k8s.io/gengo/v2@2.0.0-20260408192533-25e2208e0dc3",
+      "bom-ref": "pkg:golang/k8s.io/gengo/v2@2.0.0-20261201014101-14b0fe469b16",
       "name": "k8s.io/gengo/v2",
-      "version": "2.0.0-20260408192533-25e2208e0dc3",
-      "purl": "pkg:golang/k8s.io/gengo/v2@2.0.0-20260408192533-25e2208e0dc3",
+      "version": "2.0.0-20261201014101-14b0fe469b16",
+      "purl": "pkg:golang/k8s.io/gengo/v2@2.0.0-20261201014101-14b0fe469b16",
       "scope": "optional",
       "properties": [
         {
@@ -1850,10 +1894,10 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:golang/k8s.io/utils@0.0.0-20261023123148-ca04ba58ecab",
+      "bom-ref": "pkg:golang/k8s.io/utils@0.0.0-20261209134722-0fdc4ec4e9cd",
       "name": "k8s.io/utils",
-      "version": "0.0.0-20261023123148-ca04ba58ecab",
-      "purl": "pkg:golang/k8s.io/utils@0.0.0-20261023123148-ca04ba58ecab",
+      "version": "0.0.0-20261209134722-0fdc4ec4e9cd",
+      "purl": "pkg:golang/k8s.io/utils@0.0.0-20261209134722-0fdc4ec4e9cd",
       "scope": "optional",
       "properties": [
         {
@@ -1872,10 +1916,10 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:golang/sigs.k8s.io/controller-runtime@0.25.2",
+      "bom-ref": "pkg:golang/sigs.k8s.io/controller-runtime@0.25.3",
       "name": "sigs.k8s.io/controller-runtime",
-      "version": "0.25.2",
-      "purl": "pkg:golang/sigs.k8s.io/controller-runtime@0.25.2",
+      "version": "0.25.3",
+      "purl": "pkg:golang/sigs.k8s.io/controller-runtime@0.25.3",
       "scope": "required",
       "properties": [
         {
@@ -1983,7 +2027,7 @@
   ],
   "dependencies": [
     {
-      "ref": "pkg:github/mattermost/mattermost-operator@70425df4d937f2db47677324a9f14c5e223d378f",
+      "ref": "pkg:github/mattermost/mattermost-operator@67d88e415aca0740f6ab54be82e928ecc8718254",
       "dependsOn": [
         "pkg:golang/github.com/banzaicloud/k8s-objectmatcher@1.8.0",
         "pkg:golang/github.com/evanphx/json-patch/v5@5.9.11",
@@ -1997,13 +2041,13 @@
         "pkg:golang/github.com/sirupsen/logrus@1.10.2",
         "pkg:golang/github.com/stretchr/testify@1.12.1",
         "pkg:golang/github.com/vrischmann/envconfig@1.4.1",
-        "pkg:golang/golang.org/x/net@0.62.0",
-        "pkg:golang/k8s.io/api@0.37.2",
-        "pkg:golang/k8s.io/apimachinery@0.37.2",
-        "pkg:golang/k8s.io/client-go@0.37.2",
-        "pkg:golang/k8s.io/code-generator@0.37.2",
+        "pkg:golang/golang.org/x/net@0.65.0",
+        "pkg:golang/k8s.io/api@0.37.4",
+        "pkg:golang/k8s.io/apimachinery@0.37.4",
+        "pkg:golang/k8s.io/client-go@0.37.4",
+        "pkg:golang/k8s.io/code-generator@0.37.4",
         "pkg:golang/k8s.io/kube-openapi@0.0.0-20260721132016-d427ff9ee9ad",
-        "pkg:golang/sigs.k8s.io/controller-runtime@0.25.2",
+        "pkg:golang/sigs.k8s.io/controller-runtime@0.25.3",
         "pkg:golang/sigs.k8s.io/yaml@1.6.0"
       ]
     },
@@ -2060,59 +2104,67 @@
       "dependsOn": []
     },
     {
-      "ref": "pkg:golang/github.com/go-openapi/jsonpointer@1.0.2",
+      "ref": "pkg:golang/github.com/go-openapi/core/json@0.0.5",
       "dependsOn": []
     },
     {
-      "ref": "pkg:golang/github.com/go-openapi/jsonreference@1.0.3",
+      "ref": "pkg:golang/github.com/go-openapi/go-yaml@0.0.6",
       "dependsOn": []
     },
     {
-      "ref": "pkg:golang/github.com/go-openapi/swag/cmdutils@0.29.2",
+      "ref": "pkg:golang/github.com/go-openapi/jsonpointer@1.0.4",
       "dependsOn": []
     },
     {
-      "ref": "pkg:golang/github.com/go-openapi/swag/conv@0.29.2",
+      "ref": "pkg:golang/github.com/go-openapi/jsonreference@1.0.4",
       "dependsOn": []
     },
     {
-      "ref": "pkg:golang/github.com/go-openapi/swag/fileutils@0.29.2",
+      "ref": "pkg:golang/github.com/go-openapi/swag/cmdutils@0.30.1",
       "dependsOn": []
     },
     {
-      "ref": "pkg:golang/github.com/go-openapi/swag/jsonutils@0.29.2",
+      "ref": "pkg:golang/github.com/go-openapi/swag/conv@0.30.0",
       "dependsOn": []
     },
     {
-      "ref": "pkg:golang/github.com/go-openapi/swag/loading@0.29.2",
+      "ref": "pkg:golang/github.com/go-openapi/swag/fileutils@0.30.1",
       "dependsOn": []
     },
     {
-      "ref": "pkg:golang/github.com/go-openapi/swag/mangling@0.29.2",
+      "ref": "pkg:golang/github.com/go-openapi/swag/jsonutils@0.30.0",
       "dependsOn": []
     },
     {
-      "ref": "pkg:golang/github.com/go-openapi/swag/netutils@0.29.2",
+      "ref": "pkg:golang/github.com/go-openapi/swag/loading@0.30.0",
       "dependsOn": []
     },
     {
-      "ref": "pkg:golang/github.com/go-openapi/swag/pools@0.29.2",
+      "ref": "pkg:golang/github.com/go-openapi/swag/mangling@0.30.1",
       "dependsOn": []
     },
     {
-      "ref": "pkg:golang/github.com/go-openapi/swag/stringutils@0.29.2",
+      "ref": "pkg:golang/github.com/go-openapi/swag/netutils@0.30.1",
       "dependsOn": []
     },
     {
-      "ref": "pkg:golang/github.com/go-openapi/swag/typeutils@0.29.2",
+      "ref": "pkg:golang/github.com/go-openapi/swag/pools@0.30.1",
       "dependsOn": []
     },
     {
-      "ref": "pkg:golang/github.com/go-openapi/swag/yamlutils@0.29.2",
+      "ref": "pkg:golang/github.com/go-openapi/swag/stringutils@0.30.1",
       "dependsOn": []
     },
     {
-      "ref": "pkg:golang/github.com/go-openapi/swag@0.29.2",
+      "ref": "pkg:golang/github.com/go-openapi/swag/typeutils@0.30.0",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:golang/github.com/go-openapi/swag/yamlutils@0.30.0",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:golang/github.com/go-openapi/swag@0.30.0",
       "dependsOn": []
     },
     {
@@ -2120,7 +2172,7 @@
       "dependsOn": []
     },
     {
-      "ref": "pkg:golang/github.com/google/gnostic-models@0.7.1",
+      "ref": "pkg:golang/github.com/google/gnostic-models@0.7.3",
       "dependsOn": []
     },
     {
@@ -2200,7 +2252,7 @@
       "dependsOn": []
     },
     {
-      "ref": "pkg:golang/github.com/prometheus/common@0.73.1",
+      "ref": "pkg:golang/github.com/prometheus/common@0.74.0",
       "dependsOn": []
     },
     {
@@ -2216,7 +2268,7 @@
       "dependsOn": []
     },
     {
-      "ref": "pkg:golang/github.com/spf13/pflag@1.0.10",
+      "ref": "pkg:golang/github.com/spf13/pflag@1.1.0",
       "dependsOn": []
     },
     {
@@ -2248,31 +2300,31 @@
       "dependsOn": []
     },
     {
-      "ref": "pkg:golang/golang.org/x/mod@0.42.0",
+      "ref": "pkg:golang/golang.org/x/mod@0.44.0",
       "dependsOn": []
     },
     {
-      "ref": "pkg:golang/golang.org/x/net@0.62.0",
+      "ref": "pkg:golang/golang.org/x/net@0.65.0",
       "dependsOn": []
     },
     {
-      "ref": "pkg:golang/golang.org/x/oauth2@0.37.0",
+      "ref": "pkg:golang/golang.org/x/oauth2@0.38.0",
       "dependsOn": []
     },
     {
-      "ref": "pkg:golang/golang.org/x/sync@0.24.0",
+      "ref": "pkg:golang/golang.org/x/sync@0.25.0",
       "dependsOn": []
     },
     {
-      "ref": "pkg:golang/golang.org/x/sys@0.49.0",
+      "ref": "pkg:golang/golang.org/x/sys@0.51.0",
       "dependsOn": []
     },
     {
-      "ref": "pkg:golang/golang.org/x/term@0.47.0",
+      "ref": "pkg:golang/golang.org/x/term@0.49.0",
       "dependsOn": []
     },
     {
-      "ref": "pkg:golang/golang.org/x/text@0.43.0",
+      "ref": "pkg:golang/golang.org/x/text@0.45.0",
       "dependsOn": []
     },
     {
@@ -2280,7 +2332,7 @@
       "dependsOn": []
     },
     {
-      "ref": "pkg:golang/golang.org/x/tools@0.52.0",
+      "ref": "pkg:golang/golang.org/x/tools@0.54.0",
       "dependsOn": []
     },
     {
@@ -2308,27 +2360,27 @@
       "dependsOn": []
     },
     {
-      "ref": "pkg:golang/k8s.io/api@0.37.2",
+      "ref": "pkg:golang/k8s.io/api@0.37.4",
       "dependsOn": []
     },
     {
-      "ref": "pkg:golang/k8s.io/apiextensions-apiserver@0.37.2",
+      "ref": "pkg:golang/k8s.io/apiextensions-apiserver@0.37.4",
       "dependsOn": []
     },
     {
-      "ref": "pkg:golang/k8s.io/apimachinery@0.37.2",
+      "ref": "pkg:golang/k8s.io/apimachinery@0.37.4",
       "dependsOn": []
     },
     {
-      "ref": "pkg:golang/k8s.io/client-go@0.37.2",
+      "ref": "pkg:golang/k8s.io/client-go@0.37.4",
       "dependsOn": []
     },
     {
-      "ref": "pkg:golang/k8s.io/code-generator@0.37.2",
+      "ref": "pkg:golang/k8s.io/code-generator@0.37.4",
       "dependsOn": []
     },
     {
-      "ref": "pkg:golang/k8s.io/gengo/v2@2.0.0-20260408192533-25e2208e0dc3",
+      "ref": "pkg:golang/k8s.io/gengo/v2@2.0.0-20261201014101-14b0fe469b16",
       "dependsOn": []
     },
     {
@@ -2340,11 +2392,11 @@
       "dependsOn": []
     },
     {
-      "ref": "pkg:golang/k8s.io/utils@0.0.0-20261023123148-ca04ba58ecab",
+      "ref": "pkg:golang/k8s.io/utils@0.0.0-20261209134722-0fdc4ec4e9cd",
       "dependsOn": []
     },
     {
-      "ref": "pkg:golang/sigs.k8s.io/controller-runtime@0.25.2",
+      "ref": "pkg:golang/sigs.k8s.io/controller-runtime@0.25.3",
       "dependsOn": []
     },
     {
@@ -2364,72 +2416,5 @@
       "dependsOn": []
     }
   ],
-  "vulnerabilities": [
-    {
-      "id": "GO-2026-7051",
-      "source": {
-        "name": "OSV",
-        "url": "https://osv.dev/vulnerability/GO-2026-7051"
-      },
-      "ratings": [
-        {
-          "severity": "medium"
-        }
-      ],
-      "affects": [
-        {
-          "ref": "pkg:golang/golang.org/x/net@0.62.0",
-          "versions": [
-            {
-              "version": "0.62.0",
-              "status": "affected"
-            }
-          ]
-        }
-      ],
-      "properties": [
-        {
-          "name": "atruss:reachability",
-          "value": "UNREACHABLE_DORMANT"
-        },
-        {
-          "name": "atruss:manifest_file",
-          "value": "go.mod"
-        }
-      ]
-    },
-    {
-      "id": "GO-2026-7052",
-      "source": {
-        "name": "OSV",
-        "url": "https://osv.dev/vulnerability/GO-2026-7052"
-      },
-      "ratings": [
-        {
-          "severity": "medium"
-        }
-      ],
-      "affects": [
-        {
-          "ref": "pkg:golang/golang.org/x/net@0.62.0",
-          "versions": [
-            {
-              "version": "0.62.0",
-              "status": "affected"
-            }
-          ]
-        }
-      ],
-      "properties": [
-        {
-          "name": "atruss:reachability",
-          "value": "UNREACHABLE_DORMANT"
-        },
-        {
-          "name": "atruss:manifest_file",
-          "value": "go.mod"
-        }
-      ]
-    }
-  ]
+  "vulnerabilities": []
 }

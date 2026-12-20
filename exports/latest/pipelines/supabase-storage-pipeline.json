@@ -1,8 +1,8 @@
 {
   "org": "supabase",
   "repository": "storage",
-  "sha": "0e527567792391007f259e78679e8df8dfc1a284",
-  "analyzed_at": "2026-12-13T22:37:40Z",
+  "sha": "c78eed2dd8149c21333fe200773daa28aaffa67e",
+  "analyzed_at": "2026-12-20T13:14:01Z",
   "workflows": [
     {
       "id": "acceptance.yml",
@@ -81,8 +81,8 @@
           "message": "HIGH: Job 'acceptance_remote' performs deployment without an upstream test job in its 'needs:' chain.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/acceptance.yml",
-          "start_line": 142,
-          "end_line": 202,
+          "start_line": 143,
+          "end_line": 203,
           "remediation": "Add a 'needs:' dependency on a test or verification job before executing deployment steps."
         },
         {
@@ -92,8 +92,8 @@
           "message": "Job 'acceptance_local' runs actions/checkout without 'persist-credentials: false' and uploads build artifacts.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/acceptance.yml",
-          "start_line": 91,
-          "end_line": 91,
+          "start_line": 92,
+          "end_line": 92,
           "remediation": "Set 'with: persist-credentials: false' on actions/checkout steps in jobs that upload artifacts."
         },
         {
@@ -103,8 +103,8 @@
           "message": "Job 'acceptance_remote' runs actions/checkout without 'persist-credentials: false' and uploads build artifacts.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/acceptance.yml",
-          "start_line": 150,
-          "end_line": 150,
+          "start_line": 151,
+          "end_line": 151,
           "remediation": "Set 'with: persist-credentials: false' on actions/checkout steps in jobs that upload artifacts."
         }
       ]

@@ -1,8 +1,8 @@
 {
   "org": "PostHog",
   "repository": "posthog-go",
-  "sha": "79c1194cbe24ae3460203ec74c0c5d6dfb55ef96",
-  "analyzed_at": "2026-12-13T22:37:47Z",
+  "sha": "02cb7009e8b36c7fea2f8410580f37d0d0ce356f",
+  "analyzed_at": "2026-12-20T13:14:08Z",
   "workflows": [
     {
       "id": "call-flags-project-board.yml",
@@ -286,6 +286,17 @@
       },
       "anti_patterns": [
         {
+          "rule_id": "ATRUSS-PIPE-001",
+          "type": "NO_TEST_GATE",
+          "severity": "CRITICAL",
+          "message": "CRITICAL: Job 'generate-references' performs deployment without upstream test gates ('needs:' block is empty).",
+          "entity_type": "PIPELINE",
+          "file_source": ".github/workflows/generate-references.yml",
+          "start_line": 11,
+          "end_line": 62,
+          "remediation": "Add a 'needs:' dependency on a test or verification job before executing deployment steps."
+        },
+        {
           "rule_id": "ATRUSS-PIPE-012",
           "type": "NO_TIMEOUT",
           "severity": "LOW",
@@ -293,7 +304,7 @@
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/generate-references.yml",
           "start_line": 11,
-          "end_line": 60,
+          "end_line": 62,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         }
       ]

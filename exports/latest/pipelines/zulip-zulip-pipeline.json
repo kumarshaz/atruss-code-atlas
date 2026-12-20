@@ -1,8 +1,8 @@
 {
   "org": "zulip",
   "repository": "zulip",
-  "sha": "15c6f9ae3e2fc900b9dafaa03ff5e1010b4952f7",
-  "analyzed_at": "2026-12-13T22:37:40Z",
+  "sha": "195f97894e70bf57735ae278d47d9c2eff813591",
+  "analyzed_at": "2026-12-20T13:14:01Z",
   "workflows": [
     {
       "id": "api-docs-update-check.yml",
@@ -190,6 +190,69 @@
       ]
     },
     {
+      "id": "commit-message-lint.yml",
+      "path": ".github/workflows/commit-message-lint.yml",
+      "name": "Commit message lint",
+      "triggers": [
+        "pull_request"
+      ],
+      "jobs": [
+        {
+          "id": "gitlint",
+          "name": "gitlint",
+          "runner": "ubuntu-slim",
+          "steps_count": 6,
+          "needs": []
+        }
+      ],
+      "dag_metrics": {
+        "node_count": 1,
+        "edge_count": 0,
+        "is_valid_dag": true,
+        "max_depth": 0
+      },
+      "cross_workflow_edges": [],
+      "blast_radius": {
+        "betweenness_centrality": {
+          "gitlint": 0.0
+        },
+        "pagerank": {
+          "gitlint": 1.0
+        },
+        "downstream_impact": {
+          "gitlint": []
+        },
+        "critical_nodes": [
+          "gitlint"
+        ],
+        "max_blast_radius": 0
+      },
+      "anti_patterns": [
+        {
+          "rule_id": "ATRUSS-PIPE-002",
+          "type": "NO_CACHE",
+          "severity": "MEDIUM",
+          "message": "MEDIUM: Workflow installs dependencies without 'actions/cache' or setup action caching.",
+          "entity_type": "PIPELINE",
+          "file_source": ".github/workflows/commit-message-lint.yml",
+          "start_line": 39,
+          "end_line": 39,
+          "remediation": "Enable built-in caching on setup-* actions (e.g., cache: 'pip' or 'npm') or add an explicit actions/cache step."
+        },
+        {
+          "rule_id": "ATRUSS-PIPE-012",
+          "type": "NO_TIMEOUT",
+          "severity": "LOW",
+          "message": "Job 'gitlint' omits 'timeout-minutes', risking 360-minute hung runners.",
+          "entity_type": "PIPELINE",
+          "file_source": ".github/workflows/commit-message-lint.yml",
+          "start_line": 14,
+          "end_line": 55,
+          "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
+        }
+      ]
+    },
+    {
       "id": "production-suite.yml",
       "path": ".github/workflows/production-suite.yml",
       "name": "Zulip production suite",
@@ -321,6 +384,111 @@
           "file_source": ".github/workflows/production-suite.yml",
           "start_line": 345,
           "end_line": 357,
+          "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
+        }
+      ]
+    },
+    {
+      "id": "translation-files-changed-check.yml",
+      "path": ".github/workflows/translation-files-changed-check.yml",
+      "name": "Translation file changes",
+      "triggers": [
+        "pull_request"
+      ],
+      "jobs": [
+        {
+          "id": "warn-about-direct-edits",
+          "name": "warn-about-direct-edits",
+          "runner": "ubuntu-slim",
+          "steps_count": 1,
+          "needs": []
+        }
+      ],
+      "dag_metrics": {
+        "node_count": 1,
+        "edge_count": 0,
+        "is_valid_dag": true,
+        "max_depth": 0
+      },
+      "cross_workflow_edges": [],
+      "blast_radius": {
+        "betweenness_centrality": {
+          "warn-about-direct-edits": 0.0
+        },
+        "pagerank": {
+          "warn-about-direct-edits": 1.0
+        },
+        "downstream_impact": {
+          "warn-about-direct-edits": []
+        },
+        "critical_nodes": [
+          "warn-about-direct-edits"
+        ],
+        "max_blast_radius": 0
+      },
+      "anti_patterns": [
+        {
+          "rule_id": "ATRUSS-PIPE-012",
+          "type": "NO_TIMEOUT",
+          "severity": "LOW",
+          "message": "Job 'warn-about-direct-edits' omits 'timeout-minutes', risking 360-minute hung runners.",
+          "entity_type": "PIPELINE",
+          "file_source": ".github/workflows/translation-files-changed-check.yml",
+          "start_line": 12,
+          "end_line": 30,
+          "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
+        }
+      ]
+    },
+    {
+      "id": "triage-bot.yml",
+      "path": ".github/workflows/triage-bot.yml",
+      "name": "Triage bot",
+      "triggers": [
+        "schedule",
+        "workflow_dispatch"
+      ],
+      "jobs": [
+        {
+          "id": "post",
+          "name": "Post cards",
+          "runner": "ubuntu-latest",
+          "steps_count": 4,
+          "needs": []
+        }
+      ],
+      "dag_metrics": {
+        "node_count": 1,
+        "edge_count": 0,
+        "is_valid_dag": true,
+        "max_depth": 0
+      },
+      "cross_workflow_edges": [],
+      "blast_radius": {
+        "betweenness_centrality": {
+          "post": 0.0
+        },
+        "pagerank": {
+          "post": 1.0
+        },
+        "downstream_impact": {
+          "post": []
+        },
+        "critical_nodes": [
+          "post"
+        ],
+        "max_blast_radius": 0
+      },
+      "anti_patterns": [
+        {
+          "rule_id": "ATRUSS-PIPE-012",
+          "type": "NO_TIMEOUT",
+          "severity": "LOW",
+          "message": "Job 'post' omits 'timeout-minutes', risking 360-minute hung runners.",
+          "entity_type": "PIPELINE",
+          "file_source": ".github/workflows/triage-bot.yml",
+          "start_line": 37,
+          "end_line": 77,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         }
       ]

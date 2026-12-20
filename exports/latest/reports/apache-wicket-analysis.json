@@ -1,18 +1,18 @@
 {
   "repository": "apache/wicket",
-  "sha": "c7e6a691c1e1fc0998103ea723e53e6942008863",
+  "sha": "797cafa92ced67a06cee447f2349f5b462cac14a",
   "ecosystem": "Java",
   "metrics": {
-    "files_analyzed": 3619,
-    "loc": 488303,
-    "sloc": 258668,
-    "component_count": 63,
-    "avg_cyclomatic_complexity": 2.54,
+    "files_analyzed": 3655,
+    "loc": 494662,
+    "sloc": 262600,
+    "component_count": 64,
+    "avg_cyclomatic_complexity": 2.43,
     "max_cyclomatic_complexity": 56,
     "ast_engine": "tree-sitter",
-    "avg_cognitive_complexity": 1.95,
+    "avg_cognitive_complexity": 1.85,
     "max_cognitive_complexity": 93,
-    "duplication_pct": 88.75,
+    "duplication_pct": 88.81,
     "dead_code_count": 24,
     "dead_code_symbols": [
       {
@@ -139,7 +139,7 @@
     "file_complexities": [
       {
         "file": "wicket-core/src/main/java/org/apache/wicket/Component.java",
-        "loc": 4510,
+        "loc": 4529,
         "cyclomatic": 266,
         "cognitive": 387
       },
@@ -151,7 +151,7 @@
       },
       {
         "file": "wicket-core/src/main/java/org/apache/wicket/markup/html/form/Form.java",
-        "loc": 2402,
+        "loc": 2411,
         "cyclomatic": 166,
         "cognitive": 272
       },
@@ -169,15 +169,15 @@
       },
       {
         "file": "wicket-core/src/main/java/org/apache/wicket/markup/html/form/FormComponent.java",
-        "loc": 1732,
+        "loc": 1742,
         "cyclomatic": 121,
         "cognitive": 180
       },
       {
         "file": "wicket-core/src/main/java/org/apache/wicket/protocol/http/mock/MockHttpServletRequest.java",
-        "loc": 1765,
-        "cyclomatic": 75,
-        "cognitive": 126
+        "loc": 1772,
+        "cyclomatic": 77,
+        "cognitive": 129
       },
       {
         "file": "wicket-core/src/main/java/org/apache/wicket/Page.java",
@@ -216,6 +216,12 @@
         "cognitive": 107
       },
       {
+        "file": "wicket-core/src/main/java/org/apache/wicket/request/resource/AbstractResource.java",
+        "loc": 1137,
+        "cyclomatic": 72,
+        "cognitive": 107
+      },
+      {
         "file": "wicket-core/src/main/java/org/apache/wicket/core/request/mapper/AbstractBookmarkableMapper.java",
         "loc": 832,
         "cyclomatic": 62,
@@ -246,16 +252,16 @@
         "cognitive": 89
       },
       {
+        "file": "wicket-core/src/main/java/org/apache/wicket/protocol/http/WebApplication.java",
+        "loc": 1268,
+        "cyclomatic": 63,
+        "cognitive": 88
+      },
+      {
         "file": "wicket-core/src/main/java/org/apache/wicket/request/resource/PackageResource.java",
         "loc": 1026,
         "cyclomatic": 70,
         "cognitive": 82
-      },
-      {
-        "file": "wicket-core/src/main/java/org/apache/wicket/protocol/http/WebApplication.java",
-        "loc": 1136,
-        "cyclomatic": 55,
-        "cognitive": 79
       },
       {
         "file": "wicket-core/src/main/java/org/apache/wicket/application/WildcardMatcherHelper.java",
@@ -274,12 +280,6 @@
         "loc": 613,
         "cyclomatic": 49,
         "cognitive": 74
-      },
-      {
-        "file": "wicket-core/src/main/java/org/apache/wicket/request/resource/AbstractResource.java",
-        "loc": 958,
-        "cyclomatic": 48,
-        "cognitive": 72
       },
       {
         "file": "wicket-core/src/main/java/org/apache/wicket/resource/ResourceUtil.java",
@@ -366,7 +366,7 @@
       },
       {
         "source_file": "archetypes/quickstart/src/main/resources/archetype-resources/src/main/java/WicketApplication.java",
-        "target_symbol": "getCspSettings",
+        "target_symbol": "getPageCspSettings",
         "confidence": 0.8
       },
       {
@@ -476,6 +476,11 @@
       },
       {
         "source_file": "archetypes/quickstart/src/main/resources/archetype-resources/src/test/java/Start.java",
+        "target_symbol": "server",
+        "confidence": 0.8
+      },
+      {
+        "source_file": "archetypes/quickstart/src/main/resources/archetype-resources/src/test/java/Start.java",
         "target_symbol": "setContextPath",
         "confidence": 0.8
       },
@@ -487,6 +492,11 @@
       {
         "source_file": "archetypes/quickstart/src/main/resources/archetype-resources/src/test/java/Start.java",
         "target_symbol": "setProperty",
+        "confidence": 0.8
+      },
+      {
+        "source_file": "archetypes/quickstart/src/main/resources/archetype-resources/src/test/java/Start.java",
+        "target_symbol": "sslContextFactory",
         "confidence": 0.8
       },
       {
@@ -778,19 +788,9 @@
         "source_file": "testing/wicket-arquillian/src/main/java/org/apache/wicket/arquillian/testing/model/Contact.java",
         "target_symbol": "equals",
         "confidence": 0.8
-      },
-      {
-        "source_file": "testing/wicket-arquillian/src/main/java/org/apache/wicket/arquillian/testing/model/Contact.java",
-        "target_symbol": "hashCode",
-        "confidence": 0.8
-      },
-      {
-        "source_file": "testing/wicket-arquillian/src/main/java/org/apache/wicket/arquillian/testing/model/Contact.java",
-        "target_symbol": "id",
-        "confidence": 0.8
       }
     ],
-    "test_file_count": 2832,
+    "test_file_count": 2879,
     "framework": "Spring Boot",
     "fitness_passed": false,
     "fitness_violation_count": 3
@@ -865,6 +865,39 @@
               }
             }
           ]
+        },
+        "browser-tests": {
+          "runs-on": "ubuntu-24.04",
+          "steps": [
+            {
+              "uses": "actions/checkout@v7"
+            },
+            {
+              "name": "Setup Temurin JDK",
+              "uses": "actions/setup-java@v6.3.0",
+              "with": {
+                "distribution": "temurin",
+                "java-version": "21"
+              }
+            },
+            {
+              "name": "Install Maven",
+              "run": "wget --retry-connrefused --tries=5 --waitretry=5 --read-timeout=20 --timeout=15 https://archive.apache.org/dist/maven/maven-3/${MAVEN_VERSION}/binaries/apache-maven-${MAVEN_VERSION}-bin.tar.gz\ntar -xzf apache-maven-${MAVEN_VERSION}-bin.tar.gz\n"
+            },
+            {
+              "name": "Cache Maven packages",
+              "uses": "actions/cache@v6",
+              "with": {
+                "path": "~/.m2",
+                "key": "${{ runner.os }}-m2-${{ hashFiles('**/pom.xml') }}",
+                "restore-keys": "${{ runner.os }}-m2"
+              }
+            },
+            {
+              "name": "Run the browser tests",
+              "run": "./apache-maven-${MAVEN_VERSION}/bin/mvn --show-version install -DskipTests -Pfast\n./apache-maven-${MAVEN_VERSION}/bin/mvn verify -pl testing/wicket-browser-tests \\\n  -Dwicket.selenium=true\n"
+            }
+          ]
         }
       },
       "job_nodes": [
@@ -875,16 +908,25 @@
           "steps_count": 8,
           "needs": [],
           "environment": null
+        },
+        {
+          "id": "browser-tests",
+          "name": "browser-tests",
+          "runner": "ubuntu-24.04",
+          "steps_count": 5,
+          "needs": [],
+          "environment": null
         }
       ],
       "dag_metrics": {
-        "node_count": 1,
+        "node_count": 2,
         "edge_count": 0,
         "is_valid_dag": true,
         "max_depth": 0
       },
       "findings": [
-        "[LOW] NO_TIMEOUT: Job 'build' omits 'timeout-minutes', risking 360-minute hung runners."
+        "[LOW] NO_TIMEOUT: Job 'build' omits 'timeout-minutes', risking 360-minute hung runners.",
+        "[LOW] NO_TIMEOUT: Job 'browser-tests' omits 'timeout-minutes', risking 360-minute hung runners."
       ],
       "anti_patterns": [
         {
@@ -897,20 +939,35 @@
           "start_line": 16,
           "end_line": 112,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
+        },
+        {
+          "rule_id": "ATRUSS-PIPE-012",
+          "type": "NO_TIMEOUT",
+          "severity": "LOW",
+          "message": "Job 'browser-tests' omits 'timeout-minutes', risking 360-minute hung runners.",
+          "entity_type": "PIPELINE",
+          "file_source": ".github/workflows/maven.yml",
+          "start_line": 116,
+          "end_line": 145,
+          "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         }
       ],
       "cross_workflow_edges": [],
       "blast_radius": {
         "betweenness_centrality": {
+          "browser-tests": 0.0,
           "build": 0.0
         },
         "pagerank": {
-          "build": 1.0
+          "browser-tests": 0.5,
+          "build": 0.5
         },
         "downstream_impact": {
+          "browser-tests": [],
           "build": []
         },
         "critical_nodes": [
+          "browser-tests",
           "build"
         ],
         "max_blast_radius": 0
@@ -943,6 +1000,13 @@
       "name": "wicket-arquillian-testing",
       "type": "MODULE",
       "file": "testing/wicket-arquillian/pom.xml",
+      "ecosystem": "java_springboot",
+      "dependencies": []
+    },
+    {
+      "name": "wicket-browser-tests",
+      "type": "MODULE",
+      "file": "testing/wicket-browser-tests/pom.xml",
       "ecosystem": "java_springboot",
       "dependencies": []
     },
@@ -1381,52 +1445,52 @@
     }
   ],
   "scorecard": {
-    "overall_score": 51.02,
+    "overall_score": 51.27,
     "overall_grade": "F",
-    "technical_debt_score": 48.98,
-    "remediation_hours": 627.5,
+    "technical_debt_score": 48.73,
+    "remediation_hours": 672.94,
     "dimensions": {
       "code_quality": {
         "name": "Code Quality",
         "score": 30.0,
         "grade": "F",
         "weight": 0.2,
-        "details": "avg_cc=2.54, max_cc=56, duplication=88.75%, dead_code=24"
+        "details": "avg_cc=2.43, max_cc=56, duplication=88.81%, dead_code=24"
       },
       "security": {
         "name": "Security",
         "score": 0.0,
         "grade": "F",
         "weight": 0.2,
-        "details": "vulnerabilities=555, secrets=0, pipeline_security_findings=0"
+        "details": "vulnerabilities=600, secrets=0, pipeline_security_findings=0"
       },
       "maintainability": {
         "name": "Maintainability",
         "score": 37.0,
         "grade": "F",
         "weight": 0.15,
-        "details": "avg_cognitive=1.95, max_cognitive=93, fitness_violations=3, oversized_files=21"
+        "details": "avg_cognitive=1.85, max_cognitive=93, fitness_violations=3, oversized_files=21"
       },
       "test_coverage": {
         "name": "Test Coverage",
         "score": 70.0,
         "grade": "C",
         "weight": 0.15,
-        "details": "coverage=unavailable, ci_test_job=False, test_files_detected=True"
+        "details": "coverage=unavailable, ci_test_job=True, test_files_detected=True"
       },
       "dependency_health": {
         "name": "Dependency Health",
-        "score": 96.1,
+        "score": 95.81,
         "grade": "A",
         "weight": 0.15,
-        "details": "dependencies=1268, outdated=0, vulnerable=99, has_lockfile=True"
+        "details": "dependencies=1277, outdated=0, vulnerable=107, has_lockfile=True"
       },
       "pipeline_health": {
         "name": "Pipeline Health",
-        "score": 97.0,
+        "score": 99.0,
         "grade": "A",
         "weight": 0.15,
-        "details": "workflows=1, operational_antipatterns=1, parallel_branches=False"
+        "details": "workflows=1, operational_antipatterns=2, parallel_branches=True"
       }
     }
   },
@@ -2005,7 +2069,7 @@
       "ecosystem": "Maven",
       "purl": "pkg:maven/jakarta.servlet/jakarta.servlet-api@6.1.0",
       "manifest_file": "pom.xml",
-      "line": 790,
+      "line": 803,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -2018,7 +2082,7 @@
       "ecosystem": "Maven",
       "purl": "pkg:maven/org.slf4j/slf4j-api@2.0.20",
       "manifest_file": "pom.xml",
-      "line": 794,
+      "line": 807,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -2031,7 +2095,7 @@
       "ecosystem": "Maven",
       "purl": "pkg:maven/org.junit.jupiter/junit-jupiter-engine@6.1.3",
       "manifest_file": "pom.xml",
-      "line": 798,
+      "line": 811,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -2044,7 +2108,7 @@
       "ecosystem": "Maven",
       "purl": "pkg:maven/org.mockito/mockito-core@5.25.0",
       "manifest_file": "pom.xml",
-      "line": 802,
+      "line": 815,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -2057,7 +2121,7 @@
       "ecosystem": "Maven",
       "purl": "pkg:maven/org.slf4j/jcl-over-slf4j@2.0.20",
       "manifest_file": "pom.xml",
-      "line": 806,
+      "line": 819,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -2184,6 +2248,164 @@
       "purl": "pkg:maven/org.jboss.shrinkwrap.resolver/shrinkwrap-resolver-impl-maven",
       "manifest_file": "testing/wicket-arquillian/pom.xml",
       "line": 154,
+      "is_direct": true,
+      "license": null,
+      "is_outdated": false,
+      "latest_version": null,
+      "vulnerability_ids": []
+    },
+    {
+      "name": "org.apache.wicket:wicket-core",
+      "version": "",
+      "ecosystem": "Maven",
+      "purl": "pkg:maven/org.apache.wicket/wicket-core",
+      "manifest_file": "testing/wicket-browser-tests/pom.xml",
+      "line": 39,
+      "is_direct": true,
+      "license": null,
+      "is_outdated": false,
+      "latest_version": null,
+      "vulnerability_ids": [
+        "GHSA-244g-8368-6wr9",
+        "GHSA-3gmf-p6r4-q8m6",
+        "GHSA-64gv-3pqv-299h",
+        "GHSA-9cxr-76pm-j3wf",
+        "GHSA-hmhg-95wh-r699",
+        "GHSA-q7wx-mhx4-jr8q",
+        "GHSA-vfmm-jm4v-7frq",
+        "GHSA-xc66-mg8r-q6r5"
+      ]
+    },
+    {
+      "name": "org.apache.wicket:wicket-native-websocket-javax",
+      "version": "",
+      "ecosystem": "Maven",
+      "purl": "pkg:maven/org.apache.wicket/wicket-native-websocket-javax",
+      "manifest_file": "testing/wicket-browser-tests/pom.xml",
+      "line": 44,
+      "is_direct": true,
+      "license": null,
+      "is_outdated": false,
+      "latest_version": null,
+      "vulnerability_ids": []
+    },
+    {
+      "name": "org.eclipse.jetty:jetty-alpn-java-server",
+      "version": "",
+      "ecosystem": "Maven",
+      "purl": "pkg:maven/org.eclipse.jetty/jetty-alpn-java-server",
+      "manifest_file": "testing/wicket-browser-tests/pom.xml",
+      "line": 49,
+      "is_direct": true,
+      "license": null,
+      "is_outdated": false,
+      "latest_version": null,
+      "vulnerability_ids": []
+    },
+    {
+      "name": "org.eclipse.jetty:jetty-server",
+      "version": "",
+      "ecosystem": "Maven",
+      "purl": "pkg:maven/org.eclipse.jetty/jetty-server",
+      "manifest_file": "testing/wicket-browser-tests/pom.xml",
+      "line": 53,
+      "is_direct": true,
+      "license": null,
+      "is_outdated": false,
+      "latest_version": null,
+      "vulnerability_ids": [
+        "GHSA-26vr-8j45-3r4w",
+        "GHSA-5h9j-q6j2-253f",
+        "GHSA-6x9x-8qw9-9pp6",
+        "GHSA-7p3p-8qv8-m2vh",
+        "GHSA-7vx9-xjhr-rw6h",
+        "GHSA-84q7-p226-4x5w",
+        "GHSA-86wm-rrjm-8wh8",
+        "GHSA-872g-2h8h-362q",
+        "GHSA-8mpp-f3f7-xc28",
+        "GHSA-9299-c6m4-mjhc",
+        "GHSA-9rgv-h7x4-qw8g",
+        "GHSA-f4v5-65jj-pcr2",
+        "GHSA-g8m5-722r-8whq",
+        "GHSA-ghgj-3xqr-6jfm",
+        "GHSA-h2f4-v4c4-6wx4",
+        "GHSA-jg2x-r643-w2ch",
+        "GHSA-m394-8rww-3jr7",
+        "GHSA-m6cp-vxjx-65j6",
+        "GHSA-mwcx-532g-8pq3",
+        "GHSA-p26g-97m4-6q7c",
+        "GHSA-q4rv-gq96-w7c5",
+        "GHSA-qw69-rqj8-6qw8",
+        "GHSA-qxp4-27vx-xmm3",
+        "GHSA-r28m-g6j9-r2h5",
+        "GHSA-vgg8-72f2-qm23",
+        "GHSA-wfcc-pff6-rgc5",
+        "GHSA-x3rh-m7vp-35f2",
+        "GHSA-xc67-hjx6-cgg6",
+        "GHSA-xxh7-fcf3-rj7f"
+      ]
+    },
+    {
+      "name": "org.eclipse.jetty.ee11.websocket:jetty-ee11-websocket-jakarta-server",
+      "version": "",
+      "ecosystem": "Maven",
+      "purl": "pkg:maven/org.eclipse.jetty.ee11.websocket/jetty-ee11-websocket-jakarta-server",
+      "manifest_file": "testing/wicket-browser-tests/pom.xml",
+      "line": 57,
+      "is_direct": true,
+      "license": null,
+      "is_outdated": false,
+      "latest_version": null,
+      "vulnerability_ids": []
+    },
+    {
+      "name": "org.eclipse.jetty.http2:jetty-http2-server",
+      "version": "",
+      "ecosystem": "Maven",
+      "purl": "pkg:maven/org.eclipse.jetty.http2/jetty-http2-server",
+      "manifest_file": "testing/wicket-browser-tests/pom.xml",
+      "line": 61,
+      "is_direct": true,
+      "license": null,
+      "is_outdated": false,
+      "latest_version": null,
+      "vulnerability_ids": [
+        "GHSA-qppj-fm5r-hxr3"
+      ]
+    },
+    {
+      "name": "org.junit.jupiter:junit-jupiter-params",
+      "version": "",
+      "ecosystem": "Maven",
+      "purl": "pkg:maven/org.junit.jupiter/junit-jupiter-params",
+      "manifest_file": "testing/wicket-browser-tests/pom.xml",
+      "line": 65,
+      "is_direct": true,
+      "license": null,
+      "is_outdated": false,
+      "latest_version": null,
+      "vulnerability_ids": []
+    },
+    {
+      "name": "org.seleniumhq.selenium:selenium-java",
+      "version": "",
+      "ecosystem": "Maven",
+      "purl": "pkg:maven/org.seleniumhq.selenium/selenium-java",
+      "manifest_file": "testing/wicket-browser-tests/pom.xml",
+      "line": 69,
+      "is_direct": true,
+      "license": null,
+      "is_outdated": false,
+      "latest_version": null,
+      "vulnerability_ids": []
+    },
+    {
+      "name": "org.slf4j:slf4j-simple",
+      "version": "",
+      "ecosystem": "Maven",
+      "purl": "pkg:maven/org.slf4j/slf4j-simple",
+      "manifest_file": "testing/wicket-browser-tests/pom.xml",
+      "line": 73,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -5048,7 +5270,9 @@
       "license": null,
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "GHSA-rfgr-cjwv-66j6"
+      ]
     },
     {
       "name": "istanbul-lib-source-maps",
@@ -6316,7 +6540,9 @@
       "license": null,
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "GHSA-rfgr-cjwv-66j6"
+      ]
     },
     {
       "name": "send",
@@ -8447,7 +8673,9 @@
       "license": "ISC",
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "GHSA-rfgr-cjwv-66j6"
+      ]
     },
     {
       "name": "shell-quote",
@@ -10593,7 +10821,7 @@
       "ecosystem": "Maven",
       "purl": "pkg:maven/org.apache.wicket/wicket-cdi-tests",
       "manifest_file": "wicket-coverage/pom.xml",
-      "line": 179,
+      "line": 181,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -10606,7 +10834,7 @@
       "ecosystem": "Maven",
       "purl": "pkg:maven/org.apache.wicket/wicket-core-tests",
       "manifest_file": "wicket-coverage/pom.xml",
-      "line": 185,
+      "line": 187,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -14431,7 +14659,9 @@
       "license": "MIT",
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "GHSA-p4f5-76q4-ffq7"
+      ]
     },
     {
       "name": "vitefu",
@@ -14811,6 +15041,7 @@
         "GHSA-fx2h-pf6j-xcff",
         "GHSA-g4jq-h2w9-997c",
         "GHSA-jqfw-vq24-v9c3",
+        "GHSA-p4f5-76q4-ffq7",
         "GHSA-p9ff-h696-f583",
         "GHSA-r825-w8mm-5pxw",
         "GHSA-rq7h-c2jc-7f22",
@@ -17048,7 +17279,9 @@
       "license": "MIT",
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "GHSA-p4f5-76q4-ffq7"
+      ]
     },
     {
       "name": "vitefu",
@@ -17417,6 +17650,7 @@
         "GHSA-fx2h-pf6j-xcff",
         "GHSA-g4jq-h2w9-997c",
         "GHSA-jqfw-vq24-v9c3",
+        "GHSA-p4f5-76q4-ffq7",
         "GHSA-p9ff-h696-f583",
         "GHSA-r825-w8mm-5pxw",
         "GHSA-rq7h-c2jc-7f22",
@@ -19241,6 +19475,500 @@
       "line": 142
     },
     {
+      "id": "GHSA-244g-8368-6wr9",
+      "package": "org.apache.wicket:wicket-core",
+      "purl": "pkg:maven/org.apache.wicket/wicket-core",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "testing/wicket-browser-tests/pom.xml",
+      "line": 39
+    },
+    {
+      "id": "GHSA-3gmf-p6r4-q8m6",
+      "package": "org.apache.wicket:wicket-core",
+      "purl": "pkg:maven/org.apache.wicket/wicket-core",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "testing/wicket-browser-tests/pom.xml",
+      "line": 39
+    },
+    {
+      "id": "GHSA-64gv-3pqv-299h",
+      "package": "org.apache.wicket:wicket-core",
+      "purl": "pkg:maven/org.apache.wicket/wicket-core",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "testing/wicket-browser-tests/pom.xml",
+      "line": 39
+    },
+    {
+      "id": "GHSA-9cxr-76pm-j3wf",
+      "package": "org.apache.wicket:wicket-core",
+      "purl": "pkg:maven/org.apache.wicket/wicket-core",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "testing/wicket-browser-tests/pom.xml",
+      "line": 39
+    },
+    {
+      "id": "GHSA-hmhg-95wh-r699",
+      "package": "org.apache.wicket:wicket-core",
+      "purl": "pkg:maven/org.apache.wicket/wicket-core",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "testing/wicket-browser-tests/pom.xml",
+      "line": 39
+    },
+    {
+      "id": "GHSA-q7wx-mhx4-jr8q",
+      "package": "org.apache.wicket:wicket-core",
+      "purl": "pkg:maven/org.apache.wicket/wicket-core",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "testing/wicket-browser-tests/pom.xml",
+      "line": 39
+    },
+    {
+      "id": "GHSA-vfmm-jm4v-7frq",
+      "package": "org.apache.wicket:wicket-core",
+      "purl": "pkg:maven/org.apache.wicket/wicket-core",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "testing/wicket-browser-tests/pom.xml",
+      "line": 39
+    },
+    {
+      "id": "GHSA-xc66-mg8r-q6r5",
+      "package": "org.apache.wicket:wicket-core",
+      "purl": "pkg:maven/org.apache.wicket/wicket-core",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "testing/wicket-browser-tests/pom.xml",
+      "line": 39
+    },
+    {
+      "id": "GHSA-26vr-8j45-3r4w",
+      "package": "org.eclipse.jetty:jetty-server",
+      "purl": "pkg:maven/org.eclipse.jetty/jetty-server",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "testing/wicket-browser-tests/pom.xml",
+      "line": 53
+    },
+    {
+      "id": "GHSA-5h9j-q6j2-253f",
+      "package": "org.eclipse.jetty:jetty-server",
+      "purl": "pkg:maven/org.eclipse.jetty/jetty-server",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "testing/wicket-browser-tests/pom.xml",
+      "line": 53
+    },
+    {
+      "id": "GHSA-6x9x-8qw9-9pp6",
+      "package": "org.eclipse.jetty:jetty-server",
+      "purl": "pkg:maven/org.eclipse.jetty/jetty-server",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "testing/wicket-browser-tests/pom.xml",
+      "line": 53
+    },
+    {
+      "id": "GHSA-7p3p-8qv8-m2vh",
+      "package": "org.eclipse.jetty:jetty-server",
+      "purl": "pkg:maven/org.eclipse.jetty/jetty-server",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "testing/wicket-browser-tests/pom.xml",
+      "line": 53
+    },
+    {
+      "id": "GHSA-7vx9-xjhr-rw6h",
+      "package": "org.eclipse.jetty:jetty-server",
+      "purl": "pkg:maven/org.eclipse.jetty/jetty-server",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "testing/wicket-browser-tests/pom.xml",
+      "line": 53
+    },
+    {
+      "id": "GHSA-84q7-p226-4x5w",
+      "package": "org.eclipse.jetty:jetty-server",
+      "purl": "pkg:maven/org.eclipse.jetty/jetty-server",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "testing/wicket-browser-tests/pom.xml",
+      "line": 53
+    },
+    {
+      "id": "GHSA-86wm-rrjm-8wh8",
+      "package": "org.eclipse.jetty:jetty-server",
+      "purl": "pkg:maven/org.eclipse.jetty/jetty-server",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "testing/wicket-browser-tests/pom.xml",
+      "line": 53
+    },
+    {
+      "id": "GHSA-872g-2h8h-362q",
+      "package": "org.eclipse.jetty:jetty-server",
+      "purl": "pkg:maven/org.eclipse.jetty/jetty-server",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "testing/wicket-browser-tests/pom.xml",
+      "line": 53
+    },
+    {
+      "id": "GHSA-8mpp-f3f7-xc28",
+      "package": "org.eclipse.jetty:jetty-server",
+      "purl": "pkg:maven/org.eclipse.jetty/jetty-server",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "testing/wicket-browser-tests/pom.xml",
+      "line": 53
+    },
+    {
+      "id": "GHSA-9299-c6m4-mjhc",
+      "package": "org.eclipse.jetty:jetty-server",
+      "purl": "pkg:maven/org.eclipse.jetty/jetty-server",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "testing/wicket-browser-tests/pom.xml",
+      "line": 53
+    },
+    {
+      "id": "GHSA-9rgv-h7x4-qw8g",
+      "package": "org.eclipse.jetty:jetty-server",
+      "purl": "pkg:maven/org.eclipse.jetty/jetty-server",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "testing/wicket-browser-tests/pom.xml",
+      "line": 53
+    },
+    {
+      "id": "GHSA-f4v5-65jj-pcr2",
+      "package": "org.eclipse.jetty:jetty-server",
+      "purl": "pkg:maven/org.eclipse.jetty/jetty-server",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "testing/wicket-browser-tests/pom.xml",
+      "line": 53
+    },
+    {
+      "id": "GHSA-g8m5-722r-8whq",
+      "package": "org.eclipse.jetty:jetty-server",
+      "purl": "pkg:maven/org.eclipse.jetty/jetty-server",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "testing/wicket-browser-tests/pom.xml",
+      "line": 53
+    },
+    {
+      "id": "GHSA-ghgj-3xqr-6jfm",
+      "package": "org.eclipse.jetty:jetty-server",
+      "purl": "pkg:maven/org.eclipse.jetty/jetty-server",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "testing/wicket-browser-tests/pom.xml",
+      "line": 53
+    },
+    {
+      "id": "GHSA-h2f4-v4c4-6wx4",
+      "package": "org.eclipse.jetty:jetty-server",
+      "purl": "pkg:maven/org.eclipse.jetty/jetty-server",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "testing/wicket-browser-tests/pom.xml",
+      "line": 53
+    },
+    {
+      "id": "GHSA-jg2x-r643-w2ch",
+      "package": "org.eclipse.jetty:jetty-server",
+      "purl": "pkg:maven/org.eclipse.jetty/jetty-server",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "testing/wicket-browser-tests/pom.xml",
+      "line": 53
+    },
+    {
+      "id": "GHSA-m394-8rww-3jr7",
+      "package": "org.eclipse.jetty:jetty-server",
+      "purl": "pkg:maven/org.eclipse.jetty/jetty-server",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "testing/wicket-browser-tests/pom.xml",
+      "line": 53
+    },
+    {
+      "id": "GHSA-m6cp-vxjx-65j6",
+      "package": "org.eclipse.jetty:jetty-server",
+      "purl": "pkg:maven/org.eclipse.jetty/jetty-server",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "testing/wicket-browser-tests/pom.xml",
+      "line": 53
+    },
+    {
+      "id": "GHSA-mwcx-532g-8pq3",
+      "package": "org.eclipse.jetty:jetty-server",
+      "purl": "pkg:maven/org.eclipse.jetty/jetty-server",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "testing/wicket-browser-tests/pom.xml",
+      "line": 53
+    },
+    {
+      "id": "GHSA-p26g-97m4-6q7c",
+      "package": "org.eclipse.jetty:jetty-server",
+      "purl": "pkg:maven/org.eclipse.jetty/jetty-server",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "testing/wicket-browser-tests/pom.xml",
+      "line": 53
+    },
+    {
+      "id": "GHSA-q4rv-gq96-w7c5",
+      "package": "org.eclipse.jetty:jetty-server",
+      "purl": "pkg:maven/org.eclipse.jetty/jetty-server",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "testing/wicket-browser-tests/pom.xml",
+      "line": 53
+    },
+    {
+      "id": "GHSA-qw69-rqj8-6qw8",
+      "package": "org.eclipse.jetty:jetty-server",
+      "purl": "pkg:maven/org.eclipse.jetty/jetty-server",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "testing/wicket-browser-tests/pom.xml",
+      "line": 53
+    },
+    {
+      "id": "GHSA-qxp4-27vx-xmm3",
+      "package": "org.eclipse.jetty:jetty-server",
+      "purl": "pkg:maven/org.eclipse.jetty/jetty-server",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "testing/wicket-browser-tests/pom.xml",
+      "line": 53
+    },
+    {
+      "id": "GHSA-r28m-g6j9-r2h5",
+      "package": "org.eclipse.jetty:jetty-server",
+      "purl": "pkg:maven/org.eclipse.jetty/jetty-server",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "testing/wicket-browser-tests/pom.xml",
+      "line": 53
+    },
+    {
+      "id": "GHSA-vgg8-72f2-qm23",
+      "package": "org.eclipse.jetty:jetty-server",
+      "purl": "pkg:maven/org.eclipse.jetty/jetty-server",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "testing/wicket-browser-tests/pom.xml",
+      "line": 53
+    },
+    {
+      "id": "GHSA-wfcc-pff6-rgc5",
+      "package": "org.eclipse.jetty:jetty-server",
+      "purl": "pkg:maven/org.eclipse.jetty/jetty-server",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "testing/wicket-browser-tests/pom.xml",
+      "line": 53
+    },
+    {
+      "id": "GHSA-x3rh-m7vp-35f2",
+      "package": "org.eclipse.jetty:jetty-server",
+      "purl": "pkg:maven/org.eclipse.jetty/jetty-server",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "testing/wicket-browser-tests/pom.xml",
+      "line": 53
+    },
+    {
+      "id": "GHSA-xc67-hjx6-cgg6",
+      "package": "org.eclipse.jetty:jetty-server",
+      "purl": "pkg:maven/org.eclipse.jetty/jetty-server",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "testing/wicket-browser-tests/pom.xml",
+      "line": 53
+    },
+    {
+      "id": "GHSA-xxh7-fcf3-rj7f",
+      "package": "org.eclipse.jetty:jetty-server",
+      "purl": "pkg:maven/org.eclipse.jetty/jetty-server",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "testing/wicket-browser-tests/pom.xml",
+      "line": 53
+    },
+    {
+      "id": "GHSA-qppj-fm5r-hxr3",
+      "package": "org.eclipse.jetty.http2:jetty-http2-server",
+      "purl": "pkg:maven/org.eclipse.jetty.http2/jetty-http2-server",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "testing/wicket-browser-tests/pom.xml",
+      "line": 61
+    },
+    {
       "id": "GHSA-qpjw-p3jg-59j6",
       "package": "org.apache.wicket:wicket-auth-roles",
       "purl": "pkg:maven/org.apache.wicket/wicket-auth-roles",
@@ -19371,6 +20099,19 @@
       "line": 1537
     },
     {
+      "id": "GHSA-rfgr-cjwv-66j6",
+      "package": "semver",
+      "purl": "pkg:npm/semver@7.5.4",
+      "installed_version": "7.5.4",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "testing/wicket-js-tests/package-lock.json",
+      "line": 2282
+    },
+    {
       "id": "GHSA-f23m-r3pf-42rh",
       "package": "lodash",
       "purl": "pkg:npm/lodash@4.17.23",
@@ -19434,6 +20175,19 @@
       "reachability": "UNREACHABLE_DORMANT",
       "manifest_file": "testing/wicket-js-tests/package-lock.json",
       "line": 2651
+    },
+    {
+      "id": "GHSA-rfgr-cjwv-66j6",
+      "package": "semver",
+      "purl": "pkg:npm/semver@6.3.1",
+      "installed_version": "6.3.1",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "testing/wicket-js-tests/package-lock.json",
+      "line": 3453
     },
     {
       "id": "GHSA-4x5r-pxfx-6jf8",
@@ -19668,6 +20422,19 @@
       "reachability": "UNREACHABLE_DORMANT",
       "manifest_file": "testing/wicket-js-tests/package-lock.json",
       "line": 5121
+    },
+    {
+      "id": "GHSA-rfgr-cjwv-66j6",
+      "package": "semver",
+      "purl": "pkg:npm/semver@6.3.1",
+      "installed_version": "6.3.1",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "testing/wicket-js-tests/package-lock.json",
+      "line": 5382
     },
     {
       "id": "GHSA-395f-4hp3-45gv",
@@ -22517,6 +23284,19 @@
       "line": 198
     },
     {
+      "id": "GHSA-p4f5-76q4-ffq7",
+      "package": "vite",
+      "purl": "pkg:npm/vite@7.3.7",
+      "installed_version": "7.3.7",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "wicket-examples/src/main/frontend/package-lock.json",
+      "line": 3391
+    },
+    {
       "id": "GHSA-crpf-4hrx-3jrp",
       "package": "svelte",
       "purl": "pkg:npm/svelte@5.0.0",
@@ -22699,6 +23479,19 @@
       "line": 35
     },
     {
+      "id": "GHSA-p4f5-76q4-ffq7",
+      "package": "vite",
+      "purl": "pkg:npm/vite@7.1.0",
+      "installed_version": "7.1.0",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "wicket-examples/src/main/frontend/package.json",
+      "line": 35
+    },
+    {
       "id": "GHSA-p9ff-h696-f583",
       "package": "vite",
       "purl": "pkg:npm/vite@7.1.0",
@@ -22866,6 +23659,19 @@
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "wicket-experimental/wicket-dbsc/pom.xml",
       "line": 40
+    },
+    {
+      "id": "GHSA-p4f5-76q4-ffq7",
+      "package": "vite",
+      "purl": "pkg:npm/vite@7.3.7",
+      "installed_version": "7.3.7",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "wicket-experimental/wicket-islands/npm/package-lock.json",
+      "line": 2301
     },
     {
       "id": "GHSA-37g9-w4hg-h9qr",
@@ -23051,6 +23857,19 @@
     },
     {
       "id": "GHSA-jqfw-vq24-v9c3",
+      "package": "vite",
+      "purl": "pkg:npm/vite@7.1.0",
+      "installed_version": "7.1.0",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "wicket-experimental/wicket-islands/npm/package.json",
+      "line": 28
+    },
+    {
+      "id": "GHSA-p4f5-76q4-ffq7",
       "package": "vite",
       "purl": "pkg:npm/vite@7.1.0",
       "installed_version": "7.1.0",
@@ -25773,7 +26592,7 @@
       "rule_id": "ATRUSS-ARCH-005",
       "type": "COMPLEXITY_THRESHOLD",
       "severity": "MEDIUM",
-      "message": "Repository duplication_pct (88.75) exceeds policy threshold (15.0).",
+      "message": "Repository duplication_pct (88.81) exceeds policy threshold (15.0).",
       "source_component": "wicket-core/src/main/java/org/apache/wicket/Component.java",
       "target_component": "duplication_pct",
       "source_layer": "REPOSITORY",
@@ -25810,6 +26629,20 @@
     }
   ],
   "code_to_cloud_edges": [
+    {
+      "source": "testing/wicket-browser-tests",
+      "source_type": "code_module",
+      "target": "maven.yml#browser-tests",
+      "target_type": "ci_job",
+      "relationship": "BUILT_BY"
+    },
+    {
+      "source": "wicket",
+      "source_type": "code_module",
+      "target": "maven.yml#browser-tests",
+      "target_type": "ci_job",
+      "relationship": "BUILT_BY"
+    },
     {
       "source": "wicket",
       "source_type": "code_module",

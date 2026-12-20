@@ -6,7 +6,7 @@ description: Arc42 and Pipeline report for langfuse/langfuse-js
 # Repository Architecture Analysis: langfuse/langfuse-js
 
 ## Metadata
-- **SHA**: `c2b1510569e45bfc091c0a6ba1d05edebcc59ae6`
+- **SHA**: `f1413fa5e978ae2accc0a52bf382bebb13f40508`
 - **Primary Ecosystem**: JavaScript/TypeScript
 
 ## Quality Metrics
@@ -23,17 +23,17 @@ description: Arc42 and Pipeline report for langfuse/langfuse-js
 - **fitness_violation_count**: 3
 - **framework**: TypeScript
 - **import_edges**: 100 entry(ies)
-- **loc**: 74426
+- **loc**: 74437
 - **max_cognitive_complexity**: 126
 - **max_cyclomatic_complexity**: 40
-- **sloc**: 53428
+- **sloc**: 53434
 - **test_file_count**: 51
 
 # Architecture: langfuse/langfuse-js
 
 ## Context
 - **Repository**: `langfuse/langfuse-js`
-- **SHA**: `c2b1510569e45bfc091c0a6ba1d05edebcc59ae6`
+- **SHA**: `f1413fa5e978ae2accc0a52bf382bebb13f40508`
 - **Ecosystem**: JavaScript/TypeScript
 - **Framework**: TypeScript
 
@@ -140,17 +140,17 @@ Showing top 60 representative components out of 163 across 3 module group(s):
 
 ## 6-Dimension Repository Scorecard
 
-- **Overall Grade**: `F` (46.99/100)
-- **Technical Debt Score**: 53.01
-- **Estimated Remediation Effort**: 183.98h
+- **Overall Grade**: `F` (46.97/100)
+- **Technical Debt Score**: 53.03
+- **Estimated Remediation Effort**: 187.98h
 
 | Dimension | Grade | Score | Weight | Details |
 | :--- | :---: | :---: | :---: | :--- |
 | Code Quality | `F` | 38.04 | 0.20 | avg_cc=3.49, max_cc=40, duplication=87.38%, dead_code=5 |
-| Dependency Health | `A` | 97.58 | 0.15 | dependencies=866, outdated=0, vulnerable=42, has_lockfile=True |
+| Dependency Health | `A` | 97.40 | 0.15 | dependencies=866, outdated=0, vulnerable=45, has_lockfile=True |
 | Maintainability | `F` | 37.00 | 0.15 | avg_cognitive=1.73, max_cognitive=126, fitness_violations=3, oversized_files=18 |
 | Pipeline Health | `F` | 58.00 | 0.15 | workflows=7, operational_antipatterns=8, parallel_branches=True |
-| Security | `F` | 0.00 | 0.20 | vulnerabilities=106, secrets=0, pipeline_security_findings=4 |
+| Security | `F` | 0.00 | 0.20 | vulnerabilities=110, secrets=0, pipeline_security_findings=4 |
 | Test Coverage | `C` | 70.00 | 0.15 | coverage=unavailable, ci_test_job=True, test_files_detected=True |
 
 ## Architecture Fitness & Workspace Boundaries
@@ -171,7 +171,7 @@ Showing top 60 representative components out of 163 across 3 module group(s):
 
 ## Supply Chain Dependencies, Vulnerabilities & Secrets
 
-- **Dependencies Parsed**: 866 | **Vulnerabilities**: 106 | **Secrets**: 0
+- **Dependencies Parsed**: 866 | **Vulnerabilities**: 110 | **Secrets**: 0
 
 ### Known Vulnerabilities (OSV)
 - **[MEDIUM] `GHSA-23c5-xmqv-rm74`** `minimatch` `3.1.2` (fixed: `none`, UNREACHABLE_DORMANT)

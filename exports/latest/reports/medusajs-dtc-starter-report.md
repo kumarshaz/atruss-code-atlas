@@ -6,7 +6,7 @@ description: Arc42 and Pipeline report for medusajs/dtc-starter
 # Repository Architecture Analysis: medusajs/dtc-starter
 
 ## Metadata
-- **SHA**: `a7f4c9c8b5af171dcd87b89e4bd6d5f5a1cb357e`
+- **SHA**: `8af0e76d86cf57cc5116c3bac8bff62f775d6a78`
 - **Primary Ecosystem**: JavaScript/TypeScript
 
 ## Quality Metrics
@@ -32,7 +32,7 @@ description: Arc42 and Pipeline report for medusajs/dtc-starter
 
 ## Context
 - **Repository**: `medusajs/dtc-starter`
-- **SHA**: `a7f4c9c8b5af171dcd87b89e4bd6d5f5a1cb357e`
+- **SHA**: `8af0e76d86cf57cc5116c3bac8bff62f775d6a78`
 - **Ecosystem**: JavaScript/TypeScript
 - **Framework**: Next.js
 
@@ -114,17 +114,17 @@ graph TD;
 
 ## 6-Dimension Repository Scorecard
 
-- **Overall Grade**: `F` (52.56/100)
-- **Technical Debt Score**: 47.44
-- **Estimated Remediation Effort**: 101.44h
+- **Overall Grade**: `F` (52.55/100)
+- **Technical Debt Score**: 47.45
+- **Estimated Remediation Effort**: 96.44h
 
 | Dimension | Grade | Score | Weight | Details |
 | :--- | :---: | :---: | :---: | :--- |
 | Code Quality | `F` | 46.80 | 0.20 | avg_cc=3.30, max_cc=35, duplication=71.64%, dead_code=1 |
-| Dependency Health | `A` | 98.99 | 0.15 | dependencies=1779, outdated=0, vulnerable=36, has_lockfile=True |
+| Dependency Health | `A` | 98.96 | 0.15 | dependencies=1776, outdated=0, vulnerable=37, has_lockfile=True |
 | Maintainability | `F` | 52.00 | 0.15 | avg_cognitive=2.61, max_cognitive=46, fitness_violations=3, oversized_files=1 |
 | Pipeline Health | `A` | 97.00 | 0.15 | workflows=1, operational_antipatterns=1, parallel_branches=False |
-| Security | `F` | 0.00 | 0.20 | vulnerabilities=67, secrets=0, pipeline_security_findings=1 |
+| Security | `F` | 0.00 | 0.20 | vulnerabilities=62, secrets=0, pipeline_security_findings=1 |
 | Test Coverage | `F` | 40.00 | 0.15 | coverage=unavailable, ci_test_job=False, test_files_detected=False |
 
 ## Architecture Fitness & Workspace Boundaries
@@ -139,7 +139,7 @@ graph TD;
 
 ## Supply Chain Dependencies, Vulnerabilities & Secrets
 
-- **Dependencies Parsed**: 1779 | **Vulnerabilities**: 67 | **Secrets**: 0
+- **Dependencies Parsed**: 1776 | **Vulnerabilities**: 62 | **Secrets**: 0
 
 ### Known Vulnerabilities (OSV)
 - **[MEDIUM] `GHSA-25mm-r35j-6hgm`** `tar` `7.5.24` (fixed: `none`, UNREACHABLE_DORMANT)
@@ -170,11 +170,8 @@ graph TD;
 - **[MEDIUM] `GHSA-9239-v992-p74f`** `tar` `7.5.24` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-98v3-7xjr-fg83`** `tar` `7.5.24` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-9hmx-4f52-v64x`** `tar` `7.5.24` (fixed: `none`, UNREACHABLE_DORMANT)
-- **[MEDIUM] `GHSA-c6wh-w8c3-cv3g`** `glob` `14.0.2` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-c6wh-w8c3-cv3g`** `glob` `7.2.3` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-c859-jr93-m5j4`** `minimatch` `10.2.6` (fixed: `none`, UNREACHABLE_DORMANT)
-- **[MEDIUM] `GHSA-c859-jr93-m5j4`** `minimatch` `11.0.4` (fixed: `none`, UNREACHABLE_DORMANT)
-- **[MEDIUM] `GHSA-cf2h-pxjq-68xw`** `minimatch` `11.0.4` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-ffhw-4r4q-5cwv`** `tar` `7.5.24` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-fxqj-rqcc-2cmp`** `postcss` `8.4.8` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-g3hv-75wg-m249`** `minimatch` `10.2.6` (fixed: `none`, UNREACHABLE_DORMANT)
@@ -182,6 +179,9 @@ graph TD;
 - **[MEDIUM] `GHSA-gvrf-jx37-rjv5`** `tar` `7.5.24` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-hcf7-66rw-9f5r`** `turbo` `2.0.14` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-hqgx-p3r3-2cfg`** `tar` `7.5.24` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-jmj2-9c5q-vw73`** `tar` `7.5.24` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-m6qr-m48x-3xhh`** `cross-spawn` `7.0.6` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-mhqm-9wj8-w7r4`** `tar` `7.5.24` (fixed: `none`, UNREACHABLE_DORMANT)
 
 ### Inventory Sample
 - `@adyen/adyen-web` `6.46.0` (npm, `apps/storefront/package.json`)
@@ -190,31 +190,31 @@ graph TD;
 - `@babel/core` `7.29.7` (npm, `pnpm-lock.yaml`)
 - `@headlessui/react` `2.2.0` (npm, `apps/storefront/package.json`)
 - `@headlessui/react` `2.2.10` (npm, `pnpm-lock.yaml`)
-- `@medusajs/admin-sdk` `2.23.2` (npm, `apps/backend/package.json`)
-- `@medusajs/admin-sdk` `2.23.2` (npm, `pnpm-lock.yaml`)
-- `@medusajs/admin-shared` `2.23.2` (npm, `apps/backend/package.json`)
-- `@medusajs/admin-shared` `2.23.2` (npm, `pnpm-lock.yaml`)
-- `@medusajs/caching` `2.23.2` (npm, `apps/backend/package.json`)
-- `@medusajs/caching` `2.23.2` (npm, `pnpm-lock.yaml`)
-- `@medusajs/cli` `2.23.2` (npm, `apps/backend/package.json`)
-- `@medusajs/cli` `2.23.2` (npm, `pnpm-lock.yaml`)
-- `@medusajs/dashboard` `2.23.2` (npm, `apps/backend/package.json`)
-- `@medusajs/dashboard` `2.23.2` (npm, `pnpm-lock.yaml`)
-- `@medusajs/draft-order` `2.23.2` (npm, `apps/backend/package.json`)
-- `@medusajs/draft-order` `2.23.2` (npm, `pnpm-lock.yaml`)
-- `@medusajs/eslint-plugin` `2.23.2` (npm, `package.json`)
-- `@medusajs/eslint-plugin` `2.23.2` (npm, `pnpm-lock.yaml`)
-- `@medusajs/framework` `2.23.2` (npm, `apps/backend/package.json`)
-- `@medusajs/framework` `2.23.2` (npm, `pnpm-lock.yaml`)
-- `@medusajs/icons` `2.23.0` (npm, `pnpm-lock.yaml`)
-- `@medusajs/icons` `2.23.2` (npm, `apps/storefront/package.json`)
-- `@medusajs/icons` `2.23.2` (npm, `pnpm-lock.yaml`)
-- `@medusajs/instantsearch-adapter` `2.23.2` (npm, `apps/storefront/package.json`)
-- `@medusajs/instantsearch-adapter` `2.23.2` (npm, `pnpm-lock.yaml`)
-- `@medusajs/js-sdk` `2.23.2` (npm, `apps/storefront/package.json`)
-- `@medusajs/js-sdk` `2.23.2` (npm, `pnpm-lock.yaml`)
-- `@medusajs/medusa` `2.23.2` (npm, `apps/backend/package.json`)
-- ... (+1749 more dependencies)
+- `@medusajs/admin-sdk` `2.25.0` (npm, `apps/backend/package.json`)
+- `@medusajs/admin-sdk` `2.25.0` (npm, `pnpm-lock.yaml`)
+- `@medusajs/admin-shared` `2.25.0` (npm, `apps/backend/package.json`)
+- `@medusajs/admin-shared` `2.25.0` (npm, `pnpm-lock.yaml`)
+- `@medusajs/caching` `2.25.0` (npm, `apps/backend/package.json`)
+- `@medusajs/caching` `2.25.0` (npm, `pnpm-lock.yaml`)
+- `@medusajs/cli` `2.25.0` (npm, `apps/backend/package.json`)
+- `@medusajs/cli` `2.25.0` (npm, `pnpm-lock.yaml`)
+- `@medusajs/dashboard` `2.25.0` (npm, `apps/backend/package.json`)
+- `@medusajs/dashboard` `2.25.0` (npm, `pnpm-lock.yaml`)
+- `@medusajs/draft-order` `2.25.0` (npm, `apps/backend/package.json`)
+- `@medusajs/draft-order` `2.25.0` (npm, `pnpm-lock.yaml`)
+- `@medusajs/eslint-plugin` `2.25.0` (npm, `package.json`)
+- `@medusajs/eslint-plugin` `2.25.0` (npm, `pnpm-lock.yaml`)
+- `@medusajs/framework` `2.25.0` (npm, `apps/backend/package.json`)
+- `@medusajs/framework` `2.25.0` (npm, `pnpm-lock.yaml`)
+- `@medusajs/icons` `2.25.0` (npm, `apps/storefront/package.json`)
+- `@medusajs/icons` `2.25.0` (npm, `pnpm-lock.yaml`)
+- `@medusajs/instantsearch-adapter` `2.25.0` (npm, `apps/storefront/package.json`)
+- `@medusajs/instantsearch-adapter` `2.25.0` (npm, `pnpm-lock.yaml`)
+- `@medusajs/js-sdk` `2.25.0` (npm, `apps/storefront/package.json`)
+- `@medusajs/js-sdk` `2.25.0` (npm, `pnpm-lock.yaml`)
+- `@medusajs/medusa` `2.25.0` (npm, `apps/backend/package.json`)
+- `@medusajs/medusa` `2.25.0` (npm, `pnpm-lock.yaml`)
+- ... (+1746 more dependencies)
 
 
 ## CI/CD Pipeline Topology

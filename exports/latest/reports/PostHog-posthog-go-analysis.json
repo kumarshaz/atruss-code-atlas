@@ -1,11 +1,11 @@
 {
   "repository": "PostHog/posthog-go",
-  "sha": "79c1194cbe24ae3460203ec74c0c5d6dfb55ef96",
+  "sha": "02cb7009e8b36c7fea2f8410580f37d0d0ce356f",
   "ecosystem": "Go",
   "metrics": {
-    "files_analyzed": 256,
-    "loc": 90247,
-    "sloc": 75112,
+    "files_analyzed": 271,
+    "loc": 97570,
+    "sloc": 81203,
     "component_count": 251,
     "avg_cyclomatic_complexity": 0.0,
     "max_cyclomatic_complexity": 0,
@@ -17,7 +17,7 @@
     "dead_code_symbols": [],
     "file_complexities": [],
     "import_edges": [],
-    "test_file_count": 143,
+    "test_file_count": 154,
     "framework": "Go Service",
     "fitness_passed": true,
     "fitness_violation_count": 0
@@ -132,7 +132,7 @@
             },
             {
               "name": "Initialize CodeQL",
-              "uses": "github/codeql-action/init@915412ff23e8b7659517e607487dbeae018f2934",
+              "uses": "github/codeql-action/init@819595899d1cfe1cc8699600736abce75d59edb3",
               "with": {
                 "languages": "${{ matrix.language }}",
                 "build-mode": "${{ matrix.build-mode }}",
@@ -141,7 +141,7 @@
             },
             {
               "name": "Perform CodeQL Analysis",
-              "uses": "github/codeql-action/analyze@915412ff23e8b7659517e607487dbeae018f2934",
+              "uses": "github/codeql-action/analyze@819595899d1cfe1cc8699600736abce75d59edb3",
               "with": {
                 "category": "/language:${{matrix.language}}"
               }
@@ -497,6 +497,7 @@
         "generate-references": {
           "name": "Generate SDK reference",
           "runs-on": "ubuntu-latest",
+          "environment": "Release",
           "permissions": {
             "contents": "read"
           },
@@ -565,7 +566,7 @@
           "runner": "ubuntu-latest",
           "steps_count": 6,
           "needs": [],
-          "environment": null
+          "environment": "Release"
         }
       ],
       "dag_metrics": {
@@ -575,9 +576,21 @@
         "max_depth": 0
       },
       "findings": [
+        "[CRITICAL] NO_TEST_GATE: CRITICAL: Job 'generate-references' performs deployment without upstream test gates ('needs:' block is empty).",
         "[LOW] NO_TIMEOUT: Job 'generate-references' omits 'timeout-minutes', risking 360-minute hung runners."
       ],
       "anti_patterns": [
+        {
+          "rule_id": "ATRUSS-PIPE-001",
+          "type": "NO_TEST_GATE",
+          "severity": "CRITICAL",
+          "message": "CRITICAL: Job 'generate-references' performs deployment without upstream test gates ('needs:' block is empty).",
+          "entity_type": "PIPELINE",
+          "file_source": ".github/workflows/generate-references.yml",
+          "start_line": 11,
+          "end_line": 62,
+          "remediation": "Add a 'needs:' dependency on a test or verification job before executing deployment steps."
+        },
         {
           "rule_id": "ATRUSS-PIPE-012",
           "type": "NO_TIMEOUT",
@@ -586,7 +599,7 @@
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/generate-references.yml",
           "start_line": 11,
-          "end_line": 60,
+          "end_line": 62,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         }
       ],
@@ -2449,6 +2462,18 @@
       "line": 1
     },
     {
+      "name": "error_tracking_metadata",
+      "type": "module",
+      "file": "error_tracking_metadata.go",
+      "line": 1
+    },
+    {
+      "name": "error_tracking_metadata_test",
+      "type": "module",
+      "file": "error_tracking_metadata_test.go",
+      "line": 1
+    },
+    {
       "name": "error_tracking_slog",
       "type": "module",
       "file": "error_tracking_slog.go",
@@ -2470,6 +2495,12 @@
       "name": "error_tracking_slog_test",
       "type": "module",
       "file": "error_tracking_slog_test.go",
+      "line": 1
+    },
+    {
+      "name": "error_tracking_slog_with_attrs_test",
+      "type": "module",
+      "file": "error_tracking_slog_with_attrs_test.go",
       "line": 1
     },
     {
@@ -2518,6 +2549,12 @@
       "name": "example_emails_test",
       "type": "module",
       "file": "example_emails_test.go",
+      "line": 1
+    },
+    {
+      "name": "example_workload_identity_test",
+      "type": "module",
+      "file": "example_workload_identity_test.go",
       "line": 1
     },
     {
@@ -2641,6 +2678,12 @@
       "line": 1
     },
     {
+      "name": "feature_flags_project_timezone_test",
+      "type": "module",
+      "file": "feature_flags_project_timezone_test.go",
+      "line": 1
+    },
+    {
       "name": "feature_flags_property_group_test",
       "type": "module",
       "file": "feature_flags_property_group_test.go",
@@ -2650,6 +2693,18 @@
       "name": "feature_flags_remote_test",
       "type": "module",
       "file": "feature_flags_remote_test.go",
+      "line": 1
+    },
+    {
+      "name": "feature_flags_timezone",
+      "type": "module",
+      "file": "feature_flags_timezone.go",
+      "line": 1
+    },
+    {
+      "name": "feature_flags_untyped_filter_test",
+      "type": "module",
+      "file": "feature_flags_untyped_filter_test.go",
       "line": 1
     },
     {
@@ -2698,6 +2753,12 @@
       "name": "featureflags_person_metadata_test",
       "type": "module",
       "file": "featureflags_person_metadata_test.go",
+      "line": 1
+    },
+    {
+      "name": "featureflags_polling_interval_test",
+      "type": "module",
+      "file": "featureflags_polling_interval_test.go",
       "line": 1
     },
     {
@@ -3037,6 +3098,18 @@
       "line": 1
     },
     {
+      "name": "workload_identity",
+      "type": "module",
+      "file": "workload_identity.go",
+      "line": 1
+    },
+    {
+      "name": "workload_identity_test",
+      "type": "module",
+      "file": "workload_identity_test.go",
+      "line": 1
+    },
+    {
       "name": "client",
       "type": "module",
       "file": "ai/evaluations/client.go",
@@ -3337,6 +3410,18 @@
       "line": 1
     },
     {
+      "name": "client_capabilities",
+      "type": "module",
+      "file": "posthogmcp/client_capabilities.go",
+      "line": 1
+    },
+    {
+      "name": "client_capabilities_test",
+      "type": "module",
+      "file": "posthogmcp/client_capabilities_test.go",
+      "line": 1
+    },
+    {
       "name": "constants",
       "type": "module",
       "file": "posthogmcp/constants.go",
@@ -3511,9 +3596,21 @@
       "line": 1
     },
     {
+      "name": "client_capabilities_test",
+      "type": "module",
+      "file": "posthogmcpgo/client_capabilities_test.go",
+      "line": 1
+    },
+    {
       "name": "client_conversation_test",
       "type": "module",
       "file": "posthogmcpgo/client_conversation_test.go",
+      "line": 1
+    },
+    {
+      "name": "conversation_test",
+      "type": "module",
+      "file": "posthogmcpgo/conversation_test.go",
       "line": 1
     },
     {
@@ -3595,90 +3692,6 @@
       "line": 1
     },
     {
-      "name": "client_conversation_test",
-      "type": "module",
-      "file": "posthogmcpsdk/client_conversation_test.go",
-      "line": 1
-    },
-    {
-      "name": "conversation_test",
-      "type": "module",
-      "file": "posthogmcpsdk/conversation_test.go",
-      "line": 1
-    },
-    {
-      "name": "disabled",
-      "type": "module",
-      "file": "posthogmcpsdk/disabled.go",
-      "line": 1
-    },
-    {
-      "name": "doc",
-      "type": "module",
-      "file": "posthogmcpsdk/doc.go",
-      "line": 1
-    },
-    {
-      "name": "example_test",
-      "type": "module",
-      "file": "posthogmcpsdk/example_test.go",
-      "line": 1
-    },
-    {
-      "name": "input_required_test",
-      "type": "module",
-      "file": "posthogmcpsdk/input_required_test.go",
-      "line": 1
-    },
-    {
-      "name": "middleware",
-      "type": "module",
-      "file": "posthogmcpsdk/middleware.go",
-      "line": 1
-    },
-    {
-      "name": "middleware_test",
-      "type": "module",
-      "file": "posthogmcpsdk/middleware_test.go",
-      "line": 1
-    },
-    {
-      "name": "missing_capability_test",
-      "type": "module",
-      "file": "posthogmcpsdk/missing_capability_test.go",
-      "line": 1
-    },
-    {
-      "name": "optional_events_test",
-      "type": "module",
-      "file": "posthogmcpsdk/optional_events_test.go",
-      "line": 1
-    },
-    {
-      "name": "options",
-      "type": "module",
-      "file": "posthogmcpsdk/options.go",
-      "line": 1
-    },
-    {
-      "name": "schema_test",
-      "type": "module",
-      "file": "posthogmcpsdk/schema_test.go",
-      "line": 1
-    },
-    {
-      "name": "sessions",
-      "type": "module",
-      "file": "posthogmcpsdk/sessions.go",
-      "line": 1
-    },
-    {
-      "name": "sessions_test",
-      "type": "module",
-      "file": "posthogmcpsdk/sessions_test.go",
-      "line": 1
-    },
-    {
       "name": "docker-compose",
       "type": "module",
       "file": "sdk_compliance_adapter/docker-compose.yml",
@@ -3686,10 +3699,10 @@
     }
   ],
   "scorecard": {
-    "overall_score": 65.0,
+    "overall_score": 62.0,
     "overall_grade": "D",
-    "technical_debt_score": 35.0,
-    "remediation_hours": 44.25,
+    "technical_debt_score": 38.0,
+    "remediation_hours": 59.0,
     "dimensions": {
       "code_quality": {
         "name": "Code Quality",
@@ -3703,7 +3716,7 @@
         "score": 0.0,
         "grade": "F",
         "weight": 0.2,
-        "details": "vulnerabilities=11, secrets=6, pipeline_security_findings=1"
+        "details": "vulnerabilities=11, secrets=12, pipeline_security_findings=1"
       },
       "maintainability": {
         "name": "Maintainability",
@@ -3728,10 +3741,10 @@
       },
       "pipeline_health": {
         "name": "Pipeline Health",
-        "score": 36.0,
+        "score": 16.0,
         "grade": "F",
         "weight": 0.15,
-        "details": "workflows=11, operational_antipatterns=22, parallel_branches=True"
+        "details": "workflows=11, operational_antipatterns=23, parallel_branches=True"
       }
     }
   },
@@ -3969,9 +3982,9 @@
     },
     {
       "name": "github.com/posthog/posthog-go/v2",
-      "version": "2.17.1",
+      "version": "2.23.1",
       "ecosystem": "golang",
-      "purl": "pkg:golang/github.com/posthog/posthog-go/v2@2.17.1",
+      "purl": "pkg:golang/github.com/posthog/posthog-go/v2@2.23.1",
       "manifest_file": "otel/go.mod",
       "line": 6,
       "is_direct": true,
@@ -4787,22 +4800,22 @@
       "license": null,
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "GHSA-rfgr-cjwv-66j6"
+      ]
     },
     {
       "name": "shell-quote",
-      "version": "1.10.0",
+      "version": "1.12.0",
       "ecosystem": "npm",
-      "purl": "pkg:npm/shell-quote@1.10.0",
+      "purl": "pkg:npm/shell-quote@1.12.0",
       "manifest_file": "pnpm-lock.yaml",
       "line": 155,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": [
-        "GHSA-pqg4-j6r4-53mv"
-      ]
+      "vulnerability_ids": []
     },
     {
       "name": "sisteransi",
@@ -4912,9 +4925,9 @@
     },
     {
       "name": "github.com/posthog/posthog-go/v2",
-      "version": "2.17.1",
+      "version": "2.23.1",
       "ecosystem": "golang",
-      "purl": "pkg:golang/github.com/posthog/posthog-go/v2@2.17.1",
+      "purl": "pkg:golang/github.com/posthog/posthog-go/v2@2.23.1",
       "manifest_file": "posthogmcpgo/go.mod",
       "line": 10,
       "is_direct": true,
@@ -5172,9 +5185,9 @@
     },
     {
       "name": "github.com/posthog/posthog-go/v2",
-      "version": "2.17.1",
+      "version": "2.23.1",
       "ecosystem": "golang",
-      "purl": "pkg:golang/github.com/posthog/posthog-go/v2@2.17.1",
+      "purl": "pkg:golang/github.com/posthog/posthog-go/v2@2.23.1",
       "manifest_file": "posthogmcpsdk/go.mod",
       "line": 8,
       "is_direct": true,
@@ -5498,17 +5511,17 @@
       "line": 33
     },
     {
-      "id": "GHSA-pqg4-j6r4-53mv",
-      "package": "shell-quote",
-      "purl": "pkg:npm/shell-quote@1.10.0",
-      "installed_version": "1.10.0",
+      "id": "GHSA-rfgr-cjwv-66j6",
+      "package": "semver",
+      "purl": "pkg:npm/semver@7.8.5",
+      "installed_version": "7.8.5",
       "fixed_version": null,
       "severity": "MEDIUM",
       "cvss_score": null,
       "summary": "",
       "reachability": "UNREACHABLE_DORMANT",
       "manifest_file": "pnpm-lock.yaml",
-      "line": 155
+      "line": 150
     },
     {
       "id": "GO-2026-6911",
@@ -5552,8 +5565,8 @@
       "type": "HIGH_ENTROPY_SECRET",
       "severity": "HIGH",
       "file_source": "posthogmcp/input_required_test.go",
-      "start_line": 299,
-      "end_line": 299,
+      "start_line": 314,
+      "end_line": 314,
       "redacted_snippet": "const token = \"phc_***REDACTED***\"",
       "entropy": 4.6645,
       "message": "High-entropy credential candidate (H=4.66 > 4.5) detected."
@@ -5570,12 +5583,23 @@
       "message": "High-entropy credential candidate (H=4.71 > 4.5) detected."
     },
     {
+      "rule_id": "ATRUSS-SEC-005",
+      "type": "HIGH_ENTROPY_SECRET",
+      "severity": "HIGH",
+      "file_source": "posthogmcp/sanitize_test.go",
+      "start_line": 573,
+      "end_line": 573,
+      "redacted_snippet": "\"secret\": \"vort***REDACTED***\",",
+      "entropy": 4.6639,
+      "message": "High-entropy credential candidate (H=4.66 > 4.5) detected."
+    },
+    {
       "rule_id": "ATRUSS-SEC-004",
       "type": "PRIVATE_KEY",
       "severity": "CRITICAL",
       "file_source": "posthogmcp/secrets_test.go",
-      "start_line": 41,
-      "end_line": 41,
+      "start_line": 44,
+      "end_line": 44,
       "redacted_snippet": "-----BEGIN ... PRIVATE KEY----- [REDACTED]",
       "entropy": 4.326,
       "message": "Private key material header detected."
@@ -5585,15 +5609,77 @@
       "type": "PRIVATE_KEY",
       "severity": "CRITICAL",
       "file_source": "posthogmcp/secrets_test.go",
-      "start_line": 42,
-      "end_line": 42,
+      "start_line": 45,
+      "end_line": 45,
       "redacted_snippet": "-----BEGIN ... PRIVATE KEY----- [REDACTED]",
       "entropy": 4.5233,
       "message": "Private key material header detected."
+    },
+    {
+      "rule_id": "ATRUSS-SEC-005",
+      "type": "HIGH_ENTROPY_SECRET",
+      "severity": "HIGH",
+      "file_source": "posthogmcpgo/client_conversation_test.go",
+      "start_line": 310,
+      "end_line": 310,
+      "redacted_snippet": "const token = \"eyJz***REDACTED***\"",
+      "entropy": 4.8312,
+      "message": "High-entropy credential candidate (H=4.83 > 4.5) detected."
+    },
+    {
+      "rule_id": "ATRUSS-SEC-005",
+      "type": "HIGH_ENTROPY_SECRET",
+      "severity": "HIGH",
+      "file_source": "posthogmcpgo/client_conversation_test.go",
+      "start_line": 327,
+      "end_line": 327,
+      "redacted_snippet": "const token = \"eyJz***REDACTED***\"",
+      "entropy": 4.8422,
+      "message": "High-entropy credential candidate (H=4.84 > 4.5) detected."
+    },
+    {
+      "rule_id": "ATRUSS-SEC-005",
+      "type": "HIGH_ENTROPY_SECRET",
+      "severity": "HIGH",
+      "file_source": "posthogmcpsdk/client_conversation_test.go",
+      "start_line": 332,
+      "end_line": 332,
+      "redacted_snippet": "codexToken := \"eyJz***REDACTED***\"",
+      "entropy": 4.8312,
+      "message": "High-entropy credential candidate (H=4.83 > 4.5) detected."
+    },
+    {
+      "rule_id": "ATRUSS-SEC-005",
+      "type": "HIGH_ENTROPY_SECRET",
+      "severity": "HIGH",
+      "file_source": "posthogmcpsdk/client_conversation_test.go",
+      "start_line": 416,
+      "end_line": 416,
+      "redacted_snippet": "const fullToken = \"eyJz***REDACTED***\"",
+      "entropy": 5.0044,
+      "message": "High-entropy credential candidate (H=5.00 > 4.5) detected."
+    },
+    {
+      "rule_id": "ATRUSS-SEC-005",
+      "type": "HIGH_ENTROPY_SECRET",
+      "severity": "HIGH",
+      "file_source": "posthogmcpsdk/client_conversation_test.go",
+      "start_line": 442,
+      "end_line": 442,
+      "redacted_snippet": "const fullToken = \"eyJz***REDACTED***\"",
+      "entropy": 5.0044,
+      "message": "High-entropy credential candidate (H=5.00 > 4.5) detected."
     }
   ],
   "fitness_violations": [],
   "code_to_cloud_edges": [
+    {
+      "source": "generate-references.yml#generate-references",
+      "source_type": "ci_job",
+      "target": "Release",
+      "target_type": "environment",
+      "relationship": "DEPLOYS_TO"
+    },
     {
       "source": "release.yml#release",
       "source_type": "ci_job",
@@ -5602,7 +5688,7 @@
       "relationship": "DEPLOYS_TO"
     },
     {
-      "source": "57cdfb6c-eccc-4794-a925-06289bb0888e",
+      "source": "748d1e30-bceb-4a81-aab5-3247f80d1f1e",
       "source_type": "code_module",
       "target": "sdk-compliance.yml#compliance",
       "target_type": "ci_job",

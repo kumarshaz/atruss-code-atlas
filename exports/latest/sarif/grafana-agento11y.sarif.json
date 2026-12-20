@@ -325,6 +325,22 @@
               }
             },
             {
+              "id": "GHSA-2mw9-3rwf-qwcg",
+              "name": "VULNERABILITY_GHSA-2mw9-3rwf-qwcg",
+              "shortDescription": {
+                "text": "Known vulnerability GHSA-2mw9-3rwf-qwcg affecting tedious."
+              },
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "properties": {
+                "tags": [
+                  "atruss",
+                  "vulnerability"
+                ]
+              }
+            },
+            {
               "id": "GHSA-343g-5v7x-x325",
               "name": "VULNERABILITY_GHSA-343g-5v7x-x325",
               "shortDescription": {
@@ -2649,6 +2665,22 @@
               "name": "VULNERABILITY_GHSA-r7w7-9xr2-qq2r",
               "shortDescription": {
                 "text": "Known vulnerability GHSA-r7w7-9xr2-qq2r affecting langchain-openai."
+              },
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "properties": {
+                "tags": [
+                  "atruss",
+                  "vulnerability"
+                ]
+              }
+            },
+            {
+              "id": "GHSA-rfgr-cjwv-66j6",
+              "name": "VULNERABILITY_GHSA-rfgr-cjwv-66j6",
+              "shortDescription": {
+                "text": "Known vulnerability GHSA-rfgr-cjwv-66j6 affecting semver."
               },
               "defaultConfiguration": {
                 "level": "warning"
@@ -10318,8 +10350,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 1857,
-                  "endLine": 1857
+                  "startLine": 1859,
+                  "endLine": 1859
                 }
               }
             }
@@ -10345,8 +10377,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 2845,
-                  "endLine": 2845
+                  "startLine": 2847,
+                  "endLine": 2847
                 }
               }
             }
@@ -10372,8 +10404,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 724,
-                  "endLine": 724
+                  "startLine": 726,
+                  "endLine": 726
                 }
               }
             }
@@ -10399,8 +10431,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 1560,
-                  "endLine": 1560
+                  "startLine": 1566,
+                  "endLine": 1566
                 }
               }
             }
@@ -10426,8 +10458,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 1560,
-                  "endLine": 1560
+                  "startLine": 1566,
+                  "endLine": 1566
                 }
               }
             }
@@ -10534,8 +10566,35 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 794,
-                  "endLine": 794
+                  "startLine": 825,
+                  "endLine": 825
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "HIGH",
+            "category": "secret",
+            "repository": "grafana/agento11y",
+            "remediation": "Remove hardcoded credential and use secret management."
+          }
+        },
+        {
+          "ruleId": "ATRUSS-SEC-005",
+          "level": "error",
+          "message": {
+            "text": "High-entropy credential candidate (H=5.17 > 4.5) detected. Snippet: const fakeSecret = \"glc_***REDACTED***\" // trufflehog:ignore"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "plugins/agento11y/internal/agents/codex/mapper/compaction_test.go",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 14,
+                  "endLine": 14
                 }
               }
             }
@@ -10561,8 +10620,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 40,
-                  "endLine": 40
+                  "startLine": 41,
+                  "endLine": 41
                 }
               }
             }
@@ -10588,8 +10647,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 120,
-                  "endLine": 120
+                  "startLine": 121,
+                  "endLine": 121
                 }
               }
             }
@@ -10615,8 +10674,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 197,
-                  "endLine": 197
+                  "startLine": 198,
+                  "endLine": 198
                 }
               }
             }
@@ -10642,8 +10701,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 261,
-                  "endLine": 261
+                  "startLine": 274,
+                  "endLine": 274
                 }
               }
             }
@@ -10669,8 +10728,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 970,
-                  "endLine": 970
+                  "startLine": 983,
+                  "endLine": 983
                 }
               }
             }
@@ -10696,8 +10755,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 971,
-                  "endLine": 971
+                  "startLine": 984,
+                  "endLine": 984
                 }
               }
             }
@@ -10804,8 +10863,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 20,
-                  "endLine": 20
+                  "startLine": 21,
+                  "endLine": 21
                 }
               }
             }
@@ -10831,8 +10890,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 21,
-                  "endLine": 21
+                  "startLine": 22,
+                  "endLine": 22
                 }
               }
             }
@@ -11182,8 +11241,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 499,
-                  "endLine": 499
+                  "startLine": 500,
+                  "endLine": 500
                 }
               }
             }
@@ -11577,6 +11636,87 @@
           "ruleId": "ATRUSS-SEC-002",
           "level": "error",
           "message": {
+            "text": "Potential hardcoded GitHub Personal Access Token detected. Snippet: const secret = \"ghp_***REDACTED***\""
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "plugins/agento11y/internal/local/guardreplay_display_test.go",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 41,
+                  "endLine": 41
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "CRITICAL",
+            "category": "secret",
+            "repository": "grafana/agento11y",
+            "remediation": "Remove hardcoded credential and use secret management."
+          }
+        },
+        {
+          "ruleId": "ATRUSS-SEC-002",
+          "level": "error",
+          "message": {
+            "text": "Potential hardcoded GitHub Personal Access Token detected. Snippet: const secret = \"ghp_***REDACTED***\""
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "plugins/agento11y/internal/local/guardreplay_source_test.go",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 172,
+                  "endLine": 172
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "CRITICAL",
+            "category": "secret",
+            "repository": "grafana/agento11y",
+            "remediation": "Remove hardcoded credential and use secret management."
+          }
+        },
+        {
+          "ruleId": "ATRUSS-SEC-002",
+          "level": "error",
+          "message": {
+            "text": "Potential hardcoded GitHub Personal Access Token detected. Snippet: const replayTestSecret = \"ghp_***REDACTED***\""
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "plugins/agento11y/internal/local/guardreplay_test.go",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 16,
+                  "endLine": 16
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "CRITICAL",
+            "category": "secret",
+            "repository": "grafana/agento11y",
+            "remediation": "Remove hardcoded credential and use secret management."
+          }
+        },
+        {
+          "ruleId": "ATRUSS-SEC-002",
+          "level": "error",
+          "message": {
             "text": "Potential hardcoded GitHub Personal Access Token detected. Snippet: `\"parts\":[{\"kind\":\"tool_call\",\"tool_call\":{\"id\":\"c1\",\"name\":\"Bash\",\"input_json\":{\"command\":\"echo ghp_***REDACTED***\"}}}]}]}}`"
           },
           "locations": [
@@ -11587,8 +11727,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 4492,
-                  "endLine": 4492
+                  "startLine": 4700,
+                  "endLine": 4700
                 }
               }
             }
@@ -11614,8 +11754,35 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 4500,
-                  "endLine": 4500
+                  "startLine": 4708,
+                  "endLine": 4708
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "CRITICAL",
+            "category": "secret",
+            "repository": "grafana/agento11y",
+            "remediation": "Remove hardcoded credential and use secret management."
+          }
+        },
+        {
+          "ruleId": "ATRUSS-SEC-002",
+          "level": "error",
+          "message": {
+            "text": "Potential hardcoded GitHub Personal Access Token detected. Snippet: transcriptGitHubPA = \"ghp_***REDACTED***\""
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "plugins/agento11y/internal/local/server_test.go",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 4955,
+                  "endLine": 4955
                 }
               }
             }
@@ -13031,6 +13198,32 @@
           }
         },
         {
+          "ruleId": "GHSA-rfgr-cjwv-66j6",
+          "level": "warning",
+          "message": {
+            "text": "[GHSA-rfgr-cjwv-66j6] semver 7.8.5: Vulnerable package semver"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "pnpm-lock.yaml",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 4076,
+                  "endLine": 4076
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "MEDIUM",
+            "category": "vulnerability",
+            "repository": "grafana/agento11y"
+          }
+        },
+        {
           "ruleId": "GHSA-343g-5v7x-x325",
           "level": "warning",
           "message": {
@@ -13514,6 +13707,32 @@
                 "region": {
                   "startLine": 4277,
                   "endLine": 4277
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "MEDIUM",
+            "category": "vulnerability",
+            "repository": "grafana/agento11y"
+          }
+        },
+        {
+          "ruleId": "GHSA-2mw9-3rwf-qwcg",
+          "level": "warning",
+          "message": {
+            "text": "[GHSA-2mw9-3rwf-qwcg] tedious 19.2.1: Vulnerable package tedious"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "pnpm-lock.yaml",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 4285,
+                  "endLine": 4285
                 }
               }
             }

@@ -2,7 +2,7 @@
   "$schema": "http://cyclonedx.org/schema/bom-1.6.schema.json",
   "bomFormat": "CycloneDX",
   "specVersion": "1.6",
-  "serialNumber": "urn:uuid:b63440f3-4db8-4b89-9c5b-9db834d2bbe8",
+  "serialNumber": "urn:uuid:22c523b1-ffae-43cc-bb81-95d3b2e929ca",
   "version": 1,
   "metadata": {
     "tools": {
@@ -16,9 +16,9 @@
     },
     "component": {
       "type": "application",
-      "bom-ref": "pkg:github/supabase/edge-runtime@466c315f91310390546dfeb96d9cdc2e6ba50164",
+      "bom-ref": "pkg:github/supabase/edge-runtime@3f1966ee823f6aa65df54668859afd386dab6ff7",
       "name": "supabase/edge-runtime",
-      "version": "466c315f91310390546dfeb96d9cdc2e6ba50164"
+      "version": "3f1966ee823f6aa65df54668859afd386dab6ff7"
     }
   },
   "components": [
@@ -4599,49 +4599,6 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:cargo/deno_cache",
-      "name": "deno_cache",
-      "purl": "pkg:cargo/deno_cache",
-      "scope": "required",
-      "properties": [
-        {
-          "name": "atruss:ecosystem",
-          "value": "cargo"
-        },
-        {
-          "name": "atruss:is_direct",
-          "value": "true"
-        },
-        {
-          "name": "atruss:manifest_files",
-          "value": "crates/base/Cargo.toml"
-        }
-      ]
-    },
-    {
-      "type": "library",
-      "bom-ref": "pkg:cargo/deno_cache@0.114.0",
-      "name": "deno_cache",
-      "version": "0.114.0",
-      "purl": "pkg:cargo/deno_cache@0.114.0",
-      "scope": "optional",
-      "properties": [
-        {
-          "name": "atruss:ecosystem",
-          "value": "cargo"
-        },
-        {
-          "name": "atruss:is_direct",
-          "value": "false"
-        },
-        {
-          "name": "atruss:manifest_files",
-          "value": "Cargo.lock"
-        }
-      ]
-    },
-    {
-      "type": "library",
       "bom-ref": "pkg:cargo/deno_cache_dir",
       "name": "deno_cache_dir",
       "purl": "pkg:cargo/deno_cache_dir",
@@ -7975,7 +7932,7 @@
         },
         {
           "name": "atruss:manifest_files",
-          "value": "deno/Cargo.toml,vendor/deno_http/Cargo.toml"
+          "value": "crates/base/Cargo.toml,deno/Cargo.toml,vendor/deno_http/Cargo.toml"
         }
       ]
     },
@@ -13485,7 +13442,7 @@
         },
         {
           "name": "atruss:manifest_files",
-          "value": "vendor/deno_telemetry/Cargo.toml"
+          "value": "crates/base/Cargo.toml,vendor/deno_telemetry/Cargo.toml"
         }
       ]
     },
@@ -15783,7 +15740,7 @@
         },
         {
           "name": "atruss:manifest_files",
-          "value": "deno/Cargo.toml,ext/ai/Cargo.toml"
+          "value": "crates/base/Cargo.toml,deno/Cargo.toml,ext/ai/Cargo.toml"
         }
       ]
     },
@@ -27954,7 +27911,7 @@
   ],
   "dependencies": [
     {
-      "ref": "pkg:github/supabase/edge-runtime@466c315f91310390546dfeb96d9cdc2e6ba50164",
+      "ref": "pkg:github/supabase/edge-runtime@3f1966ee823f6aa65df54668859afd386dab6ff7",
       "dependsOn": [
         "pkg:cargo/aead-gcm-stream@0.4",
         "pkg:cargo/aes",
@@ -28004,7 +27961,6 @@
         "pkg:cargo/deno",
         "pkg:cargo/deno_ast",
         "pkg:cargo/deno_broadcast_channel",
-        "pkg:cargo/deno_cache",
         "pkg:cargo/deno_cache_dir",
         "pkg:cargo/deno_canvas",
         "pkg:cargo/deno_config",
@@ -29079,14 +29035,6 @@
     },
     {
       "ref": "pkg:cargo/deno_broadcast_channel@0.176.0",
-      "dependsOn": []
-    },
-    {
-      "ref": "pkg:cargo/deno_cache",
-      "dependsOn": []
-    },
-    {
-      "ref": "pkg:cargo/deno_cache@0.114.0",
       "dependsOn": []
     },
     {
@@ -39205,6 +39153,39 @@
       ]
     },
     {
+      "id": "GHSA-p4f5-76q4-ffq7",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/GHSA-p4f5-76q4-ffq7"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:npm/vite@8.0.16",
+          "versions": [
+            {
+              "version": "8.0.16",
+              "status": "affected"
+            }
+          ]
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "REACHABLE_FROM_RUNTIME"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "k6/package-lock.json"
+        }
+      ]
+    },
+    {
       "id": "GHSA-p6xx-57qc-3wxr",
       "source": {
         "name": "OSV",
@@ -39986,6 +39967,39 @@
         {
           "name": "atruss:reachability",
           "value": "REACHABLE_FROM_RUNTIME"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "k6/package-lock.json"
+        }
+      ]
+    },
+    {
+      "id": "GHSA-rfgr-cjwv-66j6",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/GHSA-rfgr-cjwv-66j6"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:npm/semver@6.3.1",
+          "versions": [
+            {
+              "version": "6.3.1",
+              "status": "affected"
+            }
+          ]
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "UNREACHABLE_DORMANT"
         },
         {
           "name": "atruss:manifest_file",

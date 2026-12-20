@@ -1,8 +1,8 @@
 {
   "org": "nextcloud",
   "repository": "user_saml",
-  "sha": "2e4d08ed3898ad5b01ee09664af24bbcfc1635b3",
-  "analyzed_at": "2026-12-13T22:37:46Z",
+  "sha": "8d16984b129843209517c056d083a9069157f078",
+  "analyzed_at": "2026-12-20T13:14:07Z",
   "workflows": [
     {
       "id": "appstore-build-publish.yml",
@@ -85,6 +85,58 @@
           "file_source": ".github/workflows/appstore-build-publish.yml",
           "start_line": 19,
           "end_line": 191,
+          "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
+        }
+      ]
+    },
+    {
+      "id": "block-stable-migrations.yml",
+      "path": ".github/workflows/block-stable-migrations.yml",
+      "name": "Block migrations on stable branches",
+      "triggers": [
+        "pull_request"
+      ],
+      "jobs": [
+        {
+          "id": "block-stable-migrations",
+          "name": "Block migrations on stable branches",
+          "runner": "${{ fromJSON(vars.RUNS_ON_UBUNTU_LATEST_LOW || '\"ubuntu-latest-low\"') }}",
+          "steps_count": 2,
+          "needs": []
+        }
+      ],
+      "dag_metrics": {
+        "node_count": 1,
+        "edge_count": 0,
+        "is_valid_dag": true,
+        "max_depth": 0
+      },
+      "cross_workflow_edges": [],
+      "blast_radius": {
+        "betweenness_centrality": {
+          "block-stable-migrations": 0.0
+        },
+        "pagerank": {
+          "block-stable-migrations": 1.0
+        },
+        "downstream_impact": {
+          "block-stable-migrations": []
+        },
+        "critical_nodes": [
+          "block-stable-migrations"
+        ],
+        "max_blast_radius": 0
+      },
+      "anti_patterns": [
+        {
+          "rule_id": "ATRUSS-PIPE-012",
+          "type": "NO_TIMEOUT",
+          "severity": "LOW",
+          "message": "Job 'block-stable-migrations' omits 'timeout-minutes', risking 360-minute hung runners.",
+          "entity_type": "PIPELINE",
+          "file_source": ".github/workflows/block-stable-migrations.yml",
+          "start_line": 25,
+          "end_line": 46,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         }
       ]

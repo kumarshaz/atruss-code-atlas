@@ -6,34 +6,34 @@ description: Arc42 and Pipeline report for nextcloud/richdocuments
 # Repository Architecture Analysis: nextcloud/richdocuments
 
 ## Metadata
-- **SHA**: `10784103c760780a505b52ad35937653102365d7`
+- **SHA**: `fe626d36d7496a6400b73620c8b0d5b07d7bef36`
 - **Primary Ecosystem**: PHP
 
 ## Quality Metrics
 - **ast_engine**: fallback
 - **avg_cognitive_complexity**: 0.0
 - **avg_cyclomatic_complexity**: 0.0
-- **component_count**: 190
+- **component_count**: 195
 - **dead_code_count**: 0
 - **dead_code_symbols**: 0 entry(ies)
 - **duplication_pct**: 0.0
 - **file_complexities**: 0 entry(ies)
-- **files_analyzed**: 190
+- **files_analyzed**: 195
 - **fitness_passed**: True
 - **fitness_violation_count**: 0
 - **framework**: PHP Composer
 - **import_edges**: 0 entry(ies)
-- **loc**: 22439
+- **loc**: 23393
 - **max_cognitive_complexity**: 0
 - **max_cyclomatic_complexity**: 0
-- **sloc**: 15884
-- **test_file_count**: 81
+- **sloc**: 16552
+- **test_file_count**: 85
 
 # Architecture: nextcloud/richdocuments
 
 ## Context
 - **Repository**: `nextcloud/richdocuments`
-- **SHA**: `10784103c760780a505b52ad35937653102365d7`
+- **SHA**: `fe626d36d7496a6400b73620c8b0d5b07d7bef36`
 - **Ecosystem**: PHP
 - **Framework**: PHP Composer
 
@@ -49,11 +49,11 @@ graph TD;
   classDef atlasTarget fill:#005227,stroke:#8bd99b,stroke-width:1.5px,color:#a7f6b6
   classDef atlasAlert fill:#93000a,stroke:#ffb4ab,stroke-width:1.5px,color:#ffdad6
   classDef atlasMore fill:#252a31,stroke:#8d9199,stroke-dasharray:4 4,color:#c3c6cf
-    repo_root(["nextcloud/richdocuments (190 components)"]):::atlasRoot
-    subgraph sg_dir_0_lib["lib (132)"]
+    repo_root(["nextcloud/richdocuments (195 components)"]):::atlasRoot
+    subgraph sg_dir_0_lib["lib (133)"]
       direction TB
-      dir_0_lib["lib (132)"]:::atlasCategory
-      sub_0_0_Service["Service (22)"]:::atlasWorkflow
+      dir_0_lib["lib (133)"]:::atlasCategory
+      sub_0_0_Service["Service (23)"]:::atlasWorkflow
       dir_0_lib --> sub_0_0_Service
       sub_0_1_Listener["Listener (17)"]:::atlasWorkflow
       dir_0_lib --> sub_0_1_Listener
@@ -63,10 +63,10 @@ graph TD;
       dir_0_lib --> sub_0_more
     end
     repo_root --> dir_0_lib
-    subgraph sg_dir_1_tests["tests (51)"]
+    subgraph sg_dir_1_tests["tests (55)"]
       direction TB
-      dir_1_tests["tests (51)"]:::atlasCategory
-      sub_1_0_lib["lib (42)"]:::atlasWorkflow
+      dir_1_tests["tests (55)"]:::atlasCategory
+      sub_1_0_lib["lib (46)"]:::atlasWorkflow
       dir_1_tests --> sub_1_0_lib
       sub_1_1_features["features (6)"]:::atlasWorkflow
       dir_1_tests --> sub_1_1_features
@@ -88,10 +88,10 @@ graph TD;
 
 ## Component Details
 
-Showing top 60 representative components out of 190 across 6 module group(s):
+Showing top 60 representative components out of 195 across 6 module group(s):
 
-- **Module `lib`** (132 components — module: 132)
-- **Module `tests`** (51 components — module: 51)
+- **Module `lib`** (133 components — module: 133)
+- **Module `tests`** (55 components — module: 55)
 - **Module `templates`** (3 components — module: 3)
 - **Module `(root)`** (2 components — module: 2)
 - **Module `appinfo`** (1 components — module: 1)
@@ -100,6 +100,7 @@ Showing top 60 representative components out of 190 across 6 module group(s):
 - **.php-cs-fixer.dist** (`.php-cs-fixer.dist.php`): module
 - **AbstractOfficeCreator** (`lib/DirectEditing/AbstractOfficeCreator.php`): module
 - **ActivateConfig** (`lib/Command/ActivateConfig.php`): module
+- **ActivateConfigTest** (`tests/lib/Command/ActivateConfigTest.php`): module
 - **AddContentSecurityPolicyListener** (`lib/Listener/AddContentSecurityPolicyListener.php`): module
 - **AddContentSecurityPolicyListenerTest** (`tests/lib/Listener/AddContentSecurityPolicyListenerTest.php`): module
 - **AddFeaturePolicyListener** (`lib/Listener/AddFeaturePolicyListener.php`): module
@@ -115,6 +116,7 @@ Showing top 60 representative components out of 190 across 6 module group(s):
 - **Asset** (`lib/Db/Asset.php`): module
 - **AssetMapper** (`lib/Db/AssetMapper.php`): module
 - **AssetsController** (`lib/Controller/AssetsController.php`): module
+- **AuditService** (`lib/Service/AuditService.php`): module
 - **BeforeDirectFileDownloadListener** (`lib/Listener/BeforeDirectFileDownloadListener.php`): module
 - **BeforeDirectFileDownloadListenerTest** (`tests/lib/Listener/BeforeDirectFileDownloadListenerTest.php`): module
 - **BeforeFederationRedirectEvent** (`lib/Events/BeforeFederationRedirectEvent.php`): module
@@ -146,6 +148,7 @@ Showing top 60 representative components out of 190 across 6 module group(s):
 - **Direct** (`lib/Db/Direct.php`): module
 - **DirectContext** (`tests/features/bootstrap/DirectContext.php`): module
 - **DirectEditingViewService** (`lib/Service/DirectEditingViewService.php`): module
+- **DirectEditingViewServiceTest** (`tests/lib/Service/DirectEditingViewServiceTest.php`): module
 - **DirectMapper** (`lib/Db/DirectMapper.php`): module
 - **DirectViewController** (`lib/Controller/DirectViewController.php`): module
 - **DiscoveryService** (`lib/Service/DiscoveryService.php`): module
@@ -154,9 +157,6 @@ Showing top 60 representative components out of 190 across 6 module group(s):
 - **DocumentController** (`lib/Controller/DocumentController.php`): module
 - **DocumentControllerTest** (`tests/lib/Controller/DocumentControllerTest.php`): module
 - **DocumentGenerationService** (`lib/Service/DocumentGenerationService.php`): module
-- **DocumentOpenedEvent** (`lib/Events/DocumentOpenedEvent.php`): module
-- **DocumentTrait** (`lib/Controller/DocumentTrait.php`): module
-- **EMF** (`lib/Preview/EMF.php`): module
 
 ## 6-Dimension Repository Scorecard
 
@@ -195,7 +195,7 @@ Showing top 60 representative components out of 190 across 6 module group(s):
 - **[MEDIUM] `GHSA-h95v-h523-3mw8`** `guzzlehttp/guzzle` `7.3` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-q559-8m2m-g699`** `guzzlehttp/guzzle` `7.3` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-v5mv-p594-2x33`** `guzzlehttp/guzzle` `7.3` (fixed: `none`, UNREACHABLE_DORMANT)
-- **[MEDIUM] `GHSA-vvj3-c3rp-c85p`** `phpunit/phpunit` `9.6` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-vvj3-c3rp-c85p`** `phpunit/phpunit` `11.5` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-vvj3-c3rp-c85p`** `phpunit/phpunit` `9.5` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-w248-ffj2-4v5q`** `guzzlehttp/guzzle` `7.3` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-wm3w-8rrp-j577`** `guzzlehttp/guzzle` `7.3` (fixed: `none`, UNREACHABLE_DORMANT)
@@ -205,8 +205,8 @@ Showing top 60 representative components out of 190 across 6 module group(s):
 - `league/commonmark` `2.10` (composer, `composer.json`)
 - `mikehaertl/php-pdftk` `0.14.4` (composer, `composer.json`)
 - `phpseclib/phpseclib` `4.0` (composer, `composer.json`)
-- `@cypress/webpack-batteries-included-preprocessor` `5.0.0` (npm, `package-lock.json`)
-- `@cypress/webpack-batteries-included-preprocessor` `5.0.0` (npm, `package.json`)
+- `@cypress/webpack-batteries-included-preprocessor` `5.0.1` (npm, `package-lock.json`)
+- `@cypress/webpack-batteries-included-preprocessor` `5.0.1` (npm, `package.json`)
 - `@nextcloud/auth` `2.6.0` (npm, `package-lock.json`)
 - `@nextcloud/auth` `2.6.0` (npm, `package.json`)
 - `@nextcloud/axios` `2.6.0` (npm, `package-lock.json`)
@@ -295,7 +295,7 @@ graph TD;
   classDef atlasAlert fill:#93000a,stroke:#ffb4ab,stroke-width:1.5px,color:#ffdad6
   classDef atlasMore fill:#252a31,stroke:#8d9199,stroke-dasharray:4 4,color:#c3c6cf
   pipeline_root(["nextcloud/richdocuments (23 workflows)"]):::atlasRoot
-  subgraph sg_grp_0_CI___Verification["CI & Verification (15 workflows · 36 jobs)"]
+  subgraph sg_grp_0_CI___Verification["CI & Verification (16 workflows · 37 jobs)"]
     direction TB
     subgraph sg_wf_4_WOPI_Integration_tests["WOPI Integration tests (6 jobs)"]
       direction TB
@@ -332,31 +332,7 @@ graph TD;
     end
     pipeline_root --> wf_16_Playwright_Tests
   end
-  subgraph sg_grp_1_Scheduled___Manual["Scheduled & Manual (3 workflows · 3 jobs)"]
-    direction TB
-    subgraph sg_wf_17_Ask_for_feedback_on_PRs["Ask for feedback on PRs (1 jobs)"]
-      direction TB
-      wf_17_Ask_for_feedback_on_PRs(["Trigger: Ask for feedback on PRs"]):::atlasWorkflow
-      job_17_pr_feedback["pr-feedback"]:::atlasJob
-      wf_17_Ask_for_feedback_on_PRs --> job_17_pr_feedback
-    end
-    pipeline_root --> wf_17_Ask_for_feedback_on_PRs
-    subgraph sg_wf_21_Update_workflows["Update workflows (1 jobs)"]
-      direction TB
-      wf_21_Update_workflows(["Trigger: Update workflows"]):::atlasWorkflow
-      job_21_dispatch["dispatch"]:::atlasJob
-      wf_21_Update_workflows --> job_21_dispatch
-    end
-    pipeline_root --> wf_21_Update_workflows
-    subgraph sg_wf_22_Update_nextcloud_ocp["Update nextcloud/ocp (1 jobs)"]
-      direction TB
-      wf_22_Update_nextcloud_ocp(["Trigger: Update nextcloud/ocp"]):::atlasWorkflow
-      job_22_update_nextcloud_ocp["update-nextcloud-ocp"]:::atlasJob
-      wf_22_Update_nextcloud_ocp --> job_22_update_nextcloud_ocp
-    end
-    pipeline_root --> wf_22_Update_nextcloud_ocp
-  end
-  subgraph sg_grp_2_Security___Governance["Security & Governance (3 workflows · 3 jobs)"]
+  subgraph sg_grp_1_Security___Governance["Security & Governance (3 workflows · 3 jobs)"]
     direction TB
     subgraph sg_wf_2_Auto_approve_Dependabot_PRs["Auto approve Dependabot PRs (1 jobs)"]
       direction TB
@@ -372,8 +348,15 @@ graph TD;
       wf_3_Block_fixup_and_squash_commits --> job_3_commit_message_check
     end
     pipeline_root --> wf_3_Block_fixup_and_squash_commits
+    subgraph sg_wf_11_Npm_audit_fix_and_compile["Npm audit fix and compile (1 jobs)"]
+      direction TB
+      wf_11_Npm_audit_fix_and_compile(["Trigger: Npm audit fix and compile"]):::atlasWorkflow
+      job_11_build["build"]:::atlasJob
+      wf_11_Npm_audit_fix_and_compile --> job_11_build
+    end
+    pipeline_root --> wf_11_Npm_audit_fix_and_compile
   end
-  subgraph sg_grp_3_Release___Deploy["Release & Deploy (2 workflows · 2 jobs)"]
+  subgraph sg_grp_2_Release___Deploy["Release & Deploy (2 workflows · 2 jobs)"]
     direction TB
     subgraph sg_wf_0_Build_and_publish_app_release["Build and publish app release (1 jobs)"]
       direction TB
@@ -389,6 +372,23 @@ graph TD;
       wf_19_Notify_release_relay_on_release --> job_19_notify
     end
     pipeline_root --> wf_19_Notify_release_relay_on_release
+  end
+  subgraph sg_grp_3_Scheduled___Manual["Scheduled & Manual (2 workflows · 2 jobs)"]
+    direction TB
+    subgraph sg_wf_21_Update_workflows["Update workflows (1 jobs)"]
+      direction TB
+      wf_21_Update_workflows(["Trigger: Update workflows"]):::atlasWorkflow
+      job_21_dispatch["dispatch"]:::atlasJob
+      wf_21_Update_workflows --> job_21_dispatch
+    end
+    pipeline_root --> wf_21_Update_workflows
+    subgraph sg_wf_22_Update_nextcloud_ocp["Update nextcloud/ocp (1 jobs)"]
+      direction TB
+      wf_22_Update_nextcloud_ocp(["Trigger: Update nextcloud/ocp"]):::atlasWorkflow
+      job_22_update_nextcloud_ocp["update-nextcloud-ocp"]:::atlasJob
+      wf_22_Update_nextcloud_ocp --> job_22_update_nextcloud_ocp
+    end
+    pipeline_root --> wf_22_Update_nextcloud_ocp
   end
   wf_more["+13 more workflows"]:::atlasMore
   pipeline_root --> wf_more

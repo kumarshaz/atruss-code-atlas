@@ -6,7 +6,7 @@ description: Arc42 and Pipeline report for goharbor/harbor
 # Repository Architecture Analysis: goharbor/harbor
 
 ## Metadata
-- **SHA**: `356a844fa5530c9fc5af33f41a41f6fd46a2e9ab`
+- **SHA**: `f962686769fc218146a49fc8cd23f1b218ab7363`
 - **Primary Ecosystem**: Go
 
 ## Quality Metrics
@@ -27,13 +27,13 @@ description: Arc42 and Pipeline report for goharbor/harbor
 - **max_cognitive_complexity**: 91
 - **max_cyclomatic_complexity**: 77
 - **sloc**: 1961
-- **test_file_count**: 1210
+- **test_file_count**: 1213
 
 # Architecture: goharbor/harbor
 
 ## Context
 - **Repository**: `goharbor/harbor`
-- **SHA**: `356a844fa5530c9fc5af33f41a41f6fd46a2e9ab`
+- **SHA**: `f962686769fc218146a49fc8cd23f1b218ab7363`
 - **Ecosystem**: Go
 - **Framework**: Go Service
 
@@ -71,17 +71,17 @@ graph TD;
 
 ## 6-Dimension Repository Scorecard
 
-- **Overall Grade**: `F` (41.30/100)
-- **Technical Debt Score**: 58.70
-- **Estimated Remediation Effort**: 313.79h
+- **Overall Grade**: `F` (41.26/100)
+- **Technical Debt Score**: 58.74
+- **Estimated Remediation Effort**: 316.80h
 
 | Dimension | Grade | Score | Weight | Details |
 | :--- | :---: | :---: | :---: | :--- |
 | Code Quality | `F` | 37.60 | 0.20 | avg_cc=3.60, max_cc=77, duplication=69.30%, dead_code=5 |
-| Dependency Health | `A` | 98.20 | 0.15 | dependencies=2193, outdated=0, vulnerable=79, has_lockfile=True |
+| Dependency Health | `A` | 97.95 | 0.15 | dependencies=2193, outdated=0, vulnerable=90, has_lockfile=True |
 | Maintainability | `F` | 57.00 | 0.15 | avg_cognitive=3.26, max_cognitive=91, fitness_violations=3, oversized_files=0 |
 | Pipeline Health | `F` | 0.00 | 0.15 | workflows=11, operational_antipatterns=21, parallel_branches=True |
-| Security | `F` | 0.00 | 0.20 | vulnerabilities=199, secrets=15, pipeline_security_findings=20 |
+| Security | `F` | 0.00 | 0.20 | vulnerabilities=202, secrets=15, pipeline_security_findings=20 |
 | Test Coverage | `C` | 70.00 | 0.15 | coverage=unavailable, ci_test_job=True, test_files_detected=True |
 
 ## Architecture Fitness & Workspace Boundaries
@@ -92,7 +92,7 @@ graph TD;
 
 ## Supply Chain Dependencies, Vulnerabilities & Secrets
 
-- **Dependencies Parsed**: 2193 | **Vulnerabilities**: 199 | **Secrets**: 15
+- **Dependencies Parsed**: 2193 | **Vulnerabilities**: 202 | **Secrets**: 15
 
 ### Known Vulnerabilities (OSV)
 - **[MEDIUM] `GHSA-22jm-h49p-29qw`** `@modelcontextprotocol/sdk` `1.26.0` (fixed: `none`, UNREACHABLE_DORMANT)

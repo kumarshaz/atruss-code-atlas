@@ -6,7 +6,7 @@ description: Arc42 and Pipeline report for TryGhost/Edition
 # Repository Architecture Analysis: TryGhost/Edition
 
 ## Metadata
-- **SHA**: `94c772d4c73a3e6acf17de799b09d4443fca4731`
+- **SHA**: `d43121623fd6a1d44d2f5170f828e7c4df9dffde`
 - **Primary Ecosystem**: JavaScript/TypeScript
 
 ## Quality Metrics
@@ -32,7 +32,7 @@ description: Arc42 and Pipeline report for TryGhost/Edition
 
 ## Context
 - **Repository**: `TryGhost/Edition`
-- **SHA**: `94c772d4c73a3e6acf17de799b09d4443fca4731`
+- **SHA**: `d43121623fd6a1d44d2f5170f828e7c4df9dffde`
 - **Ecosystem**: JavaScript/TypeScript
 - **Framework**: Unknown
 
@@ -93,7 +93,7 @@ graph TD;
 - `gulp-uglify` `3.0.2` (npm, `package.json`)
 - `gulp-zip` `5.1.0` (npm, `package.json`)
 - `ordered-read-streams` `2.0.0` (npm, `package.json`)
-- `postcss` `8.5.34` (npm, `package.json`)
+- `postcss` `8.5.35` (npm, `package.json`)
 - `postcss-import` `17.0.1` (npm, `package.json`)
 - `pump` `3.0.4` (npm, `package.json`)
 
@@ -107,18 +107,18 @@ flowchart LR
     classDef atlasJob fill:#171c22,stroke:#8d9199,stroke-width:1px,color:#dfe3eb
     classDef atlasTarget fill:#005227,stroke:#8bd99b,stroke-width:1.5px,color:#a7f6b6
     subgraph code_modules["Code Modules"]
-        mod_9f387f37_55f0_4004_b10b_23aaf6099682["9f387f37-55f0-4004-b10b-23aaf6099682"]:::atlasCategory
+        mod_896ac8a2_c229_4bbc_8eee_4821cbcfa38b["896ac8a2-c229-4bbc-8eee-4821cbcfa38b"]:::atlasCategory
     end
     subgraph ci_jobs["CI/CD Jobs"]
         job_test_yml_required_checks_pass["test.yml#required-checks-pass"]:::atlasJob
         job_test_yml_test["test.yml#test"]:::atlasJob
     end
-    mod_9f387f37_55f0_4004_b10b_23aaf6099682 -->|BUILT_BY| job_test_yml_required_checks_pass
-    mod_9f387f37_55f0_4004_b10b_23aaf6099682 -->|BUILT_BY| job_test_yml_test
+    mod_896ac8a2_c229_4bbc_8eee_4821cbcfa38b -->|BUILT_BY| job_test_yml_required_checks_pass
+    mod_896ac8a2_c229_4bbc_8eee_4821cbcfa38b -->|BUILT_BY| job_test_yml_test
 ```
 
-- `9f387f37-55f0-4004-b10b-23aaf6099682` (code_module) --[BUILT_BY]--> `test.yml#required-checks-pass` (ci_job)
-- `9f387f37-55f0-4004-b10b-23aaf6099682` (code_module) --[BUILT_BY]--> `test.yml#test` (ci_job)
+- `896ac8a2-c229-4bbc-8eee-4821cbcfa38b` (code_module) --[BUILT_BY]--> `test.yml#required-checks-pass` (ci_job)
+- `896ac8a2-c229-4bbc-8eee-4821cbcfa38b` (code_module) --[BUILT_BY]--> `test.yml#test` (ci_job)
 
 
 ## CI/CD Pipeline Topology

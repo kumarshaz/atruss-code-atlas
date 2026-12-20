@@ -6,7 +6,7 @@ description: Arc42 and Pipeline report for appwrite/templates
 # Repository Architecture Analysis: appwrite/templates
 
 ## Metadata
-- **SHA**: `5c171c96e2fcd1a170023743898726baa05bfe19`
+- **SHA**: `6e3f6f3deb93aead45701ad195c2eaf2e0afff58`
 - **Primary Ecosystem**: JavaScript/TypeScript
 
 ## Quality Metrics
@@ -33,7 +33,7 @@ description: Arc42 and Pipeline report for appwrite/templates
 
 ## Context
 - **Repository**: `appwrite/templates`
-- **SHA**: `5c171c96e2fcd1a170023743898726baa05bfe19`
+- **SHA**: `6e3f6f3deb93aead45701ad195c2eaf2e0afff58`
 - **Ecosystem**: JavaScript/TypeScript
 - **Framework**: TypeScript
 
@@ -106,17 +106,17 @@ graph TD;
 
 ## 6-Dimension Repository Scorecard
 
-- **Overall Grade**: `F` (48.13/100)
-- **Technical Debt Score**: 51.87
-- **Estimated Remediation Effort**: 313.35h
+- **Overall Grade**: `F` (48.12/100)
+- **Technical Debt Score**: 51.88
+- **Estimated Remediation Effort**: 314.85h
 
 | Dimension | Grade | Score | Weight | Details |
 | :--- | :---: | :---: | :---: | :--- |
 | Code Quality | `F` | 48.84 | 0.20 | avg_cc=3.54, max_cc=23, duplication=16.92%, dead_code=6 |
-| Dependency Health | `A` | 97.78 | 0.15 | dependencies=1465, outdated=0, vulnerable=65, has_lockfile=True |
+| Dependency Health | `A` | 97.68 | 0.15 | dependencies=1465, outdated=0, vulnerable=68, has_lockfile=True |
 | Maintainability | `D` | 64.00 | 0.15 | avg_cognitive=2.58, max_cognitive=32, fitness_violations=3, oversized_files=0 |
 | Pipeline Health | `F` | 24.00 | 0.15 | workflows=3, operational_antipatterns=24, parallel_branches=True |
-| Security | `F` | 0.00 | 0.20 | vulnerabilities=276, secrets=0, pipeline_security_findings=1 |
+| Security | `F` | 0.00 | 0.20 | vulnerabilities=279, secrets=0, pipeline_security_findings=0 |
 | Test Coverage | `C` | 70.00 | 0.15 | coverage=unavailable, ci_test_job=False, test_files_detected=True |
 
 ## Architecture Fitness & Workspace Boundaries
@@ -127,7 +127,7 @@ graph TD;
 
 ## Supply Chain Dependencies, Vulnerabilities & Secrets
 
-- **Dependencies Parsed**: 1465 | **Vulnerabilities**: 276 | **Secrets**: 0
+- **Dependencies Parsed**: 1465 | **Vulnerabilities**: 279 | **Secrets**: 0
 
 ### Known Vulnerabilities (OSV)
 - **[MEDIUM] `GHSA-28wg-ghj8-5hjv`** `nanoid` `5.0.7` (fixed: `none`, REACHABLE_FROM_RUNTIME)

@@ -1,29 +1,29 @@
 {
   "repository": "apache/activemq",
-  "sha": "c3a65a199bc914606b2c88f370ac19cdd2f21484",
+  "sha": "1b26966887c8f2dfe393ad349434fc20f0ce99f5",
   "ecosystem": "Java",
   "metrics": {
-    "files_analyzed": 4647,
-    "loc": 775921,
-    "sloc": 480460,
-    "component_count": 79,
-    "avg_cyclomatic_complexity": 1.69,
+    "files_analyzed": 4707,
+    "loc": 797372,
+    "sloc": 496658,
+    "component_count": 80,
+    "avg_cyclomatic_complexity": 1.7,
     "max_cyclomatic_complexity": 68,
     "ast_engine": "tree-sitter",
     "avg_cognitive_complexity": 1.29,
     "max_cognitive_complexity": 144,
-    "duplication_pct": 92.9,
-    "dead_code_count": 24,
+    "duplication_pct": 92.75,
+    "dead_code_count": 27,
     "dead_code_symbols": [
       {
         "name": "postConstruct",
         "file": "activemq-broker/src/main/java/org/apache/activemq/broker/BrokerService.java",
-        "line": 595
+        "line": 606
       },
       {
         "name": "preDestroy",
         "file": "activemq-broker/src/main/java/org/apache/activemq/broker/BrokerService.java",
-        "line": 823
+        "line": 834
       },
       {
         "name": "MessageInterceptorFilter",
@@ -34,6 +34,11 @@
         "name": "removeMessageInterceptorForQueue",
         "file": "activemq-broker/src/main/java/org/apache/activemq/broker/inteceptor/MessageInterceptorFilter.java",
         "line": 57
+      },
+      {
+        "name": "SslView",
+        "file": "activemq-broker/src/main/java/org/apache/activemq/broker/jmx/SslView.java",
+        "line": 54
       },
       {
         "name": "QueueThread",
@@ -116,6 +121,16 @@
         "line": 107
       },
       {
+        "name": "getAllowedImpls",
+        "file": "activemq-client/src/main/java/org/apache/activemq/util/FactoryFinder.java",
+        "line": 214
+      },
+      {
+        "name": "getRequiredType",
+        "file": "activemq-client/src/main/java/org/apache/activemq/util/FactoryFinder.java",
+        "line": 218
+      },
+      {
         "name": "Listemer",
         "file": "assembly/src/release/examples/openwire/csharp/ActiveMQExamples/Listener/Listener.cs",
         "line": 25
@@ -145,9 +160,9 @@
       },
       {
         "file": "activemq-broker/src/main/java/org/apache/activemq/network/DemandForwardingBridgeSupport.java",
-        "loc": 2145,
+        "loc": 2152,
         "cyclomatic": 308,
-        "cognitive": 619
+        "cognitive": 620
       },
       {
         "file": "activemq-client/src/main/java/org/apache/activemq/ActiveMQMessageConsumer.java",
@@ -157,21 +172,21 @@
       },
       {
         "file": "activemq-broker/src/main/java/org/apache/activemq/broker/BrokerService.java",
-        "loc": 3599,
+        "loc": 3774,
         "cyclomatic": 327,
         "cognitive": 526
       },
       {
-        "file": "activemq-client/src/main/java/org/apache/activemq/transport/failover/FailoverTransport.java",
-        "loc": 1497,
-        "cyclomatic": 237,
-        "cognitive": 443
+        "file": "activemq-broker/src/main/java/org/apache/activemq/broker/TransportConnection.java",
+        "loc": 2372,
+        "cyclomatic": 312,
+        "cognitive": 468
       },
       {
-        "file": "activemq-broker/src/main/java/org/apache/activemq/broker/TransportConnection.java",
-        "loc": 1951,
-        "cyclomatic": 245,
-        "cognitive": 385
+        "file": "activemq-client/src/main/java/org/apache/activemq/transport/failover/FailoverTransport.java",
+        "loc": 1512,
+        "cyclomatic": 238,
+        "cognitive": 442
       },
       {
         "file": "activemq-broker/src/main/java/org/apache/activemq/advisory/AdvisoryBroker.java",
@@ -180,22 +195,22 @@
         "cognitive": 297
       },
       {
+        "file": "activemq-broker/src/main/java/org/apache/activemq/broker/region/Topic.java",
+        "loc": 1144,
+        "cyclomatic": 153,
+        "cognitive": 294
+      },
+      {
         "file": "activemq-client/src/main/java/org/apache/activemq/state/ConnectionStateTracker.java",
-        "loc": 770,
-        "cyclomatic": 140,
-        "cognitive": 292
+        "loc": 774,
+        "cyclomatic": 143,
+        "cognitive": 293
       },
       {
         "file": "activemq-client/src/main/java/org/apache/activemq/ActiveMQConnection.java",
         "loc": 2729,
         "cyclomatic": 158,
         "cognitive": 280
-      },
-      {
-        "file": "activemq-broker/src/main/java/org/apache/activemq/broker/region/Topic.java",
-        "loc": 1089,
-        "cyclomatic": 144,
-        "cognitive": 279
       },
       {
         "file": "activemq-broker/src/main/java/org/apache/activemq/broker/region/PrefetchSubscription.java",
@@ -211,13 +226,13 @@
       },
       {
         "file": "activemq-client/src/main/java/org/apache/activemq/ActiveMQSession.java",
-        "loc": 2365,
-        "cyclomatic": 126,
-        "cognitive": 206
+        "loc": 2369,
+        "cyclomatic": 129,
+        "cognitive": 208
       },
       {
         "file": "activemq-broker/src/main/java/org/apache/activemq/broker/jmx/ManagedRegionBroker.java",
-        "loc": 904,
+        "loc": 907,
         "cyclomatic": 105,
         "cognitive": 193
       },
@@ -228,16 +243,28 @@
         "cognitive": 187
       },
       {
-        "file": "activemq-client/src/main/java/org/apache/activemq/TransactionContext.java",
-        "loc": 855,
-        "cyclomatic": 108,
-        "cognitive": 177
+        "file": "activemq-amqp/src/test/java/org/apache/activemq/transport/amqp/KeyExchangeRuleTest.java",
+        "loc": 759,
+        "cyclomatic": 90,
+        "cognitive": 179
       },
       {
         "file": "activemq-broker/src/main/java/org/apache/activemq/broker/jmx/ManagementContext.java",
         "loc": 854,
         "cyclomatic": 100,
         "cognitive": 173
+      },
+      {
+        "file": "activemq-client/src/main/java/org/apache/activemq/transport/tcp/TcpTransportServer.java",
+        "loc": 797,
+        "cyclomatic": 81,
+        "cognitive": 172
+      },
+      {
+        "file": "activemq-client/src/main/java/org/apache/activemq/TransactionContext.java",
+        "loc": 853,
+        "cyclomatic": 104,
+        "cognitive": 171
       },
       {
         "file": "activemq-client/src/main/java/org/apache/activemq/openwire/v1/BaseDataStreamMarshaller.java",
@@ -274,18 +301,6 @@
         "loc": 663,
         "cyclomatic": 81,
         "cognitive": 165
-      },
-      {
-        "file": "activemq-client/src/main/java/org/apache/activemq/transport/tcp/TcpTransportServer.java",
-        "loc": 775,
-        "cyclomatic": 75,
-        "cognitive": 164
-      },
-      {
-        "file": "activemq-amqp/src/main/java/org/apache/activemq/transport/amqp/message/JMSMappingOutboundTransformer.java",
-        "loc": 543,
-        "cyclomatic": 104,
-        "cognitive": 163
       }
     ],
     "import_edges": [
@@ -790,7 +805,7 @@
         "confidence": 0.5
       }
     ],
-    "test_file_count": 2724,
+    "test_file_count": 2778,
     "framework": "Java Maven/Gradle",
     "fitness_passed": false,
     "fitness_violation_count": 3
@@ -1525,7 +1540,7 @@
               "name": "Set up JDK",
               "uses": "actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880",
               "with": {
-                "java-version": 17,
+                "java-version": 25,
                 "distribution": "temurin",
                 "cache": "maven"
               }
@@ -1605,6 +1620,8 @@
                 "days-before-issue-close": -1,
                 "days-before-pr-stale": 60,
                 "days-before-pr-close": 5,
+                "exempt-all-milestones": true,
+                "exempt-all-assignees": true,
                 "stale-issue-message": "This issue is stale because it has been open 60 days with no activity. Remove stale label or comment if you think it's still relevant.",
                 "stale-pr-message": "This PR is stale because it has been open 60 days with no activity. Remove stale label or comment or this will be closed in 5 days."
               }
@@ -1640,7 +1657,7 @@
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/stale.yml",
           "start_line": 30,
-          "end_line": 41,
+          "end_line": 43,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         }
       ],
@@ -1814,6 +1831,13 @@
       "name": "activemq-pool",
       "type": "MODULE",
       "file": "activemq-pool/pom.xml",
+      "ecosystem": "java_springboot",
+      "dependencies": []
+    },
+    {
+      "name": "activemq-prometheus",
+      "type": "MODULE",
+      "file": "activemq-prometheus/pom.xml",
       "ecosystem": "java_springboot",
       "dependencies": []
     },
@@ -2203,24 +2227,24 @@
     }
   ],
   "scorecard": {
-    "overall_score": 43.96,
+    "overall_score": 43.99,
     "overall_grade": "F",
-    "technical_debt_score": 56.04,
-    "remediation_hours": 2148.09,
+    "technical_debt_score": 56.01,
+    "remediation_hours": 2149.8,
     "dimensions": {
       "code_quality": {
         "name": "Code Quality",
         "score": 30.0,
         "grade": "F",
         "weight": 0.2,
-        "details": "avg_cc=1.69, max_cc=68, duplication=92.90%, dead_code=24"
+        "details": "avg_cc=1.70, max_cc=68, duplication=92.75%, dead_code=27"
       },
       "security": {
         "name": "Security",
         "score": 0.0,
         "grade": "F",
         "weight": 0.2,
-        "details": "vulnerabilities=2061, secrets=0, pipeline_security_findings=4"
+        "details": "vulnerabilities=2062, secrets=0, pipeline_security_findings=4"
       },
       "maintainability": {
         "name": "Maintainability",
@@ -2238,10 +2262,10 @@
       },
       "dependency_health": {
         "name": "Dependency Health",
-        "score": 69.09,
+        "score": 69.24,
         "grade": "D",
         "weight": 0.15,
-        "details": "dependencies=635, outdated=0, vulnerable=202, has_lockfile=False"
+        "details": "dependencies=644, outdated=0, vulnerable=203, has_lockfile=False"
       },
       "pipeline_health": {
         "name": "Pipeline Health",
@@ -4131,12 +4155,25 @@
       "vulnerability_ids": []
     },
     {
+      "name": "${project.groupId}:activemq-broker",
+      "version": "",
+      "ecosystem": "Maven",
+      "purl": "pkg:maven/${project.groupId}/activemq-broker",
+      "manifest_file": "activemq-jaas-oauth2/pom.xml",
+      "line": 63,
+      "is_direct": true,
+      "license": null,
+      "is_outdated": false,
+      "latest_version": null,
+      "vulnerability_ids": []
+    },
+    {
       "name": "junit:junit",
       "version": "",
       "ecosystem": "Maven",
       "purl": "pkg:maven/junit/junit",
       "manifest_file": "activemq-jaas-oauth2/pom.xml",
-      "line": 63,
+      "line": 68,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -4151,7 +4188,7 @@
       "ecosystem": "Maven",
       "purl": "pkg:maven/org.apache.logging.log4j/log4j-slf4j2-impl",
       "manifest_file": "activemq-jaas-oauth2/pom.xml",
-      "line": 68,
+      "line": 73,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -4164,7 +4201,7 @@
       "ecosystem": "Maven",
       "purl": "pkg:maven/org.apache.logging.log4j/log4j-core",
       "manifest_file": "activemq-jaas-oauth2/pom.xml",
-      "line": 73,
+      "line": 78,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -5276,7 +5313,7 @@
       "ecosystem": "Maven",
       "purl": "pkg:maven/org.apache.geronimo.specs/geronimo-jms_2.0_spec@1.0-alpha-2",
       "manifest_file": "activemq-karaf/pom.xml",
-      "line": 41,
+      "line": 42,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -5289,7 +5326,7 @@
       "ecosystem": "Maven",
       "purl": "pkg:maven/org.ops4j.pax.logging/pax-logging-api",
       "manifest_file": "activemq-karaf/pom.xml",
-      "line": 46,
+      "line": 47,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -5302,7 +5339,7 @@
       "ecosystem": "Maven",
       "purl": "pkg:maven/org.ops4j.pax.logging/pax-logging-log4j2",
       "manifest_file": "activemq-karaf/pom.xml",
-      "line": 50,
+      "line": 51,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -5321,7 +5358,7 @@
       "ecosystem": "Maven",
       "purl": "pkg:maven/org.slf4j/slf4j-api",
       "manifest_file": "activemq-karaf/pom.xml",
-      "line": 54,
+      "line": 55,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -5334,7 +5371,7 @@
       "ecosystem": "Maven",
       "purl": "pkg:maven/org.apache.logging.log4j/log4j-slf4j2-impl",
       "manifest_file": "activemq-karaf/pom.xml",
-      "line": 59,
+      "line": 60,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -5347,7 +5384,7 @@
       "ecosystem": "Maven",
       "purl": "pkg:maven/org.apache.aries.blueprint/org.apache.aries.blueprint.core@1.10.3",
       "manifest_file": "activemq-karaf/pom.xml",
-      "line": 64,
+      "line": 65,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -5360,7 +5397,7 @@
       "ecosystem": "Maven",
       "purl": "pkg:maven/org.apache.felix/org.apache.felix.framework@8.0.0",
       "manifest_file": "activemq-karaf/pom.xml",
-      "line": 69,
+      "line": 70,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -5373,7 +5410,7 @@
       "ecosystem": "Maven",
       "purl": "pkg:maven/org.apache.felix/org.apache.felix.bundlerepository@2.0.10",
       "manifest_file": "activemq-karaf/pom.xml",
-      "line": 74,
+      "line": 75,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -5386,7 +5423,7 @@
       "ecosystem": "Maven",
       "purl": "pkg:maven/org.apache.karaf.shell/org.apache.karaf.shell.console",
       "manifest_file": "activemq-karaf/pom.xml",
-      "line": 79,
+      "line": 80,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -5399,7 +5436,7 @@
       "ecosystem": "Maven",
       "purl": "pkg:maven/org.osgi/osgi.core",
       "manifest_file": "activemq-karaf/pom.xml",
-      "line": 84,
+      "line": 85,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -5412,7 +5449,7 @@
       "ecosystem": "Maven",
       "purl": "pkg:maven/org.apache.activemq/activemq-http",
       "manifest_file": "activemq-karaf/pom.xml",
-      "line": 89,
+      "line": 90,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -5425,7 +5462,7 @@
       "ecosystem": "Maven",
       "purl": "pkg:maven/org.apache.activemq/activemq-log4j-appender",
       "manifest_file": "activemq-karaf/pom.xml",
-      "line": 93,
+      "line": 94,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -5438,7 +5475,7 @@
       "ecosystem": "Maven",
       "purl": "pkg:maven/org.apache.activemq/activemq-console",
       "manifest_file": "activemq-karaf/pom.xml",
-      "line": 103,
+      "line": 104,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -5451,7 +5488,7 @@
       "ecosystem": "Maven",
       "purl": "pkg:maven/org.apache.activemq/activemq-pool",
       "manifest_file": "activemq-karaf/pom.xml",
-      "line": 113,
+      "line": 114,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -5464,7 +5501,7 @@
       "ecosystem": "Maven",
       "purl": "pkg:maven/junit/junit",
       "manifest_file": "activemq-karaf/pom.xml",
-      "line": 124,
+      "line": 125,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -6384,7 +6421,7 @@
       "ecosystem": "Maven",
       "purl": "pkg:maven/${project.groupId}/activemq-spring",
       "manifest_file": "activemq-osgi/pom.xml",
-      "line": 93,
+      "line": 103,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -6397,7 +6434,7 @@
       "ecosystem": "Maven",
       "purl": "pkg:maven/${project.groupId}/activemq-runtime-config",
       "manifest_file": "activemq-osgi/pom.xml",
-      "line": 98,
+      "line": 108,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -6410,7 +6447,7 @@
       "ecosystem": "Maven",
       "purl": "pkg:maven/org.osgi/osgi.core",
       "manifest_file": "activemq-osgi/pom.xml",
-      "line": 103,
+      "line": 113,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -6423,7 +6460,7 @@
       "ecosystem": "Maven",
       "purl": "pkg:maven/org.osgi/osgi.cmpn",
       "manifest_file": "activemq-osgi/pom.xml",
-      "line": 109,
+      "line": 119,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -6608,6 +6645,99 @@
       "purl": "pkg:maven/${project.groupId}/activemq-jaas",
       "manifest_file": "activemq-pool/pom.xml",
       "line": 96,
+      "is_direct": true,
+      "license": null,
+      "is_outdated": false,
+      "latest_version": null,
+      "vulnerability_ids": []
+    },
+    {
+      "name": "jakarta.servlet:jakarta.servlet-api",
+      "version": "",
+      "ecosystem": "Maven",
+      "purl": "pkg:maven/jakarta.servlet/jakarta.servlet-api",
+      "manifest_file": "activemq-prometheus/pom.xml",
+      "line": 38,
+      "is_direct": true,
+      "license": null,
+      "is_outdated": false,
+      "latest_version": null,
+      "vulnerability_ids": []
+    },
+    {
+      "name": "${project.groupId}:activemq-broker",
+      "version": "",
+      "ecosystem": "Maven",
+      "purl": "pkg:maven/${project.groupId}/activemq-broker",
+      "manifest_file": "activemq-prometheus/pom.xml",
+      "line": 45,
+      "is_direct": true,
+      "license": null,
+      "is_outdated": false,
+      "latest_version": null,
+      "vulnerability_ids": []
+    },
+    {
+      "name": "org.slf4j:slf4j-api",
+      "version": "",
+      "ecosystem": "Maven",
+      "purl": "pkg:maven/org.slf4j/slf4j-api",
+      "manifest_file": "activemq-prometheus/pom.xml",
+      "line": 51,
+      "is_direct": true,
+      "license": null,
+      "is_outdated": false,
+      "latest_version": null,
+      "vulnerability_ids": []
+    },
+    {
+      "name": "io.prometheus:prometheus-metrics-model",
+      "version": "",
+      "ecosystem": "Maven",
+      "purl": "pkg:maven/io.prometheus/prometheus-metrics-model",
+      "manifest_file": "activemq-prometheus/pom.xml",
+      "line": 57,
+      "is_direct": true,
+      "license": null,
+      "is_outdated": false,
+      "latest_version": null,
+      "vulnerability_ids": []
+    },
+    {
+      "name": "io.prometheus:prometheus-metrics-exposition-textformats",
+      "version": "",
+      "ecosystem": "Maven",
+      "purl": "pkg:maven/io.prometheus/prometheus-metrics-exposition-textformats",
+      "manifest_file": "activemq-prometheus/pom.xml",
+      "line": 61,
+      "is_direct": true,
+      "license": null,
+      "is_outdated": false,
+      "latest_version": null,
+      "vulnerability_ids": []
+    },
+    {
+      "name": "junit:junit",
+      "version": "",
+      "ecosystem": "Maven",
+      "purl": "pkg:maven/junit/junit",
+      "manifest_file": "activemq-prometheus/pom.xml",
+      "line": 69,
+      "is_direct": true,
+      "license": null,
+      "is_outdated": false,
+      "latest_version": null,
+      "vulnerability_ids": [
+        "GHSA-269g-pwp5-87pp"
+      ]
+    },
+    {
+      "name": "io.prometheus:prometheus-metrics-exposition-formats",
+      "version": "",
+      "ecosystem": "Maven",
+      "purl": "pkg:maven/io.prometheus/prometheus-metrics-exposition-formats",
+      "manifest_file": "activemq-prometheus/pom.xml",
+      "line": 75,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -10887,12 +11017,25 @@
       "vulnerability_ids": []
     },
     {
+      "name": "${project.groupId}:activemq-prometheus",
+      "version": "",
+      "ecosystem": "Maven",
+      "purl": "pkg:maven/${project.groupId}/activemq-prometheus",
+      "manifest_file": "assembly/pom.xml",
+      "line": 157,
+      "is_direct": true,
+      "license": null,
+      "is_outdated": false,
+      "latest_version": null,
+      "vulnerability_ids": []
+    },
+    {
       "name": "${project.groupId}:activemq-rar",
       "version": "",
       "ecosystem": "Maven",
       "purl": "pkg:maven/${project.groupId}/activemq-rar",
       "manifest_file": "assembly/pom.xml",
-      "line": 157,
+      "line": 162,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -10905,7 +11048,7 @@
       "ecosystem": "Maven",
       "purl": "pkg:maven/${project.groupId}/activemq-run",
       "manifest_file": "assembly/pom.xml",
-      "line": 163,
+      "line": 168,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -10918,7 +11061,7 @@
       "ecosystem": "Maven",
       "purl": "pkg:maven/org.apache.camel/camel-activemq",
       "manifest_file": "assembly/pom.xml",
-      "line": 169,
+      "line": 174,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -10934,7 +11077,7 @@
       "ecosystem": "Maven",
       "purl": "pkg:maven/org.apache.camel/camel-api",
       "manifest_file": "assembly/pom.xml",
-      "line": 182,
+      "line": 187,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -10947,7 +11090,7 @@
       "ecosystem": "Maven",
       "purl": "pkg:maven/org.apache.camel/camel-base",
       "manifest_file": "assembly/pom.xml",
-      "line": 186,
+      "line": 191,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -10960,7 +11103,7 @@
       "ecosystem": "Maven",
       "purl": "pkg:maven/org.apache.camel/camel-base-engine",
       "manifest_file": "assembly/pom.xml",
-      "line": 190,
+      "line": 195,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -10973,7 +11116,7 @@
       "ecosystem": "Maven",
       "purl": "pkg:maven/org.apache.camel/camel-core",
       "manifest_file": "assembly/pom.xml",
-      "line": 194,
+      "line": 199,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -10998,7 +11141,7 @@
       "ecosystem": "Maven",
       "purl": "pkg:maven/org.apache.camel/camel-core-catalog",
       "manifest_file": "assembly/pom.xml",
-      "line": 198,
+      "line": 203,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -11011,7 +11154,7 @@
       "ecosystem": "Maven",
       "purl": "pkg:maven/org.apache.camel/camel-core-engine",
       "manifest_file": "assembly/pom.xml",
-      "line": 202,
+      "line": 207,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -11024,7 +11167,7 @@
       "ecosystem": "Maven",
       "purl": "pkg:maven/org.apache.camel/camel-core-languages",
       "manifest_file": "assembly/pom.xml",
-      "line": 206,
+      "line": 211,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -11037,7 +11180,7 @@
       "ecosystem": "Maven",
       "purl": "pkg:maven/org.apache.camel/camel-core-model",
       "manifest_file": "assembly/pom.xml",
-      "line": 210,
+      "line": 215,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -11050,7 +11193,7 @@
       "ecosystem": "Maven",
       "purl": "pkg:maven/org.apache.camel/camel-core-processor",
       "manifest_file": "assembly/pom.xml",
-      "line": 214,
+      "line": 219,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -11063,7 +11206,7 @@
       "ecosystem": "Maven",
       "purl": "pkg:maven/org.apache.camel/camel-core-reifier",
       "manifest_file": "assembly/pom.xml",
-      "line": 218,
+      "line": 223,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -11076,7 +11219,7 @@
       "ecosystem": "Maven",
       "purl": "pkg:maven/org.apache.camel/camel-core-xml",
       "manifest_file": "assembly/pom.xml",
-      "line": 222,
+      "line": 227,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -11089,7 +11232,7 @@
       "ecosystem": "Maven",
       "purl": "pkg:maven/org.apache.camel/camel-log",
       "manifest_file": "assembly/pom.xml",
-      "line": 226,
+      "line": 231,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -11102,7 +11245,7 @@
       "ecosystem": "Maven",
       "purl": "pkg:maven/org.apache.camel/camel-management-api",
       "manifest_file": "assembly/pom.xml",
-      "line": 230,
+      "line": 235,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -11115,7 +11258,7 @@
       "ecosystem": "Maven",
       "purl": "pkg:maven/org.apache.camel/camel-util",
       "manifest_file": "assembly/pom.xml",
-      "line": 234,
+      "line": 239,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -11128,7 +11271,7 @@
       "ecosystem": "Maven",
       "purl": "pkg:maven/org.apache.camel/camel-spring",
       "manifest_file": "assembly/pom.xml",
-      "line": 238,
+      "line": 243,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -11141,7 +11284,7 @@
       "ecosystem": "Maven",
       "purl": "pkg:maven/org.apache.camel/camel-spring-xml",
       "manifest_file": "assembly/pom.xml",
-      "line": 242,
+      "line": 247,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -11154,7 +11297,7 @@
       "ecosystem": "Maven",
       "purl": "pkg:maven/org.apache.camel/camel-support",
       "manifest_file": "assembly/pom.xml",
-      "line": 246,
+      "line": 251,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -11170,7 +11313,7 @@
       "ecosystem": "Maven",
       "purl": "pkg:maven/org.apache.camel/camel-timer",
       "manifest_file": "assembly/pom.xml",
-      "line": 250,
+      "line": 255,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -11183,7 +11326,7 @@
       "ecosystem": "Maven",
       "purl": "pkg:maven/org.apache.camel/camel-jms",
       "manifest_file": "assembly/pom.xml",
-      "line": 254,
+      "line": 259,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -11201,7 +11344,7 @@
       "ecosystem": "Maven",
       "purl": "pkg:maven/org.apache.camel/camel-xml-jaxb",
       "manifest_file": "assembly/pom.xml",
-      "line": 258,
+      "line": 263,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -11214,7 +11357,7 @@
       "ecosystem": "Maven",
       "purl": "pkg:maven/org.apache.httpcomponents/httpclient",
       "manifest_file": "assembly/pom.xml",
-      "line": 264,
+      "line": 269,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -11234,7 +11377,7 @@
       "ecosystem": "Maven",
       "purl": "pkg:maven/org.apache.httpcomponents/httpcore",
       "manifest_file": "assembly/pom.xml",
-      "line": 268,
+      "line": 273,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -11247,7 +11390,7 @@
       "ecosystem": "Maven",
       "purl": "pkg:maven/commons-beanutils/commons-beanutils",
       "manifest_file": "assembly/pom.xml",
-      "line": 272,
+      "line": 277,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -11264,7 +11407,7 @@
       "ecosystem": "Maven",
       "purl": "pkg:maven/commons-codec/commons-codec@1.23.0",
       "manifest_file": "assembly/pom.xml",
-      "line": 276,
+      "line": 281,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -11277,7 +11420,7 @@
       "ecosystem": "Maven",
       "purl": "pkg:maven/org.apache.commons/commons-dbcp2",
       "manifest_file": "assembly/pom.xml",
-      "line": 281,
+      "line": 286,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -11290,7 +11433,7 @@
       "ecosystem": "Maven",
       "purl": "pkg:maven/org.apache.commons/commons-pool2",
       "manifest_file": "assembly/pom.xml",
-      "line": 286,
+      "line": 291,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -11303,7 +11446,7 @@
       "ecosystem": "Maven",
       "purl": "pkg:maven/activesoap/jaxp-api",
       "manifest_file": "assembly/pom.xml",
-      "line": 291,
+      "line": 296,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -11316,7 +11459,7 @@
       "ecosystem": "Maven",
       "purl": "pkg:maven/org.jmdns/jmdns",
       "manifest_file": "assembly/pom.xml",
-      "line": 295,
+      "line": 300,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -11329,7 +11472,7 @@
       "ecosystem": "Maven",
       "purl": "pkg:maven/com.thoughtworks.xstream/xstream",
       "manifest_file": "assembly/pom.xml",
-      "line": 299,
+      "line": 304,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -11380,7 +11523,7 @@
       "ecosystem": "Maven",
       "purl": "pkg:maven/xpp3/xpp3",
       "manifest_file": "assembly/pom.xml",
-      "line": 303,
+      "line": 308,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -11393,7 +11536,7 @@
       "ecosystem": "Maven",
       "purl": "pkg:maven/org.apache.logging.log4j/log4j-core",
       "manifest_file": "assembly/pom.xml",
-      "line": 307,
+      "line": 312,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -11419,7 +11562,7 @@
       "ecosystem": "Maven",
       "purl": "pkg:maven/org.apache.logging.log4j/log4j-api",
       "manifest_file": "assembly/pom.xml",
-      "line": 311,
+      "line": 316,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -11434,7 +11577,7 @@
       "ecosystem": "Maven",
       "purl": "pkg:maven/jakarta.jms/jakarta.jms-api",
       "manifest_file": "assembly/pom.xml",
-      "line": 315,
+      "line": 320,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -11447,7 +11590,7 @@
       "ecosystem": "Maven",
       "purl": "pkg:maven/jakarta.resource/jakarta.resource-api",
       "manifest_file": "assembly/pom.xml",
-      "line": 319,
+      "line": 324,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -11460,7 +11603,7 @@
       "ecosystem": "Maven",
       "purl": "pkg:maven/org.apache.geronimo.specs/geronimo-jacc_1.1_spec",
       "manifest_file": "assembly/pom.xml",
-      "line": 323,
+      "line": 328,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -11473,7 +11616,7 @@
       "ecosystem": "Maven",
       "purl": "pkg:maven/jakarta.servlet/jakarta.servlet-api",
       "manifest_file": "assembly/pom.xml",
-      "line": 327,
+      "line": 332,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -11486,7 +11629,7 @@
       "ecosystem": "Maven",
       "purl": "pkg:maven/jakarta.websocket/jakarta.websocket-api",
       "manifest_file": "assembly/pom.xml",
-      "line": 331,
+      "line": 336,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -11499,7 +11642,7 @@
       "ecosystem": "Maven",
       "purl": "pkg:maven/jakarta.transaction/jakarta.transaction-api",
       "manifest_file": "assembly/pom.xml",
-      "line": 335,
+      "line": 340,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -11512,7 +11655,7 @@
       "ecosystem": "Maven",
       "purl": "pkg:maven/org.apache.shiro/shiro-core",
       "manifest_file": "assembly/pom.xml",
-      "line": 339,
+      "line": 344,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -11539,7 +11682,7 @@
       "ecosystem": "Maven",
       "purl": "pkg:maven/org.apache.shiro/shiro-spring",
       "manifest_file": "assembly/pom.xml",
-      "line": 343,
+      "line": 348,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -11556,7 +11699,7 @@
       "ecosystem": "Maven",
       "purl": "pkg:maven/org.apache.xbean/xbean-spring",
       "manifest_file": "assembly/pom.xml",
-      "line": 347,
+      "line": 352,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -11569,7 +11712,7 @@
       "ecosystem": "Maven",
       "purl": "pkg:maven/org.springframework/spring-aop",
       "manifest_file": "assembly/pom.xml",
-      "line": 352,
+      "line": 357,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -11582,7 +11725,7 @@
       "ecosystem": "Maven",
       "purl": "pkg:maven/org.springframework/spring-expression",
       "manifest_file": "assembly/pom.xml",
-      "line": 356,
+      "line": 361,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -11604,7 +11747,7 @@
       "ecosystem": "Maven",
       "purl": "pkg:maven/org.springframework/spring-jms",
       "manifest_file": "assembly/pom.xml",
-      "line": 360,
+      "line": 365,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -11619,7 +11762,7 @@
       "ecosystem": "Maven",
       "purl": "pkg:maven/org.springframework/spring-tx",
       "manifest_file": "assembly/pom.xml",
-      "line": 364,
+      "line": 369,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -11632,7 +11775,7 @@
       "ecosystem": "Maven",
       "purl": "pkg:maven/org.springframework/spring-web",
       "manifest_file": "assembly/pom.xml",
-      "line": 368,
+      "line": 373,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -11660,7 +11803,7 @@
       "ecosystem": "Maven",
       "purl": "pkg:maven/org.springframework/spring-webmvc",
       "manifest_file": "assembly/pom.xml",
-      "line": 372,
+      "line": 377,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -11701,7 +11844,7 @@
       "ecosystem": "Maven",
       "purl": "pkg:maven/org.springframework/spring-oxm",
       "manifest_file": "assembly/pom.xml",
-      "line": 377,
+      "line": 382,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -11717,7 +11860,7 @@
       "ecosystem": "Maven",
       "purl": "pkg:maven/org.codehaus.jettison/jettison",
       "manifest_file": "assembly/pom.xml",
-      "line": 381,
+      "line": 386,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -11736,7 +11879,7 @@
       "ecosystem": "Maven",
       "purl": "pkg:maven/org.eclipse.jetty.ee11/jetty-ee11-webapp",
       "manifest_file": "assembly/pom.xml",
-      "line": 385,
+      "line": 390,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -11749,7 +11892,7 @@
       "ecosystem": "Maven",
       "purl": "pkg:maven/org.eclipse.jetty.ee11/jetty-ee11-annotations",
       "manifest_file": "assembly/pom.xml",
-      "line": 389,
+      "line": 394,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -11762,7 +11905,7 @@
       "ecosystem": "Maven",
       "purl": "pkg:maven/org.eclipse.jetty.ee11/jetty-ee11-servlet",
       "manifest_file": "assembly/pom.xml",
-      "line": 393,
+      "line": 398,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -11775,7 +11918,7 @@
       "ecosystem": "Maven",
       "purl": "pkg:maven/org.eclipse.jetty.ee/jetty-ee-webapp",
       "manifest_file": "assembly/pom.xml",
-      "line": 397,
+      "line": 402,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -11788,7 +11931,7 @@
       "ecosystem": "Maven",
       "purl": "pkg:maven/org.eclipse.jetty/jetty-security",
       "manifest_file": "assembly/pom.xml",
-      "line": 402,
+      "line": 407,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -11803,7 +11946,7 @@
       "ecosystem": "Maven",
       "purl": "pkg:maven/org.eclipse.jetty/jetty-session",
       "manifest_file": "assembly/pom.xml",
-      "line": 406,
+      "line": 411,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -11816,7 +11959,7 @@
       "ecosystem": "Maven",
       "purl": "pkg:maven/org.eclipse.jetty/jetty-jndi",
       "manifest_file": "assembly/pom.xml",
-      "line": 410,
+      "line": 415,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -11829,7 +11972,7 @@
       "ecosystem": "Maven",
       "purl": "pkg:maven/org.eclipse.jetty/jetty-plus",
       "manifest_file": "assembly/pom.xml",
-      "line": 414,
+      "line": 419,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -11842,7 +11985,7 @@
       "ecosystem": "Maven",
       "purl": "pkg:maven/org.eclipse.jetty/jetty-server",
       "manifest_file": "assembly/pom.xml",
-      "line": 418,
+      "line": 423,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -11885,7 +12028,7 @@
       "ecosystem": "Maven",
       "purl": "pkg:maven/org.eclipse.jetty/jetty-server",
       "manifest_file": "assembly/pom.xml",
-      "line": 422,
+      "line": 427,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -11928,7 +12071,7 @@
       "ecosystem": "Maven",
       "purl": "pkg:maven/org.eclipse.jetty/jetty-rewrite",
       "manifest_file": "assembly/pom.xml",
-      "line": 428,
+      "line": 433,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -11941,7 +12084,7 @@
       "ecosystem": "Maven",
       "purl": "pkg:maven/org.eclipse.jetty.websocket/jetty-websocket-core-client",
       "manifest_file": "assembly/pom.xml",
-      "line": 432,
+      "line": 437,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -11954,7 +12097,7 @@
       "ecosystem": "Maven",
       "purl": "pkg:maven/org.eclipse.jetty.websocket/jetty-websocket-core-common",
       "manifest_file": "assembly/pom.xml",
-      "line": 436,
+      "line": 441,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -11967,7 +12110,7 @@
       "ecosystem": "Maven",
       "purl": "pkg:maven/org.eclipse.jetty.websocket/jetty-websocket-core-server",
       "manifest_file": "assembly/pom.xml",
-      "line": 440,
+      "line": 445,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -11980,7 +12123,7 @@
       "ecosystem": "Maven",
       "purl": "pkg:maven/org.eclipse.jetty.websocket/jetty-websocket-jetty-client",
       "manifest_file": "assembly/pom.xml",
-      "line": 444,
+      "line": 449,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -11993,7 +12136,7 @@
       "ecosystem": "Maven",
       "purl": "pkg:maven/org.eclipse.jetty.websocket/jetty-websocket-jetty-api",
       "manifest_file": "assembly/pom.xml",
-      "line": 448,
+      "line": 453,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -12006,7 +12149,7 @@
       "ecosystem": "Maven",
       "purl": "pkg:maven/org.eclipse.jetty.ee11.websocket/jetty-ee11-websocket-jakarta-client",
       "manifest_file": "assembly/pom.xml",
-      "line": 452,
+      "line": 457,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -12019,7 +12162,7 @@
       "ecosystem": "Maven",
       "purl": "pkg:maven/org.eclipse.jetty.websocket/jetty-websocket-jetty-common",
       "manifest_file": "assembly/pom.xml",
-      "line": 456,
+      "line": 461,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -12032,7 +12175,7 @@
       "ecosystem": "Maven",
       "purl": "pkg:maven/org.eclipse.jetty.ee11.websocket/jetty-ee11-websocket-jetty-server",
       "manifest_file": "assembly/pom.xml",
-      "line": 460,
+      "line": 465,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -12045,7 +12188,7 @@
       "ecosystem": "Maven",
       "purl": "pkg:maven/org.eclipse.jetty.ee11.websocket/jetty-ee11-websocket-servlet",
       "manifest_file": "assembly/pom.xml",
-      "line": 464,
+      "line": 469,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -12058,7 +12201,7 @@
       "ecosystem": "Maven",
       "purl": "pkg:maven/org.eclipse.jdt/ecj",
       "manifest_file": "assembly/pom.xml",
-      "line": 478,
+      "line": 483,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -12071,7 +12214,7 @@
       "ecosystem": "Maven",
       "purl": "pkg:maven/org.apache.derby/derby",
       "manifest_file": "assembly/pom.xml",
-      "line": 483,
+      "line": 488,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -12092,7 +12235,7 @@
       "ecosystem": "Maven",
       "purl": "pkg:maven/org.apache.derby/derbytools",
       "manifest_file": "assembly/pom.xml",
-      "line": 488,
+      "line": 493,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -12105,7 +12248,7 @@
       "ecosystem": "Maven",
       "purl": "pkg:maven/org.apache.derby/derbynet",
       "manifest_file": "assembly/pom.xml",
-      "line": 493,
+      "line": 498,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -12118,7 +12261,7 @@
       "ecosystem": "Maven",
       "purl": "pkg:maven/org.slf4j/slf4j-api",
       "manifest_file": "assembly/pom.xml",
-      "line": 500,
+      "line": 505,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -12131,7 +12274,7 @@
       "ecosystem": "Maven",
       "purl": "pkg:maven/org.apache.logging.log4j/log4j-slf4j2-impl",
       "manifest_file": "assembly/pom.xml",
-      "line": 504,
+      "line": 509,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -12144,7 +12287,7 @@
       "ecosystem": "Maven",
       "purl": "pkg:maven/org.slf4j/jcl-over-slf4j",
       "manifest_file": "assembly/pom.xml",
-      "line": 508,
+      "line": 513,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -12157,7 +12300,7 @@
       "ecosystem": "Maven",
       "purl": "pkg:maven/jakarta.annotation/jakarta.annotation-api",
       "manifest_file": "assembly/pom.xml",
-      "line": 512,
+      "line": 517,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -12170,7 +12313,7 @@
       "ecosystem": "Maven",
       "purl": "pkg:maven/org.ow2.asm/asm",
       "manifest_file": "assembly/pom.xml",
-      "line": 516,
+      "line": 521,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -12183,7 +12326,7 @@
       "ecosystem": "Maven",
       "purl": "pkg:maven/org.eclipse.jetty.ee11/jetty-ee11-apache-jsp",
       "manifest_file": "assembly/pom.xml",
-      "line": 521,
+      "line": 526,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -12196,7 +12339,7 @@
       "ecosystem": "Maven",
       "purl": "pkg:maven/org.eclipse.jetty.ee11/jetty-ee11-glassfish-jstl",
       "manifest_file": "assembly/pom.xml",
-      "line": 525,
+      "line": 530,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -12209,7 +12352,7 @@
       "ecosystem": "Maven",
       "purl": "pkg:maven/jakarta.servlet.jsp.jstl/jakarta.servlet.jsp.jstl-api@3.0.2",
       "manifest_file": "assembly/pom.xml",
-      "line": 529,
+      "line": 534,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -12222,7 +12365,7 @@
       "ecosystem": "Maven",
       "purl": "pkg:maven/jakarta.el/jakarta.el-api@6.0.1",
       "manifest_file": "assembly/pom.xml",
-      "line": 534,
+      "line": 539,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -12235,7 +12378,7 @@
       "ecosystem": "Maven",
       "purl": "pkg:maven/jakarta.servlet.jsp/jakarta.servlet.jsp-api",
       "manifest_file": "assembly/pom.xml",
-      "line": 539,
+      "line": 544,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -12248,7 +12391,7 @@
       "ecosystem": "Maven",
       "purl": "pkg:maven/org.glassfish.web/jakarta.servlet.jsp.jstl@3.0.1",
       "manifest_file": "assembly/pom.xml",
-      "line": 543,
+      "line": 548,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -12261,7 +12404,7 @@
       "ecosystem": "Maven",
       "purl": "pkg:maven/junit/junit",
       "manifest_file": "assembly/pom.xml",
-      "line": 548,
+      "line": 553,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -12276,7 +12419,7 @@
       "ecosystem": "Maven",
       "purl": "pkg:maven/xerces/xercesImpl",
       "manifest_file": "assembly/pom.xml",
-      "line": 555,
+      "line": 560,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -12295,7 +12438,7 @@
       "ecosystem": "Maven",
       "purl": "pkg:maven/xerces/xmlParserAPIs@2.6.2",
       "manifest_file": "assembly/pom.xml",
-      "line": 560,
+      "line": 565,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -12308,7 +12451,7 @@
       "ecosystem": "Maven",
       "purl": "pkg:maven/org.jolokia/jolokia-server-core",
       "manifest_file": "assembly/pom.xml",
-      "line": 565,
+      "line": 570,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -12321,7 +12464,7 @@
       "ecosystem": "Maven",
       "purl": "pkg:maven/org.jolokia/jolokia-service-jmx",
       "manifest_file": "assembly/pom.xml",
-      "line": 570,
+      "line": 575,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -12334,7 +12477,7 @@
       "ecosystem": "Maven",
       "purl": "pkg:maven/org.jolokia/jolokia-service-serializer",
       "manifest_file": "assembly/pom.xml",
-      "line": 575,
+      "line": 580,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -12347,7 +12490,7 @@
       "ecosystem": "Maven",
       "purl": "pkg:maven/org.ops4j.pax.url/pax-url-aether",
       "manifest_file": "assembly/pom.xml",
-      "line": 580,
+      "line": 585,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -12360,7 +12503,7 @@
       "ecosystem": "Maven",
       "purl": "pkg:maven/org.apache.qpid/proton-j",
       "manifest_file": "assembly/pom.xml",
-      "line": 585,
+      "line": 590,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -12377,7 +12520,7 @@
       "ecosystem": "Maven",
       "purl": "pkg:maven/com.fasterxml.jackson.core/jackson-core",
       "manifest_file": "assembly/pom.xml",
-      "line": 590,
+      "line": 595,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -12397,7 +12540,7 @@
       "ecosystem": "Maven",
       "purl": "pkg:maven/com.fasterxml.jackson.core/jackson-annotations",
       "manifest_file": "assembly/pom.xml",
-      "line": 594,
+      "line": 599,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -12410,7 +12553,7 @@
       "ecosystem": "Maven",
       "purl": "pkg:maven/com.fasterxml.jackson.core/jackson-databind",
       "manifest_file": "assembly/pom.xml",
-      "line": 598,
+      "line": 603,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -12510,7 +12653,7 @@
       "ecosystem": "Maven",
       "purl": "pkg:maven/${project.groupId}/activemq-jaas-oauth2",
       "manifest_file": "assembly/pom.xml",
-      "line": 602,
+      "line": 607,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -12523,7 +12666,7 @@
       "ecosystem": "Maven",
       "purl": "pkg:maven/com.nimbusds/nimbus-jose-jwt",
       "manifest_file": "assembly/pom.xml",
-      "line": 606,
+      "line": 611,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -12543,7 +12686,7 @@
       "ecosystem": "Maven",
       "purl": "pkg:maven/jakarta.xml.bind/jakarta.xml.bind-api",
       "manifest_file": "assembly/pom.xml",
-      "line": 612,
+      "line": 617,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -12556,7 +12699,7 @@
       "ecosystem": "Maven",
       "purl": "pkg:maven/org.glassfish.jaxb/jaxb-core",
       "manifest_file": "assembly/pom.xml",
-      "line": 616,
+      "line": 621,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -12569,7 +12712,7 @@
       "ecosystem": "Maven",
       "purl": "pkg:maven/org.glassfish.jaxb/jaxb-runtime",
       "manifest_file": "assembly/pom.xml",
-      "line": 620,
+      "line": 625,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -12582,7 +12725,7 @@
       "ecosystem": "Maven",
       "purl": "pkg:maven/com.sun.istack/istack-commons-runtime",
       "manifest_file": "assembly/pom.xml",
-      "line": 624,
+      "line": 629,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -12595,7 +12738,7 @@
       "ecosystem": "Maven",
       "purl": "pkg:maven/jakarta.activation/jakarta.activation-api",
       "manifest_file": "assembly/pom.xml",
-      "line": 628,
+      "line": 633,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -19154,7 +19297,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "activemq-jaas-oauth2/pom.xml",
-      "line": 63
+      "line": 68
     },
     {
       "id": "GHSA-3pxv-7cmr-fjr4",
@@ -19167,7 +19310,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "activemq-jaas-oauth2/pom.xml",
-      "line": 73
+      "line": 78
     },
     {
       "id": "GHSA-445c-vh5m-36rj",
@@ -19180,7 +19323,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "activemq-jaas-oauth2/pom.xml",
-      "line": 73
+      "line": 78
     },
     {
       "id": "GHSA-6hg6-v5c8-fphq",
@@ -19193,7 +19336,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "activemq-jaas-oauth2/pom.xml",
-      "line": 73
+      "line": 78
     },
     {
       "id": "GHSA-7rjr-3q55-vv33",
@@ -19206,7 +19349,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "activemq-jaas-oauth2/pom.xml",
-      "line": 73
+      "line": 78
     },
     {
       "id": "GHSA-8489-44mv-ggj8",
@@ -19219,7 +19362,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "activemq-jaas-oauth2/pom.xml",
-      "line": 73
+      "line": 78
     },
     {
       "id": "GHSA-fxph-q3j8-mv87",
@@ -19232,7 +19375,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "activemq-jaas-oauth2/pom.xml",
-      "line": 73
+      "line": 78
     },
     {
       "id": "GHSA-h383-gmxw-35v2",
@@ -19245,7 +19388,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "activemq-jaas-oauth2/pom.xml",
-      "line": 73
+      "line": 78
     },
     {
       "id": "GHSA-jfh8-c2jp-5v3q",
@@ -19258,7 +19401,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "activemq-jaas-oauth2/pom.xml",
-      "line": 73
+      "line": 78
     },
     {
       "id": "GHSA-p6xc-xr62-6r2g",
@@ -19271,7 +19414,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "activemq-jaas-oauth2/pom.xml",
-      "line": 73
+      "line": 78
     },
     {
       "id": "GHSA-vc5p-v9hr-52mj",
@@ -19284,7 +19427,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "activemq-jaas-oauth2/pom.xml",
-      "line": 73
+      "line": 78
     },
     {
       "id": "GHSA-vp98-w2p3-mv35",
@@ -19297,7 +19440,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "activemq-jaas-oauth2/pom.xml",
-      "line": 73
+      "line": 78
     },
     {
       "id": "GHSA-vwqq-5vrc-xw9h",
@@ -19310,7 +19453,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "activemq-jaas-oauth2/pom.xml",
-      "line": 73
+      "line": 78
     },
     {
       "id": "GHSA-269g-pwp5-87pp",
@@ -22456,7 +22599,7 @@
       "summary": "",
       "reachability": "UNREACHABLE_DORMANT",
       "manifest_file": "activemq-karaf/pom.xml",
-      "line": 50
+      "line": 51
     },
     {
       "id": "GHSA-8489-44mv-ggj8",
@@ -22469,7 +22612,7 @@
       "summary": "",
       "reachability": "UNREACHABLE_DORMANT",
       "manifest_file": "activemq-karaf/pom.xml",
-      "line": 50
+      "line": 51
     },
     {
       "id": "GHSA-jfh8-c2jp-5v3q",
@@ -22482,7 +22625,7 @@
       "summary": "",
       "reachability": "UNREACHABLE_DORMANT",
       "manifest_file": "activemq-karaf/pom.xml",
-      "line": 50
+      "line": 51
     },
     {
       "id": "GHSA-p6xc-xr62-6r2g",
@@ -22495,7 +22638,7 @@
       "summary": "",
       "reachability": "UNREACHABLE_DORMANT",
       "manifest_file": "activemq-karaf/pom.xml",
-      "line": 50
+      "line": 51
     },
     {
       "id": "GHSA-xxfh-x98p-j8fr",
@@ -22508,7 +22651,7 @@
       "summary": "",
       "reachability": "UNREACHABLE_DORMANT",
       "manifest_file": "activemq-karaf/pom.xml",
-      "line": 50
+      "line": 51
     },
     {
       "id": "GHSA-269g-pwp5-87pp",
@@ -22521,7 +22664,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "activemq-karaf/pom.xml",
-      "line": 124
+      "line": 125
     },
     {
       "id": "GHSA-3v63-f83x-37x4",
@@ -25096,6 +25239,19 @@
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "activemq-pool/pom.xml",
       "line": 91
+    },
+    {
+      "id": "GHSA-269g-pwp5-87pp",
+      "package": "junit:junit",
+      "purl": "pkg:maven/junit/junit",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "activemq-prometheus/pom.xml",
+      "line": 69
     },
     {
       "id": "GHSA-269g-pwp5-87pp",
@@ -35066,7 +35222,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "assembly/pom.xml",
-      "line": 169
+      "line": 174
     },
     {
       "id": "GHSA-m5vh-3fw5-5wgh",
@@ -35079,7 +35235,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "assembly/pom.xml",
-      "line": 169
+      "line": 174
     },
     {
       "id": "GHSA-2fw5-rvf2-jq56",
@@ -35092,7 +35248,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "assembly/pom.xml",
-      "line": 194
+      "line": 199
     },
     {
       "id": "GHSA-3hrc-f439-727g",
@@ -35105,7 +35261,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "assembly/pom.xml",
-      "line": 194
+      "line": 199
     },
     {
       "id": "GHSA-4wjq-69rc-8wcp",
@@ -35118,7 +35274,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "assembly/pom.xml",
-      "line": 194
+      "line": 199
     },
     {
       "id": "GHSA-8vfm-4388-6rpc",
@@ -35131,7 +35287,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "assembly/pom.xml",
-      "line": 194
+      "line": 199
     },
     {
       "id": "GHSA-h6rp-8v4j-hwph",
@@ -35144,7 +35300,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "assembly/pom.xml",
-      "line": 194
+      "line": 199
     },
     {
       "id": "GHSA-h896-mx9x-g32g",
@@ -35157,7 +35313,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "assembly/pom.xml",
-      "line": 194
+      "line": 199
     },
     {
       "id": "GHSA-hfg5-xpvw-c9x4",
@@ -35170,7 +35326,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "assembly/pom.xml",
-      "line": 194
+      "line": 199
     },
     {
       "id": "GHSA-mhx2-r3jx-g94c",
@@ -35183,7 +35339,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "assembly/pom.xml",
-      "line": 194
+      "line": 199
     },
     {
       "id": "GHSA-qpxm-689r-3849",
@@ -35196,7 +35352,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "assembly/pom.xml",
-      "line": 194
+      "line": 199
     },
     {
       "id": "GHSA-vq9j-jh62-5hmp",
@@ -35209,7 +35365,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "assembly/pom.xml",
-      "line": 194
+      "line": 199
     },
     {
       "id": "GHSA-x9fv-c87w-55wc",
@@ -35222,7 +35378,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "assembly/pom.xml",
-      "line": 194
+      "line": 199
     },
     {
       "id": "GHSA-2c2h-2855-mf97",
@@ -35235,7 +35391,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "assembly/pom.xml",
-      "line": 246
+      "line": 251
     },
     {
       "id": "GHSA-96v5-c2h5-56hm",
@@ -35248,7 +35404,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "assembly/pom.xml",
-      "line": 246
+      "line": 251
     },
     {
       "id": "GHSA-8h6p-jvhf-9hcr",
@@ -35261,7 +35417,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "assembly/pom.xml",
-      "line": 254
+      "line": 259
     },
     {
       "id": "GHSA-f755-xp6r-8q84",
@@ -35274,7 +35430,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "assembly/pom.xml",
-      "line": 254
+      "line": 259
     },
     {
       "id": "GHSA-jg2m-9x48-3gvj",
@@ -35287,7 +35443,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "assembly/pom.xml",
-      "line": 254
+      "line": 259
     },
     {
       "id": "GHSA-m5vh-3fw5-5wgh",
@@ -35300,7 +35456,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "assembly/pom.xml",
-      "line": 254
+      "line": 259
     },
     {
       "id": "GHSA-2x83-r56g-cv47",
@@ -35313,7 +35469,7 @@
       "summary": "",
       "reachability": "UNREACHABLE_DORMANT",
       "manifest_file": "assembly/pom.xml",
-      "line": 264
+      "line": 269
     },
     {
       "id": "GHSA-7r82-7xv7-xcpj",
@@ -35326,7 +35482,7 @@
       "summary": "",
       "reachability": "UNREACHABLE_DORMANT",
       "manifest_file": "assembly/pom.xml",
-      "line": 264
+      "line": 269
     },
     {
       "id": "GHSA-cfh5-3ghh-wfjx",
@@ -35339,7 +35495,7 @@
       "summary": "",
       "reachability": "UNREACHABLE_DORMANT",
       "manifest_file": "assembly/pom.xml",
-      "line": 264
+      "line": 269
     },
     {
       "id": "GHSA-fmj5-wv96-r2ch",
@@ -35352,7 +35508,7 @@
       "summary": "",
       "reachability": "UNREACHABLE_DORMANT",
       "manifest_file": "assembly/pom.xml",
-      "line": 264
+      "line": 269
     },
     {
       "id": "GHSA-gw85-4gmf-m7rh",
@@ -35365,7 +35521,7 @@
       "summary": "",
       "reachability": "UNREACHABLE_DORMANT",
       "manifest_file": "assembly/pom.xml",
-      "line": 264
+      "line": 269
     },
     {
       "id": "GHSA-pqwh-44jj-p5rm",
@@ -35378,7 +35534,7 @@
       "summary": "",
       "reachability": "UNREACHABLE_DORMANT",
       "manifest_file": "assembly/pom.xml",
-      "line": 264
+      "line": 269
     },
     {
       "id": "GHSA-6phf-73q6-gh87",
@@ -35391,7 +35547,7 @@
       "summary": "",
       "reachability": "UNREACHABLE_DORMANT",
       "manifest_file": "assembly/pom.xml",
-      "line": 272
+      "line": 277
     },
     {
       "id": "GHSA-p66x-2cv9-qq3v",
@@ -35404,7 +35560,7 @@
       "summary": "",
       "reachability": "UNREACHABLE_DORMANT",
       "manifest_file": "assembly/pom.xml",
-      "line": 272
+      "line": 277
     },
     {
       "id": "GHSA-wxr5-93ph-8wr9",
@@ -35417,7 +35573,7 @@
       "summary": "",
       "reachability": "UNREACHABLE_DORMANT",
       "manifest_file": "assembly/pom.xml",
-      "line": 272
+      "line": 277
     },
     {
       "id": "GHSA-2p3x-qw9c-25hh",
@@ -35430,7 +35586,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "assembly/pom.xml",
-      "line": 299
+      "line": 304
     },
     {
       "id": "GHSA-2q8x-2p7f-574v",
@@ -35443,7 +35599,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "assembly/pom.xml",
-      "line": 299
+      "line": 304
     },
     {
       "id": "GHSA-3ccq-5vw3-2p6x",
@@ -35456,7 +35612,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "assembly/pom.xml",
-      "line": 299
+      "line": 304
     },
     {
       "id": "GHSA-43gc-mjxg-gvrq",
@@ -35469,7 +35625,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "assembly/pom.xml",
-      "line": 299
+      "line": 304
     },
     {
       "id": "GHSA-4cch-wxpw-8p28",
@@ -35482,7 +35638,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "assembly/pom.xml",
-      "line": 299
+      "line": 304
     },
     {
       "id": "GHSA-4hrm-m67v-5cxr",
@@ -35495,7 +35651,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "assembly/pom.xml",
-      "line": 299
+      "line": 304
     },
     {
       "id": "GHSA-56p8-3fh9-4cvq",
@@ -35508,7 +35664,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "assembly/pom.xml",
-      "line": 299
+      "line": 304
     },
     {
       "id": "GHSA-59jw-jqf4-3wq3",
@@ -35521,7 +35677,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "assembly/pom.xml",
-      "line": 299
+      "line": 304
     },
     {
       "id": "GHSA-64xx-cq4q-mf44",
@@ -35534,7 +35690,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "assembly/pom.xml",
-      "line": 299
+      "line": 304
     },
     {
       "id": "GHSA-6w62-hx7r-mw68",
@@ -35547,7 +35703,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "assembly/pom.xml",
-      "line": 299
+      "line": 304
     },
     {
       "id": "GHSA-6wf9-jmg9-vxcc",
@@ -35560,7 +35716,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "assembly/pom.xml",
-      "line": 299
+      "line": 304
     },
     {
       "id": "GHSA-74cv-f58x-f9wf",
@@ -35573,7 +35729,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "assembly/pom.xml",
-      "line": 299
+      "line": 304
     },
     {
       "id": "GHSA-7chv-rrw6-w6fc",
@@ -35586,7 +35742,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "assembly/pom.xml",
-      "line": 299
+      "line": 304
     },
     {
       "id": "GHSA-7hwc-46rm-65jh",
@@ -35599,7 +35755,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "assembly/pom.xml",
-      "line": 299
+      "line": 304
     },
     {
       "id": "GHSA-8jrj-525p-826v",
@@ -35612,7 +35768,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "assembly/pom.xml",
-      "line": 299
+      "line": 304
     },
     {
       "id": "GHSA-cxfm-5m4g-x7xp",
@@ -35625,7 +35781,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "assembly/pom.xml",
-      "line": 299
+      "line": 304
     },
     {
       "id": "GHSA-f554-x222-wgf7",
@@ -35638,7 +35794,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "assembly/pom.xml",
-      "line": 299
+      "line": 304
     },
     {
       "id": "GHSA-f6hm-88x3-mfjv",
@@ -35651,7 +35807,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "assembly/pom.xml",
-      "line": 299
+      "line": 304
     },
     {
       "id": "GHSA-f8cc-g7j8-xxpm",
@@ -35664,7 +35820,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "assembly/pom.xml",
-      "line": 299
+      "line": 304
     },
     {
       "id": "GHSA-g5w6-mrj7-75h2",
@@ -35677,7 +35833,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "assembly/pom.xml",
-      "line": 299
+      "line": 304
     },
     {
       "id": "GHSA-h7v4-7xg3-hxcc",
@@ -35690,7 +35846,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "assembly/pom.xml",
-      "line": 299
+      "line": 304
     },
     {
       "id": "GHSA-hf23-9pf7-388p",
@@ -35703,7 +35859,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "assembly/pom.xml",
-      "line": 299
+      "line": 304
     },
     {
       "id": "GHSA-hfq9-hggm-c56q",
@@ -35716,7 +35872,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "assembly/pom.xml",
-      "line": 299
+      "line": 304
     },
     {
       "id": "GHSA-hph2-m3g5-xxv4",
@@ -35729,7 +35885,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "assembly/pom.xml",
-      "line": 299
+      "line": 304
     },
     {
       "id": "GHSA-hrcp-8f3q-4w2c",
@@ -35742,7 +35898,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "assembly/pom.xml",
-      "line": 299
+      "line": 304
     },
     {
       "id": "GHSA-hvv8-336g-rx3m",
@@ -35755,7 +35911,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "assembly/pom.xml",
-      "line": 299
+      "line": 304
     },
     {
       "id": "GHSA-hwpc-8xqv-jvj4",
@@ -35768,7 +35924,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "assembly/pom.xml",
-      "line": 299
+      "line": 304
     },
     {
       "id": "GHSA-j563-grx4-pjpv",
@@ -35781,7 +35937,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "assembly/pom.xml",
-      "line": 299
+      "line": 304
     },
     {
       "id": "GHSA-j9h8-phrw-h4fh",
@@ -35794,7 +35950,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "assembly/pom.xml",
-      "line": 299
+      "line": 304
     },
     {
       "id": "GHSA-jfvx-7wrx-43fh",
@@ -35807,7 +35963,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "assembly/pom.xml",
-      "line": 299
+      "line": 304
     },
     {
       "id": "GHSA-mw36-7c6c-q4q2",
@@ -35820,7 +35976,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "assembly/pom.xml",
-      "line": 299
+      "line": 304
     },
     {
       "id": "GHSA-p8pq-r894-fm8f",
@@ -35833,7 +35989,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "assembly/pom.xml",
-      "line": 299
+      "line": 304
     },
     {
       "id": "GHSA-qpfq-ph7r-qv6f",
@@ -35846,7 +36002,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "assembly/pom.xml",
-      "line": 299
+      "line": 304
     },
     {
       "id": "GHSA-qrx8-8545-4wg2",
@@ -35859,7 +36015,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "assembly/pom.xml",
-      "line": 299
+      "line": 304
     },
     {
       "id": "GHSA-rgh3-987h-wpmw",
@@ -35872,7 +36028,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "assembly/pom.xml",
-      "line": 299
+      "line": 304
     },
     {
       "id": "GHSA-rmr5-cpv2-vgjf",
@@ -35885,7 +36041,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "assembly/pom.xml",
-      "line": 299
+      "line": 304
     },
     {
       "id": "GHSA-xw4p-crpj-vjx2",
@@ -35898,7 +36054,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "assembly/pom.xml",
-      "line": 299
+      "line": 304
     },
     {
       "id": "GHSA-3pxv-7cmr-fjr4",
@@ -35911,7 +36067,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "assembly/pom.xml",
-      "line": 307
+      "line": 312
     },
     {
       "id": "GHSA-445c-vh5m-36rj",
@@ -35924,7 +36080,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "assembly/pom.xml",
-      "line": 307
+      "line": 312
     },
     {
       "id": "GHSA-6hg6-v5c8-fphq",
@@ -35937,7 +36093,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "assembly/pom.xml",
-      "line": 307
+      "line": 312
     },
     {
       "id": "GHSA-7rjr-3q55-vv33",
@@ -35950,7 +36106,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "assembly/pom.xml",
-      "line": 307
+      "line": 312
     },
     {
       "id": "GHSA-8489-44mv-ggj8",
@@ -35963,7 +36119,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "assembly/pom.xml",
-      "line": 307
+      "line": 312
     },
     {
       "id": "GHSA-fxph-q3j8-mv87",
@@ -35976,7 +36132,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "assembly/pom.xml",
-      "line": 307
+      "line": 312
     },
     {
       "id": "GHSA-h383-gmxw-35v2",
@@ -35989,7 +36145,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "assembly/pom.xml",
-      "line": 307
+      "line": 312
     },
     {
       "id": "GHSA-jfh8-c2jp-5v3q",
@@ -36002,7 +36158,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "assembly/pom.xml",
-      "line": 307
+      "line": 312
     },
     {
       "id": "GHSA-p6xc-xr62-6r2g",
@@ -36015,7 +36171,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "assembly/pom.xml",
-      "line": 307
+      "line": 312
     },
     {
       "id": "GHSA-vc5p-v9hr-52mj",
@@ -36028,7 +36184,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "assembly/pom.xml",
-      "line": 307
+      "line": 312
     },
     {
       "id": "GHSA-vp98-w2p3-mv35",
@@ -36041,7 +36197,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "assembly/pom.xml",
-      "line": 307
+      "line": 312
     },
     {
       "id": "GHSA-vwqq-5vrc-xw9h",
@@ -36054,7 +36210,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "assembly/pom.xml",
-      "line": 307
+      "line": 312
     },
     {
       "id": "GHSA-qv9r-c865-cp47",
@@ -36067,7 +36223,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "assembly/pom.xml",
-      "line": 311
+      "line": 316
     },
     {
       "id": "GHSA-26gr-cvq3-qxgf",
@@ -36080,7 +36236,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "assembly/pom.xml",
-      "line": 339
+      "line": 344
     },
     {
       "id": "GHSA-2vgm-wxr3-6w2j",
@@ -36093,7 +36249,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "assembly/pom.xml",
-      "line": 339
+      "line": 344
     },
     {
       "id": "GHSA-45x9-q6vj-cqgq",
@@ -36106,7 +36262,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "assembly/pom.xml",
-      "line": 339
+      "line": 344
     },
     {
       "id": "GHSA-4cf5-xmhp-3xj7",
@@ -36119,7 +36275,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "assembly/pom.xml",
-      "line": 339
+      "line": 344
     },
     {
       "id": "GHSA-72w9-fcj5-3fcg",
@@ -36132,7 +36288,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "assembly/pom.xml",
-      "line": 339
+      "line": 344
     },
     {
       "id": "GHSA-c4qc-4q9p-m9q9",
@@ -36145,7 +36301,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "assembly/pom.xml",
-      "line": 339
+      "line": 344
     },
     {
       "id": "GHSA-f6jp-j6w3-w9hm",
@@ -36158,7 +36314,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "assembly/pom.xml",
-      "line": 339
+      "line": 344
     },
     {
       "id": "GHSA-fcvm-3cpj-f9qx",
@@ -36171,7 +36327,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "assembly/pom.xml",
-      "line": 339
+      "line": 344
     },
     {
       "id": "GHSA-jc7h-c423-mpjc",
@@ -36184,7 +36340,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "assembly/pom.xml",
-      "line": 339
+      "line": 344
     },
     {
       "id": "GHSA-m8g6-vrr2-x7ff",
@@ -36197,7 +36353,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "assembly/pom.xml",
-      "line": 339
+      "line": 344
     },
     {
       "id": "GHSA-p836-389h-j692",
@@ -36210,7 +36366,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "assembly/pom.xml",
-      "line": 339
+      "line": 344
     },
     {
       "id": "GHSA-r679-m633-g7wc",
@@ -36223,7 +36379,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "assembly/pom.xml",
-      "line": 339
+      "line": 344
     },
     {
       "id": "GHSA-x96m-rh44-vgv8",
@@ -36236,7 +36392,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "assembly/pom.xml",
-      "line": 339
+      "line": 344
     },
     {
       "id": "GHSA-7cj4-gj8m-m2f7",
@@ -36249,7 +36405,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "assembly/pom.xml",
-      "line": 343
+      "line": 348
     },
     {
       "id": "GHSA-c244-p6m5-vqj6",
@@ -36262,7 +36418,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "assembly/pom.xml",
-      "line": 343
+      "line": 348
     },
     {
       "id": "GHSA-v98j-7crc-wvrj",
@@ -36275,7 +36431,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "assembly/pom.xml",
-      "line": 343
+      "line": 348
     },
     {
       "id": "GHSA-558x-2xjg-6232",
@@ -36288,7 +36444,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "assembly/pom.xml",
-      "line": 356
+      "line": 361
     },
     {
       "id": "GHSA-564r-hj7v-mcr5",
@@ -36301,7 +36457,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "assembly/pom.xml",
-      "line": 356
+      "line": 361
     },
     {
       "id": "GHSA-775g-4xr8-78h8",
@@ -36314,7 +36470,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "assembly/pom.xml",
-      "line": 356
+      "line": 361
     },
     {
       "id": "GHSA-9cmq-m9j5-mvww",
@@ -36327,7 +36483,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "assembly/pom.xml",
-      "line": 356
+      "line": 361
     },
     {
       "id": "GHSA-9f52-rjqv-25qv",
@@ -36340,7 +36496,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "assembly/pom.xml",
-      "line": 356
+      "line": 361
     },
     {
       "id": "GHSA-r5w3-xv2f-j59q",
@@ -36353,7 +36509,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "assembly/pom.xml",
-      "line": 356
+      "line": 361
     },
     {
       "id": "GHSA-wxpp-56q6-5pcg",
@@ -36366,7 +36522,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "assembly/pom.xml",
-      "line": 356
+      "line": 361
     },
     {
       "id": "GHSA-wxqc-pxw9-g2p8",
@@ -36379,7 +36535,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "assembly/pom.xml",
-      "line": 356
+      "line": 361
     },
     {
       "id": "GHSA-x863-p983-p4f7",
@@ -36392,7 +36548,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "assembly/pom.xml",
-      "line": 360
+      "line": 365
     },
     {
       "id": "GHSA-2rmj-mq67-h97g",
@@ -36405,7 +36561,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "assembly/pom.xml",
-      "line": 368
+      "line": 373
     },
     {
       "id": "GHSA-2wrp-6fg6-hmc5",
@@ -36418,7 +36574,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "assembly/pom.xml",
-      "line": 368
+      "line": 373
     },
     {
       "id": "GHSA-4gc7-5j7h-4qph",
@@ -36431,7 +36587,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "assembly/pom.xml",
-      "line": 368
+      "line": 373
     },
     {
       "id": "GHSA-4wrc-f8pq-fpqp",
@@ -36444,7 +36600,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "assembly/pom.xml",
-      "line": 368
+      "line": 373
     },
     {
       "id": "GHSA-549f-4rpc-3rw9",
@@ -36457,7 +36613,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "assembly/pom.xml",
-      "line": 368
+      "line": 373
     },
     {
       "id": "GHSA-6r3c-xf4w-jxjm",
@@ -36470,7 +36626,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "assembly/pom.xml",
-      "line": 368
+      "line": 373
     },
     {
       "id": "GHSA-6v7w-535j-rq5m",
@@ -36483,7 +36639,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "assembly/pom.xml",
-      "line": 368
+      "line": 373
     },
     {
       "id": "GHSA-7m2p-62gw-p8qq",
@@ -36496,7 +36652,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "assembly/pom.xml",
-      "line": 368
+      "line": 373
     },
     {
       "id": "GHSA-9gcm-f4x3-8jpw",
@@ -36509,7 +36665,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "assembly/pom.xml",
-      "line": 368
+      "line": 373
     },
     {
       "id": "GHSA-ccgv-vj62-xf9h",
@@ -36522,7 +36678,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "assembly/pom.xml",
-      "line": 368
+      "line": 373
     },
     {
       "id": "GHSA-g6hf-f9cq-q7w7",
@@ -36535,7 +36691,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "assembly/pom.xml",
-      "line": 368
+      "line": 373
     },
     {
       "id": "GHSA-gfwj-fwqj-fp3v",
@@ -36548,7 +36704,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "assembly/pom.xml",
-      "line": 368
+      "line": 373
     },
     {
       "id": "GHSA-hgjh-9rj2-g67j",
@@ -36561,7 +36717,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "assembly/pom.xml",
-      "line": 368
+      "line": 373
     },
     {
       "id": "GHSA-xjrf-8x4f-43h4",
@@ -36574,7 +36730,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "assembly/pom.xml",
-      "line": 368
+      "line": 373
     },
     {
       "id": "GHSA-2m8h-fgr8-2q9w",
@@ -36587,7 +36743,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "assembly/pom.xml",
-      "line": 372
+      "line": 377
     },
     {
       "id": "GHSA-36p3-wjmg-h94x",
@@ -36600,7 +36756,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "assembly/pom.xml",
-      "line": 372
+      "line": 377
     },
     {
       "id": "GHSA-3chg-m5w7-qfv5",
@@ -36613,7 +36769,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "assembly/pom.xml",
-      "line": 372
+      "line": 377
     },
     {
       "id": "GHSA-4773-3jfm-qmx3",
@@ -36626,7 +36782,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "assembly/pom.xml",
-      "line": 372
+      "line": 377
     },
     {
       "id": "GHSA-6hcq-hmm3-jj3c",
@@ -36639,7 +36795,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "assembly/pom.xml",
-      "line": 372
+      "line": 377
     },
     {
       "id": "GHSA-6p4f-wcwh-5vvm",
@@ -36652,7 +36808,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "assembly/pom.xml",
-      "line": 372
+      "line": 377
     },
     {
       "id": "GHSA-72pg-x5f8-j25j",
@@ -36665,7 +36821,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "assembly/pom.xml",
-      "line": 372
+      "line": 377
     },
     {
       "id": "GHSA-7phw-cxx7-q9vq",
@@ -36678,7 +36834,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "assembly/pom.xml",
-      "line": 372
+      "line": 377
     },
     {
       "id": "GHSA-7pm4-g2qj-j85x",
@@ -36691,7 +36847,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "assembly/pom.xml",
-      "line": 372
+      "line": 377
     },
     {
       "id": "GHSA-8cmm-qj8g-fcp6",
@@ -36704,7 +36860,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "assembly/pom.xml",
-      "line": 372
+      "line": 377
     },
     {
       "id": "GHSA-8wx2-9q48-vm9r",
@@ -36717,7 +36873,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "assembly/pom.xml",
-      "line": 372
+      "line": 377
     },
     {
       "id": "GHSA-957g-f97v-vppc",
@@ -36730,7 +36886,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "assembly/pom.xml",
-      "line": 372
+      "line": 377
     },
     {
       "id": "GHSA-cjpg-rgq5-fr37",
@@ -36743,7 +36899,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "assembly/pom.xml",
-      "line": 372
+      "line": 377
     },
     {
       "id": "GHSA-cx7f-g6mp-7hqm",
@@ -36756,7 +36912,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "assembly/pom.xml",
-      "line": 372
+      "line": 377
     },
     {
       "id": "GHSA-f93f-g33r-8pcp",
@@ -36769,7 +36925,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "assembly/pom.xml",
-      "line": 372
+      "line": 377
     },
     {
       "id": "GHSA-ff7p-jqjm-v66h",
@@ -36782,7 +36938,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "assembly/pom.xml",
-      "line": 372
+      "line": 377
     },
     {
       "id": "GHSA-g5vr-rgqm-vf78",
@@ -36795,7 +36951,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "assembly/pom.xml",
-      "line": 372
+      "line": 377
     },
     {
       "id": "GHSA-h3qp-gqrc-q736",
@@ -36808,7 +36964,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "assembly/pom.xml",
-      "line": 372
+      "line": 377
     },
     {
       "id": "GHSA-hhm4-hwq6-3c6w",
@@ -36821,7 +36977,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "assembly/pom.xml",
-      "line": 372
+      "line": 377
     },
     {
       "id": "GHSA-j9f9-w8pj-32f8",
@@ -36834,7 +36990,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "assembly/pom.xml",
-      "line": 372
+      "line": 377
     },
     {
       "id": "GHSA-mq64-j8f9-9gcj",
@@ -36847,7 +37003,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "assembly/pom.xml",
-      "line": 372
+      "line": 377
     },
     {
       "id": "GHSA-pc63-qcmh-9cmg",
@@ -36860,7 +37016,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "assembly/pom.xml",
-      "line": 372
+      "line": 377
     },
     {
       "id": "GHSA-r936-gwx5-v52f",
@@ -36873,7 +37029,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "assembly/pom.xml",
-      "line": 372
+      "line": 377
     },
     {
       "id": "GHSA-v94h-hvhg-mf9h",
@@ -36886,7 +37042,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "assembly/pom.xml",
-      "line": 372
+      "line": 377
     },
     {
       "id": "GHSA-w3c8-7r8f-9jp8",
@@ -36899,7 +37055,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "assembly/pom.xml",
-      "line": 372
+      "line": 377
     },
     {
       "id": "GHSA-wg35-8jpf-2xv3",
@@ -36912,7 +37068,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "assembly/pom.xml",
-      "line": 372
+      "line": 377
     },
     {
       "id": "GHSA-x23c-287f-qqv5",
@@ -36925,7 +37081,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "assembly/pom.xml",
-      "line": 372
+      "line": 377
     },
     {
       "id": "GHSA-rp4p-g69r-438x",
@@ -36938,7 +37094,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "assembly/pom.xml",
-      "line": 377
+      "line": 382
     },
     {
       "id": "GHSA-vp63-rrcm-9mph",
@@ -36951,7 +37107,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "assembly/pom.xml",
-      "line": 377
+      "line": 382
     },
     {
       "id": "GHSA-56h3-78gp-v83r",
@@ -36964,7 +37120,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "assembly/pom.xml",
-      "line": 381
+      "line": 386
     },
     {
       "id": "GHSA-7rf3-mqpx-h7xg",
@@ -36977,7 +37133,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "assembly/pom.xml",
-      "line": 381
+      "line": 386
     },
     {
       "id": "GHSA-grr4-wv38-f68w",
@@ -36990,7 +37146,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "assembly/pom.xml",
-      "line": 381
+      "line": 386
     },
     {
       "id": "GHSA-q6g2-g7f3-rr83",
@@ -37003,7 +37159,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "assembly/pom.xml",
-      "line": 381
+      "line": 386
     },
     {
       "id": "GHSA-x27m-9w8j-5vcw",
@@ -37016,7 +37172,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "assembly/pom.xml",
-      "line": 381
+      "line": 386
     },
     {
       "id": "GHSA-2fvj-hgj9-j2gr",
@@ -37029,7 +37185,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "assembly/pom.xml",
-      "line": 402
+      "line": 407
     },
     {
       "id": "GHSA-26vr-8j45-3r4w",
@@ -37042,7 +37198,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "assembly/pom.xml",
-      "line": 418
+      "line": 423
     },
     {
       "id": "GHSA-5h9j-q6j2-253f",
@@ -37055,7 +37211,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "assembly/pom.xml",
-      "line": 418
+      "line": 423
     },
     {
       "id": "GHSA-6x9x-8qw9-9pp6",
@@ -37068,7 +37224,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "assembly/pom.xml",
-      "line": 418
+      "line": 423
     },
     {
       "id": "GHSA-7p3p-8qv8-m2vh",
@@ -37081,7 +37237,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "assembly/pom.xml",
-      "line": 418
+      "line": 423
     },
     {
       "id": "GHSA-7vx9-xjhr-rw6h",
@@ -37094,7 +37250,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "assembly/pom.xml",
-      "line": 418
+      "line": 423
     },
     {
       "id": "GHSA-84q7-p226-4x5w",
@@ -37107,7 +37263,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "assembly/pom.xml",
-      "line": 418
+      "line": 423
     },
     {
       "id": "GHSA-86wm-rrjm-8wh8",
@@ -37120,7 +37276,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "assembly/pom.xml",
-      "line": 418
+      "line": 423
     },
     {
       "id": "GHSA-872g-2h8h-362q",
@@ -37133,7 +37289,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "assembly/pom.xml",
-      "line": 418
+      "line": 423
     },
     {
       "id": "GHSA-8mpp-f3f7-xc28",
@@ -37146,7 +37302,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "assembly/pom.xml",
-      "line": 418
+      "line": 423
     },
     {
       "id": "GHSA-9299-c6m4-mjhc",
@@ -37159,7 +37315,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "assembly/pom.xml",
-      "line": 418
+      "line": 423
     },
     {
       "id": "GHSA-9rgv-h7x4-qw8g",
@@ -37172,7 +37328,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "assembly/pom.xml",
-      "line": 418
+      "line": 423
     },
     {
       "id": "GHSA-f4v5-65jj-pcr2",
@@ -37185,7 +37341,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "assembly/pom.xml",
-      "line": 418
+      "line": 423
     },
     {
       "id": "GHSA-g8m5-722r-8whq",
@@ -37198,7 +37354,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "assembly/pom.xml",
-      "line": 418
+      "line": 423
     },
     {
       "id": "GHSA-ghgj-3xqr-6jfm",
@@ -37211,7 +37367,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "assembly/pom.xml",
-      "line": 418
+      "line": 423
     },
     {
       "id": "GHSA-h2f4-v4c4-6wx4",
@@ -37224,7 +37380,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "assembly/pom.xml",
-      "line": 418
+      "line": 423
     },
     {
       "id": "GHSA-jg2x-r643-w2ch",
@@ -37237,7 +37393,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "assembly/pom.xml",
-      "line": 418
+      "line": 423
     },
     {
       "id": "GHSA-m394-8rww-3jr7",
@@ -37250,7 +37406,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "assembly/pom.xml",
-      "line": 418
+      "line": 423
     },
     {
       "id": "GHSA-m6cp-vxjx-65j6",
@@ -37263,7 +37419,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "assembly/pom.xml",
-      "line": 418
+      "line": 423
     },
     {
       "id": "GHSA-mwcx-532g-8pq3",
@@ -37276,7 +37432,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "assembly/pom.xml",
-      "line": 418
+      "line": 423
     },
     {
       "id": "GHSA-p26g-97m4-6q7c",
@@ -37289,7 +37445,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "assembly/pom.xml",
-      "line": 418
+      "line": 423
     },
     {
       "id": "GHSA-q4rv-gq96-w7c5",
@@ -37302,7 +37458,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "assembly/pom.xml",
-      "line": 418
+      "line": 423
     },
     {
       "id": "GHSA-qw69-rqj8-6qw8",
@@ -37315,7 +37471,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "assembly/pom.xml",
-      "line": 418
+      "line": 423
     },
     {
       "id": "GHSA-qxp4-27vx-xmm3",
@@ -37328,7 +37484,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "assembly/pom.xml",
-      "line": 418
+      "line": 423
     },
     {
       "id": "GHSA-r28m-g6j9-r2h5",
@@ -37341,7 +37497,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "assembly/pom.xml",
-      "line": 418
+      "line": 423
     },
     {
       "id": "GHSA-vgg8-72f2-qm23",
@@ -37354,7 +37510,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "assembly/pom.xml",
-      "line": 418
+      "line": 423
     },
     {
       "id": "GHSA-wfcc-pff6-rgc5",
@@ -37367,7 +37523,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "assembly/pom.xml",
-      "line": 418
+      "line": 423
     },
     {
       "id": "GHSA-x3rh-m7vp-35f2",
@@ -37380,7 +37536,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "assembly/pom.xml",
-      "line": 418
+      "line": 423
     },
     {
       "id": "GHSA-xc67-hjx6-cgg6",
@@ -37393,7 +37549,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "assembly/pom.xml",
-      "line": 418
+      "line": 423
     },
     {
       "id": "GHSA-xxh7-fcf3-rj7f",
@@ -37406,7 +37562,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "assembly/pom.xml",
-      "line": 418
+      "line": 423
     },
     {
       "id": "GHSA-26vr-8j45-3r4w",
@@ -37419,7 +37575,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "assembly/pom.xml",
-      "line": 422
+      "line": 427
     },
     {
       "id": "GHSA-5h9j-q6j2-253f",
@@ -37432,7 +37588,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "assembly/pom.xml",
-      "line": 422
+      "line": 427
     },
     {
       "id": "GHSA-6x9x-8qw9-9pp6",
@@ -37445,7 +37601,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "assembly/pom.xml",
-      "line": 422
+      "line": 427
     },
     {
       "id": "GHSA-7p3p-8qv8-m2vh",
@@ -37458,7 +37614,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "assembly/pom.xml",
-      "line": 422
+      "line": 427
     },
     {
       "id": "GHSA-7vx9-xjhr-rw6h",
@@ -37471,7 +37627,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "assembly/pom.xml",
-      "line": 422
+      "line": 427
     },
     {
       "id": "GHSA-84q7-p226-4x5w",
@@ -37484,7 +37640,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "assembly/pom.xml",
-      "line": 422
+      "line": 427
     },
     {
       "id": "GHSA-86wm-rrjm-8wh8",
@@ -37497,7 +37653,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "assembly/pom.xml",
-      "line": 422
+      "line": 427
     },
     {
       "id": "GHSA-872g-2h8h-362q",
@@ -37510,7 +37666,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "assembly/pom.xml",
-      "line": 422
+      "line": 427
     },
     {
       "id": "GHSA-8mpp-f3f7-xc28",
@@ -37523,7 +37679,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "assembly/pom.xml",
-      "line": 422
+      "line": 427
     },
     {
       "id": "GHSA-9299-c6m4-mjhc",
@@ -37536,7 +37692,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "assembly/pom.xml",
-      "line": 422
+      "line": 427
     },
     {
       "id": "GHSA-9rgv-h7x4-qw8g",
@@ -37549,7 +37705,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "assembly/pom.xml",
-      "line": 422
+      "line": 427
     },
     {
       "id": "GHSA-f4v5-65jj-pcr2",
@@ -37562,7 +37718,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "assembly/pom.xml",
-      "line": 422
+      "line": 427
     },
     {
       "id": "GHSA-g8m5-722r-8whq",
@@ -37575,7 +37731,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "assembly/pom.xml",
-      "line": 422
+      "line": 427
     },
     {
       "id": "GHSA-ghgj-3xqr-6jfm",
@@ -37588,7 +37744,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "assembly/pom.xml",
-      "line": 422
+      "line": 427
     },
     {
       "id": "GHSA-h2f4-v4c4-6wx4",
@@ -37601,7 +37757,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "assembly/pom.xml",
-      "line": 422
+      "line": 427
     },
     {
       "id": "GHSA-jg2x-r643-w2ch",
@@ -37614,7 +37770,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "assembly/pom.xml",
-      "line": 422
+      "line": 427
     },
     {
       "id": "GHSA-m394-8rww-3jr7",
@@ -37627,7 +37783,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "assembly/pom.xml",
-      "line": 422
+      "line": 427
     },
     {
       "id": "GHSA-m6cp-vxjx-65j6",
@@ -37640,7 +37796,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "assembly/pom.xml",
-      "line": 422
+      "line": 427
     },
     {
       "id": "GHSA-mwcx-532g-8pq3",
@@ -37653,7 +37809,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "assembly/pom.xml",
-      "line": 422
+      "line": 427
     },
     {
       "id": "GHSA-p26g-97m4-6q7c",
@@ -37666,7 +37822,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "assembly/pom.xml",
-      "line": 422
+      "line": 427
     },
     {
       "id": "GHSA-q4rv-gq96-w7c5",
@@ -37679,7 +37835,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "assembly/pom.xml",
-      "line": 422
+      "line": 427
     },
     {
       "id": "GHSA-qw69-rqj8-6qw8",
@@ -37692,7 +37848,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "assembly/pom.xml",
-      "line": 422
+      "line": 427
     },
     {
       "id": "GHSA-qxp4-27vx-xmm3",
@@ -37705,7 +37861,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "assembly/pom.xml",
-      "line": 422
+      "line": 427
     },
     {
       "id": "GHSA-r28m-g6j9-r2h5",
@@ -37718,7 +37874,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "assembly/pom.xml",
-      "line": 422
+      "line": 427
     },
     {
       "id": "GHSA-vgg8-72f2-qm23",
@@ -37731,7 +37887,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "assembly/pom.xml",
-      "line": 422
+      "line": 427
     },
     {
       "id": "GHSA-wfcc-pff6-rgc5",
@@ -37744,7 +37900,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "assembly/pom.xml",
-      "line": 422
+      "line": 427
     },
     {
       "id": "GHSA-x3rh-m7vp-35f2",
@@ -37757,7 +37913,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "assembly/pom.xml",
-      "line": 422
+      "line": 427
     },
     {
       "id": "GHSA-xc67-hjx6-cgg6",
@@ -37770,7 +37926,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "assembly/pom.xml",
-      "line": 422
+      "line": 427
     },
     {
       "id": "GHSA-xxh7-fcf3-rj7f",
@@ -37783,7 +37939,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "assembly/pom.xml",
-      "line": 422
+      "line": 427
     },
     {
       "id": "GHSA-42xw-p62x-hwcf",
@@ -37796,7 +37952,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "assembly/pom.xml",
-      "line": 483
+      "line": 488
     },
     {
       "id": "GHSA-fh32-35w2-rxcc",
@@ -37809,7 +37965,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "assembly/pom.xml",
-      "line": 483
+      "line": 488
     },
     {
       "id": "GHSA-rcjc-c4pj-xxrp",
@@ -37822,7 +37978,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "assembly/pom.xml",
-      "line": 483
+      "line": 488
     },
     {
       "id": "GHSA-rp7r-79rm-2758",
@@ -37835,7 +37991,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "assembly/pom.xml",
-      "line": 483
+      "line": 488
     },
     {
       "id": "GHSA-v7cq-pq7v-mh5v",
@@ -37848,7 +38004,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "assembly/pom.xml",
-      "line": 483
+      "line": 488
     },
     {
       "id": "GHSA-wr69-g62g-2r9h",
@@ -37861,7 +38017,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "assembly/pom.xml",
-      "line": 483
+      "line": 488
     },
     {
       "id": "GHSA-xprw-xvvm-vqmv",
@@ -37874,7 +38030,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "assembly/pom.xml",
-      "line": 483
+      "line": 488
     },
     {
       "id": "GHSA-269g-pwp5-87pp",
@@ -37887,7 +38043,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "assembly/pom.xml",
-      "line": 548
+      "line": 553
     },
     {
       "id": "GHSA-334p-wv2m-w3vp",
@@ -37900,7 +38056,7 @@
       "summary": "",
       "reachability": "UNREACHABLE_DORMANT",
       "manifest_file": "assembly/pom.xml",
-      "line": 555
+      "line": 560
     },
     {
       "id": "GHSA-7j4h-8wpf-rqfh",
@@ -37913,7 +38069,7 @@
       "summary": "",
       "reachability": "UNREACHABLE_DORMANT",
       "manifest_file": "assembly/pom.xml",
-      "line": 555
+      "line": 560
     },
     {
       "id": "GHSA-h65f-jvqw-m9fj",
@@ -37926,7 +38082,7 @@
       "summary": "",
       "reachability": "UNREACHABLE_DORMANT",
       "manifest_file": "assembly/pom.xml",
-      "line": 555
+      "line": 560
     },
     {
       "id": "GHSA-vmqm-g3vh-847m",
@@ -37939,7 +38095,7 @@
       "summary": "",
       "reachability": "UNREACHABLE_DORMANT",
       "manifest_file": "assembly/pom.xml",
-      "line": 555
+      "line": 560
     },
     {
       "id": "GHSA-w4jq-qh47-hvjq",
@@ -37952,7 +38108,7 @@
       "summary": "",
       "reachability": "UNREACHABLE_DORMANT",
       "manifest_file": "assembly/pom.xml",
-      "line": 555
+      "line": 560
     },
     {
       "id": "GHSA-f5cf-f7px-xpmh",
@@ -37965,7 +38121,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "assembly/pom.xml",
-      "line": 585
+      "line": 590
     },
     {
       "id": "GHSA-p2gc-fm5w-94jj",
@@ -37978,7 +38134,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "assembly/pom.xml",
-      "line": 585
+      "line": 590
     },
     {
       "id": "GHSA-xvch-r4wf-h8w9",
@@ -37991,7 +38147,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "assembly/pom.xml",
-      "line": 585
+      "line": 590
     },
     {
       "id": "GHSA-72hv-8253-57qq",
@@ -38004,7 +38160,7 @@
       "summary": "",
       "reachability": "UNREACHABLE_DORMANT",
       "manifest_file": "assembly/pom.xml",
-      "line": 590
+      "line": 595
     },
     {
       "id": "GHSA-7hhh-6rmp-j9qf",
@@ -38017,7 +38173,7 @@
       "summary": "",
       "reachability": "UNREACHABLE_DORMANT",
       "manifest_file": "assembly/pom.xml",
-      "line": 590
+      "line": 595
     },
     {
       "id": "GHSA-h46c-h94j-95f3",
@@ -38030,7 +38186,7 @@
       "summary": "",
       "reachability": "UNREACHABLE_DORMANT",
       "manifest_file": "assembly/pom.xml",
-      "line": 590
+      "line": 595
     },
     {
       "id": "GHSA-p6pp-m3f8-5c89",
@@ -38043,7 +38199,7 @@
       "summary": "",
       "reachability": "UNREACHABLE_DORMANT",
       "manifest_file": "assembly/pom.xml",
-      "line": 590
+      "line": 595
     },
     {
       "id": "GHSA-r7wm-3cxj-wff9",
@@ -38056,7 +38212,7 @@
       "summary": "",
       "reachability": "UNREACHABLE_DORMANT",
       "manifest_file": "assembly/pom.xml",
-      "line": 590
+      "line": 595
     },
     {
       "id": "GHSA-wf8f-6423-gfxg",
@@ -38069,7 +38225,7 @@
       "summary": "",
       "reachability": "UNREACHABLE_DORMANT",
       "manifest_file": "assembly/pom.xml",
-      "line": 590
+      "line": 595
     },
     {
       "id": "GHSA-27xj-rqx5-2255",
@@ -38082,7 +38238,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "assembly/pom.xml",
-      "line": 598
+      "line": 603
     },
     {
       "id": "GHSA-288c-cq4h-88gq",
@@ -38095,7 +38251,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "assembly/pom.xml",
-      "line": 598
+      "line": 603
     },
     {
       "id": "GHSA-3pjw-73gf-8qr5",
@@ -38108,7 +38264,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "assembly/pom.xml",
-      "line": 598
+      "line": 603
     },
     {
       "id": "GHSA-3wrr-7qpf-2prh",
@@ -38121,7 +38277,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "assembly/pom.xml",
-      "line": 598
+      "line": 603
     },
     {
       "id": "GHSA-3x8x-79m2-3w2w",
@@ -38134,7 +38290,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "assembly/pom.xml",
-      "line": 598
+      "line": 603
     },
     {
       "id": "GHSA-4gq5-ch57-c2mg",
@@ -38147,7 +38303,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "assembly/pom.xml",
-      "line": 598
+      "line": 603
     },
     {
       "id": "GHSA-4w82-r329-3q67",
@@ -38160,7 +38316,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "assembly/pom.xml",
-      "line": 598
+      "line": 603
     },
     {
       "id": "GHSA-57j2-w4cx-62h2",
@@ -38173,7 +38329,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "assembly/pom.xml",
-      "line": 598
+      "line": 603
     },
     {
       "id": "GHSA-58pp-9c76-5625",
@@ -38186,7 +38342,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "assembly/pom.xml",
-      "line": 598
+      "line": 603
     },
     {
       "id": "GHSA-5949-rw7g-wx7w",
@@ -38199,7 +38355,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "assembly/pom.xml",
-      "line": 598
+      "line": 603
     },
     {
       "id": "GHSA-5gvw-p9qm-jgwh",
@@ -38212,7 +38368,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "assembly/pom.xml",
-      "line": 598
+      "line": 603
     },
     {
       "id": "GHSA-5hh8-q8hv-fr38",
@@ -38225,7 +38381,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "assembly/pom.xml",
-      "line": 598
+      "line": 603
     },
     {
       "id": "GHSA-5jmj-h7xm-6q6v",
@@ -38238,7 +38394,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "assembly/pom.xml",
-      "line": 598
+      "line": 603
     },
     {
       "id": "GHSA-5p34-5m6p-p58g",
@@ -38251,7 +38407,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "assembly/pom.xml",
-      "line": 598
+      "line": 603
     },
     {
       "id": "GHSA-5r5r-6hpj-8gg9",
@@ -38264,7 +38420,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "assembly/pom.xml",
-      "line": 598
+      "line": 603
     },
     {
       "id": "GHSA-5ww9-j83m-q7qx",
@@ -38277,7 +38433,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "assembly/pom.xml",
-      "line": 598
+      "line": 603
     },
     {
       "id": "GHSA-645p-88qh-w398",
@@ -38290,7 +38446,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "assembly/pom.xml",
-      "line": 598
+      "line": 603
     },
     {
       "id": "GHSA-6fpp-rgj9-8rwc",
@@ -38303,7 +38459,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "assembly/pom.xml",
-      "line": 598
+      "line": 603
     },
     {
       "id": "GHSA-6wqp-v4v6-c87c",
@@ -38316,7 +38472,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "assembly/pom.xml",
-      "line": 598
+      "line": 603
     },
     {
       "id": "GHSA-758m-v56v-grj4",
@@ -38329,7 +38485,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "assembly/pom.xml",
-      "line": 598
+      "line": 603
     },
     {
       "id": "GHSA-85cw-hj65-qqv9",
@@ -38342,7 +38498,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "assembly/pom.xml",
-      "line": 598
+      "line": 603
     },
     {
       "id": "GHSA-89qr-369f-5m5x",
@@ -38355,7 +38511,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "assembly/pom.xml",
-      "line": 598
+      "line": 603
     },
     {
       "id": "GHSA-8c4j-34r4-xr8g",
@@ -38368,7 +38524,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "assembly/pom.xml",
-      "line": 598
+      "line": 603
     },
     {
       "id": "GHSA-8w26-6f25-cm9x",
@@ -38381,7 +38537,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "assembly/pom.xml",
-      "line": 598
+      "line": 603
     },
     {
       "id": "GHSA-95cm-88f5-f2c7",
@@ -38394,7 +38550,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "assembly/pom.xml",
-      "line": 598
+      "line": 603
     },
     {
       "id": "GHSA-9fxm-vc8v-hj55",
@@ -38407,7 +38563,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "assembly/pom.xml",
-      "line": 598
+      "line": 603
     },
     {
       "id": "GHSA-9gph-22xh-8x98",
@@ -38420,7 +38576,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "assembly/pom.xml",
-      "line": 598
+      "line": 603
     },
     {
       "id": "GHSA-9m6f-7xcq-8vf8",
@@ -38433,7 +38589,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "assembly/pom.xml",
-      "line": 598
+      "line": 603
     },
     {
       "id": "GHSA-9mxf-g3x6-wv74",
@@ -38446,7 +38602,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "assembly/pom.xml",
-      "line": 598
+      "line": 603
     },
     {
       "id": "GHSA-9vvp-fxw6-jcxr",
@@ -38459,7 +38615,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "assembly/pom.xml",
-      "line": 598
+      "line": 603
     },
     {
       "id": "GHSA-c265-37vj-cwcc",
@@ -38472,7 +38628,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "assembly/pom.xml",
-      "line": 598
+      "line": 603
     },
     {
       "id": "GHSA-c2q3-4qrh-fm48",
@@ -38485,7 +38641,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "assembly/pom.xml",
-      "line": 598
+      "line": 603
     },
     {
       "id": "GHSA-c8hm-7hpq-7jhg",
@@ -38498,7 +38654,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "assembly/pom.xml",
-      "line": 598
+      "line": 603
     },
     {
       "id": "GHSA-cf6r-3wgc-h863",
@@ -38511,7 +38667,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "assembly/pom.xml",
-      "line": 598
+      "line": 603
     },
     {
       "id": "GHSA-cggj-fvv3-cqwv",
@@ -38524,7 +38680,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "assembly/pom.xml",
-      "line": 598
+      "line": 603
     },
     {
       "id": "GHSA-cjjf-94ff-43w7",
@@ -38537,7 +38693,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "assembly/pom.xml",
-      "line": 598
+      "line": 603
     },
     {
       "id": "GHSA-cmfg-87vq-g5g4",
@@ -38550,7 +38706,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "assembly/pom.xml",
-      "line": 598
+      "line": 603
     },
     {
       "id": "GHSA-cvm9-fjm9-3572",
@@ -38563,7 +38719,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "assembly/pom.xml",
-      "line": 598
+      "line": 603
     },
     {
       "id": "GHSA-cxp5-3px4-pw24",
@@ -38576,7 +38732,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "assembly/pom.xml",
-      "line": 598
+      "line": 603
     },
     {
       "id": "GHSA-f3j5-rmmp-3fc5",
@@ -38589,7 +38745,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "assembly/pom.xml",
-      "line": 598
+      "line": 603
     },
     {
       "id": "GHSA-f9hv-mg5h-xcw9",
@@ -38602,7 +38758,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "assembly/pom.xml",
-      "line": 598
+      "line": 603
     },
     {
       "id": "GHSA-f9xh-2qgp-cq57",
@@ -38615,7 +38771,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "assembly/pom.xml",
-      "line": 598
+      "line": 603
     },
     {
       "id": "GHSA-fmmc-742q-jg75",
@@ -38628,7 +38784,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "assembly/pom.xml",
-      "line": 598
+      "line": 603
     },
     {
       "id": "GHSA-fqwf-pjwf-7vqv",
@@ -38641,7 +38797,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "assembly/pom.xml",
-      "line": 598
+      "line": 603
     },
     {
       "id": "GHSA-gjmw-vf9h-g25v",
@@ -38654,7 +38810,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "assembly/pom.xml",
-      "line": 598
+      "line": 603
     },
     {
       "id": "GHSA-gwp4-hfv6-p7hw",
@@ -38667,7 +38823,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "assembly/pom.xml",
-      "line": 598
+      "line": 603
     },
     {
       "id": "GHSA-gww7-p5w4-wrfv",
@@ -38680,7 +38836,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "assembly/pom.xml",
-      "line": 598
+      "line": 603
     },
     {
       "id": "GHSA-gx83-3vf8-gh7j",
@@ -38693,7 +38849,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "assembly/pom.xml",
-      "line": 598
+      "line": 603
     },
     {
       "id": "GHSA-h3cw-g4mq-c5x2",
@@ -38706,7 +38862,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "assembly/pom.xml",
-      "line": 598
+      "line": 603
     },
     {
       "id": "GHSA-h4rc-386g-6m85",
@@ -38719,7 +38875,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "assembly/pom.xml",
-      "line": 598
+      "line": 603
     },
     {
       "id": "GHSA-h592-38cm-4ggp",
@@ -38732,7 +38888,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "assembly/pom.xml",
-      "line": 598
+      "line": 603
     },
     {
       "id": "GHSA-h822-r4r5-v8jg",
@@ -38745,7 +38901,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "assembly/pom.xml",
-      "line": 598
+      "line": 603
     },
     {
       "id": "GHSA-hgj6-7826-r7m5",
@@ -38758,7 +38914,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "assembly/pom.xml",
-      "line": 598
+      "line": 603
     },
     {
       "id": "GHSA-j3rv-43j4-c7qm",
@@ -38771,7 +38927,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "assembly/pom.xml",
-      "line": 598
+      "line": 603
     },
     {
       "id": "GHSA-j823-4qch-3rgm",
@@ -38784,7 +38940,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "assembly/pom.xml",
-      "line": 598
+      "line": 603
     },
     {
       "id": "GHSA-jjjh-jjxp-wpff",
@@ -38797,7 +38953,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "assembly/pom.xml",
-      "line": 598
+      "line": 603
     },
     {
       "id": "GHSA-m6x4-97wx-4q27",
@@ -38810,7 +38966,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "assembly/pom.xml",
-      "line": 598
+      "line": 603
     },
     {
       "id": "GHSA-mc6h-4qgp-37qh",
@@ -38823,7 +38979,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "assembly/pom.xml",
-      "line": 598
+      "line": 603
     },
     {
       "id": "GHSA-mhm7-754m-9p8w",
@@ -38836,7 +38992,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "assembly/pom.xml",
-      "line": 598
+      "line": 603
     },
     {
       "id": "GHSA-mph4-vhrx-mv67",
@@ -38849,7 +39005,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "assembly/pom.xml",
-      "line": 598
+      "line": 603
     },
     {
       "id": "GHSA-mx7p-6679-8g3q",
@@ -38862,7 +39018,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "assembly/pom.xml",
-      "line": 598
+      "line": 603
     },
     {
       "id": "GHSA-mx9v-gmh4-mgqw",
@@ -38875,7 +39031,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "assembly/pom.xml",
-      "line": 598
+      "line": 603
     },
     {
       "id": "GHSA-p43x-xfjf-5jhr",
@@ -38888,7 +39044,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "assembly/pom.xml",
-      "line": 598
+      "line": 603
     },
     {
       "id": "GHSA-q4xh-88c3-wmh7",
@@ -38901,7 +39057,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "assembly/pom.xml",
-      "line": 598
+      "line": 603
     },
     {
       "id": "GHSA-q93h-jc49-78gg",
@@ -38914,7 +39070,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "assembly/pom.xml",
-      "line": 598
+      "line": 603
     },
     {
       "id": "GHSA-qjw2-hr98-qgfh",
@@ -38927,7 +39083,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "assembly/pom.xml",
-      "line": 598
+      "line": 603
     },
     {
       "id": "GHSA-qmqc-x3r4-6v39",
@@ -38940,7 +39096,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "assembly/pom.xml",
-      "line": 598
+      "line": 603
     },
     {
       "id": "GHSA-qr7j-h6gg-jmgc",
@@ -38953,7 +39109,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "assembly/pom.xml",
-      "line": 598
+      "line": 603
     },
     {
       "id": "GHSA-qxxx-2pp7-5hmx",
@@ -38966,7 +39122,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "assembly/pom.xml",
-      "line": 598
+      "line": 603
     },
     {
       "id": "GHSA-r3gr-cxrf-hg25",
@@ -38979,7 +39135,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "assembly/pom.xml",
-      "line": 598
+      "line": 603
     },
     {
       "id": "GHSA-r695-7vr9-jgc2",
@@ -38992,7 +39148,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "assembly/pom.xml",
-      "line": 598
+      "line": 603
     },
     {
       "id": "GHSA-rcqc-6cw3-h962",
@@ -39005,7 +39161,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "assembly/pom.xml",
-      "line": 598
+      "line": 603
     },
     {
       "id": "GHSA-rf6r-2c4q-2vwg",
@@ -39018,7 +39174,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "assembly/pom.xml",
-      "line": 598
+      "line": 603
     },
     {
       "id": "GHSA-rfx6-vp9g-rh7v",
@@ -39031,7 +39187,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "assembly/pom.xml",
-      "line": 598
+      "line": 603
     },
     {
       "id": "GHSA-rgv9-q543-rqg4",
@@ -39044,7 +39200,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "assembly/pom.xml",
-      "line": 598
+      "line": 603
     },
     {
       "id": "GHSA-rmj7-2vxq-3g9f",
@@ -39057,7 +39213,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "assembly/pom.xml",
-      "line": 598
+      "line": 603
     },
     {
       "id": "GHSA-rpr3-cw39-3pxh",
@@ -39070,7 +39226,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "assembly/pom.xml",
-      "line": 598
+      "line": 603
     },
     {
       "id": "GHSA-v3xw-c963-f5hc",
@@ -39083,7 +39239,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "assembly/pom.xml",
-      "line": 598
+      "line": 603
     },
     {
       "id": "GHSA-v585-23hc-c647",
@@ -39096,7 +39252,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "assembly/pom.xml",
-      "line": 598
+      "line": 603
     },
     {
       "id": "GHSA-vfqx-33qm-g869",
@@ -39109,7 +39265,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "assembly/pom.xml",
-      "line": 598
+      "line": 603
     },
     {
       "id": "GHSA-vvgp-rfg2-7rr6",
@@ -39122,7 +39278,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "assembly/pom.xml",
-      "line": 598
+      "line": 603
     },
     {
       "id": "GHSA-w3f4-3q6j-rh82",
@@ -39135,7 +39291,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "assembly/pom.xml",
-      "line": 598
+      "line": 603
     },
     {
       "id": "GHSA-wh8g-3j2c-rqj5",
@@ -39148,7 +39304,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "assembly/pom.xml",
-      "line": 598
+      "line": 603
     },
     {
       "id": "GHSA-wjgm-6hv5-3cvf",
@@ -39161,7 +39317,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "assembly/pom.xml",
-      "line": 598
+      "line": 603
     },
     {
       "id": "GHSA-wv8q-qhhj-9h54",
@@ -39174,7 +39330,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "assembly/pom.xml",
-      "line": 598
+      "line": 603
     },
     {
       "id": "GHSA-x2w5-5m2g-7h5m",
@@ -39187,7 +39343,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "assembly/pom.xml",
-      "line": 598
+      "line": 603
     },
     {
       "id": "GHSA-2qp9-wg27-9pcv",
@@ -39200,7 +39356,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "assembly/pom.xml",
-      "line": 606
+      "line": 611
     },
     {
       "id": "GHSA-f6vf-pq8c-69m4",
@@ -39213,7 +39369,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "assembly/pom.xml",
-      "line": 606
+      "line": 611
     },
     {
       "id": "GHSA-gvpg-vgmx-xg6w",
@@ -39226,7 +39382,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "assembly/pom.xml",
-      "line": 606
+      "line": 611
     },
     {
       "id": "GHSA-jfmq-4g4m-99rh",
@@ -39239,7 +39395,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "assembly/pom.xml",
-      "line": 606
+      "line": 611
     },
     {
       "id": "GHSA-pfv2-37f7-9m6w",
@@ -39252,7 +39408,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "assembly/pom.xml",
-      "line": 606
+      "line": 611
     },
     {
       "id": "GHSA-xwmg-2g98-w7v9",
@@ -39265,7 +39421,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "assembly/pom.xml",
-      "line": 606
+      "line": 611
     },
     {
       "id": "GHSA-f38p-mq64-h784",
@@ -39573,7 +39729,7 @@
       "rule_id": "ATRUSS-ARCH-005",
       "type": "COMPLEXITY_THRESHOLD",
       "severity": "MEDIUM",
-      "message": "Repository duplication_pct (92.9) exceeds policy threshold (15.0).",
+      "message": "Repository duplication_pct (92.75) exceeds policy threshold (15.0).",
       "source_component": "activemq-broker/src/main/java/org/apache/activemq/broker/region/Queue.java",
       "target_component": "duplication_pct",
       "source_layer": "REPOSITORY",

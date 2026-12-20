@@ -6,34 +6,34 @@ description: Arc42 and Pipeline report for harness/mcp-server
 # Repository Architecture Analysis: harness/mcp-server
 
 ## Metadata
-- **SHA**: `0dfaa5ec0f66ce90a03b01e7879879624c787a2e`
+- **SHA**: `5261d46666e5281b078a50ce14e3dcd79c3ccb9c`
 - **Primary Ecosystem**: JavaScript/TypeScript
 
 ## Quality Metrics
 - **ast_engine**: tree-sitter
-- **avg_cognitive_complexity**: 5.4
-- **avg_cyclomatic_complexity**: 5.14
+- **avg_cognitive_complexity**: 5.5
+- **avg_cyclomatic_complexity**: 5.21
 - **component_count**: 25
 - **dead_code_count**: 2
 - **dead_code_symbols**: 2 entry(ies)
 - **duplication_pct**: 95.74
 - **file_complexities**: 25 entry(ies)
-- **files_analyzed**: 529
+- **files_analyzed**: 544
 - **fitness_passed**: False
 - **fitness_violation_count**: 3
 - **framework**: React (Vite)
 - **import_edges**: 100 entry(ies)
-- **loc**: 562152
+- **loc**: 572925
 - **max_cognitive_complexity**: 492
-- **max_cyclomatic_complexity**: 235
-- **sloc**: 536622
-- **test_file_count**: 478
+- **max_cyclomatic_complexity**: 236
+- **sloc**: 546226
+- **test_file_count**: 486
 
 # Architecture: harness/mcp-server
 
 ## Context
 - **Repository**: `harness/mcp-server`
-- **SHA**: `0dfaa5ec0f66ce90a03b01e7879879624c787a2e`
+- **SHA**: `5261d46666e5281b078a50ce14e3dcd79c3ccb9c`
 - **Ecosystem**: JavaScript/TypeScript
 - **Framework**: React (Vite)
 
@@ -119,33 +119,28 @@ graph TD;
 
 ## 6-Dimension Repository Scorecard
 
-- **Overall Grade**: `F` (43.59/100)
-- **Technical Debt Score**: 56.41
-- **Estimated Remediation Effort**: 107.75h
+- **Overall Grade**: `F` (43.51/100)
+- **Technical Debt Score**: 56.49
+- **Estimated Remediation Effort**: 103.27h
 
 | Dimension | Grade | Score | Weight | Details |
 | :--- | :---: | :---: | :---: | :--- |
-| Code Quality | `F` | 37.44 | 0.20 | avg_cc=5.14, max_cc=235, duplication=95.74%, dead_code=2 |
-| Dependency Health | `A` | 99.85 | 0.15 | dependencies=326, outdated=0, vulnerable=1, has_lockfile=True |
-| Maintainability | `F` | 35.80 | 0.15 | avg_cognitive=5.40, max_cognitive=492, fitness_violations=3, oversized_files=23 |
+| Code Quality | `F` | 37.16 | 0.20 | avg_cc=5.21, max_cc=236, duplication=95.74%, dead_code=2 |
+| Dependency Health | `A` | 100.00 | 0.15 | dependencies=325, outdated=0, vulnerable=0, has_lockfile=True |
+| Maintainability | `F` | 35.50 | 0.15 | avg_cognitive=5.50, max_cognitive=492, fitness_violations=3, oversized_files=22 |
 | Pipeline Health | `F` | 35.00 | 0.15 | workflows=4, operational_antipatterns=11, parallel_branches=True |
-| Security | `F` | 0.00 | 0.20 | vulnerabilities=3, secrets=0, pipeline_security_findings=15 |
+| Security | `F` | 0.00 | 0.20 | vulnerabilities=0, secrets=0, pipeline_security_findings=15 |
 | Test Coverage | `C` | 70.00 | 0.15 | coverage=unavailable, ci_test_job=True, test_files_detected=True |
 
 ## Architecture Fitness & Workspace Boundaries
 
 - **[MEDIUM] `ATRUSS-ARCH-005` (COMPLEXITY_THRESHOLD)**: Repository duplication_pct (95.74) exceeds policy threshold (15.0).
 - **[MEDIUM] `ATRUSS-ARCH-005` (COMPLEXITY_THRESHOLD)**: Repository max_cognitive_complexity (492.0) exceeds policy threshold (25.0).
-- **[MEDIUM] `ATRUSS-ARCH-005` (COMPLEXITY_THRESHOLD)**: Repository max_cyclomatic_complexity (235.0) exceeds policy threshold (20.0).
+- **[MEDIUM] `ATRUSS-ARCH-005` (COMPLEXITY_THRESHOLD)**: Repository max_cyclomatic_complexity (236.0) exceeds policy threshold (20.0).
 
 ## Supply Chain Dependencies, Vulnerabilities & Secrets
 
-- **Dependencies Parsed**: 326 | **Vulnerabilities**: 3 | **Secrets**: 0
-
-### Known Vulnerabilities (OSV)
-- **[MEDIUM] `GHSA-85hq-9rm8-3w8q`** `protobufjs` `8.7.1` (fixed: `none`, UNREACHABLE_DORMANT)
-- **[MEDIUM] `GHSA-v773-3wx6-qc35`** `protobufjs` `8.7.1` (fixed: `none`, UNREACHABLE_DORMANT)
-- **[MEDIUM] `GHSA-vr58-973w-rrxh`** `protobufjs` `8.7.1` (fixed: `none`, UNREACHABLE_DORMANT)
+- **Dependencies Parsed**: 325 | **Vulnerabilities**: 0 | **Secrets**: 0
 
 ### Inventory Sample
 - `@hono/node-server` `2.1.6` (npm, `package.json`)
@@ -178,7 +173,7 @@ graph TD;
 - `adm-zip` `0.6.1` (npm, `package.json`)
 - `adm-zip` `0.6.1` (npm, `pnpm-lock.yaml`)
 - `chart.js` `4.6.1` (npm, `package.json`)
-- ... (+296 more dependencies)
+- ... (+295 more dependencies)
 
 ## Section 7: Code-to-Cloud Deployment Traceability
 
@@ -190,7 +185,7 @@ flowchart LR
     classDef atlasJob fill:#171c22,stroke:#8d9199,stroke-width:1px,color:#dfe3eb
     classDef atlasTarget fill:#005227,stroke:#8bd99b,stroke-width:1.5px,color:#a7f6b6
     subgraph code_modules["Code Modules"]
-        mod_e0a52910_c039_4d14_a7ac_811781587d27["e0a52910-c039-4d14-a7ac-811781587d27"]:::atlasCategory
+        mod_091c6faa_5954_490e_bb48_49b5466e3a38["091c6faa-5954-490e-bb48-49b5466e3a38"]:::atlasCategory
     end
     subgraph build_artifacts["Build Artifacts / Containers"]
         art_Dockerfile["Dockerfile"]:::atlasWorkflow
@@ -198,13 +193,13 @@ flowchart LR
     subgraph ci_jobs["CI/CD Jobs"]
         job_ci_yml_container_build["ci.yml#container-build"]:::atlasJob
     end
-    mod_e0a52910_c039_4d14_a7ac_811781587d27 -->|BUILT_BY| job_ci_yml_container_build
-    mod_e0a52910_c039_4d14_a7ac_811781587d27 -->|PACKAGED_BY| art_Dockerfile
+    mod_091c6faa_5954_490e_bb48_49b5466e3a38 -->|BUILT_BY| job_ci_yml_container_build
+    mod_091c6faa_5954_490e_bb48_49b5466e3a38 -->|PACKAGED_BY| art_Dockerfile
     art_Dockerfile -->|BUILT_BY| job_ci_yml_container_build
 ```
 
-- `e0a52910-c039-4d14-a7ac-811781587d27` (code_module) --[BUILT_BY]--> `ci.yml#container-build` (ci_job)
-- `e0a52910-c039-4d14-a7ac-811781587d27` (code_module) --[PACKAGED_BY]--> `Dockerfile` (container)
+- `091c6faa-5954-490e-bb48-49b5466e3a38` (code_module) --[BUILT_BY]--> `ci.yml#container-build` (ci_job)
+- `091c6faa-5954-490e-bb48-49b5466e3a38` (code_module) --[PACKAGED_BY]--> `Dockerfile` (container)
 - `Dockerfile` (container) --[BUILT_BY]--> `ci.yml#container-build` (ci_job)
 
 

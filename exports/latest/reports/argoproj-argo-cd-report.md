@@ -6,7 +6,7 @@ description: Arc42 and Pipeline report for argoproj/argo-cd
 # Repository Architecture Analysis: argoproj/argo-cd
 
 ## Metadata
-- **SHA**: `7f23cbb6d77d34ee1a1bc9f9e93840d1cff3eead`
+- **SHA**: `7b10041a3610df7d8c338528a8f37a9e69157ce0`
 - **Primary Ecosystem**: Go
 
 ## Quality Metrics
@@ -18,22 +18,22 @@ description: Arc42 and Pipeline report for argoproj/argo-cd
 - **dead_code_symbols**: 0 entry(ies)
 - **duplication_pct**: 0.0
 - **file_complexities**: 0 entry(ies)
-- **files_analyzed**: 1163
+- **files_analyzed**: 1168
 - **fitness_passed**: True
 - **fitness_violation_count**: 0
 - **framework**: Go Service
 - **import_edges**: 0 entry(ies)
-- **loc**: 577261
+- **loc**: 592702
 - **max_cognitive_complexity**: 0
 - **max_cyclomatic_complexity**: 0
-- **sloc**: 500464
-- **test_file_count**: 1296
+- **sloc**: 513854
+- **test_file_count**: 1313
 
 # Architecture: argoproj/argo-cd
 
 ## Context
 - **Repository**: `argoproj/argo-cd`
-- **SHA**: `7f23cbb6d77d34ee1a1bc9f9e93840d1cff3eead`
+- **SHA**: `7b10041a3610df7d8c338528a8f37a9e69157ce0`
 - **Ecosystem**: Go
 - **Framework**: Go Service
 
@@ -156,20 +156,20 @@ Showing top 60 representative components out of 280 across 4 module group(s):
 
 - **Overall Grade**: `D` (60.37/100)
 - **Technical Debt Score**: 39.63
-- **Estimated Remediation Effort**: 163.91h
+- **Estimated Remediation Effort**: 164.91h
 
 | Dimension | Grade | Score | Weight | Details |
 | :--- | :---: | :---: | :---: | :--- |
 | Code Quality | `A` | 100.00 | 0.20 | avg_cc=0.00, max_cc=0, duplication=0.00%, dead_code=0 |
-| Dependency Health | `A` | 99.16 | 0.15 | dependencies=1902, outdated=0, vulnerable=32, has_lockfile=True |
+| Dependency Health | `A` | 99.11 | 0.15 | dependencies=1902, outdated=0, vulnerable=34, has_lockfile=True |
 | Maintainability | `A` | 100.00 | 0.15 | avg_cognitive=0.00, max_cognitive=0, fitness_violations=0, oversized_files=0 |
 | Pipeline Health | `F` | 0.00 | 0.15 | workflows=18, operational_antipatterns=51, parallel_branches=True |
-| Security | `F` | 0.00 | 0.20 | vulnerabilities=59, secrets=12, pipeline_security_findings=15 |
+| Security | `F` | 0.00 | 0.20 | vulnerabilities=60, secrets=12, pipeline_security_findings=15 |
 | Test Coverage | `C` | 70.00 | 0.15 | coverage=unavailable, ci_test_job=True, test_files_detected=True |
 
 ## Supply Chain Dependencies, Vulnerabilities & Secrets
 
-- **Dependencies Parsed**: 1902 | **Vulnerabilities**: 59 | **Secrets**: 12
+- **Dependencies Parsed**: 1902 | **Vulnerabilities**: 60 | **Secrets**: 12
 
 ### Known Vulnerabilities (OSV)
 - **[MEDIUM] `GHSA-22p9-wv53-3rq4`** `linkify-it` `3.0.3` (fixed: `none`, UNREACHABLE_DORMANT)
@@ -207,11 +207,11 @@ Showing top 60 representative components out of 280 across 4 module group(s):
 - **[MEDIUM] `GHSA-q2hr-2g5m-vwhr`** `brace-expansion` `2.1.0` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-qhr7-859c-m2p7`** `brace-expansion` `1.1.14` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-qhr7-859c-m2p7`** `brace-expansion` `2.1.0` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-rfgr-cjwv-66j6`** `semver` `6.3.1` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-rfgr-cjwv-66j6`** `semver` `7.8.5` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-rgw5-rvv9-x895`** `brace-expansion` `1.1.14` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-rgw5-rvv9-x895`** `brace-expansion` `2.1.0` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-v245-v573-v5vm`** `linkify-it` `3.0.3` (fixed: `none`, UNREACHABLE_DORMANT)
-- **[MEDIUM] `GHSA-v36f-rjg3-3v46`** `websocket-driver` `0.7.5` (fixed: `none`, UNREACHABLE_DORMANT)
-- **[MEDIUM] `GHSA-v674-7268-hvqh`** `websocket-driver` `0.7.5` (fixed: `none`, UNREACHABLE_DORMANT)
 
 ### Secret Findings (Redacted)
 - **[CRITICAL] `ATRUSS-SEC-004`** at `cmd/util/testdata/test.key.pem:1` (`-----BEGIN ... PRIVATE KEY----- [REDACTED]`)
@@ -221,10 +221,10 @@ Showing top 60 representative components out of 280 across 4 module group(s):
 - **[CRITICAL] `ATRUSS-SEC-004`** at `docs/operator-manual/argocd-repo-creds.yaml:43` (`-----BEGIN ... PRIVATE KEY----- [REDACTED]`)
 - **[CRITICAL] `ATRUSS-SEC-004`** at `docs/operator-manual/argocd-repo-creds.yaml:61` (`-----BEGIN ... PRIVATE KEY----- [REDACTED]`)
 - **[CRITICAL] `ATRUSS-SEC-004`** at `docs/operator-manual/argocd-repositories.yaml:31` (`-----BEGIN ... PRIVATE KEY----- [REDACTED]`)
-- **[CRITICAL] `ATRUSS-SEC-004`** at `docs/operator-manual/declarative-setup.md:224` (`-----BEGIN ... PRIVATE KEY----- [REDACTED]`)
-- **[CRITICAL] `ATRUSS-SEC-004`** at `docs/operator-manual/declarative-setup.md:245` (`-----BEGIN ... PRIVATE KEY----- [REDACTED]`)
-- **[CRITICAL] `ATRUSS-SEC-004`** at `docs/operator-manual/declarative-setup.md:263` (`-----BEGIN ... PRIVATE KEY----- [REDACTED]`)
-- **[CRITICAL] `ATRUSS-SEC-004`** at `docs/operator-manual/declarative-setup.md:285` (`-----BEGIN ... PRIVATE KEY----- [REDACTED]`)
+- **[CRITICAL] `ATRUSS-SEC-004`** at `docs/operator-manual/declarative-setup.md:228` (`-----BEGIN ... PRIVATE KEY----- [REDACTED]`)
+- **[CRITICAL] `ATRUSS-SEC-004`** at `docs/operator-manual/declarative-setup.md:249` (`-----BEGIN ... PRIVATE KEY----- [REDACTED]`)
+- **[CRITICAL] `ATRUSS-SEC-004`** at `docs/operator-manual/declarative-setup.md:267` (`-----BEGIN ... PRIVATE KEY----- [REDACTED]`)
+- **[CRITICAL] `ATRUSS-SEC-004`** at `docs/operator-manual/declarative-setup.md:289` (`-----BEGIN ... PRIVATE KEY----- [REDACTED]`)
 - **[CRITICAL] `ATRUSS-SEC-004`** at `docs/operator-manual/notifications/services/github.md:48` (`-----BEGIN ... PRIVATE KEY----- [REDACTED]`)
 
 ### Inventory Sample
@@ -235,7 +235,7 @@ Showing top 60 representative components out of 280 across 4 module group(s):
 - `mkdocs-github-admonitions-plugin` `0.1.2` (PyPI, `docs/requirements.txt`)
 - `mkdocs-material` `7.1.8` (PyPI, `docs/requirements.txt`)
 - `pygments` `2.21.0` (PyPI, `docs/requirements.txt`)
-- `pymdown-extensions` `13.1.2` (PyPI, `docs/requirements.txt`)
+- `pymdown-extensions` `14.0.1` (PyPI, `docs/requirements.txt`)
 - `code.gitea.io/sdk/gitea` `0.25.1` (golang, `go.mod`)
 - `dario.cat/mergo` `1.0.2` (golang, `go.mod`)
 - `github.com/Azure/azure-sdk-for-go/sdk/azcore` `1.24.1` (golang, `go.mod`)
@@ -249,13 +249,13 @@ Showing top 60 representative components out of 280 across 4 module group(s):
 - `github.com/argoproj/argo-cd/gitops-engine/v3` `3.0.0-00010101000000-000000000000` (golang, `go.mod`)
 - `github.com/argoproj/notifications-engine` `0.5.1-0.20260923204536-04b5e2683e70` (golang, `go.mod`)
 - `github.com/argoproj/pkg/v2` `2.0.1` (golang, `go.mod`)
-- `github.com/aws/aws-sdk-go-v2` `1.49.0` (golang, `go.mod`)
-- `github.com/aws/aws-sdk-go-v2/config` `1.33.27` (golang, `go.mod`)
-- `github.com/aws/aws-sdk-go-v2/credentials` `1.21.8` (golang, `go.mod`)
-- `github.com/aws/aws-sdk-go-v2/service/codecommit` `1.44.11` (golang, `go.mod`)
-- `github.com/aws/aws-sdk-go-v2/service/resourcegroupstaggingapi` `1.42.3` (golang, `go.mod`)
-- `github.com/aws/aws-sdk-go-v2/service/sts` `1.55.0` (golang, `go.mod`)
-- `github.com/aws/smithy-go` `1.28.13` (golang, `go.mod`)
+- `github.com/aws/aws-sdk-go-v2` `1.50.0` (golang, `go.mod`)
+- `github.com/aws/aws-sdk-go-v2/config` `1.34.0` (golang, `go.mod`)
+- `github.com/aws/aws-sdk-go-v2/credentials` `1.22.0` (golang, `go.mod`)
+- `github.com/aws/aws-sdk-go-v2/service/codecommit` `1.46.0` (golang, `go.mod`)
+- `github.com/aws/aws-sdk-go-v2/service/resourcegroupstaggingapi` `1.44.0` (golang, `go.mod`)
+- `github.com/aws/aws-sdk-go-v2/service/sts` `1.57.0` (golang, `go.mod`)
+- `github.com/aws/smithy-go` `1.31.0` (golang, `go.mod`)
 - `github.com/bmatcuk/doublestar/v4` `4.10.7` (golang, `go.mod`)
 - `github.com/bombsimon/logrusr/v4` `4.2.0` (golang, `go.mod`)
 - ... (+1872 more dependencies)
@@ -270,11 +270,11 @@ flowchart LR
     classDef atlasJob fill:#171c22,stroke:#8d9199,stroke-width:1px,color:#dfe3eb
     classDef atlasTarget fill:#005227,stroke:#8bd99b,stroke-width:1.5px,color:#a7f6b6
     subgraph code_modules["Code Modules"]
+        mod_5a242534_e895_4548_a3d2_946a89fd400c["5a242534-e895-4548-a3d2-946a89fd400c"]:::atlasCategory
         mod_applicationset_examples_template_override_default["applicationset/examples/template-override/default"]:::atlasCategory
         mod_cmpserver_plugin_testdata_kustomize["cmpserver/plugin/testdata/kustomize"]:::atlasCategory
         mod_docs["docs"]:::atlasCategory
         mod_examples_plugins_helm["examples/plugins/helm"]:::atlasCategory
-        mod_f1856273_f02c_4a38_ba19_f7d4e4754831["f1856273-f02c-4a38-ba19-f7d4e4754831"]:::atlasCategory
         mod_gitops_engine["gitops-engine"]:::atlasCategory
         mod_gitops_engine_agent_manifests_base["gitops-engine/agent/manifests/base"]:::atlasCategory
         mod_hack["hack"]:::atlasCategory
@@ -355,6 +355,11 @@ flowchart LR
     job_ci_build_yaml_codegen -->|DEPLOYS_TO| env_kubernetes
     job_ci_build_yaml_test_e2e -->|DEPLOYS_TO| env_kubernetes
     job_e2e_shuffle_yaml_shuffle -->|DEPLOYS_TO| env_kubernetes
+    mod_5a242534_e895_4548_a3d2_946a89fd400c -->|DEPLOYED_BY| job_image_reuse_yaml_publish
+    mod_5a242534_e895_4548_a3d2_946a89fd400c -->|PACKAGED_BY| art_Dockerfile
+    mod_5a242534_e895_4548_a3d2_946a89fd400c -->|PACKAGED_BY| art_Dockerfile_dev
+    mod_5a242534_e895_4548_a3d2_946a89fd400c -->|PACKAGED_BY| art_Dockerfile_tilt
+    mod_5a242534_e895_4548_a3d2_946a89fd400c -->|PACKAGED_BY| art_Dockerfile_ui_tilt
     mod_applicationset_examples_template_override_default -->|PACKAGED_BY| art_Dockerfile
     mod_cmpserver_plugin_testdata_kustomize -->|PACKAGED_BY| art_Dockerfile
     mod_cmpserver_plugin_testdata_kustomize -->|PACKAGED_BY| art_Dockerfile_tilt
@@ -365,11 +370,6 @@ flowchart LR
     mod_examples_plugins_helm -->|PACKAGED_BY| art_Dockerfile
     mod_examples_plugins_helm -->|PACKAGED_BY| art_Dockerfile_tilt
     mod_examples_plugins_helm -->|PACKAGED_BY| art_test_container_Dockerfile
-    mod_f1856273_f02c_4a38_ba19_f7d4e4754831 -->|DEPLOYED_BY| job_image_reuse_yaml_publish
-    mod_f1856273_f02c_4a38_ba19_f7d4e4754831 -->|PACKAGED_BY| art_Dockerfile
-    mod_f1856273_f02c_4a38_ba19_f7d4e4754831 -->|PACKAGED_BY| art_Dockerfile_dev
-    mod_f1856273_f02c_4a38_ba19_f7d4e4754831 -->|PACKAGED_BY| art_Dockerfile_tilt
-    mod_f1856273_f02c_4a38_ba19_f7d4e4754831 -->|PACKAGED_BY| art_Dockerfile_ui_tilt
     mod_gitops_engine -->|BUILT_BY| job_ci_build_yaml_analyze
     mod_gitops_engine -->|DEPLOYED_BY| job_init_release_yaml_prepare_release
     mod_gitops_engine -->|DEPLOYED_BY| job_release_yaml_post_release
@@ -452,6 +452,7 @@ flowchart LR
     mod_test_e2e_testdata_https_kustomize_base_local -->|PACKAGED_BY| art_Dockerfile_tilt
     mod_test_e2e_testdata_https_kustomize_base_local -->|PACKAGED_BY| art_test_container_Dockerfile
     mod_test_e2e_testdata_https_kustomize_base_local -->|PACKAGED_BY| art_test_remote_Dockerfile
+    mod_test_e2e_testdata_https_kustomize_base_remote -->|PACKAGED_BY| art_Dockerfile
     mod_test_e2e_testdata_https_kustomize_base_remote -->|PACKAGED_BY| art_test_remote_Dockerfile
     mod_test_e2e_testdata_kustomize -->|PACKAGED_BY| art_Dockerfile
     mod_test_e2e_testdata_kustomize -->|PACKAGED_BY| art_Dockerfile_tilt
@@ -461,11 +462,13 @@ flowchart LR
     mod_test_e2e_testdata_ssh_kustomize_base_local -->|PACKAGED_BY| art_Dockerfile_tilt
     mod_test_e2e_testdata_ssh_kustomize_base_local -->|PACKAGED_BY| art_test_container_Dockerfile
     mod_test_e2e_testdata_ssh_kustomize_base_local -->|PACKAGED_BY| art_test_remote_Dockerfile
+    mod_test_e2e_testdata_ssh_kustomize_base_remote -->|PACKAGED_BY| art_Dockerfile
     mod_test_e2e_testdata_ssh_kustomize_base_remote -->|PACKAGED_BY| art_test_remote_Dockerfile
     mod_test_manifests_base -->|PACKAGED_BY| art_Dockerfile
     mod_test_manifests_base -->|PACKAGED_BY| art_Dockerfile_dev
     mod_test_manifests_base -->|PACKAGED_BY| art_hack_Dockerfile_dev_tools
     mod_test_manifests_cmp -->|PACKAGED_BY| art_Dockerfile
+    mod_test_remote -->|PACKAGED_BY| art_Dockerfile
     mod_test_remote -->|PACKAGED_BY| art_test_remote_Dockerfile
     mod_ui -->|BUILT_BY| job_cherry_pick_single_yml_cherry_pick
     mod_ui -->|BUILT_BY| job_ci_build_yaml_build_go
@@ -530,6 +533,11 @@ flowchart LR
 - `ci-build.yaml#codegen` (ci_job) --[DEPLOYS_TO]--> `kubernetes` (environment)
 - `ci-build.yaml#test-e2e` (ci_job) --[DEPLOYS_TO]--> `kubernetes` (environment)
 - `e2e-shuffle.yaml#shuffle` (ci_job) --[DEPLOYS_TO]--> `kubernetes` (environment)
+- `5a242534-e895-4548-a3d2-946a89fd400c` (code_module) --[DEPLOYED_BY]--> `image-reuse.yaml#publish` (ci_job)
+- `5a242534-e895-4548-a3d2-946a89fd400c` (code_module) --[PACKAGED_BY]--> `Dockerfile` (container)
+- `5a242534-e895-4548-a3d2-946a89fd400c` (code_module) --[PACKAGED_BY]--> `Dockerfile.dev` (container)
+- `5a242534-e895-4548-a3d2-946a89fd400c` (code_module) --[PACKAGED_BY]--> `Dockerfile.tilt` (container)
+- `5a242534-e895-4548-a3d2-946a89fd400c` (code_module) --[PACKAGED_BY]--> `Dockerfile.ui.tilt` (container)
 - `applicationset/examples/template-override/default` (code_module) --[PACKAGED_BY]--> `Dockerfile` (container)
 - `cmpserver/plugin/testdata/kustomize` (code_module) --[PACKAGED_BY]--> `Dockerfile` (container)
 - `cmpserver/plugin/testdata/kustomize` (code_module) --[PACKAGED_BY]--> `Dockerfile.tilt` (container)
@@ -540,11 +548,6 @@ flowchart LR
 - `examples/plugins/helm` (code_module) --[PACKAGED_BY]--> `Dockerfile` (container)
 - `examples/plugins/helm` (code_module) --[PACKAGED_BY]--> `Dockerfile.tilt` (container)
 - `examples/plugins/helm` (code_module) --[PACKAGED_BY]--> `test/container/Dockerfile` (container)
-- `f1856273-f02c-4a38-ba19-f7d4e4754831` (code_module) --[DEPLOYED_BY]--> `image-reuse.yaml#publish` (ci_job)
-- `f1856273-f02c-4a38-ba19-f7d4e4754831` (code_module) --[PACKAGED_BY]--> `Dockerfile` (container)
-- `f1856273-f02c-4a38-ba19-f7d4e4754831` (code_module) --[PACKAGED_BY]--> `Dockerfile.dev` (container)
-- `f1856273-f02c-4a38-ba19-f7d4e4754831` (code_module) --[PACKAGED_BY]--> `Dockerfile.tilt` (container)
-- `f1856273-f02c-4a38-ba19-f7d4e4754831` (code_module) --[PACKAGED_BY]--> `Dockerfile.ui.tilt` (container)
 - `gitops-engine` (code_module) --[BUILT_BY]--> `ci-build.yaml#analyze` (ci_job)
 - `gitops-engine` (code_module) --[DEPLOYED_BY]--> `init-release.yaml#prepare-release` (ci_job)
 - `gitops-engine` (code_module) --[DEPLOYED_BY]--> `release.yaml#post-release` (ci_job)

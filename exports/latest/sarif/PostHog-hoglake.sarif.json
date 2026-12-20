@@ -833,7 +833,7 @@
                 },
                 "region": {
                   "startLine": 67,
-                  "endLine": 86
+                  "endLine": 88
                 }
               }
             }
@@ -859,8 +859,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 210,
-                  "endLine": 265
+                  "startLine": 414,
+                  "endLine": 469
                 }
               }
             }
@@ -1579,7 +1579,7 @@
           "ruleId": "ATRUSS-ARCH-005",
           "level": "warning",
           "message": {
-            "text": "Repository duplication_pct (81.45) exceeds policy threshold (15.0)."
+            "text": "Repository duplication_pct (81.2) exceeds policy threshold (15.0)."
           },
           "locations": [
             {
@@ -1605,7 +1605,7 @@
           "ruleId": "ATRUSS-ARCH-005",
           "level": "warning",
           "message": {
-            "text": "Repository max_cognitive_complexity (626.0) exceeds policy threshold (25.0)."
+            "text": "Repository max_cognitive_complexity (610.0) exceeds policy threshold (25.0)."
           },
           "locations": [
             {
@@ -1631,7 +1631,7 @@
           "ruleId": "ATRUSS-ARCH-005",
           "level": "warning",
           "message": {
-            "text": "Repository max_cyclomatic_complexity (1022.0) exceeds policy threshold (20.0)."
+            "text": "Repository max_cyclomatic_complexity (480.0) exceeds policy threshold (20.0)."
           },
           "locations": [
             {
@@ -1696,60 +1696,6 @@
                 "region": {
                   "startLine": 67,
                   "endLine": 67
-                }
-              }
-            }
-          ],
-          "properties": {
-            "severity": "HIGH",
-            "category": "secret",
-            "repository": "PostHog/hoglake",
-            "remediation": "Remove hardcoded credential and use secret management."
-          }
-        },
-        {
-          "ruleId": "ATRUSS-SEC-005",
-          "level": "error",
-          "message": {
-            "text": "High-entropy credential candidate (H=4.64 > 4.5) detected. Snippet: private const val TOKEN = \"eyJh***REDACTED***\""
-          },
-          "locations": [
-            {
-              "physicalLocation": {
-                "artifactLocation": {
-                  "uri": "server/src/test/kotlin/com/posthog/hoglake/hoglite/HogliteScopedNamespaceClientTest.kt",
-                  "uriBaseId": "%SRCROOT%"
-                },
-                "region": {
-                  "startLine": 1075,
-                  "endLine": 1075
-                }
-              }
-            }
-          ],
-          "properties": {
-            "severity": "HIGH",
-            "category": "secret",
-            "repository": "PostHog/hoglake",
-            "remediation": "Remove hardcoded credential and use secret management."
-          }
-        },
-        {
-          "ruleId": "ATRUSS-SEC-005",
-          "level": "error",
-          "message": {
-            "text": "High-entropy credential candidate (H=4.59 > 4.5) detected. Snippet: private const val OTHER_TOKEN = \"eyJh***REDACTED***\""
-          },
-          "locations": [
-            {
-              "physicalLocation": {
-                "artifactLocation": {
-                  "uri": "server/src/test/kotlin/com/posthog/hoglake/hoglite/HogliteScopedNamespaceClientTest.kt",
-                  "uriBaseId": "%SRCROOT%"
-                },
-                "region": {
-                  "startLine": 1076,
-                  "endLine": 1076
                 }
               }
             }

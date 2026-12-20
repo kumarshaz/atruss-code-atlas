@@ -1,19 +1,19 @@
 {
   "repository": "apache/parquet-java",
-  "sha": "4c21cb6e1c23e2ad31999d5a45053ad044f8427a",
+  "sha": "ff4201876590afcbec8a79937f6bcb595fdb2901",
   "ecosystem": "Java",
   "metrics": {
-    "files_analyzed": 978,
-    "loc": 234703,
-    "sloc": 165899,
+    "files_analyzed": 977,
+    "loc": 235886,
+    "sloc": 167021,
     "component_count": 18,
     "avg_cyclomatic_complexity": 1.7,
     "max_cyclomatic_complexity": 56,
     "ast_engine": "tree-sitter",
     "avg_cognitive_complexity": 0.96,
     "max_cognitive_complexity": 77,
-    "duplication_pct": 93.51,
-    "dead_code_count": 90,
+    "duplication_pct": 93.49,
+    "dead_code_count": 91,
     "dead_code_symbols": [
       {
         "name": "List3Levels",
@@ -23,7 +23,7 @@
       {
         "name": "getRepeated",
         "file": "parquet-arrow/src/main/java/org/apache/parquet/arrow/schema/List3Levels.java",
-        "line": 70
+        "line": 71
       },
       {
         "name": "Map3Levels",
@@ -269,9 +269,9 @@
     "file_complexities": [
       {
         "file": "parquet-hadoop/src/main/java/org/apache/parquet/format/converter/ParquetMetadataConverter.java",
-        "loc": 2743,
-        "cyclomatic": 256,
-        "cognitive": 461
+        "loc": 2767,
+        "cyclomatic": 265,
+        "cognitive": 468
       },
       {
         "file": "parquet-hadoop/src/main/java/org/apache/parquet/hadoop/ParquetFileReader.java",
@@ -311,9 +311,9 @@
       },
       {
         "file": "parquet-avro/src/main/java/org/apache/parquet/avro/AvroSchemaConverter.java",
-        "loc": 698,
-        "cyclomatic": 98,
-        "cognitive": 160
+        "loc": 701,
+        "cyclomatic": 99,
+        "cognitive": 161
       },
       {
         "file": "parquet-hadoop/src/test/java/org/apache/parquet/hadoop/TestEncryptionOptions.java",
@@ -377,13 +377,13 @@
       },
       {
         "file": "parquet-arrow/src/main/java/org/apache/parquet/arrow/schema/SchemaConverter.java",
-        "loc": 933,
+        "loc": 948,
         "cyclomatic": 60,
         "cognitive": 94
       },
       {
         "file": "parquet-protobuf/src/main/java/org/apache/parquet/proto/ProtoWriteSupport.java",
-        "loc": 805,
+        "loc": 804,
         "cyclomatic": 68,
         "cognitive": 91
       },
@@ -407,15 +407,15 @@
       },
       {
         "file": "parquet-hadoop/src/test/java/org/apache/parquet/hadoop/TestParquetWriter.java",
-        "loc": 1481,
-        "cyclomatic": 56,
-        "cognitive": 85
+        "loc": 1491,
+        "cyclomatic": 57,
+        "cognitive": 86
       },
       {
-        "file": "parquet-protobuf/src/main/java/org/apache/parquet/proto/ProtoMessageConverter.java",
-        "loc": 972,
-        "cyclomatic": 67,
-        "cognitive": 83
+        "file": "parquet-column/src/main/java/org/apache/parquet/io/RecordReaderImplementation.java",
+        "loc": 517,
+        "cyclomatic": 54,
+        "cognitive": 85
       }
     ],
     "import_edges": [
@@ -423,6 +423,11 @@
         "source_file": "parquet-arrow/src/main/java/org/apache/parquet/arrow/schema/List3Levels.java",
         "target_symbol": "GroupType",
         "confidence": 1.0
+      },
+      {
+        "source_file": "parquet-arrow/src/main/java/org/apache/parquet/arrow/schema/List3Levels.java",
+        "target_symbol": "ListLogicalTypeAnnotation",
+        "confidence": 0.8
       },
       {
         "source_file": "parquet-arrow/src/main/java/org/apache/parquet/arrow/schema/List3Levels.java",
@@ -477,11 +482,6 @@
       {
         "source_file": "parquet-arrow/src/main/java/org/apache/parquet/arrow/schema/List3Levels.java",
         "target_symbol": "list",
-        "confidence": 0.8
-      },
-      {
-        "source_file": "parquet-arrow/src/main/java/org/apache/parquet/arrow/schema/List3Levels.java",
-        "target_symbol": "listType",
         "confidence": 0.8
       },
       {
@@ -663,6 +663,11 @@
         "source_file": "parquet-arrow/src/main/java/org/apache/parquet/arrow/schema/SchemaConverter.java",
         "target_symbol": "FieldType",
         "confidence": 0.5
+      },
+      {
+        "source_file": "parquet-arrow/src/main/java/org/apache/parquet/arrow/schema/SchemaConverter.java",
+        "target_symbol": "FiniteVectorLogicalTypeAnnotation",
+        "confidence": 0.8
       },
       {
         "source_file": "parquet-arrow/src/main/java/org/apache/parquet/arrow/schema/SchemaConverter.java",
@@ -913,11 +918,6 @@
         "source_file": "parquet-arrow/src/main/java/org/apache/parquet/arrow/schema/SchemaConverter.java",
         "target_symbol": "Utf8",
         "confidence": 0.5
-      },
-      {
-        "source_file": "parquet-arrow/src/main/java/org/apache/parquet/arrow/schema/SchemaConverter.java",
-        "target_symbol": "accept",
-        "confidence": 0.8
       }
     ],
     "test_file_count": 404,
@@ -1901,24 +1901,24 @@
     }
   ],
   "scorecard": {
-    "overall_score": 33.48,
+    "overall_score": 33.5,
     "overall_grade": "F",
-    "technical_debt_score": 66.52,
-    "remediation_hours": 364.33,
+    "technical_debt_score": 66.5,
+    "remediation_hours": 358.57,
     "dimensions": {
       "code_quality": {
         "name": "Code Quality",
         "score": 30.0,
         "grade": "F",
         "weight": 0.2,
-        "details": "avg_cc=1.70, max_cc=56, duplication=93.51%, dead_code=90"
+        "details": "avg_cc=1.70, max_cc=56, duplication=93.49%, dead_code=91"
       },
       "security": {
         "name": "Security",
         "score": 0.0,
         "grade": "F",
         "weight": 0.2,
-        "details": "vulnerabilities=257, secrets=0, pipeline_security_findings=0"
+        "details": "vulnerabilities=251, secrets=0, pipeline_security_findings=0"
       },
       "maintainability": {
         "name": "Maintainability",
@@ -1936,10 +1936,10 @@
       },
       "dependency_health": {
         "name": "Dependency Health",
-        "score": 76.23,
+        "score": 76.35,
         "grade": "C",
         "weight": 0.15,
-        "details": "dependencies=171, outdated=0, vulnerable=30, has_lockfile=False"
+        "details": "dependencies=156, outdated=0, vulnerable=27, has_lockfile=False"
       },
       "pipeline_health": {
         "name": "Pipeline Health",
@@ -1978,25 +1978,12 @@
       "vulnerability_ids": []
     },
     {
-      "name": "org.apache.parquet:parquet-column",
-      "version": "",
-      "ecosystem": "Maven",
-      "purl": "pkg:maven/org.apache.parquet/parquet-column",
-      "manifest_file": "parquet-arrow/pom.xml",
-      "line": 50,
-      "is_direct": true,
-      "license": null,
-      "is_outdated": false,
-      "latest_version": null,
-      "vulnerability_ids": []
-    },
-    {
       "name": "org.apache.parquet:parquet-common",
       "version": "",
       "ecosystem": "Maven",
       "purl": "pkg:maven/org.apache.parquet/parquet-common",
       "manifest_file": "parquet-arrow/pom.xml",
-      "line": 57,
+      "line": 50,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -2009,7 +1996,7 @@
       "ecosystem": "Maven",
       "purl": "pkg:maven/org.slf4j/slf4j-simple",
       "manifest_file": "parquet-arrow/pom.xml",
-      "line": 63,
+      "line": 56,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -2022,7 +2009,7 @@
       "ecosystem": "Maven",
       "purl": "pkg:maven/org.apache.parquet/parquet-hadoop",
       "manifest_file": "parquet-arrow/pom.xml",
-      "line": 69,
+      "line": 62,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -2035,7 +2022,7 @@
       "ecosystem": "Maven",
       "purl": "pkg:maven/org.apache.hadoop/hadoop-common",
       "manifest_file": "parquet-arrow/pom.xml",
-      "line": 75,
+      "line": 68,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -2061,7 +2048,7 @@
       "ecosystem": "Maven",
       "purl": "pkg:maven/org.apache.hadoop/hadoop-mapreduce-client-core",
       "manifest_file": "parquet-arrow/pom.xml",
-      "line": 80,
+      "line": 73,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -2239,25 +2226,12 @@
       ]
     },
     {
-      "name": "org.apache.parquet:parquet-column",
-      "version": "",
-      "ecosystem": "Maven",
-      "purl": "pkg:maven/org.apache.parquet/parquet-column",
-      "manifest_file": "parquet-avro/pom.xml",
-      "line": 92,
-      "is_direct": true,
-      "license": null,
-      "is_outdated": false,
-      "latest_version": null,
-      "vulnerability_ids": []
-    },
-    {
       "name": "org.slf4j:slf4j-simple",
       "version": "",
       "ecosystem": "Maven",
       "purl": "pkg:maven/org.slf4j/slf4j-simple",
       "manifest_file": "parquet-avro/pom.xml",
-      "line": 99,
+      "line": 92,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -2270,7 +2244,7 @@
       "ecosystem": "Maven",
       "purl": "pkg:maven/org.apache.parquet/parquet-hadoop",
       "manifest_file": "parquet-avro/pom.xml",
-      "line": 105,
+      "line": 98,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -2283,7 +2257,7 @@
       "ecosystem": "Maven",
       "purl": "pkg:maven/org.mockito/mockito-core",
       "manifest_file": "parquet-avro/pom.xml",
-      "line": 112,
+      "line": 105,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -2432,7 +2406,7 @@
       "ecosystem": "Maven",
       "purl": "pkg:maven/org.apache.parquet/parquet-avro",
       "manifest_file": "parquet-cli/pom.xml",
-      "line": 83,
+      "line": 48,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -2448,7 +2422,7 @@
       "ecosystem": "Maven",
       "purl": "pkg:maven/org.apache.parquet/parquet-protobuf",
       "manifest_file": "parquet-cli/pom.xml",
-      "line": 90,
+      "line": 103,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -2461,7 +2435,7 @@
       "ecosystem": "Maven",
       "purl": "pkg:maven/com.google.protobuf/protobuf-java@4.36.2",
       "manifest_file": "parquet-cli/pom.xml",
-      "line": 97,
+      "line": 110,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -2474,7 +2448,7 @@
       "ecosystem": "Maven",
       "purl": "pkg:maven/org.apache.parquet/parquet-protobuf",
       "manifest_file": "parquet-cli/pom.xml",
-      "line": 103,
+      "line": 117,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -2487,7 +2461,7 @@
       "ecosystem": "Maven",
       "purl": "pkg:maven/org.apache.parquet/parquet-format-structures",
       "manifest_file": "parquet-cli/pom.xml",
-      "line": 110,
+      "line": 123,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -2500,7 +2474,7 @@
       "ecosystem": "Maven",
       "purl": "pkg:maven/org.apache.parquet/parquet-common",
       "manifest_file": "parquet-cli/pom.xml",
-      "line": 115,
+      "line": 130,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -2513,7 +2487,7 @@
       "ecosystem": "Maven",
       "purl": "pkg:maven/org.apache.parquet/parquet-column",
       "manifest_file": "parquet-cli/pom.xml",
-      "line": 120,
+      "line": 135,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -2526,7 +2500,7 @@
       "ecosystem": "Maven",
       "purl": "pkg:maven/org.apache.parquet/parquet-hadoop",
       "manifest_file": "parquet-cli/pom.xml",
-      "line": 125,
+      "line": 140,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -2539,7 +2513,7 @@
       "ecosystem": "Maven",
       "purl": "pkg:maven/org.apache.avro/avro",
       "manifest_file": "parquet-cli/pom.xml",
-      "line": 130,
+      "line": 145,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -2555,20 +2529,7 @@
       "ecosystem": "Maven",
       "purl": "pkg:maven/org.tukaani/xz",
       "manifest_file": "parquet-cli/pom.xml",
-      "line": 135,
-      "is_direct": true,
-      "license": null,
-      "is_outdated": false,
-      "latest_version": null,
-      "vulnerability_ids": []
-    },
-    {
-      "name": "com.github.luben:zstd-jni",
-      "version": "",
-      "ecosystem": "Maven",
-      "purl": "pkg:maven/com.github.luben/zstd-jni",
-      "manifest_file": "parquet-cli/pom.xml",
-      "line": 141,
+      "line": 150,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -2581,7 +2542,7 @@
       "ecosystem": "Maven",
       "purl": "pkg:maven/org.slf4j/slf4j-api",
       "manifest_file": "parquet-cli/pom.xml",
-      "line": 147,
+      "line": 155,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -2594,7 +2555,7 @@
       "ecosystem": "Maven",
       "purl": "pkg:maven/net.sf.opencsv/opencsv",
       "manifest_file": "parquet-cli/pom.xml",
-      "line": 152,
+      "line": 161,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -2607,7 +2568,7 @@
       "ecosystem": "Maven",
       "purl": "pkg:maven/org.apache.commons/commons-text",
       "manifest_file": "parquet-cli/pom.xml",
-      "line": 157,
+      "line": 166,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -2622,7 +2583,7 @@
       "ecosystem": "Maven",
       "purl": "pkg:maven/org.apache.parquet/parquet-jackson",
       "manifest_file": "parquet-cli/pom.xml",
-      "line": 162,
+      "line": 171,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -2635,7 +2596,7 @@
       "ecosystem": "Maven",
       "purl": "pkg:maven/${jackson.groupId}/jackson-databind",
       "manifest_file": "parquet-cli/pom.xml",
-      "line": 168,
+      "line": 176,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -2648,7 +2609,7 @@
       "ecosystem": "Maven",
       "purl": "pkg:maven/${jackson.groupId}/jackson-core",
       "manifest_file": "parquet-cli/pom.xml",
-      "line": 173,
+      "line": 182,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -2661,7 +2622,7 @@
       "ecosystem": "Maven",
       "purl": "pkg:maven/${jackson.groupId}/jackson-annotations",
       "manifest_file": "parquet-cli/pom.xml",
-      "line": 178,
+      "line": 187,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -2674,7 +2635,7 @@
       "ecosystem": "Maven",
       "purl": "pkg:maven/${jackson.datatype.groupId}/jackson-datatype-jsr310",
       "manifest_file": "parquet-cli/pom.xml",
-      "line": 183,
+      "line": 192,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -2687,7 +2648,7 @@
       "ecosystem": "Maven",
       "purl": "pkg:maven/com.beust/jcommander",
       "manifest_file": "parquet-cli/pom.xml",
-      "line": 188,
+      "line": 197,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -2700,7 +2661,7 @@
       "ecosystem": "Maven",
       "purl": "pkg:maven/org.slf4j/slf4j-log4j12",
       "manifest_file": "parquet-cli/pom.xml",
-      "line": 193,
+      "line": 202,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -2713,7 +2674,7 @@
       "ecosystem": "Maven",
       "purl": "pkg:maven/com.google.guava/guava",
       "manifest_file": "parquet-cli/pom.xml",
-      "line": 199,
+      "line": 207,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -2731,7 +2692,7 @@
       "ecosystem": "Maven",
       "purl": "pkg:maven/org.apache.hadoop/hadoop-client",
       "manifest_file": "parquet-cli/pom.xml",
-      "line": 205,
+      "line": 213,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -2750,7 +2711,7 @@
       "ecosystem": "Maven",
       "purl": "pkg:maven/org.apache.hadoop/hadoop-common",
       "manifest_file": "parquet-cli/pom.xml",
-      "line": 210,
+      "line": 219,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -2776,7 +2737,7 @@
       "ecosystem": "Maven",
       "purl": "pkg:maven/org.apache.thrift/libthrift",
       "manifest_file": "parquet-cli/pom.xml",
-      "line": 215,
+      "line": 224,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -2798,7 +2759,7 @@
       "ecosystem": "Maven",
       "purl": "pkg:maven/com.google.code.findbugs/jsr305",
       "manifest_file": "parquet-cli/pom.xml",
-      "line": 221,
+      "line": 229,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -2811,7 +2772,7 @@
       "ecosystem": "Maven",
       "purl": "pkg:maven/log4j/log4j@1.2.17",
       "manifest_file": "parquet-cli/pom.xml",
-      "line": 227,
+      "line": 235,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -2826,25 +2787,12 @@
       ]
     },
     {
-      "name": "commons-io:commons-io",
-      "version": "2.22.0",
-      "ecosystem": "Maven",
-      "purl": "pkg:maven/commons-io/commons-io@2.22.0",
-      "manifest_file": "parquet-cli/pom.xml",
-      "line": 233,
-      "is_direct": true,
-      "license": null,
-      "is_outdated": false,
-      "latest_version": null,
-      "vulnerability_ids": []
-    },
-    {
       "name": "commons-logging:commons-logging",
       "version": "1.4.0",
       "ecosystem": "Maven",
       "purl": "pkg:maven/commons-logging/commons-logging@1.4.0",
       "manifest_file": "parquet-cli/pom.xml",
-      "line": 239,
+      "line": 241,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -2865,10 +2813,10 @@
       "vulnerability_ids": []
     },
     {
-      "name": "org.apache.parquet:parquet-common",
+      "name": "org.apache.parquet:parquet-encoding",
       "version": "",
       "ecosystem": "Maven",
-      "purl": "pkg:maven/org.apache.parquet/parquet-common",
+      "purl": "pkg:maven/org.apache.parquet/parquet-encoding",
       "manifest_file": "parquet-column/pom.xml",
       "line": 44,
       "is_direct": true,
@@ -2883,20 +2831,7 @@
       "ecosystem": "Maven",
       "purl": "pkg:maven/org.apache.parquet/parquet-encoding",
       "manifest_file": "parquet-column/pom.xml",
-      "line": 51,
-      "is_direct": true,
-      "license": null,
-      "is_outdated": false,
-      "latest_version": null,
-      "vulnerability_ids": []
-    },
-    {
-      "name": "org.apache.parquet:parquet-encoding",
-      "version": "",
-      "ecosystem": "Maven",
-      "purl": "pkg:maven/org.apache.parquet/parquet-encoding",
-      "manifest_file": "parquet-column/pom.xml",
-      "line": 56,
+      "line": 49,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -2909,7 +2844,7 @@
       "ecosystem": "Maven",
       "purl": "pkg:maven/it.unimi.dsi/fastutil",
       "manifest_file": "parquet-column/pom.xml",
-      "line": 63,
+      "line": 56,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -2922,7 +2857,7 @@
       "ecosystem": "Maven",
       "purl": "pkg:maven/net.openhft/zero-allocation-hashing",
       "manifest_file": "parquet-column/pom.xml",
-      "line": 68,
+      "line": 61,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -2935,7 +2870,7 @@
       "ecosystem": "Maven",
       "purl": "pkg:maven/org.slf4j/slf4j-api",
       "manifest_file": "parquet-column/pom.xml",
-      "line": 73,
+      "line": 66,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -2948,20 +2883,7 @@
       "ecosystem": "Maven",
       "purl": "pkg:maven/org.locationtech.jts/jts-core",
       "manifest_file": "parquet-column/pom.xml",
-      "line": 79,
-      "is_direct": true,
-      "license": null,
-      "is_outdated": false,
-      "latest_version": null,
-      "vulnerability_ids": []
-    },
-    {
-      "name": "com.carrotsearch:junit-benchmarks",
-      "version": "0.7.2",
-      "ecosystem": "Maven",
-      "purl": "pkg:maven/com.carrotsearch/junit-benchmarks@0.7.2",
-      "manifest_file": "parquet-column/pom.xml",
-      "line": 85,
+      "line": 72,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -2974,35 +2896,7 @@
       "ecosystem": "Maven",
       "purl": "pkg:maven/org.mockito/mockito-core",
       "manifest_file": "parquet-column/pom.xml",
-      "line": 91,
-      "is_direct": true,
-      "license": null,
-      "is_outdated": false,
-      "latest_version": null,
-      "vulnerability_ids": []
-    },
-    {
-      "name": "org.apache.commons:commons-lang3",
-      "version": "",
-      "ecosystem": "Maven",
-      "purl": "pkg:maven/org.apache.commons/commons-lang3",
-      "manifest_file": "parquet-column/pom.xml",
-      "line": 97,
-      "is_direct": true,
-      "license": null,
-      "is_outdated": false,
-      "latest_version": null,
-      "vulnerability_ids": [
-        "GHSA-j288-q9x7-2f5v"
-      ]
-    },
-    {
-      "name": "org.junit.jupiter:junit-jupiter-migrationsupport",
-      "version": "",
-      "ecosystem": "Maven",
-      "purl": "pkg:maven/org.junit.jupiter/junit-jupiter-migrationsupport",
-      "manifest_file": "parquet-column/pom.xml",
-      "line": 103,
+      "line": 78,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -3054,7 +2948,7 @@
       "ecosystem": "Maven",
       "purl": "pkg:maven/org.slf4j/slf4j-simple",
       "manifest_file": "parquet-common/pom.xml",
-      "line": 58,
+      "line": 65,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -3067,7 +2961,7 @@
       "ecosystem": "Maven",
       "purl": "pkg:maven/org.mockito/mockito-core",
       "manifest_file": "parquet-common/pom.xml",
-      "line": 65,
+      "line": 72,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -3316,7 +3210,7 @@
       "ecosystem": "Maven",
       "purl": "pkg:maven/org.apache.parquet/parquet-jackson",
       "manifest_file": "parquet-hadoop/pom.xml",
-      "line": 123,
+      "line": 117,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -3329,7 +3223,7 @@
       "ecosystem": "Maven",
       "purl": "pkg:maven/${jackson.groupId}/jackson-core",
       "manifest_file": "parquet-hadoop/pom.xml",
-      "line": 129,
+      "line": 123,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -3342,7 +3236,7 @@
       "ecosystem": "Maven",
       "purl": "pkg:maven/${jackson.groupId}/jackson-annotations",
       "manifest_file": "parquet-hadoop/pom.xml",
-      "line": 134,
+      "line": 128,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -3355,7 +3249,7 @@
       "ecosystem": "Maven",
       "purl": "pkg:maven/${jackson.groupId}/jackson-databind",
       "manifest_file": "parquet-hadoop/pom.xml",
-      "line": 139,
+      "line": 133,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -3368,7 +3262,7 @@
       "ecosystem": "Maven",
       "purl": "pkg:maven/org.xerial.snappy/snappy-java@1.1.10.12",
       "manifest_file": "parquet-hadoop/pom.xml",
-      "line": 144,
+      "line": 138,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -3381,7 +3275,7 @@
       "ecosystem": "Maven",
       "purl": "pkg:maven/org.locationtech.jts/jts-core",
       "manifest_file": "parquet-hadoop/pom.xml",
-      "line": 151,
+      "line": 145,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -3394,7 +3288,7 @@
       "ecosystem": "Maven",
       "purl": "pkg:maven/io.airlift/aircompressor@2.0.3",
       "manifest_file": "parquet-hadoop/pom.xml",
-      "line": 157,
+      "line": 151,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -3407,7 +3301,7 @@
       "ecosystem": "Maven",
       "purl": "pkg:maven/commons-pool/commons-pool@1.6",
       "manifest_file": "parquet-hadoop/pom.xml",
-      "line": 162,
+      "line": 156,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -3420,7 +3314,7 @@
       "ecosystem": "Maven",
       "purl": "pkg:maven/com.github.luben/zstd-jni",
       "manifest_file": "parquet-hadoop/pom.xml",
-      "line": 167,
+      "line": 161,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -3433,7 +3327,7 @@
       "ecosystem": "Maven",
       "purl": "pkg:maven/com.aayushatharva.brotli4j/brotli4j",
       "manifest_file": "parquet-hadoop/pom.xml",
-      "line": 172,
+      "line": 166,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -3446,7 +3340,7 @@
       "ecosystem": "Maven",
       "purl": "pkg:maven/com.google.guava/guava",
       "manifest_file": "parquet-hadoop/pom.xml",
-      "line": 179,
+      "line": 173,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -3464,7 +3358,7 @@
       "ecosystem": "Maven",
       "purl": "pkg:maven/org.mockito/mockito-core",
       "manifest_file": "parquet-hadoop/pom.xml",
-      "line": 185,
+      "line": 179,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -3477,7 +3371,7 @@
       "ecosystem": "Maven",
       "purl": "pkg:maven/org.slf4j/slf4j-simple",
       "manifest_file": "parquet-hadoop/pom.xml",
-      "line": 191,
+      "line": 185,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -3490,7 +3384,7 @@
       "ecosystem": "Maven",
       "purl": "pkg:maven/com.squareup.okhttp3/okhttp-jvm@5.5.1",
       "manifest_file": "parquet-hadoop/pom.xml",
-      "line": 197,
+      "line": 191,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -3503,20 +3397,7 @@
       "ecosystem": "Maven",
       "purl": "pkg:maven/org.slf4j/slf4j-api",
       "manifest_file": "parquet-hadoop/pom.xml",
-      "line": 203,
-      "is_direct": true,
-      "license": null,
-      "is_outdated": false,
-      "latest_version": null,
-      "vulnerability_ids": []
-    },
-    {
-      "name": "commons-io:commons-io",
-      "version": "2.22.0",
-      "ecosystem": "Maven",
-      "purl": "pkg:maven/commons-io/commons-io@2.22.0",
-      "manifest_file": "parquet-hadoop/pom.xml",
-      "line": 208,
+      "line": 197,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -3529,27 +3410,12 @@
       "ecosystem": "Maven",
       "purl": "pkg:maven/net.openhft/zero-allocation-hashing",
       "manifest_file": "parquet-hadoop/pom.xml",
-      "line": 214,
+      "line": 202,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
       "latest_version": null,
       "vulnerability_ids": []
-    },
-    {
-      "name": "org.apache.commons:commons-lang3",
-      "version": "",
-      "ecosystem": "Maven",
-      "purl": "pkg:maven/org.apache.commons/commons-lang3",
-      "manifest_file": "parquet-hadoop/pom.xml",
-      "line": 220,
-      "is_direct": true,
-      "license": null,
-      "is_outdated": false,
-      "latest_version": null,
-      "vulnerability_ids": [
-        "GHSA-j288-q9x7-2f5v"
-      ]
     },
     {
       "name": "com.fasterxml.jackson.core:jackson-core",
@@ -3802,25 +3668,12 @@
       "vulnerability_ids": []
     },
     {
-      "name": "it.unimi.dsi:fastutil",
-      "version": "",
-      "ecosystem": "Maven",
-      "purl": "pkg:maven/it.unimi.dsi/fastutil",
-      "manifest_file": "parquet-plugins/parquet-plugins-benchmarks/pom.xml",
-      "line": 69,
-      "is_direct": true,
-      "license": null,
-      "is_outdated": false,
-      "latest_version": null,
-      "vulnerability_ids": []
-    },
-    {
       "name": "org.slf4j:slf4j-api",
       "version": "",
       "ecosystem": "Maven",
       "purl": "pkg:maven/org.slf4j/slf4j-api",
       "manifest_file": "parquet-plugins/parquet-plugins-benchmarks/pom.xml",
-      "line": 74,
+      "line": 69,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -3833,7 +3686,7 @@
       "ecosystem": "Maven",
       "purl": "pkg:maven/org.mockito/mockito-core",
       "manifest_file": "parquet-protobuf/pom.xml",
-      "line": 44,
+      "line": 43,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -3846,7 +3699,7 @@
       "ecosystem": "Maven",
       "purl": "pkg:maven/com.google.code.findbugs/jsr305",
       "manifest_file": "parquet-protobuf/pom.xml",
-      "line": 50,
+      "line": 49,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -3859,7 +3712,7 @@
       "ecosystem": "Maven",
       "purl": "pkg:maven/com.google.truth.extensions/truth-proto-extension@1.4.5",
       "manifest_file": "parquet-protobuf/pom.xml",
-      "line": 55,
+      "line": 54,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -3872,7 +3725,7 @@
       "ecosystem": "Maven",
       "purl": "pkg:maven/com.google.guava/guava",
       "manifest_file": "parquet-protobuf/pom.xml",
-      "line": 61,
+      "line": 67,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -3890,7 +3743,7 @@
       "ecosystem": "Maven",
       "purl": "pkg:maven/com.google.protobuf/protobuf-java@4.36.2",
       "manifest_file": "parquet-protobuf/pom.xml",
-      "line": 66,
+      "line": 72,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -3903,7 +3756,7 @@
       "ecosystem": "Maven",
       "purl": "pkg:maven/com.google.protobuf/protobuf-java-util@4.36.2",
       "manifest_file": "parquet-protobuf/pom.xml",
-      "line": 71,
+      "line": 77,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -3916,7 +3769,7 @@
       "ecosystem": "Maven",
       "purl": "pkg:maven/com.google.api.grpc/proto-google-common-protos@2.82.0",
       "manifest_file": "parquet-protobuf/pom.xml",
-      "line": 76,
+      "line": 82,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -3929,7 +3782,7 @@
       "ecosystem": "Maven",
       "purl": "pkg:maven/org.apache.parquet/parquet-common",
       "manifest_file": "parquet-protobuf/pom.xml",
-      "line": 81,
+      "line": 87,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -3942,7 +3795,7 @@
       "ecosystem": "Maven",
       "purl": "pkg:maven/org.apache.parquet/parquet-column",
       "manifest_file": "parquet-protobuf/pom.xml",
-      "line": 86,
+      "line": 92,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -3955,20 +3808,7 @@
       "ecosystem": "Maven",
       "purl": "pkg:maven/org.apache.parquet/parquet-hadoop",
       "manifest_file": "parquet-protobuf/pom.xml",
-      "line": 91,
-      "is_direct": true,
-      "license": null,
-      "is_outdated": false,
-      "latest_version": null,
-      "vulnerability_ids": []
-    },
-    {
-      "name": "com.twitter.elephantbird:elephant-bird-core",
-      "version": "4.4",
-      "ecosystem": "Maven",
-      "purl": "pkg:maven/com.twitter.elephantbird/elephant-bird-core@4.4",
-      "manifest_file": "parquet-protobuf/pom.xml",
-      "line": 96,
+      "line": 97,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -3981,7 +3821,7 @@
       "ecosystem": "Maven",
       "purl": "pkg:maven/org.apache.hadoop/hadoop-client",
       "manifest_file": "parquet-protobuf/pom.xml",
-      "line": 108,
+      "line": 102,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -4000,7 +3840,7 @@
       "ecosystem": "Maven",
       "purl": "pkg:maven/org.apache.hadoop/hadoop-mapreduce-client-core",
       "manifest_file": "parquet-protobuf/pom.xml",
-      "line": 113,
+      "line": 107,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -4013,7 +3853,7 @@
       "ecosystem": "Maven",
       "purl": "pkg:maven/org.apache.hadoop/hadoop-common",
       "manifest_file": "parquet-protobuf/pom.xml",
-      "line": 118,
+      "line": 112,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -4039,7 +3879,7 @@
       "ecosystem": "Maven",
       "purl": "pkg:maven/org.slf4j/slf4j-api",
       "manifest_file": "parquet-protobuf/pom.xml",
-      "line": 123,
+      "line": 117,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -4052,7 +3892,7 @@
       "ecosystem": "Maven",
       "purl": "pkg:maven/org.slf4j/slf4j-simple",
       "manifest_file": "parquet-protobuf/pom.xml",
-      "line": 128,
+      "line": 122,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -4065,7 +3905,7 @@
       "ecosystem": "Maven",
       "purl": "pkg:maven/org.apache.parquet/parquet-column",
       "manifest_file": "parquet-thrift/pom.xml",
-      "line": 40,
+      "line": 36,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -4078,7 +3918,7 @@
       "ecosystem": "Maven",
       "purl": "pkg:maven/org.apache.parquet/parquet-hadoop",
       "manifest_file": "parquet-thrift/pom.xml",
-      "line": 45,
+      "line": 41,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -4091,7 +3931,7 @@
       "ecosystem": "Maven",
       "purl": "pkg:maven/org.apache.parquet/parquet-common",
       "manifest_file": "parquet-thrift/pom.xml",
-      "line": 50,
+      "line": 46,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -4104,7 +3944,7 @@
       "ecosystem": "Maven",
       "purl": "pkg:maven/org.apache.hadoop/hadoop-client",
       "manifest_file": "parquet-thrift/pom.xml",
-      "line": 57,
+      "line": 53,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -4123,7 +3963,7 @@
       "ecosystem": "Maven",
       "purl": "pkg:maven/org.apache.hadoop/hadoop-mapreduce-client-core",
       "manifest_file": "parquet-thrift/pom.xml",
-      "line": 62,
+      "line": 58,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -4136,7 +3976,7 @@
       "ecosystem": "Maven",
       "purl": "pkg:maven/org.apache.hadoop/hadoop-common",
       "manifest_file": "parquet-thrift/pom.xml",
-      "line": 67,
+      "line": 63,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -4162,7 +4002,7 @@
       "ecosystem": "Maven",
       "purl": "pkg:maven/com.google.guava/guava",
       "manifest_file": "parquet-thrift/pom.xml",
-      "line": 74,
+      "line": 70,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -4180,20 +4020,7 @@
       "ecosystem": "Maven",
       "purl": "pkg:maven/org.mockito/mockito-core",
       "manifest_file": "parquet-thrift/pom.xml",
-      "line": 80,
-      "is_direct": true,
-      "license": null,
-      "is_outdated": false,
-      "latest_version": null,
-      "vulnerability_ids": []
-    },
-    {
-      "name": "com.twitter.elephantbird:elephant-bird-core",
-      "version": "4.4",
-      "ecosystem": "Maven",
-      "purl": "pkg:maven/com.twitter.elephantbird/elephant-bird-core@4.4",
-      "manifest_file": "parquet-thrift/pom.xml",
-      "line": 86,
+      "line": 76,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -4206,7 +4033,7 @@
       "ecosystem": "Maven",
       "purl": "pkg:maven/org.apache.parquet/parquet-jackson",
       "manifest_file": "parquet-thrift/pom.xml",
-      "line": 98,
+      "line": 82,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -4219,7 +4046,7 @@
       "ecosystem": "Maven",
       "purl": "pkg:maven/${jackson.groupId}/jackson-databind",
       "manifest_file": "parquet-thrift/pom.xml",
-      "line": 104,
+      "line": 88,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -4232,7 +4059,7 @@
       "ecosystem": "Maven",
       "purl": "pkg:maven/${jackson.groupId}/jackson-annotations",
       "manifest_file": "parquet-thrift/pom.xml",
-      "line": 109,
+      "line": 93,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -4245,7 +4072,7 @@
       "ecosystem": "Maven",
       "purl": "pkg:maven/org.apache.parquet/parquet-column",
       "manifest_file": "parquet-thrift/pom.xml",
-      "line": 114,
+      "line": 98,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -4258,7 +4085,7 @@
       "ecosystem": "Maven",
       "purl": "pkg:maven/org.apache.thrift/libthrift",
       "manifest_file": "parquet-thrift/pom.xml",
-      "line": 121,
+      "line": 105,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -4280,7 +4107,7 @@
       "ecosystem": "Maven",
       "purl": "pkg:maven/org.slf4j/slf4j-api",
       "manifest_file": "parquet-thrift/pom.xml",
-      "line": 127,
+      "line": 111,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -4293,7 +4120,7 @@
       "ecosystem": "Maven",
       "purl": "pkg:maven/org.apache.parquet/parquet-hadoop",
       "manifest_file": "parquet-thrift/pom.xml",
-      "line": 132,
+      "line": 116,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -4306,7 +4133,7 @@
       "ecosystem": "Maven",
       "purl": "pkg:maven/com.google.re2j/re2j@1.9",
       "manifest_file": "parquet-thrift/pom.xml",
-      "line": 139,
+      "line": 123,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -4366,30 +4193,12 @@
       "vulnerability_ids": []
     },
     {
-      "name": "com.google.guava:guava",
-      "version": "",
-      "ecosystem": "Maven",
-      "purl": "pkg:maven/com.google.guava/guava",
-      "manifest_file": "parquet-variant/pom.xml",
-      "line": 60,
-      "is_direct": true,
-      "license": null,
-      "is_outdated": false,
-      "latest_version": null,
-      "vulnerability_ids": [
-        "GHSA-5mg8-w23w-74h3",
-        "GHSA-7g45-4rm6-3mm3",
-        "GHSA-mvr2-9pj6-7w5j",
-        "GHSA-xxph-c9ww-hj94"
-      ]
-    },
-    {
       "name": "org.slf4j:slf4j-api",
       "version": "",
       "ecosystem": "Maven",
       "purl": "pkg:maven/org.slf4j/slf4j-api",
       "manifest_file": "parquet-variant/pom.xml",
-      "line": 66,
+      "line": 60,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -4402,7 +4211,7 @@
       "ecosystem": "Maven",
       "purl": "pkg:maven/org.junit.jupiter/junit-jupiter-api@6.1.3",
       "manifest_file": "pom.xml",
-      "line": 146,
+      "line": 145,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -4415,7 +4224,7 @@
       "ecosystem": "Maven",
       "purl": "pkg:maven/org.junit.jupiter/junit-jupiter-params@6.1.3",
       "manifest_file": "pom.xml",
-      "line": 152,
+      "line": 151,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -4428,20 +4237,7 @@
       "ecosystem": "Maven",
       "purl": "pkg:maven/org.junit.jupiter/junit-jupiter-engine@6.1.3",
       "manifest_file": "pom.xml",
-      "line": 158,
-      "is_direct": true,
-      "license": null,
-      "is_outdated": false,
-      "latest_version": null,
-      "vulnerability_ids": []
-    },
-    {
-      "name": "org.junit.vintage:junit-vintage-engine",
-      "version": "6.1.3",
-      "ecosystem": "Maven",
-      "purl": "pkg:maven/org.junit.vintage/junit-vintage-engine@6.1.3",
-      "manifest_file": "pom.xml",
-      "line": 164,
+      "line": 157,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -4454,7 +4250,7 @@
       "ecosystem": "Maven",
       "purl": "pkg:maven/org.assertj/assertj-core@3.27.7",
       "manifest_file": "pom.xml",
-      "line": 170,
+      "line": 163,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -4474,7 +4270,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "parquet-arrow/pom.xml",
-      "line": 75
+      "line": 68
     },
     {
       "id": "GHSA-8r28-r8cp-g6cp",
@@ -4487,7 +4283,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "parquet-arrow/pom.xml",
-      "line": 75
+      "line": 68
     },
     {
       "id": "GHSA-8wm5-8h9c-47pc",
@@ -4500,7 +4296,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "parquet-arrow/pom.xml",
-      "line": 75
+      "line": 68
     },
     {
       "id": "GHSA-9r7g-325h-mxrm",
@@ -4513,7 +4309,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "parquet-arrow/pom.xml",
-      "line": 75
+      "line": 68
     },
     {
       "id": "GHSA-f5fw-25gw-5m92",
@@ -4526,7 +4322,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "parquet-arrow/pom.xml",
-      "line": 75
+      "line": 68
     },
     {
       "id": "GHSA-f8vc-wfc8-hxqh",
@@ -4539,7 +4335,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "parquet-arrow/pom.xml",
-      "line": 75
+      "line": 68
     },
     {
       "id": "GHSA-g48f-ff5h-5f64",
@@ -4552,7 +4348,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "parquet-arrow/pom.xml",
-      "line": 75
+      "line": 68
     },
     {
       "id": "GHSA-gx2c-fvhc-ph4j",
@@ -4565,7 +4361,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "parquet-arrow/pom.xml",
-      "line": 75
+      "line": 68
     },
     {
       "id": "GHSA-h24p-qwf4-84q8",
@@ -4578,7 +4374,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "parquet-arrow/pom.xml",
-      "line": 75
+      "line": 68
     },
     {
       "id": "GHSA-mf7c-35mq-75pj",
@@ -4591,7 +4387,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "parquet-arrow/pom.xml",
-      "line": 75
+      "line": 68
     },
     {
       "id": "GHSA-pxv5-5vmp-3jj4",
@@ -4604,7 +4400,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "parquet-arrow/pom.xml",
-      "line": 75
+      "line": 68
     },
     {
       "id": "GHSA-rmpj-7c96-mrg8",
@@ -4617,7 +4413,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "parquet-arrow/pom.xml",
-      "line": 75
+      "line": 68
     },
     {
       "id": "GHSA-r7pg-v2c8-mfg3",
@@ -4994,7 +4790,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "parquet-cli/pom.xml",
-      "line": 83
+      "line": 48
     },
     {
       "id": "GHSA-53wx-pr6q-m3j5",
@@ -5007,7 +4803,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "parquet-cli/pom.xml",
-      "line": 83
+      "line": 48
     },
     {
       "id": "GHSA-r7pg-v2c8-mfg3",
@@ -5020,7 +4816,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "parquet-cli/pom.xml",
-      "line": 130
+      "line": 145
     },
     {
       "id": "GHSA-rhrv-645h-fjfh",
@@ -5033,7 +4829,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "parquet-cli/pom.xml",
-      "line": 130
+      "line": 145
     },
     {
       "id": "GHSA-599f-7c49-w659",
@@ -5046,7 +4842,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "parquet-cli/pom.xml",
-      "line": 157
+      "line": 166
     },
     {
       "id": "GHSA-5mg8-w23w-74h3",
@@ -5059,7 +4855,7 @@
       "summary": "",
       "reachability": "UNREACHABLE_DORMANT",
       "manifest_file": "parquet-cli/pom.xml",
-      "line": 199
+      "line": 207
     },
     {
       "id": "GHSA-7g45-4rm6-3mm3",
@@ -5072,7 +4868,7 @@
       "summary": "",
       "reachability": "UNREACHABLE_DORMANT",
       "manifest_file": "parquet-cli/pom.xml",
-      "line": 199
+      "line": 207
     },
     {
       "id": "GHSA-mvr2-9pj6-7w5j",
@@ -5085,7 +4881,7 @@
       "summary": "",
       "reachability": "UNREACHABLE_DORMANT",
       "manifest_file": "parquet-cli/pom.xml",
-      "line": 199
+      "line": 207
     },
     {
       "id": "GHSA-xxph-c9ww-hj94",
@@ -5098,7 +4894,7 @@
       "summary": "",
       "reachability": "UNREACHABLE_DORMANT",
       "manifest_file": "parquet-cli/pom.xml",
-      "line": 199
+      "line": 207
     },
     {
       "id": "GHSA-jpmf-8cj2-595g",
@@ -5111,7 +4907,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "parquet-cli/pom.xml",
-      "line": 205
+      "line": 213
     },
     {
       "id": "GHSA-pr9x-qmp5-j3rr",
@@ -5124,7 +4920,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "parquet-cli/pom.xml",
-      "line": 205
+      "line": 213
     },
     {
       "id": "GHSA-q46v-cj5v-hvg6",
@@ -5137,7 +4933,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "parquet-cli/pom.xml",
-      "line": 205
+      "line": 213
     },
     {
       "id": "GHSA-qm7f-r83w-3p46",
@@ -5150,7 +4946,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "parquet-cli/pom.xml",
-      "line": 205
+      "line": 213
     },
     {
       "id": "GHSA-qmh2-h7r6-gm6q",
@@ -5163,7 +4959,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "parquet-cli/pom.xml",
-      "line": 205
+      "line": 213
     },
     {
       "id": "GHSA-7q56-mp4c-gggg",
@@ -5176,7 +4972,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "parquet-cli/pom.xml",
-      "line": 210
+      "line": 219
     },
     {
       "id": "GHSA-8r28-r8cp-g6cp",
@@ -5189,7 +4985,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "parquet-cli/pom.xml",
-      "line": 210
+      "line": 219
     },
     {
       "id": "GHSA-8wm5-8h9c-47pc",
@@ -5202,7 +4998,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "parquet-cli/pom.xml",
-      "line": 210
+      "line": 219
     },
     {
       "id": "GHSA-9r7g-325h-mxrm",
@@ -5215,7 +5011,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "parquet-cli/pom.xml",
-      "line": 210
+      "line": 219
     },
     {
       "id": "GHSA-f5fw-25gw-5m92",
@@ -5228,7 +5024,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "parquet-cli/pom.xml",
-      "line": 210
+      "line": 219
     },
     {
       "id": "GHSA-f8vc-wfc8-hxqh",
@@ -5241,7 +5037,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "parquet-cli/pom.xml",
-      "line": 210
+      "line": 219
     },
     {
       "id": "GHSA-g48f-ff5h-5f64",
@@ -5254,7 +5050,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "parquet-cli/pom.xml",
-      "line": 210
+      "line": 219
     },
     {
       "id": "GHSA-gx2c-fvhc-ph4j",
@@ -5267,7 +5063,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "parquet-cli/pom.xml",
-      "line": 210
+      "line": 219
     },
     {
       "id": "GHSA-h24p-qwf4-84q8",
@@ -5280,7 +5076,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "parquet-cli/pom.xml",
-      "line": 210
+      "line": 219
     },
     {
       "id": "GHSA-mf7c-35mq-75pj",
@@ -5293,7 +5089,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "parquet-cli/pom.xml",
-      "line": 210
+      "line": 219
     },
     {
       "id": "GHSA-pxv5-5vmp-3jj4",
@@ -5306,7 +5102,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "parquet-cli/pom.xml",
-      "line": 210
+      "line": 219
     },
     {
       "id": "GHSA-rmpj-7c96-mrg8",
@@ -5319,7 +5115,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "parquet-cli/pom.xml",
-      "line": 210
+      "line": 219
     },
     {
       "id": "GHSA-6h9h-5c4r-fqgf",
@@ -5332,7 +5128,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "parquet-cli/pom.xml",
-      "line": 215
+      "line": 224
     },
     {
       "id": "GHSA-7pwc-h2j2-rjgj",
@@ -5345,7 +5141,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "parquet-cli/pom.xml",
-      "line": 215
+      "line": 224
     },
     {
       "id": "GHSA-8wv5-x4w7-5gww",
@@ -5358,7 +5154,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "parquet-cli/pom.xml",
-      "line": 215
+      "line": 224
     },
     {
       "id": "GHSA-g2fg-mr77-6vrm",
@@ -5371,7 +5167,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "parquet-cli/pom.xml",
-      "line": 215
+      "line": 224
     },
     {
       "id": "GHSA-gf47-qgg5-9g9q",
@@ -5384,7 +5180,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "parquet-cli/pom.xml",
-      "line": 215
+      "line": 224
     },
     {
       "id": "GHSA-rj7p-rfgp-852x",
@@ -5397,7 +5193,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "parquet-cli/pom.xml",
-      "line": 215
+      "line": 224
     },
     {
       "id": "GHSA-vx85-mj8c-4qm6",
@@ -5410,7 +5206,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "parquet-cli/pom.xml",
-      "line": 215
+      "line": 224
     },
     {
       "id": "GHSA-wjxj-f8rg-99wx",
@@ -5423,7 +5219,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "parquet-cli/pom.xml",
-      "line": 215
+      "line": 224
     },
     {
       "id": "GHSA-2qrg-x229-3v8q",
@@ -5436,7 +5232,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "parquet-cli/pom.xml",
-      "line": 227
+      "line": 235
     },
     {
       "id": "GHSA-65fg-84f6-3jq3",
@@ -5449,7 +5245,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "parquet-cli/pom.xml",
-      "line": 227
+      "line": 235
     },
     {
       "id": "GHSA-f7vh-qwp3-x37m",
@@ -5462,7 +5258,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "parquet-cli/pom.xml",
-      "line": 227
+      "line": 235
     },
     {
       "id": "GHSA-fp5r-v3w9-4333",
@@ -5475,7 +5271,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "parquet-cli/pom.xml",
-      "line": 227
+      "line": 235
     },
     {
       "id": "GHSA-vp98-w2p3-mv35",
@@ -5488,7 +5284,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "parquet-cli/pom.xml",
-      "line": 227
+      "line": 235
     },
     {
       "id": "GHSA-w9p3-5cr8-m3jj",
@@ -5501,20 +5297,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "parquet-cli/pom.xml",
-      "line": 227
-    },
-    {
-      "id": "GHSA-j288-q9x7-2f5v",
-      "package": "org.apache.commons:commons-lang3",
-      "purl": "pkg:maven/org.apache.commons/commons-lang3",
-      "installed_version": "",
-      "fixed_version": null,
-      "severity": "MEDIUM",
-      "cvss_score": null,
-      "summary": "",
-      "reachability": "REACHABLE_FROM_RUNTIME",
-      "manifest_file": "parquet-column/pom.xml",
-      "line": 97
+      "line": 235
     },
     {
       "id": "GHSA-6h9h-5c4r-fqgf",
@@ -5852,7 +5635,7 @@
       "summary": "",
       "reachability": "UNREACHABLE_DORMANT",
       "manifest_file": "parquet-hadoop/pom.xml",
-      "line": 179
+      "line": 173
     },
     {
       "id": "GHSA-7g45-4rm6-3mm3",
@@ -5865,7 +5648,7 @@
       "summary": "",
       "reachability": "UNREACHABLE_DORMANT",
       "manifest_file": "parquet-hadoop/pom.xml",
-      "line": 179
+      "line": 173
     },
     {
       "id": "GHSA-mvr2-9pj6-7w5j",
@@ -5878,7 +5661,7 @@
       "summary": "",
       "reachability": "UNREACHABLE_DORMANT",
       "manifest_file": "parquet-hadoop/pom.xml",
-      "line": 179
+      "line": 173
     },
     {
       "id": "GHSA-xxph-c9ww-hj94",
@@ -5891,20 +5674,7 @@
       "summary": "",
       "reachability": "UNREACHABLE_DORMANT",
       "manifest_file": "parquet-hadoop/pom.xml",
-      "line": 179
-    },
-    {
-      "id": "GHSA-j288-q9x7-2f5v",
-      "package": "org.apache.commons:commons-lang3",
-      "purl": "pkg:maven/org.apache.commons/commons-lang3",
-      "installed_version": "",
-      "fixed_version": null,
-      "severity": "MEDIUM",
-      "cvss_score": null,
-      "summary": "",
-      "reachability": "REACHABLE_FROM_RUNTIME",
-      "manifest_file": "parquet-hadoop/pom.xml",
-      "line": 220
+      "line": 173
     },
     {
       "id": "GHSA-72hv-8253-57qq",
@@ -7113,7 +6883,7 @@
       "summary": "",
       "reachability": "UNREACHABLE_DORMANT",
       "manifest_file": "parquet-protobuf/pom.xml",
-      "line": 61
+      "line": 67
     },
     {
       "id": "GHSA-7g45-4rm6-3mm3",
@@ -7126,7 +6896,7 @@
       "summary": "",
       "reachability": "UNREACHABLE_DORMANT",
       "manifest_file": "parquet-protobuf/pom.xml",
-      "line": 61
+      "line": 67
     },
     {
       "id": "GHSA-mvr2-9pj6-7w5j",
@@ -7139,7 +6909,7 @@
       "summary": "",
       "reachability": "UNREACHABLE_DORMANT",
       "manifest_file": "parquet-protobuf/pom.xml",
-      "line": 61
+      "line": 67
     },
     {
       "id": "GHSA-xxph-c9ww-hj94",
@@ -7152,7 +6922,7 @@
       "summary": "",
       "reachability": "UNREACHABLE_DORMANT",
       "manifest_file": "parquet-protobuf/pom.xml",
-      "line": 61
+      "line": 67
     },
     {
       "id": "GHSA-jpmf-8cj2-595g",
@@ -7165,7 +6935,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "parquet-protobuf/pom.xml",
-      "line": 108
+      "line": 102
     },
     {
       "id": "GHSA-pr9x-qmp5-j3rr",
@@ -7178,7 +6948,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "parquet-protobuf/pom.xml",
-      "line": 108
+      "line": 102
     },
     {
       "id": "GHSA-q46v-cj5v-hvg6",
@@ -7191,7 +6961,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "parquet-protobuf/pom.xml",
-      "line": 108
+      "line": 102
     },
     {
       "id": "GHSA-qm7f-r83w-3p46",
@@ -7204,7 +6974,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "parquet-protobuf/pom.xml",
-      "line": 108
+      "line": 102
     },
     {
       "id": "GHSA-qmh2-h7r6-gm6q",
@@ -7217,7 +6987,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "parquet-protobuf/pom.xml",
-      "line": 108
+      "line": 102
     },
     {
       "id": "GHSA-7q56-mp4c-gggg",
@@ -7230,7 +7000,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "parquet-protobuf/pom.xml",
-      "line": 118
+      "line": 112
     },
     {
       "id": "GHSA-8r28-r8cp-g6cp",
@@ -7243,7 +7013,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "parquet-protobuf/pom.xml",
-      "line": 118
+      "line": 112
     },
     {
       "id": "GHSA-8wm5-8h9c-47pc",
@@ -7256,7 +7026,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "parquet-protobuf/pom.xml",
-      "line": 118
+      "line": 112
     },
     {
       "id": "GHSA-9r7g-325h-mxrm",
@@ -7269,7 +7039,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "parquet-protobuf/pom.xml",
-      "line": 118
+      "line": 112
     },
     {
       "id": "GHSA-f5fw-25gw-5m92",
@@ -7282,7 +7052,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "parquet-protobuf/pom.xml",
-      "line": 118
+      "line": 112
     },
     {
       "id": "GHSA-f8vc-wfc8-hxqh",
@@ -7295,7 +7065,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "parquet-protobuf/pom.xml",
-      "line": 118
+      "line": 112
     },
     {
       "id": "GHSA-g48f-ff5h-5f64",
@@ -7308,7 +7078,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "parquet-protobuf/pom.xml",
-      "line": 118
+      "line": 112
     },
     {
       "id": "GHSA-gx2c-fvhc-ph4j",
@@ -7321,7 +7091,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "parquet-protobuf/pom.xml",
-      "line": 118
+      "line": 112
     },
     {
       "id": "GHSA-h24p-qwf4-84q8",
@@ -7334,7 +7104,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "parquet-protobuf/pom.xml",
-      "line": 118
+      "line": 112
     },
     {
       "id": "GHSA-mf7c-35mq-75pj",
@@ -7347,7 +7117,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "parquet-protobuf/pom.xml",
-      "line": 118
+      "line": 112
     },
     {
       "id": "GHSA-pxv5-5vmp-3jj4",
@@ -7360,7 +7130,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "parquet-protobuf/pom.xml",
-      "line": 118
+      "line": 112
     },
     {
       "id": "GHSA-rmpj-7c96-mrg8",
@@ -7373,7 +7143,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "parquet-protobuf/pom.xml",
-      "line": 118
+      "line": 112
     },
     {
       "id": "GHSA-jpmf-8cj2-595g",
@@ -7386,7 +7156,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "parquet-thrift/pom.xml",
-      "line": 57
+      "line": 53
     },
     {
       "id": "GHSA-pr9x-qmp5-j3rr",
@@ -7399,7 +7169,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "parquet-thrift/pom.xml",
-      "line": 57
+      "line": 53
     },
     {
       "id": "GHSA-q46v-cj5v-hvg6",
@@ -7412,7 +7182,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "parquet-thrift/pom.xml",
-      "line": 57
+      "line": 53
     },
     {
       "id": "GHSA-qm7f-r83w-3p46",
@@ -7425,7 +7195,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "parquet-thrift/pom.xml",
-      "line": 57
+      "line": 53
     },
     {
       "id": "GHSA-qmh2-h7r6-gm6q",
@@ -7438,7 +7208,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "parquet-thrift/pom.xml",
-      "line": 57
+      "line": 53
     },
     {
       "id": "GHSA-7q56-mp4c-gggg",
@@ -7451,7 +7221,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "parquet-thrift/pom.xml",
-      "line": 67
+      "line": 63
     },
     {
       "id": "GHSA-8r28-r8cp-g6cp",
@@ -7464,7 +7234,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "parquet-thrift/pom.xml",
-      "line": 67
+      "line": 63
     },
     {
       "id": "GHSA-8wm5-8h9c-47pc",
@@ -7477,7 +7247,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "parquet-thrift/pom.xml",
-      "line": 67
+      "line": 63
     },
     {
       "id": "GHSA-9r7g-325h-mxrm",
@@ -7490,7 +7260,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "parquet-thrift/pom.xml",
-      "line": 67
+      "line": 63
     },
     {
       "id": "GHSA-f5fw-25gw-5m92",
@@ -7503,7 +7273,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "parquet-thrift/pom.xml",
-      "line": 67
+      "line": 63
     },
     {
       "id": "GHSA-f8vc-wfc8-hxqh",
@@ -7516,7 +7286,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "parquet-thrift/pom.xml",
-      "line": 67
+      "line": 63
     },
     {
       "id": "GHSA-g48f-ff5h-5f64",
@@ -7529,7 +7299,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "parquet-thrift/pom.xml",
-      "line": 67
+      "line": 63
     },
     {
       "id": "GHSA-gx2c-fvhc-ph4j",
@@ -7542,7 +7312,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "parquet-thrift/pom.xml",
-      "line": 67
+      "line": 63
     },
     {
       "id": "GHSA-h24p-qwf4-84q8",
@@ -7555,7 +7325,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "parquet-thrift/pom.xml",
-      "line": 67
+      "line": 63
     },
     {
       "id": "GHSA-mf7c-35mq-75pj",
@@ -7568,7 +7338,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "parquet-thrift/pom.xml",
-      "line": 67
+      "line": 63
     },
     {
       "id": "GHSA-pxv5-5vmp-3jj4",
@@ -7581,7 +7351,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "parquet-thrift/pom.xml",
-      "line": 67
+      "line": 63
     },
     {
       "id": "GHSA-rmpj-7c96-mrg8",
@@ -7594,7 +7364,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "parquet-thrift/pom.xml",
-      "line": 67
+      "line": 63
     },
     {
       "id": "GHSA-5mg8-w23w-74h3",
@@ -7607,7 +7377,7 @@
       "summary": "",
       "reachability": "UNREACHABLE_DORMANT",
       "manifest_file": "parquet-thrift/pom.xml",
-      "line": 74
+      "line": 70
     },
     {
       "id": "GHSA-7g45-4rm6-3mm3",
@@ -7620,7 +7390,7 @@
       "summary": "",
       "reachability": "UNREACHABLE_DORMANT",
       "manifest_file": "parquet-thrift/pom.xml",
-      "line": 74
+      "line": 70
     },
     {
       "id": "GHSA-mvr2-9pj6-7w5j",
@@ -7633,7 +7403,7 @@
       "summary": "",
       "reachability": "UNREACHABLE_DORMANT",
       "manifest_file": "parquet-thrift/pom.xml",
-      "line": 74
+      "line": 70
     },
     {
       "id": "GHSA-xxph-c9ww-hj94",
@@ -7646,7 +7416,7 @@
       "summary": "",
       "reachability": "UNREACHABLE_DORMANT",
       "manifest_file": "parquet-thrift/pom.xml",
-      "line": 74
+      "line": 70
     },
     {
       "id": "GHSA-6h9h-5c4r-fqgf",
@@ -7659,7 +7429,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "parquet-thrift/pom.xml",
-      "line": 121
+      "line": 105
     },
     {
       "id": "GHSA-7pwc-h2j2-rjgj",
@@ -7672,7 +7442,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "parquet-thrift/pom.xml",
-      "line": 121
+      "line": 105
     },
     {
       "id": "GHSA-8wv5-x4w7-5gww",
@@ -7685,7 +7455,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "parquet-thrift/pom.xml",
-      "line": 121
+      "line": 105
     },
     {
       "id": "GHSA-g2fg-mr77-6vrm",
@@ -7698,7 +7468,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "parquet-thrift/pom.xml",
-      "line": 121
+      "line": 105
     },
     {
       "id": "GHSA-gf47-qgg5-9g9q",
@@ -7711,7 +7481,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "parquet-thrift/pom.xml",
-      "line": 121
+      "line": 105
     },
     {
       "id": "GHSA-rj7p-rfgp-852x",
@@ -7724,7 +7494,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "parquet-thrift/pom.xml",
-      "line": 121
+      "line": 105
     },
     {
       "id": "GHSA-vx85-mj8c-4qm6",
@@ -7737,7 +7507,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "parquet-thrift/pom.xml",
-      "line": 121
+      "line": 105
     },
     {
       "id": "GHSA-wjxj-f8rg-99wx",
@@ -7750,59 +7520,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "parquet-thrift/pom.xml",
-      "line": 121
-    },
-    {
-      "id": "GHSA-5mg8-w23w-74h3",
-      "package": "com.google.guava:guava",
-      "purl": "pkg:maven/com.google.guava/guava",
-      "installed_version": "",
-      "fixed_version": null,
-      "severity": "MEDIUM",
-      "cvss_score": null,
-      "summary": "",
-      "reachability": "UNREACHABLE_DORMANT",
-      "manifest_file": "parquet-variant/pom.xml",
-      "line": 60
-    },
-    {
-      "id": "GHSA-7g45-4rm6-3mm3",
-      "package": "com.google.guava:guava",
-      "purl": "pkg:maven/com.google.guava/guava",
-      "installed_version": "",
-      "fixed_version": null,
-      "severity": "MEDIUM",
-      "cvss_score": null,
-      "summary": "",
-      "reachability": "UNREACHABLE_DORMANT",
-      "manifest_file": "parquet-variant/pom.xml",
-      "line": 60
-    },
-    {
-      "id": "GHSA-mvr2-9pj6-7w5j",
-      "package": "com.google.guava:guava",
-      "purl": "pkg:maven/com.google.guava/guava",
-      "installed_version": "",
-      "fixed_version": null,
-      "severity": "MEDIUM",
-      "cvss_score": null,
-      "summary": "",
-      "reachability": "UNREACHABLE_DORMANT",
-      "manifest_file": "parquet-variant/pom.xml",
-      "line": 60
-    },
-    {
-      "id": "GHSA-xxph-c9ww-hj94",
-      "package": "com.google.guava:guava",
-      "purl": "pkg:maven/com.google.guava/guava",
-      "installed_version": "",
-      "fixed_version": null,
-      "severity": "MEDIUM",
-      "cvss_score": null,
-      "summary": "",
-      "reachability": "UNREACHABLE_DORMANT",
-      "manifest_file": "parquet-variant/pom.xml",
-      "line": 60
+      "line": 105
     }
   ],
   "secrets": [],
@@ -7811,7 +7529,7 @@
       "rule_id": "ATRUSS-ARCH-005",
       "type": "COMPLEXITY_THRESHOLD",
       "severity": "MEDIUM",
-      "message": "Repository duplication_pct (93.51) exceeds policy threshold (15.0).",
+      "message": "Repository duplication_pct (93.49) exceeds policy threshold (15.0).",
       "source_component": "parquet-hadoop/src/main/java/org/apache/parquet/format/converter/ParquetMetadataConverter.java",
       "target_component": "duplication_pct",
       "source_layer": "REPOSITORY",

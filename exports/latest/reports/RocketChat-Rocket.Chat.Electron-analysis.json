@@ -1,18 +1,18 @@
 {
   "repository": "RocketChat/Rocket.Chat.Electron",
-  "sha": "f1eafd5094fd9bea6078602a0c120c0a17802930",
+  "sha": "9c639263936ba136db050ec2e2928341e4a7fb54",
   "ecosystem": "JavaScript/TypeScript",
   "metrics": {
-    "files_analyzed": 769,
-    "loc": 128389,
-    "sloc": 106747,
-    "component_count": 179,
-    "avg_cyclomatic_complexity": 3.5,
+    "files_analyzed": 811,
+    "loc": 137801,
+    "sloc": 114572,
+    "component_count": 188,
+    "avg_cyclomatic_complexity": 3.44,
     "max_cyclomatic_complexity": 126,
     "ast_engine": "tree-sitter",
-    "avg_cognitive_complexity": 3.42,
+    "avg_cognitive_complexity": 3.29,
     "max_cognitive_complexity": 199,
-    "duplication_pct": 85.9,
+    "duplication_pct": 86.26,
     "dead_code_count": 28,
     "dead_code_symbols": [
       {
@@ -143,7 +143,7 @@
       {
         "name": "initialize",
         "file": "src/ui/main/menuBar.ts",
-        "line": 1418
+        "line": 1433
       },
       {
         "name": "initialize",
@@ -159,15 +159,15 @@
     "file_complexities": [
       {
         "file": "src/videoCallWindow/ipc.ts",
-        "loc": 1766,
-        "cyclomatic": 211,
-        "cognitive": 290
+        "loc": 1778,
+        "cyclomatic": 213,
+        "cognitive": 293
       },
       {
         "file": "src/outlookCalendar/ipc.ts",
-        "loc": 1317,
-        "cyclomatic": 142,
-        "cognitive": 230
+        "loc": 1410,
+        "cyclomatic": 154,
+        "cognitive": 239
       },
       {
         "file": "src/injected.ts",
@@ -184,20 +184,26 @@
       {
         "file": "src/ui/main/rootWindow.ts",
         "loc": 793,
-        "cyclomatic": 104,
-        "cognitive": 196
+        "cyclomatic": 105,
+        "cognitive": 193
       },
       {
         "file": "src/servers/supportedVersions/main.ts",
-        "loc": 1173,
-        "cyclomatic": 149,
-        "cognitive": 172
+        "loc": 1213,
+        "cyclomatic": 154,
+        "cognitive": 177
+      },
+      {
+        "file": "src/updates/main.ts",
+        "loc": 1247,
+        "cyclomatic": 129,
+        "cognitive": 177
       },
       {
         "file": "src/ui/main/serverView/index.ts",
-        "loc": 1058,
-        "cyclomatic": 92,
-        "cognitive": 166
+        "loc": 1109,
+        "cyclomatic": 94,
+        "cognitive": 169
       },
       {
         "file": "skills/dev-app-verify/scripts/cdp.mjs",
@@ -207,33 +213,33 @@
       },
       {
         "file": "src/videoCallWindow/video-call-window.ts",
-        "loc": 930,
+        "loc": 928,
         "cyclomatic": 97,
         "cognitive": 158
       },
       {
-        "file": "src/updates/main.ts",
-        "loc": 1115,
-        "cyclomatic": 107,
-        "cognitive": 154
-      },
-      {
         "file": "src/logViewerWindow/ipc.ts",
-        "loc": 717,
+        "loc": 718,
         "cyclomatic": 71,
         "cognitive": 112
       },
       {
         "file": "src/logging/index.ts",
-        "loc": 409,
+        "loc": 419,
         "cyclomatic": 52,
         "cognitive": 103
       },
       {
         "file": "src/app/main/app.ts",
-        "loc": 405,
-        "cyclomatic": 61,
+        "loc": 462,
+        "cyclomatic": 63,
         "cognitive": 97
+      },
+      {
+        "file": "src/notifications/main.ts",
+        "loc": 593,
+        "cyclomatic": 81,
+        "cognitive": 90
       },
       {
         "file": "scripts/docsLinks.lib.ts",
@@ -242,22 +248,16 @@
         "cognitive": 84
       },
       {
-        "file": "src/notifications/main.ts",
-        "loc": 508,
-        "cyclomatic": 68,
-        "cognitive": 79
+        "file": "src/deepLinks/main.ts",
+        "loc": 463,
+        "cyclomatic": 73,
+        "cognitive": 74
       },
       {
         "file": "src/ui/components/ServersView/ServerPane.tsx",
         "loc": 386,
         "cyclomatic": 41,
         "cognitive": 74
-      },
-      {
-        "file": "src/deepLinks/main.ts",
-        "loc": 436,
-        "cyclomatic": 71,
-        "cognitive": 71
       },
       {
         "file": "scripts/web-signals-probe.ts",
@@ -279,7 +279,7 @@
       },
       {
         "file": "src/logging/privacy.ts",
-        "loc": 341,
+        "loc": 358,
         "cyclomatic": 52,
         "cognitive": 67
       },
@@ -585,6 +585,61 @@
         "confidence": 1.0
       },
       {
+        "source_file": "scripts/bundleVersion.lib.spec.ts",
+        "target_symbol": "evaluateBundleVersion",
+        "confidence": 1.0
+      },
+      {
+        "source_file": "scripts/bundleVersion.lib.spec.ts",
+        "target_symbol": "parseBundleVersion",
+        "confidence": 1.0
+      },
+      {
+        "source_file": "scripts/bundleVersion.lib.ts",
+        "target_symbol": "SemVer",
+        "confidence": 0.8
+      },
+      {
+        "source_file": "scripts/bundleVersion.lib.ts",
+        "target_symbol": "channel",
+        "confidence": 0.8
+      },
+      {
+        "source_file": "scripts/bundleVersion.lib.ts",
+        "target_symbol": "execFileSync",
+        "confidence": 0.5
+      },
+      {
+        "source_file": "scripts/bundleVersion.lib.ts",
+        "target_symbol": "getChannel",
+        "confidence": 1.0
+      },
+      {
+        "source_file": "scripts/bundleVersion.lib.ts",
+        "target_symbol": "getLatestTagForChannel",
+        "confidence": 1.0
+      },
+      {
+        "source_file": "scripts/bundleVersion.lib.ts",
+        "target_symbol": "git",
+        "confidence": 0.8
+      },
+      {
+        "source_file": "scripts/bundleVersion.lib.ts",
+        "target_symbol": "normalizeTag",
+        "confidence": 1.0
+      },
+      {
+        "source_file": "scripts/bundleVersion.lib.ts",
+        "target_symbol": "parse",
+        "confidence": 1.0
+      },
+      {
+        "source_file": "scripts/bundleVersion.lib.ts",
+        "target_symbol": "v",
+        "confidence": 0.8
+      },
+      {
         "source_file": "scripts/check-bundle-externals.mjs",
         "target_symbol": "dirname",
         "confidence": 0.5
@@ -753,64 +808,9 @@
         "source_file": "scripts/docsLinks.lib.spec.ts",
         "target_symbol": "writeFileSync",
         "confidence": 0.5
-      },
-      {
-        "source_file": "scripts/docsLinks.lib.ts",
-        "target_symbol": "add",
-        "confidence": 0.8
-      },
-      {
-        "source_file": "scripts/docsLinks.lib.ts",
-        "target_symbol": "basename",
-        "confidence": 0.5
-      },
-      {
-        "source_file": "scripts/docsLinks.lib.ts",
-        "target_symbol": "dirname",
-        "confidence": 0.5
-      },
-      {
-        "source_file": "scripts/docsLinks.lib.ts",
-        "target_symbol": "exec",
-        "confidence": 0.8
-      },
-      {
-        "source_file": "scripts/docsLinks.lib.ts",
-        "target_symbol": "existsSync",
-        "confidence": 0.5
-      },
-      {
-        "source_file": "scripts/docsLinks.lib.ts",
-        "target_symbol": "extname",
-        "confidence": 0.5
-      },
-      {
-        "source_file": "scripts/docsLinks.lib.ts",
-        "target_symbol": "get",
-        "confidence": 0.8
-      },
-      {
-        "source_file": "scripts/docsLinks.lib.ts",
-        "target_symbol": "heading",
-        "confidence": 0.8
-      },
-      {
-        "source_file": "scripts/docsLinks.lib.ts",
-        "target_symbol": "isAbsolute",
-        "confidence": 0.5
-      },
-      {
-        "source_file": "scripts/docsLinks.lib.ts",
-        "target_symbol": "isIgnored",
-        "confidence": 0.8
-      },
-      {
-        "source_file": "scripts/docsLinks.lib.ts",
-        "target_symbol": "join",
-        "confidence": 0.5
       }
     ],
-    "test_file_count": 296,
+    "test_file_count": 319,
     "framework": "React (Vite)",
     "fitness_passed": false,
     "fitness_violation_count": 4
@@ -2568,7 +2568,9 @@
         "AdvancedSection",
         "AppearanceSection",
         "CertificatesSection",
+        "ExperimentalSection",
         "GeneralSection",
+        "PerformanceSection",
         "TelephonySection",
         "VideoCallsSection"
       ]
@@ -2581,7 +2583,6 @@
       "dependencies": [
         "DebugLogging",
         "DetailedEventsLogging",
-        "HardwareAcceleration",
         "ReportErrors",
         "ResetWindowBounds",
         "SettingGroupDivider",
@@ -2598,7 +2599,6 @@
         "NavigationLayout",
         "SettingGroupDivider",
         "ThemeAppearance",
-        "TransparentWindow",
         "UiPreview"
       ]
     },
@@ -2707,6 +2707,15 @@
       ]
     },
     {
+      "name": "ExperimentalSection",
+      "type": "UI_COMPONENT",
+      "file": "src/settingsWindow/sections/ExperimentalSection.tsx",
+      "ecosystem": "react_ts_js",
+      "dependencies": [
+        "PullRequestUpdates"
+      ]
+    },
+    {
       "name": "GeneralSection",
       "type": "UI_COMPONENT",
       "file": "src/settingsWindow/sections/GeneralSection.tsx",
@@ -2725,6 +2734,16 @@
         "SettingGroupDivider",
         "TrayIcon",
         "TrayIconUnreadCounter"
+      ]
+    },
+    {
+      "name": "PerformanceSection",
+      "type": "UI_COMPONENT",
+      "file": "src/settingsWindow/sections/PerformanceSection.tsx",
+      "ecosystem": "react_ts_js",
+      "dependencies": [
+        "HardwareAcceleration",
+        "TransparentWindow"
       ]
     },
     {
@@ -3262,6 +3281,16 @@
       ]
     },
     {
+      "name": "PullRequestUpdates",
+      "type": "UI_COMPONENT",
+      "file": "src/ui/components/SettingsView/features/PullRequestUpdates.tsx",
+      "ecosystem": "react_ts_js",
+      "dependencies": [
+        "ToggleField",
+        "TrackedPullRequests"
+      ]
+    },
+    {
       "name": "ReportErrors",
       "type": "UI_COMPONENT",
       "file": "src/ui/components/SettingsView/features/ReportErrors.tsx",
@@ -3357,6 +3386,24 @@
       "file": "src/ui/components/SettingsView/features/ToggleField.tsx",
       "ecosystem": "react_ts_js",
       "dependencies": []
+    },
+    {
+      "name": "TrackedPullRequestItem",
+      "type": "UI_COMPONENT",
+      "file": "src/ui/components/SettingsView/features/TrackedPullRequestItem.tsx",
+      "ecosystem": "react_ts_js",
+      "dependencies": [
+        "UiPreviewHistoryItem"
+      ]
+    },
+    {
+      "name": "TrackedPullRequests",
+      "type": "UI_COMPONENT",
+      "file": "src/ui/components/SettingsView/features/TrackedPullRequests.tsx",
+      "ecosystem": "react_ts_js",
+      "dependencies": [
+        "TrackedPullRequestItem"
+      ]
     },
     {
       "name": "TransparentWindow",
@@ -3515,6 +3562,7 @@
       "file": "src/ui/components/Shell/index.tsx",
       "ecosystem": "react_ts_js",
       "dependencies": [
+        "Backdrop",
         "BadgeWrapper",
         "CLIENT_CHROME_CORNER_RADIUS_PX",
         "CaptureIndicator",
@@ -3538,6 +3586,7 @@
         "MeatballMenuButton",
         "NO_DRAG_REGION_CLASS",
         "NeutralTabBadge",
+        "PanelLayer",
         "PreviewBadgeWrapper",
         "RootScreenSharePicker",
         "SEARCH_FIELD_CLASS",
@@ -3563,7 +3612,9 @@
         "WindowControls",
         "WindowControlsGroup",
         "WindowDragBar",
-        "Wrapper"
+        "Wrapper",
+        "ZOOM_POPOVER_FLASH_MS",
+        "ZoomIndicator"
       ]
     },
     {
@@ -4016,6 +4067,110 @@
       ]
     },
     {
+      "name": "Backdrop",
+      "type": "UI_COMPONENT",
+      "file": "src/ui/components/TopBar/DownloadsIndicator.tsx",
+      "ecosystem": "react_ts_js",
+      "dependencies": [
+        "BadgeWrapper",
+        "CLIENT_CHROME_CORNER_RADIUS_PX",
+        "CaptureIndicator",
+        "DOWNLOAD_NAME_CLASS",
+        "DRAG_REGION_CLASS",
+        "Divider",
+        "DownloadRow",
+        "DownloadsGlobalStyles",
+        "DragSpacer",
+        "ErrorPane",
+        "FILTER_ROW_CLASS",
+        "Favicon",
+        "GlobalStyles",
+        "Initials",
+        "LIST_ROW_CLASS",
+        "LOG_MARK_CLASS",
+        "LOG_ROW_ACTIONS_CLASS",
+        "LOG_ROW_CLASS",
+        "Label",
+        "LogViewerGlobalStyles",
+        "NO_DRAG_REGION_CLASS",
+        "NeutralTabBadge",
+        "PreviewBadgeWrapper",
+        "SEARCH_FIELD_CLASS",
+        "ShortcutChip",
+        "SpeakerButton",
+        "Strip",
+        "StyledWebView",
+        "TEXT_BUTTON_CLASS",
+        "TIMELINE_PLOT_CLASS",
+        "TIMELINE_SELECTION_CLASS",
+        "Tab",
+        "TabBadge",
+        "TabBarButtonWrapper",
+        "TabList",
+        "TrafficLightSpacer",
+        "UnreadDot",
+        "UnreadDotBadge",
+        "ViewsWrapper",
+        "WindowChromeGlobalStyles",
+        "WindowControlButton",
+        "WindowControlsGroup",
+        "WindowDragBar",
+        "Wrapper"
+      ]
+    },
+    {
+      "name": "PanelLayer",
+      "type": "UI_COMPONENT",
+      "file": "src/ui/components/TopBar/DownloadsIndicator.tsx",
+      "ecosystem": "react_ts_js",
+      "dependencies": [
+        "BadgeWrapper",
+        "CLIENT_CHROME_CORNER_RADIUS_PX",
+        "CaptureIndicator",
+        "DOWNLOAD_NAME_CLASS",
+        "DRAG_REGION_CLASS",
+        "Divider",
+        "DownloadRow",
+        "DownloadsGlobalStyles",
+        "DragSpacer",
+        "ErrorPane",
+        "FILTER_ROW_CLASS",
+        "Favicon",
+        "GlobalStyles",
+        "Initials",
+        "LIST_ROW_CLASS",
+        "LOG_MARK_CLASS",
+        "LOG_ROW_ACTIONS_CLASS",
+        "LOG_ROW_CLASS",
+        "Label",
+        "LogViewerGlobalStyles",
+        "NO_DRAG_REGION_CLASS",
+        "NeutralTabBadge",
+        "PreviewBadgeWrapper",
+        "SEARCH_FIELD_CLASS",
+        "ShortcutChip",
+        "SpeakerButton",
+        "Strip",
+        "StyledWebView",
+        "TEXT_BUTTON_CLASS",
+        "TIMELINE_PLOT_CLASS",
+        "TIMELINE_SELECTION_CLASS",
+        "Tab",
+        "TabBadge",
+        "TabBarButtonWrapper",
+        "TabList",
+        "TrafficLightSpacer",
+        "UnreadDot",
+        "UnreadDotBadge",
+        "ViewsWrapper",
+        "WindowChromeGlobalStyles",
+        "WindowControlButton",
+        "WindowControlsGroup",
+        "WindowDragBar",
+        "Wrapper"
+      ]
+    },
+    {
       "name": "DownloadsIndicator",
       "type": "UI_COMPONENT",
       "file": "src/ui/components/TopBar/DownloadsIndicator.tsx",
@@ -4080,6 +4235,114 @@
       "file": "src/ui/components/TopBar/UpdateLabel.tsx",
       "ecosystem": "react_ts_js",
       "dependencies": []
+    },
+    {
+      "name": "ZOOM_POPOVER_FLASH_MS",
+      "type": "UI_COMPONENT",
+      "file": "src/ui/components/TopBar/ZoomIndicator.tsx",
+      "ecosystem": "react_ts_js",
+      "dependencies": [
+        "Backdrop",
+        "BadgeWrapper",
+        "CLIENT_CHROME_CORNER_RADIUS_PX",
+        "CaptureIndicator",
+        "DOWNLOAD_NAME_CLASS",
+        "DRAG_REGION_CLASS",
+        "Divider",
+        "DownloadsGlobalStyles",
+        "DownloadsIndicator",
+        "DragSpacer",
+        "ErrorPane",
+        "FILTER_ROW_CLASS",
+        "Favicon",
+        "GlobalStyles",
+        "Initials",
+        "LIST_ROW_CLASS",
+        "LOG_MARK_CLASS",
+        "LOG_ROW_ACTIONS_CLASS",
+        "LOG_ROW_CLASS",
+        "Label",
+        "LogViewerGlobalStyles",
+        "NO_DRAG_REGION_CLASS",
+        "NeutralTabBadge",
+        "PanelLayer",
+        "PreviewBadgeWrapper",
+        "SEARCH_FIELD_CLASS",
+        "ShortcutChip",
+        "SpeakerButton",
+        "Strip",
+        "StyledWebView",
+        "TEXT_BUTTON_CLASS",
+        "TIMELINE_PLOT_CLASS",
+        "TIMELINE_SELECTION_CLASS",
+        "Tab",
+        "TabBadge",
+        "TabBarButtonWrapper",
+        "TabList",
+        "TrafficLightSpacer",
+        "UnreadDot",
+        "UnreadDotBadge",
+        "ViewsWrapper",
+        "WindowChromeGlobalStyles",
+        "WindowControlButton",
+        "WindowControlsGroup",
+        "WindowDragBar",
+        "Wrapper"
+      ]
+    },
+    {
+      "name": "ZoomIndicator",
+      "type": "UI_COMPONENT",
+      "file": "src/ui/components/TopBar/ZoomIndicator.tsx",
+      "ecosystem": "react_ts_js",
+      "dependencies": [
+        "Backdrop",
+        "BadgeWrapper",
+        "CLIENT_CHROME_CORNER_RADIUS_PX",
+        "CaptureIndicator",
+        "DOWNLOAD_NAME_CLASS",
+        "DRAG_REGION_CLASS",
+        "Divider",
+        "DownloadsGlobalStyles",
+        "DownloadsIndicator",
+        "DragSpacer",
+        "ErrorPane",
+        "FILTER_ROW_CLASS",
+        "Favicon",
+        "GlobalStyles",
+        "Initials",
+        "LIST_ROW_CLASS",
+        "LOG_MARK_CLASS",
+        "LOG_ROW_ACTIONS_CLASS",
+        "LOG_ROW_CLASS",
+        "Label",
+        "LogViewerGlobalStyles",
+        "NO_DRAG_REGION_CLASS",
+        "NeutralTabBadge",
+        "PanelLayer",
+        "PreviewBadgeWrapper",
+        "SEARCH_FIELD_CLASS",
+        "ShortcutChip",
+        "SpeakerButton",
+        "Strip",
+        "StyledWebView",
+        "TEXT_BUTTON_CLASS",
+        "TIMELINE_PLOT_CLASS",
+        "TIMELINE_SELECTION_CLASS",
+        "Tab",
+        "TabBadge",
+        "TabBarButtonWrapper",
+        "TabList",
+        "TrafficLightSpacer",
+        "UnreadDot",
+        "UnreadDotBadge",
+        "ViewsWrapper",
+        "WindowChromeGlobalStyles",
+        "WindowControlButton",
+        "WindowControlsGroup",
+        "WindowDragBar",
+        "Wrapper"
+      ]
     },
     {
       "name": "TopBar",
@@ -4591,31 +4854,31 @@
     }
   ],
   "scorecard": {
-    "overall_score": 47.15,
+    "overall_score": 46.83,
     "overall_grade": "F",
-    "technical_debt_score": 52.85,
-    "remediation_hours": 91.39,
+    "technical_debt_score": 53.17,
+    "remediation_hours": 148.54,
     "dimensions": {
       "code_quality": {
         "name": "Code Quality",
-        "score": 28.0,
+        "score": 28.24,
         "grade": "F",
         "weight": 0.2,
-        "details": "avg_cc=3.50, max_cc=126, duplication=85.90%, dead_code=28"
+        "details": "avg_cc=3.44, max_cc=126, duplication=86.26%, dead_code=28"
       },
       "security": {
         "name": "Security",
         "score": 0.0,
         "grade": "F",
         "weight": 0.2,
-        "details": "vulnerabilities=10, secrets=0, pipeline_security_findings=9"
+        "details": "vulnerabilities=67, secrets=0, pipeline_security_findings=9"
       },
       "maintainability": {
         "name": "Maintainability",
         "score": 25.0,
         "grade": "F",
         "weight": 0.15,
-        "details": "avg_cognitive=3.42, max_cognitive=199, fitness_violations=4, oversized_files=14"
+        "details": "avg_cognitive=3.29, max_cognitive=199, fitness_violations=4, oversized_files=14"
       },
       "test_coverage": {
         "name": "Test Coverage",
@@ -4626,10 +4889,10 @@
       },
       "dependency_health": {
         "name": "Dependency Health",
-        "score": 82.98,
+        "score": 80.56,
         "grade": "B",
         "weight": 0.15,
-        "details": "dependencies=124, outdated=0, vulnerable=5, has_lockfile=False"
+        "details": "dependencies=124, outdated=0, vulnerable=11, has_lockfile=False"
       },
       "pipeline_health": {
         "name": "Pipeline Health",
@@ -4808,7 +5071,42 @@
       "license": null,
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "GHSA-35jp-ww65-95wh",
+        "GHSA-3g43-6gmg-66jw",
+        "GHSA-3p68-rc4w-qgx5",
+        "GHSA-3pq3-5fj3-cg6v",
+        "GHSA-3w6x-2g7m-8v23",
+        "GHSA-42h9-826w-cgv3",
+        "GHSA-445q-vr5w-6q77",
+        "GHSA-4hqw-qxg8-jxx2",
+        "GHSA-542g-h47m-68v8",
+        "GHSA-5c9x-8gcm-mpgx",
+        "GHSA-62hf-57xw-28j9",
+        "GHSA-6chq-wfr3-2hj9",
+        "GHSA-777c-7fjr-54vf",
+        "GHSA-7q8q-rj6j-mhjq",
+        "GHSA-898c-q2cr-xwhg",
+        "GHSA-9fr6-4gfg-395g",
+        "GHSA-fvcv-3m26-pcqx",
+        "GHSA-hfxv-24rg-xrqf",
+        "GHSA-j5f8-grm9-p9fc",
+        "GHSA-j8rh-479h-cp32",
+        "GHSA-jqh4-m9w3-8hp9",
+        "GHSA-m7pr-hjqh-92cm",
+        "GHSA-mmx7-hfxf-jppx",
+        "GHSA-mwf2-3pr3-8698",
+        "GHSA-p92q-9vqr-4j8v",
+        "GHSA-pf86-5x62-jrwf",
+        "GHSA-pmv8-rq9r-6j72",
+        "GHSA-pmwg-cvhr-8vh7",
+        "GHSA-q8qp-cvcw-x6jj",
+        "GHSA-vf2m-468p-8v99",
+        "GHSA-vh66-26gq-q6x8",
+        "GHSA-w9j2-pvgh-6h63",
+        "GHSA-xhjh-pmcv-23jw",
+        "GHSA-xx6v-rp6x-q39c"
+      ]
     },
     {
       "name": "detect-browsers",
@@ -4834,7 +5132,27 @@
       "license": null,
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "GHSA-39q2-94rc-95cp",
+        "GHSA-55q2-fjhq-7xh7",
+        "GHSA-6688-9rhm-gjv2",
+        "GHSA-76mc-f452-cxcm",
+        "GHSA-c2j3-45gr-mqc4",
+        "GHSA-c6gr-qvv4-5v3f",
+        "GHSA-cmwh-pvxp-8882",
+        "GHSA-crv5-9vww-q3g8",
+        "GHSA-gvmj-g25r-r7wr",
+        "GHSA-h7mw-gpvr-xq4m",
+        "GHSA-hpcv-96wg-7vj8",
+        "GHSA-hrxw-jjj6-2g2j",
+        "GHSA-mrv2-3pqr-j5jr",
+        "GHSA-qm7q-q8h9-jg8q",
+        "GHSA-r47g-fvhr-h676",
+        "GHSA-rp9w-3fw7-7cwq",
+        "GHSA-v9jr-rg53-9pgp",
+        "GHSA-vxr8-fq34-vvx9",
+        "GHSA-x4vx-rjvf-j5p4"
+      ]
     },
     {
       "name": "electron-dl",
@@ -4938,7 +5256,9 @@
       "license": null,
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "GHSA-6jcc-5g8w-32mx"
+      ]
     },
     {
       "name": "jsonwebtoken",
@@ -5135,7 +5455,9 @@
       "license": null,
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "GHSA-rfgr-cjwv-66j6"
+      ]
     },
     {
       "name": "@babel/core",
@@ -5865,7 +6187,9 @@
       "license": null,
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "GHSA-mw96-cpmx-2vgc"
+      ]
     },
     {
       "name": "rollup-plugin-copy",
@@ -6266,10 +6590,714 @@
       "license": null,
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "GHSA-rfgr-cjwv-66j6"
+      ]
     }
   ],
   "vulnerabilities": [
+    {
+      "id": "GHSA-35jp-ww65-95wh",
+      "package": "axios",
+      "purl": "pkg:npm/axios@1.13.6",
+      "installed_version": "1.13.6",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "package.json",
+      "line": 73
+    },
+    {
+      "id": "GHSA-3g43-6gmg-66jw",
+      "package": "axios",
+      "purl": "pkg:npm/axios@1.13.6",
+      "installed_version": "1.13.6",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "package.json",
+      "line": 73
+    },
+    {
+      "id": "GHSA-3p68-rc4w-qgx5",
+      "package": "axios",
+      "purl": "pkg:npm/axios@1.13.6",
+      "installed_version": "1.13.6",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "package.json",
+      "line": 73
+    },
+    {
+      "id": "GHSA-3pq3-5fj3-cg6v",
+      "package": "axios",
+      "purl": "pkg:npm/axios@1.13.6",
+      "installed_version": "1.13.6",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "package.json",
+      "line": 73
+    },
+    {
+      "id": "GHSA-3w6x-2g7m-8v23",
+      "package": "axios",
+      "purl": "pkg:npm/axios@1.13.6",
+      "installed_version": "1.13.6",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "package.json",
+      "line": 73
+    },
+    {
+      "id": "GHSA-42h9-826w-cgv3",
+      "package": "axios",
+      "purl": "pkg:npm/axios@1.13.6",
+      "installed_version": "1.13.6",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "package.json",
+      "line": 73
+    },
+    {
+      "id": "GHSA-445q-vr5w-6q77",
+      "package": "axios",
+      "purl": "pkg:npm/axios@1.13.6",
+      "installed_version": "1.13.6",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "package.json",
+      "line": 73
+    },
+    {
+      "id": "GHSA-4hqw-qxg8-jxx2",
+      "package": "axios",
+      "purl": "pkg:npm/axios@1.13.6",
+      "installed_version": "1.13.6",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "package.json",
+      "line": 73
+    },
+    {
+      "id": "GHSA-542g-h47m-68v8",
+      "package": "axios",
+      "purl": "pkg:npm/axios@1.13.6",
+      "installed_version": "1.13.6",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "package.json",
+      "line": 73
+    },
+    {
+      "id": "GHSA-5c9x-8gcm-mpgx",
+      "package": "axios",
+      "purl": "pkg:npm/axios@1.13.6",
+      "installed_version": "1.13.6",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "package.json",
+      "line": 73
+    },
+    {
+      "id": "GHSA-62hf-57xw-28j9",
+      "package": "axios",
+      "purl": "pkg:npm/axios@1.13.6",
+      "installed_version": "1.13.6",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "package.json",
+      "line": 73
+    },
+    {
+      "id": "GHSA-6chq-wfr3-2hj9",
+      "package": "axios",
+      "purl": "pkg:npm/axios@1.13.6",
+      "installed_version": "1.13.6",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "package.json",
+      "line": 73
+    },
+    {
+      "id": "GHSA-777c-7fjr-54vf",
+      "package": "axios",
+      "purl": "pkg:npm/axios@1.13.6",
+      "installed_version": "1.13.6",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "package.json",
+      "line": 73
+    },
+    {
+      "id": "GHSA-7q8q-rj6j-mhjq",
+      "package": "axios",
+      "purl": "pkg:npm/axios@1.13.6",
+      "installed_version": "1.13.6",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "package.json",
+      "line": 73
+    },
+    {
+      "id": "GHSA-898c-q2cr-xwhg",
+      "package": "axios",
+      "purl": "pkg:npm/axios@1.13.6",
+      "installed_version": "1.13.6",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "package.json",
+      "line": 73
+    },
+    {
+      "id": "GHSA-9fr6-4gfg-395g",
+      "package": "axios",
+      "purl": "pkg:npm/axios@1.13.6",
+      "installed_version": "1.13.6",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "package.json",
+      "line": 73
+    },
+    {
+      "id": "GHSA-fvcv-3m26-pcqx",
+      "package": "axios",
+      "purl": "pkg:npm/axios@1.13.6",
+      "installed_version": "1.13.6",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "package.json",
+      "line": 73
+    },
+    {
+      "id": "GHSA-hfxv-24rg-xrqf",
+      "package": "axios",
+      "purl": "pkg:npm/axios@1.13.6",
+      "installed_version": "1.13.6",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "package.json",
+      "line": 73
+    },
+    {
+      "id": "GHSA-j5f8-grm9-p9fc",
+      "package": "axios",
+      "purl": "pkg:npm/axios@1.13.6",
+      "installed_version": "1.13.6",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "package.json",
+      "line": 73
+    },
+    {
+      "id": "GHSA-j8rh-479h-cp32",
+      "package": "axios",
+      "purl": "pkg:npm/axios@1.13.6",
+      "installed_version": "1.13.6",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "package.json",
+      "line": 73
+    },
+    {
+      "id": "GHSA-jqh4-m9w3-8hp9",
+      "package": "axios",
+      "purl": "pkg:npm/axios@1.13.6",
+      "installed_version": "1.13.6",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "package.json",
+      "line": 73
+    },
+    {
+      "id": "GHSA-m7pr-hjqh-92cm",
+      "package": "axios",
+      "purl": "pkg:npm/axios@1.13.6",
+      "installed_version": "1.13.6",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "package.json",
+      "line": 73
+    },
+    {
+      "id": "GHSA-mmx7-hfxf-jppx",
+      "package": "axios",
+      "purl": "pkg:npm/axios@1.13.6",
+      "installed_version": "1.13.6",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "package.json",
+      "line": 73
+    },
+    {
+      "id": "GHSA-mwf2-3pr3-8698",
+      "package": "axios",
+      "purl": "pkg:npm/axios@1.13.6",
+      "installed_version": "1.13.6",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "package.json",
+      "line": 73
+    },
+    {
+      "id": "GHSA-p92q-9vqr-4j8v",
+      "package": "axios",
+      "purl": "pkg:npm/axios@1.13.6",
+      "installed_version": "1.13.6",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "package.json",
+      "line": 73
+    },
+    {
+      "id": "GHSA-pf86-5x62-jrwf",
+      "package": "axios",
+      "purl": "pkg:npm/axios@1.13.6",
+      "installed_version": "1.13.6",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "package.json",
+      "line": 73
+    },
+    {
+      "id": "GHSA-pmv8-rq9r-6j72",
+      "package": "axios",
+      "purl": "pkg:npm/axios@1.13.6",
+      "installed_version": "1.13.6",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "package.json",
+      "line": 73
+    },
+    {
+      "id": "GHSA-pmwg-cvhr-8vh7",
+      "package": "axios",
+      "purl": "pkg:npm/axios@1.13.6",
+      "installed_version": "1.13.6",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "package.json",
+      "line": 73
+    },
+    {
+      "id": "GHSA-q8qp-cvcw-x6jj",
+      "package": "axios",
+      "purl": "pkg:npm/axios@1.13.6",
+      "installed_version": "1.13.6",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "package.json",
+      "line": 73
+    },
+    {
+      "id": "GHSA-vf2m-468p-8v99",
+      "package": "axios",
+      "purl": "pkg:npm/axios@1.13.6",
+      "installed_version": "1.13.6",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "package.json",
+      "line": 73
+    },
+    {
+      "id": "GHSA-vh66-26gq-q6x8",
+      "package": "axios",
+      "purl": "pkg:npm/axios@1.13.6",
+      "installed_version": "1.13.6",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "package.json",
+      "line": 73
+    },
+    {
+      "id": "GHSA-w9j2-pvgh-6h63",
+      "package": "axios",
+      "purl": "pkg:npm/axios@1.13.6",
+      "installed_version": "1.13.6",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "package.json",
+      "line": 73
+    },
+    {
+      "id": "GHSA-xhjh-pmcv-23jw",
+      "package": "axios",
+      "purl": "pkg:npm/axios@1.13.6",
+      "installed_version": "1.13.6",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "package.json",
+      "line": 73
+    },
+    {
+      "id": "GHSA-xx6v-rp6x-q39c",
+      "package": "axios",
+      "purl": "pkg:npm/axios@1.13.6",
+      "installed_version": "1.13.6",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "package.json",
+      "line": 73
+    },
+    {
+      "id": "GHSA-39q2-94rc-95cp",
+      "package": "dompurify",
+      "purl": "pkg:npm/dompurify@3.3.3",
+      "installed_version": "3.3.3",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "package.json",
+      "line": 75
+    },
+    {
+      "id": "GHSA-55q2-fjhq-7xh7",
+      "package": "dompurify",
+      "purl": "pkg:npm/dompurify@3.3.3",
+      "installed_version": "3.3.3",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "package.json",
+      "line": 75
+    },
+    {
+      "id": "GHSA-6688-9rhm-gjv2",
+      "package": "dompurify",
+      "purl": "pkg:npm/dompurify@3.3.3",
+      "installed_version": "3.3.3",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "package.json",
+      "line": 75
+    },
+    {
+      "id": "GHSA-76mc-f452-cxcm",
+      "package": "dompurify",
+      "purl": "pkg:npm/dompurify@3.3.3",
+      "installed_version": "3.3.3",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "package.json",
+      "line": 75
+    },
+    {
+      "id": "GHSA-c2j3-45gr-mqc4",
+      "package": "dompurify",
+      "purl": "pkg:npm/dompurify@3.3.3",
+      "installed_version": "3.3.3",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "package.json",
+      "line": 75
+    },
+    {
+      "id": "GHSA-c6gr-qvv4-5v3f",
+      "package": "dompurify",
+      "purl": "pkg:npm/dompurify@3.3.3",
+      "installed_version": "3.3.3",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "package.json",
+      "line": 75
+    },
+    {
+      "id": "GHSA-cmwh-pvxp-8882",
+      "package": "dompurify",
+      "purl": "pkg:npm/dompurify@3.3.3",
+      "installed_version": "3.3.3",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "package.json",
+      "line": 75
+    },
+    {
+      "id": "GHSA-crv5-9vww-q3g8",
+      "package": "dompurify",
+      "purl": "pkg:npm/dompurify@3.3.3",
+      "installed_version": "3.3.3",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "package.json",
+      "line": 75
+    },
+    {
+      "id": "GHSA-gvmj-g25r-r7wr",
+      "package": "dompurify",
+      "purl": "pkg:npm/dompurify@3.3.3",
+      "installed_version": "3.3.3",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "package.json",
+      "line": 75
+    },
+    {
+      "id": "GHSA-h7mw-gpvr-xq4m",
+      "package": "dompurify",
+      "purl": "pkg:npm/dompurify@3.3.3",
+      "installed_version": "3.3.3",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "package.json",
+      "line": 75
+    },
+    {
+      "id": "GHSA-hpcv-96wg-7vj8",
+      "package": "dompurify",
+      "purl": "pkg:npm/dompurify@3.3.3",
+      "installed_version": "3.3.3",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "package.json",
+      "line": 75
+    },
+    {
+      "id": "GHSA-hrxw-jjj6-2g2j",
+      "package": "dompurify",
+      "purl": "pkg:npm/dompurify@3.3.3",
+      "installed_version": "3.3.3",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "package.json",
+      "line": 75
+    },
+    {
+      "id": "GHSA-mrv2-3pqr-j5jr",
+      "package": "dompurify",
+      "purl": "pkg:npm/dompurify@3.3.3",
+      "installed_version": "3.3.3",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "package.json",
+      "line": 75
+    },
+    {
+      "id": "GHSA-qm7q-q8h9-jg8q",
+      "package": "dompurify",
+      "purl": "pkg:npm/dompurify@3.3.3",
+      "installed_version": "3.3.3",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "package.json",
+      "line": 75
+    },
+    {
+      "id": "GHSA-r47g-fvhr-h676",
+      "package": "dompurify",
+      "purl": "pkg:npm/dompurify@3.3.3",
+      "installed_version": "3.3.3",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "package.json",
+      "line": 75
+    },
+    {
+      "id": "GHSA-rp9w-3fw7-7cwq",
+      "package": "dompurify",
+      "purl": "pkg:npm/dompurify@3.3.3",
+      "installed_version": "3.3.3",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "package.json",
+      "line": 75
+    },
+    {
+      "id": "GHSA-v9jr-rg53-9pgp",
+      "package": "dompurify",
+      "purl": "pkg:npm/dompurify@3.3.3",
+      "installed_version": "3.3.3",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "package.json",
+      "line": 75
+    },
+    {
+      "id": "GHSA-vxr8-fq34-vvx9",
+      "package": "dompurify",
+      "purl": "pkg:npm/dompurify@3.3.3",
+      "installed_version": "3.3.3",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "package.json",
+      "line": 75
+    },
+    {
+      "id": "GHSA-x4vx-rjvf-j5p4",
+      "package": "dompurify",
+      "purl": "pkg:npm/dompurify@3.3.3",
+      "installed_version": "3.3.3",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "package.json",
+      "line": 75
+    },
+    {
+      "id": "GHSA-6jcc-5g8w-32mx",
+      "package": "i18next",
+      "purl": "pkg:npm/i18next@23.7.16",
+      "installed_version": "23.7.16",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "package.json",
+      "line": 83
+    },
     {
       "id": "GHSA-4p3w-j4w9-5jqw",
       "package": "moment",
@@ -6284,6 +7312,19 @@
       "line": 87
     },
     {
+      "id": "GHSA-rfgr-cjwv-66j6",
+      "package": "semver",
+      "purl": "pkg:npm/semver@7.5.4",
+      "installed_version": "7.5.4",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "package.json",
+      "line": 98
+    },
+    {
       "id": "GHSA-4x5r-pxfx-6jf8",
       "package": "@babel/core",
       "purl": "pkg:npm/%40babel/core@7.23.9",
@@ -6295,6 +7336,19 @@
       "reachability": "UNREACHABLE_DORMANT",
       "manifest_file": "package.json",
       "line": 101
+    },
+    {
+      "id": "GHSA-mw96-cpmx-2vgc",
+      "package": "rollup",
+      "purl": "pkg:npm/rollup@4.32.0",
+      "installed_version": "4.32.0",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "package.json",
+      "line": 156
     },
     {
       "id": "GHSA-48c2-rrv3-qjmp",
@@ -6399,6 +7453,19 @@
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "workspaces/desktop-release-action/package.json",
       "line": 36
+    },
+    {
+      "id": "GHSA-rfgr-cjwv-66j6",
+      "package": "semver",
+      "purl": "pkg:npm/semver@7.5.4",
+      "installed_version": "7.5.4",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "workspaces/desktop-release-action/package.json",
+      "line": 37
     }
   ],
   "secrets": [],
@@ -6420,7 +7487,7 @@
       "rule_id": "ATRUSS-ARCH-005",
       "type": "COMPLEXITY_THRESHOLD",
       "severity": "MEDIUM",
-      "message": "Repository duplication_pct (85.9) exceeds policy threshold (15.0).",
+      "message": "Repository duplication_pct (86.26) exceeds policy threshold (15.0).",
       "source_component": "src/videoCallWindow/ipc.ts",
       "target_component": "duplication_pct",
       "source_layer": "REPOSITORY",

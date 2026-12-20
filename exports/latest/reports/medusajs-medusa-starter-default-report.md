@@ -62,7 +62,7 @@ graph TD;
 
 - **Overall Grade**: `D` (64.26/100)
 - **Technical Debt Score**: 35.74
-- **Estimated Remediation Effort**: 65.23h
+- **Estimated Remediation Effort**: 66.23h
 
 | Dimension | Grade | Score | Weight | Details |
 | :--- | :---: | :---: | :---: | :--- |
@@ -70,7 +70,7 @@ graph TD;
 | Dependency Health | `B` | 82.37 | 0.15 | dependencies=19, outdated=0, vulnerable=1, has_lockfile=False |
 | Maintainability | `B` | 89.00 | 0.15 | avg_cognitive=1.10, max_cognitive=5, fitness_violations=1, oversized_files=1 |
 | Pipeline Health | `B` | 87.00 | 0.15 | workflows=4, operational_antipatterns=6, parallel_branches=True |
-| Security | `F` | 0.00 | 0.20 | vulnerabilities=16, secrets=0, pipeline_security_findings=12 |
+| Security | `F` | 0.00 | 0.20 | vulnerabilities=17, secrets=0, pipeline_security_findings=12 |
 | Test Coverage | `C` | 70.00 | 0.15 | coverage=unavailable, ci_test_job=True, test_files_detected=True |
 
 ## Architecture Fitness & Workspace Boundaries
@@ -79,7 +79,7 @@ graph TD;
 
 ## Supply Chain Dependencies, Vulnerabilities & Secrets
 
-- **Dependencies Parsed**: 19 | **Vulnerabilities**: 16 | **Secrets**: 0
+- **Dependencies Parsed**: 19 | **Vulnerabilities**: 17 | **Secrets**: 0
 
 ### Known Vulnerabilities (OSV)
 - **[MEDIUM] `GHSA-356w-63v5-8wf4`** `vite` `5.4.14` (fixed: `none`, UNREACHABLE_DORMANT)
@@ -93,6 +93,7 @@ graph TD;
 - **[MEDIUM] `GHSA-fx2h-pf6j-xcff`** `vite` `5.4.14` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-g4jq-h2w9-997c`** `vite` `5.4.14` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-jqfw-vq24-v9c3`** `vite` `5.4.14` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-p4f5-76q4-ffq7`** `vite` `5.4.14` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-r825-w8mm-5pxw`** `vite` `5.4.14` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-rq7h-c2jc-7f22`** `vite` `5.4.14` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-v6wh-96g9-6wx3`** `vite` `5.4.14` (fixed: `none`, UNREACHABLE_DORMANT)

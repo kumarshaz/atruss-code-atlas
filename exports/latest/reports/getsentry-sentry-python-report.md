@@ -6,34 +6,34 @@ description: Arc42 and Pipeline report for getsentry/sentry-python
 # Repository Architecture Analysis: getsentry/sentry-python
 
 ## Metadata
-- **SHA**: `5f9ef552fbc3100875c4f247efd93d3d11a95269`
+- **SHA**: `50e96549632059d32df5d6d48b149d693313125f`
 - **Primary Ecosystem**: Python
 
 ## Quality Metrics
 - **ast_engine**: tree-sitter
-- **avg_cognitive_complexity**: 2.44
-- **avg_cyclomatic_complexity**: 2.35
-- **component_count**: 84
-- **dead_code_count**: 30
-- **dead_code_symbols**: 30 entry(ies)
+- **avg_cognitive_complexity**: 2.42
+- **avg_cyclomatic_complexity**: 2.34
+- **component_count**: 86
+- **dead_code_count**: 29
+- **dead_code_symbols**: 29 entry(ies)
 - **duplication_pct**: 88.25
 - **file_complexities**: 25 entry(ies)
-- **files_analyzed**: 516
+- **files_analyzed**: 518
 - **fitness_passed**: False
 - **fitness_violation_count**: 3
 - **framework**: Django
 - **import_edges**: 100 entry(ies)
-- **loc**: 163735
+- **loc**: 165000
 - **max_cognitive_complexity**: 265
 - **max_cyclomatic_complexity**: 59
-- **sloc**: 129840
-- **test_file_count**: 339
+- **sloc**: 130748
+- **test_file_count**: 341
 
 # Architecture: getsentry/sentry-python
 
 ## Context
 - **Repository**: `getsentry/sentry-python`
-- **SHA**: `5f9ef552fbc3100875c4f247efd93d3d11a95269`
+- **SHA**: `50e96549632059d32df5d6d48b149d693313125f`
 - **Ecosystem**: Python
 - **Framework**: Django
 
@@ -49,14 +49,14 @@ graph TD;
   classDef atlasTarget fill:#005227,stroke:#8bd99b,stroke-width:1.5px,color:#a7f6b6
   classDef atlasAlert fill:#93000a,stroke:#ffb4ab,stroke-width:1.5px,color:#ffdad6
   classDef atlasMore fill:#252a31,stroke:#8d9199,stroke-dasharray:4 4,color:#c3c6cf
-    repo_root(["getsentry/sentry-python (84 components)"]):::atlasRoot
-    subgraph sg_dir_0_tests["tests (82)"]
+    repo_root(["getsentry/sentry-python (86 components)"]):::atlasRoot
+    subgraph sg_dir_0_tests["tests (84)"]
       direction TB
-      dir_0_tests["tests (82)"]:::atlasCategory
-      sub_0_0_integrations_sanic["integrations/sanic (11)"]:::atlasWorkflow
-      dir_0_tests --> sub_0_0_integrations_sanic
-      sub_0_1_integrations_fastapi["integrations/fastapi (10)"]:::atlasWorkflow
-      dir_0_tests --> sub_0_1_integrations_fastapi
+      dir_0_tests["tests (84)"]:::atlasCategory
+      sub_0_0_integrations_fastapi["integrations/fastapi (12)"]:::atlasWorkflow
+      dir_0_tests --> sub_0_0_integrations_fastapi
+      sub_0_1_integrations_sanic["integrations/sanic (11)"]:::atlasWorkflow
+      dir_0_tests --> sub_0_1_integrations_sanic
       sub_0_2_integrations_flask["integrations/flask (9)"]:::atlasWorkflow
       dir_0_tests --> sub_0_2_integrations_flask
       sub_0_more["+13 more submodules (52)"]:::atlasMore
@@ -69,9 +69,9 @@ graph TD;
 
 ## Component Details
 
-Showing top 60 representative components out of 84 across 2 module group(s):
+Showing top 60 representative components out of 86 across 2 module group(s):
 
-- **Module `tests`** (82 components — API_ROUTE: 73, CLI_COMMAND: 4, SERVICE: 3)
+- **Module `tests`** (84 components — API_ROUTE: 75, CLI_COMMAND: 4, SERVICE: 3)
 - **Module `sentry_sdk`** (2 components — SERVICE: 2)
 
 - **Address** (`tests/integrations/sqlalchemy/test_sqlalchemy.py`): DATA_ACCESS_LAYER
@@ -85,6 +85,7 @@ Showing top 60 representative components out of 84 across 2 module group(s):
 - **_message** (`tests/integrations/fastapi/test_fastapi.py`): API_ROUTE
 - **_message_with_id** (`tests/integrations/fastapi/test_fastapi.py`): API_ROUTE
 - **_nomessage** (`tests/integrations/fastapi/test_fastapi.py`): API_ROUTE
+- **_root** (`tests/integrations/fastapi/test_fastapi.py`): API_ROUTE
 - **_thread_ids_async** (`tests/integrations/fastapi/test_fastapi.py`): API_ROUTE
 - **_thread_ids_async** (`tests/integrations/quart/test_quart.py`): API_ROUTE
 - **_thread_ids_sync** (`tests/integrations/fastapi/test_fastapi.py`): API_ROUTE
@@ -95,6 +96,7 @@ Showing top 60 representative components out of 84 across 2 module group(s):
 - **body_json** (`tests/integrations/fastapi/test_fastapi.py`): API_ROUTE
 - **body_json** (`tests/integrations/litestar/test_litestar.py`): API_ROUTE
 - **body_json** (`tests/integrations/starlite/test_starlite.py`): API_ROUTE
+- **body_raw_json** (`tests/integrations/fastapi/test_fastapi.py`): API_ROUTE
 - **boom** (`tests/integrations/chalice/test_chalice.py`): API_ROUTE
 - **child_span_handler** (`tests/integrations/sanic/test_sanic.py`): API_ROUTE
 - **child_span_handler_localhost** (`tests/integrations/sanic/test_sanic.py`): API_ROUTE
@@ -132,22 +134,20 @@ Showing top 60 representative components out of 84 across 2 module group(s):
 - **hi2** (`tests/integrations/pyramid/test_pyramid.py`): API_ROUTE
 - **hi_tx** (`tests/integrations/flask/test_flask.py`): API_ROUTE
 - **hi_tx** (`tests/integrations/quart/test_quart.py`): API_ROUTE
-- **hi_with_id** (`tests/integrations/bottle/test_bottle.py`): API_ROUTE
-- **hi_with_id** (`tests/integrations/chalice/test_chalice.py`): API_ROUTE
 
 ## 6-Dimension Repository Scorecard
 
-- **Overall Grade**: `F` (36.12/100)
-- **Technical Debt Score**: 63.88
-- **Estimated Remediation Effort**: 366.62h
+- **Overall Grade**: `F` (36.21/100)
+- **Technical Debt Score**: 63.79
+- **Estimated Remediation Effort**: 360.35h
 
 | Dimension | Grade | Score | Weight | Details |
 | :--- | :---: | :---: | :---: | :--- |
-| Code Quality | `F` | 30.00 | 0.20 | avg_cc=2.35, max_cc=59, duplication=88.25%, dead_code=30 |
-| Dependency Health | `A` | 93.82 | 0.15 | dependencies=267, outdated=0, vulnerable=33, has_lockfile=True |
-| Maintainability | `F` | 37.00 | 0.15 | avg_cognitive=2.44, max_cognitive=265, fitness_violations=3, oversized_files=18 |
+| Code Quality | `F` | 30.00 | 0.20 | avg_cc=2.34, max_cc=59, duplication=88.25%, dead_code=29 |
+| Dependency Health | `A` | 94.38 | 0.15 | dependencies=267, outdated=0, vulnerable=30, has_lockfile=True |
+| Maintainability | `F` | 37.00 | 0.15 | avg_cognitive=2.42, max_cognitive=265, fitness_violations=3, oversized_files=18 |
 | Pipeline Health | `F` | 0.00 | 0.15 | workflows=24, operational_antipatterns=24, parallel_branches=True |
-| Security | `F` | 0.00 | 0.20 | vulnerabilities=249, secrets=1, pipeline_security_findings=19 |
+| Security | `F` | 0.00 | 0.20 | vulnerabilities=243, secrets=1, pipeline_security_findings=19 |
 | Test Coverage | `C` | 70.00 | 0.15 | coverage=unavailable, ci_test_job=True, test_files_detected=True |
 
 ## Architecture Fitness & Workspace Boundaries
@@ -158,7 +158,7 @@ Showing top 60 representative components out of 84 across 2 module group(s):
 
 ## Supply Chain Dependencies, Vulnerabilities & Secrets
 
-- **Dependencies Parsed**: 267 | **Vulnerabilities**: 249 | **Secrets**: 1
+- **Dependencies Parsed**: 267 | **Vulnerabilities**: 243 | **Secrets**: 1
 
 ### Known Vulnerabilities (OSV)
 - **[MEDIUM] `GHSA-248v-346w-9cwc`** `certifi` `` (fixed: `none`, REACHABLE_FROM_RUNTIME)
@@ -194,13 +194,13 @@ Showing top 60 representative components out of 84 across 2 module group(s):
 - **[MEDIUM] `GHSA-6fqq-452j-qhrp`** `pydantic-ai-slim` `2.23.0` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-6q48-6c7w-9gw2`** `certifi` `` (fixed: `none`, REACHABLE_FROM_RUNTIME)
 - **[MEDIUM] `GHSA-6vgw-5pg2-w6jp`** `pip` `` (fixed: `none`, UNREACHABLE_DORMANT)
-- **[MEDIUM] `GHSA-6w46-j5rx-g56g`** `pytest` `6.0.0` (fixed: `none`, REACHABLE_FROM_RUNTIME)
 - **[MEDIUM] `GHSA-79gp-q4wv-33fr`** `strawberry-graphql` `` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-7mj9-2mp8-4m2p`** `httpx2` `` (fixed: `none`, REACHABLE_FROM_RUNTIME)
 - **[MEDIUM] `GHSA-87hc-h4r5-73f7`** `werkzeug` `` (fixed: `none`, REACHABLE_FROM_RUNTIME)
 - **[MEDIUM] `GHSA-8988-9cw3-xx77`** `urllib3` `` (fixed: `none`, REACHABLE_FROM_RUNTIME)
 - **[MEDIUM] `GHSA-8fvv-fgr5-f8ch`** `pymongo` `` (fixed: `none`, REACHABLE_FROM_RUNTIME)
 - **[MEDIUM] `GHSA-8r7q-cvjq-x353`** `jinja2` `` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-8xx6-hgc6-gc2m`** `httpx2` `` (fixed: `none`, REACHABLE_FROM_RUNTIME)
 
 ### Secret Findings (Redacted)
 - **[CRITICAL] `ATRUSS-SEC-004`** at `tests/test.key:1` (`-----BEGIN ... PRIVATE KEY----- [REDACTED]`)
@@ -210,7 +210,7 @@ Showing top 60 representative components out of 84 across 2 module group(s):
 - `aiohttp` `3.14.3` (PyPI, `pyproject.toml`)
 - `aiohttp` `3.14.5` (PyPI, `uv.lock`)
 - `anthropic` `1.2.0` (PyPI, `pyproject.toml`)
-- `anthropic` `2.17.0` (PyPI, `uv.lock`)
+- `anthropic` `2.20.0` (PyPI, `uv.lock`)
 - `botocore-stubs` `*` (PyPI, `pyproject.toml`)
 - `botocore-stubs` `1.43.126` (PyPI, `uv.lock`)
 - `certifi` `*` (PyPI, `pyproject.toml`)
@@ -221,19 +221,19 @@ Showing top 60 representative components out of 84 across 2 module group(s):
 - `gevent` `*` (PyPI, `pyproject.toml`)
 - `gevent` `26.9.0` (PyPI, `uv.lock`)
 - `google-genai` `2.21.0` (PyPI, `pyproject.toml`)
-- `google-genai` `3.7.0` (PyPI, `uv.lock`)
+- `google-genai` `3.9.0` (PyPI, `uv.lock`)
 - `httpcore` `*` (PyPI, `pyproject.toml`)
 - `httpcore` `1.0.9` (PyPI, `uv.lock`)
 - `httpx` `*` (PyPI, `pyproject.toml`)
 - `httpx` `0.29.0` (PyPI, `uv.lock`)
 - `httpx2` `*` (PyPI, `pyproject.toml`)
-- `httpx2` `2.18.0` (PyPI, `uv.lock`)
+- `httpx2` `2.18.1` (PyPI, `uv.lock`)
 - `huggingface-hub` `1.26.1` (PyPI, `pyproject.toml`)
-- `huggingface-hub` `2.6.0` (PyPI, `uv.lock`)
+- `huggingface-hub` `2.7.0` (PyPI, `uv.lock`)
 - `jinja2` `*` (PyPI, `pyproject.toml`)
 - `jinja2` `3.1.6` (PyPI, `uv.lock`)
 - `langchain-core` `1.5.3` (PyPI, `pyproject.toml`)
-- `langchain-core` `1.9.1` (PyPI, `uv.lock`)
+- `langchain-core` `1.9.4` (PyPI, `uv.lock`)
 - `launchdarkly-server-sdk` `*` (PyPI, `pyproject.toml`)
 - `launchdarkly-server-sdk` `9.21.1` (PyPI, `uv.lock`)
 - ... (+237 more dependencies)
@@ -248,7 +248,7 @@ flowchart LR
     classDef atlasJob fill:#171c22,stroke:#8d9199,stroke-width:1px,color:#dfe3eb
     classDef atlasTarget fill:#005227,stroke:#8bd99b,stroke-width:1.5px,color:#a7f6b6
     subgraph code_modules["Code Modules"]
-        mod_c9697c28_66ea_4dc2_afb1_14f2252f55cf["c9697c28-66ea-4dc2-afb1-14f2252f55cf"]:::atlasCategory
+        mod_5d661f9a_43b5_4876_bbbb_2c524589a4f6["5d661f9a-43b5-4876-bbbb-2c524589a4f6"]:::atlasCategory
     end
     subgraph ci_jobs["CI/CD Jobs"]
         job_changelog_preview_yml_changelog_preview["changelog-preview.yml#changelog-preview"]:::atlasJob
@@ -300,92 +300,92 @@ flowchart LR
         env_aws["aws"]:::atlasTarget
     end
     job_ci_yml_build_lambda_layer -->|DEPLOYS_TO| env_aws
-    mod_c9697c28_66ea_4dc2_afb1_14f2252f55cf -->|BUILT_BY| job_changelog_preview_yml_changelog_preview
-    mod_c9697c28_66ea_4dc2_afb1_14f2252f55cf -->|BUILT_BY| job_ci_yml_docs
-    mod_c9697c28_66ea_4dc2_afb1_14f2252f55cf -->|BUILT_BY| job_ci_yml_lint
-    mod_c9697c28_66ea_4dc2_afb1_14f2252f55cf -->|BUILT_BY| job_enforce_license_compliance_yml_enforce_license_compliance
-    mod_c9697c28_66ea_4dc2_afb1_14f2252f55cf -->|BUILT_BY| job_pr_classifiers_yml_classify
-    mod_c9697c28_66ea_4dc2_afb1_14f2252f55cf -->|BUILT_BY| job_test_integrations_agents_yml_test_agents
-    mod_c9697c28_66ea_4dc2_afb1_14f2252f55cf -->|BUILT_BY| job_test_integrations_ai_workflow_yml_test_ai_workflow
-    mod_c9697c28_66ea_4dc2_afb1_14f2252f55cf -->|BUILT_BY| job_test_integrations_ai_yml_test_ai
-    mod_c9697c28_66ea_4dc2_afb1_14f2252f55cf -->|BUILT_BY| job_test_integrations_cloud_yml_test_cloud
-    mod_c9697c28_66ea_4dc2_afb1_14f2252f55cf -->|BUILT_BY| job_test_integrations_common_yml_test_common
-    mod_c9697c28_66ea_4dc2_afb1_14f2252f55cf -->|BUILT_BY| job_test_integrations_dbs_yml_test_dbs
-    mod_c9697c28_66ea_4dc2_afb1_14f2252f55cf -->|BUILT_BY| job_test_integrations_flags_yml_test_flags
-    mod_c9697c28_66ea_4dc2_afb1_14f2252f55cf -->|BUILT_BY| job_test_integrations_gevent_yml_test_gevent
-    mod_c9697c28_66ea_4dc2_afb1_14f2252f55cf -->|BUILT_BY| job_test_integrations_graphql_yml_test_graphql
-    mod_c9697c28_66ea_4dc2_afb1_14f2252f55cf -->|BUILT_BY| job_test_integrations_mcp_yml_test_mcp
-    mod_c9697c28_66ea_4dc2_afb1_14f2252f55cf -->|BUILT_BY| job_test_integrations_misc_yml_test_misc
-    mod_c9697c28_66ea_4dc2_afb1_14f2252f55cf -->|BUILT_BY| job_test_integrations_network_yml_test_network
-    mod_c9697c28_66ea_4dc2_afb1_14f2252f55cf -->|BUILT_BY| job_test_integrations_tasks_yml_test_tasks
-    mod_c9697c28_66ea_4dc2_afb1_14f2252f55cf -->|BUILT_BY| job_test_integrations_web_1_yml_test_web_1
-    mod_c9697c28_66ea_4dc2_afb1_14f2252f55cf -->|BUILT_BY| job_test_integrations_web_2_yml_test_web_2
-    mod_c9697c28_66ea_4dc2_afb1_14f2252f55cf -->|BUILT_BY| job_test_integrations_web_3_yml_test_web_3
-    mod_c9697c28_66ea_4dc2_afb1_14f2252f55cf -->|BUILT_BY| job_test_yml_agents
-    mod_c9697c28_66ea_4dc2_afb1_14f2252f55cf -->|BUILT_BY| job_test_yml_ai
-    mod_c9697c28_66ea_4dc2_afb1_14f2252f55cf -->|BUILT_BY| job_test_yml_ai_workflow
-    mod_c9697c28_66ea_4dc2_afb1_14f2252f55cf -->|BUILT_BY| job_test_yml_check_required
-    mod_c9697c28_66ea_4dc2_afb1_14f2252f55cf -->|BUILT_BY| job_test_yml_cloud
-    mod_c9697c28_66ea_4dc2_afb1_14f2252f55cf -->|BUILT_BY| job_test_yml_common
-    mod_c9697c28_66ea_4dc2_afb1_14f2252f55cf -->|BUILT_BY| job_test_yml_dbs
-    mod_c9697c28_66ea_4dc2_afb1_14f2252f55cf -->|BUILT_BY| job_test_yml_files_changed
-    mod_c9697c28_66ea_4dc2_afb1_14f2252f55cf -->|BUILT_BY| job_test_yml_flags
-    mod_c9697c28_66ea_4dc2_afb1_14f2252f55cf -->|BUILT_BY| job_test_yml_gevent
-    mod_c9697c28_66ea_4dc2_afb1_14f2252f55cf -->|BUILT_BY| job_test_yml_graphql
-    mod_c9697c28_66ea_4dc2_afb1_14f2252f55cf -->|BUILT_BY| job_test_yml_mcp
-    mod_c9697c28_66ea_4dc2_afb1_14f2252f55cf -->|BUILT_BY| job_test_yml_misc
-    mod_c9697c28_66ea_4dc2_afb1_14f2252f55cf -->|BUILT_BY| job_test_yml_network
-    mod_c9697c28_66ea_4dc2_afb1_14f2252f55cf -->|BUILT_BY| job_test_yml_report
-    mod_c9697c28_66ea_4dc2_afb1_14f2252f55cf -->|BUILT_BY| job_test_yml_tasks
-    mod_c9697c28_66ea_4dc2_afb1_14f2252f55cf -->|BUILT_BY| job_test_yml_web_1
-    mod_c9697c28_66ea_4dc2_afb1_14f2252f55cf -->|BUILT_BY| job_test_yml_web_2
-    mod_c9697c28_66ea_4dc2_afb1_14f2252f55cf -->|BUILT_BY| job_test_yml_web_3
-    mod_c9697c28_66ea_4dc2_afb1_14f2252f55cf -->|BUILT_BY| job_update_tox_yml_update_tox
-    mod_c9697c28_66ea_4dc2_afb1_14f2252f55cf -->|DEPLOYED_BY| job_ci_yml_build_lambda_layer
-    mod_c9697c28_66ea_4dc2_afb1_14f2252f55cf -->|DEPLOYED_BY| job_release_comment_issues_yml_release_comment_issues
-    mod_c9697c28_66ea_4dc2_afb1_14f2252f55cf -->|DEPLOYED_BY| job_release_yml_release
+    mod_5d661f9a_43b5_4876_bbbb_2c524589a4f6 -->|BUILT_BY| job_changelog_preview_yml_changelog_preview
+    mod_5d661f9a_43b5_4876_bbbb_2c524589a4f6 -->|BUILT_BY| job_ci_yml_docs
+    mod_5d661f9a_43b5_4876_bbbb_2c524589a4f6 -->|BUILT_BY| job_ci_yml_lint
+    mod_5d661f9a_43b5_4876_bbbb_2c524589a4f6 -->|BUILT_BY| job_enforce_license_compliance_yml_enforce_license_compliance
+    mod_5d661f9a_43b5_4876_bbbb_2c524589a4f6 -->|BUILT_BY| job_pr_classifiers_yml_classify
+    mod_5d661f9a_43b5_4876_bbbb_2c524589a4f6 -->|BUILT_BY| job_test_integrations_agents_yml_test_agents
+    mod_5d661f9a_43b5_4876_bbbb_2c524589a4f6 -->|BUILT_BY| job_test_integrations_ai_workflow_yml_test_ai_workflow
+    mod_5d661f9a_43b5_4876_bbbb_2c524589a4f6 -->|BUILT_BY| job_test_integrations_ai_yml_test_ai
+    mod_5d661f9a_43b5_4876_bbbb_2c524589a4f6 -->|BUILT_BY| job_test_integrations_cloud_yml_test_cloud
+    mod_5d661f9a_43b5_4876_bbbb_2c524589a4f6 -->|BUILT_BY| job_test_integrations_common_yml_test_common
+    mod_5d661f9a_43b5_4876_bbbb_2c524589a4f6 -->|BUILT_BY| job_test_integrations_dbs_yml_test_dbs
+    mod_5d661f9a_43b5_4876_bbbb_2c524589a4f6 -->|BUILT_BY| job_test_integrations_flags_yml_test_flags
+    mod_5d661f9a_43b5_4876_bbbb_2c524589a4f6 -->|BUILT_BY| job_test_integrations_gevent_yml_test_gevent
+    mod_5d661f9a_43b5_4876_bbbb_2c524589a4f6 -->|BUILT_BY| job_test_integrations_graphql_yml_test_graphql
+    mod_5d661f9a_43b5_4876_bbbb_2c524589a4f6 -->|BUILT_BY| job_test_integrations_mcp_yml_test_mcp
+    mod_5d661f9a_43b5_4876_bbbb_2c524589a4f6 -->|BUILT_BY| job_test_integrations_misc_yml_test_misc
+    mod_5d661f9a_43b5_4876_bbbb_2c524589a4f6 -->|BUILT_BY| job_test_integrations_network_yml_test_network
+    mod_5d661f9a_43b5_4876_bbbb_2c524589a4f6 -->|BUILT_BY| job_test_integrations_tasks_yml_test_tasks
+    mod_5d661f9a_43b5_4876_bbbb_2c524589a4f6 -->|BUILT_BY| job_test_integrations_web_1_yml_test_web_1
+    mod_5d661f9a_43b5_4876_bbbb_2c524589a4f6 -->|BUILT_BY| job_test_integrations_web_2_yml_test_web_2
+    mod_5d661f9a_43b5_4876_bbbb_2c524589a4f6 -->|BUILT_BY| job_test_integrations_web_3_yml_test_web_3
+    mod_5d661f9a_43b5_4876_bbbb_2c524589a4f6 -->|BUILT_BY| job_test_yml_agents
+    mod_5d661f9a_43b5_4876_bbbb_2c524589a4f6 -->|BUILT_BY| job_test_yml_ai
+    mod_5d661f9a_43b5_4876_bbbb_2c524589a4f6 -->|BUILT_BY| job_test_yml_ai_workflow
+    mod_5d661f9a_43b5_4876_bbbb_2c524589a4f6 -->|BUILT_BY| job_test_yml_check_required
+    mod_5d661f9a_43b5_4876_bbbb_2c524589a4f6 -->|BUILT_BY| job_test_yml_cloud
+    mod_5d661f9a_43b5_4876_bbbb_2c524589a4f6 -->|BUILT_BY| job_test_yml_common
+    mod_5d661f9a_43b5_4876_bbbb_2c524589a4f6 -->|BUILT_BY| job_test_yml_dbs
+    mod_5d661f9a_43b5_4876_bbbb_2c524589a4f6 -->|BUILT_BY| job_test_yml_files_changed
+    mod_5d661f9a_43b5_4876_bbbb_2c524589a4f6 -->|BUILT_BY| job_test_yml_flags
+    mod_5d661f9a_43b5_4876_bbbb_2c524589a4f6 -->|BUILT_BY| job_test_yml_gevent
+    mod_5d661f9a_43b5_4876_bbbb_2c524589a4f6 -->|BUILT_BY| job_test_yml_graphql
+    mod_5d661f9a_43b5_4876_bbbb_2c524589a4f6 -->|BUILT_BY| job_test_yml_mcp
+    mod_5d661f9a_43b5_4876_bbbb_2c524589a4f6 -->|BUILT_BY| job_test_yml_misc
+    mod_5d661f9a_43b5_4876_bbbb_2c524589a4f6 -->|BUILT_BY| job_test_yml_network
+    mod_5d661f9a_43b5_4876_bbbb_2c524589a4f6 -->|BUILT_BY| job_test_yml_report
+    mod_5d661f9a_43b5_4876_bbbb_2c524589a4f6 -->|BUILT_BY| job_test_yml_tasks
+    mod_5d661f9a_43b5_4876_bbbb_2c524589a4f6 -->|BUILT_BY| job_test_yml_web_1
+    mod_5d661f9a_43b5_4876_bbbb_2c524589a4f6 -->|BUILT_BY| job_test_yml_web_2
+    mod_5d661f9a_43b5_4876_bbbb_2c524589a4f6 -->|BUILT_BY| job_test_yml_web_3
+    mod_5d661f9a_43b5_4876_bbbb_2c524589a4f6 -->|BUILT_BY| job_update_tox_yml_update_tox
+    mod_5d661f9a_43b5_4876_bbbb_2c524589a4f6 -->|DEPLOYED_BY| job_ci_yml_build_lambda_layer
+    mod_5d661f9a_43b5_4876_bbbb_2c524589a4f6 -->|DEPLOYED_BY| job_release_comment_issues_yml_release_comment_issues
+    mod_5d661f9a_43b5_4876_bbbb_2c524589a4f6 -->|DEPLOYED_BY| job_release_yml_release
 ```
 
 - `ci.yml#build_lambda_layer` (ci_job) --[DEPLOYS_TO]--> `aws` (environment)
-- `c9697c28-66ea-4dc2-afb1-14f2252f55cf` (code_module) --[BUILT_BY]--> `changelog-preview.yml#changelog-preview` (ci_job)
-- `c9697c28-66ea-4dc2-afb1-14f2252f55cf` (code_module) --[BUILT_BY]--> `ci.yml#docs` (ci_job)
-- `c9697c28-66ea-4dc2-afb1-14f2252f55cf` (code_module) --[BUILT_BY]--> `ci.yml#lint` (ci_job)
-- `c9697c28-66ea-4dc2-afb1-14f2252f55cf` (code_module) --[BUILT_BY]--> `enforce-license-compliance.yml#enforce-license-compliance` (ci_job)
-- `c9697c28-66ea-4dc2-afb1-14f2252f55cf` (code_module) --[BUILT_BY]--> `pr-classifiers.yml#classify` (ci_job)
-- `c9697c28-66ea-4dc2-afb1-14f2252f55cf` (code_module) --[BUILT_BY]--> `test-integrations-agents.yml#test-agents` (ci_job)
-- `c9697c28-66ea-4dc2-afb1-14f2252f55cf` (code_module) --[BUILT_BY]--> `test-integrations-ai-workflow.yml#test-ai_workflow` (ci_job)
-- `c9697c28-66ea-4dc2-afb1-14f2252f55cf` (code_module) --[BUILT_BY]--> `test-integrations-ai.yml#test-ai` (ci_job)
-- `c9697c28-66ea-4dc2-afb1-14f2252f55cf` (code_module) --[BUILT_BY]--> `test-integrations-cloud.yml#test-cloud` (ci_job)
-- `c9697c28-66ea-4dc2-afb1-14f2252f55cf` (code_module) --[BUILT_BY]--> `test-integrations-common.yml#test-common` (ci_job)
-- `c9697c28-66ea-4dc2-afb1-14f2252f55cf` (code_module) --[BUILT_BY]--> `test-integrations-dbs.yml#test-dbs` (ci_job)
-- `c9697c28-66ea-4dc2-afb1-14f2252f55cf` (code_module) --[BUILT_BY]--> `test-integrations-flags.yml#test-flags` (ci_job)
-- `c9697c28-66ea-4dc2-afb1-14f2252f55cf` (code_module) --[BUILT_BY]--> `test-integrations-gevent.yml#test-gevent` (ci_job)
-- `c9697c28-66ea-4dc2-afb1-14f2252f55cf` (code_module) --[BUILT_BY]--> `test-integrations-graphql.yml#test-graphql` (ci_job)
-- `c9697c28-66ea-4dc2-afb1-14f2252f55cf` (code_module) --[BUILT_BY]--> `test-integrations-mcp.yml#test-mcp` (ci_job)
-- `c9697c28-66ea-4dc2-afb1-14f2252f55cf` (code_module) --[BUILT_BY]--> `test-integrations-misc.yml#test-misc` (ci_job)
-- `c9697c28-66ea-4dc2-afb1-14f2252f55cf` (code_module) --[BUILT_BY]--> `test-integrations-network.yml#test-network` (ci_job)
-- `c9697c28-66ea-4dc2-afb1-14f2252f55cf` (code_module) --[BUILT_BY]--> `test-integrations-tasks.yml#test-tasks` (ci_job)
-- `c9697c28-66ea-4dc2-afb1-14f2252f55cf` (code_module) --[BUILT_BY]--> `test-integrations-web-1.yml#test-web_1` (ci_job)
-- `c9697c28-66ea-4dc2-afb1-14f2252f55cf` (code_module) --[BUILT_BY]--> `test-integrations-web-2.yml#test-web_2` (ci_job)
-- `c9697c28-66ea-4dc2-afb1-14f2252f55cf` (code_module) --[BUILT_BY]--> `test-integrations-web-3.yml#test-web_3` (ci_job)
-- `c9697c28-66ea-4dc2-afb1-14f2252f55cf` (code_module) --[BUILT_BY]--> `test.yml#agents` (ci_job)
-- `c9697c28-66ea-4dc2-afb1-14f2252f55cf` (code_module) --[BUILT_BY]--> `test.yml#ai` (ci_job)
-- `c9697c28-66ea-4dc2-afb1-14f2252f55cf` (code_module) --[BUILT_BY]--> `test.yml#ai_workflow` (ci_job)
-- `c9697c28-66ea-4dc2-afb1-14f2252f55cf` (code_module) --[BUILT_BY]--> `test.yml#check-required` (ci_job)
-- `c9697c28-66ea-4dc2-afb1-14f2252f55cf` (code_module) --[BUILT_BY]--> `test.yml#cloud` (ci_job)
-- `c9697c28-66ea-4dc2-afb1-14f2252f55cf` (code_module) --[BUILT_BY]--> `test.yml#common` (ci_job)
-- `c9697c28-66ea-4dc2-afb1-14f2252f55cf` (code_module) --[BUILT_BY]--> `test.yml#dbs` (ci_job)
-- `c9697c28-66ea-4dc2-afb1-14f2252f55cf` (code_module) --[BUILT_BY]--> `test.yml#files-changed` (ci_job)
-- `c9697c28-66ea-4dc2-afb1-14f2252f55cf` (code_module) --[BUILT_BY]--> `test.yml#flags` (ci_job)
-- `c9697c28-66ea-4dc2-afb1-14f2252f55cf` (code_module) --[BUILT_BY]--> `test.yml#gevent` (ci_job)
-- `c9697c28-66ea-4dc2-afb1-14f2252f55cf` (code_module) --[BUILT_BY]--> `test.yml#graphql` (ci_job)
-- `c9697c28-66ea-4dc2-afb1-14f2252f55cf` (code_module) --[BUILT_BY]--> `test.yml#mcp` (ci_job)
-- `c9697c28-66ea-4dc2-afb1-14f2252f55cf` (code_module) --[BUILT_BY]--> `test.yml#misc` (ci_job)
-- `c9697c28-66ea-4dc2-afb1-14f2252f55cf` (code_module) --[BUILT_BY]--> `test.yml#network` (ci_job)
-- `c9697c28-66ea-4dc2-afb1-14f2252f55cf` (code_module) --[BUILT_BY]--> `test.yml#report` (ci_job)
-- `c9697c28-66ea-4dc2-afb1-14f2252f55cf` (code_module) --[BUILT_BY]--> `test.yml#tasks` (ci_job)
-- `c9697c28-66ea-4dc2-afb1-14f2252f55cf` (code_module) --[BUILT_BY]--> `test.yml#web_1` (ci_job)
-- `c9697c28-66ea-4dc2-afb1-14f2252f55cf` (code_module) --[BUILT_BY]--> `test.yml#web_2` (ci_job)
+- `5d661f9a-43b5-4876-bbbb-2c524589a4f6` (code_module) --[BUILT_BY]--> `changelog-preview.yml#changelog-preview` (ci_job)
+- `5d661f9a-43b5-4876-bbbb-2c524589a4f6` (code_module) --[BUILT_BY]--> `ci.yml#docs` (ci_job)
+- `5d661f9a-43b5-4876-bbbb-2c524589a4f6` (code_module) --[BUILT_BY]--> `ci.yml#lint` (ci_job)
+- `5d661f9a-43b5-4876-bbbb-2c524589a4f6` (code_module) --[BUILT_BY]--> `enforce-license-compliance.yml#enforce-license-compliance` (ci_job)
+- `5d661f9a-43b5-4876-bbbb-2c524589a4f6` (code_module) --[BUILT_BY]--> `pr-classifiers.yml#classify` (ci_job)
+- `5d661f9a-43b5-4876-bbbb-2c524589a4f6` (code_module) --[BUILT_BY]--> `test-integrations-agents.yml#test-agents` (ci_job)
+- `5d661f9a-43b5-4876-bbbb-2c524589a4f6` (code_module) --[BUILT_BY]--> `test-integrations-ai-workflow.yml#test-ai_workflow` (ci_job)
+- `5d661f9a-43b5-4876-bbbb-2c524589a4f6` (code_module) --[BUILT_BY]--> `test-integrations-ai.yml#test-ai` (ci_job)
+- `5d661f9a-43b5-4876-bbbb-2c524589a4f6` (code_module) --[BUILT_BY]--> `test-integrations-cloud.yml#test-cloud` (ci_job)
+- `5d661f9a-43b5-4876-bbbb-2c524589a4f6` (code_module) --[BUILT_BY]--> `test-integrations-common.yml#test-common` (ci_job)
+- `5d661f9a-43b5-4876-bbbb-2c524589a4f6` (code_module) --[BUILT_BY]--> `test-integrations-dbs.yml#test-dbs` (ci_job)
+- `5d661f9a-43b5-4876-bbbb-2c524589a4f6` (code_module) --[BUILT_BY]--> `test-integrations-flags.yml#test-flags` (ci_job)
+- `5d661f9a-43b5-4876-bbbb-2c524589a4f6` (code_module) --[BUILT_BY]--> `test-integrations-gevent.yml#test-gevent` (ci_job)
+- `5d661f9a-43b5-4876-bbbb-2c524589a4f6` (code_module) --[BUILT_BY]--> `test-integrations-graphql.yml#test-graphql` (ci_job)
+- `5d661f9a-43b5-4876-bbbb-2c524589a4f6` (code_module) --[BUILT_BY]--> `test-integrations-mcp.yml#test-mcp` (ci_job)
+- `5d661f9a-43b5-4876-bbbb-2c524589a4f6` (code_module) --[BUILT_BY]--> `test-integrations-misc.yml#test-misc` (ci_job)
+- `5d661f9a-43b5-4876-bbbb-2c524589a4f6` (code_module) --[BUILT_BY]--> `test-integrations-network.yml#test-network` (ci_job)
+- `5d661f9a-43b5-4876-bbbb-2c524589a4f6` (code_module) --[BUILT_BY]--> `test-integrations-tasks.yml#test-tasks` (ci_job)
+- `5d661f9a-43b5-4876-bbbb-2c524589a4f6` (code_module) --[BUILT_BY]--> `test-integrations-web-1.yml#test-web_1` (ci_job)
+- `5d661f9a-43b5-4876-bbbb-2c524589a4f6` (code_module) --[BUILT_BY]--> `test-integrations-web-2.yml#test-web_2` (ci_job)
+- `5d661f9a-43b5-4876-bbbb-2c524589a4f6` (code_module) --[BUILT_BY]--> `test-integrations-web-3.yml#test-web_3` (ci_job)
+- `5d661f9a-43b5-4876-bbbb-2c524589a4f6` (code_module) --[BUILT_BY]--> `test.yml#agents` (ci_job)
+- `5d661f9a-43b5-4876-bbbb-2c524589a4f6` (code_module) --[BUILT_BY]--> `test.yml#ai` (ci_job)
+- `5d661f9a-43b5-4876-bbbb-2c524589a4f6` (code_module) --[BUILT_BY]--> `test.yml#ai_workflow` (ci_job)
+- `5d661f9a-43b5-4876-bbbb-2c524589a4f6` (code_module) --[BUILT_BY]--> `test.yml#check-required` (ci_job)
+- `5d661f9a-43b5-4876-bbbb-2c524589a4f6` (code_module) --[BUILT_BY]--> `test.yml#cloud` (ci_job)
+- `5d661f9a-43b5-4876-bbbb-2c524589a4f6` (code_module) --[BUILT_BY]--> `test.yml#common` (ci_job)
+- `5d661f9a-43b5-4876-bbbb-2c524589a4f6` (code_module) --[BUILT_BY]--> `test.yml#dbs` (ci_job)
+- `5d661f9a-43b5-4876-bbbb-2c524589a4f6` (code_module) --[BUILT_BY]--> `test.yml#files-changed` (ci_job)
+- `5d661f9a-43b5-4876-bbbb-2c524589a4f6` (code_module) --[BUILT_BY]--> `test.yml#flags` (ci_job)
+- `5d661f9a-43b5-4876-bbbb-2c524589a4f6` (code_module) --[BUILT_BY]--> `test.yml#gevent` (ci_job)
+- `5d661f9a-43b5-4876-bbbb-2c524589a4f6` (code_module) --[BUILT_BY]--> `test.yml#graphql` (ci_job)
+- `5d661f9a-43b5-4876-bbbb-2c524589a4f6` (code_module) --[BUILT_BY]--> `test.yml#mcp` (ci_job)
+- `5d661f9a-43b5-4876-bbbb-2c524589a4f6` (code_module) --[BUILT_BY]--> `test.yml#misc` (ci_job)
+- `5d661f9a-43b5-4876-bbbb-2c524589a4f6` (code_module) --[BUILT_BY]--> `test.yml#network` (ci_job)
+- `5d661f9a-43b5-4876-bbbb-2c524589a4f6` (code_module) --[BUILT_BY]--> `test.yml#report` (ci_job)
+- `5d661f9a-43b5-4876-bbbb-2c524589a4f6` (code_module) --[BUILT_BY]--> `test.yml#tasks` (ci_job)
+- `5d661f9a-43b5-4876-bbbb-2c524589a4f6` (code_module) --[BUILT_BY]--> `test.yml#web_1` (ci_job)
+- `5d661f9a-43b5-4876-bbbb-2c524589a4f6` (code_module) --[BUILT_BY]--> `test.yml#web_2` (ci_job)
 
 
 ## CI/CD Pipeline Topology

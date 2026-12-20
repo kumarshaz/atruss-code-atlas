@@ -1,11 +1,11 @@
 {
   "repository": "argoproj/argo-helm",
-  "sha": "b4e4387cc72b557e4814cb264b3c7eeda64823d2",
+  "sha": "2d73eed66fed618510c1b750324ecd433ac545ce",
   "ecosystem": "Python",
   "metrics": {
     "files_analyzed": 309,
-    "loc": 92315,
-    "sloc": 86526,
+    "loc": 92368,
+    "sloc": 86567,
     "component_count": 304,
     "avg_cyclomatic_complexity": 3.78,
     "max_cyclomatic_complexity": 11,
@@ -171,7 +171,7 @@
           "steps": [
             {
               "name": "Harden the runner (Audit all outbound calls)",
-              "uses": "step-security/harden-runner@aebdcf6156ab6691adf63218240e476564a1ed4c",
+              "uses": "step-security/harden-runner@a0aec960f8e7f7f2a0335a089fb53d28a4bedeab",
               "with": {
                 "egress-policy": "audit"
               }
@@ -200,7 +200,7 @@
           "steps": [
             {
               "name": "Harden the runner (Audit all outbound calls)",
-              "uses": "step-security/harden-runner@aebdcf6156ab6691adf63218240e476564a1ed4c",
+              "uses": "step-security/harden-runner@a0aec960f8e7f7f2a0335a089fb53d28a4bedeab",
               "with": {
                 "egress-policy": "audit"
               }
@@ -226,7 +226,7 @@
           "steps": [
             {
               "name": "Harden the runner (Audit all outbound calls)",
-              "uses": "step-security/harden-runner@aebdcf6156ab6691adf63218240e476564a1ed4c",
+              "uses": "step-security/harden-runner@a0aec960f8e7f7f2a0335a089fb53d28a4bedeab",
               "with": {
                 "egress-policy": "audit"
               }
@@ -363,7 +363,7 @@
           "steps": [
             {
               "name": "Harden the runner (Audit all outbound calls)",
-              "uses": "step-security/harden-runner@aebdcf6156ab6691adf63218240e476564a1ed4c",
+              "uses": "step-security/harden-runner@a0aec960f8e7f7f2a0335a089fb53d28a4bedeab",
               "with": {
                 "egress-policy": "audit"
               }
@@ -400,7 +400,7 @@
           "steps": [
             {
               "name": "Harden the runner (Audit all outbound calls)",
-              "uses": "step-security/harden-runner@aebdcf6156ab6691adf63218240e476564a1ed4c",
+              "uses": "step-security/harden-runner@a0aec960f8e7f7f2a0335a089fb53d28a4bedeab",
               "with": {
                 "egress-policy": "audit"
               }
@@ -451,6 +451,10 @@
             {
               "name": "Check change fragments",
               "run": "./scripts/lint-changelog.sh"
+            },
+            {
+              "name": "Check charts for symbolic links",
+              "run": "./scripts/check-chart-symlinks.sh"
             },
             {
               "name": "Run docs-testing (helm-docs)",
@@ -516,7 +520,7 @@
           "id": "chart-test",
           "name": "chart-test",
           "runner": "ubuntu-latest",
-          "steps_count": 18,
+          "steps_count": 19,
           "needs": [],
           "environment": null
         }
@@ -542,7 +546,7 @@
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/lint-and-test.yml",
           "start_line": 35,
-          "end_line": 151,
+          "end_line": 154,
           "remediation": "Add a 'needs:' dependency on a test or verification job before executing deployment steps."
         },
         {
@@ -553,7 +557,7 @@
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/lint-and-test.yml",
           "start_line": 35,
-          "end_line": 151,
+          "end_line": 154,
           "remediation": "Publish immutable build outputs with actions/upload-artifact or push signed container images before deploying."
         },
         {
@@ -575,7 +579,7 @@
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/lint-and-test.yml",
           "start_line": 35,
-          "end_line": 151,
+          "end_line": 154,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         }
       ],
@@ -622,7 +626,7 @@
           "steps": [
             {
               "name": "Harden the runner (Audit all outbound calls)",
-              "uses": "step-security/harden-runner@aebdcf6156ab6691adf63218240e476564a1ed4c",
+              "uses": "step-security/harden-runner@a0aec960f8e7f7f2a0335a089fb53d28a4bedeab",
               "with": {
                 "egress-policy": "audit"
               }
@@ -722,7 +726,7 @@
           "steps": [
             {
               "name": "Harden the runner (Audit all outbound calls)",
-              "uses": "step-security/harden-runner@aebdcf6156ab6691adf63218240e476564a1ed4c",
+              "uses": "step-security/harden-runner@a0aec960f8e7f7f2a0335a089fb53d28a4bedeab",
               "with": {
                 "egress-policy": "audit"
               }
@@ -746,7 +750,7 @@
           "steps": [
             {
               "name": "Harden the runner (Audit all outbound calls)",
-              "uses": "step-security/harden-runner@aebdcf6156ab6691adf63218240e476564a1ed4c",
+              "uses": "step-security/harden-runner@a0aec960f8e7f7f2a0335a089fb53d28a4bedeab",
               "with": {
                 "egress-policy": "audit"
               }
@@ -851,7 +855,7 @@
           "steps": [
             {
               "name": "Harden the runner (Audit all outbound calls)",
-              "uses": "step-security/harden-runner@aebdcf6156ab6691adf63218240e476564a1ed4c",
+              "uses": "step-security/harden-runner@a0aec960f8e7f7f2a0335a089fb53d28a4bedeab",
               "with": {
                 "egress-policy": "audit"
               }
@@ -1008,7 +1012,7 @@
           "steps": [
             {
               "name": "Harden the runner (Audit all outbound calls)",
-              "uses": "step-security/harden-runner@aebdcf6156ab6691adf63218240e476564a1ed4c",
+              "uses": "step-security/harden-runner@a0aec960f8e7f7f2a0335a089fb53d28a4bedeab",
               "with": {
                 "egress-policy": "audit"
               }
@@ -1061,7 +1065,7 @@
           "steps": [
             {
               "name": "Harden the runner (Audit all outbound calls)",
-              "uses": "step-security/harden-runner@aebdcf6156ab6691adf63218240e476564a1ed4c",
+              "uses": "step-security/harden-runner@a0aec960f8e7f7f2a0335a089fb53d28a4bedeab",
               "with": {
                 "egress-policy": "audit"
               }
@@ -1117,7 +1121,7 @@
                 "PGP_PRIVATE_KEY": "${{ secrets.PGP_PRIVATE_KEY }}",
                 "PGP_PASSPHRASE": "${{ secrets.PGP_PASSPHRASE }}"
               },
-              "run": "set -euo pipefail\nsigning_key=$(yq '.key' ./.github/configs/cr.yaml)\nif [[ -z \"${signing_key}\" || \"${signing_key}\" == \"null\" ]]; then\n  echo \"::error::No signing key name set in .github/configs/cr.yaml\"\n  exit 1\nfi\n\nkey_dir=\"${RUNNER_TEMP}/signing\"\ntrap 'rm -rf \"${key_dir}\"' EXIT\nmkdir -m 700 \"${key_dir}\"\nprintf '%s\\n' \"${PGP_PRIVATE_KEY}\" | gpg --dearmor > \"${key_dir}/secring.gpg\"\n# Only pass a passphrase file when the secret holds one: helm rejects\n# an empty passphrase file.\nsign_args=(--sign --key \"${signing_key}\" --keyring \"${key_dir}/secring.gpg\")\nif [[ -n \"${PGP_PASSPHRASE}\" ]]; then\n  printf '%s\\n' \"${PGP_PASSPHRASE}\" > \"${key_dir}/passphrase.txt\"\n  sign_args+=(--passphrase-file \"${key_dir}/passphrase.txt\")\nfi\n\nrm -rf .cr-release-packages\nmkdir -p .cr-release-packages\nread -ra charts <<< \"${CHARTS}\"\nfor chart in \"${charts[@]}\"; do\n  echo \"Packaging chart '${chart}'...\"\n  helm package \"${chart}\" \\\n    --destination .cr-release-packages \\\n    \"${sign_args[@]}\"\ndone\n"
+              "run": "set -euo pipefail\nread -ra charts <<< \"${CHARTS}\"\n# Runs before any key material is written, which a link could point at.\n./scripts/check-chart-symlinks.sh \"${charts[@]}\"\n\nsigning_key=$(yq '.key' ./.github/configs/cr.yaml)\nif [[ -z \"${signing_key}\" || \"${signing_key}\" == \"null\" ]]; then\n  echo \"::error::No signing key name set in .github/configs/cr.yaml\"\n  exit 1\nfi\n\nkey_dir=\"${RUNNER_TEMP}/signing\"\ntrap 'rm -rf \"${key_dir}\"' EXIT\nmkdir -m 700 \"${key_dir}\"\nprintf '%s\\n' \"${PGP_PRIVATE_KEY}\" | gpg --dearmor > \"${key_dir}/secring.gpg\"\n# Only pass a passphrase file when the secret holds one: helm rejects\n# an empty passphrase file.\nsign_args=(--sign --key \"${signing_key}\" --keyring \"${key_dir}/secring.gpg\")\nif [[ -n \"${PGP_PASSPHRASE}\" ]]; then\n  printf '%s\\n' \"${PGP_PASSPHRASE}\" > \"${key_dir}/passphrase.txt\"\n  sign_args+=(--passphrase-file \"${key_dir}/passphrase.txt\")\nfi\n\nrm -rf .cr-release-packages\nmkdir -p .cr-release-packages\nfor chart in \"${charts[@]}\"; do\n  echo \"Packaging chart '${chart}'...\"\n  helm package \"${chart}\" \\\n    --destination .cr-release-packages \\\n    \"${sign_args[@]}\"\ndone\n"
             },
             {
               "name": "Remove signing material",
@@ -1152,7 +1156,7 @@
           "steps": [
             {
               "name": "Harden the runner (Audit all outbound calls)",
-              "uses": "step-security/harden-runner@aebdcf6156ab6691adf63218240e476564a1ed4c",
+              "uses": "step-security/harden-runner@a0aec960f8e7f7f2a0335a089fb53d28a4bedeab",
               "with": {
                 "egress-policy": "audit"
               }
@@ -1275,7 +1279,7 @@
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/publish.yml",
           "start_line": 87,
-          "end_line": 226,
+          "end_line": 229,
           "remediation": "Add a 'needs:' dependency on a test or verification job before executing deployment steps."
         },
         {
@@ -1285,8 +1289,8 @@
           "message": "HIGH: Job 'release' performs deployment without an upstream test job in its 'needs:' chain.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/publish.yml",
-          "start_line": 228,
-          "end_line": 307,
+          "start_line": 231,
+          "end_line": 310,
           "remediation": "Add a 'needs:' dependency on a test or verification job before executing deployment steps."
         },
         {
@@ -1308,7 +1312,7 @@
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/publish.yml",
           "start_line": 87,
-          "end_line": 226,
+          "end_line": 229,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         },
         {
@@ -1318,8 +1322,8 @@
           "message": "Job 'release' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/publish.yml",
-          "start_line": 228,
-          "end_line": 307,
+          "start_line": 231,
+          "end_line": 310,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         }
       ],
@@ -1395,10 +1399,10 @@
             },
             {
               "name": "Self-hosted Renovate",
-              "uses": "renovatebot/github-action@0f8f1d776438c9c3eac685549bef128e74fc332d",
+              "uses": "renovatebot/github-action@cd01a7e29b5091242878d716318b19d554f7ee30",
               "with": {
                 "configurationFile": ".github/configs/renovate-config.js",
-                "renovate-version": "44.264.1",
+                "renovate-version": "45.30.2",
                 "token": "${{ steps.sts.outputs.token }}",
                 "mount-docker-socket": true
               },
@@ -1480,7 +1484,7 @@
           "steps": [
             {
               "name": "Harden the runner (Audit all outbound calls)",
-              "uses": "step-security/harden-runner@aebdcf6156ab6691adf63218240e476564a1ed4c",
+              "uses": "step-security/harden-runner@a0aec960f8e7f7f2a0335a089fb53d28a4bedeab",
               "with": {
                 "egress-policy": "audit"
               }
@@ -1587,7 +1591,7 @@
           "steps": [
             {
               "name": "Harden the runner (Audit all outbound calls)",
-              "uses": "step-security/harden-runner@aebdcf6156ab6691adf63218240e476564a1ed4c",
+              "uses": "step-security/harden-runner@a0aec960f8e7f7f2a0335a089fb53d28a4bedeab",
               "with": {
                 "egress-policy": "audit"
               }

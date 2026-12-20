@@ -194,15 +194,15 @@ flowchart LR
     classDef atlasJob fill:#171c22,stroke:#8d9199,stroke-width:1px,color:#dfe3eb
     classDef atlasTarget fill:#005227,stroke:#8bd99b,stroke-width:1.5px,color:#a7f6b6
     subgraph code_modules["Code Modules"]
-        mod_8572e4d6_3fc0_4c46_b971_ed97bbb0a844["8572e4d6-3fc0-4c46-b971-ed97bbb0a844"]:::atlasCategory
+        mod_aa9a752a_deca_41d9_929c_815831de9b2a["aa9a752a-deca-41d9-929c-815831de9b2a"]:::atlasCategory
     end
     subgraph ci_jobs["CI/CD Jobs"]
         job_autoclose_yml_auto_close["autoclose.yml#auto_close"]:::atlasJob
     end
-    mod_8572e4d6_3fc0_4c46_b971_ed97bbb0a844 -->|BUILT_BY| job_autoclose_yml_auto_close
+    mod_aa9a752a_deca_41d9_929c_815831de9b2a -->|BUILT_BY| job_autoclose_yml_auto_close
 ```
 
-- `8572e4d6-3fc0-4c46-b971-ed97bbb0a844` (code_module) --[BUILT_BY]--> `autoclose.yml#auto_close` (ci_job)
+- `aa9a752a-deca-41d9-929c-815831de9b2a` (code_module) --[BUILT_BY]--> `autoclose.yml#auto_close` (ci_job)
 
 
 ## CI/CD Pipeline Topology

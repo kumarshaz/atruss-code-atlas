@@ -6,7 +6,7 @@ description: Arc42 and Pipeline report for woodpecker-ci/autoscaler
 # Repository Architecture Analysis: woodpecker-ci/autoscaler
 
 ## Metadata
-- **SHA**: `ed5be24aba61e061d2d1e0d94b82be4c4b39db69`
+- **SHA**: `651100350243e402013662ca26deb4498af1ef61`
 - **Primary Ecosystem**: Go
 
 ## Quality Metrics
@@ -33,7 +33,7 @@ description: Arc42 and Pipeline report for woodpecker-ci/autoscaler
 
 ## Context
 - **Repository**: `woodpecker-ci/autoscaler`
-- **SHA**: `ed5be24aba61e061d2d1e0d94b82be4c4b39db69`
+- **SHA**: `651100350243e402013662ca26deb4498af1ef61`
 - **Ecosystem**: Go
 - **Framework**: Go Service
 
@@ -181,36 +181,36 @@ Showing top 60 representative components out of 93 across 8 module group(s):
 - **[CRITICAL] `ATRUSS-SEC-004`** at `providers/oracle/helper_test.go:367` (`-----BEGIN ... PRIVATE KEY----- [REDACTED]`)
 
 ### Inventory Sample
-- `github.com/aws/aws-sdk-go-v2` `1.49.1` (golang, `go.mod`)
-- `github.com/aws/aws-sdk-go-v2/config` `1.33.30` (golang, `go.mod`)
-- `github.com/aws/aws-sdk-go-v2/credentials` `1.21.11` (golang, `go.mod`)
-- `github.com/aws/aws-sdk-go-v2/service/ec2` `1.354.0` (golang, `go.mod`)
-- `github.com/aws/aws-sdk-go-v2/service/sts` `1.56.1` (golang, `go.mod`)
-- `github.com/aws/smithy-go` `1.30.0` (golang, `go.mod`)
-- `github.com/digitalocean/godo` `1.254.0` (golang, `go.mod`)
+- `github.com/aws/aws-sdk-go-v2` `1.51.1` (golang, `go.mod`)
+- `github.com/aws/aws-sdk-go-v2/config` `1.34.2` (golang, `go.mod`)
+- `github.com/aws/aws-sdk-go-v2/credentials` `1.22.2` (golang, `go.mod`)
+- `github.com/aws/aws-sdk-go-v2/service/ec2` `1.356.1` (golang, `go.mod`)
+- `github.com/aws/aws-sdk-go-v2/service/sts` `1.57.2` (golang, `go.mod`)
+- `github.com/aws/smithy-go` `1.31.2` (golang, `go.mod`)
+- `github.com/digitalocean/godo` `1.260.0` (golang, `go.mod`)
 - `github.com/docker/go-units` `0.5.0` (golang, `go.mod`)
 - `github.com/gophercloud/gophercloud/v2` `2.16.0` (golang, `go.mod`)
 - `github.com/hetznercloud/hcloud-go/v2` `2.54.0` (golang, `go.mod`)
 - `github.com/joho/godotenv` `1.5.1` (golang, `go.mod`)
-- `github.com/linode/linodego/v3` `3.0.1` (golang, `go.mod`)
-- `github.com/oracle/oci-go-sdk/v65` `65.133.0` (golang, `go.mod`)
+- `github.com/linode/linodego/v3` `3.1.0` (golang, `go.mod`)
+- `github.com/oracle/oci-go-sdk/v65` `65.134.0` (golang, `go.mod`)
 - `github.com/rs/zerolog` `1.35.1` (golang, `go.mod`)
-- `github.com/scaleway/scaleway-sdk-go` `1.42.0` (golang, `go.mod`)
+- `github.com/scaleway/scaleway-sdk-go` `1.44.0` (golang, `go.mod`)
 - `github.com/stretchr/testify` `1.12.1` (golang, `go.mod`)
-- `github.com/urfave/cli/v3` `3.15.0` (golang, `go.mod`)
-- `github.com/vultr/govultr/v3` `3.35.0` (golang, `go.mod`)
+- `github.com/urfave/cli/v3` `3.16.0` (golang, `go.mod`)
+- `github.com/vultr/govultr/v3` `3.35.1` (golang, `go.mod`)
 - `go.woodpecker-ci.org/woodpecker/v3` `3.21.0` (golang, `go.mod`)
-- `golang.org/x/crypto` `0.61.0` (golang, `go.mod`)
+- `golang.org/x/crypto` `0.62.0` (golang, `go.mod`)
 - `golang.org/x/net` `0.65.0` (golang, `go.mod`)
 - `golang.org/x/oauth2` `0.38.0` (golang, `go.mod`)
-- `github.com/aws/aws-sdk-go-v2/feature/ec2/imds` `1.20.13` (golang, `go.mod`)
-- `github.com/aws/aws-sdk-go-v2/internal/configsources` `1.5.16` (golang, `go.mod`)
-- `github.com/aws/aws-sdk-go-v2/internal/endpoints/v2` `2.8.16` (golang, `go.mod`)
-- `github.com/aws/aws-sdk-go-v2/internal/v4a` `1.5.16` (golang, `go.mod`)
-- `github.com/aws/aws-sdk-go-v2/service/internal/accept-encoding` `1.13.28` (golang, `go.mod`)
-- `github.com/aws/aws-sdk-go-v2/service/internal/presigned-url` `1.14.16` (golang, `go.mod`)
-- `github.com/aws/aws-sdk-go-v2/service/signin` `1.15.0` (golang, `go.mod`)
-- `github.com/aws/aws-sdk-go-v2/service/sso` `1.40.0` (golang, `go.mod`)
+- `github.com/aws/aws-sdk-go-v2/feature/ec2/imds` `1.20.16` (golang, `go.mod`)
+- `github.com/aws/aws-sdk-go-v2/internal/configsources` `1.5.19` (golang, `go.mod`)
+- `github.com/aws/aws-sdk-go-v2/internal/endpoints/v2` `2.8.19` (golang, `go.mod`)
+- `github.com/aws/aws-sdk-go-v2/internal/v4a` `1.5.19` (golang, `go.mod`)
+- `github.com/aws/aws-sdk-go-v2/service/internal/accept-encoding` `1.13.31` (golang, `go.mod`)
+- `github.com/aws/aws-sdk-go-v2/service/internal/presigned-url` `1.14.19` (golang, `go.mod`)
+- `github.com/aws/aws-sdk-go-v2/service/signin` `1.16.2` (golang, `go.mod`)
+- `github.com/aws/aws-sdk-go-v2/service/sso` `1.41.2` (golang, `go.mod`)
 - ... (+24 more dependencies)
 
 ## Section 7: Code-to-Cloud Deployment Traceability

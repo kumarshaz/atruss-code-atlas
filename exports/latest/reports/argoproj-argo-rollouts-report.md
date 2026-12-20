@@ -6,7 +6,7 @@ description: Arc42 and Pipeline report for argoproj/argo-rollouts
 # Repository Architecture Analysis: argoproj/argo-rollouts
 
 ## Metadata
-- **SHA**: `6ed0041767fd22d9e3e12dd1848a5d4915c5dadc`
+- **SHA**: `0c1c2cd923e07bb3b64cd8f3c0d61d8a66198d32`
 - **Primary Ecosystem**: Go
 
 ## Quality Metrics
@@ -33,7 +33,7 @@ description: Arc42 and Pipeline report for argoproj/argo-rollouts
 
 ## Context
 - **Repository**: `argoproj/argo-rollouts`
-- **SHA**: `6ed0041767fd22d9e3e12dd1848a5d4915c5dadc`
+- **SHA**: `0c1c2cd923e07bb3b64cd8f3c0d61d8a66198d32`
 - **Ecosystem**: Go
 - **Framework**: Go Service
 
@@ -195,20 +195,20 @@ Showing top 60 representative components out of 300 across 13 module group(s):
 
 - **Overall Grade**: `D` (60.14/100)
 - **Technical Debt Score**: 39.86
-- **Estimated Remediation Effort**: 330.46h
+- **Estimated Remediation Effort**: 331.46h
 
 | Dimension | Grade | Score | Weight | Details |
 | :--- | :---: | :---: | :---: | :--- |
 | Code Quality | `A` | 100.00 | 0.20 | avg_cc=0.00, max_cc=0, duplication=0.00%, dead_code=0 |
-| Dependency Health | `A` | 97.58 | 0.15 | dependencies=2001, outdated=0, vulnerable=97, has_lockfile=True |
+| Dependency Health | `A` | 97.60 | 0.15 | dependencies=1999, outdated=0, vulnerable=96, has_lockfile=True |
 | Maintainability | `A` | 100.00 | 0.15 | avg_cognitive=0.00, max_cognitive=0, fitness_violations=0, oversized_files=0 |
 | Pipeline Health | `F` | 0.00 | 0.15 | workflows=13, operational_antipatterns=31, parallel_branches=True |
-| Security | `F` | 0.00 | 0.20 | vulnerabilities=261, secrets=6, pipeline_security_findings=17 |
+| Security | `F` | 0.00 | 0.20 | vulnerabilities=262, secrets=6, pipeline_security_findings=17 |
 | Test Coverage | `C` | 70.00 | 0.15 | coverage=unavailable, ci_test_job=True, test_files_detected=True |
 
 ## Supply Chain Dependencies, Vulnerabilities & Secrets
 
-- **Dependencies Parsed**: 2001 | **Vulnerabilities**: 261 | **Secrets**: 6
+- **Dependencies Parsed**: 1999 | **Vulnerabilities**: 262 | **Secrets**: 6
 
 ### Known Vulnerabilities (OSV)
 - **[MEDIUM] `GHSA-23c5-xmqv-rm74`** `minimatch` `3.0.4` (fixed: `none`, UNREACHABLE_DORMANT)
@@ -291,7 +291,7 @@ Showing top 60 representative components out of 300 across 13 module group(s):
 - `github.com/mitchellh/mapstructure` `1.5.0` (golang, `go.mod`)
 - `github.com/newrelic/newrelic-client-go/v2` `2.97.5` (golang, `go.mod`)
 - `github.com/prometheus/client_golang` `1.24.0` (golang, `go.mod`)
-- ... (+1971 more dependencies)
+- ... (+1969 more dependencies)
 
 ## Section 7: Code-to-Cloud Deployment Traceability
 
@@ -303,7 +303,7 @@ flowchart LR
     classDef atlasJob fill:#171c22,stroke:#8d9199,stroke-width:1px,color:#dfe3eb
     classDef atlasTarget fill:#005227,stroke:#8bd99b,stroke-width:1.5px,color:#a7f6b6
     subgraph code_modules["Code Modules"]
-        mod_e86fc339_f42d_49e6_b36c_deaf92ac7b81["e86fc339-f42d-49e6-b36c-deaf92ac7b81"]:::atlasCategory
+        mod_68990947_07a2_4063_b9d6_028e3b1cf5b2["68990947-07a2-4063-b9d6-028e3b1cf5b2"]:::atlasCategory
         mod_manifests_crds["manifests/crds"]:::atlasCategory
         mod_manifests_role["manifests/role"]:::atlasCategory
         mod_test_kustomize_rollout["test/kustomize/rollout"]:::atlasCategory
@@ -324,9 +324,9 @@ flowchart LR
         env_kubernetes["kubernetes"]:::atlasTarget
     end
     job_testing_yaml_test_e2e -->|DEPLOYS_TO| env_kubernetes
-    mod_e86fc339_f42d_49e6_b36c_deaf92ac7b81 -->|DEPLOYED_BY| job_image_reuse_yaml_publish
-    mod_e86fc339_f42d_49e6_b36c_deaf92ac7b81 -->|PACKAGED_BY| art_Dockerfile
-    mod_e86fc339_f42d_49e6_b36c_deaf92ac7b81 -->|PACKAGED_BY| art_Dockerfile_dev
+    mod_68990947_07a2_4063_b9d6_028e3b1cf5b2 -->|DEPLOYED_BY| job_image_reuse_yaml_publish
+    mod_68990947_07a2_4063_b9d6_028e3b1cf5b2 -->|PACKAGED_BY| art_Dockerfile
+    mod_68990947_07a2_4063_b9d6_028e3b1cf5b2 -->|PACKAGED_BY| art_Dockerfile_dev
     mod_manifests_crds -->|DEPLOYED_BY| job_testing_yaml_test_e2e
     mod_manifests_role -->|PACKAGED_BY| art_Dockerfile
     mod_manifests_role -->|PACKAGED_BY| art_Dockerfile_dev
@@ -342,9 +342,9 @@ flowchart LR
 ```
 
 - `testing.yaml#test-e2e` (ci_job) --[DEPLOYS_TO]--> `kubernetes` (environment)
-- `e86fc339-f42d-49e6-b36c-deaf92ac7b81` (code_module) --[DEPLOYED_BY]--> `image-reuse.yaml#publish` (ci_job)
-- `e86fc339-f42d-49e6-b36c-deaf92ac7b81` (code_module) --[PACKAGED_BY]--> `Dockerfile` (container)
-- `e86fc339-f42d-49e6-b36c-deaf92ac7b81` (code_module) --[PACKAGED_BY]--> `Dockerfile.dev` (container)
+- `68990947-07a2-4063-b9d6-028e3b1cf5b2` (code_module) --[DEPLOYED_BY]--> `image-reuse.yaml#publish` (ci_job)
+- `68990947-07a2-4063-b9d6-028e3b1cf5b2` (code_module) --[PACKAGED_BY]--> `Dockerfile` (container)
+- `68990947-07a2-4063-b9d6-028e3b1cf5b2` (code_module) --[PACKAGED_BY]--> `Dockerfile.dev` (container)
 - `manifests/crds` (code_module) --[DEPLOYED_BY]--> `testing.yaml#test-e2e` (ci_job)
 - `manifests/role` (code_module) --[PACKAGED_BY]--> `Dockerfile` (container)
 - `manifests/role` (code_module) --[PACKAGED_BY]--> `Dockerfile.dev` (container)

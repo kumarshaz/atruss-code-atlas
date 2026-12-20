@@ -1,8 +1,8 @@
 {
   "org": "home-assistant",
   "repository": "operating-system",
-  "sha": "4198602b8e0208a2554bde3e106b6f3b1d4ea3ef",
-  "analyzed_at": "2026-12-13T22:37:40Z",
+  "sha": "a43060f01944c2ffe3086c29e3535c30fc70bbd8",
+  "analyzed_at": "2026-12-20T13:14:01Z",
   "workflows": [
     {
       "id": "actions-lock.yaml",
@@ -200,7 +200,7 @@
           "id": "build",
           "name": "Build for ${{ matrix.board.id }}",
           "runner": "ubuntu-22.04",
-          "steps_count": 26,
+          "steps_count": 27,
           "needs": [
             "prepare"
           ]
@@ -336,8 +336,8 @@
           "message": "HIGH: Job 'bump_version' performs deployment without an upstream test job in its 'needs:' chain.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/build.yaml",
-          "start_line": 609,
-          "end_line": 651,
+          "start_line": 614,
+          "end_line": 656,
           "remediation": "Add a 'needs:' dependency on a test or verification job before executing deployment steps."
         },
         {
@@ -377,11 +377,11 @@
           "rule_id": "ATRUSS-PIPE-008",
           "type": "UNPINNED_ACTION",
           "severity": "HIGH",
-          "message": "Job 'build' step 16 uses unpinned action 'shogo82148/actions-upload-release-asset@v1.10.7'. Pin to a 40-character commit SHA.",
+          "message": "Job 'build' step 17 uses unpinned action 'shogo82148/actions-upload-release-asset@v1.10.7'. Pin to a 40-character commit SHA.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/build.yaml",
-          "start_line": 411,
-          "end_line": 411,
+          "start_line": 416,
+          "end_line": 416,
           "remediation": "Pin third-party actions to a full 40-character commit SHA (for example, uses: owner/action@<40-hex-sha> # v1.2.3)."
         },
         {
@@ -391,8 +391,8 @@
           "message": "Job 'sign' step 3 uses unpinned action 'sigstore/cosign-installer@v4.1.4'. Pin to a 40-character commit SHA.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/build.yaml",
-          "start_line": 555,
-          "end_line": 555,
+          "start_line": 560,
+          "end_line": 560,
           "remediation": "Pin third-party actions to a full 40-character commit SHA (for example, uses: owner/action@<40-hex-sha> # v1.2.3)."
         },
         {
@@ -402,8 +402,8 @@
           "message": "Job 'sign' step 8 uses unpinned action 'shogo82148/actions-upload-release-asset@v1.10.7'. Pin to a 40-character commit SHA.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/build.yaml",
-          "start_line": 586,
-          "end_line": 586,
+          "start_line": 591,
+          "end_line": 591,
           "remediation": "Pin third-party actions to a full 40-character commit SHA (for example, uses: owner/action@<40-hex-sha> # v1.2.3)."
         },
         {
@@ -413,8 +413,8 @@
           "message": "Job 'bump_version' step 2 uses unpinned action 'home-assistant/actions/helpers/git-init@2026.11.0'. Pin to a 40-character commit SHA.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/build.yaml",
-          "start_line": 623,
-          "end_line": 623,
+          "start_line": 628,
+          "end_line": 628,
           "remediation": "Pin third-party actions to a full 40-character commit SHA (for example, uses: owner/action@<40-hex-sha> # v1.2.3)."
         },
         {
@@ -424,8 +424,8 @@
           "message": "Job 'bump_version' step 3 uses unpinned action 'home-assistant/actions/helpers/version-push@2026.11.0'. Pin to a 40-character commit SHA.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/build.yaml",
-          "start_line": 630,
-          "end_line": 630,
+          "start_line": 635,
+          "end_line": 635,
           "remediation": "Pin third-party actions to a full 40-character commit SHA (for example, uses: owner/action@<40-hex-sha> # v1.2.3)."
         },
         {
@@ -435,8 +435,8 @@
           "message": "Job 'bump_version' step 4 uses unpinned action 'home-assistant/actions/helpers/version-push@2026.11.0'. Pin to a 40-character commit SHA.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/build.yaml",
-          "start_line": 639,
-          "end_line": 639,
+          "start_line": 644,
+          "end_line": 644,
           "remediation": "Pin third-party actions to a full 40-character commit SHA (for example, uses: owner/action@<40-hex-sha> # v1.2.3)."
         },
         {
@@ -446,8 +446,8 @@
           "message": "Job 'test' omits least-privilege 'permissions:' or sets write-all.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/build.yaml",
-          "start_line": 525,
-          "end_line": 531,
+          "start_line": 530,
+          "end_line": 536,
           "remediation": "Declare explicit least-privilege 'permissions:' (for example, contents: read) at the workflow or job level."
         },
         {
@@ -457,8 +457,8 @@
           "message": "Job 'update_index' omits least-privilege 'permissions:' or sets write-all.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/build.yaml",
-          "start_line": 594,
-          "end_line": 607,
+          "start_line": 599,
+          "end_line": 612,
           "remediation": "Declare explicit least-privilege 'permissions:' (for example, contents: read) at the workflow or job level."
         },
         {
@@ -468,8 +468,8 @@
           "message": "Job 'bump_version' omits least-privilege 'permissions:' or sets write-all.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/build.yaml",
-          "start_line": 609,
-          "end_line": 651,
+          "start_line": 614,
+          "end_line": 656,
           "remediation": "Declare explicit least-privilege 'permissions:' (for example, contents: read) at the workflow or job level."
         },
         {
@@ -491,7 +491,7 @@
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/build.yaml",
           "start_line": 285,
-          "end_line": 524,
+          "end_line": 529,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         },
         {
@@ -501,8 +501,8 @@
           "message": "Job 'sign' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/build.yaml",
-          "start_line": 533,
-          "end_line": 593,
+          "start_line": 538,
+          "end_line": 598,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         },
         {
@@ -512,8 +512,8 @@
           "message": "Job 'bump_version' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/build.yaml",
-          "start_line": 609,
-          "end_line": 651,
+          "start_line": 614,
+          "end_line": 656,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         }
       ]
@@ -852,6 +852,80 @@
           "file_source": ".github/workflows/stale.yml",
           "start_line": 10,
           "end_line": 50,
+          "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
+        }
+      ]
+    },
+    {
+      "id": "test-pr.yaml",
+      "path": ".github/workflows/test-pr.yaml",
+      "name": "OS test (PR)",
+      "triggers": [
+        "pull_request"
+      ],
+      "jobs": [
+        {
+          "id": "version",
+          "name": "Get latest dev version",
+          "runner": "ubuntu-22.04",
+          "steps_count": 1,
+          "needs": []
+        },
+        {
+          "id": "test",
+          "name": "Test OS image",
+          "runner": "unspecified",
+          "steps_count": 0,
+          "needs": [
+            "version"
+          ]
+        }
+      ],
+      "dag_metrics": {
+        "node_count": 2,
+        "edge_count": 1,
+        "is_valid_dag": true,
+        "max_depth": 1
+      },
+      "cross_workflow_edges": [
+        {
+          "source_workflow": ".github/workflows/test-pr.yaml",
+          "source_job": "test",
+          "target_workflow": ".github/workflows/test.yaml",
+          "edge_type": "workflow_call"
+        }
+      ],
+      "blast_radius": {
+        "betweenness_centrality": {
+          "test": 0.0,
+          "version": 0.0
+        },
+        "pagerank": {
+          "test": 0.649123,
+          "version": 0.350877
+        },
+        "downstream_impact": {
+          "test": [],
+          "version": [
+            "test"
+          ]
+        },
+        "critical_nodes": [
+          "test",
+          "version"
+        ],
+        "max_blast_radius": 1
+      },
+      "anti_patterns": [
+        {
+          "rule_id": "ATRUSS-PIPE-012",
+          "type": "NO_TIMEOUT",
+          "severity": "LOW",
+          "message": "Job 'version' omits 'timeout-minutes', risking 360-minute hung runners.",
+          "entity_type": "PIPELINE",
+          "file_source": ".github/workflows/test-pr.yaml",
+          "start_line": 15,
+          "end_line": 27,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         }
       ]

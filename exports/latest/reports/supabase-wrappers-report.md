@@ -6,34 +6,34 @@ description: Arc42 and Pipeline report for supabase/wrappers
 # Repository Architecture Analysis: supabase/wrappers
 
 ## Metadata
-- **SHA**: `e42239a8ddfd6b195e40fe9497f2b440a477aeef`
+- **SHA**: `e6200d846af1d395abd8469dde337303ff4d9ef8`
 - **Primary Ecosystem**: Rust
 
 ## Quality Metrics
 - **ast_engine**: tree-sitter
 - **avg_cognitive_complexity**: 11.25
 - **avg_cyclomatic_complexity**: 6.5
-- **component_count**: 146
+- **component_count**: 149
 - **dead_code_count**: 0
 - **dead_code_symbols**: 0 entry(ies)
 - **duplication_pct**: 0.03
 - **file_complexities**: 2 entry(ies)
-- **files_analyzed**: 145
+- **files_analyzed**: 148
 - **fitness_passed**: True
 - **fitness_violation_count**: 0
 - **framework**: Rust Cargo
 - **import_edges**: 14 entry(ies)
-- **loc**: 63032
+- **loc**: 63485
 - **max_cognitive_complexity**: 22
 - **max_cyclomatic_complexity**: 13
-- **sloc**: 50835
-- **test_file_count**: 21
+- **sloc**: 51182
+- **test_file_count**: 23
 
 # Architecture: supabase/wrappers
 
 ## Context
 - **Repository**: `supabase/wrappers`
-- **SHA**: `e42239a8ddfd6b195e40fe9497f2b440a477aeef`
+- **SHA**: `e6200d846af1d395abd8469dde337303ff4d9ef8`
 - **Ecosystem**: Rust
 - **Framework**: Rust Cargo
 
@@ -49,30 +49,30 @@ graph TD;
   classDef atlasTarget fill:#005227,stroke:#8bd99b,stroke-width:1.5px,color:#a7f6b6
   classDef atlasAlert fill:#93000a,stroke:#ffb4ab,stroke-width:1.5px,color:#ffdad6
   classDef atlasMore fill:#252a31,stroke:#8d9199,stroke-dasharray:4 4,color:#c3c6cf
-    repo_root(["supabase/wrappers (146 components)"]):::atlasRoot
-    subgraph sg_dir_0_wrappers["wrappers (96)"]
+    repo_root(["supabase/wrappers (149 components)"]):::atlasRoot
+    subgraph sg_dir_0_wrappers["wrappers (98)"]
       direction TB
-      dir_0_wrappers["wrappers (96)"]:::atlasCategory
+      dir_0_wrappers["wrappers (98)"]:::atlasCategory
       sub_0_0_src["src (88)"]:::atlasWorkflow
       dir_0_wrappers --> sub_0_0_src
-      sub_0_1_dockerfiles["dockerfiles (4)"]:::atlasWorkflow
-      dir_0_wrappers --> sub_0_1_dockerfiles
-      sub_0_2__ci[".ci (3)"]:::atlasWorkflow
-      dir_0_wrappers --> sub_0_2__ci
-      sub_0_more["+1 more submodules (1)"]:::atlasMore
+      sub_0_1__ci[".ci (4)"]:::atlasWorkflow
+      dir_0_wrappers --> sub_0_1__ci
+      sub_0_2_dockerfiles["dockerfiles (4)"]:::atlasWorkflow
+      dir_0_wrappers --> sub_0_2_dockerfiles
+      sub_0_more["+2 more submodules (2)"]:::atlasMore
       dir_0_wrappers --> sub_0_more
     end
     repo_root --> dir_0_wrappers
-    subgraph sg_dir_1_wasm_wrappers["wasm-wrappers (34)"]
+    subgraph sg_dir_1_wasm_wrappers["wasm-wrappers (35)"]
       direction TB
-      dir_1_wasm_wrappers["wasm-wrappers (34)"]:::atlasCategory
+      dir_1_wasm_wrappers["wasm-wrappers (35)"]:::atlasCategory
       sub_1_0_fdw_openapi_fdw["fdw/openapi_fdw (17)"]:::atlasWorkflow
       dir_1_wasm_wrappers --> sub_1_0_fdw_openapi_fdw
       sub_1_1_fdw_slack_fdw["fdw/slack_fdw (3)"]:::atlasWorkflow
       dir_1_wasm_wrappers --> sub_1_1_fdw_slack_fdw
-      sub_1_2_fdw_shopify_fdw["fdw/shopify_fdw (2)"]:::atlasWorkflow
-      dir_1_wasm_wrappers --> sub_1_2_fdw_shopify_fdw
-      sub_1_more["+12 more submodules (12)"]:::atlasMore
+      sub_1_2_fdw_cal_fdw["fdw/cal_fdw (2)"]:::atlasWorkflow
+      dir_1_wasm_wrappers --> sub_1_2_fdw_cal_fdw
+      sub_1_more["+12 more submodules (13)"]:::atlasMore
       dir_1_wasm_wrappers --> sub_1_more
     end
     repo_root --> dir_1_wasm_wrappers
@@ -84,10 +84,10 @@ graph TD;
 
 ## Component Details
 
-Showing top 60 representative components out of 146 across 4 module group(s):
+Showing top 60 representative components out of 149 across 4 module group(s):
 
-- **Module `wrappers`** (96 components — module: 93, API_ROUTE: 3)
-- **Module `wasm-wrappers`** (34 components — module: 34)
+- **Module `wrappers`** (98 components — module: 95, API_ROUTE: 3)
+- **Module `wasm-wrappers`** (35 components — module: 35)
 - **Module `supabase-wrappers`** (15 components — module: 15)
 - **Module `supabase-wrappers-macros`** (1 components — module: 1)
 
@@ -109,6 +109,7 @@ Showing top 60 representative components out of 146 across 4 module group(s):
 - **docker-compose** (`wrappers/.ci/docker-compose.yaml`): module
 - **docker-compose-native** (`wrappers/.ci/docker-compose-native.yaml`): module
 - **docker-compose-wasm** (`wrappers/.ci/docker-compose-wasm.yaml`): module
+- **docker-compose-wiremock** (`wrappers/.ci/docker-compose-wiremock.yaml`): module
 - **duckdb_fdw** (`wrappers/src/fdw/duckdb_fdw/duckdb_fdw.rs`): module
 - **dynamodb_fdw** (`wrappers/src/fdw/dynamodb_fdw/dynamodb_fdw.rs`): module
 - **endpoint** (`wrappers/dockerfiles/logflare/server.py`): API_ROUTE
@@ -145,26 +146,25 @@ Showing top 60 representative components out of 146 across 4 module group(s):
 - **mapper** (`wrappers/src/fdw/duckdb_fdw/mapper.rs`): module
 - **mapper** (`wrappers/src/fdw/iceberg_fdw/mapper.rs`): module
 - **memctx** (`supabase-wrappers/src/memctx.rs`): module
+- **mock** (`wasm-wrappers/fdw/cal_fdw/tests/mock.rs`): module
 - **mod** (`wrappers/src/fdw/airtable_fdw/mod.rs`): module
 - **mod** (`wrappers/src/fdw/auth0_fdw/auth0_client/mod.rs`): module
 - **mod** (`wrappers/src/fdw/auth0_fdw/mod.rs`): module
 - **mod** (`wrappers/src/fdw/bigquery_fdw/mod.rs`): module
-- **mod** (`wrappers/src/fdw/clickhouse_fdw/mod.rs`): module
-- **mod** (`wrappers/src/fdw/cognito_fdw/cognito_client/mod.rs`): module
 
 ## 6-Dimension Repository Scorecard
 
-- **Overall Grade**: `F` (53.64/100)
-- **Technical Debt Score**: 46.36
-- **Estimated Remediation Effort**: 283.60h
+- **Overall Grade**: `F` (53.65/100)
+- **Technical Debt Score**: 46.35
+- **Estimated Remediation Effort**: 287.59h
 
 | Dimension | Grade | Score | Weight | Details |
 | :--- | :---: | :---: | :---: | :--- |
 | Code Quality | `B` | 85.95 | 0.20 | avg_cc=6.50, max_cc=13, duplication=0.03%, dead_code=0 |
-| Dependency Health | `A` | 94.78 | 0.15 | dependencies=1130, outdated=0, vulnerable=118, has_lockfile=True |
+| Dependency Health | `A` | 94.79 | 0.15 | dependencies=1132, outdated=0, vulnerable=118, has_lockfile=True |
 | Maintainability | `C` | 78.25 | 0.15 | avg_cognitive=11.25, max_cognitive=22, fitness_violations=0, oversized_files=0 |
 | Pipeline Health | `F` | 0.00 | 0.15 | workflows=8, operational_antipatterns=18, parallel_branches=True |
-| Security | `F` | 0.00 | 0.20 | vulnerabilities=233, secrets=6, pipeline_security_findings=5 |
+| Security | `F` | 0.00 | 0.20 | vulnerabilities=237, secrets=6, pipeline_security_findings=5 |
 | Test Coverage | `C` | 70.00 | 0.15 | coverage=unavailable, ci_test_job=True, test_files_detected=True |
 
 ## Architecture Fitness & Workspace Boundaries
@@ -191,7 +191,7 @@ Showing top 60 representative components out of 146 across 4 module group(s):
 
 ## Supply Chain Dependencies, Vulnerabilities & Secrets
 
-- **Dependencies Parsed**: 1130 | **Vulnerabilities**: 233 | **Secrets**: 6
+- **Dependencies Parsed**: 1132 | **Vulnerabilities**: 237 | **Secrets**: 6
 
 ### Known Vulnerabilities (OSV)
 - **[MEDIUM] `GHSA-2326-pfpj-vx3h`** `lexical-core` `0.7.6` (fixed: `none`, UNREACHABLE_DORMANT)
@@ -274,7 +274,7 @@ Showing top 60 representative components out of 146 across 4 module group(s):
 - `chrono` `0.4.38` (cargo, `wasm-wrappers/fdw/notion_fdw/Cargo.toml`)
 - `chrono` `0.4.38` (cargo, `wasm-wrappers/fdw/paddle_fdw/Cargo.toml`)
 - `chrono` `0.4.38` (cargo, `wasm-wrappers/fdw/shopify_fdw/Cargo.toml`)
-- ... (+1100 more dependencies)
+- ... (+1102 more dependencies)
 
 ## Section 7: Code-to-Cloud Deployment Traceability
 
@@ -304,6 +304,7 @@ flowchart LR
         art_wasm_wrappers_fdw_openapi_fdw_test_docker_compose_yml["wasm-wrappers/fdw/openapi_fdw/test/docker-compose.yml"]:::atlasWorkflow
         art_wrappers__ci_docker_compose_native_yaml["wrappers/.ci/docker-compose-native.yaml"]:::atlasWorkflow
         art_wrappers__ci_docker_compose_wasm_yaml["wrappers/.ci/docker-compose-wasm.yaml"]:::atlasWorkflow
+        art_wrappers__ci_docker_compose_wiremock_yaml["wrappers/.ci/docker-compose-wiremock.yaml"]:::atlasWorkflow
         art_wrappers__ci_docker_compose_yaml["wrappers/.ci/docker-compose.yaml"]:::atlasWorkflow
         art_wrappers_dockerfiles_airtable_Dockerfile["wrappers/dockerfiles/airtable/Dockerfile"]:::atlasWorkflow
         art_wrappers_dockerfiles_auth0_Dockerfile["wrappers/dockerfiles/auth0/Dockerfile"]:::atlasWorkflow
@@ -340,6 +341,7 @@ flowchart LR
     mod_wasm_wrappers_fdw_openapi_fdw_test -->|PACKAGED_BY| art_wasm_wrappers_fdw_openapi_fdw_test_docker_compose_yml
     mod_wasm_wrappers_fdw_openapi_fdw_test -->|PACKAGED_BY| art_wrappers__ci_docker_compose_native_yaml
     mod_wasm_wrappers_fdw_openapi_fdw_test -->|PACKAGED_BY| art_wrappers__ci_docker_compose_wasm_yaml
+    mod_wasm_wrappers_fdw_openapi_fdw_test -->|PACKAGED_BY| art_wrappers__ci_docker_compose_wiremock_yaml
     mod_wasm_wrappers_fdw_openapi_fdw_test -->|PACKAGED_BY| art_wrappers_dockerfiles_bigquery_Dockerfile
     mod_wasm_wrappers_fdw_openapi_fdw_test -->|PACKAGED_BY| art_wrappers_dockerfiles_s3_Dockerfile
     mod_wrappers -->|BUILT_BY| job_coverage_yml_code_coverage
@@ -358,6 +360,7 @@ flowchart LR
     mod_wrappers__ci -->|BUILT_BY| job_test_wrappers_yml_test_wasm
     mod_wrappers__ci -->|PACKAGED_BY| art_wrappers__ci_docker_compose_native_yaml
     mod_wrappers__ci -->|PACKAGED_BY| art_wrappers__ci_docker_compose_wasm_yaml
+    mod_wrappers__ci -->|PACKAGED_BY| art_wrappers__ci_docker_compose_wiremock_yaml
     mod_wrappers__ci -->|PACKAGED_BY| art_wrappers__ci_docker_compose_yaml
     mod_wrappers_dockerfiles_airtable -->|PACKAGED_BY| art_wrappers__ci_docker_compose_native_yaml
     mod_wrappers_dockerfiles_airtable -->|PACKAGED_BY| art_wrappers_dockerfiles_airtable_Dockerfile
@@ -373,6 +376,7 @@ flowchart LR
     mod_wrappers_dockerfiles_s3 -->|PACKAGED_BY| art_wrappers_dockerfiles_s3_Dockerfile
     mod_wrappers_dockerfiles_s3vectors -->|PACKAGED_BY| art_wrappers__ci_docker_compose_native_yaml
     mod_wrappers_dockerfiles_s3vectors -->|PACKAGED_BY| art_wrappers_dockerfiles_s3vectors_Dockerfile
+    mod_wrappers_dockerfiles_wasm -->|BUILT_BY| job_test_wrappers_yml_changes
     mod_wrappers_dockerfiles_wasm -->|PACKAGED_BY| art_wrappers__ci_docker_compose_wasm_yaml
     mod_wrappers_dockerfiles_wasm -->|PACKAGED_BY| art_wrappers__ci_docker_compose_yaml
     mod_wrappers_dockerfiles_wasm -->|PACKAGED_BY| art_wrappers_dockerfiles_wasm_Dockerfile
@@ -382,9 +386,13 @@ flowchart LR
     art_wrappers__ci_docker_compose_wasm_yaml -->|BUILT_BY| job_coverage_yml_code_coverage
     art_wrappers__ci_docker_compose_wasm_yaml -->|BUILT_BY| job_test_wrappers_yml_test_native
     art_wrappers__ci_docker_compose_wasm_yaml -->|BUILT_BY| job_test_wrappers_yml_test_wasm
+    art_wrappers__ci_docker_compose_wiremock_yaml -->|BUILT_BY| job_coverage_yml_code_coverage
+    art_wrappers__ci_docker_compose_wiremock_yaml -->|BUILT_BY| job_test_wrappers_yml_test_native
+    art_wrappers__ci_docker_compose_wiremock_yaml -->|BUILT_BY| job_test_wrappers_yml_test_wasm
     art_wrappers__ci_docker_compose_yaml -->|BUILT_BY| job_coverage_yml_code_coverage
     art_wrappers__ci_docker_compose_yaml -->|BUILT_BY| job_test_wrappers_yml_test_native
     art_wrappers__ci_docker_compose_yaml -->|BUILT_BY| job_test_wrappers_yml_test_wasm
+    art_wrappers_dockerfiles_wasm_Dockerfile -->|BUILT_BY| job_test_wrappers_yml_changes
 ```
 
 - `publish-crates-io.yml#publish-to-crates-io` (ci_job) --[DEPLOYS_TO]--> `release` (environment)
@@ -398,6 +406,7 @@ flowchart LR
 - `wasm-wrappers/fdw/openapi_fdw/test` (code_module) --[PACKAGED_BY]--> `wasm-wrappers/fdw/openapi_fdw/test/docker-compose.yml` (container)
 - `wasm-wrappers/fdw/openapi_fdw/test` (code_module) --[PACKAGED_BY]--> `wrappers/.ci/docker-compose-native.yaml` (container)
 - `wasm-wrappers/fdw/openapi_fdw/test` (code_module) --[PACKAGED_BY]--> `wrappers/.ci/docker-compose-wasm.yaml` (container)
+- `wasm-wrappers/fdw/openapi_fdw/test` (code_module) --[PACKAGED_BY]--> `wrappers/.ci/docker-compose-wiremock.yaml` (container)
 - `wasm-wrappers/fdw/openapi_fdw/test` (code_module) --[PACKAGED_BY]--> `wrappers/dockerfiles/bigquery/Dockerfile` (container)
 - `wasm-wrappers/fdw/openapi_fdw/test` (code_module) --[PACKAGED_BY]--> `wrappers/dockerfiles/s3/Dockerfile` (container)
 - `wrappers` (code_module) --[BUILT_BY]--> `coverage.yml#code-coverage` (ci_job)
@@ -416,6 +425,7 @@ flowchart LR
 - `wrappers/.ci` (code_module) --[BUILT_BY]--> `test_wrappers.yml#test_wasm` (ci_job)
 - `wrappers/.ci` (code_module) --[PACKAGED_BY]--> `wrappers/.ci/docker-compose-native.yaml` (container)
 - `wrappers/.ci` (code_module) --[PACKAGED_BY]--> `wrappers/.ci/docker-compose-wasm.yaml` (container)
+- `wrappers/.ci` (code_module) --[PACKAGED_BY]--> `wrappers/.ci/docker-compose-wiremock.yaml` (container)
 - `wrappers/.ci` (code_module) --[PACKAGED_BY]--> `wrappers/.ci/docker-compose.yaml` (container)
 - `wrappers/dockerfiles/airtable` (code_module) --[PACKAGED_BY]--> `wrappers/.ci/docker-compose-native.yaml` (container)
 - `wrappers/dockerfiles/airtable` (code_module) --[PACKAGED_BY]--> `wrappers/dockerfiles/airtable/Dockerfile` (container)
@@ -425,8 +435,6 @@ flowchart LR
 - `wrappers/dockerfiles/bigquery` (code_module) --[PACKAGED_BY]--> `wrappers/dockerfiles/bigquery/Dockerfile` (container)
 - `wrappers/dockerfiles/logflare` (code_module) --[PACKAGED_BY]--> `wrappers/.ci/docker-compose-native.yaml` (container)
 - `wrappers/dockerfiles/logflare` (code_module) --[PACKAGED_BY]--> `wrappers/dockerfiles/logflare/Dockerfile` (container)
-- `wrappers/dockerfiles/notion` (code_module) --[PACKAGED_BY]--> `wrappers/.ci/docker-compose-native.yaml` (container)
-- `wrappers/dockerfiles/notion` (code_module) --[PACKAGED_BY]--> `wrappers/dockerfiles/notion/Dockerfile` (container)
 
 
 ## CI/CD Pipeline Topology

@@ -6,34 +6,34 @@ description: Arc42 and Pipeline report for discourse/discourse-mcp
 # Repository Architecture Analysis: discourse/discourse-mcp
 
 ## Metadata
-- **SHA**: `3e61daa988960d16de78318bac2bc0e71ebb7f03`
+- **SHA**: `a97c1736aac6f57df0418fcc723c6a200e69ea21`
 - **Primary Ecosystem**: JavaScript/TypeScript
 
 ## Quality Metrics
 - **ast_engine**: tree-sitter
-- **avg_cognitive_complexity**: 4.93
-- **avg_cyclomatic_complexity**: 5.62
+- **avg_cognitive_complexity**: 4.88
+- **avg_cyclomatic_complexity**: 5.56
 - **component_count**: 2
 - **dead_code_count**: 0
 - **dead_code_symbols**: 0 entry(ies)
-- **duplication_pct**: 82.57
+- **duplication_pct**: 82.28
 - **file_complexities**: 25 entry(ies)
-- **files_analyzed**: 193
+- **files_analyzed**: 195
 - **fitness_passed**: False
 - **fitness_violation_count**: 3
 - **framework**: TypeScript
 - **import_edges**: 100 entry(ies)
-- **loc**: 19600
+- **loc**: 19787
 - **max_cognitive_complexity**: 126
 - **max_cyclomatic_complexity**: 53
-- **sloc**: 17458
-- **test_file_count**: 26
+- **sloc**: 17624
+- **test_file_count**: 27
 
 # Architecture: discourse/discourse-mcp
 
 ## Context
 - **Repository**: `discourse/discourse-mcp`
-- **SHA**: `3e61daa988960d16de78318bac2bc0e71ebb7f03`
+- **SHA**: `a97c1736aac6f57df0418fcc723c6a200e69ea21`
 - **Ecosystem**: JavaScript/TypeScript
 - **Framework**: TypeScript
 
@@ -59,28 +59,28 @@ graph TD;
 
 ## 6-Dimension Repository Scorecard
 
-- **Overall Grade**: `F` (53.60/100)
-- **Technical Debt Score**: 46.40
-- **Estimated Remediation Effort**: 77.11h
+- **Overall Grade**: `F` (53.61/100)
+- **Technical Debt Score**: 46.39
+- **Estimated Remediation Effort**: 78.05h
 
 | Dimension | Grade | Score | Weight | Details |
 | :--- | :---: | :---: | :---: | :--- |
-| Code Quality | `F` | 39.52 | 0.20 | avg_cc=5.62, max_cc=53, duplication=82.57%, dead_code=0 |
-| Dependency Health | `A` | 97.61 | 0.15 | dependencies=397, outdated=0, vulnerable=19, has_lockfile=True |
-| Maintainability | `F` | 47.00 | 0.15 | avg_cognitive=4.93, max_cognitive=126, fitness_violations=3, oversized_files=2 |
+| Code Quality | `F` | 39.76 | 0.20 | avg_cc=5.56, max_cc=53, duplication=82.28%, dead_code=0 |
+| Dependency Health | `A` | 97.36 | 0.15 | dependencies=397, outdated=0, vulnerable=21, has_lockfile=True |
+| Maintainability | `F` | 47.00 | 0.15 | avg_cognitive=4.88, max_cognitive=126, fitness_violations=3, oversized_files=2 |
 | Pipeline Health | `A` | 90.00 | 0.15 | workflows=1, operational_antipatterns=4, parallel_branches=True |
-| Security | `F` | 0.00 | 0.20 | vulnerabilities=31, secrets=1, pipeline_security_findings=4 |
+| Security | `F` | 0.00 | 0.20 | vulnerabilities=32, secrets=1, pipeline_security_findings=4 |
 | Test Coverage | `C` | 70.00 | 0.15 | coverage=unavailable, ci_test_job=True, test_files_detected=True |
 
 ## Architecture Fitness & Workspace Boundaries
 
-- **[MEDIUM] `ATRUSS-ARCH-005` (COMPLEXITY_THRESHOLD)**: Repository duplication_pct (82.57) exceeds policy threshold (15.0).
+- **[MEDIUM] `ATRUSS-ARCH-005` (COMPLEXITY_THRESHOLD)**: Repository duplication_pct (82.28) exceeds policy threshold (15.0).
 - **[MEDIUM] `ATRUSS-ARCH-005` (COMPLEXITY_THRESHOLD)**: Repository max_cognitive_complexity (126.0) exceeds policy threshold (25.0).
 - **[MEDIUM] `ATRUSS-ARCH-005` (COMPLEXITY_THRESHOLD)**: Repository max_cyclomatic_complexity (53.0) exceeds policy threshold (20.0).
 
 ## Supply Chain Dependencies, Vulnerabilities & Secrets
 
-- **Dependencies Parsed**: 397 | **Vulnerabilities**: 31 | **Secrets**: 1
+- **Dependencies Parsed**: 397 | **Vulnerabilities**: 32 | **Secrets**: 1
 
 ### Known Vulnerabilities (OSV)
 - **[MEDIUM] `GHSA-2883-xcg3-v3hh`** `js-yaml` `4.3.1` (fixed: `none`, UNREACHABLE_DORMANT)
@@ -110,6 +110,7 @@ graph TD;
 - **[MEDIUM] `GHSA-q2hr-2g5m-vwhr`** `brace-expansion` `5.0.9` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-qhr7-859c-m2p7`** `brace-expansion` `1.1.18` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-qhr7-859c-m2p7`** `brace-expansion` `5.0.9` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-rfgr-cjwv-66j6`** `semver` `7.8.5` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-rmxm-3fg6-px4f`** `@hono/node-server` `1.19.17` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-rpw4-54j3-4h4q`** `ip-address` `10.5.0` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-rxp7-6hxx-x8q5`** `ip-address` `10.5.0` (fixed: `none`, UNREACHABLE_DORMANT)
@@ -161,21 +162,21 @@ flowchart LR
     classDef atlasJob fill:#171c22,stroke:#8d9199,stroke-width:1px,color:#dfe3eb
     classDef atlasTarget fill:#005227,stroke:#8bd99b,stroke-width:1.5px,color:#a7f6b6
     subgraph code_modules["Code Modules"]
-        mod_a70b74b4_1f70_4e29_a9af_35c49e1d46a4["a70b74b4-1f70-4e29-a9af-35c49e1d46a4"]:::atlasCategory
+        mod_edec4b20_c23f_4528_8519_58dc743669ae["edec4b20-c23f-4528-8519-58dc743669ae"]:::atlasCategory
     end
     subgraph ci_jobs["CI/CD Jobs"]
         job_ci_yml_npm_compatibility["ci.yml#npm-compatibility"]:::atlasJob
         job_ci_yml_pnpm["ci.yml#pnpm"]:::atlasJob
         job_ci_yml_publish["ci.yml#publish"]:::atlasJob
     end
-    mod_a70b74b4_1f70_4e29_a9af_35c49e1d46a4 -->|BUILT_BY| job_ci_yml_npm_compatibility
-    mod_a70b74b4_1f70_4e29_a9af_35c49e1d46a4 -->|BUILT_BY| job_ci_yml_pnpm
-    mod_a70b74b4_1f70_4e29_a9af_35c49e1d46a4 -->|DEPLOYED_BY| job_ci_yml_publish
+    mod_edec4b20_c23f_4528_8519_58dc743669ae -->|BUILT_BY| job_ci_yml_npm_compatibility
+    mod_edec4b20_c23f_4528_8519_58dc743669ae -->|BUILT_BY| job_ci_yml_pnpm
+    mod_edec4b20_c23f_4528_8519_58dc743669ae -->|DEPLOYED_BY| job_ci_yml_publish
 ```
 
-- `a70b74b4-1f70-4e29-a9af-35c49e1d46a4` (code_module) --[BUILT_BY]--> `ci.yml#npm-compatibility` (ci_job)
-- `a70b74b4-1f70-4e29-a9af-35c49e1d46a4` (code_module) --[BUILT_BY]--> `ci.yml#pnpm` (ci_job)
-- `a70b74b4-1f70-4e29-a9af-35c49e1d46a4` (code_module) --[DEPLOYED_BY]--> `ci.yml#publish` (ci_job)
+- `edec4b20-c23f-4528-8519-58dc743669ae` (code_module) --[BUILT_BY]--> `ci.yml#npm-compatibility` (ci_job)
+- `edec4b20-c23f-4528-8519-58dc743669ae` (code_module) --[BUILT_BY]--> `ci.yml#pnpm` (ci_job)
+- `edec4b20-c23f-4528-8519-58dc743669ae` (code_module) --[DEPLOYED_BY]--> `ci.yml#publish` (ci_job)
 
 
 ## CI/CD Pipeline Topology

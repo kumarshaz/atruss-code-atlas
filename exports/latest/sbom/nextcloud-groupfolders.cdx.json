@@ -2,7 +2,7 @@
   "$schema": "http://cyclonedx.org/schema/bom-1.6.schema.json",
   "bomFormat": "CycloneDX",
   "specVersion": "1.6",
-  "serialNumber": "urn:uuid:dd7b755b-f585-4262-9bd0-627e42a37237",
+  "serialNumber": "urn:uuid:1498b73b-1a74-4882-bb22-af18fbab9478",
   "version": 1,
   "metadata": {
     "tools": {
@@ -16,9 +16,9 @@
     },
     "component": {
       "type": "application",
-      "bom-ref": "pkg:github/nextcloud/groupfolders@b7b8878c0e32a65e3f3d6754af1cfbc33356efa5",
+      "bom-ref": "pkg:github/nextcloud/groupfolders@1bbff83cd77611104e3984caa5c7e3fa4d2b5a77",
       "name": "nextcloud/groupfolders",
-      "version": "b7b8878c0e32a65e3f3d6754af1cfbc33356efa5"
+      "version": "1bbff83cd77611104e3984caa5c7e3fa4d2b5a77"
     }
   },
   "components": [
@@ -107,6 +107,28 @@
         {
           "name": "atruss:manifest_files",
           "value": "vendor-bin/openapi-extractor/composer.json"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:composer/phpstan/phpstan-strict-rules@2.0",
+      "name": "phpstan/phpstan-strict-rules",
+      "version": "2.0",
+      "purl": "pkg:composer/phpstan/phpstan-strict-rules@2.0",
+      "scope": "optional",
+      "properties": [
+        {
+          "name": "atruss:ecosystem",
+          "value": "composer"
+        },
+        {
+          "name": "atruss:is_direct",
+          "value": "false"
+        },
+        {
+          "name": "atruss:manifest_files",
+          "value": "vendor-bin/phpstan/composer.json"
         }
       ]
     },
@@ -3478,10 +3500,10 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:npm/%40microsoft/api-extractor-model@7.33.17",
+      "bom-ref": "pkg:npm/%40microsoft/api-extractor-model@7.33.19",
       "name": "@microsoft/api-extractor-model",
-      "version": "7.33.17",
-      "purl": "pkg:npm/%40microsoft/api-extractor-model@7.33.17",
+      "version": "7.33.19",
+      "purl": "pkg:npm/%40microsoft/api-extractor-model@7.33.19",
       "scope": "optional",
       "licenses": [
         {
@@ -3507,10 +3529,10 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:npm/%40microsoft/api-extractor@7.60.2",
+      "bom-ref": "pkg:npm/%40microsoft/api-extractor@7.61.1",
       "name": "@microsoft/api-extractor",
-      "version": "7.60.2",
-      "purl": "pkg:npm/%40microsoft/api-extractor@7.60.2",
+      "version": "7.61.1",
+      "purl": "pkg:npm/%40microsoft/api-extractor@7.61.1",
       "scope": "optional",
       "licenses": [
         {
@@ -6292,10 +6314,10 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:npm/%40rushstack/node-core-library@5.25.3",
+      "bom-ref": "pkg:npm/%40rushstack/node-core-library@5.25.5",
       "name": "@rushstack/node-core-library",
-      "version": "5.25.3",
-      "purl": "pkg:npm/%40rushstack/node-core-library@5.25.3",
+      "version": "5.25.5",
+      "purl": "pkg:npm/%40rushstack/node-core-library@5.25.5",
       "scope": "optional",
       "licenses": [
         {
@@ -6379,10 +6401,10 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:npm/%40rushstack/terminal@0.24.9",
+      "bom-ref": "pkg:npm/%40rushstack/terminal@0.24.11",
       "name": "@rushstack/terminal",
-      "version": "0.24.9",
-      "purl": "pkg:npm/%40rushstack/terminal@0.24.9",
+      "version": "0.24.11",
+      "purl": "pkg:npm/%40rushstack/terminal@0.24.11",
       "scope": "optional",
       "licenses": [
         {
@@ -6408,10 +6430,10 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:npm/%40rushstack/ts-command-line@5.3.19",
+      "bom-ref": "pkg:npm/%40rushstack/ts-command-line@5.3.21",
       "name": "@rushstack/ts-command-line",
-      "version": "5.3.19",
-      "purl": "pkg:npm/%40rushstack/ts-command-line@5.3.19",
+      "version": "5.3.21",
+      "purl": "pkg:npm/%40rushstack/ts-command-line@5.3.21",
       "scope": "optional",
       "licenses": [
         {
@@ -9602,10 +9624,39 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:npm/brace-expansion@5.1.2",
+      "bom-ref": "pkg:npm/brace-expansion@5.1.4",
       "name": "brace-expansion",
-      "version": "5.1.2",
-      "purl": "pkg:npm/brace-expansion@5.1.2",
+      "version": "5.1.4",
+      "purl": "pkg:npm/brace-expansion@5.1.4",
+      "scope": "optional",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:ecosystem",
+          "value": "npm"
+        },
+        {
+          "name": "atruss:is_direct",
+          "value": "false"
+        },
+        {
+          "name": "atruss:manifest_files",
+          "value": "package-lock.json"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:npm/brace-expansion@5.1.6",
+      "name": "brace-expansion",
+      "version": "5.1.6",
+      "purl": "pkg:npm/brace-expansion@5.1.6",
       "scope": "optional",
       "licenses": [
         {
@@ -18575,10 +18626,10 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:npm/minimatch@10.2.3",
+      "bom-ref": "pkg:npm/minimatch@11.0.10",
       "name": "minimatch",
-      "version": "10.2.3",
-      "purl": "pkg:npm/minimatch@10.2.3",
+      "version": "11.0.10",
+      "purl": "pkg:npm/minimatch@11.0.10",
       "scope": "optional",
       "licenses": [
         {
@@ -18604,10 +18655,10 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:npm/minimatch@11.0.10",
+      "bom-ref": "pkg:npm/minimatch@11.0.13",
       "name": "minimatch",
-      "version": "11.0.10",
-      "purl": "pkg:npm/minimatch@11.0.10",
+      "version": "11.0.13",
+      "purl": "pkg:npm/minimatch@11.0.13",
       "scope": "optional",
       "licenses": [
         {
@@ -25223,10 +25274,10 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:npm/vite@7.3.7",
+      "bom-ref": "pkg:npm/vite@7.3.8",
       "name": "vite",
-      "version": "7.3.7",
-      "purl": "pkg:npm/vite@7.3.7",
+      "version": "7.3.8",
+      "purl": "pkg:npm/vite@7.3.8",
       "scope": "required",
       "licenses": [
         {
@@ -26015,7 +26066,7 @@
   ],
   "dependencies": [
     {
-      "ref": "pkg:github/nextcloud/groupfolders@b7b8878c0e32a65e3f3d6754af1cfbc33356efa5",
+      "ref": "pkg:github/nextcloud/groupfolders@1bbff83cd77611104e3984caa5c7e3fa4d2b5a77",
       "dependsOn": [
         "pkg:composer/bamarni/composer-bin-plugin@1.8",
         "pkg:npm/%40mdi/js@7.4.47",
@@ -26057,7 +26108,7 @@
         "pkg:npm/pinia@4.0.3",
         "pkg:npm/pinia@4.1.0",
         "pkg:npm/typescript@5.9.3",
-        "pkg:npm/vite@7.3.7",
+        "pkg:npm/vite@7.3.8",
         "pkg:npm/vue@3.5.27",
         "pkg:npm/vue@3.5.45",
         "pkg:npm/webdav@5.12.0",
@@ -26078,6 +26129,10 @@
     },
     {
       "ref": "pkg:composer/nextcloud/openapi-extractor@1.0",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:composer/phpstan/phpstan-strict-rules@2.0",
       "dependsOn": []
     },
     {
@@ -26581,11 +26636,11 @@
       "dependsOn": []
     },
     {
-      "ref": "pkg:npm/%40microsoft/api-extractor-model@7.33.17",
+      "ref": "pkg:npm/%40microsoft/api-extractor-model@7.33.19",
       "dependsOn": []
     },
     {
-      "ref": "pkg:npm/%40microsoft/api-extractor@7.60.2",
+      "ref": "pkg:npm/%40microsoft/api-extractor@7.61.1",
       "dependsOn": []
     },
     {
@@ -26973,7 +27028,7 @@
       "dependsOn": []
     },
     {
-      "ref": "pkg:npm/%40rushstack/node-core-library@5.25.3",
+      "ref": "pkg:npm/%40rushstack/node-core-library@5.25.5",
       "dependsOn": []
     },
     {
@@ -26985,11 +27040,11 @@
       "dependsOn": []
     },
     {
-      "ref": "pkg:npm/%40rushstack/terminal@0.24.9",
+      "ref": "pkg:npm/%40rushstack/terminal@0.24.11",
       "dependsOn": []
     },
     {
-      "ref": "pkg:npm/%40rushstack/ts-command-line@5.3.19",
+      "ref": "pkg:npm/%40rushstack/ts-command-line@5.3.21",
       "dependsOn": []
     },
     {
@@ -27445,7 +27500,11 @@
       "dependsOn": []
     },
     {
-      "ref": "pkg:npm/brace-expansion@5.1.2",
+      "ref": "pkg:npm/brace-expansion@5.1.4",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:npm/brace-expansion@5.1.6",
       "dependsOn": []
     },
     {
@@ -28757,11 +28816,11 @@
       "dependsOn": []
     },
     {
-      "ref": "pkg:npm/minimatch@10.2.3",
+      "ref": "pkg:npm/minimatch@11.0.10",
       "dependsOn": []
     },
     {
-      "ref": "pkg:npm/minimatch@11.0.10",
+      "ref": "pkg:npm/minimatch@11.0.13",
       "dependsOn": []
     },
     {
@@ -29729,7 +29788,7 @@
       "dependsOn": []
     },
     {
-      "ref": "pkg:npm/vite@7.3.7",
+      "ref": "pkg:npm/vite@7.3.8",
       "dependsOn": []
     },
     {
@@ -29888,39 +29947,6 @@
       ],
       "affects": [
         {
-          "ref": "pkg:npm/minimatch@10.2.3",
-          "versions": [
-            {
-              "version": "10.2.3",
-              "status": "affected"
-            }
-          ]
-        }
-      ],
-      "properties": [
-        {
-          "name": "atruss:reachability",
-          "value": "UNREACHABLE_DORMANT"
-        },
-        {
-          "name": "atruss:manifest_file",
-          "value": "package-lock.json"
-        }
-      ]
-    },
-    {
-      "id": "GHSA-c859-jr93-m5j4",
-      "source": {
-        "name": "OSV",
-        "url": "https://osv.dev/vulnerability/GHSA-c859-jr93-m5j4"
-      },
-      "ratings": [
-        {
-          "severity": "medium"
-        }
-      ],
-      "affects": [
-        {
           "ref": "pkg:npm/minimatch@11.0.3",
           "versions": [
             {
@@ -30020,39 +30046,6 @@
       ],
       "affects": [
         {
-          "ref": "pkg:npm/minimatch@10.2.3",
-          "versions": [
-            {
-              "version": "10.2.3",
-              "status": "affected"
-            }
-          ]
-        }
-      ],
-      "properties": [
-        {
-          "name": "atruss:reachability",
-          "value": "UNREACHABLE_DORMANT"
-        },
-        {
-          "name": "atruss:manifest_file",
-          "value": "package-lock.json"
-        }
-      ]
-    },
-    {
-      "id": "GHSA-g3hv-75wg-m249",
-      "source": {
-        "name": "OSV",
-        "url": "https://osv.dev/vulnerability/GHSA-g3hv-75wg-m249"
-      },
-      "ratings": [
-        {
-          "severity": "medium"
-        }
-      ],
-      "affects": [
-        {
           "ref": "pkg:npm/minimatch@9.0.9",
           "versions": [
             {
@@ -30090,6 +30083,39 @@
           "versions": [
             {
               "version": "11.0.3",
+              "status": "affected"
+            }
+          ]
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "UNREACHABLE_DORMANT"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "package-lock.json"
+        }
+      ]
+    },
+    {
+      "id": "GHSA-rfgr-cjwv-66j6",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/GHSA-rfgr-cjwv-66j6"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:npm/semver@7.7.4",
+          "versions": [
+            {
+              "version": "7.7.4",
               "status": "affected"
             }
           ]

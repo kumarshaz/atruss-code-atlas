@@ -1,18 +1,18 @@
 {
   "repository": "supabase/mcp",
-  "sha": "85d9d8601d7c6a1399ecc924a4124d5080961e32",
+  "sha": "33e00c9091d9bb9228b8769f13f3742f874ecd43",
   "ecosystem": "JavaScript/TypeScript",
   "metrics": {
-    "files_analyzed": 221,
-    "loc": 84617,
-    "sloc": 70145,
-    "component_count": 37,
+    "files_analyzed": 240,
+    "loc": 89562,
+    "sloc": 73856,
+    "component_count": 44,
     "avg_cyclomatic_complexity": 3.25,
-    "max_cyclomatic_complexity": 86,
+    "max_cyclomatic_complexity": 87,
     "ast_engine": "tree-sitter",
-    "avg_cognitive_complexity": 3.53,
-    "max_cognitive_complexity": 132,
-    "duplication_pct": 86.01,
+    "avg_cognitive_complexity": 3.46,
+    "max_cognitive_complexity": 135,
+    "duplication_pct": 86.02,
     "dead_code_count": 0,
     "dead_code_symbols": [],
     "file_complexities": [
@@ -24,9 +24,9 @@
       },
       {
         "file": "packages/mcp-server-supabase/src/server.ts",
-        "loc": 641,
-        "cyclomatic": 89,
-        "cognitive": 135
+        "loc": 645,
+        "cyclomatic": 90,
+        "cognitive": 138
       },
       {
         "file": "packages/mcp-ui/scripts/check-css.mjs",
@@ -36,21 +36,15 @@
       },
       {
         "file": "packages/mcp-utils/src/server.ts",
-        "loc": 771,
-        "cyclomatic": 48,
-        "cognitive": 108
+        "loc": 775,
+        "cyclomatic": 49,
+        "cognitive": 111
       },
       {
         "file": "packages/mcp-server-supabase/src/tools/database-operation-tools.ts",
         "loc": 696,
         "cyclomatic": 55,
         "cognitive": 94
-      },
-      {
-        "file": "packages/mcp-ui/src/views/show-issues/use-issues.ts",
-        "loc": 450,
-        "cyclomatic": 60,
-        "cognitive": 86
       },
       {
         "file": "packages/mcp-server-supabase/src/tools/destructive-sql.ts",
@@ -72,8 +66,14 @@
       },
       {
         "file": "packages/mcp-server-supabase/src/tools/debugging-tools.ts",
-        "loc": 723,
-        "cyclomatic": 42,
+        "loc": 738,
+        "cyclomatic": 43,
+        "cognitive": 67
+      },
+      {
+        "file": "packages/mcp-ui/src/views/show-issues/use-issues.ts",
+        "loc": 429,
+        "cyclomatic": 48,
         "cognitive": 65
       },
       {
@@ -102,9 +102,9 @@
       },
       {
         "file": "packages/mcp-ui/src/views/show-issues/issues-list.ts",
-        "loc": 341,
-        "cyclomatic": 36,
-        "cognitive": 42
+        "loc": 371,
+        "cyclomatic": 41,
+        "cognitive": 47
       },
       {
         "file": "packages/mcp-server-supabase/src/tools/confirmation.ts",
@@ -125,12 +125,6 @@
         "cognitive": 38
       },
       {
-        "file": "packages/mcp-ui/src/shared/use-mcp-view.ts",
-        "loc": 300,
-        "cyclomatic": 29,
-        "cognitive": 35
-      },
-      {
         "file": "packages/mcp-server-supabase/src/apps/with-app-view.ts",
         "loc": 197,
         "cyclomatic": 34,
@@ -143,28 +137,34 @@
         "cognitive": 34
       },
       {
+        "file": "packages/mcp-ui/src/shared/use-mcp-view.ts",
+        "loc": 308,
+        "cyclomatic": 26,
+        "cognitive": 33
+      },
+      {
         "file": "packages/mcp-server-supabase/src/tools/secret-tools.ts",
         "loc": 263,
         "cyclomatic": 20,
         "cognitive": 33
       },
       {
+        "file": "packages/mcp-ui/src/views/show-issues/view-state.ts",
+        "loc": 237,
+        "cyclomatic": 33,
+        "cognitive": 32
+      },
+      {
+        "file": "packages/mcp-ui/src/shared/use-display-mode.ts",
+        "loc": 217,
+        "cyclomatic": 30,
+        "cognitive": 27
+      },
+      {
         "file": "packages/mcp-server-supabase/src/tools/branching-tools.ts",
         "loc": 381,
         "cyclomatic": 19,
         "cognitive": 25
-      },
-      {
-        "file": "packages/mcp-server-supabase/src/content-api/graphql.ts",
-        "loc": 252,
-        "cyclomatic": 19,
-        "cognitive": 25
-      },
-      {
-        "file": "packages/mcp-ui/src/shared/ConnectionDetails.tsx",
-        "loc": 204,
-        "cyclomatic": 20,
-        "cognitive": 23
       }
     ],
     "import_edges": [
@@ -425,6 +425,11 @@
       },
       {
         "source_file": "packages/mcp-server-postgrest/src/server.ts",
+        "target_symbol": "unknown",
+        "confidence": 0.8
+      },
+      {
+        "source_file": "packages/mcp-server-postgrest/src/server.ts",
         "target_symbol": "version",
         "confidence": 0.5
       },
@@ -662,14 +667,9 @@
         "source_file": "packages/mcp-server-supabase/src/apps/index.ts",
         "target_symbol": "EXTENSION_ID",
         "confidence": 0.8
-      },
-      {
-        "source_file": "packages/mcp-server-supabase/src/apps/index.ts",
-        "target_symbol": "MODERN_PROTOCOL_VERSION",
-        "confidence": 0.5
       }
     ],
-    "test_file_count": 86,
+    "test_file_count": 96,
     "framework": "React (Vite)",
     "fitness_passed": false,
     "fitness_violation_count": 3
@@ -985,6 +985,82 @@
         },
         "critical_nodes": [
           "check"
+        ],
+        "max_blast_radius": 0
+      }
+    },
+    {
+      "id": "label-ai-review.yml",
+      "path": ".github/workflows/label-ai-review.yml",
+      "name": "Label Team PRs for AI Review",
+      "triggers": [
+        "pull_request"
+      ],
+      "jobs": {
+        "label": {
+          "name": "Add ai-review label",
+          "runs-on": "ubuntu-latest",
+          "if": "github.repository == 'supabase/mcp' && github.event.pull_request.head.repo.full_name == github.repository && !github.event.pull_request.draft && github.event.pull_request.user.type == 'User'",
+          "permissions": {
+            "pull-requests": "write"
+          },
+          "steps": [
+            {
+              "name": "Apply ai-review label",
+              "env": {
+                "GH_TOKEN": "${{ github.token }}",
+                "PR_NUMBER": "${{ github.event.pull_request.number }}"
+              },
+              "run": "set -euo pipefail\n\nif ! gh api --silent \"repos/$GITHUB_REPOSITORY/labels/ai-review\" 2>/dev/null; then\n  echo \"::notice::Label 'ai-review' does not exist on $GITHUB_REPOSITORY yet; skipping.\"\n  exit 0\nfi\n\ngh api --method POST \"repos/$GITHUB_REPOSITORY/issues/$PR_NUMBER/labels\" \\\n  -f 'labels[]=ai-review'\n"
+            }
+          ]
+        }
+      },
+      "job_nodes": [
+        {
+          "id": "label",
+          "name": "Add ai-review label",
+          "runner": "ubuntu-latest",
+          "steps_count": 1,
+          "needs": [],
+          "environment": null
+        }
+      ],
+      "dag_metrics": {
+        "node_count": 1,
+        "edge_count": 0,
+        "is_valid_dag": true,
+        "max_depth": 0
+      },
+      "findings": [
+        "[LOW] NO_TIMEOUT: Job 'label' omits 'timeout-minutes', risking 360-minute hung runners."
+      ],
+      "anti_patterns": [
+        {
+          "rule_id": "ATRUSS-PIPE-012",
+          "type": "NO_TIMEOUT",
+          "severity": "LOW",
+          "message": "Job 'label' omits 'timeout-minutes', risking 360-minute hung runners.",
+          "entity_type": "PIPELINE",
+          "file_source": ".github/workflows/label-ai-review.yml",
+          "start_line": 10,
+          "end_line": 34,
+          "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
+        }
+      ],
+      "cross_workflow_edges": [],
+      "blast_radius": {
+        "betweenness_centrality": {
+          "label": 0.0
+        },
+        "pagerank": {
+          "label": 1.0
+        },
+        "downstream_impact": {
+          "label": []
+        },
+        "critical_nodes": [
+          "label"
         ],
         "max_blast_radius": 0
       }
@@ -1521,6 +1597,10 @@
               }
             },
             {
+              "name": "Test issue form parsing",
+              "run": "bash .github/scripts/test-normalize-issue.sh"
+            },
+            {
               "name": "Install dependencies",
               "run": "pnpm install --ignore-scripts"
             },
@@ -1635,7 +1715,7 @@
           "id": "test",
           "name": "test",
           "runner": "ubuntu-latest",
-          "steps_count": 7,
+          "steps_count": 8,
           "needs": [],
           "environment": null
         },
@@ -1686,8 +1766,8 @@
           "message": "MEDIUM: Workflow installs dependencies without 'actions/cache' or setup action caching.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/tests.yml",
-          "start_line": 18,
-          "end_line": 18,
+          "start_line": 20,
+          "end_line": 20,
           "remediation": "Enable built-in caching on setup-* actions (e.g., cache: 'pip' or 'npm') or add an explicit actions/cache step."
         },
         {
@@ -1708,8 +1788,8 @@
           "message": "Job 'coveralls' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/tests.yml",
-          "start_line": 67,
-          "end_line": 82,
+          "start_line": 69,
+          "end_line": 84,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         },
         {
@@ -1754,11 +1834,193 @@
         ],
         "max_blast_radius": 1
       }
+    },
+    {
+      "id": "validate-issues.yml",
+      "path": ".github/workflows/validate-issues.yml",
+      "name": "Validate community issues",
+      "triggers": [
+        "issues"
+      ],
+      "jobs": {
+        "validate": {
+          "runs-on": "ubuntu-latest",
+          "steps": [
+            {
+              "name": "Check author permissions",
+              "id": "author",
+              "env": {
+                "GH_TOKEN": "${{ github.token }}",
+                "AUTHOR": "${{ github.event.issue.user.login }}"
+              },
+              "run": "permission=$(gh api \"repos/$GITHUB_REPOSITORY/collaborators/$AUTHOR/permission\" --jq .permission)\ncase \"$permission\" in\n  none|read|triage) echo \"community=true\" >> \"$GITHUB_OUTPUT\" ;;\n  write|maintain|admin) echo \"Skipping maintainer issue\" ;;\n  *) exit 1 ;;\nesac\n"
+            },
+            {
+              "uses": "actions/checkout@93cb6efe18208431cddfb8368fd83d5badbf9bfd",
+              "if": "steps.author.outputs.community == 'true'",
+              "with": {
+                "persist-credentials": false,
+                "sparse-checkout": ".github/ISSUE_TEMPLATE\n.github/scripts\n"
+              }
+            },
+            {
+              "name": "Prepare issue for parsing",
+              "id": "prepare",
+              "env": {
+                "GH_TOKEN": "${{ github.token }}",
+                "ISSUE": "${{ github.event.issue.number }}"
+              },
+              "if": "steps.author.outputs.community == 'true'",
+              "run": "set -euo pipefail\nissue=$(gh api \"repos/$GITHUB_REPOSITORY/issues/$ISSUE\" --jq '.body // \"\"')\nyq -i '(.body[] | select(.type == \"upload\")).type = \"textarea\"' .github/ISSUE_TEMPLATE/problem.yml\nbody=$(yq -o=json . .github/ISSUE_TEMPLATE/problem.yml |\n  jq -c --arg issue \"${issue:-_No response_}\" -f .github/scripts/normalize-issue.jq)\necho \"body=$body\" >> \"$GITHUB_OUTPUT\"\n"
+            },
+            {
+              "uses": "issue-ops/parser@cb7e2e4e5da701aad0e23e718bc4c91d442ca8ba",
+              "if": "steps.author.outputs.community == 'true'",
+              "id": "parse",
+              "with": {
+                "body": "${{ fromJSON(steps.prepare.outputs.body) }}",
+                "issue-form-template": "problem.yml"
+              }
+            },
+            {
+              "uses": "issue-ops/validator@3aec708c72ec4cb8dfca562d4addad3e78e55e26",
+              "if": "steps.author.outputs.community == 'true'",
+              "id": "validate",
+              "with": {
+                "issue-form-template": "problem.yml",
+                "parsed-issue-body": "${{ steps.parse.outputs.json }}",
+                "add-comment": false
+              }
+            },
+            {
+              "name": "Close incomplete reports",
+              "if": "steps.author.outputs.community == 'true'",
+              "env": {
+                "GH_TOKEN": "${{ github.token }}",
+                "ISSUE": "${{ github.event.issue.number }}",
+                "ANSWERS": "${{ steps.parse.outputs.json }}",
+                "ERRORS": "${{ steps.validate.outputs.errors || '[]' }}"
+              },
+              "run": "set -euo pipefail\nfields=$(yq -o=json '.body' .github/ISSUE_TEMPLATE/problem.yml)\n# IssueOps catches unchecked boxes but ignores deleted ones.\nmissing=$(jq -r '\n  (env.ANSWERS | fromjson | .confirmations.selected // []) as $checked |\n  (env.ERRORS | fromjson | map(split(\": \")[1] | split(\" / \")[0])) as $invalid |\n  .[] | select(.id) |\n  .id as $id |\n  select(($invalid | index($id)) or\n    (.type == \"checkboxes\" and any(.attributes.options[];\n      .label as $label | .required and ($checked | index($label) == null)))) |\n  \"- \" + .attributes.label\n' <<< \"$fields\")\nif [[ -z \"$missing\" ]]; then exit 0; fi\n\ngh issue close \"$ISSUE\" --repo \"$GITHUB_REPOSITORY\" --reason \"not planned\" --comment \\\n  \"Thanks for the report. We automatically closed this issue because these sections are missing or incomplete:\n\n$missing\n\nPlease [submit a new report](https://github.com/$GITHUB_REPOSITORY/issues/new?template=problem.yml) with those sections filled in.\"\n"
+            }
+          ]
+        }
+      },
+      "job_nodes": [
+        {
+          "id": "validate",
+          "name": "validate",
+          "runner": "ubuntu-latest",
+          "steps_count": 6,
+          "needs": [],
+          "environment": null
+        }
+      ],
+      "dag_metrics": {
+        "node_count": 1,
+        "edge_count": 0,
+        "is_valid_dag": true,
+        "max_depth": 0
+      },
+      "findings": [
+        "[LOW] NO_TIMEOUT: Job 'validate' omits 'timeout-minutes', risking 360-minute hung runners."
+      ],
+      "anti_patterns": [
+        {
+          "rule_id": "ATRUSS-PIPE-012",
+          "type": "NO_TIMEOUT",
+          "severity": "LOW",
+          "message": "Job 'validate' omits 'timeout-minutes', risking 360-minute hung runners.",
+          "entity_type": "PIPELINE",
+          "file_source": ".github/workflows/validate-issues.yml",
+          "start_line": 12,
+          "end_line": 94,
+          "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
+        }
+      ],
+      "cross_workflow_edges": [],
+      "blast_radius": {
+        "betweenness_centrality": {
+          "validate": 0.0
+        },
+        "pagerank": {
+          "validate": 1.0
+        },
+        "downstream_impact": {
+          "validate": []
+        },
+        "critical_nodes": [
+          "validate"
+        ],
+        "max_blast_radius": 0
+      }
+    },
+    {
+      "id": "validate-pr-issues.yml",
+      "path": ".github/workflows/validate-pr-issues.yml",
+      "name": "Close community PRs without a linked issue",
+      "triggers": [
+        "pull_request_target",
+        "workflow_dispatch"
+      ],
+      "jobs": {
+        "check": {
+          "if": "github.repository == 'supabase/mcp' && (github.event_name == 'pull_request_target' || github.ref == 'refs/heads/main')",
+          "runs-on": "ubuntu-latest",
+          "timeout-minutes": 15,
+          "steps": [
+            {
+              "name": "Check GitHub issue links",
+              "env": {
+                "GH_TOKEN": "${{ github.token }}",
+                "PR_NUMBER": "${{ github.event.pull_request.number }}",
+                "DRY_RUN": "${{ inputs.dry_run }}",
+                "COMMENT": "We automatically closed this PR because it isn’t linked to a GitHub issue.\n\nPlease open a new PR that links to [an issue a maintainer has accepted](https://github.com/supabase/mcp/blob/main/CONTRIBUTING.md).\n"
+              },
+              "run": "set -euo pipefail\nrepo=\"repos/$GITHUB_REPOSITORY\"\ndry_run=false\nif [[ \"$GITHUB_EVENT_NAME\" == pull_request_target ]]; then\n  numbers=\"${PR_NUMBER:?}\"\nelse\n  if [[ \"$DRY_RUN\" != false ]]; then\n    dry_run=true\n  fi\n  # Collect all pages before closing PRs so page boundaries don't shift.\n  numbers=$(gh api --paginate \"$repo/pulls?state=open&per_page=100\" --jq '.[].number')\nfi\n\nheading=\"Closed community PRs without a linked issue\"\nif [[ \"$dry_run\" == true ]]; then\n  heading=\"Community PRs that would be closed\"\nfi\nmatches=0\nfailures=()\n\ncheck_pr() {\n  local number=$1 pr author association permission current\n  pr=$(gh api \"$repo/pulls/$number\") || return 1\n  association=$(jq -er '.author_association' <<< \"$pr\") || return 1\n  author=$(jq -er '.user.login' <<< \"$pr\") || return 1\n  case \"$association\" in\n    MEMBER|OWNER) echo \"#$number is from the team\"; return 0 ;;\n  esac\n  case \"$author\" in\n    'dependabot[bot]'|'supabase-releaser[bot]'|'github-actions[bot]')\n      echo \"#$number is from a trusted bot\"\n      return 0 ;;\n  esac\n  permission=$(gh api \"$repo/collaborators/$author/permission\" --jq .permission) || return 1\n  case \"$permission\" in\n    admin|write) echo \"#$number author has write access\"; return 0 ;;\n    none|read) ;;\n    *) return 1 ;;\n  esac\n\n  # A PR may have changed since the sweep started.\n  current=$(gh pr view \"$number\" -R \"$GITHUB_REPOSITORY\" --json state,closingIssuesReferences) || return 1\n  jq -e '.state and (.closingIssuesReferences | type == \"array\")' <<< \"$current\" >/dev/null || return 1\n  if ! jq -e '.state == \"OPEN\" and .closingIssuesReferences == []' <<< \"$current\" >/dev/null; then\n    echo \"Skipping #$number (closed or already linked)\"\n    return 0\n  fi\n  if [[ \"$dry_run\" == false ]]; then\n    gh pr close \"$number\" -R \"$GITHUB_REPOSITORY\" --comment \"$COMMENT\" || return 1\n  fi\n  if (( matches == 0 )); then\n    echo \"## $heading\" >> \"$GITHUB_STEP_SUMMARY\" || return 1\n  fi\n  echo \"- $link\" >> \"$GITHUB_STEP_SUMMARY\" || return 1\n  matches=$((matches + 1))\n}\n\nwhile read -r number; do\n  [[ -n \"$number\" ]] || continue\n  link=\"[#$number]($GITHUB_SERVER_URL/$GITHUB_REPOSITORY/pull/$number)\"\n  if ! check_pr \"$number\"; then\n    echo \"::error::Could not process #$number\"\n    failures+=(\"$link\")\n  fi\ndone <<< \"$numbers\"\nif (( matches == 0 && ${#failures[@]} == 0 )); then\n  echo \"No matching PRs found.\" >> \"$GITHUB_STEP_SUMMARY\"\nfi\nif (( ${#failures[@]} )); then\n  echo \"## Failed to process\" >> \"$GITHUB_STEP_SUMMARY\"\n  printf -- '- %s\\n' \"${failures[@]}\" >> \"$GITHUB_STEP_SUMMARY\"\n  exit 1\nfi\n"
+            }
+          ]
+        }
+      },
+      "job_nodes": [
+        {
+          "id": "check",
+          "name": "check",
+          "runner": "ubuntu-latest",
+          "steps_count": 1,
+          "needs": [],
+          "environment": null
+        }
+      ],
+      "dag_metrics": {
+        "node_count": 1,
+        "edge_count": 0,
+        "is_valid_dag": true,
+        "max_depth": 0
+      },
+      "findings": [],
+      "anti_patterns": [],
+      "cross_workflow_edges": [],
+      "blast_radius": {
+        "betweenness_centrality": {
+          "check": 0.0
+        },
+        "pagerank": {
+          "check": 1.0
+        },
+        "downstream_impact": {
+          "check": []
+        },
+        "critical_nodes": [
+          "check"
+        ],
+        "max_blast_radius": 0
+      }
     }
   ],
   "architecture_components": [
     {
-      "name": "5ca87113-1121-4e14-9c05-9a8e1b074ea3",
+      "name": "2dc735b1-b405-4ffe-81a3-a58f1c76c721",
       "type": "MODULE",
       "file": "package.json",
       "ecosystem": "react_ts_js",
@@ -1834,6 +2096,7 @@
         "ChevronRightIcon",
         "CopyField",
         "CopyIcon",
+        "ExpandIcon",
         "ExternalLinkIcon",
         "Message",
         "RefreshIcon",
@@ -1854,6 +2117,7 @@
         "ChevronLeftIcon",
         "ChevronRightIcon",
         "CopyIcon",
+        "ExpandIcon",
         "ExternalLinkIcon",
         "RefreshIcon",
         "SpinnerIcon",
@@ -1879,6 +2143,7 @@
         "ChevronLeftIcon",
         "ChevronRightIcon",
         "CopyIcon",
+        "ExpandIcon",
         "ExternalLinkIcon",
         "RefreshIcon",
         "SpinnerIcon",
@@ -1894,6 +2159,13 @@
     },
     {
       "name": "RefreshIcon",
+      "type": "UI_COMPONENT",
+      "file": "packages/mcp-ui/src/shared/icons.tsx",
+      "ecosystem": "react_ts_js",
+      "dependencies": []
+    },
+    {
+      "name": "ExpandIcon",
       "type": "UI_COMPONENT",
       "file": "packages/mcp-ui/src/shared/icons.tsx",
       "ecosystem": "react_ts_js",
@@ -1985,6 +2257,13 @@
       ]
     },
     {
+      "name": "DISPLAY_MODES_META_NAME",
+      "type": "UI_COMPONENT",
+      "file": "packages/mcp-ui/src/shared/use-display-mode.ts",
+      "ecosystem": "react_ts_js",
+      "dependencies": []
+    },
+    {
       "name": "VIEWS_CHANNEL_PREFIX",
       "type": "UI_COMPONENT",
       "file": "packages/mcp-ui/src/shared/use-supersession.ts",
@@ -2018,6 +2297,15 @@
       ]
     },
     {
+      "name": "ROW_SELECTORS",
+      "type": "UI_COMPONENT",
+      "file": "packages/mcp-ui/src/views/show-issues/IssueRow.tsx",
+      "ecosystem": "react_ts_js",
+      "dependencies": [
+        "SeverityIndicator"
+      ]
+    },
+    {
       "name": "IssueRow",
       "type": "UI_COMPONENT",
       "file": "packages/mcp-ui/src/views/show-issues/IssueRow.tsx",
@@ -2037,8 +2325,48 @@
         "ChevronLeftIcon",
         "ChevronRightIcon",
         "CopyIcon",
+        "ExpandIcon",
         "ExternalLinkIcon",
         "IssueRow",
+        "Message",
+        "ROW_SELECTORS",
+        "RefreshIcon",
+        "SpinnerIcon",
+        "XCircleIcon"
+      ]
+    },
+    {
+      "name": "LOAD_MORE_SELECTORS",
+      "type": "UI_COMPONENT",
+      "file": "packages/mcp-ui/src/views/show-issues/LoadMore.tsx",
+      "ecosystem": "react_ts_js",
+      "dependencies": [
+        "CheckIcon",
+        "ChevronIcon",
+        "ChevronLeftIcon",
+        "ChevronRightIcon",
+        "CopyIcon",
+        "ExpandIcon",
+        "ExternalLinkIcon",
+        "Message",
+        "RefreshIcon",
+        "SpinnerIcon",
+        "XCircleIcon"
+      ]
+    },
+    {
+      "name": "LoadMore",
+      "type": "UI_COMPONENT",
+      "file": "packages/mcp-ui/src/views/show-issues/LoadMore.tsx",
+      "ecosystem": "react_ts_js",
+      "dependencies": [
+        "CheckIcon",
+        "ChevronIcon",
+        "ChevronLeftIcon",
+        "ChevronRightIcon",
+        "CopyIcon",
+        "ExpandIcon",
+        "ExternalLinkIcon",
         "Message",
         "RefreshIcon",
         "SpinnerIcon",
@@ -2056,6 +2384,7 @@
         "ChevronLeftIcon",
         "ChevronRightIcon",
         "CopyIcon",
+        "ExpandIcon",
         "ExternalLinkIcon",
         "RefreshIcon",
         "SpinnerIcon",
@@ -2073,6 +2402,7 @@
         "ChevronLeftIcon",
         "ChevronRightIcon",
         "CopyIcon",
+        "ExpandIcon",
         "ExternalLinkIcon",
         "RefreshIcon",
         "SpinnerIcon",
@@ -2099,14 +2429,16 @@
         "ChevronLeftIcon",
         "ChevronRightIcon",
         "CopyIcon",
+        "DISPLAY_MODES_META_NAME",
+        "ExpandIcon",
         "ExternalLinkIcon",
         "IssuesList",
+        "LOAD_MORE_SELECTORS",
+        "LoadMore",
         "Pager",
         "RefreshIcon",
-        "SEND_FAILED_MESSAGE",
         "SelectionBar",
         "SpinnerIcon",
-        "TOO_LONG_MESSAGE",
         "XCircleIcon"
       ]
     },
@@ -2123,62 +2455,94 @@
         "ChevronLeftIcon",
         "ChevronRightIcon",
         "CopyIcon",
+        "DISPLAY_MODES_META_NAME",
+        "ExpandIcon",
         "ExternalLinkIcon",
         "IssuesList",
+        "LOAD_MORE_SELECTORS",
+        "LoadMore",
         "Pager",
         "RefreshIcon",
-        "SEND_FAILED_MESSAGE",
         "SelectionBar",
         "SpinnerIcon",
-        "TOO_LONG_MESSAGE",
         "XCircleIcon"
       ]
     },
     {
-      "name": "TOO_LONG_MESSAGE",
+      "name": "PROJECT",
       "type": "UI_COMPONENT",
-      "file": "packages/mcp-ui/src/views/show-issues/use-issues.ts",
+      "file": "packages/mcp-ui/src/views/show-issues/test-harness.tsx",
       "ecosystem": "react_ts_js",
       "dependencies": [
-        "VIEWS_CHANNEL_PREFIX"
+        "Announcer",
+        "AnnouncerProvider",
+        "RETIRED_NOTICE",
+        "ShowIssues"
       ]
     },
     {
-      "name": "SEND_FAILED_MESSAGE",
+      "name": "FILL",
       "type": "UI_COMPONENT",
-      "file": "packages/mcp-ui/src/views/show-issues/use-issues.ts",
+      "file": "packages/mcp-ui/src/views/show-issues/test-harness.tsx",
       "ecosystem": "react_ts_js",
       "dependencies": [
-        "VIEWS_CHANNEL_PREFIX"
+        "Announcer",
+        "AnnouncerProvider",
+        "RETIRED_NOTICE",
+        "ShowIssues"
+      ]
+    },
+    {
+      "name": "FILL_NARROW",
+      "type": "UI_COMPONENT",
+      "file": "packages/mcp-ui/src/views/show-issues/test-harness.tsx",
+      "ecosystem": "react_ts_js",
+      "dependencies": [
+        "Announcer",
+        "AnnouncerProvider",
+        "RETIRED_NOTICE",
+        "ShowIssues"
+      ]
+    },
+    {
+      "name": "FIT",
+      "type": "UI_COMPONENT",
+      "file": "packages/mcp-ui/src/views/show-issues/test-harness.tsx",
+      "ecosystem": "react_ts_js",
+      "dependencies": [
+        "Announcer",
+        "AnnouncerProvider",
+        "RETIRED_NOTICE",
+        "ShowIssues"
       ]
     }
   ],
   "scorecard": {
-    "overall_score": 40.13,
+    "overall_score": 40.12,
     "overall_grade": "F",
-    "technical_debt_score": 59.87,
-    "remediation_hours": 263.17,
+    "technical_debt_score": 59.88,
+    "remediation_hours": 268.17,
     "dimensions": {
       "code_quality": {
         "name": "Code Quality",
         "score": 49.0,
         "grade": "F",
         "weight": 0.2,
-        "details": "avg_cc=3.25, max_cc=86, duplication=86.01%, dead_code=0"
+        "details": "avg_cc=3.25, max_cc=87, duplication=86.02%, dead_code=0"
       },
       "security": {
         "name": "Security",
         "score": 0.0,
         "grade": "F",
         "weight": 0.2,
-        "details": "vulnerabilities=185, secrets=5, pipeline_security_findings=2"
+        "details": "vulnerabilities=189, secrets=5, pipeline_security_findings=2"
       },
       "maintainability": {
         "name": "Maintainability",
         "score": 37.0,
         "grade": "F",
         "weight": 0.15,
-        "details": "avg_cognitive=3.53, max_cognitive=132, fitness_violations=3, oversized_files=9"
+        "details": "avg_cognitive=3.46, max_cognitive=135, fitness_violations=3, oversized_files=9"
       },
       "test_coverage": {
         "name": "Test Coverage",
@@ -2189,17 +2553,17 @@
       },
       "dependency_health": {
         "name": "Dependency Health",
-        "score": 95.21,
+        "score": 95.13,
         "grade": "A",
         "weight": 0.15,
-        "details": "dependencies=678, outdated=0, vulnerable=65, has_lockfile=True"
+        "details": "dependencies=678, outdated=0, vulnerable=66, has_lockfile=True"
       },
       "pipeline_health": {
         "name": "Pipeline Health",
         "score": 0.0,
         "grade": "F",
         "weight": 0.15,
-        "details": "workflows=7, operational_antipatterns=17, parallel_branches=True"
+        "details": "workflows=10, operational_antipatterns=19, parallel_branches=True"
       }
     }
   },
@@ -2880,6 +3244,7 @@
         "GHSA-fx2h-pf6j-xcff",
         "GHSA-g4jq-h2w9-997c",
         "GHSA-jqfw-vq24-v9c3",
+        "GHSA-p4f5-76q4-ffq7",
         "GHSA-r825-w8mm-5pxw",
         "GHSA-rq7h-c2jc-7f22",
         "GHSA-v6wh-96g9-6wx3"
@@ -3141,6 +3506,7 @@
         "GHSA-698v-4r3x-3vcv",
         "GHSA-9jrq-w75r-8gcw",
         "GHSA-fx2h-pf6j-xcff",
+        "GHSA-p4f5-76q4-ffq7",
         "GHSA-p9ff-h696-f583",
         "GHSA-r825-w8mm-5pxw",
         "GHSA-rq7h-c2jc-7f22",
@@ -9765,7 +10131,9 @@
       "license": null,
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "GHSA-rfgr-cjwv-66j6"
+      ]
     },
     {
       "name": "shebang-command",
@@ -10772,6 +11140,7 @@
         "GHSA-fx2h-pf6j-xcff",
         "GHSA-g4jq-h2w9-997c",
         "GHSA-jqfw-vq24-v9c3",
+        "GHSA-p4f5-76q4-ffq7",
         "GHSA-r825-w8mm-5pxw",
         "GHSA-rq7h-c2jc-7f22",
         "GHSA-v6wh-96g9-6wx3"
@@ -11647,6 +12016,19 @@
       "line": 102
     },
     {
+      "id": "GHSA-p4f5-76q4-ffq7",
+      "package": "vite",
+      "purl": "pkg:npm/vite@5.4.19",
+      "installed_version": "5.4.19",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "packages/mcp-server-supabase/package.json",
+      "line": 102
+    },
+    {
       "id": "GHSA-r825-w8mm-5pxw",
       "package": "vite",
       "purl": "pkg:npm/vite@5.4.19",
@@ -11908,6 +12290,19 @@
     },
     {
       "id": "GHSA-fx2h-pf6j-xcff",
+      "package": "vite",
+      "purl": "pkg:npm/vite@8.0.0",
+      "installed_version": "8.0.0",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "packages/mcp-ui/package.json",
+      "line": 37
+    },
+    {
+      "id": "GHSA-p4f5-76q4-ffq7",
       "package": "vite",
       "purl": "pkg:npm/vite@8.0.0",
       "installed_version": "8.0.0",
@@ -12869,6 +13264,19 @@
       "line": 2501
     },
     {
+      "id": "GHSA-rfgr-cjwv-66j6",
+      "package": "semver",
+      "purl": "pkg:npm/semver@7.7.2",
+      "installed_version": "7.7.2",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "pnpm-lock.yaml",
+      "line": 2523
+    },
+    {
       "id": "GHSA-68fv-2mgg-jv7q",
       "package": "source-map-js",
       "purl": "pkg:npm/source-map-js@1.2.1",
@@ -13558,6 +13966,19 @@
       "line": 2823
     },
     {
+      "id": "GHSA-p4f5-76q4-ffq7",
+      "package": "vite",
+      "purl": "pkg:npm/vite@5.4.19",
+      "installed_version": "5.4.19",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "pnpm-lock.yaml",
+      "line": 2823
+    },
+    {
       "id": "GHSA-r825-w8mm-5pxw",
       "package": "vite",
       "purl": "pkg:npm/vite@5.4.19",
@@ -13690,8 +14111,8 @@
       "type": "HIGH_ENTROPY_SECRET",
       "severity": "HIGH",
       "file_source": "packages/mcp-server-supabase/src/management-api/types.ts",
-      "start_line": 3818,
-      "end_line": 3818,
+      "start_line": 3902,
+      "end_line": 3902,
       "redacted_snippet": "password_required_characters: \"abcd***REDACTED***\" | \"abcdefghijklmnopqrstuvwxyz:ABCDEFGH...",
       "entropy": 5.9773,
       "message": "High-entropy credential candidate (H=5.98 > 4.5) detected."
@@ -13724,7 +14145,7 @@
       "rule_id": "ATRUSS-ARCH-005",
       "type": "COMPLEXITY_THRESHOLD",
       "severity": "MEDIUM",
-      "message": "Repository duplication_pct (86.01) exceeds policy threshold (15.0).",
+      "message": "Repository duplication_pct (86.02) exceeds policy threshold (15.0).",
       "source_component": "packages/mcp-server-supabase/src/tools/notebook-tools.ts",
       "target_component": "duplication_pct",
       "source_layer": "REPOSITORY",
@@ -13737,7 +14158,7 @@
       "rule_id": "ATRUSS-ARCH-005",
       "type": "COMPLEXITY_THRESHOLD",
       "severity": "MEDIUM",
-      "message": "Repository max_cognitive_complexity (132.0) exceeds policy threshold (25.0).",
+      "message": "Repository max_cognitive_complexity (135.0) exceeds policy threshold (25.0).",
       "source_component": "packages/mcp-server-supabase/src/tools/notebook-tools.ts",
       "target_component": "max_cognitive_complexity",
       "source_layer": "REPOSITORY",
@@ -13750,7 +14171,7 @@
       "rule_id": "ATRUSS-ARCH-005",
       "type": "COMPLEXITY_THRESHOLD",
       "severity": "MEDIUM",
-      "message": "Repository max_cyclomatic_complexity (86.0) exceeds policy threshold (20.0).",
+      "message": "Repository max_cyclomatic_complexity (87.0) exceeds policy threshold (20.0).",
       "source_component": "packages/mcp-server-supabase/src/tools/notebook-tools.ts",
       "target_component": "max_cyclomatic_complexity",
       "source_layer": "REPOSITORY",
@@ -13776,14 +14197,14 @@
       "relationship": "DEPLOYS_TO"
     },
     {
-      "source": "5ca87113-1121-4e14-9c05-9a8e1b074ea3",
+      "source": "2dc735b1-b405-4ffe-81a3-a58f1c76c721",
       "source_type": "code_module",
       "target": "tests.yml#coveralls",
       "target_type": "ci_job",
       "relationship": "BUILT_BY"
     },
     {
-      "source": "5ca87113-1121-4e14-9c05-9a8e1b074ea3",
+      "source": "2dc735b1-b405-4ffe-81a3-a58f1c76c721",
       "source_type": "code_module",
       "target": "lcov.info",
       "target_type": "container",

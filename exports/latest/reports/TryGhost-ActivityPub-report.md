@@ -6,34 +6,34 @@ description: Arc42 and Pipeline report for TryGhost/ActivityPub
 # Repository Architecture Analysis: TryGhost/ActivityPub
 
 ## Metadata
-- **SHA**: `ecb29f4e4d77af622810855690ea0c1e7e70f526`
+- **SHA**: `81c5900bd8d29c29c629ec707b255bf0e7e8ec31`
 - **Primary Ecosystem**: JavaScript/TypeScript
 
 ## Quality Metrics
 - **ast_engine**: tree-sitter
-- **avg_cognitive_complexity**: 2.43
-- **avg_cyclomatic_complexity**: 3.18
+- **avg_cognitive_complexity**: 2.41
+- **avg_cyclomatic_complexity**: 3.17
 - **component_count**: 74
 - **dead_code_count**: 1
 - **dead_code_symbols**: 1 entry(ies)
-- **duplication_pct**: 90.61
+- **duplication_pct**: 90.47
 - **file_complexities**: 25 entry(ies)
-- **files_analyzed**: 314
+- **files_analyzed**: 316
 - **fitness_passed**: False
 - **fitness_violation_count**: 3
 - **framework**: TypeScript
 - **import_edges**: 100 entry(ies)
-- **loc**: 84655
+- **loc**: 85746
 - **max_cognitive_complexity**: 90
 - **max_cyclomatic_complexity**: 45
-- **sloc**: 68719
-- **test_file_count**: 133
+- **sloc**: 69615
+- **test_file_count**: 134
 
 # Architecture: TryGhost/ActivityPub
 
 ## Context
 - **Repository**: `TryGhost/ActivityPub`
-- **SHA**: `ecb29f4e4d77af622810855690ea0c1e7e70f526`
+- **SHA**: `81c5900bd8d29c29c629ec707b255bf0e7e8ec31`
 - **Ecosystem**: JavaScript/TypeScript
 - **Framework**: TypeScript
 
@@ -142,26 +142,26 @@ Showing top 60 representative components out of 74 across 3 module group(s):
 
 - **Overall Grade**: `F` (38.26/100)
 - **Technical Debt Score**: 61.74
-- **Estimated Remediation Effort**: 99.81h
+- **Estimated Remediation Effort**: 99.78h
 
 | Dimension | Grade | Score | Weight | Details |
 | :--- | :---: | :---: | :---: | :--- |
-| Code Quality | `F` | 47.28 | 0.20 | avg_cc=3.18, max_cc=45, duplication=90.61%, dead_code=1 |
-| Dependency Health | `B` | 85.00 | 0.15 | dependencies=52, outdated=0, vulnerable=0, has_lockfile=False |
-| Maintainability | `F` | 37.00 | 0.15 | avg_cognitive=2.43, max_cognitive=90, fitness_violations=3, oversized_files=16 |
+| Code Quality | `F` | 47.32 | 0.20 | avg_cc=3.17, max_cc=45, duplication=90.47%, dead_code=1 |
+| Dependency Health | `B` | 85.00 | 0.15 | dependencies=53, outdated=0, vulnerable=0, has_lockfile=False |
+| Maintainability | `F` | 37.00 | 0.15 | avg_cognitive=2.41, max_cognitive=90, fitness_violations=3, oversized_files=16 |
 | Pipeline Health | `F` | 0.00 | 0.15 | workflows=8, operational_antipatterns=27, parallel_branches=True |
 | Security | `F` | 0.00 | 0.20 | vulnerabilities=0, secrets=1, pipeline_security_findings=6 |
 | Test Coverage | `C` | 70.00 | 0.15 | coverage=unavailable, ci_test_job=True, test_files_detected=True |
 
 ## Architecture Fitness & Workspace Boundaries
 
-- **[MEDIUM] `ATRUSS-ARCH-005` (COMPLEXITY_THRESHOLD)**: Repository duplication_pct (90.61) exceeds policy threshold (15.0).
+- **[MEDIUM] `ATRUSS-ARCH-005` (COMPLEXITY_THRESHOLD)**: Repository duplication_pct (90.47) exceeds policy threshold (15.0).
 - **[MEDIUM] `ATRUSS-ARCH-005` (COMPLEXITY_THRESHOLD)**: Repository max_cognitive_complexity (90.0) exceeds policy threshold (25.0).
 - **[MEDIUM] `ATRUSS-ARCH-005` (COMPLEXITY_THRESHOLD)**: Repository max_cyclomatic_complexity (45.0) exceeds policy threshold (20.0).
 
 ## Supply Chain Dependencies, Vulnerabilities & Secrets
 
-- **Dependencies Parsed**: 52 | **Vulnerabilities**: 0 | **Secrets**: 1
+- **Dependencies Parsed**: 53 | **Vulnerabilities**: 0 | **Secrets**: 1
 
 ### Secret Findings (Redacted)
 - **[CRITICAL] `ATRUSS-SEC-004`** at `features/fixtures/private.key:1` (`-----BEGIN ... PRIVATE KEY----- [REDACTED]`)
@@ -179,25 +179,25 @@ Showing top 60 representative components out of 74 across 3 module group(s):
 - `@fedify/vocab-runtime` `2.4.6` (npm, `package.json`)
 - `@fedify/webfinger` `2.4.6` (npm, `jobs/reconcile-account-topics/package.json`)
 - `@fedify/webfinger` `2.4.6` (npm, `package.json`)
-- `@google-cloud/pubsub` `6.4.1` (npm, `package.json`)
+- `@google-cloud/pubsub` `6.5.0` (npm, `package.json`)
 - `@google-cloud/storage` `9.0.0` (npm, `package.json`)
-- `@hono/node-server` `2.1.11` (npm, `package.json`)
+- `@hono/node-server` `2.1.12` (npm, `package.json`)
 - `@js-temporal/polyfill` `0.5.1` (npm, `package.json`)
 - `@logtape/logtape` `2.4.3` (npm, `package.json`)
 - `@opentelemetry/api` `1.10.0` (npm, `package.json`)
 - `@opentelemetry/core` `3.1.2` (npm, `package.json`)
-- `@sentry/node` `11.23.0` (npm, `package.json`)
+- `@sentry/node` `11.27.0` (npm, `package.json`)
 - `@types/html-to-text` `9.0.4` (npm, `package.json`)
 - `@types/jsonwebtoken` `9.0.10` (npm, `package.json`)
 - `@types/node` `26.6.6` (npm, `package.json`)
 - `@types/sanitize-html` `2.16.2` (npm, `package.json`)
 - `@vitest/coverage-v8` `5.1.2` (npm, `package.json`)
-- `awilix` `14.0.1` (npm, `package.json`)
+- `awilix` `14.0.2` (npm, `package.json`)
 - `concurrently` `10.1.0` (npm, `package.json`)
-- `es-toolkit` `1.53.2` (npm, `package.json`)
+- `es-toolkit` `1.54.0` (npm, `package.json`)
 - `esbuild` `0.28.2` (npm, `package.json`)
-- `google-auth-library` `11.3.4` (npm, `package.json`)
-- ... (+22 more dependencies)
+- `google-auth-library` `11.4.0` (npm, `package.json`)
+- ... (+23 more dependencies)
 
 ## Section 7: Code-to-Cloud Deployment Traceability
 
@@ -209,7 +209,7 @@ flowchart LR
     classDef atlasJob fill:#171c22,stroke:#8d9199,stroke-width:1px,color:#dfe3eb
     classDef atlasTarget fill:#005227,stroke:#8bd99b,stroke-width:1.5px,color:#a7f6b6
     subgraph code_modules["Code Modules"]
-        mod_2cbe3d06_20e3_4df6_b1e7_a3d5c5f90754["2cbe3d06-20e3-4df6-b1e7-a3d5c5f90754"]:::atlasCategory
+        mod_8d9e711c_cdc7_4105_9310_52fb95203f58["8d9e711c-cdc7-4105-9310-52fb95203f58"]:::atlasCategory
         mod_dev_fake_gcs["dev/fake-gcs"]:::atlasCategory
         mod_dev_nginx["dev/nginx"]:::atlasCategory
         mod_jobs___template__["jobs/__template__"]:::atlasCategory
@@ -251,9 +251,9 @@ flowchart LR
     job_deploy_yml_deploy_staging_migrations -->|DEPLOYS_TO| env_gcp
     job_deploy_yml_deploy_staging_services -->|DEPLOYS_TO| env_gcp
     job_ephemeral_staging_teardown_yml_destroy_pr -->|DEPLOYS_TO| env_staging
-    mod_2cbe3d06_20e3_4df6_b1e7_a3d5c5f90754 -->|BUILT_BY| job_build_yml_build_main_images
-    mod_2cbe3d06_20e3_4df6_b1e7_a3d5c5f90754 -->|PACKAGED_BY| art_Dockerfile
-    mod_2cbe3d06_20e3_4df6_b1e7_a3d5c5f90754 -->|PACKAGED_BY| art_docker_compose_yml
+    mod_8d9e711c_cdc7_4105_9310_52fb95203f58 -->|BUILT_BY| job_build_yml_build_main_images
+    mod_8d9e711c_cdc7_4105_9310_52fb95203f58 -->|PACKAGED_BY| art_Dockerfile
+    mod_8d9e711c_cdc7_4105_9310_52fb95203f58 -->|PACKAGED_BY| art_docker_compose_yml
     mod_dev_fake_gcs -->|PACKAGED_BY| art_dev_fake_gcs_Dockerfile
     mod_dev_fake_gcs -->|PACKAGED_BY| art_docker_compose_yml
     mod_dev_nginx -->|PACKAGED_BY| art_dev_nginx_Dockerfile
@@ -281,9 +281,9 @@ flowchart LR
 - `deploy.yml#deploy-staging-migrations` (ci_job) --[DEPLOYS_TO]--> `gcp` (environment)
 - `deploy.yml#deploy-staging-services` (ci_job) --[DEPLOYS_TO]--> `gcp` (environment)
 - `ephemeral-staging-teardown.yml#destroy-pr` (ci_job) --[DEPLOYS_TO]--> `staging` (environment)
-- `2cbe3d06-20e3-4df6-b1e7-a3d5c5f90754` (code_module) --[BUILT_BY]--> `build.yml#build-main-images` (ci_job)
-- `2cbe3d06-20e3-4df6-b1e7-a3d5c5f90754` (code_module) --[PACKAGED_BY]--> `Dockerfile` (container)
-- `2cbe3d06-20e3-4df6-b1e7-a3d5c5f90754` (code_module) --[PACKAGED_BY]--> `docker-compose.yml` (container)
+- `8d9e711c-cdc7-4105-9310-52fb95203f58` (code_module) --[BUILT_BY]--> `build.yml#build-main-images` (ci_job)
+- `8d9e711c-cdc7-4105-9310-52fb95203f58` (code_module) --[PACKAGED_BY]--> `Dockerfile` (container)
+- `8d9e711c-cdc7-4105-9310-52fb95203f58` (code_module) --[PACKAGED_BY]--> `docker-compose.yml` (container)
 - `dev/fake-gcs` (code_module) --[PACKAGED_BY]--> `dev/fake-gcs/Dockerfile` (container)
 - `dev/fake-gcs` (code_module) --[PACKAGED_BY]--> `docker-compose.yml` (container)
 - `dev/nginx` (code_module) --[PACKAGED_BY]--> `dev/nginx/Dockerfile` (container)

@@ -64,17 +64,17 @@ graph TD;
 
 ## 6-Dimension Repository Scorecard
 
-- **Overall Grade**: `D` (65.63/100)
-- **Technical Debt Score**: 34.37
-- **Estimated Remediation Effort**: 51.29h
+- **Overall Grade**: `D` (65.54/100)
+- **Technical Debt Score**: 34.46
+- **Estimated Remediation Effort**: 58.31h
 
 | Dimension | Grade | Score | Weight | Details |
 | :--- | :---: | :---: | :---: | :--- |
 | Code Quality | `C` | 73.00 | 0.20 | avg_cc=1.38, max_cc=9, duplication=77.23%, dead_code=1 |
-| Dependency Health | `A` | 99.21 | 0.15 | dependencies=568, outdated=0, vulnerable=9, has_lockfile=True |
+| Dependency Health | `A` | 98.59 | 0.15 | dependencies=568, outdated=0, vulnerable=16, has_lockfile=True |
 | Maintainability | `C` | 74.00 | 0.15 | avg_cognitive=0.38, max_cognitive=7, fitness_violations=1, oversized_files=5 |
 | Pipeline Health | `A` | 97.00 | 0.15 | workflows=1, operational_antipatterns=1, parallel_branches=False |
-| Security | `F` | 0.00 | 0.20 | vulnerabilities=16, secrets=0, pipeline_security_findings=1 |
+| Security | `F` | 0.00 | 0.20 | vulnerabilities=23, secrets=0, pipeline_security_findings=1 |
 | Test Coverage | `C` | 70.00 | 0.15 | coverage=unavailable, ci_test_job=True, test_files_detected=True |
 
 ## Architecture Fitness & Workspace Boundaries
@@ -83,7 +83,7 @@ graph TD;
 
 ## Supply Chain Dependencies, Vulnerabilities & Secrets
 
-- **Dependencies Parsed**: 568 | **Vulnerabilities**: 16 | **Secrets**: 0
+- **Dependencies Parsed**: 568 | **Vulnerabilities**: 23 | **Secrets**: 0
 
 ### Known Vulnerabilities (OSV)
 - **[MEDIUM] `GHSA-2883-xcg3-v3hh`** `js-yaml` `3.15.1` (fixed: `none`, UNREACHABLE_DORMANT)
@@ -101,6 +101,13 @@ graph TD;
 - **[MEDIUM] `GHSA-q2hr-2g5m-vwhr`** `brace-expansion` `1.1.18` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-qhr7-859c-m2p7`** `brace-expansion` `2.1.4` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-qhr7-859c-m2p7`** `brace-expansion` `1.1.18` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-rfgr-cjwv-66j6`** `semver` `6.3.1` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-rfgr-cjwv-66j6`** `semver` `6.3.1` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-rfgr-cjwv-66j6`** `semver` `6.3.1` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-rfgr-cjwv-66j6`** `semver` `6.3.1` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-rfgr-cjwv-66j6`** `semver` `6.3.1` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-rfgr-cjwv-66j6`** `semver` `6.3.1` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-rfgr-cjwv-66j6`** `semver` `7.8.5` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-w3gc-668g-rf8f`** `cross-spawn` `7.0.6` (fixed: `none`, UNREACHABLE_DORMANT)
 
 ### Inventory Sample
@@ -146,15 +153,15 @@ flowchart LR
     classDef atlasJob fill:#171c22,stroke:#8d9199,stroke-width:1px,color:#dfe3eb
     classDef atlasTarget fill:#005227,stroke:#8bd99b,stroke-width:1.5px,color:#a7f6b6
     subgraph code_modules["Code Modules"]
-        mod_ba596853_be23_4052_82eb_a4cb7b04ae86["ba596853-be23-4052-82eb-a4cb7b04ae86"]:::atlasCategory
+        mod_3c4579c3_e6b7_4929_b51f_0e7da77ebd69["3c4579c3-e6b7-4929-b51f-0e7da77ebd69"]:::atlasCategory
     end
     subgraph ci_jobs["CI/CD Jobs"]
         job_ci_yml_checks["ci.yml#checks"]:::atlasJob
     end
-    mod_ba596853_be23_4052_82eb_a4cb7b04ae86 -->|BUILT_BY| job_ci_yml_checks
+    mod_3c4579c3_e6b7_4929_b51f_0e7da77ebd69 -->|BUILT_BY| job_ci_yml_checks
 ```
 
-- `ba596853-be23-4052-82eb-a4cb7b04ae86` (code_module) --[BUILT_BY]--> `ci.yml#checks` (ci_job)
+- `3c4579c3-e6b7-4929-b51f-0e7da77ebd69` (code_module) --[BUILT_BY]--> `ci.yml#checks` (ci_job)
 
 
 ## CI/CD Pipeline Topology
