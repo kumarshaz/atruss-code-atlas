@@ -6,7 +6,7 @@ description: Arc42 and Pipeline report for kumarshaz/atruss-code-atlas
 # Repository Architecture Analysis: kumarshaz/atruss-code-atlas
 
 ## Metadata
-- **SHA**: `162ee8245988ff891431a5718504c679bfc93bf7`
+- **SHA**: `5fa273699c01f8865c2a85e6dd02b747b6aa1ef8`
 - **Primary Ecosystem**: Python
 
 ## Quality Metrics
@@ -33,7 +33,7 @@ description: Arc42 and Pipeline report for kumarshaz/atruss-code-atlas
 
 ## Context
 - **Repository**: `kumarshaz/atruss-code-atlas`
-- **SHA**: `162ee8245988ff891431a5718504c679bfc93bf7`
+- **SHA**: `5fa273699c01f8865c2a85e6dd02b747b6aa1ef8`
 - **Ecosystem**: Python
 - **Framework**: Unknown
 
@@ -120,7 +120,7 @@ graph TD;
 
 - **Overall Grade**: `F` (47.91/100)
 - **Technical Debt Score**: 52.09
-- **Estimated Remediation Effort**: 221.01h
+- **Estimated Remediation Effort**: 219.01h
 
 | Dimension | Grade | Score | Weight | Details |
 | :--- | :---: | :---: | :---: | :--- |
@@ -128,7 +128,7 @@ graph TD;
 | Dependency Health | `A` | 97.90 | 0.15 | dependencies=595, outdated=0, vulnerable=25, has_lockfile=True |
 | Maintainability | `F` | 20.20 | 0.15 | avg_cognitive=10.60, max_cognitive=304, fitness_violations=3, oversized_files=14 |
 | Pipeline Health | `A` | 96.00 | 0.15 | workflows=5, operational_antipatterns=2, parallel_branches=True |
-| Security | `F` | 0.00 | 0.20 | vulnerabilities=97, secrets=33, pipeline_security_findings=1 |
+| Security | `F` | 0.00 | 0.20 | vulnerabilities=97, secrets=32, pipeline_security_findings=1 |
 | Test Coverage | `C` | 70.00 | 0.15 | coverage=unavailable, ci_test_job=True, test_files_detected=True |
 
 ## Architecture Fitness & Workspace Boundaries
@@ -139,7 +139,7 @@ graph TD;
 
 ## Supply Chain Dependencies, Vulnerabilities & Secrets
 
-- **Dependencies Parsed**: 595 | **Vulnerabilities**: 97 | **Secrets**: 33
+- **Dependencies Parsed**: 595 | **Vulnerabilities**: 97 | **Secrets**: 32
 
 ### Known Vulnerabilities (OSV)
 - **[MEDIUM] `GHSA-26w7-cxv4-gfx2`** `astro` `6.1.1` (fixed: `none`, REACHABLE_FROM_RUNTIME)
@@ -186,7 +186,7 @@ graph TD;
 ### Secret Findings (Redacted)
 - **[HIGH] `ATRUSS-SEC-005`** at `exports/latest/reports/bitwarden-directory-connector-analysis.json:1719` (`"APP_STORE_CONNECT_AUTH_KEY_PATH": "~/pr***REDACTED***",`)
 - **[HIGH] `ATRUSS-SEC-005`** at `exports/latest/reports/bitwarden-directory-connector-analysis.json:1856` (`"APP_STORE_CONNECT_AUTH_KEY_PATH": "~/pr***REDACTED***",`)
-- **[HIGH] `ATRUSS-SEC-005`** at `exports/latest/reports/getsentry-snuba-analysis.json:3670` (`"id_token_audience": "6105***REDACTED***",`)
+- **[HIGH] `ATRUSS-SEC-005`** at `exports/latest/reports/getsentry-snuba-analysis.json:3666` (`"id_token_audience": "6105***REDACTED***",`)
 - **[CRITICAL] `ATRUSS-SEC-004`** at `exports/latest/reports/getsentry-spotlight-analysis.json:754` (`-----BEGIN ... PRIVATE KEY----- [REDACTED]`)
 - **[CRITICAL] `ATRUSS-SEC-004`** at `exports/latest/reports/getsentry-spotlight-analysis.json:1122` (`-----BEGIN ... PRIVATE KEY----- [REDACTED]`)
 - **[HIGH] `ATRUSS-SEC-005`** at `exports/latest/reports/getsentry-symbolicator-analysis.json:1789` (`"id_token_audience": "6105***REDACTED***",`)
@@ -198,7 +198,6 @@ graph TD;
 - **[HIGH] `ATRUSS-SEC-005`** at `exports/latest/reports/grafana-beyla-analysis.json:233` (`"repo_secrets": "ANTH***REDACTED***"`)
 - **[HIGH] `ATRUSS-SEC-005`** at `exports/latest/reports/grafana-beyla-analysis.json:318` (`"repo_secrets": "ANTH***REDACTED***"`)
 - **[HIGH] `ATRUSS-SEC-005`** at `exports/latest/reports/grafana-beyla-analysis.json:418` (`"repo_secrets": "ANTH***REDACTED***"`)
-- **[HIGH] `ATRUSS-SEC-005`** at `exports/latest/reports/grafana-beyla-analysis.json:2731` (`"repo_secrets": "ANTH***REDACTED***"`)
 - **[HIGH] `ATRUSS-SEC-005`** at `exports/latest/reports/grafana-gcx-analysis.json:432` (`"repo_secrets": "ANTH***REDACTED***"`)
 - **[HIGH] `ATRUSS-SEC-005`** at `exports/latest/reports/grafana-gcx-analysis.json:602` (`"repo_secrets": "ANTH***REDACTED***"`)
 - **[HIGH] `ATRUSS-SEC-005`** at `exports/latest/reports/grafana-grafana-ansible-collection-analysis.json:534` (`"repo_secrets": "ANSI***REDACTED***"`)
@@ -214,7 +213,7 @@ graph TD;
 - **[HIGH] `ATRUSS-SEC-005`** at `exports/latest/reports/grafana-traces-drilldown-analysis.json:1107` (`"repo_secrets": "CROW***REDACTED***"`)
 - **[HIGH] `ATRUSS-SEC-005`** at `exports/latest/reports/grafana-traces-drilldown-analysis.json:1206` (`"repo_secrets": "CROW***REDACTED***"`)
 - **[HIGH] `ATRUSS-SEC-005`** at `exports/latest/reports/grafana-traces-drilldown-analysis.json:1299` (`"repo_secrets": "CROW***REDACTED***"`)
-- **[CRITICAL] `ATRUSS-SEC-004`** at `exports/latest/reports/home-assistant-operating-system-analysis.json:900` (`-----BEGIN ... PRIVATE KEY----- [REDACTED]`)
+- **[CRITICAL] `ATRUSS-SEC-004`** at `exports/latest/reports/home-assistant-operating-system-analysis.json:904` (`-----BEGIN ... PRIVATE KEY----- [REDACTED]`)
 - **[CRITICAL] `ATRUSS-SEC-004`** at `exports/latest/reports/keycloak-terraform-provider-keycloak-analysis.json:802` (`-----BEGIN ... PRIVATE KEY----- [REDACTED]`)
 - **[HIGH] `ATRUSS-SEC-005`** at `exports/latest/reports/nextcloud-groupfolders-analysis.json:4022` (`"MINIO_ROOT_PASSWORD": "bWlu***REDACTED***",`)
 
