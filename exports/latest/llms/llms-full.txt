@@ -8,12 +8,12 @@ Total Indexed Repositories: 320
 - SHA: `8a0fc6ba6d225476afacd29ad74262e2abd7588a`
 
 ### 6-Dimension Scorecard
-- Overall: F (56.92/100), Technical Debt: 43.08, Remediation Hours: 357.84h
+- Overall: F (56.93/100), Technical Debt: 43.07, Remediation Hours: 354.84h
 - Code Quality: F (50.5) — avg_cc=3.50, max_cc=22, duplication=60.36%, dead_code=6
-- Dependency Health: A (96.61) — dependencies=1356, outdated=0, vulnerable=92, has_lockfile=True
+- Dependency Health: A (96.72) — dependencies=1356, outdated=0, vulnerable=89, has_lockfile=True
 - Maintainability: D (68.5) — avg_cognitive=3.68, max_cognitive=29, fitness_violations=3, oversized_files=0
 - Pipeline Health: C (77.0) — workflows=1, operational_antipatterns=2, parallel_branches=False
-- Security: F (0.0) — vulnerabilities=316, secrets=0, pipeline_security_findings=7
+- Security: F (0.0) — vulnerabilities=313, secrets=0, pipeline_security_findings=7
 - Test Coverage: C (70.0) — coverage=unavailable, ci_test_job=False, test_files_detected=True
 
 ### Architecture Components
@@ -103,7 +103,7 @@ Total Indexed Repositories: 320
   - Finding [HIGH] STATIC_CLOUD_CREDENTIALS: Job 'build' step 7 uses cloud authentication without OIDC 'id-token: write' or relies on static cloud keys.
 
 ### Dependencies & Security
-- Dependencies: 1356, Vulnerabilities: 316, Secrets: 0
+- Dependencies: 1356, Vulnerabilities: 313, Secrets: 0
   - [MEDIUM] GHSA-23c5-xmqv-rm74 in minimatch 3.1.2 (fixed: none)
   - [MEDIUM] GHSA-23c5-xmqv-rm74 in minimatch 3.1.2 (fixed: none)
   - [MEDIUM] GHSA-23c5-xmqv-rm74 in minimatch 3.1.2 (fixed: none)
@@ -243,9 +243,6 @@ Total Indexed Repositories: 320
   - [MEDIUM] GHSA-c2c7-rcm5-vvqj in picomatch 4.0.2 (fixed: none)
   - [MEDIUM] GHSA-c2c7-rcm5-vvqj in picomatch 4.0.2 (fixed: none)
   - [MEDIUM] GHSA-c5cf-gf4q-92vj in mongodb 6.12.0 (fixed: none)
-  - [MEDIUM] GHSA-c6wh-w8c3-cv3g in glob 7.2.3 (fixed: none)
-  - [MEDIUM] GHSA-c6wh-w8c3-cv3g in glob 7.1.6 (fixed: none)
-  - [MEDIUM] GHSA-c6wh-w8c3-cv3g in glob 7.2.3 (fixed: none)
   - [MEDIUM] GHSA-c83g-rgw3-j3cx in browserslist 4.23.0 (fixed: none)
   - [MEDIUM] GHSA-c83g-rgw3-j3cx in browserslist 4.23.0 (fixed: none)
   - [MEDIUM] GHSA-c859-jr93-m5j4 in minimatch 9.0.3 (fixed: none)
@@ -20879,9 +20876,9 @@ Total Indexed Repositories: 320
 - ... (2 more components)
 
 ### Code-to-Cloud Traceability
-- 4d6f353f-20b9-470c-9234-edf2a1146e23 (code_module) --[BUILT_BY]--> ci.yaml#lint-go (ci_job)
-- 4d6f353f-20b9-470c-9234-edf2a1146e23 (code_module) --[BUILT_BY]--> ci.yaml#test (ci_job)
-- 4d6f353f-20b9-470c-9234-edf2a1146e23 (code_module) --[PACKAGED_BY]--> coverage.out (container)
+- 43a9f9e0-962e-40d6-8684-b0f66651550a (code_module) --[BUILT_BY]--> ci.yaml#lint-go (ci_job)
+- 43a9f9e0-962e-40d6-8684-b0f66651550a (code_module) --[BUILT_BY]--> ci.yaml#test (ci_job)
+- 43a9f9e0-962e-40d6-8684-b0f66651550a (code_module) --[PACKAGED_BY]--> coverage.out (container)
 
 ### CI/CD Workflows
 - Workflow `CI` (triggers: push, pull_request, anti-patterns: 4)
@@ -27325,12 +27322,12 @@ Total Indexed Repositories: 320
 - SHA: `d0eb00028fce1b399513b56442b0fcbb8b090b8d`
 
 ### 6-Dimension Scorecard
-- Overall: D (65.3/100), Technical Debt: 34.7, Remediation Hours: 66.11h
+- Overall: D (65.28/100), Technical Debt: 34.72, Remediation Hours: 68.12h
 - Code Quality: A (92.98) — avg_cc=1.90, max_cc=10, duplication=4.68%, dead_code=0
-- Dependency Health: A (99.36) — dependencies=936, outdated=0, vulnerable=12, has_lockfile=True
+- Dependency Health: A (99.25) — dependencies=936, outdated=0, vulnerable=14, has_lockfile=True
 - Maintainability: A (100.0) — avg_cognitive=1.07, max_cognitive=11, fitness_violations=0, oversized_files=0
 - Pipeline Health: F (42.0) — workflows=10, operational_antipatterns=5, parallel_branches=False
-- Security: F (0.0) — vulnerabilities=20, secrets=2, pipeline_security_findings=13
+- Security: F (0.0) — vulnerabilities=22, secrets=2, pipeline_security_findings=13
 - Test Coverage: C (70.0) — coverage=unavailable, ci_test_job=True, test_files_detected=True
 
 ### Architecture Components
@@ -27408,9 +27405,9 @@ Total Indexed Repositories: 320
 ### Code-to-Cloud Traceability
 - release.yml#docker-build (ci_job) --[DEPLOYS_TO]--> release (environment)
 - release.yml#merge-manifests (ci_job) --[DEPLOYS_TO]--> release (environment)
-- 23e3c903-868d-46e6-b608-557259eb370d (code_module) --[BUILT_BY]--> hadolint.yml#hadolint (ci_job)
-- 23e3c903-868d-46e6-b608-557259eb370d (code_module) --[PACKAGED_BY]--> Dockerfile (container)
-- 23e3c903-868d-46e6-b608-557259eb370d (code_module) --[PACKAGED_BY]--> playwright/docker-compose.yml (container)
+- 2a6d4c17-bab0-40fa-bff8-978ee49081a8 (code_module) --[BUILT_BY]--> hadolint.yml#hadolint (ci_job)
+- 2a6d4c17-bab0-40fa-bff8-978ee49081a8 (code_module) --[PACKAGED_BY]--> Dockerfile (container)
+- 2a6d4c17-bab0-40fa-bff8-978ee49081a8 (code_module) --[PACKAGED_BY]--> playwright/docker-compose.yml (container)
 - docker (code_module) --[BUILT_BY]--> check-templates.yml#docker-templates (ci_job)
 - docker (code_module) --[BUILT_BY]--> hadolint.yml#hadolint (ci_job)
 - docker (code_module) --[BUILT_BY]--> release-dryrun.yml#docker-build (ci_job)
@@ -27491,9 +27488,11 @@ Total Indexed Repositories: 320
   - Finding [LOW] NO_TIMEOUT: Job 'zizmor' omits 'timeout-minutes', risking 360-minute hung runners.
 
 ### Dependencies & Security
-- Dependencies: 936, Vulnerabilities: 20, Secrets: 2
+- Dependencies: 936, Vulnerabilities: 22, Secrets: 2
   - [MEDIUM] GHSA-37g9-w4hg-h9qr in ws 8.21.3 (fixed: none)
   - [MEDIUM] GHSA-c8pq-854x-25q2 in engine.io 6.6.11 (fixed: none)
+  - [MEDIUM] GHSA-f763-mv98-7rv9 in mysql2 3.24.6 (fixed: none)
+  - [MEDIUM] GHSA-f763-mv98-7rv9 in mysql2 3.24.6 (fixed: none)
   - [MEDIUM] GHSA-g23h-7vf9-xc25 in mimalloc  (fixed: none)
   - [MEDIUM] GHSA-g5x8-v2ch-gj2g in vaultwarden 1.0.0 (fixed: none)
   - [MEDIUM] GHSA-h4hq-rgvh-wh27 in vaultwarden 1.0.0 (fixed: none)
@@ -31310,8 +31309,8 @@ Total Indexed Repositories: 320
 - [MEDIUM] ATRUSS-ARCH-005: Repository duplication_pct (84.99) exceeds policy threshold (15.0).
 
 ### Code-to-Cloud Traceability
-- 2657bf0a-2c2a-436e-80e1-9aacee47183c (code_module) --[PACKAGED_BY]--> docker-compose.override.yml (container)
-- 2657bf0a-2c2a-436e-80e1-9aacee47183c (code_module) --[PACKAGED_BY]--> docker-compose.yml (container)
+- 613b9bf1-020b-4714-bf1f-9e2f146d0bd3 (code_module) --[PACKAGED_BY]--> docker-compose.override.yml (container)
+- 613b9bf1-020b-4714-bf1f-9e2f146d0bd3 (code_module) --[PACKAGED_BY]--> docker-compose.yml (container)
 - src/PublicApi (code_module) --[PACKAGED_BY]--> docker-compose.yml (container)
 - src/PublicApi (code_module) --[PACKAGED_BY]--> src/PublicApi/Dockerfile (container)
 - src/Web (code_module) --[PACKAGED_BY]--> docker-compose.yml (container)
@@ -39814,12 +39813,12 @@ Total Indexed Repositories: 320
 - SHA: `d2437a6f3dbb1fe4bd5e97790ccc12c42cbfc03a`
 
 ### 6-Dimension Scorecard
-- Overall: D (60.23/100), Technical Debt: 39.77, Remediation Hours: 118.22h
+- Overall: D (60.2/100), Technical Debt: 39.8, Remediation Hours: 120.23h
 - Code Quality: C (75.0) — avg_cc=1.89, max_cc=9, duplication=68.88%, dead_code=0
-- Dependency Health: A (97.54) — dependencies=407, outdated=0, vulnerable=20, has_lockfile=True
+- Dependency Health: A (97.3) — dependencies=407, outdated=0, vulnerable=22, has_lockfile=True
 - Maintainability: A (94.0) — avg_cognitive=0.94, max_cognitive=11, fitness_violations=1, oversized_files=0
 - Pipeline Health: F (40.0) — workflows=0
-- Security: F (0.0) — vulnerabilities=93, secrets=0, pipeline_security_findings=0
+- Security: F (0.0) — vulnerabilities=95, secrets=0, pipeline_security_findings=0
 - Test Coverage: C (70.0) — coverage=unavailable, ci_test_job=False, test_files_detected=True
 
 ### Architecture Components
@@ -39838,7 +39837,7 @@ Total Indexed Repositories: 320
 - app/server (code_module) --[PACKAGED_BY]--> app/client/Dockerfile (container)
 
 ### Dependencies & Security
-- Dependencies: 407, Vulnerabilities: 93, Secrets: 0
+- Dependencies: 407, Vulnerabilities: 95, Secrets: 0
   - [MEDIUM] GHSA-26w7-cxv4-gfx2 in astro 6.1.6 (fixed: none)
   - [MEDIUM] GHSA-26w7-cxv4-gfx2 in astro 6.1.6 (fixed: none)
   - [MEDIUM] GHSA-2883-xcg3-v3hh in js-yaml 4.1.1 (fixed: none)
@@ -39880,6 +39879,7 @@ Total Indexed Repositories: 320
   - [MEDIUM] GHSA-9rgm-9g3h-6x36 in devalue 5.7.1 (fixed: none)
   - [MEDIUM] GHSA-c57f-mm3j-27q9 in @astrojs/node 10.0.4 (fixed: none)
   - [MEDIUM] GHSA-c57f-mm3j-27q9 in @astrojs/node 10.0.4 (fixed: none)
+  - [MEDIUM] GHSA-f27v-pv5m-c5g6 in http-cache-semantics 4.2.0 (fixed: none)
   - [MEDIUM] GHSA-f48w-9m4c-m7f5 in astro 6.1.6 (fixed: none)
   - [MEDIUM] GHSA-f48w-9m4c-m7f5 in astro 6.1.6 (fixed: none)
   - [MEDIUM] GHSA-f88m-g3jw-g9cj in sharp 0.34.5 (fixed: none)
@@ -39920,6 +39920,7 @@ Total Indexed Repositories: 320
   - [MEDIUM] GHSA-w27v-7q3p-w38r in svgo 4.0.1 (fixed: none)
   - [MEDIUM] GHSA-w3gc-668g-rf8f in cross-spawn 7.0.6 (fixed: none)
   - [MEDIUM] GHSA-wf3x-273g-mvxv in devalue 5.7.1 (fixed: none)
+  - [MEDIUM] GHSA-wp8c-jm64-5g84 in parse5 7.3.0 (fixed: none)
   - [MEDIUM] GHSA-wq5f-xc86-pv6w in sharp 0.34.5 (fixed: none)
   - [MEDIUM] GHSA-xr5h-phrj-8vxv in astro 6.1.6 (fixed: none)
   - [MEDIUM] GHSA-xr5h-phrj-8vxv in astro 6.1.6 (fixed: none)
@@ -51957,7 +51958,7 @@ Total Indexed Repositories: 320
 - [MEDIUM] ATRUSS-ARCH-005: Repository duplication_pct (64.11) exceeds policy threshold (15.0).
 
 ### Code-to-Cloud Traceability
-- 5e67995a-c3d9-4ca0-b68e-c0bce2fbac96 (code_module) --[PACKAGED_BY]--> Dockerfile (container)
+- c4532d21-3520-421a-aeab-7ea9197efe94 (code_module) --[PACKAGED_BY]--> Dockerfile (container)
 
 ### Dependencies & Security
 - Dependencies: 11, Vulnerabilities: 16, Secrets: 0
@@ -57519,15 +57520,15 @@ Total Indexed Repositories: 320
 ## Repository: kumarshaz/atruss-code-atlas
 - Ecosystem: Python
 - Framework: Unknown
-- SHA: `5fa273699c01f8865c2a85e6dd02b747b6aa1ef8`
+- SHA: `bea47d63fee468b20554478699f0befbb5ff36a0`
 
 ### 6-Dimension Scorecard
-- Overall: F (47.91/100), Technical Debt: 52.09, Remediation Hours: 219.01h
+- Overall: F (47.89/100), Technical Debt: 52.11, Remediation Hours: 221.01h
 - Code Quality: F (26.48) — avg_cc=6.88, max_cc=124, duplication=77.42%, dead_code=4
-- Dependency Health: A (97.9) — dependencies=595, outdated=0, vulnerable=25, has_lockfile=True
+- Dependency Health: A (97.73) — dependencies=595, outdated=0, vulnerable=27, has_lockfile=True
 - Maintainability: F (20.2) — avg_cognitive=10.60, max_cognitive=304, fitness_violations=3, oversized_files=14
 - Pipeline Health: A (96.0) — workflows=5, operational_antipatterns=2, parallel_branches=True
-- Security: F (0.0) — vulnerabilities=97, secrets=32, pipeline_security_findings=1
+- Security: F (0.0) — vulnerabilities=99, secrets=32, pipeline_security_findings=1
 - Test Coverage: C (70.0) — coverage=unavailable, ci_test_job=True, test_files_detected=True
 
 ### Architecture Components
@@ -57609,7 +57610,7 @@ Total Indexed Repositories: 320
   - Job `agent-workflow-eval` on `ubuntu-latest` (needs: integration-and-e2e)
 
 ### Dependencies & Security
-- Dependencies: 595, Vulnerabilities: 97, Secrets: 32
+- Dependencies: 595, Vulnerabilities: 99, Secrets: 32
   - [MEDIUM] GHSA-26w7-cxv4-gfx2 in astro 6.1.1 (fixed: none)
   - [MEDIUM] GHSA-26w7-cxv4-gfx2 in astro 6.0.1 (fixed: none)
   - [MEDIUM] GHSA-2883-xcg3-v3hh in js-yaml 4.1.1 (fixed: none)
@@ -57653,6 +57654,7 @@ Total Indexed Repositories: 320
   - [MEDIUM] GHSA-9wx4-h78v-vm56 in requests 2.31.0 (fixed: none)
   - [MEDIUM] GHSA-9wx4-h78v-vm56 in requests 2.31.0 (fixed: none)
   - [MEDIUM] GHSA-f23m-r3pf-42rh in lodash-es 4.17.23 (fixed: none)
+  - [MEDIUM] GHSA-f27v-pv5m-c5g6 in http-cache-semantics 4.2.0 (fixed: none)
   - [MEDIUM] GHSA-f48w-9m4c-m7f5 in astro 6.1.1 (fixed: none)
   - [MEDIUM] GHSA-f48w-9m4c-m7f5 in astro 6.0.1 (fixed: none)
   - [MEDIUM] GHSA-f88m-g3jw-g9cj in sharp 0.34.5 (fixed: none)
@@ -57694,6 +57696,7 @@ Total Indexed Repositories: 320
   - [MEDIUM] GHSA-w27v-7q3p-w38r in svgo 4.0.1 (fixed: none)
   - [MEDIUM] GHSA-w9m9-85wc-3x92 in postcss-selector-parser 6.1.2 (fixed: none)
   - [MEDIUM] GHSA-wf3x-273g-mvxv in devalue 5.6.4 (fixed: none)
+  - [MEDIUM] GHSA-wp8c-jm64-5g84 in parse5 7.3.0 (fixed: none)
   - [MEDIUM] GHSA-wq5f-xc86-pv6w in sharp 0.34.5 (fixed: none)
   - [MEDIUM] GHSA-wq5f-xc86-pv6w in sharp 0.34.2 (fixed: none)
   - [MEDIUM] GHSA-xr5h-phrj-8vxv in astro 6.1.1 (fixed: none)
@@ -87034,7 +87037,7 @@ Total Indexed Repositories: 320
 ### Code-to-Cloud Traceability
 - deploy-and-test-cluster.yml#deploy-and-test-cluster (ci_job) --[DEPLOYS_TO]--> kubernetes (environment)
 - .devcontainer (code_module) --[PACKAGED_BY]--> .devcontainer/Dockerfile (container)
-- 896da0b6-1009-4c79-a2f6-ce6fcf885524 (code_module) --[PACKAGED_BY]--> docker-compose.yml (container)
+- 09dc596b-102a-4481-82ab-8c6798d29ae2 (code_module) --[PACKAGED_BY]--> docker-compose.yml (container)
 - k8s/db.yml (iac) --[DEPLOYED_BY]--> deploy-and-test-cluster.yml#deploy-and-test-cluster (ci_job)
 - k8s/petclinic.yml (iac) --[DEPLOYED_BY]--> deploy-and-test-cluster.yml#deploy-and-test-cluster (ci_job)
 

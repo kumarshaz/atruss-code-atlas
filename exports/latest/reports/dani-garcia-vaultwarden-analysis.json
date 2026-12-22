@@ -2588,10 +2588,10 @@
     }
   ],
   "scorecard": {
-    "overall_score": 65.3,
+    "overall_score": 65.28,
     "overall_grade": "D",
-    "technical_debt_score": 34.7,
-    "remediation_hours": 66.11,
+    "technical_debt_score": 34.72,
+    "remediation_hours": 68.12,
     "dimensions": {
       "code_quality": {
         "name": "Code Quality",
@@ -2605,7 +2605,7 @@
         "score": 0.0,
         "grade": "F",
         "weight": 0.2,
-        "details": "vulnerabilities=20, secrets=2, pipeline_security_findings=13"
+        "details": "vulnerabilities=22, secrets=2, pipeline_security_findings=13"
       },
       "maintainability": {
         "name": "Maintainability",
@@ -2623,10 +2623,10 @@
       },
       "dependency_health": {
         "name": "Dependency Health",
-        "score": 99.36,
+        "score": 99.25,
         "grade": "A",
         "weight": 0.15,
-        "details": "dependencies=936, outdated=0, vulnerable=12, has_lockfile=True"
+        "details": "dependencies=936, outdated=0, vulnerable=14, has_lockfile=True"
       },
       "pipeline_health": {
         "name": "Pipeline Health",
@@ -13533,7 +13533,9 @@
       "license": "MIT",
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "GHSA-f763-mv98-7rv9"
+      ]
     },
     {
       "name": "iconv-lite",
@@ -14809,7 +14811,9 @@
       "license": "MIT",
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "GHSA-f763-mv98-7rv9"
+      ]
     },
     {
       "name": "otpauth",
@@ -15087,6 +15091,19 @@
       "line": 668
     },
     {
+      "id": "GHSA-f763-mv98-7rv9",
+      "package": "mysql2",
+      "purl": "pkg:npm/mysql2@3.24.6",
+      "installed_version": "3.24.6",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "playwright/package-lock.json",
+      "line": 1544
+    },
+    {
       "id": "GHSA-37g9-w4hg-h9qr",
       "package": "ws",
       "purl": "pkg:npm/ws@8.21.3",
@@ -15098,6 +15115,19 @@
       "reachability": "UNREACHABLE_DORMANT",
       "manifest_file": "playwright/package-lock.json",
       "line": 2670
+    },
+    {
+      "id": "GHSA-f763-mv98-7rv9",
+      "package": "mysql2",
+      "purl": "pkg:npm/mysql2@3.24.6",
+      "installed_version": "3.24.6",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "playwright/package.json",
+      "line": 17
     }
   ],
   "secrets": [
@@ -15141,21 +15171,21 @@
       "relationship": "DEPLOYS_TO"
     },
     {
-      "source": "23e3c903-868d-46e6-b608-557259eb370d",
+      "source": "2a6d4c17-bab0-40fa-bff8-978ee49081a8",
       "source_type": "code_module",
       "target": "hadolint.yml#hadolint",
       "target_type": "ci_job",
       "relationship": "BUILT_BY"
     },
     {
-      "source": "23e3c903-868d-46e6-b608-557259eb370d",
+      "source": "2a6d4c17-bab0-40fa-bff8-978ee49081a8",
       "source_type": "code_module",
       "target": "Dockerfile",
       "target_type": "container",
       "relationship": "PACKAGED_BY"
     },
     {
-      "source": "23e3c903-868d-46e6-b608-557259eb370d",
+      "source": "2a6d4c17-bab0-40fa-bff8-978ee49081a8",
       "source_type": "code_module",
       "target": "playwright/docker-compose.yml",
       "target_type": "container",

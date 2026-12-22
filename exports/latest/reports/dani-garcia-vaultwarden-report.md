@@ -143,17 +143,17 @@ Showing top 60 representative components out of 70 across 4 module group(s):
 
 ## 6-Dimension Repository Scorecard
 
-- **Overall Grade**: `D` (65.30/100)
-- **Technical Debt Score**: 34.70
-- **Estimated Remediation Effort**: 66.11h
+- **Overall Grade**: `D` (65.28/100)
+- **Technical Debt Score**: 34.72
+- **Estimated Remediation Effort**: 68.12h
 
 | Dimension | Grade | Score | Weight | Details |
 | :--- | :---: | :---: | :---: | :--- |
 | Code Quality | `A` | 92.98 | 0.20 | avg_cc=1.90, max_cc=10, duplication=4.68%, dead_code=0 |
-| Dependency Health | `A` | 99.36 | 0.15 | dependencies=936, outdated=0, vulnerable=12, has_lockfile=True |
+| Dependency Health | `A` | 99.25 | 0.15 | dependencies=936, outdated=0, vulnerable=14, has_lockfile=True |
 | Maintainability | `A` | 100.00 | 0.15 | avg_cognitive=1.07, max_cognitive=11, fitness_violations=0, oversized_files=0 |
 | Pipeline Health | `F` | 42.00 | 0.15 | workflows=10, operational_antipatterns=5, parallel_branches=False |
-| Security | `F` | 0.00 | 0.20 | vulnerabilities=20, secrets=2, pipeline_security_findings=13 |
+| Security | `F` | 0.00 | 0.20 | vulnerabilities=22, secrets=2, pipeline_security_findings=13 |
 | Test Coverage | `C` | 70.00 | 0.15 | coverage=unavailable, ci_test_job=True, test_files_detected=True |
 
 ## Architecture Fitness & Workspace Boundaries
@@ -163,11 +163,13 @@ Showing top 60 representative components out of 70 across 4 module group(s):
 
 ## Supply Chain Dependencies, Vulnerabilities & Secrets
 
-- **Dependencies Parsed**: 936 | **Vulnerabilities**: 20 | **Secrets**: 2
+- **Dependencies Parsed**: 936 | **Vulnerabilities**: 22 | **Secrets**: 2
 
 ### Known Vulnerabilities (OSV)
 - **[MEDIUM] `GHSA-37g9-w4hg-h9qr`** `ws` `8.21.3` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-c8pq-854x-25q2`** `engine.io` `6.6.11` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-f763-mv98-7rv9`** `mysql2` `3.24.6` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-f763-mv98-7rv9`** `mysql2` `3.24.6` (fixed: `none`, REACHABLE_FROM_RUNTIME)
 - **[MEDIUM] `GHSA-g23h-7vf9-xc25`** `mimalloc` `` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-g5x8-v2ch-gj2g`** `vaultwarden` `1.0.0` (fixed: `none`, REACHABLE_FROM_CI)
 - **[MEDIUM] `GHSA-h4hq-rgvh-wh27`** `vaultwarden` `1.0.0` (fixed: `none`, REACHABLE_FROM_CI)
@@ -234,7 +236,7 @@ flowchart LR
     classDef atlasJob fill:#171c22,stroke:#8d9199,stroke-width:1px,color:#dfe3eb
     classDef atlasTarget fill:#005227,stroke:#8bd99b,stroke-width:1.5px,color:#a7f6b6
     subgraph code_modules["Code Modules"]
-        mod_23e3c903_868d_46e6_b608_557259eb370d["23e3c903-868d-46e6-b608-557259eb370d"]:::atlasCategory
+        mod_2a6d4c17_bab0_40fa_bff8_978ee49081a8["2a6d4c17-bab0-40fa-bff8-978ee49081a8"]:::atlasCategory
         mod_docker["docker"]:::atlasCategory
         mod_macros["macros"]:::atlasCategory
         mod_playwright["playwright"]:::atlasCategory
@@ -264,9 +266,9 @@ flowchart LR
     end
     job_release_yml_docker_build -->|DEPLOYS_TO| env_release
     job_release_yml_merge_manifests -->|DEPLOYS_TO| env_release
-    mod_23e3c903_868d_46e6_b608_557259eb370d -->|BUILT_BY| job_hadolint_yml_hadolint
-    mod_23e3c903_868d_46e6_b608_557259eb370d -->|PACKAGED_BY| art_Dockerfile
-    mod_23e3c903_868d_46e6_b608_557259eb370d -->|PACKAGED_BY| art_playwright_docker_compose_yml
+    mod_2a6d4c17_bab0_40fa_bff8_978ee49081a8 -->|BUILT_BY| job_hadolint_yml_hadolint
+    mod_2a6d4c17_bab0_40fa_bff8_978ee49081a8 -->|PACKAGED_BY| art_Dockerfile
+    mod_2a6d4c17_bab0_40fa_bff8_978ee49081a8 -->|PACKAGED_BY| art_playwright_docker_compose_yml
     mod_docker -->|BUILT_BY| job_check_templates_yml_docker_templates
     mod_docker -->|BUILT_BY| job_hadolint_yml_hadolint
     mod_docker -->|BUILT_BY| job_release_dryrun_yml_docker_build
@@ -308,9 +310,9 @@ flowchart LR
 
 - `release.yml#docker-build` (ci_job) --[DEPLOYS_TO]--> `release` (environment)
 - `release.yml#merge-manifests` (ci_job) --[DEPLOYS_TO]--> `release` (environment)
-- `23e3c903-868d-46e6-b608-557259eb370d` (code_module) --[BUILT_BY]--> `hadolint.yml#hadolint` (ci_job)
-- `23e3c903-868d-46e6-b608-557259eb370d` (code_module) --[PACKAGED_BY]--> `Dockerfile` (container)
-- `23e3c903-868d-46e6-b608-557259eb370d` (code_module) --[PACKAGED_BY]--> `playwright/docker-compose.yml` (container)
+- `2a6d4c17-bab0-40fa-bff8-978ee49081a8` (code_module) --[BUILT_BY]--> `hadolint.yml#hadolint` (ci_job)
+- `2a6d4c17-bab0-40fa-bff8-978ee49081a8` (code_module) --[PACKAGED_BY]--> `Dockerfile` (container)
+- `2a6d4c17-bab0-40fa-bff8-978ee49081a8` (code_module) --[PACKAGED_BY]--> `playwright/docker-compose.yml` (container)
 - `docker` (code_module) --[BUILT_BY]--> `check-templates.yml#docker-templates` (ci_job)
 - `docker` (code_module) --[BUILT_BY]--> `hadolint.yml#hadolint` (ci_job)
 - `docker` (code_module) --[BUILT_BY]--> `release-dryrun.yml#docker-build` (ci_job)

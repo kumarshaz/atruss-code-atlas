@@ -1,5 +1,5 @@
 {
-  "has_regression": true,
+  "has_regression": false,
   "summary": {
     "baseline_dir": "exports/latest (previous)",
     "target_dir": "exports/latest",
@@ -14,32 +14,13 @@
     "resolved_antipatterns_count": 0,
     "new_fitness_violations_count": 0,
     "resolved_fitness_violations_count": 0,
-    "new_vulnerabilities_count": 0,
-    "resolved_vulnerabilities_count": 0,
-    "new_secrets_count": 3,
-    "resolved_secrets_count": 4,
-    "regressions_count": 3
+    "new_vulnerabilities_count": 5,
+    "resolved_vulnerabilities_count": 2,
+    "new_secrets_count": 0,
+    "resolved_secrets_count": 0,
+    "regressions_count": 0
   },
-  "regressions": [
-    {
-      "repository": "dani-garcia/vaultwarden",
-      "category": "secret",
-      "severity": "HIGH",
-      "message": "New HIGH secret ATRUSS-SEC-005 in .env.template."
-    },
-    {
-      "repository": "kumarshaz/atruss-code-atlas",
-      "category": "secret",
-      "severity": "CRITICAL",
-      "message": "New CRITICAL secret ATRUSS-SEC-004 in exports/latest/reports/home-assistant-operating-system-analysis.json."
-    },
-    {
-      "repository": "kumarshaz/atruss-code-atlas",
-      "category": "secret",
-      "severity": "HIGH",
-      "message": "New HIGH secret ATRUSS-SEC-005 in exports/latest/reports/getsentry-snuba-analysis.json."
-    }
-  ],
+  "regressions": [],
   "inventory": {
     "added": [],
     "removed": [],
@@ -56,106 +37,69 @@
     "removed_components": [],
     "new_fitness_violations": [],
     "resolved_fitness_violations": [],
-    "new_vulnerabilities": [],
-    "resolved_vulnerabilities": [],
-    "new_secrets": [
+    "new_vulnerabilities": [
       {
         "repository": "dani-garcia/vaultwarden",
-        "rule_id": "ATRUSS-SEC-005",
-        "type": "HIGH_ENTROPY_SECRET",
-        "severity": "HIGH",
-        "file_source": ".env.template",
-        "start_line": 480,
-        "message": "High-entropy credential candidate (H=5.63 > 4.5) detected."
+        "id": "GHSA-f763-mv98-7rv9",
+        "package": "mysql2",
+        "purl": "pkg:npm/mysql2@3.24.6",
+        "severity": "MEDIUM",
+        "summary": ""
+      },
+      {
+        "repository": "github-samples/pets-workshop",
+        "id": "GHSA-f27v-pv5m-c5g6",
+        "package": "http-cache-semantics",
+        "purl": "pkg:npm/http-cache-semantics@4.2.0",
+        "severity": "MEDIUM",
+        "summary": ""
+      },
+      {
+        "repository": "github-samples/pets-workshop",
+        "id": "GHSA-wp8c-jm64-5g84",
+        "package": "parse5",
+        "purl": "pkg:npm/parse5@7.3.0",
+        "severity": "MEDIUM",
+        "summary": ""
       },
       {
         "repository": "kumarshaz/atruss-code-atlas",
-        "rule_id": "ATRUSS-SEC-004",
-        "type": "PRIVATE_KEY",
-        "severity": "CRITICAL",
-        "file_source": "exports/latest/reports/home-assistant-operating-system-analysis.json",
-        "start_line": 904,
-        "message": "Private key material header detected."
+        "id": "GHSA-f27v-pv5m-c5g6",
+        "package": "http-cache-semantics",
+        "purl": "pkg:npm/http-cache-semantics@4.2.0",
+        "severity": "MEDIUM",
+        "summary": ""
       },
       {
         "repository": "kumarshaz/atruss-code-atlas",
-        "rule_id": "ATRUSS-SEC-005",
-        "type": "HIGH_ENTROPY_SECRET",
-        "severity": "HIGH",
-        "file_source": "exports/latest/reports/getsentry-snuba-analysis.json",
-        "start_line": 3666,
-        "message": "High-entropy credential candidate (H=4.67 > 4.5) detected."
+        "id": "GHSA-wp8c-jm64-5g84",
+        "package": "parse5",
+        "purl": "pkg:npm/parse5@7.3.0",
+        "severity": "MEDIUM",
+        "summary": ""
       }
     ],
-    "resolved_secrets": [
+    "resolved_vulnerabilities": [
       {
-        "repository": "dani-garcia/vaultwarden",
-        "rule_id": "ATRUSS-SEC-005",
-        "type": "HIGH_ENTROPY_SECRET",
-        "severity": "HIGH",
-        "file_source": ".env.template",
-        "start_line": 477,
-        "message": "High-entropy credential candidate (H=5.63 > 4.5) detected."
+        "repository": "Azure-Samples/todo-nodejs-mongo-terraform",
+        "id": "GHSA-c6wh-w8c3-cv3g",
+        "package": "glob",
+        "purl": "pkg:npm/glob@7.1.6",
+        "severity": "MEDIUM",
+        "summary": ""
       },
       {
-        "repository": "kumarshaz/atruss-code-atlas",
-        "rule_id": "ATRUSS-SEC-004",
-        "type": "PRIVATE_KEY",
-        "severity": "CRITICAL",
-        "file_source": "exports/latest/reports/home-assistant-operating-system-analysis.json",
-        "start_line": 900,
-        "message": "Private key material header detected."
-      },
-      {
-        "repository": "kumarshaz/atruss-code-atlas",
-        "rule_id": "ATRUSS-SEC-005",
-        "type": "HIGH_ENTROPY_SECRET",
-        "severity": "HIGH",
-        "file_source": "exports/latest/reports/getsentry-snuba-analysis.json",
-        "start_line": 3670,
-        "message": "High-entropy credential candidate (H=4.67 > 4.5) detected."
-      },
-      {
-        "repository": "kumarshaz/atruss-code-atlas",
-        "rule_id": "ATRUSS-SEC-005",
-        "type": "HIGH_ENTROPY_SECRET",
-        "severity": "HIGH",
-        "file_source": "exports/latest/reports/grafana-beyla-analysis.json",
-        "start_line": 2731,
-        "message": "High-entropy credential candidate (H=4.64 > 4.5) detected."
+        "repository": "Azure-Samples/todo-nodejs-mongo-terraform",
+        "id": "GHSA-c6wh-w8c3-cv3g",
+        "package": "glob",
+        "purl": "pkg:npm/glob@7.2.3",
+        "severity": "MEDIUM",
+        "summary": ""
       }
     ],
-    "metric_deltas": {
-      "PostHog/posthog-elixir": {
-        "loc": {
-          "from": 37317.0,
-          "to": 37402.0,
-          "delta": 85.0
-        },
-        "sloc": {
-          "from": 30398.0,
-          "to": 30467.0,
-          "delta": 69.0
-        }
-      },
-      "dani-garcia/vaultwarden": {
-        "loc": {
-          "from": 46839.0,
-          "to": 46868.0,
-          "delta": 29.0
-        },
-        "sloc": {
-          "from": 36567.0,
-          "to": 36595.0,
-          "delta": 28.0
-        },
-        "duplication_pct": {
-          "from": 4.69,
-          "to": 4.68,
-          "delta": -0.01
-        }
-      }
-    }
+    "new_secrets": [],
+    "resolved_secrets": [],
+    "metric_deltas": {}
   },
   "scorecard_transitions": {
     "Azure-Samples/todo-nodejs-mongo-terraform": {
@@ -163,15 +107,23 @@
         "from": "F",
         "to": "F",
         "from_score": 56.92,
-        "to_score": 56.92,
-        "delta": 0.0
+        "to_score": 56.93,
+        "delta": 0.01
       },
       "technical_debt": {
         "from": 43.08,
-        "to": 43.08,
-        "delta": 0.0
+        "to": 43.07,
+        "delta": -0.01
       },
-      "dimensions": {}
+      "dimensions": {
+        "dependency_health": {
+          "from": "A",
+          "to": "A",
+          "from_score": 96.61,
+          "to_score": 96.72,
+          "delta": 0.11
+        }
+      }
     },
     "PostHog/ai-plugin": {
       "overall": {
@@ -1543,21 +1495,21 @@
         "from": "D",
         "to": "D",
         "from_score": 65.3,
-        "to_score": 65.3,
-        "delta": 0.0
+        "to_score": 65.28,
+        "delta": -0.02
       },
       "technical_debt": {
         "from": 34.7,
-        "to": 34.7,
-        "delta": 0.0
+        "to": 34.72,
+        "delta": 0.02
       },
       "dimensions": {
-        "code_quality": {
+        "dependency_health": {
           "from": "A",
           "to": "A",
-          "from_score": 92.97,
-          "to_score": 92.98,
-          "delta": 0.01
+          "from_score": 99.36,
+          "to_score": 99.25,
+          "delta": -0.11
         }
       }
     },
@@ -2016,15 +1968,23 @@
         "from": "D",
         "to": "D",
         "from_score": 60.23,
-        "to_score": 60.23,
-        "delta": 0.0
+        "to_score": 60.2,
+        "delta": -0.03
       },
       "technical_debt": {
         "from": 39.77,
-        "to": 39.77,
-        "delta": 0.0
+        "to": 39.8,
+        "delta": 0.03
       },
-      "dimensions": {}
+      "dimensions": {
+        "dependency_health": {
+          "from": "A",
+          "to": "A",
+          "from_score": 97.54,
+          "to_score": 97.3,
+          "delta": -0.24
+        }
+      }
     },
     "go-gitea/gitea": {
       "overall": {
@@ -2916,15 +2876,23 @@
         "from": "F",
         "to": "F",
         "from_score": 47.91,
-        "to_score": 47.91,
-        "delta": 0.0
+        "to_score": 47.89,
+        "delta": -0.02
       },
       "technical_debt": {
         "from": 52.09,
-        "to": 52.09,
-        "delta": 0.0
+        "to": 52.11,
+        "delta": 0.02
       },
-      "dimensions": {}
+      "dimensions": {
+        "dependency_health": {
+          "from": "A",
+          "to": "A",
+          "from_score": 97.9,
+          "to_score": 97.73,
+          "delta": -0.17
+        }
+      }
     },
     "langfuse/langfuse-cli": {
       "overall": {
