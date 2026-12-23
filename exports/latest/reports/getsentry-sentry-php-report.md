@@ -159,7 +159,7 @@ Showing top 60 representative components out of 251 across 5 module group(s):
 
 - **Overall Grade**: `D` (66.76/100)
 - **Technical Debt Score**: 33.24
-- **Estimated Remediation Effort**: 48.34h
+- **Estimated Remediation Effort**: 49.34h
 
 | Dimension | Grade | Score | Weight | Details |
 | :--- | :---: | :---: | :---: | :--- |
@@ -167,15 +167,16 @@ Showing top 60 representative components out of 251 across 5 module group(s):
 | Dependency Health | `A` | 90.00 | 0.15 | dependencies=20, outdated=0, vulnerable=4, has_lockfile=True |
 | Maintainability | `A` | 100.00 | 0.15 | avg_cognitive=0.00, max_cognitive=0, fitness_violations=0, oversized_files=0 |
 | Pipeline Health | `F` | 52.00 | 0.15 | workflows=6, operational_antipatterns=11, parallel_branches=True |
-| Security | `F` | 0.00 | 0.20 | vulnerabilities=27, secrets=0, pipeline_security_findings=3 |
+| Security | `F` | 0.00 | 0.20 | vulnerabilities=28, secrets=0, pipeline_security_findings=3 |
 | Test Coverage | `C` | 70.00 | 0.15 | coverage=unavailable, ci_test_job=True, test_files_detected=True |
 
 ## Supply Chain Dependencies, Vulnerabilities & Secrets
 
-- **Dependencies Parsed**: 20 | **Vulnerabilities**: 27 | **Secrets**: 0
+- **Dependencies Parsed**: 20 | **Vulnerabilities**: 28 | **Secrets**: 0
 
 ### Known Vulnerabilities (OSV)
 - **[MEDIUM] `GHSA-25mq-v84q-4j7r`** `guzzlehttp/guzzle` `` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-2g6w-c7gx-fxj8`** `guzzlehttp/guzzle` `` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-34xg-wgjx-8xph`** `guzzlehttp/psr7` `` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-94pj-82f3-465w`** `guzzlehttp/guzzle` `` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-9vw2-f4vp-x7gf`** `phpunit/phpunit` `` (fixed: `none`, REACHABLE_FROM_CI)

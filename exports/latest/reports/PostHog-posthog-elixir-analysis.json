@@ -1,6 +1,6 @@
 {
   "repository": "PostHog/posthog-elixir",
-  "sha": "5c5395ba47505a0f6348db5ffbca3ab602808ff8",
+  "sha": "ff867acffc3608d27e0929907fe0ef428bacf7dd",
   "ecosystem": "Elixir",
   "metrics": {
     "files_analyzed": 99,
@@ -489,7 +489,7 @@
             },
             {
               "name": "Initialize CodeQL",
-              "uses": "github/codeql-action/init@915412ff23e8b7659517e607487dbeae018f2934",
+              "uses": "github/codeql-action/init@536ab0cf61cdc964bbc218ac93b5274e7c297b2c",
               "with": {
                 "languages": "${{ matrix.language }}",
                 "build-mode": "${{ matrix.build-mode }}",
@@ -498,7 +498,7 @@
             },
             {
               "name": "Perform CodeQL Analysis",
-              "uses": "github/codeql-action/analyze@915412ff23e8b7659517e607487dbeae018f2934",
+              "uses": "github/codeql-action/analyze@536ab0cf61cdc964bbc218ac93b5274e7c297b2c",
               "with": {
                 "category": "/language:${{ matrix.language }}"
               }
@@ -1161,7 +1161,7 @@
             "packages": "read",
             "pull-requests": "write"
           },
-          "uses": "PostHog/posthog-sdk-test-harness/.github/workflows/test-sdk-action.yml@c6c7d5c932d67bdfab97744627965f65062f2c19",
+          "uses": "PostHog/posthog-sdk-test-harness/.github/workflows/test-sdk-action.yml@ea70d217a5d72751385e45855b70eca5d218c35b",
           "with": {
             "adapter-dockerfile": "sdk_compliance_adapter/Dockerfile",
             "adapter-context": ".",

@@ -2591,7 +2591,7 @@
     "overall_score": 65.28,
     "overall_grade": "D",
     "technical_debt_score": 34.72,
-    "remediation_hours": 68.12,
+    "remediation_hours": 74.12,
     "dimensions": {
       "code_quality": {
         "name": "Code Quality",
@@ -2605,7 +2605,7 @@
         "score": 0.0,
         "grade": "F",
         "weight": 0.2,
-        "details": "vulnerabilities=22, secrets=2, pipeline_security_findings=13"
+        "details": "vulnerabilities=28, secrets=2, pipeline_security_findings=13"
       },
       "maintainability": {
         "name": "Maintainability",
@@ -2623,10 +2623,10 @@
       },
       "dependency_health": {
         "name": "Dependency Health",
-        "score": 99.25,
+        "score": 99.2,
         "grade": "A",
         "weight": 0.15,
-        "details": "dependencies=936, outdated=0, vulnerable=14, has_lockfile=True"
+        "details": "dependencies=936, outdated=0, vulnerable=15, has_lockfile=True"
       },
       "pipeline_health": {
         "name": "Pipeline Health",
@@ -12607,7 +12607,14 @@
       "license": "BSD-2-Clause",
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "GHSA-42h4-gpjh-8xhf",
+        "GHSA-5pwf-qwq7-cwxj",
+        "GHSA-67qx-9g9r-35qr",
+        "GHSA-f3vc-4w2g-4762",
+        "GHSA-pvqx-4ghw-x6gp",
+        "GHSA-qx47-vpjg-465w"
+      ]
     },
     {
       "name": "dotenv",
@@ -15065,6 +15072,84 @@
       "line": 570
     },
     {
+      "id": "GHSA-42h4-gpjh-8xhf",
+      "package": "domutils",
+      "purl": "pkg:npm/domutils@3.2.2",
+      "installed_version": "3.2.2",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "playwright/package-lock.json",
+      "line": 580
+    },
+    {
+      "id": "GHSA-5pwf-qwq7-cwxj",
+      "package": "domutils",
+      "purl": "pkg:npm/domutils@3.2.2",
+      "installed_version": "3.2.2",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "playwright/package-lock.json",
+      "line": 580
+    },
+    {
+      "id": "GHSA-67qx-9g9r-35qr",
+      "package": "domutils",
+      "purl": "pkg:npm/domutils@3.2.2",
+      "installed_version": "3.2.2",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "playwright/package-lock.json",
+      "line": 580
+    },
+    {
+      "id": "GHSA-f3vc-4w2g-4762",
+      "package": "domutils",
+      "purl": "pkg:npm/domutils@3.2.2",
+      "installed_version": "3.2.2",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "playwright/package-lock.json",
+      "line": 580
+    },
+    {
+      "id": "GHSA-pvqx-4ghw-x6gp",
+      "package": "domutils",
+      "purl": "pkg:npm/domutils@3.2.2",
+      "installed_version": "3.2.2",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "playwright/package-lock.json",
+      "line": 580
+    },
+    {
+      "id": "GHSA-qx47-vpjg-465w",
+      "package": "domutils",
+      "purl": "pkg:npm/domutils@3.2.2",
+      "installed_version": "3.2.2",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "playwright/package-lock.json",
+      "line": 580
+    },
+    {
       "id": "GHSA-c8pq-854x-25q2",
       "package": "engine.io",
       "purl": "pkg:npm/engine.io@6.6.11",
@@ -15171,27 +15256,6 @@
       "relationship": "DEPLOYS_TO"
     },
     {
-      "source": "2a6d4c17-bab0-40fa-bff8-978ee49081a8",
-      "source_type": "code_module",
-      "target": "hadolint.yml#hadolint",
-      "target_type": "ci_job",
-      "relationship": "BUILT_BY"
-    },
-    {
-      "source": "2a6d4c17-bab0-40fa-bff8-978ee49081a8",
-      "source_type": "code_module",
-      "target": "Dockerfile",
-      "target_type": "container",
-      "relationship": "PACKAGED_BY"
-    },
-    {
-      "source": "2a6d4c17-bab0-40fa-bff8-978ee49081a8",
-      "source_type": "code_module",
-      "target": "playwright/docker-compose.yml",
-      "target_type": "container",
-      "relationship": "PACKAGED_BY"
-    },
-    {
       "source": "docker",
       "source_type": "code_module",
       "target": "check-templates.yml#docker-templates",
@@ -15270,6 +15334,27 @@
     },
     {
       "source": "docker",
+      "source_type": "code_module",
+      "target": "playwright/docker-compose.yml",
+      "target_type": "container",
+      "relationship": "PACKAGED_BY"
+    },
+    {
+      "source": "f4de3bc0-8487-4d80-9146-76c6d84abd85",
+      "source_type": "code_module",
+      "target": "hadolint.yml#hadolint",
+      "target_type": "ci_job",
+      "relationship": "BUILT_BY"
+    },
+    {
+      "source": "f4de3bc0-8487-4d80-9146-76c6d84abd85",
+      "source_type": "code_module",
+      "target": "Dockerfile",
+      "target_type": "container",
+      "relationship": "PACKAGED_BY"
+    },
+    {
+      "source": "f4de3bc0-8487-4d80-9146-76c6d84abd85",
       "source_type": "code_module",
       "target": "playwright/docker-compose.yml",
       "target_type": "container",
