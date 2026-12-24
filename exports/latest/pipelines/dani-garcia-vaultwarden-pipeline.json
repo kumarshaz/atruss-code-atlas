@@ -1,8 +1,8 @@
 {
   "org": "dani-garcia",
   "repository": "vaultwarden",
-  "sha": "d0eb00028fce1b399513b56442b0fcbb8b090b8d",
-  "analyzed_at": "2026-12-21T13:19:00Z",
+  "sha": "113e7addf507d7b538059d5ee29d05ef26b7f139",
+  "analyzed_at": "2026-12-24T12:40:31Z",
   "workflows": [
     {
       "id": "build.yml",
@@ -229,7 +229,7 @@
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/release.yml",
           "start_line": 38,
-          "end_line": 248,
+          "end_line": 249,
           "remediation": "Add a 'needs:' dependency on a test or verification job before executing deployment steps."
         },
         {
@@ -239,8 +239,8 @@
           "message": "HIGH: Job 'merge-manifests' performs deployment without an upstream test job in its 'needs:' chain.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/release.yml",
-          "start_line": 250,
-          "end_line": 388,
+          "start_line": 251,
+          "end_line": 389,
           "remediation": "Add a 'needs:' dependency on a test or verification job before executing deployment steps."
         },
         {
@@ -327,8 +327,8 @@
           "message": "Job 'docker-build' step 15 interpolates untrusted event context or writes untrusted data to $GITHUB_ENV/$GITHUB_PATH.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/release.yml",
-          "start_line": 211,
-          "end_line": 214,
+          "start_line": 212,
+          "end_line": 215,
           "remediation": "Pass untrusted GitHub context values through intermediate step 'env:' variables, quote shell expansions, and avoid writing untrusted data to $GITHUB_ENV or $GITHUB_PATH."
         },
         {
@@ -338,8 +338,8 @@
           "message": "Job 'merge-manifests' step 3 interpolates untrusted event context or writes untrusted data to $GITHUB_ENV/$GITHUB_PATH.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/release.yml",
-          "start_line": 285,
-          "end_line": 287,
+          "start_line": 286,
+          "end_line": 288,
           "remediation": "Pass untrusted GitHub context values through intermediate step 'env:' variables, quote shell expansions, and avoid writing untrusted data to $GITHUB_ENV or $GITHUB_PATH."
         },
         {
@@ -349,8 +349,8 @@
           "message": "Job 'merge-manifests' step 5 interpolates untrusted event context or writes untrusted data to $GITHUB_ENV/$GITHUB_PATH.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/release.yml",
-          "start_line": 301,
-          "end_line": 303,
+          "start_line": 302,
+          "end_line": 304,
           "remediation": "Pass untrusted GitHub context values through intermediate step 'env:' variables, quote shell expansions, and avoid writing untrusted data to $GITHUB_ENV or $GITHUB_PATH."
         },
         {
@@ -360,8 +360,8 @@
           "message": "Job 'merge-manifests' step 7 interpolates untrusted event context or writes untrusted data to $GITHUB_ENV/$GITHUB_PATH.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/release.yml",
-          "start_line": 317,
-          "end_line": 319,
+          "start_line": 318,
+          "end_line": 320,
           "remediation": "Pass untrusted GitHub context values through intermediate step 'env:' variables, quote shell expansions, and avoid writing untrusted data to $GITHUB_ENV or $GITHUB_PATH."
         },
         {
@@ -371,8 +371,8 @@
           "message": "Job 'merge-manifests' step 8 interpolates untrusted event context or writes untrusted data to $GITHUB_ENV/$GITHUB_PATH.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/release.yml",
-          "start_line": 325,
-          "end_line": 332,
+          "start_line": 326,
+          "end_line": 333,
           "remediation": "Pass untrusted GitHub context values through intermediate step 'env:' variables, quote shell expansions, and avoid writing untrusted data to $GITHUB_ENV or $GITHUB_PATH."
         },
         {
@@ -382,8 +382,8 @@
           "message": "Job 'merge-manifests' step 9 interpolates untrusted event context or writes untrusted data to $GITHUB_ENV/$GITHUB_PATH.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/release.yml",
-          "start_line": 338,
-          "end_line": 364,
+          "start_line": 339,
+          "end_line": 365,
           "remediation": "Pass untrusted GitHub context values through intermediate step 'env:' variables, quote shell expansions, and avoid writing untrusted data to $GITHUB_ENV or $GITHUB_PATH."
         },
         {
@@ -393,8 +393,8 @@
           "message": "Job 'merge-manifests' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/release.yml",
-          "start_line": 250,
-          "end_line": 388,
+          "start_line": 251,
+          "end_line": 389,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         }
       ]
