@@ -6,7 +6,7 @@ description: Arc42 and Pipeline report for dani-garcia/vaultwarden
 # Repository Architecture Analysis: dani-garcia/vaultwarden
 
 ## Metadata
-- **SHA**: `113e7addf507d7b538059d5ee29d05ef26b7f139`
+- **SHA**: `7a10c27a9591567906f90071b7bf0f6370a3a64f`
 - **Primary Ecosystem**: Rust
 
 ## Quality Metrics
@@ -33,7 +33,7 @@ description: Arc42 and Pipeline report for dani-garcia/vaultwarden
 
 ## Context
 - **Repository**: `dani-garcia/vaultwarden`
-- **SHA**: `113e7addf507d7b538059d5ee29d05ef26b7f139`
+- **SHA**: `7a10c27a9591567906f90071b7bf0f6370a3a64f`
 - **Ecosystem**: Rust
 - **Framework**: Axum / Actix / Rocket
 
@@ -240,8 +240,8 @@ flowchart LR
     classDef atlasJob fill:#171c22,stroke:#8d9199,stroke-width:1px,color:#dfe3eb
     classDef atlasTarget fill:#005227,stroke:#8bd99b,stroke-width:1.5px,color:#a7f6b6
     subgraph code_modules["Code Modules"]
+        mod_383649fd_19d1_4bbc_a2ac_98e0f09a37a2["383649fd-19d1-4bbc-a2ac-98e0f09a37a2"]:::atlasCategory
         mod_docker["docker"]:::atlasCategory
-        mod_f3e1a96d_f14d_475c_86dc_47b32c529cfe["f3e1a96d-f14d-475c-86dc-47b32c529cfe"]:::atlasCategory
         mod_macros["macros"]:::atlasCategory
         mod_playwright["playwright"]:::atlasCategory
         mod_playwright_compose_keycloak["playwright/compose/keycloak"]:::atlasCategory
@@ -270,6 +270,9 @@ flowchart LR
     end
     job_release_yml_docker_build -->|DEPLOYS_TO| env_release
     job_release_yml_merge_manifests -->|DEPLOYS_TO| env_release
+    mod_383649fd_19d1_4bbc_a2ac_98e0f09a37a2 -->|BUILT_BY| job_hadolint_yml_hadolint
+    mod_383649fd_19d1_4bbc_a2ac_98e0f09a37a2 -->|PACKAGED_BY| art_Dockerfile
+    mod_383649fd_19d1_4bbc_a2ac_98e0f09a37a2 -->|PACKAGED_BY| art_playwright_docker_compose_yml
     mod_docker -->|BUILT_BY| job_check_templates_yml_docker_templates
     mod_docker -->|BUILT_BY| job_hadolint_yml_hadolint
     mod_docker -->|BUILT_BY| job_release_dryrun_yml_docker_build
@@ -282,9 +285,6 @@ flowchart LR
     mod_docker -->|PACKAGED_BY| art_playwright_compose_playwright_Dockerfile
     mod_docker -->|PACKAGED_BY| art_playwright_compose_warden_Dockerfile
     mod_docker -->|PACKAGED_BY| art_playwright_docker_compose_yml
-    mod_f3e1a96d_f14d_475c_86dc_47b32c529cfe -->|BUILT_BY| job_hadolint_yml_hadolint
-    mod_f3e1a96d_f14d_475c_86dc_47b32c529cfe -->|PACKAGED_BY| art_Dockerfile
-    mod_f3e1a96d_f14d_475c_86dc_47b32c529cfe -->|PACKAGED_BY| art_playwright_docker_compose_yml
     mod_macros -->|PACKAGED_BY| art_Dockerfile
     mod_macros -->|PACKAGED_BY| art_docker_Dockerfile_alpine
     mod_macros -->|PACKAGED_BY| art_docker_Dockerfile_debian
@@ -314,6 +314,9 @@ flowchart LR
 
 - `release.yml#docker-build` (ci_job) --[DEPLOYS_TO]--> `release` (environment)
 - `release.yml#merge-manifests` (ci_job) --[DEPLOYS_TO]--> `release` (environment)
+- `383649fd-19d1-4bbc-a2ac-98e0f09a37a2` (code_module) --[BUILT_BY]--> `hadolint.yml#hadolint` (ci_job)
+- `383649fd-19d1-4bbc-a2ac-98e0f09a37a2` (code_module) --[PACKAGED_BY]--> `Dockerfile` (container)
+- `383649fd-19d1-4bbc-a2ac-98e0f09a37a2` (code_module) --[PACKAGED_BY]--> `playwright/docker-compose.yml` (container)
 - `docker` (code_module) --[BUILT_BY]--> `check-templates.yml#docker-templates` (ci_job)
 - `docker` (code_module) --[BUILT_BY]--> `hadolint.yml#hadolint` (ci_job)
 - `docker` (code_module) --[BUILT_BY]--> `release-dryrun.yml#docker-build` (ci_job)
@@ -326,9 +329,6 @@ flowchart LR
 - `docker` (code_module) --[PACKAGED_BY]--> `playwright/compose/playwright/Dockerfile` (container)
 - `docker` (code_module) --[PACKAGED_BY]--> `playwright/compose/warden/Dockerfile` (container)
 - `docker` (code_module) --[PACKAGED_BY]--> `playwright/docker-compose.yml` (container)
-- `f3e1a96d-f14d-475c-86dc-47b32c529cfe` (code_module) --[BUILT_BY]--> `hadolint.yml#hadolint` (ci_job)
-- `f3e1a96d-f14d-475c-86dc-47b32c529cfe` (code_module) --[PACKAGED_BY]--> `Dockerfile` (container)
-- `f3e1a96d-f14d-475c-86dc-47b32c529cfe` (code_module) --[PACKAGED_BY]--> `playwright/docker-compose.yml` (container)
 - `macros` (code_module) --[PACKAGED_BY]--> `Dockerfile` (container)
 - `macros` (code_module) --[PACKAGED_BY]--> `docker/Dockerfile.alpine` (container)
 - `macros` (code_module) --[PACKAGED_BY]--> `docker/Dockerfile.debian` (container)
