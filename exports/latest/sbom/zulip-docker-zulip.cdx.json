@@ -2,7 +2,7 @@
   "$schema": "http://cyclonedx.org/schema/bom-1.6.schema.json",
   "bomFormat": "CycloneDX",
   "specVersion": "1.6",
-  "serialNumber": "urn:uuid:a22bb4b6-5914-41fd-abde-4a4f3e1e0735",
+  "serialNumber": "urn:uuid:5302be86-fe74-4491-aaca-2f66f5f375a3",
   "version": 1,
   "metadata": {
     "tools": {
@@ -16,9 +16,9 @@
     },
     "component": {
       "type": "application",
-      "bom-ref": "pkg:github/zulip/docker-zulip@c6f3587e674ad6cc463e2563612ae8c774cfeb36",
+      "bom-ref": "pkg:github/zulip/docker-zulip@c5bb6665d881461d9871e86aeced5bdbd9b949f4",
       "name": "zulip/docker-zulip",
-      "version": "c6f3587e674ad6cc463e2563612ae8c774cfeb36"
+      "version": "c5bb6665d881461d9871e86aeced5bdbd9b949f4"
     }
   },
   "components": [
@@ -989,7 +989,7 @@
   ],
   "dependencies": [
     {
-      "ref": "pkg:github/zulip/docker-zulip@c6f3587e674ad6cc463e2563612ae8c774cfeb36",
+      "ref": "pkg:github/zulip/docker-zulip@c5bb6665d881461d9871e86aeced5bdbd9b949f4",
       "dependsOn": [
         "pkg:npm/prettier@3.8.4",
         "pkg:pypi/myst-parser",
@@ -1447,6 +1447,39 @@
       ]
     },
     {
+      "id": "GHSA-c3cf-rq9c-2hg9",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/GHSA-c3cf-rq9c-2hg9"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:pypi/docutils@0.22.4",
+          "versions": [
+            {
+              "version": "0.22.4",
+              "status": "affected"
+            }
+          ]
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "UNREACHABLE_DORMANT"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "docs/uv.lock"
+        }
+      ]
+    },
+    {
       "id": "GHSA-gc5v-m9x4-r6x2",
       "source": {
         "name": "OSV",
@@ -1595,6 +1628,39 @@
           "versions": [
             {
               "version": "2.6.3",
+              "status": "affected"
+            }
+          ]
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "UNREACHABLE_DORMANT"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "docs/uv.lock"
+        }
+      ]
+    },
+    {
+      "id": "GHSA-v94f-35v7-v735",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/GHSA-v94f-35v7-v735"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:pypi/docutils@0.22.4",
+          "versions": [
+            {
+              "version": "0.22.4",
               "status": "affected"
             }
           ]

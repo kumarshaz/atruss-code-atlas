@@ -173,7 +173,7 @@ Showing top 60 representative components out of 72 across 12 module group(s):
 
 - **Overall Grade**: `F` (55.30/100)
 - **Technical Debt Score**: 44.70
-- **Estimated Remediation Effort**: 1385.53h
+- **Estimated Remediation Effort**: 1387.53h
 
 | Dimension | Grade | Score | Weight | Details |
 | :--- | :---: | :---: | :---: | :--- |
@@ -181,7 +181,7 @@ Showing top 60 representative components out of 72 across 12 module group(s):
 | Dependency Health | `B` | 81.03 | 0.15 | dependencies=1147, outdated=0, vulnerable=91, has_lockfile=False |
 | Maintainability | `F` | 57.00 | 0.15 | avg_cognitive=2.14, max_cognitive=66, fitness_violations=3, oversized_files=0 |
 | Pipeline Health | `A` | 94.00 | 0.15 | workflows=1, operational_antipatterns=1, parallel_branches=False |
-| Security | `F` | 0.00 | 0.20 | vulnerabilities=1338, secrets=0, pipeline_security_findings=9 |
+| Security | `F` | 0.00 | 0.20 | vulnerabilities=1340, secrets=0, pipeline_security_findings=9 |
 | Test Coverage | `C` | 70.00 | 0.15 | coverage=unavailable, ci_test_job=True, test_files_detected=True |
 
 ## Architecture Fitness & Workspace Boundaries
@@ -192,7 +192,7 @@ Showing top 60 representative components out of 72 across 12 module group(s):
 
 ## Supply Chain Dependencies, Vulnerabilities & Secrets
 
-- **Dependencies Parsed**: 1147 | **Vulnerabilities**: 1338 | **Secrets**: 0
+- **Dependencies Parsed**: 1147 | **Vulnerabilities**: 1340 | **Secrets**: 0
 
 ### Known Vulnerabilities (OSV)
 - **[MEDIUM] `GHSA-238x-w2j9-gwwr`** `payload` `3.54.0` (fixed: `none`, REACHABLE_FROM_RUNTIME)
@@ -215,6 +215,7 @@ Showing top 60 representative components out of 72 across 12 module group(s):
 - **[MEDIUM] `GHSA-26hh-7cqf-hhc6`** `next` `15.3.8` (fixed: `none`, REACHABLE_FROM_RUNTIME)
 - **[MEDIUM] `GHSA-26hh-7cqf-hhc6`** `next` `15.3.8` (fixed: `none`, REACHABLE_FROM_RUNTIME)
 - **[MEDIUM] `GHSA-26hh-7cqf-hhc6`** `next` `15.3.8` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-26pv-57r2-4g6r`** `axios` `1.9.0` (fixed: `none`, REACHABLE_FROM_RUNTIME)
 - **[MEDIUM] `GHSA-2g7p-5934-q4w7`** `payload` `3.54.0` (fixed: `none`, REACHABLE_FROM_RUNTIME)
 - **[MEDIUM] `GHSA-2pwp-2369-8fg3`** `payload` `3.54.0` (fixed: `none`, REACHABLE_FROM_RUNTIME)
 - **[MEDIUM] `GHSA-2xp9-vwfh-vxw4`** `next` `15.1.0` (fixed: `none`, REACHABLE_FROM_RUNTIME)
@@ -232,7 +233,6 @@ Showing top 60 representative components out of 72 across 12 module group(s):
 - **[MEDIUM] `GHSA-356w-63v5-8wf4`** `vite` `5.2.11` (fixed: `none`, REACHABLE_FROM_RUNTIME)
 - **[MEDIUM] `GHSA-356w-63v5-8wf4`** `vite` `5.4.14` (fixed: `none`, REACHABLE_FROM_RUNTIME)
 - **[MEDIUM] `GHSA-356w-63v5-8wf4`** `vite` `5.4.14` (fixed: `none`, REACHABLE_FROM_RUNTIME)
-- **[MEDIUM] `GHSA-356w-63v5-8wf4`** `vite` `5.2.11` (fixed: `none`, REACHABLE_FROM_RUNTIME)
 - **[MEDIUM] `GHSA-356w-63v5-8wf4`** `vite` `5.2.11` (fixed: `none`, REACHABLE_FROM_RUNTIME)
 - **[MEDIUM] `GHSA-356w-63v5-8wf4`** `vite` `5.2.11` (fixed: `none`, REACHABLE_FROM_RUNTIME)
 

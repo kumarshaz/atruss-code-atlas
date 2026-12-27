@@ -2,7 +2,7 @@
   "$schema": "http://cyclonedx.org/schema/bom-1.6.schema.json",
   "bomFormat": "CycloneDX",
   "specVersion": "1.6",
-  "serialNumber": "urn:uuid:a80a2f3c-3771-4004-8722-f989bd8ad9b7",
+  "serialNumber": "urn:uuid:7fac0a46-e8ee-4572-aa32-c1f71db7f552",
   "version": 1,
   "metadata": {
     "tools": {
@@ -16,9 +16,9 @@
     },
     "component": {
       "type": "application",
-      "bom-ref": "pkg:github/apache/auron@9dec210677a89ec416dc5c1ac3e1e1108901ea5d",
+      "bom-ref": "pkg:github/apache/auron@fef1f8cf1cb62b53baefab577a86be0e2568accc",
       "name": "apache/auron",
-      "version": "9dec210677a89ec416dc5c1ac3e1e1108901ea5d"
+      "version": "fef1f8cf1cb62b53baefab577a86be0e2568accc"
     }
   },
   "components": [
@@ -13571,7 +13571,7 @@
   ],
   "dependencies": [
     {
-      "ref": "pkg:github/apache/auron@9dec210677a89ec416dc5c1ac3e1e1108901ea5d",
+      "ref": "pkg:github/apache/auron@fef1f8cf1cb62b53baefab577a86be0e2568accc",
       "dependsOn": [
         "pkg:cargo/arrow",
         "pkg:cargo/arrow-schema",
@@ -16766,6 +16766,39 @@
       ]
     },
     {
+      "id": "GHSA-7xcv-9qfj-9q57",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/GHSA-7xcv-9qfj-9q57"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:maven/org.apache.kafka/kafka-clients@3.9.2",
+          "versions": [
+            {
+              "version": "3.9.2",
+              "status": "affected"
+            }
+          ]
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "REACHABLE_FROM_RUNTIME"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "auron-flink-extension/auron-flink-runtime/pom.xml"
+        }
+      ]
+    },
+    {
       "id": "GHSA-8qv5-68g4-248j",
       "source": {
         "name": "OSV",
@@ -17005,6 +17038,39 @@
         {
           "name": "atruss:manifest_file",
           "value": "native-engine/datafusion-ext-commons/Cargo.toml"
+        }
+      ]
+    },
+    {
+      "id": "GHSA-ppj6-m59w-vr92",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/GHSA-ppj6-m59w-vr92"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:maven/org.apache.kafka/kafka-clients@3.9.2",
+          "versions": [
+            {
+              "version": "3.9.2",
+              "status": "affected"
+            }
+          ]
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "REACHABLE_FROM_RUNTIME"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "auron-flink-extension/auron-flink-runtime/pom.xml"
         }
       ]
     },

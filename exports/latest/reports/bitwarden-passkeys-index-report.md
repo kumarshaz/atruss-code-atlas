@@ -58,17 +58,17 @@ graph TD;
 
 ## 6-Dimension Repository Scorecard
 
-- **Overall Grade**: `D` (63.22/100)
-- **Technical Debt Score**: 36.78
-- **Estimated Remediation Effort**: 32.91h
+- **Overall Grade**: `D` (61.41/100)
+- **Technical Debt Score**: 38.59
+- **Estimated Remediation Effort**: 39.36h
 
 | Dimension | Grade | Score | Weight | Details |
 | :--- | :---: | :---: | :---: | :--- |
 | Code Quality | `C` | 75.00 | 0.20 | avg_cc=2.00, max_cc=6, duplication=28.57%, dead_code=0 |
-| Dependency Health | `A` | 99.46 | 0.15 | dependencies=653, outdated=0, vulnerable=7, has_lockfile=True |
+| Dependency Health | `A` | 99.39 | 0.15 | dependencies=653, outdated=0, vulnerable=8, has_lockfile=True |
 | Maintainability | `A` | 94.00 | 0.15 | avg_cognitive=1.75, max_cognitive=9, fitness_violations=1, oversized_files=0 |
 | Pipeline Health | `C` | 76.00 | 0.15 | workflows=1, operational_antipatterns=4, parallel_branches=False |
-| Security | `F` | 9.00 | 0.20 | vulnerabilities=13, secrets=0, pipeline_security_findings=0 |
+| Security | `F` | 0.00 | 0.20 | vulnerabilities=19, secrets=0, pipeline_security_findings=0 |
 | Test Coverage | `F` | 40.00 | 0.15 | coverage=unavailable, ci_test_job=False, test_files_detected=False |
 
 ## Architecture Fitness & Workspace Boundaries
@@ -77,20 +77,26 @@ graph TD;
 
 ## Supply Chain Dependencies, Vulnerabilities & Secrets
 
-- **Dependencies Parsed**: 653 | **Vulnerabilities**: 13 | **Secrets**: 0
+- **Dependencies Parsed**: 653 | **Vulnerabilities**: 19 | **Secrets**: 0
 
 ### Known Vulnerabilities (OSV)
 - **[MEDIUM] `GHSA-2xp8-p559-r942`** `css-what` `7.0.0` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-42h4-gpjh-8xhf`** `domutils` `3.2.2` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-4x64-245j-54h4`** `css-what` `7.0.0` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-5pwf-qwq7-cwxj`** `domutils` `3.2.2` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-67qx-9g9r-35qr`** `domutils` `3.2.2` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-98hj-9722-w3j8`** `astro` `7.2.8` (fixed: `none`, REACHABLE_FROM_RUNTIME)
 - **[MEDIUM] `GHSA-98hj-9722-w3j8`** `astro` `7.2.8` (fixed: `none`, REACHABLE_FROM_RUNTIME)
 - **[MEDIUM] `GHSA-9j36-46c5-8qff`** `css-what` `7.0.0` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-f3vc-4w2g-4762`** `domutils` `3.2.2` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-grv7-fg5c-xmjg`** `braces` `3.0.2` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-hrxw-jjj6-2g2j`** `dompurify` `3.4.18` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-mh32-jxcr-mh9f`** `astro` `7.2.8` (fixed: `none`, REACHABLE_FROM_RUNTIME)
 - **[MEDIUM] `GHSA-mh32-jxcr-mh9f`** `astro` `7.2.8` (fixed: `none`, REACHABLE_FROM_RUNTIME)
 - **[MEDIUM] `GHSA-mpr7-6m5w-76rw`** `astro` `7.2.8` (fixed: `none`, REACHABLE_FROM_RUNTIME)
 - **[MEDIUM] `GHSA-mpr7-6m5w-76rw`** `astro` `7.2.8` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-pvqx-4ghw-x6gp`** `domutils` `3.2.2` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-qx47-vpjg-465w`** `domutils` `3.2.2` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-r3h5-4585-7x3w`** `astro` `7.2.8` (fixed: `none`, REACHABLE_FROM_RUNTIME)
 - **[MEDIUM] `GHSA-r3h5-4585-7x3w`** `astro` `7.2.8` (fixed: `none`, REACHABLE_FROM_RUNTIME)
 
@@ -137,7 +143,7 @@ flowchart LR
     classDef atlasJob fill:#171c22,stroke:#8d9199,stroke-width:1px,color:#dfe3eb
     classDef atlasTarget fill:#005227,stroke:#8bd99b,stroke-width:1.5px,color:#a7f6b6
     subgraph code_modules["Code Modules"]
-        mod_47978c33_4c7e_480a_b370_5ed6df58eb23["47978c33-4c7e-480a-b370-5ed6df58eb23"]:::atlasCategory
+        mod_9c24814f_8dc8_4851_8735_7814bdaa9389["9c24814f-8dc8-4851-8735-7814bdaa9389"]:::atlasCategory
     end
     subgraph ci_jobs["CI/CD Jobs"]
         job_deploy_yml_build["deploy.yml#build"]:::atlasJob
@@ -147,13 +153,13 @@ flowchart LR
         env_github_pages["github-pages"]:::atlasTarget
     end
     job_deploy_yml_deploy -->|DEPLOYS_TO| env_github_pages
-    mod_47978c33_4c7e_480a_b370_5ed6df58eb23 -->|BUILT_BY| job_deploy_yml_build
-    mod_47978c33_4c7e_480a_b370_5ed6df58eb23 -->|DEPLOYED_BY| job_deploy_yml_deploy
+    mod_9c24814f_8dc8_4851_8735_7814bdaa9389 -->|BUILT_BY| job_deploy_yml_build
+    mod_9c24814f_8dc8_4851_8735_7814bdaa9389 -->|DEPLOYED_BY| job_deploy_yml_deploy
 ```
 
 - `deploy.yml#deploy` (ci_job) --[DEPLOYS_TO]--> `github-pages` (environment)
-- `47978c33-4c7e-480a-b370-5ed6df58eb23` (code_module) --[BUILT_BY]--> `deploy.yml#build` (ci_job)
-- `47978c33-4c7e-480a-b370-5ed6df58eb23` (code_module) --[DEPLOYED_BY]--> `deploy.yml#deploy` (ci_job)
+- `9c24814f-8dc8-4851-8735-7814bdaa9389` (code_module) --[BUILT_BY]--> `deploy.yml#build` (ci_job)
+- `9c24814f-8dc8-4851-8735-7814bdaa9389` (code_module) --[DEPLOYED_BY]--> `deploy.yml#deploy` (ci_job)
 
 
 ## CI/CD Pipeline Topology

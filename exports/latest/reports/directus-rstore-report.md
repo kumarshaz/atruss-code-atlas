@@ -117,17 +117,17 @@ graph TD;
 
 ## 6-Dimension Repository Scorecard
 
-- **Overall Grade**: `F` (47.23/100)
-- **Technical Debt Score**: 52.77
-- **Estimated Remediation Effort**: 928.80h
+- **Overall Grade**: `F` (47.22/100)
+- **Technical Debt Score**: 52.78
+- **Estimated Remediation Effort**: 934.80h
 
 | Dimension | Grade | Score | Weight | Details |
 | :--- | :---: | :---: | :---: | :--- |
 | Code Quality | `F` | 29.04 | 0.20 | avg_cc=3.24, max_cc=50, duplication=80.53%, dead_code=14 |
-| Dependency Health | `A` | 96.13 | 0.15 | dependencies=2040, outdated=0, vulnerable=158, has_lockfile=True |
+| Dependency Health | `A` | 96.10 | 0.15 | dependencies=2040, outdated=0, vulnerable=159, has_lockfile=True |
 | Maintainability | `F` | 52.00 | 0.15 | avg_cognitive=3.70, max_cognitive=358, fitness_violations=3, oversized_files=1 |
 | Pipeline Health | `F` | 58.00 | 0.15 | workflows=4, operational_antipatterns=10, parallel_branches=True |
-| Security | `F` | 0.00 | 0.20 | vulnerabilities=866, secrets=0, pipeline_security_findings=12 |
+| Security | `F` | 0.00 | 0.20 | vulnerabilities=872, secrets=0, pipeline_security_findings=12 |
 | Test Coverage | `C` | 70.00 | 0.15 | coverage=unavailable, ci_test_job=True, test_files_detected=True |
 
 ## Architecture Fitness & Workspace Boundaries
@@ -163,7 +163,7 @@ graph TD;
 
 ## Supply Chain Dependencies, Vulnerabilities & Secrets
 
-- **Dependencies Parsed**: 2040 | **Vulnerabilities**: 866 | **Secrets**: 0
+- **Dependencies Parsed**: 2040 | **Vulnerabilities**: 872 | **Secrets**: 0
 
 ### Known Vulnerabilities (OSV)
 - **[MEDIUM] `GHSA-22cc-p3c6-wpvm`** `h3` `1.15.1` (fixed: `none`, REACHABLE_FROM_RUNTIME)

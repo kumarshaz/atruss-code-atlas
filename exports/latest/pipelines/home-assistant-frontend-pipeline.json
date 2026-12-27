@@ -1,8 +1,8 @@
 {
   "org": "home-assistant",
   "repository": "frontend",
-  "sha": "d9abfed1477585610483fc77f96560705a6c6747",
-  "analyzed_at": "2026-12-20T13:14:01Z",
+  "sha": "d4e8337112790d9a79797f86b468ac7c2033beb4",
+  "analyzed_at": "2026-12-27T14:11:36Z",
   "workflows": [
     {
       "id": "actionlint.yaml",
@@ -544,6 +544,7 @@
       "name": "Components Storybook",
       "triggers": [
         "workflow_dispatch",
+        "workflow_call",
         "push",
         "pull_request"
       ],
@@ -559,7 +560,7 @@
           "id": "deploy",
           "name": "Deploy",
           "runner": "ubuntu-latest",
-          "steps_count": 5,
+          "steps_count": 7,
           "needs": [
             "build"
           ]
@@ -601,8 +602,8 @@
           "message": "HIGH: Job 'deploy' performs deployment without an upstream test job in its 'needs:' chain.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/components_storybook.yaml",
-          "start_line": 67,
-          "end_line": 119,
+          "start_line": 92,
+          "end_line": 178,
           "remediation": "Add a 'needs:' dependency on a test or verification job before executing deployment steps."
         },
         {
@@ -612,19 +613,30 @@
           "message": "Job 'build' step 2 uses unpinned action '$/.github/actions/setup'. Pin to a 40-character commit SHA.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/components_storybook.yaml",
-          "start_line": 54,
-          "end_line": 54,
+          "start_line": 79,
+          "end_line": 79,
           "remediation": "Pin third-party actions to a full 40-character commit SHA (for example, uses: owner/action@<40-hex-sha> # v1.2.3)."
         },
         {
           "rule_id": "ATRUSS-PIPE-008",
           "type": "UNPINNED_ACTION",
           "severity": "HIGH",
-          "message": "Job 'deploy' step 4 uses unpinned action '$/.github/actions/netlify-deploy'. Pin to a 40-character commit SHA.",
+          "message": "Job 'deploy' step 5 uses unpinned action '$/.github/actions/netlify-deploy'. Pin to a 40-character commit SHA.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/components_storybook.yaml",
-          "start_line": 106,
-          "end_line": 106,
+          "start_line": 151,
+          "end_line": 151,
+          "remediation": "Pin third-party actions to a full 40-character commit SHA (for example, uses: owner/action@<40-hex-sha> # v1.2.3)."
+        },
+        {
+          "rule_id": "ATRUSS-PIPE-008",
+          "type": "UNPINNED_ACTION",
+          "severity": "HIGH",
+          "message": "Job 'deploy' step 6 uses unpinned action '$/.github/actions/netlify-deploy'. Pin to a 40-character commit SHA.",
+          "entity_type": "PIPELINE",
+          "file_source": ".github/workflows/components_storybook.yaml",
+          "start_line": 161,
+          "end_line": 161,
           "remediation": "Pin third-party actions to a full 40-character commit SHA (for example, uses: owner/action@<40-hex-sha> # v1.2.3)."
         },
         {
@@ -634,8 +646,8 @@
           "message": "Job 'build' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/components_storybook.yaml",
-          "start_line": 43,
-          "end_line": 65,
+          "start_line": 68,
+          "end_line": 90,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         },
         {
@@ -645,8 +657,8 @@
           "message": "Job 'deploy' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/components_storybook.yaml",
-          "start_line": 67,
-          "end_line": 119,
+          "start_line": 92,
+          "end_line": 178,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         }
       ]
@@ -1704,6 +1716,92 @@
       ]
     },
     {
+      "id": "packages.yaml",
+      "path": ".github/workflows/packages.yaml",
+      "name": "Packages",
+      "triggers": [
+        "pull_request",
+        "push"
+      ],
+      "jobs": [
+        {
+          "id": "changelog",
+          "name": "Check package changelogs",
+          "runner": "ubuntu-latest",
+          "steps_count": 2,
+          "needs": []
+        },
+        {
+          "id": "release-dry-run",
+          "name": "Dry-run the release",
+          "runner": "ubuntu-latest",
+          "steps_count": 5,
+          "needs": []
+        }
+      ],
+      "dag_metrics": {
+        "node_count": 2,
+        "edge_count": 0,
+        "is_valid_dag": true,
+        "max_depth": 0
+      },
+      "cross_workflow_edges": [],
+      "blast_radius": {
+        "betweenness_centrality": {
+          "changelog": 0.0,
+          "release-dry-run": 0.0
+        },
+        "pagerank": {
+          "changelog": 0.5,
+          "release-dry-run": 0.5
+        },
+        "downstream_impact": {
+          "changelog": [],
+          "release-dry-run": []
+        },
+        "critical_nodes": [
+          "changelog",
+          "release-dry-run"
+        ],
+        "max_blast_radius": 0
+      },
+      "anti_patterns": [
+        {
+          "rule_id": "ATRUSS-PIPE-001",
+          "type": "NO_TEST_GATE",
+          "severity": "CRITICAL",
+          "message": "CRITICAL: Job 'release-dry-run' performs deployment without upstream test gates ('needs:' block is empty).",
+          "entity_type": "PIPELINE",
+          "file_source": ".github/workflows/packages.yaml",
+          "start_line": 74,
+          "end_line": 109,
+          "remediation": "Add a 'needs:' dependency on a test or verification job before executing deployment steps."
+        },
+        {
+          "rule_id": "ATRUSS-PIPE-003",
+          "type": "NO_ARTIFACT_HANDOFF",
+          "severity": "MEDIUM",
+          "message": "Workflow has build and deploy stages without artifact handoff (upload-artifact / container push).",
+          "entity_type": "PIPELINE",
+          "file_source": ".github/workflows/packages.yaml",
+          "start_line": 74,
+          "end_line": 109,
+          "remediation": "Publish immutable build outputs with actions/upload-artifact or push signed container images before deploying."
+        },
+        {
+          "rule_id": "ATRUSS-PIPE-008",
+          "type": "UNPINNED_ACTION",
+          "severity": "HIGH",
+          "message": "Job 'release-dry-run' step 2 uses unpinned action '$/.github/actions/setup'. Pin to a 40-character commit SHA.",
+          "entity_type": "PIPELINE",
+          "file_source": ".github/workflows/packages.yaml",
+          "start_line": 89,
+          "end_line": 89,
+          "remediation": "Pin third-party actions to a full 40-character commit SHA (for example, uses: owner/action@<40-hex-sha> # v1.2.3)."
+        }
+      ]
+    },
+    {
       "id": "pull-request-standards.yaml",
       "path": ".github/workflows/pull-request-standards.yaml",
       "name": "Pull request standards",
@@ -1917,39 +2015,76 @@
           "runner": "ubuntu-latest",
           "steps_count": 6,
           "needs": []
+        },
+        {
+          "id": "publish-packages",
+          "name": "Publish npm packages",
+          "runner": "ubuntu-latest",
+          "steps_count": 3,
+          "needs": [
+            "release"
+          ]
+        },
+        {
+          "id": "components-storybook",
+          "name": "Components Storybook",
+          "runner": "unspecified",
+          "steps_count": 0,
+          "needs": [
+            "publish-packages"
+          ]
         }
       ],
       "dag_metrics": {
-        "node_count": 3,
-        "edge_count": 1,
+        "node_count": 5,
+        "edge_count": 3,
         "is_valid_dag": true,
-        "max_depth": 1
+        "max_depth": 2
       },
-      "cross_workflow_edges": [],
+      "cross_workflow_edges": [
+        {
+          "source_workflow": ".github/workflows/release.yaml",
+          "source_job": "components-storybook",
+          "target_workflow": ".github/workflows/components_storybook.yaml",
+          "edge_type": "workflow_call"
+        }
+      ],
       "blast_radius": {
         "betweenness_centrality": {
+          "components-storybook": 0.0,
+          "publish-packages": 0.083333,
           "release": 0.0,
           "release-landing-page": 0.0,
           "wheels-init": 0.0
         },
         "pagerank": {
-          "release": 0.25974,
-          "release-landing-page": 0.25974,
-          "wheels-init": 0.48052
+          "components-storybook": 0.313153,
+          "publish-packages": 0.201806,
+          "release": 0.141618,
+          "release-landing-page": 0.141618,
+          "wheels-init": 0.201806
         },
         "downstream_impact": {
+          "components-storybook": [],
+          "publish-packages": [
+            "components-storybook"
+          ],
           "release": [
+            "components-storybook",
+            "publish-packages",
             "wheels-init"
           ],
           "release-landing-page": [],
           "wheels-init": []
         },
         "critical_nodes": [
+          "components-storybook",
+          "publish-packages",
           "wheels-init",
           "release",
           "release-landing-page"
         ],
-        "max_blast_radius": 1
+        "max_blast_radius": 3
       },
       "anti_patterns": [
         {
@@ -1960,7 +2095,7 @@
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/release.yaml",
           "start_line": 19,
-          "end_line": 96,
+          "end_line": 98,
           "remediation": "Add a 'needs:' dependency on a test or verification job before executing deployment steps."
         },
         {
@@ -1970,8 +2105,19 @@
           "message": "CRITICAL: Job 'release-landing-page' performs deployment without upstream test gates ('needs:' block is empty).",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/release.yaml",
-          "start_line": 136,
-          "end_line": 168,
+          "start_line": 138,
+          "end_line": 170,
+          "remediation": "Add a 'needs:' dependency on a test or verification job before executing deployment steps."
+        },
+        {
+          "rule_id": "ATRUSS-PIPE-001",
+          "type": "NO_TEST_GATE",
+          "severity": "HIGH",
+          "message": "HIGH: Job 'publish-packages' performs deployment without an upstream test job in its 'needs:' chain.",
+          "entity_type": "PIPELINE",
+          "file_source": ".github/workflows/release.yaml",
+          "start_line": 176,
+          "end_line": 211,
           "remediation": "Add a 'needs:' dependency on a test or verification job before executing deployment steps."
         },
         {
@@ -1982,7 +2128,7 @@
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/release.yaml",
           "start_line": 19,
-          "end_line": 96,
+          "end_line": 98,
           "remediation": "Publish immutable build outputs with actions/upload-artifact or push signed container images before deploying."
         },
         {
@@ -1992,8 +2138,8 @@
           "message": "Job 'release' step 3 uses unpinned action 'home-assistant/actions/helpers/verify-version@2026.11.0'. Pin to a 40-character commit SHA.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/release.yaml",
-          "start_line": 39,
-          "end_line": 39,
+          "start_line": 41,
+          "end_line": 41,
           "remediation": "Pin third-party actions to a full 40-character commit SHA (for example, uses: owner/action@<40-hex-sha> # v1.2.3)."
         },
         {
@@ -2003,8 +2149,8 @@
           "message": "Job 'release' step 4 uses unpinned action '$/.github/actions/setup'. Pin to a 40-character commit SHA.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/release.yaml",
-          "start_line": 42,
-          "end_line": 42,
+          "start_line": 44,
+          "end_line": 44,
           "remediation": "Pin third-party actions to a full 40-character commit SHA (for example, uses: owner/action@<40-hex-sha> # v1.2.3)."
         },
         {
@@ -2014,8 +2160,19 @@
           "message": "Job 'release-landing-page' step 2 uses unpinned action '$/.github/actions/setup'. Pin to a 40-character commit SHA.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/release.yaml",
-          "start_line": 148,
-          "end_line": 148,
+          "start_line": 150,
+          "end_line": 150,
+          "remediation": "Pin third-party actions to a full 40-character commit SHA (for example, uses: owner/action@<40-hex-sha> # v1.2.3)."
+        },
+        {
+          "rule_id": "ATRUSS-PIPE-008",
+          "type": "UNPINNED_ACTION",
+          "severity": "HIGH",
+          "message": "Job 'publish-packages' step 2 uses unpinned action '$/.github/actions/setup'. Pin to a 40-character commit SHA.",
+          "entity_type": "PIPELINE",
+          "file_source": ".github/workflows/release.yaml",
+          "start_line": 200,
+          "end_line": 200,
           "remediation": "Pin third-party actions to a full 40-character commit SHA (for example, uses: owner/action@<40-hex-sha> # v1.2.3)."
         },
         {
@@ -2026,7 +2183,7 @@
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/release.yaml",
           "start_line": 19,
-          "end_line": 96,
+          "end_line": 98,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         },
         {
@@ -2036,8 +2193,8 @@
           "message": "Job 'wheels-init' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/release.yaml",
-          "start_line": 98,
-          "end_line": 134,
+          "start_line": 100,
+          "end_line": 136,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         },
         {
@@ -2047,8 +2204,19 @@
           "message": "Job 'release-landing-page' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/release.yaml",
-          "start_line": 136,
-          "end_line": 168,
+          "start_line": 138,
+          "end_line": 170,
+          "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
+        },
+        {
+          "rule_id": "ATRUSS-PIPE-012",
+          "type": "NO_TIMEOUT",
+          "severity": "LOW",
+          "message": "Job 'publish-packages' omits 'timeout-minutes', risking 360-minute hung runners.",
+          "entity_type": "PIPELINE",
+          "file_source": ".github/workflows/release.yaml",
+          "start_line": 176,
+          "end_line": 211,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         }
       ]

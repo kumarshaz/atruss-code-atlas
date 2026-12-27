@@ -1,19 +1,19 @@
 {
   "repository": "PostHog/posthog-python",
-  "sha": "7e9009942691e233c381c35992b2de3d56d9ea3c",
+  "sha": "d59fd916f9ae28919fa96ed9422b330857adb40a",
   "ecosystem": "Python",
   "metrics": {
-    "files_analyzed": 443,
-    "loc": 200759,
-    "sloc": 164875,
+    "files_analyzed": 447,
+    "loc": 209907,
+    "sloc": 172295,
     "component_count": 50,
-    "avg_cyclomatic_complexity": 2.09,
-    "max_cyclomatic_complexity": 44,
+    "avg_cyclomatic_complexity": 2.08,
+    "max_cyclomatic_complexity": 42,
     "ast_engine": "tree-sitter",
     "avg_cognitive_complexity": 1.52,
     "max_cognitive_complexity": 89,
-    "duplication_pct": 83.17,
-    "dead_code_count": 33,
+    "duplication_pct": 83.37,
+    "dead_code_count": 34,
     "dead_code_symbols": [
       {
         "name": "on_worker_process_shutdown",
@@ -23,7 +23,7 @@
       {
         "name": "feature_flag_definitions",
         "file": "posthog/__init__.py",
-        "line": 1373
+        "line": 1393
       },
       {
         "name": "create_counter",
@@ -93,7 +93,7 @@
       {
         "name": "_with_privacy_safe_message",
         "file": "posthog/ai/utils.py",
-        "line": 1164
+        "line": 1168
       },
       {
         "name": "_set_drain_signal",
@@ -103,27 +103,27 @@
       {
         "name": "to_timestamp",
         "file": "posthog/exception_utils.py",
-        "line": 275
+        "line": 279
       },
       {
         "name": "event_hint_with_exc_info",
         "file": "posthog/exception_utils.py",
-        "line": 287
+        "line": 291
       },
       {
         "name": "exceptions_from_error",
         "file": "posthog/exception_utils.py",
-        "line": 956
+        "line": 960
       },
       {
         "name": "to_string",
         "file": "posthog/exception_utils.py",
-        "line": 1002
+        "line": 1006
       },
       {
         "name": "serialize_code_variables",
         "file": "posthog/exception_utils.py",
-        "line": 2071
+        "line": 2234
       },
       {
         "name": "_get_event_properties",
@@ -179,32 +179,37 @@
         "name": "_invalidate_snapshot",
         "file": "posthog/utils.py",
         "line": 839
+      },
+      {
+        "name": "_reinit_after_fork",
+        "file": "posthog/workload_identity.py",
+        "line": 708
       }
     ],
     "file_complexities": [
       {
         "file": "posthog/client.py",
-        "loc": 6811,
-        "cyclomatic": 661,
-        "cognitive": 881
+        "loc": 7439,
+        "cyclomatic": 760,
+        "cognitive": 998
       },
       {
         "file": "posthog/feature_flags.py",
-        "loc": 2927,
-        "cyclomatic": 499,
-        "cognitive": 599
+        "loc": 3075,
+        "cyclomatic": 536,
+        "cognitive": 646
       },
       {
         "file": "posthog/exception_utils.py",
-        "loc": 2151,
-        "cyclomatic": 327,
-        "cognitive": 398
+        "loc": 2314,
+        "cyclomatic": 363,
+        "cognitive": 438
       },
       {
         "file": "posthog/emails.py",
-        "loc": 3016,
-        "cyclomatic": 300,
-        "cognitive": 340
+        "loc": 3009,
+        "cyclomatic": 298,
+        "cognitive": 338
       },
       {
         "file": "posthog/ai/openai/openai_converter.py",
@@ -213,16 +218,16 @@
         "cognitive": 332
       },
       {
-        "file": "posthog/_feature_flags_v2.py",
-        "loc": 1674,
-        "cyclomatic": 276,
-        "cognitive": 322
+        "file": "posthog/ai/utils.py",
+        "loc": 1614,
+        "cyclomatic": 278,
+        "cognitive": 309
       },
       {
-        "file": "posthog/ai/utils.py",
-        "loc": 1610,
-        "cyclomatic": 275,
-        "cognitive": 307
+        "file": "posthog/_feature_flags_v2.py",
+        "loc": 1503,
+        "cyclomatic": 230,
+        "cognitive": 268
       },
       {
         "file": "posthog/async_client.py",
@@ -250,9 +255,9 @@
       },
       {
         "file": "posthog/ai/langchain/callbacks.py",
-        "loc": 1245,
-        "cyclomatic": 156,
-        "cognitive": 206
+        "loc": 1252,
+        "cyclomatic": 158,
+        "cognitive": 209
       },
       {
         "file": "posthog/mcp/_instrumentation.py",
@@ -291,6 +296,12 @@
         "cognitive": 152
       },
       {
+        "file": "posthog/_async_utils.py",
+        "loc": 830,
+        "cyclomatic": 119,
+        "cognitive": 151
+      },
+      {
         "file": "posthog/mcp/posthog_mcp.py",
         "loc": 1332,
         "cyclomatic": 133,
@@ -309,6 +320,12 @@
         "cognitive": 144
       },
       {
+        "file": "posthog/workload_identity.py",
+        "loc": 1103,
+        "cyclomatic": 127,
+        "cognitive": 140
+      },
+      {
         "file": "posthog/ai/anthropic/anthropic_converter.py",
         "loc": 619,
         "cyclomatic": 106,
@@ -319,18 +336,6 @@
         "loc": 468,
         "cyclomatic": 89,
         "cognitive": 128
-      },
-      {
-        "file": "benchmarks/test_benchmarks.py",
-        "loc": 891,
-        "cyclomatic": 78,
-        "cognitive": 126
-      },
-      {
-        "file": "posthog/ai/prompts.py",
-        "loc": 970,
-        "cyclomatic": 101,
-        "cognitive": 122
       }
     ],
     "import_edges": [
@@ -835,7 +840,7 @@
         "confidence": 0.5
       }
     ],
-    "test_file_count": 288,
+    "test_file_count": 290,
     "framework": "FastAPI",
     "fitness_passed": false,
     "fitness_violation_count": 3
@@ -2000,7 +2005,7 @@
             },
             {
               "name": "Initialize CodeQL",
-              "uses": "github/codeql-action/init@915412ff23e8b7659517e607487dbeae018f2934",
+              "uses": "github/codeql-action/init@819595899d1cfe1cc8699600736abce75d59edb3",
               "with": {
                 "languages": "${{ matrix.language }}",
                 "build-mode": "${{ matrix.build-mode }}",
@@ -2009,7 +2014,7 @@
             },
             {
               "name": "Perform CodeQL Analysis",
-              "uses": "github/codeql-action/analyze@915412ff23e8b7659517e607487dbeae018f2934",
+              "uses": "github/codeql-action/analyze@819595899d1cfe1cc8699600736abce75d59edb3",
               "with": {
                 "category": "/language:${{matrix.language}}"
               }
@@ -3885,24 +3890,24 @@
     }
   ],
   "scorecard": {
-    "overall_score": 37.91,
+    "overall_score": 37.9,
     "overall_grade": "F",
-    "technical_debt_score": 62.09,
-    "remediation_hours": 797.91,
+    "technical_debt_score": 62.1,
+    "remediation_hours": 806.2,
     "dimensions": {
       "code_quality": {
         "name": "Code Quality",
         "score": 30.0,
         "grade": "F",
         "weight": 0.2,
-        "details": "avg_cc=2.09, max_cc=44, duplication=83.17%, dead_code=33"
+        "details": "avg_cc=2.08, max_cc=42, duplication=83.37%, dead_code=34"
       },
       "security": {
         "name": "Security",
         "score": 0.0,
         "grade": "F",
         "weight": 0.2,
-        "details": "vulnerabilities=678, secrets=10, pipeline_security_findings=3"
+        "details": "vulnerabilities=686, secrets=10, pipeline_security_findings=3"
       },
       "maintainability": {
         "name": "Maintainability",
@@ -3920,10 +3925,10 @@
       },
       "dependency_health": {
         "name": "Dependency Health",
-        "score": 92.72,
+        "score": 92.64,
         "grade": "A",
         "weight": 0.15,
-        "details": "dependencies=2426, outdated=0, vulnerable=353, has_lockfile=True"
+        "details": "dependencies=2426, outdated=0, vulnerable=357, has_lockfile=True"
       },
       "pipeline_health": {
         "name": "Pipeline Health",
@@ -5166,6 +5171,7 @@
         "GHSA-pchr-8j38-3x4p",
         "GHSA-q45j-58j2-45rg",
         "GHSA-rfgq-q3w2-pmv2",
+        "GHSA-rr9w-vmjp-9cg9",
         "GHSA-v9pv-5gc8-w2m6",
         "GHSA-vx6w-vv9f-6gvg",
         "GHSA-w889-685w-c8fh",
@@ -7993,9 +7999,9 @@
     },
     {
       "name": "litellm",
-      "version": "1.100.4",
+      "version": "1.101.3",
       "ecosystem": "PyPI",
-      "purl": "pkg:pypi/litellm@1.100.4",
+      "purl": "pkg:pypi/litellm@1.101.3",
       "manifest_file": "examples/example-ai-crewai/pyproject.toml",
       "line": 8,
       "is_direct": true,
@@ -8913,9 +8919,9 @@
     },
     {
       "name": "litellm",
-      "version": "1.100.4",
+      "version": "1.101.3",
       "ecosystem": "PyPI",
-      "purl": "pkg:pypi/litellm@1.100.4",
+      "purl": "pkg:pypi/litellm@1.101.3",
       "manifest_file": "examples/example-ai-crewai/uv.lock",
       "line": 1666,
       "is_direct": true,
@@ -9388,6 +9394,7 @@
         "GHSA-pchr-8j38-3x4p",
         "GHSA-q45j-58j2-45rg",
         "GHSA-rfgq-q3w2-pmv2",
+        "GHSA-rr9w-vmjp-9cg9",
         "GHSA-v9pv-5gc8-w2m6",
         "GHSA-vx6w-vv9f-6gvg",
         "GHSA-w889-685w-c8fh",
@@ -9418,9 +9425,9 @@
     },
     {
       "name": "posthog",
-      "version": "8.16.0",
+      "version": "8.20.1",
       "ecosystem": "PyPI",
-      "purl": "pkg:pypi/posthog@8.16.0",
+      "purl": "pkg:pypi/posthog@8.20.1",
       "manifest_file": "examples/example-ai-crewai/uv.lock",
       "line": 2751,
       "is_direct": true,
@@ -11215,9 +11222,9 @@
     },
     {
       "name": "litellm",
-      "version": "1.100.4",
+      "version": "1.101.3",
       "ecosystem": "PyPI",
-      "purl": "pkg:pypi/litellm@1.100.4",
+      "purl": "pkg:pypi/litellm@1.101.3",
       "manifest_file": "examples/example-ai-dspy/pyproject.toml",
       "line": 8,
       "is_direct": true,
@@ -11827,9 +11834,9 @@
     },
     {
       "name": "litellm",
-      "version": "1.100.4",
+      "version": "1.101.3",
       "ecosystem": "PyPI",
-      "purl": "pkg:pypi/litellm@1.100.4",
+      "purl": "pkg:pypi/litellm@1.101.3",
       "manifest_file": "examples/example-ai-dspy/uv.lock",
       "line": 1100,
       "is_direct": true,
@@ -11996,9 +12003,9 @@
     },
     {
       "name": "posthog",
-      "version": "8.16.0",
+      "version": "8.20.1",
       "ecosystem": "PyPI",
-      "purl": "pkg:pypi/posthog@8.16.0",
+      "purl": "pkg:pypi/posthog@8.20.1",
       "manifest_file": "examples/example-ai-dspy/uv.lock",
       "line": 1714,
       "is_direct": true,
@@ -17735,9 +17742,9 @@
     },
     {
       "name": "litellm",
-      "version": "1.100.4",
+      "version": "1.101.3",
       "ecosystem": "PyPI",
-      "purl": "pkg:pypi/litellm@1.100.4",
+      "purl": "pkg:pypi/litellm@1.101.3",
       "manifest_file": "examples/example-ai-litellm/pyproject.toml",
       "line": 7,
       "is_direct": true,
@@ -18201,9 +18208,9 @@
     },
     {
       "name": "litellm",
-      "version": "1.100.4",
+      "version": "1.101.3",
       "ecosystem": "PyPI",
-      "purl": "pkg:pypi/litellm@1.100.4",
+      "purl": "pkg:pypi/litellm@1.101.3",
       "manifest_file": "examples/example-ai-litellm/uv.lock",
       "line": 924,
       "is_direct": true,
@@ -18292,9 +18299,9 @@
     },
     {
       "name": "posthog",
-      "version": "7.86.6",
+      "version": "8.20.1",
       "ecosystem": "PyPI",
-      "purl": "pkg:pypi/posthog@7.86.6",
+      "purl": "pkg:pypi/posthog@8.20.1",
       "manifest_file": "examples/example-ai-litellm/uv.lock",
       "line": 1271,
       "is_direct": true,
@@ -18309,7 +18316,7 @@
       "ecosystem": "PyPI",
       "purl": "pkg:pypi/propcache@0.4.1",
       "manifest_file": "examples/example-ai-litellm/uv.lock",
-      "line": 1364,
+      "line": 1367,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -18322,7 +18329,7 @@
       "ecosystem": "PyPI",
       "purl": "pkg:pypi/pydantic@2.12.5",
       "manifest_file": "examples/example-ai-litellm/uv.lock",
-      "line": 1478,
+      "line": 1481,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -18335,7 +18342,7 @@
       "ecosystem": "PyPI",
       "purl": "pkg:pypi/pydantic-core@2.41.5",
       "manifest_file": "examples/example-ai-litellm/uv.lock",
-      "line": 1493,
+      "line": 1496,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -18348,7 +18355,7 @@
       "ecosystem": "PyPI",
       "purl": "pkg:pypi/pydantic-settings@2.15.0",
       "manifest_file": "examples/example-ai-litellm/uv.lock",
-      "line": 1611,
+      "line": 1614,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -18361,7 +18368,7 @@
       "ecosystem": "PyPI",
       "purl": "pkg:pypi/pydantic-settings@2.16.2",
       "manifest_file": "examples/example-ai-litellm/uv.lock",
-      "line": 1628,
+      "line": 1631,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -18374,7 +18381,7 @@
       "ecosystem": "PyPI",
       "purl": "pkg:pypi/pygments@2.20.0",
       "manifest_file": "examples/example-ai-litellm/uv.lock",
-      "line": 1646,
+      "line": 1649,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -18387,7 +18394,7 @@
       "ecosystem": "PyPI",
       "purl": "pkg:pypi/python-dateutil@2.9.0.post0",
       "manifest_file": "examples/example-ai-litellm/uv.lock",
-      "line": 1655,
+      "line": 1658,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -18400,7 +18407,7 @@
       "ecosystem": "PyPI",
       "purl": "pkg:pypi/python-dotenv@1.2.4",
       "manifest_file": "examples/example-ai-litellm/uv.lock",
-      "line": 1667,
+      "line": 1670,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -18413,7 +18420,7 @@
       "ecosystem": "PyPI",
       "purl": "pkg:pypi/pyyaml@6.0.3",
       "manifest_file": "examples/example-ai-litellm/uv.lock",
-      "line": 1676,
+      "line": 1679,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -18426,7 +18433,7 @@
       "ecosystem": "PyPI",
       "purl": "pkg:pypi/referencing@0.37.0",
       "manifest_file": "examples/example-ai-litellm/uv.lock",
-      "line": 1740,
+      "line": 1743,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -18439,7 +18446,7 @@
       "ecosystem": "PyPI",
       "purl": "pkg:pypi/regex@2026.2.28",
       "manifest_file": "examples/example-ai-litellm/uv.lock",
-      "line": 1754,
+      "line": 1757,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -18452,7 +18459,7 @@
       "ecosystem": "PyPI",
       "purl": "pkg:pypi/requests@2.34.2",
       "manifest_file": "examples/example-ai-litellm/uv.lock",
-      "line": 1875,
+      "line": 1878,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -18465,7 +18472,7 @@
       "ecosystem": "PyPI",
       "purl": "pkg:pypi/rich@14.3.3",
       "manifest_file": "examples/example-ai-litellm/uv.lock",
-      "line": 1890,
+      "line": 1893,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -18478,7 +18485,7 @@
       "ecosystem": "PyPI",
       "purl": "pkg:pypi/rpds-py@0.30.0",
       "manifest_file": "examples/example-ai-litellm/uv.lock",
-      "line": 1903,
+      "line": 1906,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -18491,7 +18498,7 @@
       "ecosystem": "PyPI",
       "purl": "pkg:pypi/s3transfer@0.19.3",
       "manifest_file": "examples/example-ai-litellm/uv.lock",
-      "line": 2025,
+      "line": 2028,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -18504,7 +18511,7 @@
       "ecosystem": "PyPI",
       "purl": "pkg:pypi/shellingham@1.5.4",
       "manifest_file": "examples/example-ai-litellm/uv.lock",
-      "line": 2037,
+      "line": 2040,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -18517,7 +18524,7 @@
       "ecosystem": "PyPI",
       "purl": "pkg:pypi/six@1.17.0",
       "manifest_file": "examples/example-ai-litellm/uv.lock",
-      "line": 2046,
+      "line": 2049,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -18530,7 +18537,7 @@
       "ecosystem": "PyPI",
       "purl": "pkg:pypi/sniffio@1.3.1",
       "manifest_file": "examples/example-ai-litellm/uv.lock",
-      "line": 2055,
+      "line": 2058,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -18543,7 +18550,7 @@
       "ecosystem": "PyPI",
       "purl": "pkg:pypi/tiktoken@0.12.0",
       "manifest_file": "examples/example-ai-litellm/uv.lock",
-      "line": 2064,
+      "line": 2067,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -18556,7 +18563,7 @@
       "ecosystem": "PyPI",
       "purl": "pkg:pypi/tokenizers@0.22.2",
       "manifest_file": "examples/example-ai-litellm/uv.lock",
-      "line": 2125,
+      "line": 2128,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -18569,7 +18576,7 @@
       "ecosystem": "PyPI",
       "purl": "pkg:pypi/tqdm@4.67.3",
       "manifest_file": "examples/example-ai-litellm/uv.lock",
-      "line": 2155,
+      "line": 2158,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -18582,7 +18589,7 @@
       "ecosystem": "PyPI",
       "purl": "pkg:pypi/typer@0.23.1",
       "manifest_file": "examples/example-ai-litellm/uv.lock",
-      "line": 2167,
+      "line": 2170,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -18595,7 +18602,7 @@
       "ecosystem": "PyPI",
       "purl": "pkg:pypi/typing-extensions@4.15.0",
       "manifest_file": "examples/example-ai-litellm/uv.lock",
-      "line": 2182,
+      "line": 2185,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -18608,7 +18615,7 @@
       "ecosystem": "PyPI",
       "purl": "pkg:pypi/typing-inspection@0.4.2",
       "manifest_file": "examples/example-ai-litellm/uv.lock",
-      "line": 2191,
+      "line": 2194,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -18621,7 +18628,7 @@
       "ecosystem": "PyPI",
       "purl": "pkg:pypi/urllib3@2.8.0",
       "manifest_file": "examples/example-ai-litellm/uv.lock",
-      "line": 2203,
+      "line": 2206,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -18634,7 +18641,7 @@
       "ecosystem": "PyPI",
       "purl": "pkg:pypi/yarl@1.25.1",
       "manifest_file": "examples/example-ai-litellm/uv.lock",
-      "line": 2212,
+      "line": 2215,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -18647,7 +18654,7 @@
       "ecosystem": "PyPI",
       "purl": "pkg:pypi/zipp@3.23.0",
       "manifest_file": "examples/example-ai-litellm/uv.lock",
-      "line": 2362,
+      "line": 2365,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -19641,6 +19648,7 @@
         "GHSA-pchr-8j38-3x4p",
         "GHSA-q45j-58j2-45rg",
         "GHSA-rfgq-q3w2-pmv2",
+        "GHSA-rr9w-vmjp-9cg9",
         "GHSA-v9pv-5gc8-w2m6",
         "GHSA-vx6w-vv9f-6gvg",
         "GHSA-w889-685w-c8fh",
@@ -24831,7 +24839,10 @@
       "license": null,
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "GHSA-c3cf-rq9c-2hg9",
+        "GHSA-v94f-35v7-v735"
+      ]
     },
     {
       "name": "email-validator",
@@ -28640,6 +28651,7 @@
         "GHSA-pchr-8j38-3x4p",
         "GHSA-q45j-58j2-45rg",
         "GHSA-rfgq-q3w2-pmv2",
+        "GHSA-rr9w-vmjp-9cg9",
         "GHSA-v9pv-5gc8-w2m6",
         "GHSA-vx6w-vv9f-6gvg",
         "GHSA-w889-685w-c8fh",
@@ -30895,7 +30907,9 @@
       "license": null,
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "GHSA-xmww-55xg-h3vc"
+      ]
     },
     {
       "name": "typing-extensions",
@@ -33109,9 +33123,9 @@
     },
     {
       "name": "anthropic",
-      "version": "2.17.0",
+      "version": "2.20.0",
       "ecosystem": "PyPI",
-      "purl": "pkg:pypi/anthropic@2.17.0",
+      "purl": "pkg:pypi/anthropic@2.20.0",
       "manifest_file": "uv.lock",
       "line": 300,
       "is_direct": true,
@@ -33593,9 +33607,9 @@
     },
     {
       "name": "docutils",
-      "version": "0.21.2",
+      "version": "0.23.1",
       "ecosystem": "PyPI",
-      "purl": "pkg:pypi/docutils@0.21.2",
+      "purl": "pkg:pypi/docutils@0.23.1",
       "manifest_file": "uv.lock",
       "line": 1021,
       "is_direct": false,
@@ -34715,9 +34729,9 @@
     },
     {
       "name": "openai",
-      "version": "3.65.0",
+      "version": "3.68.0",
       "ecosystem": "PyPI",
-      "purl": "pkg:pypi/openai@3.65.0",
+      "purl": "pkg:pypi/openai@3.68.0",
       "manifest_file": "uv.lock",
       "line": 3273,
       "is_direct": false,
@@ -34754,9 +34768,9 @@
     },
     {
       "name": "openfeature-provider-posthog",
-      "version": "0.2.67",
+      "version": "0.2.69",
       "ecosystem": "PyPI",
-      "purl": "pkg:pypi/openfeature-provider-posthog@0.2.67",
+      "purl": "pkg:pypi/openfeature-provider-posthog@0.2.69",
       "manifest_file": "uv.lock",
       "line": 3326,
       "is_direct": false,
@@ -35755,7 +35769,9 @@
       "license": null,
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "GHSA-xmww-55xg-h3vc"
+      ]
     },
     {
       "name": "sse-starlette",
@@ -36661,6 +36677,19 @@
     },
     {
       "id": "GHSA-rfgq-q3w2-pmv2",
+      "package": "pillow",
+      "purl": "pkg:pypi/pillow@12.3.0",
+      "installed_version": "12.3.0",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "examples/example-ai-autogen/uv.lock",
+      "line": 602
+    },
+    {
+      "id": "GHSA-rr9w-vmjp-9cg9",
       "package": "pillow",
       "purl": "pkg:pypi/pillow@12.3.0",
       "installed_version": "12.3.0",
@@ -38078,6 +38107,19 @@
     },
     {
       "id": "GHSA-rfgq-q3w2-pmv2",
+      "package": "pillow",
+      "purl": "pkg:pypi/pillow@12.3.0",
+      "installed_version": "12.3.0",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "examples/example-ai-crewai/uv.lock",
+      "line": 2657
+    },
+    {
+      "id": "GHSA-rr9w-vmjp-9cg9",
       "package": "pillow",
       "purl": "pkg:pypi/pillow@12.3.0",
       "installed_version": "12.3.0",
@@ -40131,6 +40173,19 @@
       "line": 1725
     },
     {
+      "id": "GHSA-rr9w-vmjp-9cg9",
+      "package": "pillow",
+      "purl": "pkg:pypi/pillow@12.3.0",
+      "installed_version": "12.3.0",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "examples/example-ai-llamaindex/uv.lock",
+      "line": 1725
+    },
+    {
       "id": "GHSA-v9pv-5gc8-w2m6",
       "package": "pillow",
       "purl": "pkg:pypi/pillow@12.3.0",
@@ -40493,6 +40548,32 @@
       "reachability": "UNREACHABLE_DORMANT",
       "manifest_file": "examples/example-ai-pydantic-ai/uv.lock",
       "line": 744
+    },
+    {
+      "id": "GHSA-c3cf-rq9c-2hg9",
+      "package": "docutils",
+      "purl": "pkg:pypi/docutils@0.22.4",
+      "installed_version": "0.22.4",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "examples/example-ai-pydantic-ai/uv.lock",
+      "line": 782
+    },
+    {
+      "id": "GHSA-v94f-35v7-v735",
+      "package": "docutils",
+      "purl": "pkg:pypi/docutils@0.22.4",
+      "installed_version": "0.22.4",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "examples/example-ai-pydantic-ai/uv.lock",
+      "line": 782
     },
     {
       "id": "GHSA-22wc-j8c9-7gxg",
@@ -41951,6 +42032,19 @@
       "line": 721
     },
     {
+      "id": "GHSA-rr9w-vmjp-9cg9",
+      "package": "pillow",
+      "purl": "pkg:pypi/pillow@12.3.0",
+      "installed_version": "12.3.0",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "examples/example-ai-smolagents/uv.lock",
+      "line": 721
+    },
+    {
       "id": "GHSA-v9pv-5gc8-w2m6",
       "package": "pillow",
       "purl": "pkg:pypi/pillow@12.3.0",
@@ -42339,6 +42433,19 @@
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "integration_tests/django5/uv.lock",
       "line": 352
+    },
+    {
+      "id": "GHSA-xmww-55xg-h3vc",
+      "package": "sqlparse",
+      "purl": "pkg:pypi/sqlparse@0.6.0",
+      "installed_version": "0.6.0",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "integration_tests/django5/uv.lock",
+      "line": 463
     },
     {
       "id": "GHSA-6w46-j5rx-g56g",
@@ -44993,6 +45100,19 @@
       "line": 5367
     },
     {
+      "id": "GHSA-xmww-55xg-h3vc",
+      "package": "sqlparse",
+      "purl": "pkg:pypi/sqlparse@0.6.0",
+      "installed_version": "0.6.0",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "uv.lock",
+      "line": 5439
+    },
+    {
       "id": "GHSA-8rrh-rw8j-w5fx",
       "package": "wheel",
       "purl": "pkg:pypi/wheel@0.45.1",
@@ -45069,8 +45189,8 @@
       "type": "HIGH_ENTROPY_SECRET",
       "severity": "HIGH",
       "file_source": "posthog/test/mcp/test_posthog_mcp.py",
-      "start_line": 546,
-      "end_line": 546,
+      "start_line": 548,
+      "end_line": 548,
       "redacted_snippet": "token = \"phc_***REDACTED***\"",
       "entropy": 4.6645,
       "message": "High-entropy credential candidate (H=4.66 > 4.5) detected."
@@ -45080,8 +45200,8 @@
       "type": "HIGH_ENTROPY_SECRET",
       "severity": "HIGH",
       "file_source": "posthog/test/test_code_variables.py",
-      "start_line": 532,
-      "end_line": 532,
+      "start_line": 984,
+      "end_line": 984,
       "redacted_snippet": "secret = \"n8fK***REDACTED***\"",
       "entropy": 4.8897,
       "message": "High-entropy credential candidate (H=4.89 > 4.5) detected."
@@ -45091,8 +45211,8 @@
       "type": "PRIVATE_KEY",
       "severity": "CRITICAL",
       "file_source": "posthog/test/test_code_variables.py",
-      "start_line": 1214,
-      "end_line": 1214,
+      "start_line": 1666,
+      "end_line": 1666,
       "redacted_snippet": "-----BEGIN ... PRIVATE KEY----- [REDACTED]",
       "entropy": 4.5442,
       "message": "Private key material header detected."
@@ -45102,8 +45222,8 @@
       "type": "PRIVATE_KEY",
       "severity": "CRITICAL",
       "file_source": "posthog/test/test_code_variables.py",
-      "start_line": 1215,
-      "end_line": 1215,
+      "start_line": 1667,
+      "end_line": 1667,
       "redacted_snippet": "-----BEGIN ... PRIVATE KEY----- [REDACTED]",
       "entropy": 4.8027,
       "message": "Private key material header detected."
@@ -45113,8 +45233,8 @@
       "type": "HIGH_ENTROPY_SECRET",
       "severity": "HIGH",
       "file_source": "posthog/test/test_code_variables.py",
-      "start_line": 1369,
-      "end_line": 1369,
+      "start_line": 1821,
+      "end_line": 1821,
       "redacted_snippet": "secret = \"n8fK***REDACTED***\"",
       "entropy": 4.8897,
       "message": "High-entropy credential candidate (H=4.89 > 4.5) detected."
@@ -45136,7 +45256,7 @@
       "rule_id": "ATRUSS-ARCH-005",
       "type": "COMPLEXITY_THRESHOLD",
       "severity": "MEDIUM",
-      "message": "Repository duplication_pct (83.17) exceeds policy threshold (15.0).",
+      "message": "Repository duplication_pct (83.37) exceeds policy threshold (15.0).",
       "source_component": "posthog/client.py",
       "target_component": "duplication_pct",
       "source_layer": "REPOSITORY",
@@ -45162,7 +45282,7 @@
       "rule_id": "ATRUSS-ARCH-005",
       "type": "COMPLEXITY_THRESHOLD",
       "severity": "MEDIUM",
-      "message": "Repository max_cyclomatic_complexity (44.0) exceeds policy threshold (20.0).",
+      "message": "Repository max_cyclomatic_complexity (42.0) exceeds policy threshold (20.0).",
       "source_component": "posthog/client.py",
       "target_component": "max_cyclomatic_complexity",
       "source_layer": "REPOSITORY",
@@ -45195,7 +45315,7 @@
       "relationship": "BUILT_BY"
     },
     {
-      "source": "eebe3b10-226c-4f96-9766-c16b311e81d3",
+      "source": "c6ae1ee1-81b7-4ca8-b1e4-8cb36be0b602",
       "source_type": "code_module",
       "target": "sdk-compliance.yml#compliance",
       "target_type": "ci_job",

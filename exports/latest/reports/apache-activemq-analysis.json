@@ -1,18 +1,18 @@
 {
   "repository": "apache/activemq",
-  "sha": "1b26966887c8f2dfe393ad349434fc20f0ce99f5",
+  "sha": "c8f0f7cc7ef6e9effcd49051c68eadf636f64a4d",
   "ecosystem": "Java",
   "metrics": {
-    "files_analyzed": 4707,
-    "loc": 797372,
-    "sloc": 496658,
+    "files_analyzed": 4709,
+    "loc": 797705,
+    "sloc": 496891,
     "component_count": 80,
     "avg_cyclomatic_complexity": 1.7,
     "max_cyclomatic_complexity": 68,
     "ast_engine": "tree-sitter",
     "avg_cognitive_complexity": 1.29,
     "max_cognitive_complexity": 144,
-    "duplication_pct": 92.75,
+    "duplication_pct": 92.74,
     "dead_code_count": 27,
     "dead_code_symbols": [
       {
@@ -431,6 +431,11 @@
       },
       {
         "source_file": "activemq-amqp/src/main/java/org/apache/activemq/transport/amqp/AmqpFrameParser.java",
+        "target_symbol": "transport",
+        "confidence": 0.8
+      },
+      {
+        "source_file": "activemq-amqp/src/main/java/org/apache/activemq/transport/amqp/AmqpFrameParser.java",
         "target_symbol": "validateFrameSize",
         "confidence": 0.8
       },
@@ -798,14 +803,9 @@
         "source_file": "activemq-amqp/src/main/java/org/apache/activemq/transport/amqp/AmqpNioSslTransportFactory.java",
         "target_symbol": "AmqpNioTransportFactory",
         "confidence": 0.8
-      },
-      {
-        "source_file": "activemq-amqp/src/main/java/org/apache/activemq/transport/amqp/AmqpNioSslTransportFactory.java",
-        "target_symbol": "ByteBuffer",
-        "confidence": 0.5
       }
     ],
-    "test_file_count": 2778,
+    "test_file_count": 2780,
     "framework": "Java Maven/Gradle",
     "fitness_passed": false,
     "fitness_violation_count": 3
@@ -2230,21 +2230,21 @@
     "overall_score": 43.99,
     "overall_grade": "F",
     "technical_debt_score": 56.01,
-    "remediation_hours": 2149.8,
+    "remediation_hours": 2157.8,
     "dimensions": {
       "code_quality": {
         "name": "Code Quality",
         "score": 30.0,
         "grade": "F",
         "weight": 0.2,
-        "details": "avg_cc=1.70, max_cc=68, duplication=92.75%, dead_code=27"
+        "details": "avg_cc=1.70, max_cc=68, duplication=92.74%, dead_code=27"
       },
       "security": {
         "name": "Security",
         "score": 0.0,
         "grade": "F",
         "weight": 0.2,
-        "details": "vulnerabilities=2062, secrets=0, pipeline_security_findings=4"
+        "details": "vulnerabilities=2070, secrets=0, pipeline_security_findings=4"
       },
       "maintainability": {
         "name": "Maintainability",
@@ -6121,9 +6121,9 @@
     },
     {
       "name": "org.apache.groovy:groovy",
-      "version": "6.0.1",
+      "version": "6.0.2",
       "ecosystem": "Maven",
-      "purl": "pkg:maven/org.apache.groovy/groovy@6.0.1",
+      "purl": "pkg:maven/org.apache.groovy/groovy@6.0.2",
       "manifest_file": "activemq-openwire-generator/pom.xml",
       "line": 32,
       "is_direct": true,
@@ -6134,9 +6134,9 @@
     },
     {
       "name": "org.apache.groovy:groovy-ant",
-      "version": "6.0.1",
+      "version": "6.0.2",
       "ecosystem": "Maven",
-      "purl": "pkg:maven/org.apache.groovy/groovy-ant@6.0.1",
+      "purl": "pkg:maven/org.apache.groovy/groovy-ant@6.0.2",
       "manifest_file": "activemq-openwire-generator/pom.xml",
       "line": 37,
       "is_direct": true,
@@ -7311,6 +7311,7 @@
       "latest_version": null,
       "vulnerability_ids": [
         "GHSA-36p3-wjmg-h94x",
+        "GHSA-96vf-qc2m-7q49",
         "GHSA-hh26-6xwr-ggv7"
       ]
     },
@@ -7916,6 +7917,7 @@
       "latest_version": null,
       "vulnerability_ids": [
         "GHSA-36p3-wjmg-h94x",
+        "GHSA-96vf-qc2m-7q49",
         "GHSA-hh26-6xwr-ggv7"
       ]
     },
@@ -9679,6 +9681,7 @@
         "GHSA-2wrp-6fg6-hmc5",
         "GHSA-4gc7-5j7h-4qph",
         "GHSA-4wrc-f8pq-fpqp",
+        "GHSA-53cv-4frm-9p27",
         "GHSA-549f-4rpc-3rw9",
         "GHSA-6r3c-xf4w-jxjm",
         "GHSA-6v7w-535j-rq5m",
@@ -9716,6 +9719,7 @@
         "GHSA-8wx2-9q48-vm9r",
         "GHSA-957g-f97v-vppc",
         "GHSA-cjpg-rgq5-fr37",
+        "GHSA-cqhh-73qg-8434",
         "GHSA-cx7f-g6mp-7hqm",
         "GHSA-f93f-g33r-8pcp",
         "GHSA-ff7p-jqjm-v66h",
@@ -10500,6 +10504,7 @@
         "GHSA-8wx2-9q48-vm9r",
         "GHSA-957g-f97v-vppc",
         "GHSA-cjpg-rgq5-fr37",
+        "GHSA-cqhh-73qg-8434",
         "GHSA-cx7f-g6mp-7hqm",
         "GHSA-f93f-g33r-8pcp",
         "GHSA-ff7p-jqjm-v66h",
@@ -10532,6 +10537,7 @@
         "GHSA-2wrp-6fg6-hmc5",
         "GHSA-4gc7-5j7h-4qph",
         "GHSA-4wrc-f8pq-fpqp",
+        "GHSA-53cv-4frm-9p27",
         "GHSA-549f-4rpc-3rw9",
         "GHSA-6r3c-xf4w-jxjm",
         "GHSA-6v7w-535j-rq5m",
@@ -11785,6 +11791,7 @@
         "GHSA-2wrp-6fg6-hmc5",
         "GHSA-4gc7-5j7h-4qph",
         "GHSA-4wrc-f8pq-fpqp",
+        "GHSA-53cv-4frm-9p27",
         "GHSA-549f-4rpc-3rw9",
         "GHSA-6r3c-xf4w-jxjm",
         "GHSA-6v7w-535j-rq5m",
@@ -11822,6 +11829,7 @@
         "GHSA-8wx2-9q48-vm9r",
         "GHSA-957g-f97v-vppc",
         "GHSA-cjpg-rgq5-fr37",
+        "GHSA-cqhh-73qg-8434",
         "GHSA-cx7f-g6mp-7hqm",
         "GHSA-f93f-g33r-8pcp",
         "GHSA-ff7p-jqjm-v66h",
@@ -26853,6 +26861,19 @@
       "line": 62
     },
     {
+      "id": "GHSA-96vf-qc2m-7q49",
+      "package": "org.springframework:spring-beans",
+      "purl": "pkg:maven/org.springframework/spring-beans",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "activemq-runtime-config/pom.xml",
+      "line": 62
+    },
+    {
       "id": "GHSA-hh26-6xwr-ggv7",
       "package": "org.springframework:spring-beans",
       "purl": "pkg:maven/org.springframework/spring-beans",
@@ -27946,6 +27967,19 @@
     },
     {
       "id": "GHSA-36p3-wjmg-h94x",
+      "package": "org.springframework:spring-beans",
+      "purl": "pkg:maven/org.springframework/spring-beans",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "activemq-spring/pom.xml",
+      "line": 173
+    },
+    {
+      "id": "GHSA-96vf-qc2m-7q49",
       "package": "org.springframework:spring-beans",
       "purl": "pkg:maven/org.springframework/spring-beans",
       "installed_version": "",
@@ -31754,6 +31788,19 @@
       "line": 233
     },
     {
+      "id": "GHSA-53cv-4frm-9p27",
+      "package": "org.springframework:spring-web",
+      "purl": "pkg:maven/org.springframework/spring-web",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "activemq-web-console/pom.xml",
+      "line": 233
+    },
+    {
       "id": "GHSA-549f-4rpc-3rw9",
       "package": "org.springframework:spring-web",
       "purl": "pkg:maven/org.springframework/spring-web",
@@ -32041,6 +32088,19 @@
     },
     {
       "id": "GHSA-cjpg-rgq5-fr37",
+      "package": "org.springframework:spring-webmvc",
+      "purl": "pkg:maven/org.springframework/spring-webmvc",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "activemq-web-console/pom.xml",
+      "line": 238
+    },
+    {
+      "id": "GHSA-cqhh-73qg-8434",
       "package": "org.springframework:spring-webmvc",
       "purl": "pkg:maven/org.springframework/spring-webmvc",
       "installed_version": "",
@@ -34328,6 +34388,19 @@
       "line": 108
     },
     {
+      "id": "GHSA-cqhh-73qg-8434",
+      "package": "org.springframework:spring-webmvc",
+      "purl": "pkg:maven/org.springframework/spring-webmvc",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "activemq-web/pom.xml",
+      "line": 108
+    },
+    {
       "id": "GHSA-cx7f-g6mp-7hqm",
       "package": "org.springframework:spring-webmvc",
       "purl": "pkg:maven/org.springframework/spring-webmvc",
@@ -34550,6 +34623,19 @@
     },
     {
       "id": "GHSA-4wrc-f8pq-fpqp",
+      "package": "org.springframework:spring-web",
+      "purl": "pkg:maven/org.springframework/spring-web",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "activemq-web/pom.xml",
+      "line": 113
+    },
+    {
+      "id": "GHSA-53cv-4frm-9p27",
       "package": "org.springframework:spring-web",
       "purl": "pkg:maven/org.springframework/spring-web",
       "installed_version": "",
@@ -36603,6 +36689,19 @@
       "line": 373
     },
     {
+      "id": "GHSA-53cv-4frm-9p27",
+      "package": "org.springframework:spring-web",
+      "purl": "pkg:maven/org.springframework/spring-web",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "assembly/pom.xml",
+      "line": 373
+    },
+    {
       "id": "GHSA-549f-4rpc-3rw9",
       "package": "org.springframework:spring-web",
       "purl": "pkg:maven/org.springframework/spring-web",
@@ -36890,6 +36989,19 @@
     },
     {
       "id": "GHSA-cjpg-rgq5-fr37",
+      "package": "org.springframework:spring-webmvc",
+      "purl": "pkg:maven/org.springframework/spring-webmvc",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "assembly/pom.xml",
+      "line": 377
+    },
+    {
+      "id": "GHSA-cqhh-73qg-8434",
       "package": "org.springframework:spring-webmvc",
       "purl": "pkg:maven/org.springframework/spring-webmvc",
       "installed_version": "",
@@ -39729,7 +39841,7 @@
       "rule_id": "ATRUSS-ARCH-005",
       "type": "COMPLEXITY_THRESHOLD",
       "severity": "MEDIUM",
-      "message": "Repository duplication_pct (92.75) exceeds policy threshold (15.0).",
+      "message": "Repository duplication_pct (92.74) exceeds policy threshold (15.0).",
       "source_component": "activemq-broker/src/main/java/org/apache/activemq/broker/region/Queue.java",
       "target_component": "duplication_pct",
       "source_layer": "REPOSITORY",

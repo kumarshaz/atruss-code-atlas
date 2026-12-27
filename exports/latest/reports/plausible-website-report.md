@@ -6,7 +6,7 @@ description: Arc42 and Pipeline report for plausible/website
 # Repository Architecture Analysis: plausible/website
 
 ## Metadata
-- **SHA**: `64714c1d9ffe3666f97dca3502dafedc3365d4b7`
+- **SHA**: `7991b617a0d360607a86f428ec771f2cdf90063d`
 - **Primary Ecosystem**: Ruby
 
 ## Quality Metrics
@@ -32,7 +32,7 @@ description: Arc42 and Pipeline report for plausible/website
 
 ## Context
 - **Repository**: `plausible/website`
-- **SHA**: `64714c1d9ffe3666f97dca3502dafedc3365d4b7`
+- **SHA**: `7991b617a0d360607a86f428ec771f2cdf90063d`
 - **Ecosystem**: Ruby
 - **Framework**: Ruby
 
@@ -56,14 +56,14 @@ graph TD;
 
 ## 6-Dimension Repository Scorecard
 
-- **Overall Grade**: `D` (67.44/100)
-- **Technical Debt Score**: 32.56
-- **Estimated Remediation Effort**: 73.14h
+- **Overall Grade**: `D` (67.51/100)
+- **Technical Debt Score**: 32.49
+- **Estimated Remediation Effort**: 73.12h
 
 | Dimension | Grade | Score | Weight | Details |
 | :--- | :---: | :---: | :---: | :--- |
 | Code Quality | `A` | 100.00 | 0.20 | avg_cc=0.00, max_cc=0, duplication=0.00%, dead_code=0 |
-| Dependency Health | `A` | 95.26 | 0.15 | dependencies=211, outdated=0, vulnerable=20, has_lockfile=True |
+| Dependency Health | `A` | 95.73 | 0.15 | dependencies=211, outdated=0, vulnerable=18, has_lockfile=True |
 | Maintainability | `A` | 100.00 | 0.15 | avg_cognitive=0.00, max_cognitive=0, fitness_violations=0, oversized_files=0 |
 | Pipeline Health | `B` | 81.00 | 0.15 | workflows=1, operational_antipatterns=2, parallel_branches=True |
 | Security | `F` | 0.00 | 0.20 | vulnerabilities=62, secrets=0, pipeline_security_findings=0 |
@@ -87,6 +87,8 @@ graph TD;
 - **[MEDIUM] `GHSA-566m-qj78-rww5`** `postcss` `7.0.35` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-566m-qj78-rww5`** `postcss` `6.0.23` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-5p4m-2wfm-xmqj`** `js-yaml` `3.14.1` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-67xj-gfww-g738`** `postcss-selector-parser` `6.0.4` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-67xj-gfww-g738`** `postcss-selector-parser` `6.0.10` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-68fv-2mgg-jv7q`** `source-map-js` `1.0.2` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-6f62-3596-g6w7`** `webrick` `1.7` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-6g55-p6wh-862q`** `postcss` `7.0.32` (fixed: `none`, UNREACHABLE_DORMANT)
@@ -102,8 +104,6 @@ graph TD;
 - **[MEDIUM] `GHSA-7r86-cg39-jmmj`** `minimatch` `3.0.4` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-952p-6rrq-rcjv`** `micromatch` `4.0.2` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-c2c7-rcm5-vvqj`** `picomatch` `2.2.2` (fixed: `none`, UNREACHABLE_DORMANT)
-- **[MEDIUM] `GHSA-c6wh-w8c3-cv3g`** `glob` `7.1.6` (fixed: `none`, UNREACHABLE_DORMANT)
-- **[MEDIUM] `GHSA-c6wh-w8c3-cv3g`** `glob` `7.2.0` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-c83g-rgw3-j3cx`** `browserslist` `4.20.2` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-f886-m6hf-6m8v`** `brace-expansion` `1.1.11` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-f8q6-p94x-37v3`** `minimatch` `3.0.4` (fixed: `none`, UNREACHABLE_DORMANT)
@@ -158,7 +158,7 @@ flowchart LR
     classDef atlasJob fill:#171c22,stroke:#8d9199,stroke-width:1px,color:#dfe3eb
     classDef atlasTarget fill:#005227,stroke:#8bd99b,stroke-width:1.5px,color:#a7f6b6
     subgraph code_modules["Code Modules"]
-        mod_8c8d1ef0_76b4_482b_abc1_1531dd2d6c9a["8c8d1ef0-76b4-482b-abc1-1531dd2d6c9a"]:::atlasCategory
+        mod_6e351481_e7e1_45c8_8d5b_d83bc0d58a2b["6e351481-e7e1-45c8-8d5b-d83bc0d58a2b"]:::atlasCategory
     end
     subgraph build_artifacts["Build Artifacts / Containers"]
         art_Dockerfile["Dockerfile"]:::atlasWorkflow
@@ -174,11 +174,11 @@ flowchart LR
     end
     job_jekyll_yml_deploy -->|DEPLOYS_TO| env_production
     job_jekyll_yml_upload -->|DEPLOYS_TO| env_production
-    mod_8c8d1ef0_76b4_482b_abc1_1531dd2d6c9a -->|BUILT_BY| job_jekyll_yml_build
-    mod_8c8d1ef0_76b4_482b_abc1_1531dd2d6c9a -->|DEPLOYED_BY| job_jekyll_yml_deploy
-    mod_8c8d1ef0_76b4_482b_abc1_1531dd2d6c9a -->|DEPLOYED_BY| job_jekyll_yml_upload
-    mod_8c8d1ef0_76b4_482b_abc1_1531dd2d6c9a -->|PACKAGED_BY| art_Dockerfile
-    mod_8c8d1ef0_76b4_482b_abc1_1531dd2d6c9a -->|PACKAGED_BY| art_docker_compose_yml
+    mod_6e351481_e7e1_45c8_8d5b_d83bc0d58a2b -->|BUILT_BY| job_jekyll_yml_build
+    mod_6e351481_e7e1_45c8_8d5b_d83bc0d58a2b -->|DEPLOYED_BY| job_jekyll_yml_deploy
+    mod_6e351481_e7e1_45c8_8d5b_d83bc0d58a2b -->|DEPLOYED_BY| job_jekyll_yml_upload
+    mod_6e351481_e7e1_45c8_8d5b_d83bc0d58a2b -->|PACKAGED_BY| art_Dockerfile
+    mod_6e351481_e7e1_45c8_8d5b_d83bc0d58a2b -->|PACKAGED_BY| art_docker_compose_yml
     art_Dockerfile -->|DEPLOYED_BY| job_jekyll_yml_deploy
     art_Dockerfile -->|DEPLOYED_BY| job_jekyll_yml_upload
     art_docker_compose_yml -->|DEPLOYED_BY| job_jekyll_yml_deploy
@@ -187,11 +187,11 @@ flowchart LR
 
 - `jekyll.yml#deploy` (ci_job) --[DEPLOYS_TO]--> `production` (environment)
 - `jekyll.yml#upload` (ci_job) --[DEPLOYS_TO]--> `production` (environment)
-- `8c8d1ef0-76b4-482b-abc1-1531dd2d6c9a` (code_module) --[BUILT_BY]--> `jekyll.yml#build` (ci_job)
-- `8c8d1ef0-76b4-482b-abc1-1531dd2d6c9a` (code_module) --[DEPLOYED_BY]--> `jekyll.yml#deploy` (ci_job)
-- `8c8d1ef0-76b4-482b-abc1-1531dd2d6c9a` (code_module) --[DEPLOYED_BY]--> `jekyll.yml#upload` (ci_job)
-- `8c8d1ef0-76b4-482b-abc1-1531dd2d6c9a` (code_module) --[PACKAGED_BY]--> `Dockerfile` (container)
-- `8c8d1ef0-76b4-482b-abc1-1531dd2d6c9a` (code_module) --[PACKAGED_BY]--> `docker-compose.yml` (container)
+- `6e351481-e7e1-45c8-8d5b-d83bc0d58a2b` (code_module) --[BUILT_BY]--> `jekyll.yml#build` (ci_job)
+- `6e351481-e7e1-45c8-8d5b-d83bc0d58a2b` (code_module) --[DEPLOYED_BY]--> `jekyll.yml#deploy` (ci_job)
+- `6e351481-e7e1-45c8-8d5b-d83bc0d58a2b` (code_module) --[DEPLOYED_BY]--> `jekyll.yml#upload` (ci_job)
+- `6e351481-e7e1-45c8-8d5b-d83bc0d58a2b` (code_module) --[PACKAGED_BY]--> `Dockerfile` (container)
+- `6e351481-e7e1-45c8-8d5b-d83bc0d58a2b` (code_module) --[PACKAGED_BY]--> `docker-compose.yml` (container)
 - `Dockerfile` (container) --[DEPLOYED_BY]--> `jekyll.yml#deploy` (ci_job)
 - `Dockerfile` (container) --[DEPLOYED_BY]--> `jekyll.yml#upload` (ci_job)
 - `docker-compose.yml` (container) --[DEPLOYED_BY]--> `jekyll.yml#deploy` (ci_job)

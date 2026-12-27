@@ -6,7 +6,7 @@ description: Arc42 and Pipeline report for TryGhost/knex-migrator
 # Repository Architecture Analysis: TryGhost/knex-migrator
 
 ## Metadata
-- **SHA**: `9e6f0d3e2bb7fe3fb9a46d1dacae24ac02e5f508`
+- **SHA**: `7b40a8639b6269f6cab4ad1b1c46c7f1e3872867`
 - **Primary Ecosystem**: JavaScript/TypeScript
 
 ## Quality Metrics
@@ -33,7 +33,7 @@ description: Arc42 and Pipeline report for TryGhost/knex-migrator
 
 ## Context
 - **Repository**: `TryGhost/knex-migrator`
-- **SHA**: `9e6f0d3e2bb7fe3fb9a46d1dacae24ac02e5f508`
+- **SHA**: `7b40a8639b6269f6cab4ad1b1c46c7f1e3872867`
 - **Ecosystem**: JavaScript/TypeScript
 - **Framework**: TypeScript
 
@@ -95,10 +95,10 @@ graph TD;
 - `nconf` `0.13.0` (npm, `package.json`)
 - `oxfmt` `0.83.0` (npm, `package.json`)
 - `oxlint` `1.98.0` (npm, `package.json`)
-- `rimraf` `6.1.5` (npm, `package.json`)
+- `rimraf` `6.1.6` (npm, `package.json`)
 - `semver` `7.8.6` (npm, `package.json`)
 - `sinon` `22.1.0` (npm, `package.json`)
-- `typescript` `7.0.2` (npm, `package.json`)
+- `typescript` `7.1.2` (npm, `package.json`)
 - `vitest` `5.1.2` (npm, `package.json`)
 
 

@@ -6,34 +6,34 @@ description: Arc42 and Pipeline report for supabase/edge-runtime
 # Repository Architecture Analysis: supabase/edge-runtime
 
 ## Metadata
-- **SHA**: `3f1966ee823f6aa65df54668859afd386dab6ff7`
+- **SHA**: `d6a03c0c95ee37a319be1c2c652d7e96f7c0f16a`
 - **Primary Ecosystem**: JavaScript/TypeScript
 
 ## Quality Metrics
 - **ast_engine**: tree-sitter
 - **avg_cognitive_complexity**: 3.88
 - **avg_cyclomatic_complexity**: 3.33
-- **component_count**: 131
+- **component_count**: 132
 - **dead_code_count**: 199
 - **dead_code_symbols**: 50 entry(ies)
-- **duplication_pct**: 54.6
+- **duplication_pct**: 54.56
 - **file_complexities**: 25 entry(ies)
-- **files_analyzed**: 643
+- **files_analyzed**: 644
 - **fitness_passed**: False
 - **fitness_violation_count**: 3
 - **framework**: React (Vite)
 - **import_edges**: 100 entry(ies)
-- **loc**: 121509
+- **loc**: 121592
 - **max_cognitive_complexity**: 462
 - **max_cyclomatic_complexity**: 117
-- **sloc**: 93628
+- **sloc**: 93691
 - **test_file_count**: 810
 
 # Architecture: supabase/edge-runtime
 
 ## Context
 - **Repository**: `supabase/edge-runtime`
-- **SHA**: `3f1966ee823f6aa65df54668859afd386dab6ff7`
+- **SHA**: `d6a03c0c95ee37a319be1c2c652d7e96f7c0f16a`
 - **Ecosystem**: JavaScript/TypeScript
 - **Framework**: React (Vite)
 
@@ -49,33 +49,33 @@ graph TD;
   classDef atlasTarget fill:#005227,stroke:#8bd99b,stroke-width:1.5px,color:#a7f6b6
   classDef atlasAlert fill:#93000a,stroke:#ffb4ab,stroke-width:1.5px,color:#ffdad6
   classDef atlasMore fill:#252a31,stroke:#8d9199,stroke-dasharray:4 4,color:#c3c6cf
-    repo_root(["supabase/edge-runtime (131 components)"]):::atlasRoot
-    subgraph sg_dir_0_deno["deno (59)"]
+    repo_root(["supabase/edge-runtime (132 components)"]):::atlasRoot
+    subgraph sg_dir_0_crates["crates (59)"]
       direction TB
-      dir_0_deno["deno (59)"]:::atlasCategory
-      sub_0_0_cache["cache (13)"]:::atlasWorkflow
-      dir_0_deno --> sub_0_0_cache
-      sub_0_1__module_root_["(module root) (12)"]:::atlasWorkflow
-      dir_0_deno --> sub_0_1__module_root_
-      sub_0_2_util["util (12)"]:::atlasWorkflow
-      dir_0_deno --> sub_0_2_util
-      sub_0_more["+5 more submodules (22)"]:::atlasMore
-      dir_0_deno --> sub_0_more
+      dir_0_crates["crates (59)"]:::atlasCategory
+      sub_0_0_base["base (19)"]:::atlasWorkflow
+      dir_0_crates --> sub_0_0_base
+      sub_0_1_deno_facade["deno_facade (16)"]:::atlasWorkflow
+      dir_0_crates --> sub_0_1_deno_facade
+      sub_0_2_fs["fs (11)"]:::atlasWorkflow
+      dir_0_crates --> sub_0_2_fs
+      sub_0_more["+5 more submodules (13)"]:::atlasMore
+      dir_0_crates --> sub_0_more
     end
-    repo_root --> dir_0_deno
-    subgraph sg_dir_1_crates["crates (58)"]
+    repo_root --> dir_0_crates
+    subgraph sg_dir_1_deno["deno (59)"]
       direction TB
-      dir_1_crates["crates (58)"]:::atlasCategory
-      sub_1_0_base["base (19)"]:::atlasWorkflow
-      dir_1_crates --> sub_1_0_base
-      sub_1_1_deno_facade["deno_facade (16)"]:::atlasWorkflow
-      dir_1_crates --> sub_1_1_deno_facade
-      sub_1_2_fs["fs (11)"]:::atlasWorkflow
-      dir_1_crates --> sub_1_2_fs
-      sub_1_more["+5 more submodules (12)"]:::atlasMore
-      dir_1_crates --> sub_1_more
+      dir_1_deno["deno (59)"]:::atlasCategory
+      sub_1_0_cache["cache (13)"]:::atlasWorkflow
+      dir_1_deno --> sub_1_0_cache
+      sub_1_1__module_root_["(module root) (12)"]:::atlasWorkflow
+      dir_1_deno --> sub_1_1__module_root_
+      sub_1_2_util["util (12)"]:::atlasWorkflow
+      dir_1_deno --> sub_1_2_util
+      sub_1_more["+5 more submodules (22)"]:::atlasMore
+      dir_1_deno --> sub_1_more
     end
-    repo_root --> dir_1_crates
+    repo_root --> dir_1_deno
     dir_2_examples["examples (7)"]:::atlasCategory
     repo_root --> dir_2_examples
     dir_3_cli["cli (5)"]:::atlasCategory
@@ -88,10 +88,10 @@ graph TD;
 
 ## Component Details
 
-Showing top 60 representative components out of 131 across 6 module group(s):
+Showing top 60 representative components out of 132 across 6 module group(s):
 
+- **Module `crates`** (59 components — module: 40, MODULE: 16, API_ROUTE: 3)
 - **Module `deno`** (59 components — module: 59)
-- **Module `crates`** (58 components — module: 39, MODULE: 16, API_ROUTE: 3)
 - **Module `examples`** (7 components — MODULE: 3, API_ROUTE: 3, module: 1)
 - **Module `cli`** (5 components — module: 5)
 - **Module `ext`** (1 components — SERVICE: 1)
@@ -160,22 +160,22 @@ Showing top 60 representative components out of 131 across 6 module group(s):
 
 ## 6-Dimension Repository Scorecard
 
-- **Overall Grade**: `F` (35.55/100)
-- **Technical Debt Score**: 64.45
-- **Estimated Remediation Effort**: 1440.78h
+- **Overall Grade**: `F` (35.57/100)
+- **Technical Debt Score**: 64.43
+- **Estimated Remediation Effort**: 1443.77h
 
 | Dimension | Grade | Score | Weight | Details |
 | :--- | :---: | :---: | :---: | :--- |
-| Code Quality | `F` | 28.68 | 0.20 | avg_cc=3.33, max_cc=117, duplication=54.60%, dead_code=199 |
-| Dependency Health | `A` | 91.79 | 0.15 | dependencies=1644, outdated=0, vulnerable=270, has_lockfile=True |
+| Code Quality | `F` | 28.68 | 0.20 | avg_cc=3.33, max_cc=117, duplication=54.56%, dead_code=199 |
+| Dependency Health | `A` | 91.91 | 0.15 | dependencies=1644, outdated=0, vulnerable=266, has_lockfile=True |
 | Maintainability | `F` | 37.00 | 0.15 | avg_cognitive=3.88, max_cognitive=462, fitness_violations=3, oversized_files=21 |
 | Pipeline Health | `F` | 0.00 | 0.15 | workflows=6, operational_antipatterns=20, parallel_branches=True |
-| Security | `F` | 0.00 | 0.20 | vulnerabilities=1301, secrets=5, pipeline_security_findings=0 |
+| Security | `F` | 0.00 | 0.20 | vulnerabilities=1304, secrets=5, pipeline_security_findings=0 |
 | Test Coverage | `C` | 70.00 | 0.15 | coverage=unavailable, ci_test_job=True, test_files_detected=True |
 
 ## Architecture Fitness & Workspace Boundaries
 
-- **[MEDIUM] `ATRUSS-ARCH-005` (COMPLEXITY_THRESHOLD)**: Repository duplication_pct (54.6) exceeds policy threshold (15.0).
+- **[MEDIUM] `ATRUSS-ARCH-005` (COMPLEXITY_THRESHOLD)**: Repository duplication_pct (54.56) exceeds policy threshold (15.0).
 - **[MEDIUM] `ATRUSS-ARCH-005` (COMPLEXITY_THRESHOLD)**: Repository max_cognitive_complexity (462.0) exceeds policy threshold (25.0).
 - **[MEDIUM] `ATRUSS-ARCH-005` (COMPLEXITY_THRESHOLD)**: Repository max_cyclomatic_complexity (117.0) exceeds policy threshold (20.0).
 
@@ -201,7 +201,7 @@ Showing top 60 representative components out of 131 across 6 module group(s):
 
 ## Supply Chain Dependencies, Vulnerabilities & Secrets
 
-- **Dependencies Parsed**: 1644 | **Vulnerabilities**: 1301 | **Secrets**: 5
+- **Dependencies Parsed**: 1644 | **Vulnerabilities**: 1304 | **Secrets**: 5
 
 ### Known Vulnerabilities (OSV)
 - **[MEDIUM] `GHSA-2367-c296-3mp2`** `tar` `` (fixed: `none`, REACHABLE_FROM_CI)
@@ -296,7 +296,7 @@ flowchart LR
     classDef atlasTarget fill:#005227,stroke:#8bd99b,stroke-width:1.5px,color:#a7f6b6
     subgraph code_modules["Code Modules"]
         mod__devcontainer[".devcontainer"]:::atlasCategory
-        mod_1f5dd095_50ed_41d5_b164_b4648da07d9f["1f5dd095-50ed-41d5-b164-b4648da07d9f"]:::atlasCategory
+        mod_3e231a3b_8bcc_4daf_be79_803eb52aa609["3e231a3b-8bcc-4daf-be79-803eb52aa609"]:::atlasCategory
         mod_cli["cli"]:::atlasCategory
         mod_crates_base["crates/base"]:::atlasCategory
         mod_crates_base_test_cases_commonjs_workspace_cat["crates/base/test_cases/commonjs-workspace/cat"]:::atlasCategory
@@ -314,8 +314,8 @@ flowchart LR
         job_release_yml_publish_arm["release.yml#publish_arm"]:::atlasJob
     end
     mod__devcontainer -->|PACKAGED_BY| art__devcontainer_Dockerfile
-    mod_1f5dd095_50ed_41d5_b164_b4648da07d9f -->|DEPLOYED_BY| job_release_yml_publish_arm
-    mod_1f5dd095_50ed_41d5_b164_b4648da07d9f -->|PACKAGED_BY| art_Dockerfile
+    mod_3e231a3b_8bcc_4daf_be79_803eb52aa609 -->|DEPLOYED_BY| job_release_yml_publish_arm
+    mod_3e231a3b_8bcc_4daf_be79_803eb52aa609 -->|PACKAGED_BY| art_Dockerfile
     mod_cli -->|BUILT_BY| job_ci_yml_cargo_clippy
     mod_crates_base -->|BUILT_BY| job_ci_yml_cargo_test
     mod_crates_base -->|PACKAGED_BY| art_Dockerfile
@@ -326,8 +326,8 @@ flowchart LR
 ```
 
 - `.devcontainer` (code_module) --[PACKAGED_BY]--> `.devcontainer/Dockerfile` (container)
-- `1f5dd095-50ed-41d5-b164-b4648da07d9f` (code_module) --[DEPLOYED_BY]--> `release.yml#publish_arm` (ci_job)
-- `1f5dd095-50ed-41d5-b164-b4648da07d9f` (code_module) --[PACKAGED_BY]--> `Dockerfile` (container)
+- `3e231a3b-8bcc-4daf-be79-803eb52aa609` (code_module) --[DEPLOYED_BY]--> `release.yml#publish_arm` (ci_job)
+- `3e231a3b-8bcc-4daf-be79-803eb52aa609` (code_module) --[PACKAGED_BY]--> `Dockerfile` (container)
 - `cli` (code_module) --[BUILT_BY]--> `ci.yml#cargo-clippy` (ci_job)
 - `crates/base` (code_module) --[BUILT_BY]--> `ci.yml#cargo-test` (ci_job)
 - `crates/base` (code_module) --[PACKAGED_BY]--> `Dockerfile` (container)

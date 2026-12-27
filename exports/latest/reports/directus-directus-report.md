@@ -6,34 +6,34 @@ description: Arc42 and Pipeline report for directus/directus
 # Repository Architecture Analysis: directus/directus
 
 ## Metadata
-- **SHA**: `0eb92cb17d28074ea2517bae94943eacf831e31c`
+- **SHA**: `7ef25318fc81c6d713b03e8ba2cc78ee1989facf`
 - **Primary Ecosystem**: JavaScript/TypeScript
 
 ## Quality Metrics
 - **ast_engine**: tree-sitter
-- **avg_cognitive_complexity**: 5.05
-- **avg_cyclomatic_complexity**: 4.22
+- **avg_cognitive_complexity**: 4.93
+- **avg_cyclomatic_complexity**: 4.19
 - **component_count**: 438
 - **dead_code_count**: 65
 - **dead_code_symbols**: 50 entry(ies)
-- **duplication_pct**: 87.74
+- **duplication_pct**: 87.75
 - **file_complexities**: 25 entry(ies)
-- **files_analyzed**: 3531
+- **files_analyzed**: 3537
 - **fitness_passed**: False
 - **fitness_violation_count**: 3
 - **framework**: React (Vite)
 - **import_edges**: 100 entry(ies)
-- **loc**: 430638
-- **max_cognitive_complexity**: 348
+- **loc**: 431195
+- **max_cognitive_complexity**: 167
 - **max_cyclomatic_complexity**: 81
-- **sloc**: 340306
-- **test_file_count**: 1413
+- **sloc**: 340744
+- **test_file_count**: 1417
 
 # Architecture: directus/directus
 
 ## Context
 - **Repository**: `directus/directus`
-- **SHA**: `0eb92cb17d28074ea2517bae94943eacf831e31c`
+- **SHA**: `7ef25318fc81c6d713b03e8ba2cc78ee1989facf`
 - **Ecosystem**: JavaScript/TypeScript
 - **Framework**: React (Vite)
 
@@ -157,23 +157,23 @@ Showing top 60 representative components out of 438 across 7 module group(s):
 
 ## 6-Dimension Repository Scorecard
 
-- **Overall Grade**: `F` (34.41/100)
-- **Technical Debt Score**: 65.59
-- **Estimated Remediation Effort**: 1305.20h
+- **Overall Grade**: `F` (34.46/100)
+- **Technical Debt Score**: 65.54
+- **Estimated Remediation Effort**: 1315.18h
 
 | Dimension | Grade | Score | Weight | Details |
 | :--- | :---: | :---: | :---: | :--- |
-| Code Quality | `F` | 25.12 | 0.20 | avg_cc=4.22, max_cc=81, duplication=87.74%, dead_code=65 |
+| Code Quality | `F` | 25.24 | 0.20 | avg_cc=4.19, max_cc=81, duplication=87.75%, dead_code=65 |
 | Dependency Health | `C` | 73.06 | 0.15 | dependencies=754, outdated=0, vulnerable=180, has_lockfile=False |
-| Maintainability | `F` | 36.85 | 0.15 | avg_cognitive=5.05, max_cognitive=348, fitness_violations=3, oversized_files=16 |
+| Maintainability | `F` | 37.00 | 0.15 | avg_cognitive=4.93, max_cognitive=167, fitness_violations=3, oversized_files=16 |
 | Pipeline Health | `F` | 16.00 | 0.15 | workflows=17, operational_antipatterns=24, parallel_branches=True |
-| Security | `F` | 0.00 | 0.20 | vulnerabilities=1160, secrets=0, pipeline_security_findings=36 |
+| Security | `F` | 0.00 | 0.20 | vulnerabilities=1170, secrets=0, pipeline_security_findings=36 |
 | Test Coverage | `C` | 70.00 | 0.15 | coverage=unavailable, ci_test_job=True, test_files_detected=True |
 
 ## Architecture Fitness & Workspace Boundaries
 
-- **[MEDIUM] `ATRUSS-ARCH-005` (COMPLEXITY_THRESHOLD)**: Repository duplication_pct (87.74) exceeds policy threshold (15.0).
-- **[MEDIUM] `ATRUSS-ARCH-005` (COMPLEXITY_THRESHOLD)**: Repository max_cognitive_complexity (348.0) exceeds policy threshold (25.0).
+- **[MEDIUM] `ATRUSS-ARCH-005` (COMPLEXITY_THRESHOLD)**: Repository duplication_pct (87.75) exceeds policy threshold (15.0).
+- **[MEDIUM] `ATRUSS-ARCH-005` (COMPLEXITY_THRESHOLD)**: Repository max_cognitive_complexity (167.0) exceeds policy threshold (25.0).
 - **[MEDIUM] `ATRUSS-ARCH-005` (COMPLEXITY_THRESHOLD)**: Repository max_cyclomatic_complexity (81.0) exceeds policy threshold (20.0).
 
 ### Workspace Packages
@@ -219,7 +219,7 @@ Showing top 60 representative components out of 438 across 7 module group(s):
 
 ## Supply Chain Dependencies, Vulnerabilities & Secrets
 
-- **Dependencies Parsed**: 754 | **Vulnerabilities**: 1160 | **Secrets**: 0
+- **Dependencies Parsed**: 754 | **Vulnerabilities**: 1170 | **Secrets**: 0
 
 ### Known Vulnerabilities (OSV)
 - **[MEDIUM] `GHSA-22rr-f3p8-5gf8`** `directus` `` (fixed: `none`, REACHABLE_FROM_RUNTIME)
@@ -227,6 +227,10 @@ Showing top 60 representative components out of 438 across 7 module group(s):
 - **[MEDIUM] `GHSA-23hp-3jrh-7fpw`** `tar` `` (fixed: `none`, REACHABLE_FROM_RUNTIME)
 - **[MEDIUM] `GHSA-25mm-r35j-6hgm`** `tar` `` (fixed: `none`, REACHABLE_FROM_RUNTIME)
 - **[MEDIUM] `GHSA-268h-hp4c-crq3`** `nodemailer` `` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-26pv-57r2-4g6r`** `axios` `` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-26pv-57r2-4g6r`** `axios` `` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-26pv-57r2-4g6r`** `axios` `` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-26pv-57r2-4g6r`** `axios` `` (fixed: `none`, REACHABLE_FROM_RUNTIME)
 - **[MEDIUM] `GHSA-2883-xcg3-v3hh`** `js-yaml` `` (fixed: `none`, REACHABLE_FROM_RUNTIME)
 - **[MEDIUM] `GHSA-2883-xcg3-v3hh`** `js-yaml` `` (fixed: `none`, REACHABLE_FROM_RUNTIME)
 - **[MEDIUM] `GHSA-2883-xcg3-v3hh`** `js-yaml` `` (fixed: `none`, REACHABLE_FROM_RUNTIME)
@@ -255,13 +259,9 @@ Showing top 60 representative components out of 438 across 7 module group(s):
 - **[MEDIUM] `GHSA-2jfj-6hjv-fm6j`** `undici` `` (fixed: `none`, REACHABLE_FROM_RUNTIME)
 - **[MEDIUM] `GHSA-2jfj-6hjv-fm6j`** `undici` `` (fixed: `none`, REACHABLE_FROM_RUNTIME)
 - **[MEDIUM] `GHSA-2jjq-x548-rhpv`** `isolated-vm` `` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-2m3w-6mh6-8j3w`** `papaparse` `` (fixed: `none`, REACHABLE_FROM_RUNTIME)
 - **[MEDIUM] `GHSA-2m5v-pch6-74hx`** `undici` `` (fixed: `none`, REACHABLE_FROM_RUNTIME)
 - **[MEDIUM] `GHSA-2m5v-pch6-74hx`** `undici` `` (fixed: `none`, REACHABLE_FROM_RUNTIME)
-- **[MEDIUM] `GHSA-2m5v-pch6-74hx`** `undici` `` (fixed: `none`, REACHABLE_FROM_RUNTIME)
-- **[MEDIUM] `GHSA-2mhh-w6q8-5hxw`** `ws` `` (fixed: `none`, REACHABLE_FROM_RUNTIME)
-- **[MEDIUM] `GHSA-2mjp-6q6p-2qxm`** `undici` `` (fixed: `none`, REACHABLE_FROM_RUNTIME)
-- **[MEDIUM] `GHSA-2mjp-6q6p-2qxm`** `undici` `` (fixed: `none`, REACHABLE_FROM_RUNTIME)
-- **[MEDIUM] `GHSA-2mjp-6q6p-2qxm`** `undici` `` (fixed: `none`, REACHABLE_FROM_RUNTIME)
 
 ### Inventory Sample
 - `@ai-sdk/anthropic` `*` (npm, `api/package.json`)
@@ -306,10 +306,10 @@ flowchart LR
     classDef atlasJob fill:#171c22,stroke:#8d9199,stroke-width:1px,color:#dfe3eb
     classDef atlasTarget fill:#005227,stroke:#8bd99b,stroke-width:1.5px,color:#a7f6b6
     subgraph code_modules["Code Modules"]
+        mod_6fb7198e_14dd_4d33_8566_738161c1bee0["6fb7198e-14dd-4d33-8566-738161c1bee0"]:::atlasCategory
         mod_api["api"]:::atlasCategory
         mod_app["app"]:::atlasCategory
         mod_directus["directus"]:::atlasCategory
-        mod_ffa96703_8a87_4824_bfc9_b1660ee9f0dc["ffa96703-8a87-4824-bfc9-b1660ee9f0dc"]:::atlasCategory
         mod_packages_extensions_sdk_templates_common_typescript_config["packages/extensions-sdk/templates/common/typescript/config"]:::atlasCategory
         mod_packages_extensions_src_node["packages/extensions/src/node"]:::atlasCategory
         mod_packages_memory_test["packages/memory/test"]:::atlasCategory
@@ -329,6 +329,12 @@ flowchart LR
         job_release_yml_build_images["release.yml#build-images"]:::atlasJob
         job_release_yml_generate_sbom["release.yml#generate-sbom"]:::atlasJob
     end
+    mod_6fb7198e_14dd_4d33_8566_738161c1bee0 -->|BUILT_BY| job_release_yml_build_images
+    mod_6fb7198e_14dd_4d33_8566_738161c1bee0 -->|BUILT_BY| job_release_yml_generate_sbom
+    mod_6fb7198e_14dd_4d33_8566_738161c1bee0 -->|PACKAGED_BY| art_____matrix_variant_file___
+    mod_6fb7198e_14dd_4d33_8566_738161c1bee0 -->|PACKAGED_BY| art_Dockerfile
+    mod_6fb7198e_14dd_4d33_8566_738161c1bee0 -->|PACKAGED_BY| art_Dockerfile_dhi
+    mod_6fb7198e_14dd_4d33_8566_738161c1bee0 -->|PACKAGED_BY| art_docker_compose_yml
     mod_api -->|DEPLOYED_BY| job_prepare_release_yml_prepare_release
     mod_app -->|DEPLOYED_BY| job_prepare_release_yml_prepare_release
     mod_app -->|PACKAGED_BY| art_packages_memory_test_docker_compose_yml
@@ -337,12 +343,6 @@ flowchart LR
     mod_directus -->|PACKAGED_BY| art_Dockerfile
     mod_directus -->|PACKAGED_BY| art_Dockerfile_dhi
     mod_directus -->|PACKAGED_BY| art_docker_compose_yml
-    mod_ffa96703_8a87_4824_bfc9_b1660ee9f0dc -->|BUILT_BY| job_release_yml_build_images
-    mod_ffa96703_8a87_4824_bfc9_b1660ee9f0dc -->|BUILT_BY| job_release_yml_generate_sbom
-    mod_ffa96703_8a87_4824_bfc9_b1660ee9f0dc -->|PACKAGED_BY| art_____matrix_variant_file___
-    mod_ffa96703_8a87_4824_bfc9_b1660ee9f0dc -->|PACKAGED_BY| art_Dockerfile
-    mod_ffa96703_8a87_4824_bfc9_b1660ee9f0dc -->|PACKAGED_BY| art_Dockerfile_dhi
-    mod_ffa96703_8a87_4824_bfc9_b1660ee9f0dc -->|PACKAGED_BY| art_docker_compose_yml
     mod_packages_extensions_sdk_templates_common_typescript_config -->|PACKAGED_BY| art_Dockerfile
     mod_packages_extensions_sdk_templates_common_typescript_config -->|PACKAGED_BY| art_Dockerfile_dhi
     mod_packages_extensions_src_node -->|PACKAGED_BY| art_Dockerfile
@@ -361,6 +361,12 @@ flowchart LR
     art_Dockerfile -->|BUILT_BY| job_release_yml_generate_sbom
 ```
 
+- `6fb7198e-14dd-4d33-8566-738161c1bee0` (code_module) --[BUILT_BY]--> `release.yml#build-images` (ci_job)
+- `6fb7198e-14dd-4d33-8566-738161c1bee0` (code_module) --[BUILT_BY]--> `release.yml#generate-sbom` (ci_job)
+- `6fb7198e-14dd-4d33-8566-738161c1bee0` (code_module) --[PACKAGED_BY]--> `${{ matrix.variant.file }}` (container)
+- `6fb7198e-14dd-4d33-8566-738161c1bee0` (code_module) --[PACKAGED_BY]--> `Dockerfile` (container)
+- `6fb7198e-14dd-4d33-8566-738161c1bee0` (code_module) --[PACKAGED_BY]--> `Dockerfile.dhi` (container)
+- `6fb7198e-14dd-4d33-8566-738161c1bee0` (code_module) --[PACKAGED_BY]--> `docker-compose.yml` (container)
 - `api` (code_module) --[DEPLOYED_BY]--> `prepare-release.yml#prepare-release` (ci_job)
 - `app` (code_module) --[DEPLOYED_BY]--> `prepare-release.yml#prepare-release` (ci_job)
 - `app` (code_module) --[PACKAGED_BY]--> `packages/memory/test/docker-compose.yml` (container)
@@ -369,12 +375,6 @@ flowchart LR
 - `directus` (code_module) --[PACKAGED_BY]--> `Dockerfile` (container)
 - `directus` (code_module) --[PACKAGED_BY]--> `Dockerfile.dhi` (container)
 - `directus` (code_module) --[PACKAGED_BY]--> `docker-compose.yml` (container)
-- `ffa96703-8a87-4824-bfc9-b1660ee9f0dc` (code_module) --[BUILT_BY]--> `release.yml#build-images` (ci_job)
-- `ffa96703-8a87-4824-bfc9-b1660ee9f0dc` (code_module) --[BUILT_BY]--> `release.yml#generate-sbom` (ci_job)
-- `ffa96703-8a87-4824-bfc9-b1660ee9f0dc` (code_module) --[PACKAGED_BY]--> `${{ matrix.variant.file }}` (container)
-- `ffa96703-8a87-4824-bfc9-b1660ee9f0dc` (code_module) --[PACKAGED_BY]--> `Dockerfile` (container)
-- `ffa96703-8a87-4824-bfc9-b1660ee9f0dc` (code_module) --[PACKAGED_BY]--> `Dockerfile.dhi` (container)
-- `ffa96703-8a87-4824-bfc9-b1660ee9f0dc` (code_module) --[PACKAGED_BY]--> `docker-compose.yml` (container)
 - `packages/extensions-sdk/templates/common/typescript/config` (code_module) --[PACKAGED_BY]--> `Dockerfile` (container)
 - `packages/extensions-sdk/templates/common/typescript/config` (code_module) --[PACKAGED_BY]--> `Dockerfile.dhi` (container)
 - `packages/extensions/src/node` (code_module) --[PACKAGED_BY]--> `Dockerfile` (container)

@@ -6,7 +6,7 @@ description: Arc42 and Pipeline report for keycloak/terraform-provider-keycloak
 # Repository Architecture Analysis: keycloak/terraform-provider-keycloak
 
 ## Metadata
-- **SHA**: `161840648f47e4b48df260cb154113372cbde7bf`
+- **SHA**: `a1d3538af35d8aea2905c9b04b8b2058be55dff1`
 - **Primary Ecosystem**: Go
 
 ## Quality Metrics
@@ -18,22 +18,22 @@ description: Arc42 and Pipeline report for keycloak/terraform-provider-keycloak
 - **dead_code_symbols**: 0 entry(ies)
 - **duplication_pct**: 0.08
 - **file_complexities**: 7 entry(ies)
-- **files_analyzed**: 446
+- **files_analyzed**: 459
 - **fitness_passed**: True
 - **fitness_violation_count**: 0
 - **framework**: Go Service
 - **import_edges**: 0 entry(ies)
-- **loc**: 102483
+- **loc**: 104980
 - **max_cognitive_complexity**: 9
 - **max_cyclomatic_complexity**: 11
-- **sloc**: 86617
-- **test_file_count**: 180
+- **sloc**: 88749
+- **test_file_count**: 190
 
 # Architecture: keycloak/terraform-provider-keycloak
 
 ## Context
 - **Repository**: `keycloak/terraform-provider-keycloak`
-- **SHA**: `161840648f47e4b48df260cb154113372cbde7bf`
+- **SHA**: `a1d3538af35d8aea2905c9b04b8b2058be55dff1`
 - **Ecosystem**: Go
 - **Framework**: Go Service
 
@@ -50,16 +50,16 @@ graph TD;
   classDef atlasAlert fill:#93000a,stroke:#ffb4ab,stroke-width:1.5px,color:#ffdad6
   classDef atlasMore fill:#252a31,stroke:#8d9199,stroke-dasharray:4 4,color:#c3c6cf
     repo_root(["keycloak/terraform-provider-keycloak (250 components)"]):::atlasRoot
-    subgraph sg_dir_0_keycloak["keycloak (127)"]
+    subgraph sg_dir_0_keycloak["keycloak (134)"]
       direction TB
-      dir_0_keycloak["keycloak (127)"]:::atlasCategory
-      sub_0_0__module_root_["(module root) (123)"]:::atlasWorkflow
+      dir_0_keycloak["keycloak (134)"]:::atlasCategory
+      sub_0_0__module_root_["(module root) (130)"]:::atlasWorkflow
       dir_0_keycloak --> sub_0_0__module_root_
       sub_0_1_types["types (4)"]:::atlasWorkflow
       dir_0_keycloak --> sub_0_1_types
     end
     repo_root --> dir_0_keycloak
-    dir_1_provider["provider (120)"]:::atlasCategory
+    dir_1_provider["provider (113)"]:::atlasCategory
     repo_root --> dir_1_provider
     dir_2__root_["(root) (1)"]:::atlasCategory
     repo_root --> dir_2__root_
@@ -73,8 +73,8 @@ graph TD;
 
 Showing top 60 representative components out of 250 across 5 module group(s):
 
-- **Module `keycloak`** (127 components — module: 127)
-- **Module `provider`** (120 components — module: 120)
+- **Module `keycloak`** (134 components — module: 134)
+- **Module `provider`** (113 components — module: 113)
 - **Module `(root)`** (1 components — module: 1)
 - **Module `helper`** (1 components — module: 1)
 - **Module `mutex`** (1 components — module: 1)
@@ -82,9 +82,14 @@ Showing top 60 representative components out of 250 across 5 module group(s):
 - **authentication_execution** (`keycloak/authentication_execution.go`): module
 - **authentication_execution_config** (`keycloak/authentication_execution_config.go`): module
 - **authentication_execution_delete_test** (`keycloak/authentication_execution_delete_test.go`): module
+- **authentication_execution_direct_parent_test** (`keycloak/authentication_execution_direct_parent_test.go`): module
+- **authentication_execution_requirement** (`keycloak/authentication_execution_requirement.go`): module
+- **authentication_execution_requirement_test** (`keycloak/authentication_execution_requirement_test.go`): module
 - **authentication_flow** (`keycloak/authentication_flow.go`): module
+- **authentication_flow_built_in_test** (`keycloak/authentication_flow_built_in_test.go`): module
 - **authentication_subflow** (`keycloak/authentication_subflow.go`): module
 - **client_scope** (`keycloak/client_scope.go`): module
+- **client_scope_bool_attributes_test** (`keycloak/client_scope_bool_attributes_test.go`): module
 - **client_scope_consent** (`provider/client_scope_consent.go`): module
 - **client_scope_test** (`keycloak/client_scope_test.go`): module
 - **component** (`keycloak/component.go`): module
@@ -134,11 +139,6 @@ Showing top 60 representative components out of 250 across 5 module group(s):
 - **data_source_keycloak_user** (`provider/data_source_keycloak_user.go`): module
 - **data_source_keycloak_user_realm_roles** (`provider/data_source_keycloak_user_realm_roles.go`): module
 - **data_source_keycloak_user_realm_roles_test** (`provider/data_source_keycloak_user_realm_roles_test.go`): module
-- **data_source_keycloak_user_test** (`provider/data_source_keycloak_user_test.go`): module
-- **data_source_keycloak_workflow** (`provider/data_source_keycloak_workflow.go`): module
-- **default_roles** (`keycloak/default_roles.go`): module
-- **diff_suppress_test** (`provider/diff_suppress_test.go`): module
-- **error** (`keycloak/error.go`): module
 
 ## 6-Dimension Repository Scorecard
 
@@ -160,7 +160,7 @@ Showing top 60 representative components out of 250 across 5 module group(s):
 - **Dependencies Parsed**: 57 | **Vulnerabilities**: 0 | **Secrets**: 11
 
 ### Secret Findings (Redacted)
-- **[CRITICAL] `ATRUSS-SEC-004`** at `.github/workflows/test.yml:222` (`-----BEGIN ... PRIVATE KEY----- [REDACTED]`)
+- **[CRITICAL] `ATRUSS-SEC-004`** at `.github/workflows/test.yml:250` (`-----BEGIN ... PRIVATE KEY----- [REDACTED]`)
 - **[CRITICAL] `ATRUSS-SEC-004`** at `provider/provider_signed_jwt_test.go:15` (`-----BEGIN ... PRIVATE KEY----- [REDACTED]`)
 - **[CRITICAL] `ATRUSS-SEC-004`** at `provider/resource_keycloak_realm_keystore_rsa_test.go:545` (`-----BEGIN ... PRIVATE KEY----- [REDACTED]`)
 - **[CRITICAL] `ATRUSS-SEC-004`** at `provider/resource_keycloak_saml_client.go:333` (`-----BEGIN ... PRIVATE KEY----- [REDACTED]`)
@@ -173,8 +173,8 @@ Showing top 60 representative components out of 250 across 5 module group(s):
 - **[HIGH] `ATRUSS-SEC-005`** at `scripts/create-terraform-client.sh:11` (`KEYCLOAK_CLIENT_PUBLIC_CERT="MIIC***REDACTED***"`)
 
 ### Inventory Sample
-- `org.keycloak:keycloak-model-storage` `26.8.2` (Maven, `custom-user-federation-example/build.gradle`)
-- `org.keycloak:keycloak-services` `26.8.2` (Maven, `custom-user-federation-example/build.gradle`)
+- `org.keycloak:keycloak-model-storage` `26.8.4` (Maven, `custom-user-federation-example/build.gradle`)
+- `org.keycloak:keycloak-services` `26.8.4` (Maven, `custom-user-federation-example/build.gradle`)
 - `dario.cat/mergo` `1.0.2` (golang, `go.mod`)
 - `github.com/golang-jwt/jwt/v5` `5.4.0` (golang, `go.mod`)
 - `github.com/hashicorp/errwrap` `1.1.0` (golang, `go.mod`)
@@ -215,7 +215,7 @@ flowchart LR
     classDef atlasJob fill:#171c22,stroke:#8d9199,stroke-width:1px,color:#dfe3eb
     classDef atlasTarget fill:#005227,stroke:#8bd99b,stroke-width:1.5px,color:#a7f6b6
     subgraph code_modules["Code Modules"]
-        mod_8288edd9_b888_401b_aab2_35f75d7b505d["8288edd9-b888-401b-aab2-35f75d7b505d"]:::atlasCategory
+        mod_618b8430_49d3_44e9_8aca_9a66bb8040d4["618b8430-49d3-44e9-8aca-9a66bb8040d4"]:::atlasCategory
         mod_custom_user_federation_example["custom-user-federation-example"]:::atlasCategory
     end
     subgraph build_artifacts["Build Artifacts / Containers"]
@@ -231,8 +231,8 @@ flowchart LR
     subgraph ci_jobs["CI/CD Jobs"]
         job_test_yml_acceptance["test.yml#acceptance"]:::atlasJob
     end
-    mod_8288edd9_b888_401b_aab2_35f75d7b505d -->|PACKAGED_BY| art_docker_compose_mtls_yml
-    mod_8288edd9_b888_401b_aab2_35f75d7b505d -->|PACKAGED_BY| art_docker_compose_yml
+    mod_618b8430_49d3_44e9_8aca_9a66bb8040d4 -->|PACKAGED_BY| art_docker_compose_mtls_yml
+    mod_618b8430_49d3_44e9_8aca_9a66bb8040d4 -->|PACKAGED_BY| art_docker_compose_yml
     mod_custom_user_federation_example -->|BUILT_BY| job_test_yml_acceptance
     mod_custom_user_federation_example -->|PACKAGED_BY| art_docker_compose_yml
     art_example_client_authorization_policys_tf -->|BUILT_BY| job_test_yml_acceptance
@@ -243,8 +243,8 @@ flowchart LR
     art_example_workflows_tf -->|BUILT_BY| job_test_yml_acceptance
 ```
 
-- `8288edd9-b888-401b-aab2-35f75d7b505d` (code_module) --[PACKAGED_BY]--> `docker-compose-mtls.yml` (container)
-- `8288edd9-b888-401b-aab2-35f75d7b505d` (code_module) --[PACKAGED_BY]--> `docker-compose.yml` (container)
+- `618b8430-49d3-44e9-8aca-9a66bb8040d4` (code_module) --[PACKAGED_BY]--> `docker-compose-mtls.yml` (container)
+- `618b8430-49d3-44e9-8aca-9a66bb8040d4` (code_module) --[PACKAGED_BY]--> `docker-compose.yml` (container)
 - `custom-user-federation-example` (code_module) --[BUILT_BY]--> `test.yml#acceptance` (ci_job)
 - `custom-user-federation-example` (code_module) --[PACKAGED_BY]--> `docker-compose.yml` (container)
 - `example/client_authorization_policys.tf` (iac) --[BUILT_BY]--> `test.yml#acceptance` (ci_job)

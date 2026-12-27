@@ -6,7 +6,7 @@ description: Arc42 and Pipeline report for bitwarden/ai-plugins
 # Repository Architecture Analysis: bitwarden/ai-plugins
 
 ## Metadata
-- **SHA**: `ce0bf7be2a6e9a324e6c61fe5b5dd59ed074b31a`
+- **SHA**: `b9570d33a67c20bf0818a218844acc81bc09bad9`
 - **Primary Ecosystem**: JavaScript/TypeScript
 
 ## Quality Metrics
@@ -33,7 +33,7 @@ description: Arc42 and Pipeline report for bitwarden/ai-plugins
 
 ## Context
 - **Repository**: `bitwarden/ai-plugins`
-- **SHA**: `ce0bf7be2a6e9a324e6c61fe5b5dd59ed074b31a`
+- **SHA**: `b9570d33a67c20bf0818a218844acc81bc09bad9`
 - **Ecosystem**: JavaScript/TypeScript
 - **Framework**: React
 
@@ -71,17 +71,17 @@ graph TD;
 
 ## 6-Dimension Repository Scorecard
 
-- **Overall Grade**: `F` (53.36/100)
-- **Technical Debt Score**: 46.64
-- **Estimated Remediation Effort**: 54.66h
+- **Overall Grade**: `F` (53.13/100)
+- **Technical Debt Score**: 46.87
+- **Estimated Remediation Effort**: 55.72h
 
 | Dimension | Grade | Score | Weight | Details |
 | :--- | :---: | :---: | :---: | :--- |
 | Code Quality | `F` | 39.56 | 0.20 | avg_cc=4.61, max_cc=98, duplication=85.02%, dead_code=2 |
-| Dependency Health | `A` | 96.97 | 0.15 | dependencies=33, outdated=0, vulnerable=2, has_lockfile=True |
+| Dependency Health | `A` | 95.45 | 0.15 | dependencies=33, outdated=0, vulnerable=3, has_lockfile=True |
 | Maintainability | `F` | 52.00 | 0.15 | avg_cognitive=4.85, max_cognitive=137, fitness_violations=3, oversized_files=1 |
 | Pipeline Health | `B` | 84.00 | 0.15 | workflows=7, operational_antipatterns=6, parallel_branches=True |
-| Security | `F` | 0.00 | 0.20 | vulnerabilities=4, secrets=3, pipeline_security_findings=3 |
+| Security | `F` | 0.00 | 0.20 | vulnerabilities=5, secrets=3, pipeline_security_findings=3 |
 | Test Coverage | `C` | 70.00 | 0.15 | coverage=unavailable, ci_test_job=True, test_files_detected=True |
 
 ## Architecture Fitness & Workspace Boundaries
@@ -92,10 +92,11 @@ graph TD;
 
 ## Supply Chain Dependencies, Vulnerabilities & Secrets
 
-- **Dependencies Parsed**: 33 | **Vulnerabilities**: 4 | **Secrets**: 3
+- **Dependencies Parsed**: 33 | **Vulnerabilities**: 5 | **Secrets**: 3
 
 ### Known Vulnerabilities (OSV)
-- **[MEDIUM] `GHSA-c6wh-w8c3-cv3g`** `glob` `13.0.7` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-26pv-57r2-4g6r`** `axios` `1.20.0` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-6746-99mh-37fc`** `axios` `1.20.0` (fixed: `none`, REACHABLE_FROM_RUNTIME)
 - **[MEDIUM] `GHSA-c859-jr93-m5j4`** `minimatch` `10.2.6` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-g3hv-75wg-m249`** `minimatch` `10.2.6` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-qxr8-q827-836c`** `glob` `13.0.7` (fixed: `none`, UNREACHABLE_DORMANT)

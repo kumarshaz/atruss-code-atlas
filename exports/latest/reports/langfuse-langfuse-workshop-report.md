@@ -178,15 +178,15 @@ flowchart LR
     classDef atlasJob fill:#171c22,stroke:#8d9199,stroke-width:1px,color:#dfe3eb
     classDef atlasTarget fill:#005227,stroke:#8bd99b,stroke-width:1.5px,color:#a7f6b6
     subgraph code_modules["Code Modules"]
-        mod_df7a5615_5d37_4059_9e25_63a8f87f5d85["df7a5615-5d37-4059-9e25-63a8f87f5d85"]:::atlasCategory
+        mod_1d4cc0df_6005_423f_83b1_c50e23e83b4d["1d4cc0df-6005-423f-83b1-c50e23e83b4d"]:::atlasCategory
     end
     subgraph ci_jobs["CI/CD Jobs"]
         job_sync_checkpoints_yml_sync["sync-checkpoints.yml#sync"]:::atlasJob
     end
-    mod_df7a5615_5d37_4059_9e25_63a8f87f5d85 -->|BUILT_BY| job_sync_checkpoints_yml_sync
+    mod_1d4cc0df_6005_423f_83b1_c50e23e83b4d -->|BUILT_BY| job_sync_checkpoints_yml_sync
 ```
 
-- `df7a5615-5d37-4059-9e25-63a8f87f5d85` (code_module) --[BUILT_BY]--> `sync-checkpoints.yml#sync` (ci_job)
+- `1d4cc0df-6005-423f-83b1-c50e23e83b4d` (code_module) --[BUILT_BY]--> `sync-checkpoints.yml#sync` (ci_job)
 
 
 ## CI/CD Pipeline Topology

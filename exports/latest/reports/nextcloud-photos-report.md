@@ -6,34 +6,34 @@ description: Arc42 and Pipeline report for nextcloud/photos
 # Repository Architecture Analysis: nextcloud/photos
 
 ## Metadata
-- **SHA**: `9a71a6609da74bfd6ad9f80951728440279fe4c8`
+- **SHA**: `3a09f89fa31bf766338ebf4c880c0bd82081155e`
 - **Primary Ecosystem**: JavaScript/TypeScript
 
 ## Quality Metrics
 - **ast_engine**: tree-sitter
-- **avg_cognitive_complexity**: 8.34
+- **avg_cognitive_complexity**: 8.31
 - **avg_cyclomatic_complexity**: 3.87
 - **component_count**: 1
-- **dead_code_count**: 1011
+- **dead_code_count**: 1017
 - **dead_code_symbols**: 28 entry(ies)
-- **duplication_pct**: 85.19
+- **duplication_pct**: 85.12
 - **file_complexities**: 25 entry(ies)
-- **files_analyzed**: 533
+- **files_analyzed**: 547
 - **fitness_passed**: False
 - **fitness_violation_count**: 3
 - **framework**: React (Vite)
 - **import_edges**: 100 entry(ies)
-- **loc**: 35166
+- **loc**: 37249
 - **max_cognitive_complexity**: 52435
 - **max_cyclomatic_complexity**: 1051
-- **sloc**: 26902
-- **test_file_count**: 173
+- **sloc**: 28303
+- **test_file_count**: 182
 
 # Architecture: nextcloud/photos
 
 ## Context
 - **Repository**: `nextcloud/photos`
-- **SHA**: `9a71a6609da74bfd6ad9f80951728440279fe4c8`
+- **SHA**: `3a09f89fa31bf766338ebf4c880c0bd82081155e`
 - **Ecosystem**: JavaScript/TypeScript
 - **Framework**: React (Vite)
 
@@ -57,68 +57,53 @@ graph TD;
 
 ## 6-Dimension Repository Scorecard
 
-- **Overall Grade**: `F` (36.90/100)
-- **Technical Debt Score**: 63.10
-- **Estimated Remediation Effort**: 367.56h
+- **Overall Grade**: `F` (36.96/100)
+- **Technical Debt Score**: 63.04
+- **Estimated Remediation Effort**: 354.03h
 
 | Dimension | Grade | Score | Weight | Details |
 | :--- | :---: | :---: | :---: | :--- |
-| Code Quality | `F` | 26.52 | 0.20 | avg_cc=3.87, max_cc=1051, duplication=85.19%, dead_code=1011 |
-| Dependency Health | `A` | 98.67 | 0.15 | dependencies=1394, outdated=0, vulnerable=37, has_lockfile=True |
-| Maintainability | `F` | 41.98 | 0.15 | avg_cognitive=8.34, max_cognitive=52435, fitness_violations=3, oversized_files=1 |
+| Code Quality | `F` | 26.52 | 0.20 | avg_cc=3.87, max_cc=1051, duplication=85.12%, dead_code=1017 |
+| Dependency Health | `A` | 98.95 | 0.15 | dependencies=1381, outdated=0, vulnerable=29, has_lockfile=True |
+| Maintainability | `F` | 42.07 | 0.15 | avg_cognitive=8.31, max_cognitive=52435, fitness_violations=3, oversized_files=1 |
 | Pipeline Health | `F` | 0.00 | 0.15 | workflows=26, operational_antipatterns=49, parallel_branches=True |
-| Security | `F` | 0.00 | 0.20 | vulnerabilities=39, secrets=0, pipeline_security_findings=5 |
+| Security | `F` | 0.00 | 0.20 | vulnerabilities=24, secrets=0, pipeline_security_findings=5 |
 | Test Coverage | `C` | 70.00 | 0.15 | coverage=unavailable, ci_test_job=True, test_files_detected=True |
 
 ## Architecture Fitness & Workspace Boundaries
 
-- **[MEDIUM] `ATRUSS-ARCH-005` (COMPLEXITY_THRESHOLD)**: Repository duplication_pct (85.19) exceeds policy threshold (15.0).
+- **[MEDIUM] `ATRUSS-ARCH-005` (COMPLEXITY_THRESHOLD)**: Repository duplication_pct (85.12) exceeds policy threshold (15.0).
 - **[MEDIUM] `ATRUSS-ARCH-005` (COMPLEXITY_THRESHOLD)**: Repository max_cognitive_complexity (52435.0) exceeds policy threshold (25.0).
 - **[MEDIUM] `ATRUSS-ARCH-005` (COMPLEXITY_THRESHOLD)**: Repository max_cyclomatic_complexity (1051.0) exceeds policy threshold (20.0).
 
 ## Supply Chain Dependencies, Vulnerabilities & Secrets
 
-- **Dependencies Parsed**: 1394 | **Vulnerabilities**: 39 | **Secrets**: 0
+- **Dependencies Parsed**: 1381 | **Vulnerabilities**: 24 | **Secrets**: 0
 
 ### Known Vulnerabilities (OSV)
-- **[MEDIUM] `GHSA-23c5-xmqv-rm74`** `minimatch` `3.0.8` (fixed: `none`, UNREACHABLE_DORMANT)
-- **[MEDIUM] `GHSA-2g4f-4pwh-qvx6`** `ajv` `8.12.0` (fixed: `none`, UNREACHABLE_DORMANT)
-- **[MEDIUM] `GHSA-2g4f-4pwh-qvx6`** `ajv` `8.13.0` (fixed: `none`, UNREACHABLE_DORMANT)
-- **[MEDIUM] `GHSA-37g9-w4hg-h9qr`** `ws` `8.21.3` (fixed: `none`, UNREACHABLE_DORMANT)
-- **[MEDIUM] `GHSA-3924-r96c-gp9w`** `minimatch` `11.0.9` (fixed: `none`, UNREACHABLE_DORMANT)
-- **[MEDIUM] `GHSA-3924-r96c-gp9w`** `minimatch` `11.0.9` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-3g3m-2fjr-6pw4`** `glob` `10.5.0` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-3g3m-2fjr-6pw4`** `glob` `11.1.0` (fixed: `none`, UNREACHABLE_DORMANT)
-- **[MEDIUM] `GHSA-3ppc-4f35-3m26`** `minimatch` `3.0.8` (fixed: `none`, UNREACHABLE_DORMANT)
-- **[MEDIUM] `GHSA-7r86-cg39-jmmj`** `minimatch` `3.0.8` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-42h4-gpjh-8xhf`** `domutils` `3.2.2` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-5pwf-qwq7-cwxj`** `domutils` `3.2.2` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-67qx-9g9r-35qr`** `domutils` `3.2.2` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-848j-6mx2-7j84`** `elliptic` `6.6.1` (fixed: `none`, UNREACHABLE_DORMANT)
-- **[MEDIUM] `GHSA-c6wh-w8c3-cv3g`** `glob` `10.5.0` (fixed: `none`, UNREACHABLE_DORMANT)
-- **[MEDIUM] `GHSA-c6wh-w8c3-cv3g`** `glob` `11.1.0` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-c859-jr93-m5j4`** `minimatch` `9.0.9` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-c859-jr93-m5j4`** `minimatch` `9.0.9` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-c859-jr93-m5j4`** `minimatch` `9.0.9` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-c859-jr93-m5j4`** `minimatch` `10.2.6` (fixed: `none`, UNREACHABLE_DORMANT)
-- **[MEDIUM] `GHSA-c859-jr93-m5j4`** `minimatch` `9.0.9` (fixed: `none`, UNREACHABLE_DORMANT)
-- **[MEDIUM] `GHSA-f23m-r3pf-42rh`** `lodash` `4.17.23` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-c859-jr93-m5j4`** `minimatch` `11.0.3` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-cf2h-pxjq-68xw`** `minimatch` `11.0.3` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-f3vc-4w2g-4762`** `domutils` `3.2.2` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-g3hv-75wg-m249`** `minimatch` `9.0.9` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-g3hv-75wg-m249`** `minimatch` `9.0.9` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-g3hv-75wg-m249`** `minimatch` `9.0.9` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-g3hv-75wg-m249`** `minimatch` `10.2.6` (fixed: `none`, UNREACHABLE_DORMANT)
-- **[MEDIUM] `GHSA-g3hv-75wg-m249`** `minimatch` `9.0.9` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-hqmv-qgp3-jx75`** `minimatch` `11.0.3` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-p4f5-76q4-ffq7`** `vite` `7.3.7` (fixed: `none`, UNREACHABLE_DORMANT)
-- **[MEDIUM] `GHSA-p4f5-76q4-ffq7`** `vite` `7.3.7` (fixed: `none`, UNREACHABLE_DORMANT)
-- **[MEDIUM] `GHSA-r5fr-rjxr-66jc`** `lodash` `4.17.23` (fixed: `none`, UNREACHABLE_DORMANT)
-- **[MEDIUM] `GHSA-rfgr-cjwv-66j6`** `semver` `7.5.4` (fixed: `none`, UNREACHABLE_DORMANT)
-- **[MEDIUM] `GHSA-rfgr-cjwv-66j6`** `semver` `7.8.5` (fixed: `none`, UNREACHABLE_DORMANT)
-- **[MEDIUM] `GHSA-rfgr-cjwv-66j6`** `semver` `7.8.5` (fixed: `none`, UNREACHABLE_DORMANT)
-- **[MEDIUM] `GHSA-rfgr-cjwv-66j6`** `semver` `7.5.4` (fixed: `none`, UNREACHABLE_DORMANT)
-- **[MEDIUM] `GHSA-rfgr-cjwv-66j6`** `semver` `7.8.5` (fixed: `none`, UNREACHABLE_DORMANT)
-- **[MEDIUM] `GHSA-rfgr-cjwv-66j6`** `semver` `7.8.5` (fixed: `none`, UNREACHABLE_DORMANT)
-- **[MEDIUM] `GHSA-rfgr-cjwv-66j6`** `semver` `7.8.5` (fixed: `none`, UNREACHABLE_DORMANT)
-- **[MEDIUM] `GHSA-rfgr-cjwv-66j6`** `semver` `6.3.1` (fixed: `none`, UNREACHABLE_DORMANT)
-- **[MEDIUM] `GHSA-rfgr-cjwv-66j6`** `semver` `7.8.5` (fixed: `none`, UNREACHABLE_DORMANT)
-- **[MEDIUM] `GHSA-rfgr-cjwv-66j6`** `semver` `7.8.5` (fixed: `none`, UNREACHABLE_DORMANT)
-- **[MEDIUM] `GHSA-rfgr-cjwv-66j6`** `semver` `7.8.5` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-pvqx-4ghw-x6gp`** `domutils` `3.2.2` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-qx47-vpjg-465w`** `domutils` `3.2.2` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-rfgr-cjwv-66j6`** `semver` `7.7.4` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-rfgr-cjwv-66j6`** `semver` `7.7.4` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-vvj3-c3rp-c85p`** `phpunit/phpunit` `11.5` (fixed: `none`, UNREACHABLE_DORMANT)
 
 ### Inventory Sample
@@ -152,7 +137,7 @@ graph TD;
 - `@nextcloud/l10n` `3.4.1` (npm, `package.json`)
 - `@nextcloud/logger` `3.0.2` (npm, `package.json`)
 - `@nextcloud/logger` `3.0.3` (npm, `package-lock.json`)
-- ... (+1364 more dependencies)
+- ... (+1351 more dependencies)
 
 ## Section 7: Code-to-Cloud Deployment Traceability
 

@@ -1,18 +1,18 @@
 {
   "repository": "RocketChat/EmbeddedChat",
-  "sha": "cc6f6299d55cfca5622a7b2a06b78d901eeeb57c",
+  "sha": "66be4f13dd4439bc11527614e8c5f7a8220c95a2",
   "ecosystem": "JavaScript/TypeScript",
   "metrics": {
-    "files_analyzed": 724,
-    "loc": 49658,
-    "sloc": 45346,
+    "files_analyzed": 727,
+    "loc": 50582,
+    "sloc": 46175,
     "component_count": 139,
-    "avg_cyclomatic_complexity": 3.63,
-    "max_cyclomatic_complexity": 170,
+    "avg_cyclomatic_complexity": 3.64,
+    "max_cyclomatic_complexity": 174,
     "ast_engine": "tree-sitter",
-    "avg_cognitive_complexity": 3.73,
-    "max_cognitive_complexity": 238,
-    "duplication_pct": 82.59,
+    "avg_cognitive_complexity": 3.75,
+    "max_cognitive_complexity": 245,
+    "duplication_pct": 82.73,
     "dead_code_count": 12,
     "dead_code_symbols": [
       {
@@ -79,15 +79,15 @@
     "file_complexities": [
       {
         "file": "packages/react/src/views/ChatInput/ChatInput.js",
-        "loc": 973,
-        "cyclomatic": 170,
-        "cognitive": 238
+        "loc": 986,
+        "cyclomatic": 174,
+        "cognitive": 245
       },
       {
         "file": "packages/api/src/EmbeddedChatApi.ts",
-        "loc": 985,
-        "cyclomatic": 151,
-        "cognitive": 207
+        "loc": 1022,
+        "cyclomatic": 161,
+        "cognitive": 227
       },
       {
         "file": "packages/layout_editor/src/views/ThemeLab/AIThemePanel.jsx",
@@ -97,9 +97,9 @@
       },
       {
         "file": "packages/react/src/views/ChatHeader/ChatHeader.js",
-        "loc": 610,
-        "cyclomatic": 64,
-        "cognitive": 102
+        "loc": 623,
+        "cyclomatic": 68,
+        "cognitive": 108
       },
       {
         "file": "packages/ui-kit/generated-ui.mjs",
@@ -144,6 +144,12 @@
         "cognitive": 71
       },
       {
+        "file": "packages/react/src/views/Message/Message.js",
+        "loc": 417,
+        "cyclomatic": 52,
+        "cognitive": 70
+      },
+      {
         "file": "packages/react/src/views/Message/MessageToolbox.js",
         "loc": 462,
         "cyclomatic": 43,
@@ -162,28 +168,22 @@
         "cognitive": 67
       },
       {
-        "file": "packages/react/src/views/Message/Message.js",
-        "loc": 396,
-        "cyclomatic": 45,
-        "cognitive": 61
+        "file": "packages/react/src/hooks/useFetchChatData.js",
+        "loc": 251,
+        "cyclomatic": 28,
+        "cognitive": 63
+      },
+      {
+        "file": "packages/react/src/views/EmbeddedChat.js",
+        "loc": 414,
+        "cyclomatic": 32,
+        "cognitive": 59
       },
       {
         "file": "packages/react/src/views/MessageAggregators/common/MessageAggregator.js",
         "loc": 235,
         "cyclomatic": 28,
         "cognitive": 58
-      },
-      {
-        "file": "packages/react/src/views/EmbeddedChat.js",
-        "loc": 410,
-        "cyclomatic": 31,
-        "cognitive": 55
-      },
-      {
-        "file": "packages/react/src/hooks/useFetchChatData.js",
-        "loc": 235,
-        "cyclomatic": 24,
-        "cognitive": 55
       },
       {
         "file": "packages/ui-elements/src/components/Menu/Menu.js",
@@ -347,6 +347,11 @@
       {
         "source_file": "packages/ai-adapter/src/adapters/GeminiAdapter.ts",
         "target_symbol": "context",
+        "confidence": 0.8
+      },
+      {
+        "source_file": "packages/ai-adapter/src/adapters/GeminiAdapter.ts",
+        "target_symbol": "findIndex",
         "confidence": 0.8
       },
       {
@@ -723,14 +728,9 @@
         "source_file": "packages/api/rollup.config.js",
         "target_symbol": "createRequire",
         "confidence": 0.5
-      },
-      {
-        "source_file": "packages/api/rollup.config.js",
-        "target_symbol": "dts",
-        "confidence": 0.5
       }
     ],
-    "test_file_count": 5,
+    "test_file_count": 8,
     "framework": "React (Vite)",
     "fitness_passed": false,
     "fitness_violation_count": 53
@@ -1435,28 +1435,28 @@
       "path": ".github/workflows/pr-cleanup.yml",
       "name": "Pull Request Cleanup",
       "triggers": [
-        "pull_request_target"
+        "workflow_run",
+        "workflow_dispatch"
       ],
       "jobs": {
         "cleanup": {
+          "if": "github.event_name == 'workflow_dispatch' || github.event.workflow_run.conclusion == 'success'",
           "runs-on": "ubuntu-latest",
           "steps": [
             {
-              "name": "Checkout repository",
+              "name": "Check out deployed previews",
               "uses": "actions/checkout@v4",
               "with": {
                 "ref": "gh-deploy"
               }
             },
             {
-              "name": "Check if Deployment Exists",
-              "id": "check_deployment",
-              "run": "if [ -d \"pulls/pr-${{ github.event.pull_request.number }}\" ]; then\necho \"deployment_exists=true\" >> $GITHUB_ENV\nelse\necho \"deployment_exists=false\" >> $GITHUB_ENV\nfi\n"
-            },
-            {
-              "name": "Remove Deployment",
-              "if": "env.deployment_exists == 'true'",
-              "run": "git config --global user.email \"github-actions[bot]@users.noreply.github.com\"\ngit config --global user.name \"github-actions[bot]\"\ngit fetch origin gh-deploy\ngit checkout gh-deploy\ngit rm -r pulls/pr-${{github.event.pull_request.number}}\ngit commit -m \"Remove deployment for PR #${{github.event.pull_request.number}}\"\ngit push origin gh-deploy\n"
+              "name": "Remove previews for closed pull requests",
+              "shell": "bash",
+              "env": {
+                "GH_TOKEN": "${{ github.token }}"
+              },
+              "run": "# Check GitHub directly, including for forks where workflow_run can\n# omit the PR number. This also catches previews missed on prior runs.\nfor preview in pulls/pr-*; do\n  [[ -d \"$preview\" && ! -L \"$preview\" ]] || continue\n  [[ \"$preview\" =~ ^pulls/pr-([1-9][0-9]*)$ ]] || continue\n  state=$(gh api \"repos/$GITHUB_REPOSITORY/pulls/${BASH_REMATCH[1]}\" --jq '.state')\n  if [[ \"$state\" == closed ]]; then\n    git rm -rq -- \"$preview\"\n  fi\ndone\n\nif git diff --cached --quiet; then\n  exit 0\nfi\n\ngit config user.email \"github-actions[bot]@users.noreply.github.com\"\ngit config user.name \"github-actions[bot]\"\ngit commit -m \"Remove previews for closed pull requests\"\ngit push origin HEAD:gh-deploy\n"
             }
           ]
         }
@@ -1466,7 +1466,7 @@
           "id": "cleanup",
           "name": "cleanup",
           "runner": "ubuntu-latest",
-          "steps_count": 3,
+          "steps_count": 2,
           "needs": [],
           "environment": null
         }
@@ -1478,45 +1478,9 @@
         "max_depth": 0
       },
       "findings": [
-        "[CRITICAL] TEMPLATE_INJECTION: Job 'cleanup' step 2 interpolates untrusted event context or writes untrusted data to $GITHUB_ENV/$GITHUB_PATH.",
-        "[CRITICAL] TEMPLATE_INJECTION: Job 'cleanup' step 3 interpolates untrusted event context or writes untrusted data to $GITHUB_ENV/$GITHUB_PATH.",
-        "[HIGH] EXCESSIVE_PERMISSIONS: Workflow omits explicit 'permissions:' block, inheriting default GITHUB_TOKEN permissions.",
         "[LOW] NO_TIMEOUT: Job 'cleanup' omits 'timeout-minutes', risking 360-minute hung runners."
       ],
       "anti_patterns": [
-        {
-          "rule_id": "ATRUSS-PIPE-009",
-          "type": "TEMPLATE_INJECTION",
-          "severity": "CRITICAL",
-          "message": "Job 'cleanup' step 2 interpolates untrusted event context or writes untrusted data to $GITHUB_ENV/$GITHUB_PATH.",
-          "entity_type": "PIPELINE",
-          "file_source": ".github/workflows/pr-cleanup.yml",
-          "start_line": 18,
-          "end_line": 24,
-          "remediation": "Pass untrusted GitHub context values through intermediate step 'env:' variables, quote shell expansions, and avoid writing untrusted data to $GITHUB_ENV or $GITHUB_PATH."
-        },
-        {
-          "rule_id": "ATRUSS-PIPE-009",
-          "type": "TEMPLATE_INJECTION",
-          "severity": "CRITICAL",
-          "message": "Job 'cleanup' step 3 interpolates untrusted event context or writes untrusted data to $GITHUB_ENV/$GITHUB_PATH.",
-          "entity_type": "PIPELINE",
-          "file_source": ".github/workflows/pr-cleanup.yml",
-          "start_line": 27,
-          "end_line": 34,
-          "remediation": "Pass untrusted GitHub context values through intermediate step 'env:' variables, quote shell expansions, and avoid writing untrusted data to $GITHUB_ENV or $GITHUB_PATH."
-        },
-        {
-          "rule_id": "ATRUSS-PIPE-011",
-          "type": "EXCESSIVE_PERMISSIONS",
-          "severity": "HIGH",
-          "message": "Workflow omits explicit 'permissions:' block, inheriting default GITHUB_TOKEN permissions.",
-          "entity_type": "PIPELINE",
-          "file_source": ".github/workflows/pr-cleanup.yml",
-          "start_line": 2,
-          "end_line": 4,
-          "remediation": "Declare explicit least-privilege 'permissions:' (for example, contents: read) at the workflow or job level."
-        },
         {
           "rule_id": "ATRUSS-PIPE-012",
           "type": "NO_TIMEOUT",
@@ -1524,12 +1488,19 @@
           "message": "Job 'cleanup' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/pr-cleanup.yml",
-          "start_line": 7,
-          "end_line": 34,
+          "start_line": 15,
+          "end_line": 48,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         }
       ],
-      "cross_workflow_edges": [],
+      "cross_workflow_edges": [
+        {
+          "source_workflow": "Pull Request Closed",
+          "source_job": "",
+          "target_workflow": ".github/workflows/pr-cleanup.yml",
+          "edge_type": "workflow_run"
+        }
+      ],
       "blast_radius": {
         "betweenness_centrality": {
           "cleanup": 0.0
@@ -1542,6 +1513,72 @@
         },
         "critical_nodes": [
           "cleanup"
+        ],
+        "max_blast_radius": 0
+      }
+    },
+    {
+      "id": "pr-closed.yml",
+      "path": ".github/workflows/pr-closed.yml",
+      "name": "Pull Request Closed",
+      "triggers": [
+        "pull_request"
+      ],
+      "jobs": {
+        "notify": {
+          "runs-on": "ubuntu-latest",
+          "steps": [
+            {
+              "run": "echo \"Pull request ${{ github.event.number }} closed\""
+            }
+          ]
+        }
+      },
+      "job_nodes": [
+        {
+          "id": "notify",
+          "name": "notify",
+          "runner": "ubuntu-latest",
+          "steps_count": 1,
+          "needs": [],
+          "environment": null
+        }
+      ],
+      "dag_metrics": {
+        "node_count": 1,
+        "edge_count": 0,
+        "is_valid_dag": true,
+        "max_depth": 0
+      },
+      "findings": [
+        "[LOW] NO_TIMEOUT: Job 'notify' omits 'timeout-minutes', risking 360-minute hung runners."
+      ],
+      "anti_patterns": [
+        {
+          "rule_id": "ATRUSS-PIPE-012",
+          "type": "NO_TIMEOUT",
+          "severity": "LOW",
+          "message": "Job 'notify' omits 'timeout-minutes', risking 360-minute hung runners.",
+          "entity_type": "PIPELINE",
+          "file_source": ".github/workflows/pr-closed.yml",
+          "start_line": 11,
+          "end_line": 14,
+          "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
+        }
+      ],
+      "cross_workflow_edges": [],
+      "blast_radius": {
+        "betweenness_centrality": {
+          "notify": 0.0
+        },
+        "pagerank": {
+          "notify": 1.0
+        },
+        "downstream_impact": {
+          "notify": []
+        },
+        "critical_nodes": [
+          "notify"
         ],
         "max_blast_radius": 0
       }
@@ -3865,31 +3902,31 @@
     }
   ],
   "scorecard": {
-    "overall_score": 33.2,
+    "overall_score": 32.74,
     "overall_grade": "F",
-    "technical_debt_score": 66.8,
-    "remediation_hours": 320.72,
+    "technical_debt_score": 67.26,
+    "remediation_hours": 315.86,
     "dimensions": {
       "code_quality": {
         "name": "Code Quality",
-        "score": 27.48,
+        "score": 27.44,
         "grade": "F",
         "weight": 0.2,
-        "details": "avg_cc=3.63, max_cc=170, duplication=82.59%, dead_code=12"
+        "details": "avg_cc=3.64, max_cc=174, duplication=82.73%, dead_code=12"
       },
       "security": {
         "name": "Security",
         "score": 0.0,
         "grade": "F",
         "weight": 0.2,
-        "details": "vulnerabilities=122, secrets=0, pipeline_security_findings=11"
+        "details": "vulnerabilities=122, secrets=0, pipeline_security_findings=8"
       },
       "maintainability": {
         "name": "Maintainability",
         "score": 0.0,
         "grade": "F",
         "weight": 0.15,
-        "details": "avg_cognitive=3.73, max_cognitive=238, fitness_violations=53, oversized_files=5"
+        "details": "avg_cognitive=3.75, max_cognitive=245, fitness_violations=53, oversized_files=5"
       },
       "test_coverage": {
         "name": "Test Coverage",
@@ -3907,10 +3944,10 @@
       },
       "pipeline_health": {
         "name": "Pipeline Health",
-        "score": 33.0,
+        "score": 30.0,
         "grade": "F",
         "weight": 0.15,
-        "details": "workflows=6, operational_antipatterns=9, parallel_branches=False"
+        "details": "workflows=7, operational_antipatterns=10, parallel_branches=False"
       }
     }
   },
@@ -10790,7 +10827,7 @@
       "rule_id": "ATRUSS-ARCH-005",
       "type": "COMPLEXITY_THRESHOLD",
       "severity": "MEDIUM",
-      "message": "Repository duplication_pct (82.59) exceeds policy threshold (15.0).",
+      "message": "Repository duplication_pct (82.73) exceeds policy threshold (15.0).",
       "source_component": "packages/react/src/views/ChatInput/ChatInput.js",
       "target_component": "duplication_pct",
       "source_layer": "REPOSITORY",
@@ -10803,7 +10840,7 @@
       "rule_id": "ATRUSS-ARCH-005",
       "type": "COMPLEXITY_THRESHOLD",
       "severity": "MEDIUM",
-      "message": "Repository max_cognitive_complexity (238.0) exceeds policy threshold (25.0).",
+      "message": "Repository max_cognitive_complexity (245.0) exceeds policy threshold (25.0).",
       "source_component": "packages/react/src/views/ChatInput/ChatInput.js",
       "target_component": "max_cognitive_complexity",
       "source_layer": "REPOSITORY",
@@ -10816,7 +10853,7 @@
       "rule_id": "ATRUSS-ARCH-005",
       "type": "COMPLEXITY_THRESHOLD",
       "severity": "MEDIUM",
-      "message": "Repository max_cyclomatic_complexity (170.0) exceeds policy threshold (20.0).",
+      "message": "Repository max_cyclomatic_complexity (174.0) exceeds policy threshold (20.0).",
       "source_component": "packages/react/src/views/ChatInput/ChatInput.js",
       "target_component": "max_cyclomatic_complexity",
       "source_layer": "REPOSITORY",

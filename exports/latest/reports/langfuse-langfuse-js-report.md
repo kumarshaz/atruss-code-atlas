@@ -6,7 +6,7 @@ description: Arc42 and Pipeline report for langfuse/langfuse-js
 # Repository Architecture Analysis: langfuse/langfuse-js
 
 ## Metadata
-- **SHA**: `f1413fa5e978ae2accc0a52bf382bebb13f40508`
+- **SHA**: `80eb29ba8f5468d5101cf3cf26fb0853b3559f55`
 - **Primary Ecosystem**: JavaScript/TypeScript
 
 ## Quality Metrics
@@ -33,7 +33,7 @@ description: Arc42 and Pipeline report for langfuse/langfuse-js
 
 ## Context
 - **Repository**: `langfuse/langfuse-js`
-- **SHA**: `f1413fa5e978ae2accc0a52bf382bebb13f40508`
+- **SHA**: `80eb29ba8f5468d5101cf3cf26fb0853b3559f55`
 - **Ecosystem**: JavaScript/TypeScript
 - **Framework**: TypeScript
 
@@ -140,17 +140,17 @@ Showing top 60 representative components out of 163 across 3 module group(s):
 
 ## 6-Dimension Repository Scorecard
 
-- **Overall Grade**: `F` (46.97/100)
-- **Technical Debt Score**: 53.03
-- **Estimated Remediation Effort**: 187.98h
+- **Overall Grade**: `F` (46.95/100)
+- **Technical Debt Score**: 53.05
+- **Estimated Remediation Effort**: 194.99h
 
 | Dimension | Grade | Score | Weight | Details |
 | :--- | :---: | :---: | :---: | :--- |
 | Code Quality | `F` | 38.04 | 0.20 | avg_cc=3.49, max_cc=40, duplication=87.38%, dead_code=5 |
-| Dependency Health | `A` | 97.40 | 0.15 | dependencies=866, outdated=0, vulnerable=45, has_lockfile=True |
+| Dependency Health | `A` | 97.29 | 0.15 | dependencies=866, outdated=0, vulnerable=47, has_lockfile=True |
 | Maintainability | `F` | 37.00 | 0.15 | avg_cognitive=1.73, max_cognitive=126, fitness_violations=3, oversized_files=18 |
 | Pipeline Health | `F` | 58.00 | 0.15 | workflows=7, operational_antipatterns=8, parallel_branches=True |
-| Security | `F` | 0.00 | 0.20 | vulnerabilities=110, secrets=0, pipeline_security_findings=4 |
+| Security | `F` | 0.00 | 0.20 | vulnerabilities=117, secrets=0, pipeline_security_findings=4 |
 | Test Coverage | `C` | 70.00 | 0.15 | coverage=unavailable, ci_test_job=True, test_files_detected=True |
 
 ## Architecture Fitness & Workspace Boundaries
@@ -171,7 +171,7 @@ Showing top 60 representative components out of 163 across 3 module group(s):
 
 ## Supply Chain Dependencies, Vulnerabilities & Secrets
 
-- **Dependencies Parsed**: 866 | **Vulnerabilities**: 110 | **Secrets**: 0
+- **Dependencies Parsed**: 866 | **Vulnerabilities**: 117 | **Secrets**: 0
 
 ### Known Vulnerabilities (OSV)
 - **[MEDIUM] `GHSA-23c5-xmqv-rm74`** `minimatch` `3.1.2` (fixed: `none`, UNREACHABLE_DORMANT)
@@ -197,6 +197,7 @@ Showing top 60 representative components out of 163 across 3 module group(s):
 - **[MEDIUM] `GHSA-3ppc-4f35-3m26`** `minimatch` `9.0.5` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-3qcw-2rhx-2726`** `turbo` `2.8.13` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-3qcw-2rhx-2726`** `turbo` `2.8.13` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-42h4-gpjh-8xhf`** `domutils` `3.2.2` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-48c2-rrv3-qjmp`** `yaml` `2.8.0` (fixed: `none`, REACHABLE_FROM_CI)
 - **[MEDIUM] `GHSA-4x64-245j-54h4`** `css-what` `6.2.2` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-52cp-r559-cp3m`** `js-yaml` `4.2.0` (fixed: `none`, UNREACHABLE_DORMANT)
@@ -208,12 +209,11 @@ Showing top 60 representative components out of 163 across 3 module group(s):
 - **[MEDIUM] `GHSA-5gmw-xhrv-c9v3`** `tinypool` `1.1.1` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-5p4m-2wfm-xmqj`** `js-yaml` `4.2.0` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-5pm8-86m8-9m6r`** `basic-ftp` `5.0.5` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-5pwf-qwq7-cwxj`** `domutils` `3.2.2` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-5rq4-664w-9x2c`** `basic-ftp` `5.0.5` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-67qx-9g9r-35qr`** `domutils` `3.2.2` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-698v-4r3x-3vcv`** `vite` `7.3.5` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-6j4f-fj2g-mc7p`** `brace-expansion` `1.1.12` (fixed: `none`, UNREACHABLE_DORMANT)
-- **[MEDIUM] `GHSA-6j4f-fj2g-mc7p`** `brace-expansion` `2.0.2` (fixed: `none`, UNREACHABLE_DORMANT)
-- **[MEDIUM] `GHSA-6v5v-wf23-fmfq`** `markdown-it` `14.1.0` (fixed: `none`, UNREACHABLE_DORMANT)
-- **[MEDIUM] `GHSA-6v7q-wjvx-w8wg`** `basic-ftp` `5.0.5` (fixed: `none`, UNREACHABLE_DORMANT)
 
 ### Inventory Sample
 - `@ai-sdk/anthropic` `2` (npm, `package.json`)

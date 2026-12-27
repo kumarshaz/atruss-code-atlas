@@ -1,18 +1,18 @@
 {
   "repository": "apache/auron",
-  "sha": "9dec210677a89ec416dc5c1ac3e1e1108901ea5d",
+  "sha": "fef1f8cf1cb62b53baefab577a86be0e2568accc",
   "ecosystem": "Java",
   "metrics": {
     "files_analyzed": 360,
-    "loc": 113829,
-    "sloc": 89748,
+    "loc": 114090,
+    "sloc": 89981,
     "component_count": 249,
     "avg_cyclomatic_complexity": 1.47,
     "max_cyclomatic_complexity": 34,
     "ast_engine": "tree-sitter",
     "avg_cognitive_complexity": 0.59,
     "max_cognitive_complexity": 40,
-    "duplication_pct": 16.65,
+    "duplication_pct": 16.61,
     "dead_code_count": 0,
     "dead_code_symbols": [],
     "file_complexities": [
@@ -669,7 +669,7 @@
         "confidence": 0.5
       }
     ],
-    "test_file_count": 598,
+    "test_file_count": 599,
     "framework": "Java Maven/Gradle",
     "fitness_passed": false,
     "fitness_violation_count": 3
@@ -5247,21 +5247,21 @@
     "overall_score": 48.77,
     "overall_grade": "F",
     "technical_debt_score": 51.23,
-    "remediation_hours": 309.64,
+    "remediation_hours": 311.63,
     "dimensions": {
       "code_quality": {
         "name": "Code Quality",
-        "score": 50.03,
+        "score": 50.09,
         "grade": "F",
         "weight": 0.2,
-        "details": "avg_cc=1.47, max_cc=34, duplication=16.65%, dead_code=0"
+        "details": "avg_cc=1.47, max_cc=34, duplication=16.61%, dead_code=0"
       },
       "security": {
         "name": "Security",
         "score": 0.0,
         "grade": "F",
         "weight": 0.2,
-        "details": "vulnerabilities=221, secrets=0, pipeline_security_findings=36"
+        "details": "vulnerabilities=223, secrets=0, pipeline_security_findings=36"
       },
       "maintainability": {
         "name": "Maintainability",
@@ -5279,10 +5279,10 @@
       },
       "dependency_health": {
         "name": "Dependency Health",
-        "score": 94.4,
+        "score": 94.34,
         "grade": "A",
         "weight": 0.15,
-        "details": "dependencies=875, outdated=0, vulnerable=98, has_lockfile=True"
+        "details": "dependencies=875, outdated=0, vulnerable=99, has_lockfile=True"
       },
       "pipeline_health": {
         "name": "Pipeline Health",
@@ -12388,7 +12388,10 @@
       "license": null,
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "GHSA-7xcv-9qfj-9q57",
+        "GHSA-ppj6-m59w-vr92"
+      ]
     },
     {
       "name": "org.apache.auron:auron-core",
@@ -17617,6 +17620,32 @@
       "line": 77
     },
     {
+      "id": "GHSA-7xcv-9qfj-9q57",
+      "package": "org.apache.kafka:kafka-clients",
+      "purl": "pkg:maven/org.apache.kafka/kafka-clients@3.9.2",
+      "installed_version": "3.9.2",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "auron-flink-extension/auron-flink-runtime/pom.xml",
+      "line": 85
+    },
+    {
+      "id": "GHSA-ppj6-m59w-vr92",
+      "package": "org.apache.kafka:kafka-clients",
+      "purl": "pkg:maven/org.apache.kafka/kafka-clients@3.9.2",
+      "installed_version": "3.9.2",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "auron-flink-extension/auron-flink-runtime/pom.xml",
+      "line": 85
+    },
+    {
       "id": "GHSA-2c59-37c4-qrx5",
       "package": "org.apache.parquet:parquet-avro",
       "purl": "pkg:maven/org.apache.parquet/parquet-avro",
@@ -19846,7 +19875,7 @@
       "rule_id": "ATRUSS-ARCH-005",
       "type": "COMPLEXITY_THRESHOLD",
       "severity": "MEDIUM",
-      "message": "Repository duplication_pct (16.65) exceeds policy threshold (15.0).",
+      "message": "Repository duplication_pct (16.61) exceeds policy threshold (15.0).",
       "source_component": "auron-flink-extension/auron-flink-runtime/src/main/java/org/apache/auron/flink/connector/kafka/AuronKafkaSourceFunction.java",
       "target_component": "duplication_pct",
       "source_layer": "REPOSITORY",

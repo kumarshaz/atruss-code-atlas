@@ -1,18 +1,18 @@
 {
   "repository": "harness/mcp-server",
-  "sha": "5261d46666e5281b078a50ce14e3dcd79c3ccb9c",
+  "sha": "79044cb4ef19c8c5a466938aeb0523be1ba891a9",
   "ecosystem": "JavaScript/TypeScript",
   "metrics": {
-    "files_analyzed": 544,
-    "loc": 572925,
-    "sloc": 546226,
+    "files_analyzed": 547,
+    "loc": 577382,
+    "sloc": 550298,
     "component_count": 25,
-    "avg_cyclomatic_complexity": 5.21,
-    "max_cyclomatic_complexity": 236,
+    "avg_cyclomatic_complexity": 5.14,
+    "max_cyclomatic_complexity": 237,
     "ast_engine": "tree-sitter",
-    "avg_cognitive_complexity": 5.5,
+    "avg_cognitive_complexity": 5.4,
     "max_cognitive_complexity": 492,
-    "duplication_pct": 95.74,
+    "duplication_pct": 95.73,
     "dead_code_count": 2,
     "dead_code_symbols": [
       {
@@ -23,15 +23,15 @@
       {
         "name": "TemplateResponse",
         "file": "src/utils/runtime-input-resolver.ts",
-        "line": 70
+        "line": 71
       }
     ],
     "file_complexities": [
       {
         "file": "src/registry/extractors.ts",
-        "loc": 3520,
-        "cyclomatic": 793,
-        "cognitive": 716
+        "loc": 3761,
+        "cyclomatic": 841,
+        "cognitive": 769
       },
       {
         "file": "src/code-engine/yaml-cst.ts",
@@ -41,9 +41,9 @@
       },
       {
         "file": "src/registry/index.ts",
-        "loc": 1843,
-        "cyclomatic": 445,
-        "cognitive": 658
+        "loc": 1857,
+        "cyclomatic": 449,
+        "cognitive": 661
       },
       {
         "file": "src/registry/toolsets/chaos.ts",
@@ -83,13 +83,13 @@
       },
       {
         "file": "src/client/harness-client.ts",
-        "loc": 884,
+        "loc": 885,
         "cyclomatic": 232,
         "cognitive": 304
       },
       {
         "file": "src/tools/harness-execute.ts",
-        "loc": 811,
+        "loc": 812,
         "cyclomatic": 200,
         "cognitive": 290
       },
@@ -118,6 +118,12 @@
         "cognitive": 256
       },
       {
+        "file": "src/registry/toolsets/ai-evals.ts",
+        "loc": 3260,
+        "cyclomatic": 277,
+        "cognitive": 248
+      },
+      {
         "file": "scripts/smoke-test.js",
         "loc": 452,
         "cyclomatic": 89,
@@ -130,20 +136,14 @@
         "cognitive": 224
       },
       {
-        "file": "src/registry/toolsets/ai-evals.ts",
-        "loc": 2899,
-        "cyclomatic": 252,
-        "cognitive": 222
-      },
-      {
         "file": "src/utils/runtime-input-resolver.ts",
-        "loc": 600,
+        "loc": 601,
         "cyclomatic": 130,
         "cognitive": 190
       },
       {
         "file": "src/tools/harness-schema.ts",
-        "loc": 594,
+        "loc": 593,
         "cyclomatic": 136,
         "cognitive": 189
       },
@@ -166,16 +166,16 @@
         "cognitive": 162
       },
       {
+        "file": "src/registry/toolsets/feature-flags.ts",
+        "loc": 3412,
+        "cyclomatic": 322,
+        "cognitive": 160
+      },
+      {
         "file": "src/registry/toolsets/registries-lifecycle-writes.ts",
         "loc": 506,
         "cyclomatic": 160,
         "cognitive": 160
-      },
-      {
-        "file": "src/utils/pipeline-dialect-guard.ts",
-        "loc": 203,
-        "cyclomatic": 53,
-        "cognitive": 149
       }
     ],
     "import_edges": [
@@ -680,7 +680,7 @@
         "confidence": 0.8
       }
     ],
-    "test_file_count": 486,
+    "test_file_count": 489,
     "framework": "React (Vite)",
     "fitness_passed": false,
     "fitness_violation_count": 3
@@ -1861,31 +1861,31 @@
     }
   ],
   "scorecard": {
-    "overall_score": 43.51,
+    "overall_score": 43.56,
     "overall_grade": "F",
-    "technical_debt_score": 56.49,
-    "remediation_hours": 103.27,
+    "technical_debt_score": 56.44,
+    "remediation_hours": 106.76,
     "dimensions": {
       "code_quality": {
         "name": "Code Quality",
-        "score": 37.16,
+        "score": 37.44,
         "grade": "F",
         "weight": 0.2,
-        "details": "avg_cc=5.21, max_cc=236, duplication=95.74%, dead_code=2"
+        "details": "avg_cc=5.14, max_cc=237, duplication=95.73%, dead_code=2"
       },
       "security": {
         "name": "Security",
         "score": 0.0,
         "grade": "F",
         "weight": 0.2,
-        "details": "vulnerabilities=0, secrets=0, pipeline_security_findings=15"
+        "details": "vulnerabilities=2, secrets=0, pipeline_security_findings=15"
       },
       "maintainability": {
         "name": "Maintainability",
-        "score": 35.5,
+        "score": 35.8,
         "grade": "F",
         "weight": 0.15,
-        "details": "avg_cognitive=5.50, max_cognitive=492, fitness_violations=3, oversized_files=22"
+        "details": "avg_cognitive=5.40, max_cognitive=492, fitness_violations=3, oversized_files=23"
       },
       "test_coverage": {
         "name": "Test Coverage",
@@ -1896,10 +1896,10 @@
       },
       "dependency_health": {
         "name": "Dependency Health",
-        "score": 100.0,
+        "score": 99.69,
         "grade": "A",
         "weight": 0.15,
-        "details": "dependencies=325, outdated=0, vulnerable=0, has_lockfile=True"
+        "details": "dependencies=325, outdated=0, vulnerable=2, has_lockfile=True"
       },
       "pipeline_health": {
         "name": "Pipeline Health",
@@ -2013,7 +2013,9 @@
       "license": null,
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "GHSA-fchq-xxfc-3c5m"
+      ]
     },
     {
       "name": "jsonwebtoken",
@@ -4730,7 +4732,9 @@
       "license": null,
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "GHSA-fchq-xxfc-3c5m"
+      ]
     },
     {
       "name": "http-errors",
@@ -6137,14 +6141,41 @@
       "vulnerability_ids": []
     }
   ],
-  "vulnerabilities": [],
+  "vulnerabilities": [
+    {
+      "id": "GHSA-fchq-xxfc-3c5m",
+      "package": "hono",
+      "purl": "pkg:npm/hono@4.13.16",
+      "installed_version": "4.13.16",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_CI",
+      "manifest_file": "package.json",
+      "line": 71
+    },
+    {
+      "id": "GHSA-fchq-xxfc-3c5m",
+      "package": "hono",
+      "purl": "pkg:npm/hono@4.13.18",
+      "installed_version": "4.13.18",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_CI",
+      "manifest_file": "pnpm-lock.yaml",
+      "line": 1038
+    }
+  ],
   "secrets": [],
   "fitness_violations": [
     {
       "rule_id": "ATRUSS-ARCH-005",
       "type": "COMPLEXITY_THRESHOLD",
       "severity": "MEDIUM",
-      "message": "Repository duplication_pct (95.74) exceeds policy threshold (15.0).",
+      "message": "Repository duplication_pct (95.73) exceeds policy threshold (15.0).",
       "source_component": "src/registry/extractors.ts",
       "target_component": "duplication_pct",
       "source_layer": "REPOSITORY",
@@ -6170,7 +6201,7 @@
       "rule_id": "ATRUSS-ARCH-005",
       "type": "COMPLEXITY_THRESHOLD",
       "severity": "MEDIUM",
-      "message": "Repository max_cyclomatic_complexity (236.0) exceeds policy threshold (20.0).",
+      "message": "Repository max_cyclomatic_complexity (237.0) exceeds policy threshold (20.0).",
       "source_component": "src/registry/extractors.ts",
       "target_component": "max_cyclomatic_complexity",
       "source_layer": "REPOSITORY",
@@ -6182,14 +6213,14 @@
   ],
   "code_to_cloud_edges": [
     {
-      "source": "091c6faa-5954-490e-bb48-49b5466e3a38",
+      "source": "9158de5b-1a8b-4a05-aa0f-e9fe31d37788",
       "source_type": "code_module",
       "target": "ci.yml#container-build",
       "target_type": "ci_job",
       "relationship": "BUILT_BY"
     },
     {
-      "source": "091c6faa-5954-490e-bb48-49b5466e3a38",
+      "source": "9158de5b-1a8b-4a05-aa0f-e9fe31d37788",
       "source_type": "code_module",
       "target": "Dockerfile",
       "target_type": "container",

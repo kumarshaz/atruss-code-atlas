@@ -6,7 +6,7 @@ description: Arc42 and Pipeline report for nextcloud/mail
 # Repository Architecture Analysis: nextcloud/mail
 
 ## Metadata
-- **SHA**: `18571eba6f299586a7ea50bb2ac806b3c099c265`
+- **SHA**: `d48c260164ee47f4c7445de86635ba916e9aecac`
 - **Primary Ecosystem**: PHP
 
 ## Quality Metrics
@@ -18,22 +18,22 @@ description: Arc42 and Pipeline report for nextcloud/mail
 - **dead_code_symbols**: 0 entry(ies)
 - **duplication_pct**: 0.0
 - **file_complexities**: 0 entry(ies)
-- **files_analyzed**: 930
+- **files_analyzed**: 947
 - **fitness_passed**: True
 - **fitness_violation_count**: 0
 - **framework**: PHP Composer
 - **import_edges**: 0 entry(ies)
-- **loc**: 135240
+- **loc**: 140865
 - **max_cognitive_complexity**: 0
 - **max_cyclomatic_complexity**: 0
-- **sloc**: 99111
-- **test_file_count**: 569
+- **sloc**: 103620
+- **test_file_count**: 578
 
 # Architecture: nextcloud/mail
 
 ## Context
 - **Repository**: `nextcloud/mail`
-- **SHA**: `18571eba6f299586a7ea50bb2ac806b3c099c265`
+- **SHA**: `d48c260164ee47f4c7445de86635ba916e9aecac`
 - **Ecosystem**: PHP
 - **Framework**: PHP Composer
 
@@ -57,9 +57,9 @@ graph TD;
       dir_0_lib --> sub_0_0_Db
       sub_0_1_Controller["Controller (38)"]:::atlasWorkflow
       dir_0_lib --> sub_0_1_Controller
-      sub_0_2_Exception["Exception (35)"]:::atlasWorkflow
+      sub_0_2_Exception["Exception (37)"]:::atlasWorkflow
       dir_0_lib --> sub_0_2_Exception
-      sub_0_more["+13 more submodules (125)"]:::atlasMore
+      sub_0_more["+14 more submodules (123)"]:::atlasMore
       dir_0_lib --> sub_0_more
     end
     repo_root --> dir_0_lib
@@ -101,6 +101,7 @@ Showing top 60 representative components out of 250 across 4 module group(s):
 - **Attachment** (`lib/Attachment.php`): module
 - **AttachmentDownloadResponse** (`lib/Http/AttachmentDownloadResponse.php`): module
 - **AttachmentNotFoundException** (`lib/Exception/AttachmentNotFoundException.php`): module
+- **AuditLogger** (`lib/AuditLog/AuditLogger.php`): module
 - **AutoCompleteController** (`lib/Controller/AutoCompleteController.php`): module
 - **AvatarDownloadResponse** (`lib/Http/AvatarDownloadResponse.php`): module
 - **AvatarsController** (`lib/Controller/AvatarsController.php`): module
@@ -117,7 +118,6 @@ Showing top 60 representative components out of 250 across 4 module group(s):
 - **CollectedAddressMapper** (`lib/Db/CollectedAddressMapper.php`): module
 - **ConfigLexicon** (`lib/ConfigLexicon.php`): module
 - **ContactIntegrationController** (`lib/Controller/ContactIntegrationController.php`): module
-- **Container** (`lib/IMAP/Threading/Container.php`): module
 - **ContextChatProvider** (`lib/ContextChat/ContextChatProvider.php`): module
 - **Converter** (`lib/IMAP/Charset/Converter.php`): module
 - **CouldNotConnectException** (`lib/Exception/CouldNotConnectException.php`): module
@@ -125,7 +125,6 @@ Showing top 60 representative components out of 250 across 4 module group(s):
 - **CreateJmapAccount** (`lib/Command/CreateJmapAccount.php`): module
 - **CreateProvisioning** (`lib/Command/CreateProvisioning.php`): module
 - **CreateTagMigrationJobEntry** (`lib/Command/CreateTagMigrationJobEntry.php`): module
-- **DatabaseMessage** (`lib/IMAP/Threading/DatabaseMessage.php`): module
 - **DebugAccount** (`lib/Command/DebugAccount.php`): module
 - **DeepLinkController** (`lib/Controller/DeepLinkController.php`): module
 - **Delegation** (`lib/Db/Delegation.php`): module
@@ -140,57 +139,67 @@ Showing top 60 representative components out of 250 across 4 module group(s):
 - **DraftMessageCreatedEvent** (`lib/Events/DraftMessageCreatedEvent.php`): module
 - **DraftSavedEvent** (`lib/Events/DraftSavedEvent.php`): module
 - **DraftsController** (`lib/Controller/DraftsController.php`): module
+- **DraftsJob** (`lib/BackgroundJob/DraftsJob.php`): module
 
 ## 6-Dimension Repository Scorecard
 
-- **Overall Grade**: `D` (60.44/100)
-- **Technical Debt Score**: 39.56
-- **Estimated Remediation Effort**: 116.39h
+- **Overall Grade**: `D` (60.42/100)
+- **Technical Debt Score**: 39.58
+- **Estimated Remediation Effort**: 125.39h
 
 | Dimension | Grade | Score | Weight | Details |
 | :--- | :---: | :---: | :---: | :--- |
 | Code Quality | `A` | 100.00 | 0.20 | avg_cc=0.00, max_cc=0, duplication=0.00%, dead_code=0 |
-| Dependency Health | `A` | 99.62 | 0.15 | dependencies=1301, outdated=0, vulnerable=10, has_lockfile=True |
+| Dependency Health | `A` | 99.46 | 0.15 | dependencies=1301, outdated=0, vulnerable=14, has_lockfile=True |
 | Maintainability | `A` | 100.00 | 0.15 | avg_cognitive=0.00, max_cognitive=0, fitness_violations=0, oversized_files=0 |
 | Pipeline Health | `F` | 0.00 | 0.15 | workflows=23, operational_antipatterns=53, parallel_branches=True |
-| Security | `F` | 0.00 | 0.20 | vulnerabilities=16, secrets=18, pipeline_security_findings=11 |
+| Security | `F` | 0.00 | 0.20 | vulnerabilities=25, secrets=18, pipeline_security_findings=11 |
 | Test Coverage | `C` | 70.00 | 0.15 | coverage=unavailable, ci_test_job=True, test_files_detected=True |
 
 ## Supply Chain Dependencies, Vulnerabilities & Secrets
 
-- **Dependencies Parsed**: 1301 | **Vulnerabilities**: 16 | **Secrets**: 18
+- **Dependencies Parsed**: 1301 | **Vulnerabilities**: 25 | **Secrets**: 18
 
 ### Known Vulnerabilities (OSV)
+- **[MEDIUM] `GHSA-26pv-57r2-4g6r`** `axios` `1.20.0` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-3924-r96c-gp9w`** `minimatch` `11.0.8` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-3924-r96c-gp9w`** `minimatch` `11.0.9` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-3924-r96c-gp9w`** `minimatch` `11.0.8` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-42h4-gpjh-8xhf`** `domutils` `3.2.2` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-5pwf-qwq7-cwxj`** `domutils` `3.2.2` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-6746-99mh-37fc`** `axios` `1.20.0` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-67qx-9g9r-35qr`** `domutils` `3.2.2` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-6jpm-p5cq-9q44`** `terser` `5.51.2` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-848j-6mx2-7j84`** `elliptic` `6.6.1` (fixed: `none`, UNREACHABLE_DORMANT)
-- **[MEDIUM] `GHSA-c6wh-w8c3-cv3g`** `glob` `13.0.7` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-c859-jr93-m5j4`** `minimatch` `10.2.6` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-c859-jr93-m5j4`** `minimatch` `11.0.3` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-cf2h-pxjq-68xw`** `minimatch` `11.0.3` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-f3vc-4w2g-4762`** `domutils` `3.2.2` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-g3hv-75wg-m249`** `minimatch` `10.2.6` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-ghv9-86vm-4v8m`** `cross-spawn` `7.0.6` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-hqmv-qgp3-jx75`** `minimatch` `11.0.3` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-m6qr-m48x-3xhh`** `cross-spawn` `7.0.6` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-mc5p-3gj7-h877`** `es-toolkit` `1.52.0` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-p4f5-76q4-ffq7`** `vite` `8.3.5` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-pvqx-4ghw-x6gp`** `domutils` `3.2.2` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-qx47-vpjg-465w`** `domutils` `3.2.2` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-qxr8-q827-836c`** `glob` `13.0.7` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-w3gc-668g-rf8f`** `cross-spawn` `7.0.6` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-wp8c-jm64-5g84`** `parse5` `8.1.0` (fixed: `none`, UNREACHABLE_DORMANT)
 
 ### Secret Findings (Redacted)
-- **[HIGH] `ATRUSS-SEC-005`** at `l10n/ja.js:559` (`"Please login using a password to enable this account. The current session is using passwordless authentication, e.g. SSO or WebAuthn." : "このアカ***REDACTED***",`)
-- **[HIGH] `ATRUSS-SEC-005`** at `l10n/ja.js:969` (`"Without a master user, all users authenticate with their normal username and this master password." : "マスター***REDACTED***",`)
-- **[HIGH] `ATRUSS-SEC-005`** at `l10n/ja.js:987` (`"The provided PKCS #12 certificate must contain at least one certificate and exactly one private key." : "指定され***REDACTED***",`)
-- **[HIGH] `ATRUSS-SEC-005`** at `l10n/ja.js:988` (`"Failed to import the certificate. Please check the password." : "証明書の***REDACTED***",`)
-- **[HIGH] `ATRUSS-SEC-005`** at `l10n/ja.json:557` (`"Please login using a password to enable this account. The current session is using passwordless authentication, e.g. SSO or WebAuthn." : "このアカ***REDACTED***",`)
-- **[HIGH] `ATRUSS-SEC-005`** at `l10n/ja.json:967` (`"Without a master user, all users authenticate with their normal username and this master password." : "マスター***REDACTED***",`)
-- **[HIGH] `ATRUSS-SEC-005`** at `l10n/ja.json:985` (`"The provided PKCS #12 certificate must contain at least one certificate and exactly one private key." : "指定され***REDACTED***",`)
-- **[HIGH] `ATRUSS-SEC-005`** at `l10n/ja.json:986` (`"Failed to import the certificate. Please check the password." : "証明書の***REDACTED***",`)
-- **[HIGH] `ATRUSS-SEC-005`** at `l10n/zh_CN.js:854` (`"Without a master user, all users authenticate with their normal username and this master password." : "如果没有***REDACTED***",`)
-- **[HIGH] `ATRUSS-SEC-005`** at `l10n/zh_CN.json:852` (`"Without a master user, all users authenticate with their normal username and this master password." : "如果没有***REDACTED***",`)
-- **[HIGH] `ATRUSS-SEC-005`** at `l10n/zh_HK.js:1025` (`"Without a master user, all users authenticate with their normal username and this master password." : "如沒有設***REDACTED***",`)
-- **[HIGH] `ATRUSS-SEC-005`** at `l10n/zh_HK.json:1023` (`"Without a master user, all users authenticate with their normal username and this master password." : "如沒有設***REDACTED***",`)
+- **[HIGH] `ATRUSS-SEC-005`** at `l10n/ja.js:555` (`"Please login using a password to enable this account. The current session is using passwordless authentication, e.g. SSO or WebAuthn." : "このアカ***REDACTED***",`)
+- **[HIGH] `ATRUSS-SEC-005`** at `l10n/ja.js:966` (`"Without a master user, all users authenticate with their normal username and this master password." : "マスター***REDACTED***",`)
+- **[HIGH] `ATRUSS-SEC-005`** at `l10n/ja.js:984` (`"The provided PKCS #12 certificate must contain at least one certificate and exactly one private key." : "指定され***REDACTED***",`)
+- **[HIGH] `ATRUSS-SEC-005`** at `l10n/ja.js:985` (`"Failed to import the certificate. Please check the password." : "証明書の***REDACTED***",`)
+- **[HIGH] `ATRUSS-SEC-005`** at `l10n/ja.json:553` (`"Please login using a password to enable this account. The current session is using passwordless authentication, e.g. SSO or WebAuthn." : "このアカ***REDACTED***",`)
+- **[HIGH] `ATRUSS-SEC-005`** at `l10n/ja.json:964` (`"Without a master user, all users authenticate with their normal username and this master password." : "マスター***REDACTED***",`)
+- **[HIGH] `ATRUSS-SEC-005`** at `l10n/ja.json:982` (`"The provided PKCS #12 certificate must contain at least one certificate and exactly one private key." : "指定され***REDACTED***",`)
+- **[HIGH] `ATRUSS-SEC-005`** at `l10n/ja.json:983` (`"Failed to import the certificate. Please check the password." : "証明書の***REDACTED***",`)
+- **[HIGH] `ATRUSS-SEC-005`** at `l10n/zh_CN.js:851` (`"Without a master user, all users authenticate with their normal username and this master password." : "如果没有***REDACTED***",`)
+- **[HIGH] `ATRUSS-SEC-005`** at `l10n/zh_CN.json:849` (`"Without a master user, all users authenticate with their normal username and this master password." : "如果没有***REDACTED***",`)
+- **[HIGH] `ATRUSS-SEC-005`** at `l10n/zh_HK.js:1032` (`"Without a master user, all users authenticate with their normal username and this master password." : "如沒有設***REDACTED***",`)
+- **[HIGH] `ATRUSS-SEC-005`** at `l10n/zh_HK.json:1030` (`"Without a master user, all users authenticate with their normal username and this master password." : "如沒有設***REDACTED***",`)
 - **[CRITICAL] `ATRUSS-SEC-004`** at `src/tests/data/user@imap.localhost.key:1` (`-----BEGIN ... PRIVATE KEY----- [REDACTED]`)
 - **[CRITICAL] `ATRUSS-SEC-004`** at `tests/data/smime-certs/cn-only@imap.localhost.key:1` (`-----BEGIN ... PRIVATE KEY----- [REDACTED]`)
 - **[CRITICAL] `ATRUSS-SEC-004`** at `tests/data/smime-certs/debug@imap.localhost.key:1` (`-----BEGIN ... PRIVATE KEY----- [REDACTED]`)

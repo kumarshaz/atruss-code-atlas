@@ -6,7 +6,7 @@ description: Arc42 and Pipeline report for keycloak/keycloak-oauth-sig
 # Repository Architecture Analysis: keycloak/keycloak-oauth-sig
 
 ## Metadata
-- **SHA**: `80d67f48a10f517a5e0d1b399d4f7af43754bd07`
+- **SHA**: `65287aa5e70687ae9e0aeee23b04c8b133f3fca8`
 - **Primary Ecosystem**: Go
 
 ## Quality Metrics
@@ -32,7 +32,7 @@ description: Arc42 and Pipeline report for keycloak/keycloak-oauth-sig
 
 ## Context
 - **Repository**: `keycloak/keycloak-oauth-sig`
-- **SHA**: `80d67f48a10f517a5e0d1b399d4f7af43754bd07`
+- **SHA**: `65287aa5e70687ae9e0aeee23b04c8b133f3fca8`
 - **Ecosystem**: Go
 - **Framework**: Go Service
 

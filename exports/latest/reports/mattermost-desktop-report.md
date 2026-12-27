@@ -6,7 +6,7 @@ description: Arc42 and Pipeline report for mattermost/desktop
 # Repository Architecture Analysis: mattermost/desktop
 
 ## Metadata
-- **SHA**: `5ee33b8698c53b033afb973a1c8b570edf63848d`
+- **SHA**: `79e97729ec0c59a02f538cd9648cede76db84e5a`
 - **Primary Ecosystem**: JavaScript/TypeScript
 
 ## Quality Metrics
@@ -16,24 +16,24 @@ description: Arc42 and Pipeline report for mattermost/desktop
 - **component_count**: 231
 - **dead_code_count**: 22
 - **dead_code_symbols**: 22 entry(ies)
-- **duplication_pct**: 86.46
+- **duplication_pct**: 86.56
 - **file_complexities**: 25 entry(ies)
 - **files_analyzed**: 558
 - **fitness_passed**: False
 - **fitness_violation_count**: 3
 - **framework**: React (Vite)
 - **import_edges**: 100 entry(ies)
-- **loc**: 92664
+- **loc**: 93401
 - **max_cognitive_complexity**: 108
 - **max_cyclomatic_complexity**: 107
-- **sloc**: 76040
+- **sloc**: 76691
 - **test_file_count**: 207
 
 # Architecture: mattermost/desktop
 
 ## Context
 - **Repository**: `mattermost/desktop`
-- **SHA**: `5ee33b8698c53b033afb973a1c8b570edf63848d`
+- **SHA**: `79e97729ec0c59a02f538cd9648cede76db84e5a`
 - **Ecosystem**: JavaScript/TypeScript
 - **Framework**: React (Vite)
 
@@ -141,14 +141,14 @@ Showing top 60 representative components out of 231 across 4 module group(s):
 
 ## 6-Dimension Repository Scorecard
 
-- **Overall Grade**: `F` (36.18/100)
-- **Technical Debt Score**: 63.82
-- **Estimated Remediation Effort**: 609.25h
+- **Overall Grade**: `F` (36.17/100)
+- **Technical Debt Score**: 63.83
+- **Estimated Remediation Effort**: 609.27h
 
 | Dimension | Grade | Score | Weight | Details |
 | :--- | :---: | :---: | :---: | :--- |
-| Code Quality | `F` | 28.32 | 0.20 | avg_cc=3.42, max_cc=107, duplication=86.46%, dead_code=22 |
-| Dependency Health | `A` | 96.46 | 0.15 | dependencies=1793, outdated=0, vulnerable=127, has_lockfile=True |
+| Code Quality | `F` | 28.32 | 0.20 | avg_cc=3.42, max_cc=107, duplication=86.56%, dead_code=22 |
+| Dependency Health | `A` | 96.40 | 0.15 | dependencies=1793, outdated=0, vulnerable=129, has_lockfile=True |
 | Maintainability | `F` | 37.00 | 0.15 | avg_cognitive=3.35, max_cognitive=108, fitness_violations=3, oversized_files=8 |
 | Pipeline Health | `F` | 0.00 | 0.15 | workflows=26, operational_antipatterns=48, parallel_branches=True |
 | Security | `F` | 0.00 | 0.20 | vulnerabilities=445, secrets=6, pipeline_security_findings=47 |
@@ -156,7 +156,7 @@ Showing top 60 representative components out of 231 across 4 module group(s):
 
 ## Architecture Fitness & Workspace Boundaries
 
-- **[MEDIUM] `ATRUSS-ARCH-005` (COMPLEXITY_THRESHOLD)**: Repository duplication_pct (86.46) exceeds policy threshold (15.0).
+- **[MEDIUM] `ATRUSS-ARCH-005` (COMPLEXITY_THRESHOLD)**: Repository duplication_pct (86.56) exceeds policy threshold (15.0).
 - **[MEDIUM] `ATRUSS-ARCH-005` (COMPLEXITY_THRESHOLD)**: Repository max_cognitive_complexity (108.0) exceeds policy threshold (25.0).
 - **[MEDIUM] `ATRUSS-ARCH-005` (COMPLEXITY_THRESHOLD)**: Repository max_cyclomatic_complexity (107.0) exceeds policy threshold (20.0).
 

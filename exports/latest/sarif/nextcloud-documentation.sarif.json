@@ -195,6 +195,54 @@
               "help": {
                 "text": "Remove hardcoded credential and use secret management."
               }
+            },
+            {
+              "id": "GHSA-c3cf-rq9c-2hg9",
+              "name": "VULNERABILITY_GHSA-c3cf-rq9c-2hg9",
+              "shortDescription": {
+                "text": "Known vulnerability GHSA-c3cf-rq9c-2hg9 affecting docutils."
+              },
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "properties": {
+                "tags": [
+                  "atruss",
+                  "vulnerability"
+                ]
+              }
+            },
+            {
+              "id": "GHSA-rr9w-vmjp-9cg9",
+              "name": "VULNERABILITY_GHSA-rr9w-vmjp-9cg9",
+              "shortDescription": {
+                "text": "Known vulnerability GHSA-rr9w-vmjp-9cg9 affecting Pillow."
+              },
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "properties": {
+                "tags": [
+                  "atruss",
+                  "vulnerability"
+                ]
+              }
+            },
+            {
+              "id": "GHSA-v94f-35v7-v735",
+              "name": "VULNERABILITY_GHSA-v94f-35v7-v735",
+              "shortDescription": {
+                "text": "Known vulnerability GHSA-v94f-35v7-v735 affecting docutils."
+              },
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "properties": {
+                "tags": [
+                  "atruss",
+                  "vulnerability"
+                ]
+              }
             }
           ]
         }
@@ -1628,6 +1676,84 @@
             "category": "secret",
             "repository": "nextcloud/documentation",
             "remediation": "Remove hardcoded credential and use secret management."
+          }
+        },
+        {
+          "ruleId": "GHSA-c3cf-rq9c-2hg9",
+          "level": "warning",
+          "message": {
+            "text": "[GHSA-c3cf-rq9c-2hg9] docutils 0.21.2: Vulnerable package docutils"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "requirements.txt",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 5,
+                  "endLine": 5
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "MEDIUM",
+            "category": "vulnerability",
+            "repository": "nextcloud/documentation"
+          }
+        },
+        {
+          "ruleId": "GHSA-v94f-35v7-v735",
+          "level": "warning",
+          "message": {
+            "text": "[GHSA-v94f-35v7-v735] docutils 0.21.2: Vulnerable package docutils"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "requirements.txt",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 5,
+                  "endLine": 5
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "MEDIUM",
+            "category": "vulnerability",
+            "repository": "nextcloud/documentation"
+          }
+        },
+        {
+          "ruleId": "GHSA-rr9w-vmjp-9cg9",
+          "level": "warning",
+          "message": {
+            "text": "[GHSA-rr9w-vmjp-9cg9] Pillow 13.0.0: Vulnerable package Pillow"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "requirements.txt",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 12,
+                  "endLine": 12
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "MEDIUM",
+            "category": "vulnerability",
+            "repository": "nextcloud/documentation"
           }
         }
       ]

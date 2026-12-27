@@ -6,33 +6,33 @@ description: Arc42 and Pipeline report for argoproj/argo-helm
 # Repository Architecture Analysis: argoproj/argo-helm
 
 ## Metadata
-- **SHA**: `2d73eed66fed618510c1b750324ecd433ac545ce`
+- **SHA**: `83cd425b64182c12afa8a0b7ffcb9b2ac4fc38dd`
 - **Primary Ecosystem**: Python
 
 ## Quality Metrics
 - **ast_engine**: tree-sitter
 - **avg_cognitive_complexity**: 3.89
 - **avg_cyclomatic_complexity**: 3.78
-- **component_count**: 304
+- **component_count**: 305
 - **dead_code_count**: 0
 - **dead_code_symbols**: 0 entry(ies)
 - **duplication_pct**: 0.21
 - **file_complexities**: 5 entry(ies)
-- **files_analyzed**: 309
+- **files_analyzed**: 310
 - **fitness_passed**: True
 - **fitness_violation_count**: 0
 - **framework**: Unknown
 - **import_edges**: 20 entry(ies)
-- **loc**: 92368
+- **loc**: 92388
 - **max_cognitive_complexity**: 16
 - **max_cyclomatic_complexity**: 11
-- **sloc**: 86567
+- **sloc**: 86583
 
 # Architecture: argoproj/argo-helm
 
 ## Context
 - **Repository**: `argoproj/argo-helm`
-- **SHA**: `2d73eed66fed618510c1b750324ecd433ac545ce`
+- **SHA**: `83cd425b64182c12afa8a0b7ffcb9b2ac4fc38dd`
 - **Ecosystem**: Python
 - **Framework**: Unknown
 
@@ -48,7 +48,7 @@ graph TD;
   classDef atlasTarget fill:#005227,stroke:#8bd99b,stroke-width:1.5px,color:#a7f6b6
   classDef atlasAlert fill:#93000a,stroke:#ffb4ab,stroke-width:1.5px,color:#ffdad6
   classDef atlasMore fill:#252a31,stroke:#8d9199,stroke-dasharray:4 4,color:#c3c6cf
-    repo_root(["argoproj/argo-helm (304 components)"]):::atlasRoot
+    repo_root(["argoproj/argo-helm (305 components)"]):::atlasRoot
     subgraph sg_dir_0_charts_argo_cd["charts/argo-cd (162)"]
       direction TB
       dir_0_charts_argo_cd["charts/argo-cd (162)"]:::atlasCategory
@@ -73,12 +73,12 @@ graph TD;
       dir_1_charts_argo_workflows --> sub_1_more
     end
     repo_root --> dir_1_charts_argo_workflows
-    subgraph sg_dir_2_charts_argo_rollouts["charts/argo-rollouts (32)"]
+    subgraph sg_dir_2_charts_argo_rollouts["charts/argo-rollouts (33)"]
       direction TB
-      dir_2_charts_argo_rollouts["charts/argo-rollouts (32)"]:::atlasCategory
+      dir_2_charts_argo_rollouts["charts/argo-rollouts (33)"]:::atlasCategory
       sub_2_0_templates["templates (27)"]:::atlasWorkflow
       dir_2_charts_argo_rollouts --> sub_2_0_templates
-      sub_2_1_ci["ci (3)"]:::atlasWorkflow
+      sub_2_1_ci["ci (4)"]:::atlasWorkflow
       dir_2_charts_argo_rollouts --> sub_2_1_ci
       sub_2_2__module_root_["(module root) (2)"]:::atlasWorkflow
       dir_2_charts_argo_rollouts --> sub_2_2__module_root_
@@ -112,11 +112,11 @@ graph TD;
 
 ## Component Details
 
-Showing top 60 representative components out of 304 across 6 module group(s):
+Showing top 60 representative components out of 305 across 6 module group(s):
 
 - **Module `charts/argo-cd`** (162 components — module: 162)
 - **Module `charts/argo-workflows`** (52 components — module: 52)
-- **Module `charts/argo-rollouts`** (32 components — module: 32)
+- **Module `charts/argo-rollouts`** (33 components — module: 33)
 - **Module `charts/argo-events`** (21 components — module: 21)
 - **Module `charts/argocd-image-updater`** (21 components — module: 21)
 - **Module `charts/argocd-apps`** (16 components — module: 16)

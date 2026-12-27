@@ -145,17 +145,17 @@ Showing top 60 representative components out of 613 across 5 module group(s):
 
 ## 6-Dimension Repository Scorecard
 
-- **Overall Grade**: `F` (45.99/100)
-- **Technical Debt Score**: 54.01
-- **Estimated Remediation Effort**: 98.91h
+- **Overall Grade**: `F` (45.97/100)
+- **Technical Debt Score**: 54.03
+- **Estimated Remediation Effort**: 106.92h
 
 | Dimension | Grade | Score | Weight | Details |
 | :--- | :---: | :---: | :---: | :--- |
 | Code Quality | `F` | 41.12 | 0.20 | avg_cc=3.22, max_cc=110, duplication=89.54%, dead_code=4 |
-| Dependency Health | `A` | 99.76 | 0.15 | dependencies=1253, outdated=0, vulnerable=6, has_lockfile=True |
+| Dependency Health | `A` | 99.64 | 0.15 | dependencies=1253, outdated=0, vulnerable=9, has_lockfile=True |
 | Maintainability | `F` | 37.00 | 0.15 | avg_cognitive=2.75, max_cognitive=105, fitness_violations=3, oversized_files=10 |
 | Pipeline Health | `F` | 45.00 | 0.15 | workflows=5, operational_antipatterns=7, parallel_branches=False |
-| Security | `F` | 0.00 | 0.20 | vulnerabilities=7, secrets=8, pipeline_security_findings=11 |
+| Security | `F` | 0.00 | 0.20 | vulnerabilities=15, secrets=8, pipeline_security_findings=11 |
 | Test Coverage | `C` | 70.00 | 0.15 | coverage=unavailable, ci_test_job=True, test_files_detected=True |
 
 ## Architecture Fitness & Workspace Boundaries
@@ -170,16 +170,24 @@ Showing top 60 representative components out of 613 across 5 module group(s):
 
 ## Supply Chain Dependencies, Vulnerabilities & Secrets
 
-- **Dependencies Parsed**: 1253 | **Vulnerabilities**: 7 | **Secrets**: 8
+- **Dependencies Parsed**: 1253 | **Vulnerabilities**: 15 | **Secrets**: 8
 
 ### Known Vulnerabilities (OSV)
 - **[MEDIUM] `GHSA-2xp8-p559-r942`** `css-what` `6.2.2` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-42h4-gpjh-8xhf`** `domutils` `3.2.2` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-4x64-245j-54h4`** `css-what` `6.2.2` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-5pwf-qwq7-cwxj`** `domutils` `3.2.2` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-67qx-9g9r-35qr`** `domutils` `3.2.2` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-67xj-gfww-g738`** `postcss-selector-parser` `7.1.6` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-9j36-46c5-8qff`** `css-what` `6.2.2` (fixed: `none`, UNREACHABLE_DORMANT)
-- **[MEDIUM] `GHSA-c6wh-w8c3-cv3g`** `glob` `8.1.0` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-f3vc-4w2g-4762`** `domutils` `3.2.2` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-f763-mv98-7rv9`** `mysql2` `3.24.4` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-pvqx-4ghw-x6gp`** `domutils` `3.2.2` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-qx47-vpjg-465w`** `domutils` `3.2.2` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-vp56-6g26-6827`** `node-fetch` `3.2.8` (fixed: `none`, REACHABLE_FROM_RUNTIME)
 - **[MEDIUM] `GHSA-w3gc-668g-rf8f`** `cross-spawn` `6.0.7` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-w3gc-668g-rf8f`** `cross-spawn` `7.1.0` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-wp8c-jm64-5g84`** `parse5` `8.0.1` (fixed: `none`, UNREACHABLE_DORMANT)
 
 ### Secret Findings (Redacted)
 - **[HIGH] `ATRUSS-SEC-005`** at `public/intl/messages/ja-JP.json:491` (`"password-change-required": "アカウン***REDACTED***",`)
@@ -234,7 +242,7 @@ flowchart LR
     classDef atlasJob fill:#171c22,stroke:#8d9199,stroke-width:1px,color:#dfe3eb
     classDef atlasTarget fill:#005227,stroke:#8bd99b,stroke-width:1.5px,color:#a7f6b6
     subgraph code_modules["Code Modules"]
-        mod_54007070_2fc7_4489_95c7_39cc28d11a44["54007070-2fc7-4489-95c7-39cc28d11a44"]:::atlasCategory
+        mod_6caf9371_84ec_4af6_8680_488925e7e57c["6caf9371-84ec-4af6-8680-488925e7e57c"]:::atlasCategory
         mod_packages_api_client["packages/api-client"]:::atlasCategory
         mod_packages_mcp["packages/mcp"]:::atlasCategory
         mod_tests_api["tests/api"]:::atlasCategory
@@ -247,10 +255,10 @@ flowchart LR
     subgraph ci_jobs["CI/CD Jobs"]
         job_cd_yml_build["cd.yml#build"]:::atlasJob
     end
-    mod_54007070_2fc7_4489_95c7_39cc28d11a44 -->|DEPLOYED_BY| job_cd_yml_build
-    mod_54007070_2fc7_4489_95c7_39cc28d11a44 -->|PACKAGED_BY| art_Dockerfile
-    mod_54007070_2fc7_4489_95c7_39cc28d11a44 -->|PACKAGED_BY| art_docker_compose_test_yml
-    mod_54007070_2fc7_4489_95c7_39cc28d11a44 -->|PACKAGED_BY| art_docker_compose_yml
+    mod_6caf9371_84ec_4af6_8680_488925e7e57c -->|DEPLOYED_BY| job_cd_yml_build
+    mod_6caf9371_84ec_4af6_8680_488925e7e57c -->|PACKAGED_BY| art_Dockerfile
+    mod_6caf9371_84ec_4af6_8680_488925e7e57c -->|PACKAGED_BY| art_docker_compose_test_yml
+    mod_6caf9371_84ec_4af6_8680_488925e7e57c -->|PACKAGED_BY| art_docker_compose_yml
     mod_packages_api_client -->|PACKAGED_BY| art_Dockerfile
     mod_packages_mcp -->|PACKAGED_BY| art_Dockerfile
     mod_tests_api -->|PACKAGED_BY| art_Dockerfile
@@ -259,10 +267,10 @@ flowchart LR
     art_Dockerfile -->|BUILT_BY| job_cd_yml_build
 ```
 
-- `54007070-2fc7-4489-95c7-39cc28d11a44` (code_module) --[DEPLOYED_BY]--> `cd.yml#build` (ci_job)
-- `54007070-2fc7-4489-95c7-39cc28d11a44` (code_module) --[PACKAGED_BY]--> `Dockerfile` (container)
-- `54007070-2fc7-4489-95c7-39cc28d11a44` (code_module) --[PACKAGED_BY]--> `docker-compose.test.yml` (container)
-- `54007070-2fc7-4489-95c7-39cc28d11a44` (code_module) --[PACKAGED_BY]--> `docker-compose.yml` (container)
+- `6caf9371-84ec-4af6-8680-488925e7e57c` (code_module) --[DEPLOYED_BY]--> `cd.yml#build` (ci_job)
+- `6caf9371-84ec-4af6-8680-488925e7e57c` (code_module) --[PACKAGED_BY]--> `Dockerfile` (container)
+- `6caf9371-84ec-4af6-8680-488925e7e57c` (code_module) --[PACKAGED_BY]--> `docker-compose.test.yml` (container)
+- `6caf9371-84ec-4af6-8680-488925e7e57c` (code_module) --[PACKAGED_BY]--> `docker-compose.yml` (container)
 - `packages/api-client` (code_module) --[PACKAGED_BY]--> `Dockerfile` (container)
 - `packages/mcp` (code_module) --[PACKAGED_BY]--> `Dockerfile` (container)
 - `tests/api` (code_module) --[PACKAGED_BY]--> `Dockerfile` (container)

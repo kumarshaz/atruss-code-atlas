@@ -521,6 +521,22 @@
               }
             },
             {
+              "id": "GHSA-r9w7-75q6-r884",
+              "name": "VULNERABILITY_GHSA-r9w7-75q6-r884",
+              "shortDescription": {
+                "text": "Known vulnerability GHSA-r9w7-75q6-r884 affecting cron-parser."
+              },
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "properties": {
+                "tags": [
+                  "atruss",
+                  "vulnerability"
+                ]
+              }
+            },
+            {
               "id": "GHSA-rq7h-c2jc-7f22",
               "name": "VULNERABILITY_GHSA-rq7h-c2jc-7f22",
               "shortDescription": {
@@ -1304,6 +1320,32 @@
             "category": "pipeline",
             "repository": "appwrite/console",
             "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
+          }
+        },
+        {
+          "ruleId": "GHSA-r9w7-75q6-r884",
+          "level": "warning",
+          "message": {
+            "text": "[GHSA-r9w7-75q6-r884] cron-parser 4.9.0: Vulnerable package cron-parser"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "package.json",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 46,
+                  "endLine": 46
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "MEDIUM",
+            "category": "vulnerability",
+            "repository": "appwrite/console"
           }
         },
         {

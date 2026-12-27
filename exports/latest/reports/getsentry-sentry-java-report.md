@@ -6,7 +6,7 @@ description: Arc42 and Pipeline report for getsentry/sentry-java
 # Repository Architecture Analysis: getsentry/sentry-java
 
 ## Metadata
-- **SHA**: `3b397e1550a2036c05d1b4ffd22562d8d154b130`
+- **SHA**: `819f6bb5a309808ef2af794f5edb670863cb735b`
 - **Primary Ecosystem**: Java
 
 ## Quality Metrics
@@ -16,24 +16,24 @@ description: Arc42 and Pipeline report for getsentry/sentry-java
 - **component_count**: 344
 - **dead_code_count**: 78
 - **dead_code_symbols**: 50 entry(ies)
-- **duplication_pct**: 90.49
+- **duplication_pct**: 90.5
 - **file_complexities**: 25 entry(ies)
 - **files_analyzed**: 2469
 - **fitness_passed**: False
 - **fitness_violation_count**: 53
 - **framework**: Spring Boot
 - **import_edges**: 100 entry(ies)
-- **loc**: 404125
+- **loc**: 404373
 - **max_cognitive_complexity**: 174
 - **max_cyclomatic_complexity**: 256
-- **sloc**: 319050
+- **sloc**: 319233
 - **test_file_count**: 888
 
 # Architecture: getsentry/sentry-java
 
 ## Context
 - **Repository**: `getsentry/sentry-java`
-- **SHA**: `3b397e1550a2036c05d1b4ffd22562d8d154b130`
+- **SHA**: `819f6bb5a309808ef2af794f5edb670863cb735b`
 - **Ecosystem**: Java
 - **Framework**: Spring Boot
 
@@ -193,15 +193,15 @@ Showing top 60 representative components out of 344 across 7 module group(s):
 
 - **Overall Grade**: `F` (28.68/100)
 - **Technical Debt Score**: 71.32
-- **Estimated Remediation Effort**: 403.43h
+- **Estimated Remediation Effort**: 412.43h
 
 | Dimension | Grade | Score | Weight | Details |
 | :--- | :---: | :---: | :---: | :--- |
-| Code Quality | `F` | 29.68 | 0.20 | avg_cc=3.08, max_cc=256, duplication=90.49%, dead_code=78 |
+| Code Quality | `F` | 29.68 | 0.20 | avg_cc=3.08, max_cc=256, duplication=90.50%, dead_code=78 |
 | Dependency Health | `B` | 81.61 | 0.15 | dependencies=177, outdated=0, vulnerable=12, has_lockfile=False |
 | Maintainability | `F` | 0.00 | 0.15 | avg_cognitive=1.82, max_cognitive=174, fitness_violations=53, oversized_files=21 |
 | Pipeline Health | `F` | 0.00 | 0.15 | workflows=25, operational_antipatterns=35, parallel_branches=False |
-| Security | `F` | 0.00 | 0.20 | vulnerabilities=120, secrets=0, pipeline_security_findings=28 |
+| Security | `F` | 0.00 | 0.20 | vulnerabilities=129, secrets=0, pipeline_security_findings=28 |
 | Test Coverage | `C` | 70.00 | 0.15 | coverage=unavailable, ci_test_job=True, test_files_detected=True |
 
 ## Architecture Fitness & Workspace Boundaries
@@ -250,7 +250,7 @@ Showing top 60 representative components out of 344 across 7 module group(s):
 
 ## Supply Chain Dependencies, Vulnerabilities & Secrets
 
-- **Dependencies Parsed**: 177 | **Vulnerabilities**: 120 | **Secrets**: 0
+- **Dependencies Parsed**: 177 | **Vulnerabilities**: 129 | **Secrets**: 0
 
 ### Known Vulnerabilities (OSV)
 - **[MEDIUM] `GHSA-293q-567p-wmwq`** `org.springframework.security:spring-security-web` `` (fixed: `none`, REACHABLE_FROM_RUNTIME)

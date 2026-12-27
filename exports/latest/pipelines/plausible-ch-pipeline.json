@@ -1,8 +1,8 @@
 {
   "org": "plausible",
   "repository": "ch",
-  "sha": "aebe3b130259ccbc0f592214b05f6ddeff29ac3b",
-  "analyzed_at": "2026-12-13T22:37:47Z",
+  "sha": "90beb71fa406881accb6191f3fed2b44de445181",
+  "analyzed_at": "2026-12-27T14:11:42Z",
   "workflows": [
     {
       "id": "ci.yml",
@@ -19,7 +19,7 @@
           "id": "test",
           "name": "test @ elixir:${{ matrix.elixir }} otp:${{ matrix.otp }} clickhouse:${{ matrix.clickhouse }}${{ matrix.dialyzer && ' +dialyzer' || '' }}${{ matrix.lint && ' +lint' || '' }}",
           "runner": "ubuntu-24.04",
-          "steps_count": 12,
+          "steps_count": 13,
           "needs": []
         }
       ],
@@ -50,22 +50,22 @@
           "rule_id": "ATRUSS-PIPE-008",
           "type": "UNPINNED_ACTION",
           "severity": "HIGH",
-          "message": "Job 'test' step 2 uses unpinned action 'erlef/setup-beam@v1'. Pin to a 40-character commit SHA.",
+          "message": "Job 'test' step 3 uses unpinned action 'erlef/setup-beam@v1'. Pin to a 40-character commit SHA.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/ci.yml",
-          "start_line": 60,
-          "end_line": 60,
+          "start_line": 59,
+          "end_line": 59,
           "remediation": "Pin third-party actions to a full 40-character commit SHA (for example, uses: owner/action@<40-hex-sha> # v1.2.3)."
         },
         {
           "rule_id": "ATRUSS-PIPE-008",
           "type": "UNPINNED_ACTION",
           "severity": "HIGH",
-          "message": "Job 'test' step 12 uses unpinned action 'crate-ci/typos@master'. Pin to a 40-character commit SHA.",
+          "message": "Job 'test' step 13 uses unpinned action 'crate-ci/typos@master'. Pin to a 40-character commit SHA.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/ci.yml",
-          "start_line": 103,
-          "end_line": 103,
+          "start_line": 102,
+          "end_line": 102,
           "remediation": "Pin third-party actions to a full 40-character commit SHA (for example, uses: owner/action@<40-hex-sha> # v1.2.3)."
         },
         {
@@ -87,7 +87,7 @@
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/ci.yml",
           "start_line": 12,
-          "end_line": 104,
+          "end_line": 103,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         }
       ]

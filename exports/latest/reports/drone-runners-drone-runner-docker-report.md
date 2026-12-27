@@ -140,7 +140,7 @@ graph TD;
 
 - **Overall Grade**: `D` (62.75/100)
 - **Technical Debt Score**: 37.25
-- **Estimated Remediation Effort**: 113.31h
+- **Estimated Remediation Effort**: 114.31h
 
 | Dimension | Grade | Score | Weight | Details |
 | :--- | :---: | :---: | :---: | :--- |
@@ -148,12 +148,12 @@ graph TD;
 | Dependency Health | `C` | 75.00 | 0.15 | dependencies=55, outdated=0, vulnerable=11, has_lockfile=False |
 | Maintainability | `A` | 100.00 | 0.15 | avg_cognitive=0.00, max_cognitive=0, fitness_violations=0, oversized_files=0 |
 | Pipeline Health | `F` | 40.00 | 0.15 | workflows=0 |
-| Security | `F` | 0.00 | 0.20 | vulnerabilities=104, secrets=0, pipeline_security_findings=0 |
+| Security | `F` | 0.00 | 0.20 | vulnerabilities=105, secrets=0, pipeline_security_findings=0 |
 | Test Coverage | `C` | 70.00 | 0.15 | coverage=unavailable, ci_test_job=False, test_files_detected=True |
 
 ## Supply Chain Dependencies, Vulnerabilities & Secrets
 
-- **Dependencies Parsed**: 55 | **Vulnerabilities**: 104 | **Secrets**: 0
+- **Dependencies Parsed**: 55 | **Vulnerabilities**: 105 | **Secrets**: 0
 
 ### Known Vulnerabilities (OSV)
 - **[MEDIUM] `GHSA-45gg-vh54-h5m9`** `golang.org/x/crypto` `0.21.0` (fixed: `none`, UNREACHABLE_DORMANT)
@@ -165,6 +165,7 @@ graph TD;
 - **[MEDIUM] `GHSA-6q6q-88xp-6f2r`** `gopkg.in/yaml.v2` `2.2.2` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-77vh-xpmg-72qh`** `github.com/opencontainers/image-spec` `1.0.1` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-78mq-xcr3-xm33`** `golang.org/x/crypto` `0.21.0` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-7cfq-22r6-qp73`** `github.com/docker/docker` `25.0.6+incompatible` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-89gr-r52h-f8rx`** `golang.org/x/crypto` `0.21.0` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-8wmf-6v46-5gfg`** `go.opentelemetry.io/otel/exporters/otlp/otlptrace/otlptracehttp` `1.21.0` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-8wmf-6v46-5gfg`** `go.opentelemetry.io/otel/sdk` `1.21.0` (fixed: `none`, UNREACHABLE_DORMANT)
@@ -195,7 +196,6 @@ graph TD;
 - **[MEDIUM] `GHSA-wxc4-f4m6-wwqv`** `gopkg.in/yaml.v2` `2.2.2` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-x527-x647-q7gg`** `golang.org/x/crypto` `0.21.0` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-x86f-5xw2-fm2r`** `github.com/docker/docker` `25.0.6+incompatible` (fixed: `none`, UNREACHABLE_DORMANT)
-- **[MEDIUM] `GO-2020-0036`** `gopkg.in/yaml.v2` `2.2.2` (fixed: `none`, UNREACHABLE_DORMANT)
 
 ### Inventory Sample
 - `github.com/buildkite/yaml` `2.1.0+incompatible` (golang, `go.mod`)

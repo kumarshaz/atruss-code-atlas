@@ -6,7 +6,7 @@ description: Arc42 and Pipeline report for grafana/grafana-foundation-sdk
 # Repository Architecture Analysis: grafana/grafana-foundation-sdk
 
 ## Metadata
-- **SHA**: `72b873117be02d3cd352c4ac8590b6555b0d1ce2`
+- **SHA**: `91cb3b2b7643d9709ae4b4e23f8fd9b6031d2eda`
 - **Primary Ecosystem**: Java
 
 ## Quality Metrics
@@ -33,7 +33,7 @@ description: Arc42 and Pipeline report for grafana/grafana-foundation-sdk
 
 ## Context
 - **Repository**: `grafana/grafana-foundation-sdk`
-- **SHA**: `72b873117be02d3cd352c4ac8590b6555b0d1ce2`
+- **SHA**: `91cb3b2b7643d9709ae4b4e23f8fd9b6031d2eda`
 - **Ecosystem**: Java
 - **Framework**: Java Maven/Gradle
 
@@ -91,17 +91,17 @@ graph TD;
 
 ## 6-Dimension Repository Scorecard
 
-- **Overall Grade**: `F` (39.34/100)
-- **Technical Debt Score**: 60.66
-- **Estimated Remediation Effort**: 301.58h
+- **Overall Grade**: `F` (39.53/100)
+- **Technical Debt Score**: 60.47
+- **Estimated Remediation Effort**: 212.53h
 
 | Dimension | Grade | Score | Weight | Details |
 | :--- | :---: | :---: | :---: | :--- |
 | Code Quality | `F` | 44.00 | 0.20 | avg_cc=1.67, max_cc=35, duplication=98.32%, dead_code=3 |
-| Dependency Health | `A` | 96.57 | 0.15 | dependencies=539, outdated=0, vulnerable=37, has_lockfile=True |
+| Dependency Health | `A` | 97.84 | 0.15 | dependencies=580, outdated=0, vulnerable=25, has_lockfile=True |
 | Maintainability | `F` | 37.00 | 0.15 | avg_cognitive=0.64, max_cognitive=52, fitness_violations=3, oversized_files=17 |
 | Pipeline Health | `F` | 0.00 | 0.15 | workflows=8, operational_antipatterns=24, parallel_branches=True |
-| Security | `F` | 0.00 | 0.20 | vulnerabilities=204, secrets=0, pipeline_security_findings=6 |
+| Security | `F` | 0.00 | 0.20 | vulnerabilities=115, secrets=0, pipeline_security_findings=6 |
 | Test Coverage | `C` | 70.00 | 0.15 | coverage=unavailable, ci_test_job=True, test_files_detected=True |
 
 ## Architecture Fitness & Workspace Boundaries
@@ -112,16 +112,14 @@ graph TD;
 
 ## Supply Chain Dependencies, Vulnerabilities & Secrets
 
-- **Dependencies Parsed**: 539 | **Vulnerabilities**: 204 | **Secrets**: 0
+- **Dependencies Parsed**: 580 | **Vulnerabilities**: 115 | **Secrets**: 0
 
 ### Known Vulnerabilities (OSV)
 - **[MEDIUM] `GHSA-23c5-xmqv-rm74`** `minimatch` `10.2.0` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-23hp-3jrh-7fpw`** `tar` `7.5.7` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-2883-xcg3-v3hh`** `js-yaml` `3.14.2` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-2pr8-phx7-x9h3`** `protobufjs` `7.3.0` (fixed: `none`, UNREACHABLE_DORMANT)
-- **[MEDIUM] `GHSA-2v4p-qf9q-27wj`** `google.golang.org/grpc` `1.63.2` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-343g-5v7x-x325`** `tar` `7.5.7` (fixed: `none`, UNREACHABLE_DORMANT)
-- **[MEDIUM] `GHSA-389r-gv7p-r3rp`** `github.com/go-git/go-git/v5` `5.16.5` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-3g3m-2fjr-6pw4`** `glob` `13.0.3` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-3jxr-9vmj-r5cp`** `brace-expansion` `5.0.2` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-3pjw-73gf-8qr5`** `com.fasterxml.jackson.core:jackson-databind` `2.19.1` (fixed: `none`, REACHABLE_FROM_RUNTIME)
@@ -130,17 +128,13 @@ graph TD;
 - **[MEDIUM] `GHSA-3v7f-55p6-f55p`** `picomatch` `3.0.1` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-3v7f-55p6-f55p`** `picomatch` `4.0.3` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-3wwj-8j6r-q339`** `tar` `7.5.7` (fixed: `none`, UNREACHABLE_DORMANT)
-- **[MEDIUM] `GHSA-3xc5-wrhm-f963`** `github.com/go-git/go-git/v5` `5.16.5` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-3xgq-45jj-v275`** `cross-spawn` `7.0.3` (fixed: `none`, UNREACHABLE_DORMANT)
-- **[MEDIUM] `GHSA-45gg-vh54-h5m9`** `golang.org/x/crypto` `0.45.0` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-45rx-2jwx-cxfr`** `@opentelemetry/propagator-jaeger` `1.30.1` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-4pf9-5fpx-xmr6`** `tar` `7.5.7` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-4x5r-pxfx-6jf8`** `@babel/core` `7.12.9` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-52cp-r559-cp3m`** `js-yaml` `3.14.2` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-52v5-jr5w-gjxr`** `sigstore` `4.1.0` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-5375-pq7m-f5r2`** `@grpc/grpc-js` `1.10.8` (fixed: `none`, UNREACHABLE_DORMANT)
-- **[MEDIUM] `GHSA-5cgq-3rg8-m6cv`** `golang.org/x/crypto` `0.45.0` (fixed: `none`, UNREACHABLE_DORMANT)
-- **[MEDIUM] `GHSA-5cv4-jp36-h3mw`** `golang.org/x/net` `0.47.0` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-5gvw-p9qm-jgwh`** `com.fasterxml.jackson.core:jackson-databind` `2.19.1` (fixed: `none`, REACHABLE_FROM_RUNTIME)
 - **[MEDIUM] `GHSA-5gvw-p9qm-jgwh`** `com.fasterxml.jackson.core:jackson-databind` `2.19.1` (fixed: `none`, REACHABLE_FROM_RUNTIME)
 - **[MEDIUM] `GHSA-5jmj-h7xm-6q6v`** `com.fasterxml.jackson.core:jackson-databind` `2.19.1` (fixed: `none`, REACHABLE_FROM_RUNTIME)
@@ -148,13 +142,19 @@ graph TD;
 - **[MEDIUM] `GHSA-5p4m-2wfm-xmqj`** `js-yaml` `3.14.2` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-5qxq-cgm8-6j7r`** `tar` `7.5.7` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-66ff-xgx4-vchm`** `protobufjs` `7.3.0` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-67xj-gfww-g738`** `postcss-selector-parser` `7.1.1` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-685m-2w69-288q`** `protobufjs` `7.3.0` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-6j4f-fj2g-mc7p`** `brace-expansion` `5.0.2` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-75px-5xx7-5xc7`** `protobufjs` `7.3.0` (fixed: `none`, UNREACHABLE_DORMANT)
-- **[MEDIUM] `GHSA-78mq-xcr3-xm33`** `golang.org/x/crypto` `0.45.0` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-7c32-79xj-j3jp`** `tar` `7.5.7` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-7r86-cg39-jmmj`** `minimatch` `10.2.0` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-7v5v-9h63-cj86`** `@grpc/grpc-js` `1.10.8` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-83g3-92jg-28cx`** `tar` `7.5.7` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-85hq-9rm8-3w8q`** `protobufjs` `7.3.0` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-8988-4f7v-96qf`** `@opentelemetry/core` `1.30.1` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-8x88-c5mf-7j5w`** `tar` `7.5.7` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-9239-v992-p74f`** `tar` `7.5.7` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-99f4-grh7-6pcq`** `@grpc/grpc-js` `1.10.8` (fixed: `none`, UNREACHABLE_DORMANT)
 
 ### Inventory Sample
 - `com.fasterxml.jackson.core:jackson-databind` `2.19.1` (Maven, `.cog/templates/java/extra/build.gradle`)
@@ -187,7 +187,7 @@ graph TD;
 - `grafana_foundation_sdk` `0.0.6` (PyPI, `examples/python/linux-node-overview/requirements.txt`)
 - `grafana_foundation_sdk` `0.0.6` (PyPI, `examples/python/red-method/requirements.txt`)
 - `idna` `3.20` (PyPI, `requirements.txt`)
-- ... (+509 more dependencies)
+- ... (+550 more dependencies)
 
 ## Section 7: Code-to-Cloud Deployment Traceability
 

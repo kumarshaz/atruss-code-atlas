@@ -135,17 +135,17 @@ graph TD;
 
 ## 6-Dimension Repository Scorecard
 
-- **Overall Grade**: `F` (48.33/100)
-- **Technical Debt Score**: 51.67
-- **Estimated Remediation Effort**: 62.94h
+- **Overall Grade**: `F` (45.52/100)
+- **Technical Debt Score**: 54.48
+- **Estimated Remediation Effort**: 65.64h
 
 | Dimension | Grade | Score | Weight | Details |
 | :--- | :---: | :---: | :---: | :--- |
 | Code Quality | `F` | 48.00 | 0.20 | avg_cc=2.99, max_cc=62, duplication=76.34%, dead_code=1 |
-| Dependency Health | `A` | 99.88 | 0.15 | dependencies=1285, outdated=0, vulnerable=3, has_lockfile=True |
+| Dependency Health | `A` | 99.81 | 0.15 | dependencies=1285, outdated=0, vulnerable=5, has_lockfile=True |
 | Maintainability | `F` | 25.00 | 0.15 | avg_cognitive=2.62, max_cognitive=99, fitness_violations=4, oversized_files=6 |
 | Pipeline Health | `F` | 2.00 | 0.15 | workflows=14, operational_antipatterns=10, parallel_branches=False |
-| Security | `F` | 46.00 | 0.20 | vulnerabilities=6, secrets=0, pipeline_security_findings=1 |
+| Security | `F` | 32.00 | 0.20 | vulnerabilities=8, secrets=0, pipeline_security_findings=1 |
 | Test Coverage | `C` | 70.00 | 0.15 | coverage=unavailable, ci_test_job=True, test_files_detected=True |
 
 ## Architecture Fitness & Workspace Boundaries
@@ -157,13 +157,15 @@ graph TD;
 
 ## Supply Chain Dependencies, Vulnerabilities & Secrets
 
-- **Dependencies Parsed**: 1285 | **Vulnerabilities**: 6 | **Secrets**: 0
+- **Dependencies Parsed**: 1285 | **Vulnerabilities**: 8 | **Secrets**: 0
 
 ### Known Vulnerabilities (OSV)
+- **[MEDIUM] `GHSA-2m3w-6mh6-8j3w`** `papaparse` `5.7.0` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-337j-9hxr-rhxg`** `react-router` `6.30.6` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-7m2v-44vx-v55w`** `react-router` `6.30.6` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-hrxw-jjj6-2g2j`** `dompurify` `3.4.17` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-qm7q-q8h9-jg8q`** `dompurify` `3.4.17` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-wp8c-jm64-5g84`** `parse5` `7.3.0` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-wrjc-x8rr-h8h6`** `react-router` `6.30.6` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-x8j4-g9rr-8j87`** `react-router` `6.30.6` (fixed: `none`, UNREACHABLE_DORMANT)
 
@@ -211,7 +213,7 @@ flowchart LR
     classDef atlasTarget fill:#005227,stroke:#8bd99b,stroke-width:1.5px,color:#a7f6b6
     subgraph code_modules["Code Modules"]
         mod__config[".config"]:::atlasCategory
-        mod_d29a2380_c941_43cf_a8ca_455404529b68["d29a2380-c941-43cf-a8ca-455404529b68"]:::atlasCategory
+        mod_d0ddd05b_db3b_4475_993a_ee4ff8a7865e["d0ddd05b-db3b-4475-993a-ee4ff8a7865e"]:::atlasCategory
         mod_devenv["devenv"]:::atlasCategory
     end
     subgraph build_artifacts["Build Artifacts / Containers"]
@@ -223,7 +225,7 @@ flowchart LR
     mod__config -->|PACKAGED_BY| art__config_Dockerfile
     mod__config -->|PACKAGED_BY| art__config_docker_compose_base_yaml
     mod__config -->|PACKAGED_BY| art_devenv_docker_compose_yaml
-    mod_d29a2380_c941_43cf_a8ca_455404529b68 -->|PACKAGED_BY| art__config_docker_compose_base_yaml
+    mod_d0ddd05b_db3b_4475_993a_ee4ff8a7865e -->|PACKAGED_BY| art__config_docker_compose_base_yaml
     mod_devenv -->|PACKAGED_BY| art_devenv_docker_compose_e2e_yaml
     mod_devenv -->|PACKAGED_BY| art_devenv_docker_compose_yaml
 ```
@@ -231,7 +233,7 @@ flowchart LR
 - `.config` (code_module) --[PACKAGED_BY]--> `.config/Dockerfile` (container)
 - `.config` (code_module) --[PACKAGED_BY]--> `.config/docker-compose-base.yaml` (container)
 - `.config` (code_module) --[PACKAGED_BY]--> `devenv/docker-compose.yaml` (container)
-- `d29a2380-c941-43cf-a8ca-455404529b68` (code_module) --[PACKAGED_BY]--> `.config/docker-compose-base.yaml` (container)
+- `d0ddd05b-db3b-4475-993a-ee4ff8a7865e` (code_module) --[PACKAGED_BY]--> `.config/docker-compose-base.yaml` (container)
 - `devenv` (code_module) --[PACKAGED_BY]--> `devenv/docker-compose.e2e.yaml` (container)
 - `devenv` (code_module) --[PACKAGED_BY]--> `devenv/docker-compose.yaml` (container)
 

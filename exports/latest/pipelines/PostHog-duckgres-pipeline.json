@@ -1,8 +1,8 @@
 {
   "org": "PostHog",
   "repository": "duckgres",
-  "sha": "0db9dd679c92273c289e4f3b333222f9892b86f4",
-  "analyzed_at": "2026-12-20T13:14:05Z",
+  "sha": "3dd07acb3cedb30b8d0ce5adad677125c2197107",
+  "analyzed_at": "2026-12-27T14:11:40Z",
   "workflows": [
     {
       "id": "_image-build.yml",
@@ -699,7 +699,7 @@
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/container-image-worker-cd.yml",
           "start_line": 57,
-          "end_line": 272,
+          "end_line": 274,
           "remediation": "Add a 'needs:' dependency on a test or verification job before executing deployment steps."
         },
         {
@@ -709,8 +709,8 @@
           "message": "HIGH: Job 'manifest' performs deployment without an upstream test job in its 'needs:' chain.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/container-image-worker-cd.yml",
-          "start_line": 273,
-          "end_line": 341,
+          "start_line": 275,
+          "end_line": 343,
           "remediation": "Add a 'needs:' dependency on a test or verification job before executing deployment steps."
         },
         {
@@ -721,7 +721,7 @@
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/container-image-worker-cd.yml",
           "start_line": 36,
-          "end_line": 341,
+          "end_line": 343,
           "remediation": "Parallelize independent jobs such as linting, unit testing, and security scanning to reduce pipeline cycle time."
         },
         {
@@ -754,7 +754,7 @@
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/container-image-worker-cd.yml",
           "start_line": 57,
-          "end_line": 272,
+          "end_line": 274,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         },
         {
@@ -764,8 +764,8 @@
           "message": "Job 'manifest' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/container-image-worker-cd.yml",
-          "start_line": 273,
-          "end_line": 341,
+          "start_line": 275,
+          "end_line": 343,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         }
       ]
@@ -882,8 +882,8 @@
           "message": "CRITICAL: Job 'e2e-cleanup' performs deployment without upstream test gates ('needs:' block is empty).",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/e2e-mw-dev.yml",
-          "start_line": 270,
-          "end_line": 300,
+          "start_line": 272,
+          "end_line": 303,
           "remediation": "Add a 'needs:' dependency on a test or verification job before executing deployment steps."
         },
         {
@@ -894,7 +894,7 @@
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/e2e-mw-dev.yml",
           "start_line": 101,
-          "end_line": 198,
+          "end_line": 199,
           "remediation": "Publish immutable build outputs with actions/upload-artifact or push signed container images before deploying."
         },
         {
@@ -904,8 +904,8 @@
           "message": "Job 'e2e' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/e2e-mw-dev.yml",
-          "start_line": 202,
-          "end_line": 210,
+          "start_line": 203,
+          "end_line": 211,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         }
       ]
@@ -1140,7 +1140,7 @@
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/scenario-dev.yml",
           "start_line": 55,
-          "end_line": 192,
+          "end_line": 193,
           "remediation": "Add a 'needs:' dependency on a test or verification job before executing deployment steps."
         },
         {

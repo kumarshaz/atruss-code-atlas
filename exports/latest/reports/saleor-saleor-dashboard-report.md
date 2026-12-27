@@ -6,34 +6,34 @@ description: Arc42 and Pipeline report for saleor/saleor-dashboard
 # Repository Architecture Analysis: saleor/saleor-dashboard
 
 ## Metadata
-- **SHA**: `70ce24d1388c092ab98191d0ae76c95861963bf9`
+- **SHA**: `8c99bf172c21abf86785fa2b9e5829d0deef21ba`
 - **Primary Ecosystem**: JavaScript/TypeScript
 
 ## Quality Metrics
 - **ast_engine**: tree-sitter
 - **avg_cognitive_complexity**: 2.04
 - **avg_cyclomatic_complexity**: 2.71
-- **component_count**: 3272
+- **component_count**: 3276
 - **dead_code_count**: 29
 - **dead_code_symbols**: 29 entry(ies)
 - **duplication_pct**: 87.45
 - **file_complexities**: 25 entry(ies)
-- **files_analyzed**: 5149
+- **files_analyzed**: 5152
 - **fitness_passed**: False
 - **fitness_violation_count**: 49
 - **framework**: React (Vite)
 - **import_edges**: 100 entry(ies)
-- **loc**: 708143
+- **loc**: 706825
 - **max_cognitive_complexity**: 163
 - **max_cyclomatic_complexity**: 98
-- **sloc**: 557319
-- **test_file_count**: 1126
+- **sloc**: 557468
+- **test_file_count**: 1127
 
 # Architecture: saleor/saleor-dashboard
 
 ## Context
 - **Repository**: `saleor/saleor-dashboard`
-- **SHA**: `70ce24d1388c092ab98191d0ae76c95861963bf9`
+- **SHA**: `8c99bf172c21abf86785fa2b9e5829d0deef21ba`
 - **Ecosystem**: JavaScript/TypeScript
 - **Framework**: React (Vite)
 
@@ -49,17 +49,17 @@ graph TD;
   classDef atlasTarget fill:#005227,stroke:#8bd99b,stroke-width:1.5px,color:#a7f6b6
   classDef atlasAlert fill:#93000a,stroke:#ffb4ab,stroke-width:1.5px,color:#ffdad6
   classDef atlasMore fill:#252a31,stroke:#8d9199,stroke-dasharray:4 4,color:#c3c6cf
-    repo_root(["saleor/saleor-dashboard (3272 components)"]):::atlasRoot
-    subgraph sg_dir_0_src["src (3263)"]
+    repo_root(["saleor/saleor-dashboard (3276 components)"]):::atlasRoot
+    subgraph sg_dir_0_src["src (3267)"]
       direction TB
-      dir_0_src["src (3263)"]:::atlasCategory
+      dir_0_src["src (3267)"]:::atlasCategory
       sub_0_0_components["components (864)"]:::atlasWorkflow
       dir_0_src --> sub_0_0_components
       sub_0_1_graphql["graphql (713)"]:::atlasWorkflow
       dir_0_src --> sub_0_1_graphql
       sub_0_2_orders["orders (388)"]:::atlasWorkflow
       dir_0_src --> sub_0_2_orders
-      sub_0_more["+42 more submodules (1298)"]:::atlasMore
+      sub_0_more["+42 more submodules (1302)"]:::atlasMore
       dir_0_src --> sub_0_more
     end
     repo_root --> dir_0_src
@@ -73,7 +73,7 @@ graph TD;
     repo_root --> dir_4__devcontainer
     dir_other_modules["+2 more modules (2)"]:::atlasMore
     repo_root --> dir_other_modules
-    sub_0_0_components -.->|"1457 deps"| sub_0_more
+    sub_0_0_components -.->|"1458 deps"| sub_0_more
     sub_0_2_orders -.->|"347 deps"| sub_0_more
     sub_0_0_components -.->|"345 deps"| sub_0_2_orders
     sub_0_more -.->|"176 deps"| sub_0_0_components
@@ -85,9 +85,9 @@ graph TD;
 
 ## Component Details
 
-Showing top 60 representative components out of 3272 across 7 module group(s):
+Showing top 60 representative components out of 3276 across 7 module group(s):
 
-- **Module `src`** (3263 components — UI_COMPONENT: 3261, DATA_ACCESS_LAYER: 2)
+- **Module `src`** (3267 components — UI_COMPONENT: 3265, DATA_ACCESS_LAYER: 2)
 - **Module `e2e-legacy`** (3 components — SERVICE: 3)
 - **Module `testUtils`** (2 components — UI_COMPONENT: 2)
 - **Module `(root)`** (1 components — MODULE: 1)
@@ -158,17 +158,17 @@ Showing top 60 representative components out of 3272 across 7 module group(s):
 
 ## 6-Dimension Repository Scorecard
 
-- **Overall Grade**: `F` (31.20/100)
-- **Technical Debt Score**: 68.80
-- **Estimated Remediation Effort**: 481.94h
+- **Overall Grade**: `F` (31.19/100)
+- **Technical Debt Score**: 68.81
+- **Estimated Remediation Effort**: 494.94h
 
 | Dimension | Grade | Score | Weight | Details |
 | :--- | :---: | :---: | :---: | :--- |
 | Code Quality | `F` | 30.00 | 0.20 | avg_cc=2.71, max_cc=98, duplication=87.45%, dead_code=29 |
-| Dependency Health | `A` | 98.03 | 0.15 | dependencies=2102, outdated=0, vulnerable=83, has_lockfile=True |
+| Dependency Health | `A` | 97.91 | 0.15 | dependencies=2102, outdated=0, vulnerable=88, has_lockfile=True |
 | Maintainability | `F` | 0.00 | 0.15 | avg_cognitive=2.04, max_cognitive=163, fitness_violations=49, oversized_files=12 |
 | Pipeline Health | `F` | 0.00 | 0.15 | workflows=27, operational_antipatterns=70, parallel_branches=True |
-| Security | `F` | 0.00 | 0.20 | vulnerabilities=216, secrets=0, pipeline_security_findings=17 |
+| Security | `F` | 0.00 | 0.20 | vulnerabilities=229, secrets=0, pipeline_security_findings=17 |
 | Test Coverage | `C` | 70.00 | 0.15 | coverage=unavailable, ci_test_job=True, test_files_detected=True |
 
 ## Architecture Fitness & Workspace Boundaries
@@ -217,7 +217,7 @@ Showing top 60 representative components out of 3272 across 7 module group(s):
 
 ## Supply Chain Dependencies, Vulnerabilities & Secrets
 
-- **Dependencies Parsed**: 2102 | **Vulnerabilities**: 216 | **Secrets**: 0
+- **Dependencies Parsed**: 2102 | **Vulnerabilities**: 229 | **Secrets**: 0
 
 ### Known Vulnerabilities (OSV)
 - **[MEDIUM] `GHSA-22p9-wv53-3rq4`** `linkify-it` `3.0.3` (fixed: `none`, UNREACHABLE_DORMANT)
@@ -246,6 +246,8 @@ Showing top 60 representative components out of 3272 across 7 module group(s):
 - **[MEDIUM] `GHSA-3jxr-9vmj-r5cp`** `brace-expansion` `5.0.3` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-3v7f-55p6-f55p`** `picomatch` `2.3.1` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-3v7f-55p6-f55p`** `picomatch` `4.0.3` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-42h4-gpjh-8xhf`** `domutils` `2.8.0` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-42h4-gpjh-8xhf`** `domutils` `3.2.2` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-434m-5hcj-pxf3`** `@graphql-tools/executor-legacy-ws` `1.1.25` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-48c2-rrv3-qjmp`** `yaml` `1.10.2` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-4992-7rv2-5pvq`** `undici` `5.29.0` (fixed: `none`, UNREACHABLE_DORMANT)
@@ -258,8 +260,6 @@ Showing top 60 representative components out of 3272 across 7 module group(s):
 - **[MEDIUM] `GHSA-52cp-r559-cp3m`** `js-yaml` `3.14.2` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-52cp-r559-cp3m`** `js-yaml` `4.1.1` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-55q2-fjhq-7xh7`** `dompurify` `3.4.8` (fixed: `none`, REACHABLE_FROM_RUNTIME)
-- **[MEDIUM] `GHSA-55q2-fjhq-7xh7`** `dompurify` `3.4.8` (fixed: `none`, REACHABLE_FROM_RUNTIME)
-- **[MEDIUM] `GHSA-587h-7wmj-h5pm`** `vite` `7.3.5` (fixed: `none`, REACHABLE_FROM_RUNTIME)
 
 ### Inventory Sample
 - `@actions/core` `1.11.1` (npm, `.github/scripts/pnpm-lock.yaml`)
@@ -306,7 +306,7 @@ flowchart LR
     subgraph code_modules["Code Modules"]
         mod__devcontainer[".devcontainer"]:::atlasCategory
         mod__github_scripts[".github/scripts"]:::atlasCategory
-        mod_d95ad006_2f9a_4883_901a_a70d53c1901e["d95ad006-2f9a-4883-901a-a70d53c1901e"]:::atlasCategory
+        mod_757f6453_9032_4fce_ac1f_dd4f03ff06e4["757f6453-9032-4fce-ac1f-dd4f03ff06e4"]:::atlasCategory
         mod_e2e["e2e"]:::atlasCategory
         mod_scripts["scripts"]:::atlasCategory
     end
@@ -346,7 +346,7 @@ flowchart LR
     mod__github_scripts -->|PACKAGED_BY| art__devcontainer_Dockerfile
     mod__github_scripts -->|PACKAGED_BY| art__devcontainer_docker_compose_yaml
     mod__github_scripts -->|PACKAGED_BY| art_Dockerfile
-    mod_d95ad006_2f9a_4883_901a_a70d53c1901e -->|PACKAGED_BY| art_Dockerfile
+    mod_757f6453_9032_4fce_ac1f_dd4f03ff06e4 -->|PACKAGED_BY| art_Dockerfile
     mod_e2e -->|BUILT_BY| job_e2e_local_yml_e2e
     mod_e2e -->|BUILT_BY| job_e2e_local_yml_summarize_failure
     mod_scripts -->|BUILT_BY| job_automation_tests_on_repository_dispatch_yml_extract_version
@@ -370,7 +370,7 @@ flowchart LR
 - `.github/scripts` (code_module) --[PACKAGED_BY]--> `.devcontainer/Dockerfile` (container)
 - `.github/scripts` (code_module) --[PACKAGED_BY]--> `.devcontainer/docker-compose.yaml` (container)
 - `.github/scripts` (code_module) --[PACKAGED_BY]--> `Dockerfile` (container)
-- `d95ad006-2f9a-4883-901a-a70d53c1901e` (code_module) --[PACKAGED_BY]--> `Dockerfile` (container)
+- `757f6453-9032-4fce-ac1f-dd4f03ff06e4` (code_module) --[PACKAGED_BY]--> `Dockerfile` (container)
 - `e2e` (code_module) --[BUILT_BY]--> `e2e-local.yml#e2e` (ci_job)
 - `e2e` (code_module) --[BUILT_BY]--> `e2e-local.yml#summarize-failure` (ci_job)
 - `scripts` (code_module) --[BUILT_BY]--> `automation-tests-on-repository-dispatch.yml#extract-version` (ci_job)

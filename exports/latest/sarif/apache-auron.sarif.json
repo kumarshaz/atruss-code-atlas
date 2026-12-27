@@ -425,6 +425,22 @@
               }
             },
             {
+              "id": "GHSA-7xcv-9qfj-9q57",
+              "name": "VULNERABILITY_GHSA-7xcv-9qfj-9q57",
+              "shortDescription": {
+                "text": "Known vulnerability GHSA-7xcv-9qfj-9q57 affecting org.apache.kafka:kafka-clients."
+              },
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "properties": {
+                "tags": [
+                  "atruss",
+                  "vulnerability"
+                ]
+              }
+            },
+            {
               "id": "GHSA-8qv5-68g4-248j",
               "name": "VULNERABILITY_GHSA-8qv5-68g4-248j",
               "shortDescription": {
@@ -557,6 +573,22 @@
               "name": "VULNERABILITY_GHSA-mm7v-vpv8-xfc3",
               "shortDescription": {
                 "text": "Known vulnerability GHSA-mm7v-vpv8-xfc3 affecting smallvec."
+              },
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "properties": {
+                "tags": [
+                  "atruss",
+                  "vulnerability"
+                ]
+              }
+            },
+            {
+              "id": "GHSA-ppj6-m59w-vr92",
+              "name": "VULNERABILITY_GHSA-ppj6-m59w-vr92",
+              "shortDescription": {
+                "text": "Known vulnerability GHSA-ppj6-m59w-vr92 affecting org.apache.kafka:kafka-clients."
               },
               "defaultConfiguration": {
                 "level": "warning"
@@ -4429,10 +4461,62 @@
           }
         },
         {
+          "ruleId": "GHSA-7xcv-9qfj-9q57",
+          "level": "warning",
+          "message": {
+            "text": "[GHSA-7xcv-9qfj-9q57] org.apache.kafka:kafka-clients 3.9.2: Vulnerable package org.apache.kafka:kafka-clients"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "auron-flink-extension/auron-flink-runtime/pom.xml",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 85,
+                  "endLine": 85
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "MEDIUM",
+            "category": "vulnerability",
+            "repository": "apache/auron"
+          }
+        },
+        {
+          "ruleId": "GHSA-ppj6-m59w-vr92",
+          "level": "warning",
+          "message": {
+            "text": "[GHSA-ppj6-m59w-vr92] org.apache.kafka:kafka-clients 3.9.2: Vulnerable package org.apache.kafka:kafka-clients"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "auron-flink-extension/auron-flink-runtime/pom.xml",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 85,
+                  "endLine": 85
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "MEDIUM",
+            "category": "vulnerability",
+            "repository": "apache/auron"
+          }
+        },
+        {
           "ruleId": "ATRUSS-ARCH-005",
           "level": "warning",
           "message": {
-            "text": "Repository duplication_pct (16.65) exceeds policy threshold (15.0)."
+            "text": "Repository duplication_pct (16.61) exceeds policy threshold (15.0)."
           },
           "locations": [
             {

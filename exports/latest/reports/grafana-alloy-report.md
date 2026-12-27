@@ -6,7 +6,7 @@ description: Arc42 and Pipeline report for grafana/alloy
 # Repository Architecture Analysis: grafana/alloy
 
 ## Metadata
-- **SHA**: `cf7134e1f803181155fea9dd3a640f389f241538`
+- **SHA**: `7d738bcbb162e2fd7b98a4ff3f41fd225b2e78a4`
 - **Primary Ecosystem**: Go
 
 ## Quality Metrics
@@ -23,17 +23,17 @@ description: Arc42 and Pipeline report for grafana/alloy
 - **fitness_violation_count**: 2
 - **framework**: Go Service
 - **import_edges**: 100 entry(ies)
-- **loc**: 447384
+- **loc**: 447412
 - **max_cognitive_complexity**: 39
 - **max_cyclomatic_complexity**: 21
-- **sloc**: 359985
+- **sloc**: 360002
 - **test_file_count**: 1232
 
 # Architecture: grafana/alloy
 
 ## Context
 - **Repository**: `grafana/alloy`
-- **SHA**: `cf7134e1f803181155fea9dd3a640f389f241538`
+- **SHA**: `7d738bcbb162e2fd7b98a4ff3f41fd225b2e78a4`
 - **Ecosystem**: Go
 - **Framework**: Go Service
 
@@ -184,17 +184,17 @@ Showing top 60 representative components out of 352 across 10 module group(s):
 
 ## 6-Dimension Repository Scorecard
 
-- **Overall Grade**: `F` (52.61/100)
-- **Technical Debt Score**: 47.39
-- **Estimated Remediation Effort**: 186.45h
+- **Overall Grade**: `F` (52.60/100)
+- **Technical Debt Score**: 47.40
+- **Estimated Remediation Effort**: 193.46h
 
 | Dimension | Grade | Score | Weight | Details |
 | :--- | :---: | :---: | :---: | :--- |
 | Code Quality | `B` | 88.53 | 0.20 | avg_cc=3.42, max_cc=21, duplication=0.53%, dead_code=0 |
-| Dependency Health | `A` | 99.68 | 0.15 | dependencies=2820, outdated=0, vulnerable=18, has_lockfile=True |
+| Dependency Health | `A` | 99.65 | 0.15 | dependencies=2820, outdated=0, vulnerable=20, has_lockfile=True |
 | Maintainability | `D` | 63.00 | 0.15 | avg_cognitive=3.67, max_cognitive=39, fitness_violations=2, oversized_files=0 |
 | Pipeline Health | `F` | 0.00 | 0.15 | workflows=62, operational_antipatterns=122, parallel_branches=True |
-| Security | `F` | 0.00 | 0.20 | vulnerabilities=37, secrets=8, pipeline_security_findings=5 |
+| Security | `F` | 0.00 | 0.20 | vulnerabilities=44, secrets=8, pipeline_security_findings=5 |
 | Test Coverage | `C` | 70.00 | 0.15 | coverage=unavailable, ci_test_job=True, test_files_detected=True |
 
 ## Architecture Fitness & Workspace Boundaries
@@ -204,21 +204,25 @@ Showing top 60 representative components out of 352 across 10 module group(s):
 
 ## Supply Chain Dependencies, Vulnerabilities & Secrets
 
-- **Dependencies Parsed**: 2820 | **Vulnerabilities**: 37 | **Secrets**: 8
+- **Dependencies Parsed**: 2820 | **Vulnerabilities**: 44 | **Secrets**: 8
 
 ### Known Vulnerabilities (OSV)
 - **[MEDIUM] `GHSA-2rq8-3rm6-2w8f`** `react-router` `7.16.0` (fixed: `none`, REACHABLE_FROM_RUNTIME)
 - **[MEDIUM] `GHSA-2xp8-p559-r942`** `css-what` `6.2.2` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-337j-9hxr-rhxg`** `react-router` `7.16.0` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-42h4-gpjh-8xhf`** `domutils` `3.2.2` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-497x-rrr9-68jp`** `github.com/grafana/loki/v3` `3.0.0-20260915071729-5cf8c23a258d` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-497x-rrr9-68jp`** `github.com/grafana/loki/v3` `3.0.0-20260915071729-5cf8c23a258d` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-4x64-245j-54h4`** `css-what` `6.2.2` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-5pwf-qwq7-cwxj`** `domutils` `3.2.2` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-67qx-9g9r-35qr`** `domutils` `3.2.2` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-7m2v-44vx-v55w`** `react-router` `7.16.0` (fixed: `none`, REACHABLE_FROM_RUNTIME)
 - **[MEDIUM] `GHSA-8wpx-2pj4-ggvx`** `react-router` `7.16.0` (fixed: `none`, REACHABLE_FROM_RUNTIME)
 - **[MEDIUM] `GHSA-9j36-46c5-8qff`** `css-what` `6.2.2` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-c859-jr93-m5j4`** `minimatch` `10.2.6` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-c859-jr93-m5j4`** `minimatch` `10.2.6` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-chx6-hx7r-mcp5`** `react-router` `7.16.0` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-f3vc-4w2g-4762`** `domutils` `3.2.2` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-g3hv-75wg-m249`** `minimatch` `10.2.6` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-g3hv-75wg-m249`** `minimatch` `10.2.6` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-ghv9-86vm-4v8m`** `cross-spawn` `7.0.6` (fixed: `none`, UNREACHABLE_DORMANT)
@@ -227,23 +231,22 @@ Showing top 60 representative components out of 352 across 10 module group(s):
 - **[MEDIUM] `GHSA-mjj8-rxh9-q8f5`** `react-router` `7.16.0` (fixed: `none`, REACHABLE_FROM_RUNTIME)
 - **[MEDIUM] `GHSA-p4f5-76q4-ffq7`** `vite` `7.3.7` (fixed: `none`, REACHABLE_FROM_RUNTIME)
 - **[MEDIUM] `GHSA-p4f5-76q4-ffq7`** `vite` `7.3.7` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-pvqx-4ghw-x6gp`** `domutils` `3.2.2` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-qhgm-jj2j-75wj`** `react-router` `7.16.0` (fixed: `none`, REACHABLE_FROM_RUNTIME)
 - **[MEDIUM] `GHSA-qwww-vcr4-c8h2`** `react-router` `7.16.0` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-qx47-vpjg-465w`** `domutils` `3.2.2` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-qxg6-89mg-rqv8`** `@vitest/mocker` `4.1.11` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-rfgr-cjwv-66j6`** `semver` `5.7.2` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-rfgr-cjwv-66j6`** `semver` `7.8.5` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-rfgr-cjwv-66j6`** `semver` `7.8.5` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-rfgr-cjwv-66j6`** `semver` `6.3.1` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-w3gc-668g-rf8f`** `cross-spawn` `7.0.6` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-wp8c-jm64-5g84`** `parse5` `8.0.1` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-wrjc-x8rr-h8h6`** `react-router` `7.16.0` (fixed: `none`, REACHABLE_FROM_RUNTIME)
 - **[MEDIUM] `GHSA-x8j4-g9rr-8j87`** `react-router` `7.16.0` (fixed: `none`, REACHABLE_FROM_RUNTIME)
 - **[MEDIUM] `GHSA-xp26-3454-mjgp`** `@vitest/mocker` `4.1.11` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GO-2022-0635`** `github.com/aws/aws-sdk-go` `1.55.8` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GO-2022-0635`** `github.com/aws/aws-sdk-go` `1.55.8` (fixed: `none`, UNREACHABLE_DORMANT)
-- **[MEDIUM] `GO-2022-0646`** `github.com/aws/aws-sdk-go` `1.55.8` (fixed: `none`, UNREACHABLE_DORMANT)
-- **[MEDIUM] `GO-2022-0646`** `github.com/aws/aws-sdk-go` `1.55.8` (fixed: `none`, UNREACHABLE_DORMANT)
-- **[MEDIUM] `GO-2026-5115`** `github.com/grafana/loki/v3` `3.0.0-20260915071729-5cf8c23a258d` (fixed: `none`, UNREACHABLE_DORMANT)
-- **[MEDIUM] `GO-2026-5115`** `github.com/grafana/loki/v3` `3.0.0-20260915071729-5cf8c23a258d` (fixed: `none`, UNREACHABLE_DORMANT)
 
 ### Secret Findings (Redacted)
 - **[CRITICAL] `ATRUSS-SEC-004`** at `internal/component/common/config/testdata/secrets.go:10` (`-----BEGIN ... PRIVATE KEY----- [REDACTED]`)
@@ -298,11 +301,11 @@ flowchart LR
     classDef atlasJob fill:#171c22,stroke:#8d9199,stroke-width:1px,color:#dfe3eb
     classDef atlasTarget fill:#005227,stroke:#8bd99b,stroke-width:1.5px,color:#a7f6b6
     subgraph code_modules["Code Modules"]
+        mod_3e356e99_04d7_4f0e_83f1_dbfa02f25449["3e356e99-04d7-4f0e-83f1-dbfa02f25449"]:::atlasCategory
         mod_build_tools_build_image["build-tools/build-image"]:::atlasCategory
         mod_build_tools_release_please_runner["build-tools/release-please-runner"]:::atlasCategory
         mod_collector["collector"]:::atlasCategory
         mod_docs_developer_updating_otel_k6_trace_gen["docs/developer/updating-otel/k6-trace-gen"]:::atlasCategory
-        mod_ee655e1c_aca7_49a0_a784_bf3a44b1a83a["ee655e1c-aca7-49a0-a784-bf3a44b1a83a"]:::atlasCategory
         mod_example_docker_compose_images_grizzly["example/docker-compose/images/grizzly"]:::atlasCategory
         mod_example_docker_compose_images_jb["example/docker-compose/images/jb"]:::atlasCategory
         mod_integration_tests_docker["integration-tests/docker"]:::atlasCategory
@@ -426,6 +429,11 @@ flowchart LR
     job_helm_test_yml_regenerate_tests -->|DEPLOYS_TO| env_kubernetes
     job_release_publish_alloy_artifacts_yml_sign_alloy_windows -->|DEPLOYS_TO| env_azure_trusted_signing
     job_release_publish_alloy_artifacts_yml_sign_alloy_windows_installer -->|DEPLOYS_TO| env_azure_trusted_signing
+    mod_3e356e99_04d7_4f0e_83f1_dbfa02f25449 -->|BUILT_BY| job_docker_images_yml_linux
+    mod_3e356e99_04d7_4f0e_83f1_dbfa02f25449 -->|BUILT_BY| job_docker_images_yml_windows
+    mod_3e356e99_04d7_4f0e_83f1_dbfa02f25449 -->|PACKAGED_BY| art_Dockerfile
+    mod_3e356e99_04d7_4f0e_83f1_dbfa02f25449 -->|PACKAGED_BY| art_Dockerfile_chisel
+    mod_3e356e99_04d7_4f0e_83f1_dbfa02f25449 -->|PACKAGED_BY| art_Dockerfile_windows
     mod_build_tools_build_image -->|BUILT_BY| job_check_linux_build_image_yml_check_linux_build_image
     mod_build_tools_build_image -->|BUILT_BY| job_create_build_image_yml_linux_build_image
     mod_build_tools_build_image -->|PACKAGED_BY| art_Dockerfile
@@ -444,11 +452,6 @@ flowchart LR
     mod_collector -->|PACKAGED_BY| art_integration_tests_k8s_tests_metamonitor_otel_config_collector_yaml
     mod_collector -->|PACKAGED_BY| art_integration_tests_k8s_tests_otelcol_entrypoint_config_collector_yaml
     mod_docs_developer_updating_otel_k6_trace_gen -->|PACKAGED_BY| art_docs_developer_updating_otel_k6_trace_gen_docker_compose_yaml
-    mod_ee655e1c_aca7_49a0_a784_bf3a44b1a83a -->|BUILT_BY| job_docker_images_yml_linux
-    mod_ee655e1c_aca7_49a0_a784_bf3a44b1a83a -->|BUILT_BY| job_docker_images_yml_windows
-    mod_ee655e1c_aca7_49a0_a784_bf3a44b1a83a -->|PACKAGED_BY| art_Dockerfile
-    mod_ee655e1c_aca7_49a0_a784_bf3a44b1a83a -->|PACKAGED_BY| art_Dockerfile_chisel
-    mod_ee655e1c_aca7_49a0_a784_bf3a44b1a83a -->|PACKAGED_BY| art_Dockerfile_windows
     mod_example_docker_compose_images_grizzly -->|PACKAGED_BY| art_example_docker_compose_images_grizzly_Dockerfile
     mod_example_docker_compose_images_jb -->|PACKAGED_BY| art_build_tools_build_image_Dockerfile
     mod_example_docker_compose_images_jb -->|PACKAGED_BY| art_example_docker_compose_images_jb_Dockerfile
@@ -590,6 +593,11 @@ flowchart LR
 - `helm-test.yml#regenerate-tests` (ci_job) --[DEPLOYS_TO]--> `kubernetes` (environment)
 - `release-publish-alloy-artifacts.yml#sign_alloy_windows` (ci_job) --[DEPLOYS_TO]--> `azure-trusted-signing` (environment)
 - `release-publish-alloy-artifacts.yml#sign_alloy_windows_installer` (ci_job) --[DEPLOYS_TO]--> `azure-trusted-signing` (environment)
+- `3e356e99-04d7-4f0e-83f1-dbfa02f25449` (code_module) --[BUILT_BY]--> `docker-images.yml#linux` (ci_job)
+- `3e356e99-04d7-4f0e-83f1-dbfa02f25449` (code_module) --[BUILT_BY]--> `docker-images.yml#windows` (ci_job)
+- `3e356e99-04d7-4f0e-83f1-dbfa02f25449` (code_module) --[PACKAGED_BY]--> `Dockerfile` (container)
+- `3e356e99-04d7-4f0e-83f1-dbfa02f25449` (code_module) --[PACKAGED_BY]--> `Dockerfile.chisel` (container)
+- `3e356e99-04d7-4f0e-83f1-dbfa02f25449` (code_module) --[PACKAGED_BY]--> `Dockerfile.windows` (container)
 - `build-tools/build-image` (code_module) --[BUILT_BY]--> `check-linux-build-image.yml#check-linux-build-image` (ci_job)
 - `build-tools/build-image` (code_module) --[BUILT_BY]--> `create_build_image.yml#linux_build_image` (ci_job)
 - `build-tools/build-image` (code_module) --[PACKAGED_BY]--> `Dockerfile` (container)
@@ -608,11 +616,6 @@ flowchart LR
 - `collector` (code_module) --[PACKAGED_BY]--> `integration-tests/k8s/tests/metamonitor-otel/config/collector.yaml` (iac)
 - `collector` (code_module) --[PACKAGED_BY]--> `integration-tests/k8s/tests/otelcol-entrypoint/config/collector.yaml` (iac)
 - `docs/developer/updating-otel/k6-trace-gen` (code_module) --[PACKAGED_BY]--> `docs/developer/updating-otel/k6-trace-gen/docker-compose.yaml` (container)
-- `ee655e1c-aca7-49a0-a784-bf3a44b1a83a` (code_module) --[BUILT_BY]--> `docker-images.yml#linux` (ci_job)
-- `ee655e1c-aca7-49a0-a784-bf3a44b1a83a` (code_module) --[BUILT_BY]--> `docker-images.yml#windows` (ci_job)
-- `ee655e1c-aca7-49a0-a784-bf3a44b1a83a` (code_module) --[PACKAGED_BY]--> `Dockerfile` (container)
-- `ee655e1c-aca7-49a0-a784-bf3a44b1a83a` (code_module) --[PACKAGED_BY]--> `Dockerfile.chisel` (container)
-- `ee655e1c-aca7-49a0-a784-bf3a44b1a83a` (code_module) --[PACKAGED_BY]--> `Dockerfile.windows` (container)
 - `example/docker-compose/images/grizzly` (code_module) --[PACKAGED_BY]--> `example/docker-compose/images/grizzly/Dockerfile` (container)
 - `example/docker-compose/images/jb` (code_module) --[PACKAGED_BY]--> `build-tools/build-image/Dockerfile` (container)
 - `example/docker-compose/images/jb` (code_module) --[PACKAGED_BY]--> `example/docker-compose/images/jb/Dockerfile` (container)

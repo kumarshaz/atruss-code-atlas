@@ -176,6 +176,22 @@
               }
             },
             {
+              "id": "GHSA-wp8c-jm64-5g84",
+              "name": "VULNERABILITY_GHSA-wp8c-jm64-5g84",
+              "shortDescription": {
+                "text": "Known vulnerability GHSA-wp8c-jm64-5g84 affecting parse5."
+              },
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "properties": {
+                "tags": [
+                  "atruss",
+                  "vulnerability"
+                ]
+              }
+            },
+            {
               "id": "GHSA-wrjc-x8rr-h8h6",
               "name": "VULNERABILITY_GHSA-wrjc-x8rr-h8h6",
               "shortDescription": {
@@ -196,38 +212,6 @@
               "name": "VULNERABILITY_GHSA-x8j4-g9rr-8j87",
               "shortDescription": {
                 "text": "Known vulnerability GHSA-x8j4-g9rr-8j87 affecting react-router."
-              },
-              "defaultConfiguration": {
-                "level": "warning"
-              },
-              "properties": {
-                "tags": [
-                  "atruss",
-                  "vulnerability"
-                ]
-              }
-            },
-            {
-              "id": "GO-2026-7051",
-              "name": "VULNERABILITY_GO-2026-7051",
-              "shortDescription": {
-                "text": "Known vulnerability GO-2026-7051 affecting golang.org/x/net."
-              },
-              "defaultConfiguration": {
-                "level": "warning"
-              },
-              "properties": {
-                "tags": [
-                  "atruss",
-                  "vulnerability"
-                ]
-              }
-            },
-            {
-              "id": "GO-2026-7052",
-              "name": "VULNERABILITY_GO-2026-7052",
-              "shortDescription": {
-                "text": "Known vulnerability GO-2026-7052 affecting golang.org/x/net."
               },
               "defaultConfiguration": {
                 "level": "warning"
@@ -322,84 +306,6 @@
             "category": "pipeline",
             "repository": "grafana/grafana-csv-datasource",
             "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
-          }
-        },
-        {
-          "ruleId": "GO-2026-7051",
-          "level": "warning",
-          "message": {
-            "text": "[GO-2026-7051] golang.org/x/net 0.62.0: Vulnerable package golang.org/x/net"
-          },
-          "locations": [
-            {
-              "physicalLocation": {
-                "artifactLocation": {
-                  "uri": "go.mod",
-                  "uriBaseId": "%SRCROOT%"
-                },
-                "region": {
-                  "startLine": 95,
-                  "endLine": 95
-                }
-              }
-            }
-          ],
-          "properties": {
-            "severity": "MEDIUM",
-            "category": "vulnerability",
-            "repository": "grafana/grafana-csv-datasource"
-          }
-        },
-        {
-          "ruleId": "GO-2026-7052",
-          "level": "warning",
-          "message": {
-            "text": "[GO-2026-7052] golang.org/x/net 0.62.0: Vulnerable package golang.org/x/net"
-          },
-          "locations": [
-            {
-              "physicalLocation": {
-                "artifactLocation": {
-                  "uri": "go.mod",
-                  "uriBaseId": "%SRCROOT%"
-                },
-                "region": {
-                  "startLine": 95,
-                  "endLine": 95
-                }
-              }
-            }
-          ],
-          "properties": {
-            "severity": "MEDIUM",
-            "category": "vulnerability",
-            "repository": "grafana/grafana-csv-datasource"
-          }
-        },
-        {
-          "ruleId": "GHSA-c6wh-w8c3-cv3g",
-          "level": "warning",
-          "message": {
-            "text": "[GHSA-c6wh-w8c3-cv3g] glob 13.0.7: Vulnerable package glob"
-          },
-          "locations": [
-            {
-              "physicalLocation": {
-                "artifactLocation": {
-                  "uri": "package-lock.json",
-                  "uriBaseId": "%SRCROOT%"
-                },
-                "region": {
-                  "startLine": 3272,
-                  "endLine": 3272
-                }
-              }
-            }
-          ],
-          "properties": {
-            "severity": "MEDIUM",
-            "category": "vulnerability",
-            "repository": "grafana/grafana-csv-datasource"
           }
         },
         {
@@ -533,32 +439,6 @@
           }
         },
         {
-          "ruleId": "GHSA-c6wh-w8c3-cv3g",
-          "level": "warning",
-          "message": {
-            "text": "[GHSA-c6wh-w8c3-cv3g] glob 13.0.7: Vulnerable package glob"
-          },
-          "locations": [
-            {
-              "physicalLocation": {
-                "artifactLocation": {
-                  "uri": "package-lock.json",
-                  "uriBaseId": "%SRCROOT%"
-                },
-                "region": {
-                  "startLine": 12873,
-                  "endLine": 12873
-                }
-              }
-            }
-          ],
-          "properties": {
-            "severity": "MEDIUM",
-            "category": "vulnerability",
-            "repository": "grafana/grafana-csv-datasource"
-          }
-        },
-        {
           "ruleId": "GHSA-qxr8-q827-836c",
           "level": "warning",
           "message": {
@@ -574,32 +454,6 @@
                 "region": {
                   "startLine": 12873,
                   "endLine": 12873
-                }
-              }
-            }
-          ],
-          "properties": {
-            "severity": "MEDIUM",
-            "category": "vulnerability",
-            "repository": "grafana/grafana-csv-datasource"
-          }
-        },
-        {
-          "ruleId": "GHSA-c6wh-w8c3-cv3g",
-          "level": "warning",
-          "message": {
-            "text": "[GHSA-c6wh-w8c3-cv3g] glob 13.0.7: Vulnerable package glob"
-          },
-          "locations": [
-            {
-              "physicalLocation": {
-                "artifactLocation": {
-                  "uri": "package-lock.json",
-                  "uriBaseId": "%SRCROOT%"
-                },
-                "region": {
-                  "startLine": 13432,
-                  "endLine": 13432
                 }
               }
             }
@@ -678,6 +532,32 @@
                 "region": {
                   "startLine": 14519,
                   "endLine": 14519
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "MEDIUM",
+            "category": "vulnerability",
+            "repository": "grafana/grafana-csv-datasource"
+          }
+        },
+        {
+          "ruleId": "GHSA-wp8c-jm64-5g84",
+          "level": "warning",
+          "message": {
+            "text": "[GHSA-wp8c-jm64-5g84] parse5 7.3.0: Vulnerable package parse5"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "package-lock.json",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 15258,
+                  "endLine": 15258
                 }
               }
             }
@@ -797,32 +677,6 @@
           "level": "warning",
           "message": {
             "text": "[GHSA-3g3m-2fjr-6pw4] glob 10.5.0: Vulnerable package glob"
-          },
-          "locations": [
-            {
-              "physicalLocation": {
-                "artifactLocation": {
-                  "uri": "package-lock.json",
-                  "uriBaseId": "%SRCROOT%"
-                },
-                "region": {
-                  "startLine": 17997,
-                  "endLine": 17997
-                }
-              }
-            }
-          ],
-          "properties": {
-            "severity": "MEDIUM",
-            "category": "vulnerability",
-            "repository": "grafana/grafana-csv-datasource"
-          }
-        },
-        {
-          "ruleId": "GHSA-c6wh-w8c3-cv3g",
-          "level": "warning",
-          "message": {
-            "text": "[GHSA-c6wh-w8c3-cv3g] glob 10.5.0: Vulnerable package glob"
           },
           "locations": [
             {

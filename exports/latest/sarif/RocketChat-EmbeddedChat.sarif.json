@@ -1571,33 +1571,6 @@
           }
         },
         {
-          "ruleId": "ATRUSS-PIPE-011",
-          "level": "error",
-          "message": {
-            "text": "Workflow omits explicit 'permissions:' block, inheriting default GITHUB_TOKEN permissions."
-          },
-          "locations": [
-            {
-              "physicalLocation": {
-                "artifactLocation": {
-                  "uri": ".github/workflows/pr-cleanup.yml",
-                  "uriBaseId": "%SRCROOT%"
-                },
-                "region": {
-                  "startLine": 2,
-                  "endLine": 4
-                }
-              }
-            }
-          ],
-          "properties": {
-            "severity": "HIGH",
-            "category": "pipeline",
-            "repository": "RocketChat/EmbeddedChat",
-            "remediation": "Declare explicit least-privilege 'permissions:' (for example, contents: read) at the workflow or job level."
-          }
-        },
-        {
           "ruleId": "ATRUSS-PIPE-012",
           "level": "note",
           "message": {
@@ -1611,8 +1584,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 7,
-                  "endLine": 34
+                  "startLine": 15,
+                  "endLine": 48
                 }
               }
             }
@@ -1625,57 +1598,30 @@
           }
         },
         {
-          "ruleId": "ATRUSS-PIPE-009",
-          "level": "error",
+          "ruleId": "ATRUSS-PIPE-012",
+          "level": "note",
           "message": {
-            "text": "Job 'cleanup' step 2 interpolates untrusted event context or writes untrusted data to $GITHUB_ENV/$GITHUB_PATH."
+            "text": "Job 'notify' omits 'timeout-minutes', risking 360-minute hung runners."
           },
           "locations": [
             {
               "physicalLocation": {
                 "artifactLocation": {
-                  "uri": ".github/workflows/pr-cleanup.yml",
+                  "uri": ".github/workflows/pr-closed.yml",
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 18,
-                  "endLine": 24
+                  "startLine": 11,
+                  "endLine": 14
                 }
               }
             }
           ],
           "properties": {
-            "severity": "CRITICAL",
+            "severity": "LOW",
             "category": "pipeline",
             "repository": "RocketChat/EmbeddedChat",
-            "remediation": "Pass untrusted GitHub context values through intermediate step 'env:' variables, quote shell expansions, and avoid writing untrusted data to $GITHUB_ENV or $GITHUB_PATH."
-          }
-        },
-        {
-          "ruleId": "ATRUSS-PIPE-009",
-          "level": "error",
-          "message": {
-            "text": "Job 'cleanup' step 3 interpolates untrusted event context or writes untrusted data to $GITHUB_ENV/$GITHUB_PATH."
-          },
-          "locations": [
-            {
-              "physicalLocation": {
-                "artifactLocation": {
-                  "uri": ".github/workflows/pr-cleanup.yml",
-                  "uriBaseId": "%SRCROOT%"
-                },
-                "region": {
-                  "startLine": 27,
-                  "endLine": 34
-                }
-              }
-            }
-          ],
-          "properties": {
-            "severity": "CRITICAL",
-            "category": "pipeline",
-            "repository": "RocketChat/EmbeddedChat",
-            "remediation": "Pass untrusted GitHub context values through intermediate step 'env:' variables, quote shell expansions, and avoid writing untrusted data to $GITHUB_ENV or $GITHUB_PATH."
+            "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
           }
         },
         {
@@ -5920,7 +5866,7 @@
           "ruleId": "ATRUSS-ARCH-005",
           "level": "warning",
           "message": {
-            "text": "Repository duplication_pct (82.59) exceeds policy threshold (15.0)."
+            "text": "Repository duplication_pct (82.73) exceeds policy threshold (15.0)."
           },
           "locations": [
             {
@@ -5946,7 +5892,7 @@
           "ruleId": "ATRUSS-ARCH-005",
           "level": "warning",
           "message": {
-            "text": "Repository max_cognitive_complexity (238.0) exceeds policy threshold (25.0)."
+            "text": "Repository max_cognitive_complexity (245.0) exceeds policy threshold (25.0)."
           },
           "locations": [
             {
@@ -5972,7 +5918,7 @@
           "ruleId": "ATRUSS-ARCH-005",
           "level": "warning",
           "message": {
-            "text": "Repository max_cyclomatic_complexity (170.0) exceeds policy threshold (20.0)."
+            "text": "Repository max_cyclomatic_complexity (174.0) exceeds policy threshold (20.0)."
           },
           "locations": [
             {

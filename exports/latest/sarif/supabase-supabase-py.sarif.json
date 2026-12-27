@@ -99,6 +99,22 @@
               }
             },
             {
+              "id": "GHSA-8g3h-c45c-7pg3",
+              "name": "VULNERABILITY_GHSA-8g3h-c45c-7pg3",
+              "shortDescription": {
+                "text": "Known vulnerability GHSA-8g3h-c45c-7pg3 affecting ujson."
+              },
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "properties": {
+                "tags": [
+                  "atruss",
+                  "vulnerability"
+                ]
+              }
+            },
+            {
               "id": "GHSA-mf5v-w3w3-f6cg",
               "name": "VULNERABILITY_GHSA-mf5v-w3w3-f6cg",
               "shortDescription": {
@@ -452,6 +468,33 @@
                 "region": {
                   "startLine": 15,
                   "endLine": 27
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "LOW",
+            "category": "pipeline",
+            "repository": "supabase/supabase-py",
+            "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
+          }
+        },
+        {
+          "ruleId": "ATRUSS-PIPE-012",
+          "level": "note",
+          "message": {
+            "text": "Job 'main' omits 'timeout-minutes', risking 360-minute hung runners."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": ".github/workflows/no-ai-attribution.yml",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 17,
+                  "endLine": 21
                 }
               }
             }
@@ -2453,7 +2496,7 @@
           "ruleId": "ATRUSS-ARCH-005",
           "level": "warning",
           "message": {
-            "text": "Repository duplication_pct (87.89) exceeds policy threshold (15.0)."
+            "text": "Repository duplication_pct (88.02) exceeds policy threshold (15.0)."
           },
           "locations": [
             {
@@ -2524,6 +2567,32 @@
           "properties": {
             "severity": "MEDIUM",
             "category": "architecture",
+            "repository": "supabase/supabase-py"
+          }
+        },
+        {
+          "ruleId": "GHSA-8g3h-c45c-7pg3",
+          "level": "warning",
+          "message": {
+            "text": "[GHSA-8g3h-c45c-7pg3] ujson 5.13.0: Vulnerable package ujson"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "uv.lock",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 3017,
+                  "endLine": 3017
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "MEDIUM",
+            "category": "vulnerability",
             "repository": "supabase/supabase-py"
           }
         }

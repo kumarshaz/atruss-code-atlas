@@ -2,7 +2,7 @@
   "$schema": "http://cyclonedx.org/schema/bom-1.6.schema.json",
   "bomFormat": "CycloneDX",
   "specVersion": "1.6",
-  "serialNumber": "urn:uuid:e37ff587-99c8-4e00-985b-88c6fb2a5118",
+  "serialNumber": "urn:uuid:312b1389-f5e3-4f3f-bf49-c003cbb92558",
   "version": 1,
   "metadata": {
     "tools": {
@@ -16,9 +16,9 @@
     },
     "component": {
       "type": "application",
-      "bom-ref": "pkg:github/RocketChat/Rocket.Chat.Electron@9c639263936ba136db050ec2e2928341e4a7fb54",
+      "bom-ref": "pkg:github/RocketChat/Rocket.Chat.Electron@1b1d3e5336bdd6c890a6c9a38557a5023a0c218a",
       "name": "RocketChat/Rocket.Chat.Electron",
-      "version": "9c639263936ba136db050ec2e2928341e4a7fb54"
+      "version": "1b1d3e5336bdd6c890a6c9a38557a5023a0c218a"
     }
   },
   "components": [
@@ -1171,6 +1171,27 @@
       "name": "axios",
       "version": "1.13.6",
       "purl": "pkg:npm/axios@1.13.6",
+      "scope": "required",
+      "properties": [
+        {
+          "name": "atruss:ecosystem",
+          "value": "npm"
+        },
+        {
+          "name": "atruss:is_direct",
+          "value": "true"
+        },
+        {
+          "name": "atruss:manifest_files",
+          "value": "package.json"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:npm/better-sqlite3-multiple-ciphers",
+      "name": "better-sqlite3-multiple-ciphers",
+      "purl": "pkg:npm/better-sqlite3-multiple-ciphers",
       "scope": "required",
       "properties": [
         {
@@ -2488,7 +2509,7 @@
   ],
   "dependencies": [
     {
-      "ref": "pkg:github/RocketChat/Rocket.Chat.Electron@9c639263936ba136db050ec2e2928341e4a7fb54",
+      "ref": "pkg:github/RocketChat/Rocket.Chat.Electron@1b1d3e5336bdd6c890a6c9a38557a5023a0c218a",
       "dependsOn": [
         "pkg:npm/%40actions/core@1.10.1",
         "pkg:npm/%40actions/exec@1.1.1",
@@ -2543,6 +2564,7 @@
         "pkg:npm/%40vercel/ncc@0.38.3",
         "pkg:npm/archiver@7.0.1",
         "pkg:npm/axios@1.13.6",
+        "pkg:npm/better-sqlite3-multiple-ciphers",
         "pkg:npm/builtin-modules@3.3.0",
         "pkg:npm/chokidar@3.5.3",
         "pkg:npm/conventional-changelog-cli@4.1.0",
@@ -2817,6 +2839,10 @@
       "dependsOn": []
     },
     {
+      "ref": "pkg:npm/better-sqlite3-multiple-ciphers",
+      "dependsOn": []
+    },
+    {
       "ref": "pkg:npm/builtin-modules@3.3.0",
       "dependsOn": []
     },
@@ -3054,6 +3080,39 @@
     }
   ],
   "vulnerabilities": [
+    {
+      "id": "GHSA-26pv-57r2-4g6r",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/GHSA-26pv-57r2-4g6r"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:npm/axios@1.13.6",
+          "versions": [
+            {
+              "version": "1.13.6",
+              "status": "affected"
+            }
+          ]
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "REACHABLE_FROM_RUNTIME"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "package.json"
+        }
+      ]
+    },
     {
       "id": "GHSA-2883-xcg3-v3hh",
       "source": {
@@ -3748,6 +3807,39 @@
       ]
     },
     {
+      "id": "GHSA-6746-99mh-37fc",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/GHSA-6746-99mh-37fc"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:npm/axios@1.13.6",
+          "versions": [
+            {
+              "version": "1.13.6",
+              "status": "affected"
+            }
+          ]
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "REACHABLE_FROM_RUNTIME"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "package.json"
+        }
+      ]
+    },
+    {
       "id": "GHSA-6chq-wfr3-2hj9",
       "source": {
         "name": "OSV",
@@ -4041,39 +4133,6 @@
         {
           "name": "atruss:manifest_file",
           "value": "package.json"
-        }
-      ]
-    },
-    {
-      "id": "GHSA-c6wh-w8c3-cv3g",
-      "source": {
-        "name": "OSV",
-        "url": "https://osv.dev/vulnerability/GHSA-c6wh-w8c3-cv3g"
-      },
-      "ratings": [
-        {
-          "severity": "medium"
-        }
-      ],
-      "affects": [
-        {
-          "ref": "pkg:npm/glob@11.1.0",
-          "versions": [
-            {
-              "version": "11.1.0",
-              "status": "affected"
-            }
-          ]
-        }
-      ],
-      "properties": [
-        {
-          "name": "atruss:reachability",
-          "value": "REACHABLE_FROM_RUNTIME"
-        },
-        {
-          "name": "atruss:manifest_file",
-          "value": "workspaces/desktop-release-action/package.json"
         }
       ]
     },

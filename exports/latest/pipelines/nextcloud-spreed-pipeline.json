@@ -1,8 +1,8 @@
 {
   "org": "nextcloud",
   "repository": "spreed",
-  "sha": "1ec3737c72140a7dfb051605e1102e979ee303f7",
-  "analyzed_at": "2026-12-20T13:14:03Z",
+  "sha": "d9dda166c6514ea1f429b0c13d14c36fac76a9a2",
+  "analyzed_at": "2026-12-27T14:11:38Z",
   "workflows": [
     {
       "id": "ai-policy.yml",
@@ -420,14 +420,14 @@
         {
           "id": "changes",
           "name": "changes",
-          "runner": "ubuntu-latest-low",
+          "runner": "${{ fromJSON(vars.RUNS_ON_UBUNTU_LATEST_LOW || '\"ubuntu-latest-low\"') }}",
           "steps_count": 1,
           "needs": []
         },
         {
           "id": "integration-federation",
           "name": "Federation ${{ matrix.host-server-versions }} (${{ matrix.host-db }}) -> ${{ matrix.remote-server-versions }} (${{ matrix.remote-db }})",
-          "runner": "ubuntu-latest",
+          "runner": "${{ fromJSON(vars.RUNS_ON_UBUNTU_LATEST || '\"ubuntu-latest\"') }}",
           "steps_count": 28,
           "needs": [
             "changes"
@@ -436,7 +436,7 @@
         {
           "id": "summary",
           "name": "integration-federation-summary",
-          "runner": "ubuntu-latest-low",
+          "runner": "${{ fromJSON(vars.RUNS_ON_UBUNTU_LATEST_LOW || '\"ubuntu-latest-low\"') }}",
           "steps_count": 1,
           "needs": [
             "changes",
@@ -549,14 +549,14 @@
         {
           "id": "changes",
           "name": "changes",
-          "runner": "ubuntu-latest-low",
+          "runner": "${{ fromJSON(vars.RUNS_ON_UBUNTU_LATEST_LOW || '\"ubuntu-latest-low\"') }}",
           "steps_count": 1,
           "needs": []
         },
         {
           "id": "integration-mariadb",
           "name": "integration-mariadb",
-          "runner": "ubuntu-latest",
+          "runner": "${{ fromJSON(vars.RUNS_ON_UBUNTU_LATEST || '\"ubuntu-latest\"') }}",
           "steps_count": 17,
           "needs": [
             "changes"
@@ -565,7 +565,7 @@
         {
           "id": "summary",
           "name": "integration-mariadb-summary",
-          "runner": "ubuntu-latest-low",
+          "runner": "${{ fromJSON(vars.RUNS_ON_UBUNTU_LATEST_LOW || '\"ubuntu-latest-low\"') }}",
           "steps_count": 1,
           "needs": [
             "changes",
@@ -667,14 +667,14 @@
         {
           "id": "changes",
           "name": "changes",
-          "runner": "ubuntu-latest-low",
+          "runner": "${{ fromJSON(vars.RUNS_ON_UBUNTU_LATEST_LOW || '\"ubuntu-latest-low\"') }}",
           "steps_count": 1,
           "needs": []
         },
         {
           "id": "integration-mysql",
           "name": "integration-mysql",
-          "runner": "ubuntu-latest",
+          "runner": "${{ fromJSON(vars.RUNS_ON_UBUNTU_LATEST || '\"ubuntu-latest\"') }}",
           "steps_count": 17,
           "needs": [
             "changes"
@@ -683,7 +683,7 @@
         {
           "id": "summary",
           "name": "integration-mysql-summary",
-          "runner": "ubuntu-latest-low",
+          "runner": "${{ fromJSON(vars.RUNS_ON_UBUNTU_LATEST_LOW || '\"ubuntu-latest-low\"') }}",
           "steps_count": 1,
           "needs": [
             "changes",
@@ -785,14 +785,14 @@
         {
           "id": "changes",
           "name": "changes",
-          "runner": "ubuntu-latest-low",
+          "runner": "${{ fromJSON(vars.RUNS_ON_UBUNTU_LATEST_LOW || '\"ubuntu-latest-low\"') }}",
           "steps_count": 1,
           "needs": []
         },
         {
           "id": "integration-oci",
           "name": "integration-oci",
-          "runner": "ubuntu-latest",
+          "runner": "${{ fromJSON(vars.RUNS_ON_UBUNTU_LATEST || '\"ubuntu-latest\"') }}",
           "steps_count": 18,
           "needs": [
             "changes"
@@ -801,7 +801,7 @@
         {
           "id": "summary",
           "name": "integration-oci-summary",
-          "runner": "ubuntu-latest-low",
+          "runner": "${{ fromJSON(vars.RUNS_ON_UBUNTU_LATEST_LOW || '\"ubuntu-latest-low\"') }}",
           "steps_count": 1,
           "needs": [
             "changes",
@@ -903,14 +903,14 @@
         {
           "id": "changes",
           "name": "changes",
-          "runner": "ubuntu-latest-low",
+          "runner": "${{ fromJSON(vars.RUNS_ON_UBUNTU_LATEST_LOW || '\"ubuntu-latest-low\"') }}",
           "steps_count": 1,
           "needs": []
         },
         {
           "id": "integration-pgsql",
           "name": "integration-pgsql",
-          "runner": "ubuntu-latest",
+          "runner": "${{ fromJSON(vars.RUNS_ON_UBUNTU_LATEST || '\"ubuntu-latest\"') }}",
           "steps_count": 19,
           "needs": [
             "changes"
@@ -919,7 +919,7 @@
         {
           "id": "summary",
           "name": "integration-pgsql-summary",
-          "runner": "ubuntu-latest-low",
+          "runner": "${{ fromJSON(vars.RUNS_ON_UBUNTU_LATEST_LOW || '\"ubuntu-latest-low\"') }}",
           "steps_count": 1,
           "needs": [
             "changes",
@@ -1021,14 +1021,14 @@
         {
           "id": "changes",
           "name": "changes",
-          "runner": "ubuntu-latest-low",
+          "runner": "${{ fromJSON(vars.RUNS_ON_UBUNTU_LATEST_LOW || '\"ubuntu-latest-low\"') }}",
           "steps_count": 1,
           "needs": []
         },
         {
           "id": "integration-sqlite",
           "name": "integration-sqlite",
-          "runner": "ubuntu-latest",
+          "runner": "${{ fromJSON(vars.RUNS_ON_UBUNTU_LATEST || '\"ubuntu-latest\"') }}",
           "steps_count": 16,
           "needs": [
             "changes"
@@ -1037,7 +1037,7 @@
         {
           "id": "summary",
           "name": "integration-sqlite-summary",
-          "runner": "ubuntu-latest-low",
+          "runner": "${{ fromJSON(vars.RUNS_ON_UBUNTU_LATEST_LOW || '\"ubuntu-latest-low\"') }}",
           "steps_count": 1,
           "needs": [
             "changes",
@@ -1138,7 +1138,7 @@
         {
           "id": "action-lint",
           "name": "GitHub Actions lint",
-          "runner": "ubuntu-latest",
+          "runner": "${{ fromJSON(vars.RUNS_ON_UBUNTU_LATEST || '\"ubuntu-latest\"') }}",
           "steps_count": 4,
           "needs": []
         }
@@ -1708,7 +1708,7 @@
         {
           "id": "vodozemac",
           "name": "Olm and Megolm against vodozemac",
-          "runner": "ubuntu-latest",
+          "runner": "${{ fromJSON(vars.RUNS_ON_UBUNTU_LATEST || '\"ubuntu-latest\"') }}",
           "steps_count": 5,
           "needs": []
         }
@@ -1925,8 +1925,8 @@
           "message": "MEDIUM: Workflow installs dependencies without 'actions/cache' or setup action caching.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/npm-audit-fix.yml",
-          "start_line": 98,
-          "end_line": 101,
+          "start_line": 99,
+          "end_line": 102,
           "remediation": "Enable built-in caching on setup-* actions (e.g., cache: 'pip' or 'npm') or add an explicit actions/cache step."
         },
         {
@@ -1937,7 +1937,7 @@
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/npm-audit-fix.yml",
           "start_line": 22,
-          "end_line": 132,
+          "end_line": 133,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         }
       ]
@@ -2043,7 +2043,7 @@
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/npm-build.yml",
           "start_line": 47,
-          "end_line": 96,
+          "end_line": 98,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         },
         {
@@ -2053,8 +2053,8 @@
           "message": "Job 'summary' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/npm-build.yml",
-          "start_line": 97,
-          "end_line": 110,
+          "start_line": 99,
+          "end_line": 112,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         }
       ]
@@ -2070,7 +2070,7 @@
         {
           "id": "occ-commands",
           "name": "occ-commands",
-          "runner": "ubuntu-latest",
+          "runner": "${{ fromJSON(vars.RUNS_ON_UBUNTU_LATEST || '\"ubuntu-latest\"') }}",
           "steps_count": 8,
           "needs": []
         }
@@ -2133,7 +2133,7 @@
         {
           "id": "openapi-diff",
           "name": "openapi-diff",
-          "runner": "ubuntu-latest-low",
+          "runner": "${{ fromJSON(vars.RUNS_ON_UBUNTU_LATEST_LOW || '\"ubuntu-latest-low\"') }}",
           "steps_count": 7,
           "needs": []
         }
@@ -2823,58 +2823,6 @@
       ]
     },
     {
-      "id": "pr-feedback.yml",
-      "path": ".github/workflows/pr-feedback.yml",
-      "name": "No-op please remove this workflow",
-      "triggers": [
-        "pull_request"
-      ],
-      "jobs": [
-        {
-          "id": "pr-feedback",
-          "name": "pr-feedback",
-          "runner": "${{ fromJSON(vars.RUNS_ON_UBUNTU_LATEST_LOW || '\"ubuntu-latest-low\"') }}",
-          "steps_count": 1,
-          "needs": []
-        }
-      ],
-      "dag_metrics": {
-        "node_count": 1,
-        "edge_count": 0,
-        "is_valid_dag": true,
-        "max_depth": 0
-      },
-      "cross_workflow_edges": [],
-      "blast_radius": {
-        "betweenness_centrality": {
-          "pr-feedback": 0.0
-        },
-        "pagerank": {
-          "pr-feedback": 1.0
-        },
-        "downstream_impact": {
-          "pr-feedback": []
-        },
-        "critical_nodes": [
-          "pr-feedback"
-        ],
-        "max_blast_radius": 0
-      },
-      "anti_patterns": [
-        {
-          "rule_id": "ATRUSS-PIPE-012",
-          "type": "NO_TIMEOUT",
-          "severity": "LOW",
-          "message": "Job 'pr-feedback' omits 'timeout-minutes', risking 360-minute hung runners.",
-          "entity_type": "PIPELINE",
-          "file_source": ".github/workflows/pr-feedback.yml",
-          "start_line": 27,
-          "end_line": 32,
-          "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
-        }
-      ]
-    },
-    {
       "id": "psalm.yml",
       "path": ".github/workflows/psalm.yml",
       "name": "Static analysis",
@@ -3222,7 +3170,7 @@
         {
           "id": "update-nextcloud-openapi",
           "name": "Update Nextcloud OpenAPI types from core",
-          "runner": "ubuntu-latest",
+          "runner": "${{ fromJSON(vars.RUNS_ON_UBUNTU_LATEST || '\"ubuntu-latest\"') }}",
           "steps_count": 9,
           "needs": []
         }

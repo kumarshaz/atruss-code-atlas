@@ -1,8 +1,8 @@
 {
   "org": "grafana",
   "repository": "mimir",
-  "sha": "f67104feef41bef2f11e70c29001706cd9fd77a6",
-  "analyzed_at": "2026-12-20T13:14:01Z",
+  "sha": "d129ab149bea349b0178581b22ab5778d5982d29",
+  "analyzed_at": "2026-12-27T14:11:37Z",
   "workflows": [
     {
       "id": "backport.yaml",
@@ -114,7 +114,7 @@
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/changelog-check.yml",
           "start_line": 46,
-          "end_line": 67,
+          "end_line": 54,
           "remediation": "Pass untrusted GitHub context values through intermediate step 'env:' variables, quote shell expansions, and avoid writing untrusted data to $GITHUB_ENV or $GITHUB_PATH."
         },
         {
@@ -125,7 +125,7 @@
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/changelog-check.yml",
           "start_line": 12,
-          "end_line": 67,
+          "end_line": 54,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         }
       ]
@@ -224,192 +224,6 @@
         "max_blast_radius": 0
       },
       "anti_patterns": []
-    },
-    {
-      "id": "compare-helm-with-jsonnet.yml",
-      "path": ".github/workflows/compare-helm-with-jsonnet.yml",
-      "name": "compare-helm-with-jsonnet",
-      "triggers": [
-        "pull_request"
-      ],
-      "jobs": [
-        {
-          "id": "prepare",
-          "name": "prepare",
-          "runner": "ubuntu-latest",
-          "steps_count": 2,
-          "needs": []
-        },
-        {
-          "id": "goversion",
-          "name": "goversion",
-          "runner": "ubuntu-latest",
-          "steps_count": 3,
-          "needs": [
-            "prepare"
-          ]
-        },
-        {
-          "id": "compare-manifests",
-          "name": "compare-manifests",
-          "runner": "ubuntu-latest",
-          "steps_count": 7,
-          "needs": [
-            "goversion"
-          ]
-        }
-      ],
-      "dag_metrics": {
-        "node_count": 3,
-        "edge_count": 2,
-        "is_valid_dag": true,
-        "max_depth": 2
-      },
-      "cross_workflow_edges": [],
-      "blast_radius": {
-        "betweenness_centrality": {
-          "compare-manifests": 0.0,
-          "goversion": 0.5,
-          "prepare": 0.0
-        },
-        "pagerank": {
-          "compare-manifests": 0.474412,
-          "goversion": 0.341172,
-          "prepare": 0.184417
-        },
-        "downstream_impact": {
-          "compare-manifests": [],
-          "goversion": [
-            "compare-manifests"
-          ],
-          "prepare": [
-            "compare-manifests",
-            "goversion"
-          ]
-        },
-        "critical_nodes": [
-          "goversion",
-          "compare-manifests",
-          "prepare"
-        ],
-        "max_blast_radius": 2
-      },
-      "anti_patterns": [
-        {
-          "rule_id": "ATRUSS-PIPE-005",
-          "type": "SEQUENTIAL_ONLY",
-          "severity": "LOW",
-          "message": "Workflow executes 3 jobs strictly sequentially with zero parallel branches.",
-          "entity_type": "PIPELINE",
-          "file_source": ".github/workflows/compare-helm-with-jsonnet.yml",
-          "start_line": 15,
-          "end_line": 80,
-          "remediation": "Parallelize independent jobs such as linting, unit testing, and security scanning to reduce pipeline cycle time."
-        },
-        {
-          "rule_id": "ATRUSS-PIPE-009",
-          "type": "TEMPLATE_INJECTION",
-          "severity": "CRITICAL",
-          "message": "Job 'compare-manifests' step 5 interpolates untrusted event context or writes untrusted data to $GITHUB_ENV/$GITHUB_PATH.",
-          "entity_type": "PIPELINE",
-          "file_source": ".github/workflows/compare-helm-with-jsonnet.yml",
-          "start_line": 69,
-          "end_line": 71,
-          "remediation": "Pass untrusted GitHub context values through intermediate step 'env:' variables, quote shell expansions, and avoid writing untrusted data to $GITHUB_ENV or $GITHUB_PATH."
-        },
-        {
-          "rule_id": "ATRUSS-PIPE-012",
-          "type": "NO_TIMEOUT",
-          "severity": "LOW",
-          "message": "Job 'prepare' omits 'timeout-minutes', risking 360-minute hung runners.",
-          "entity_type": "PIPELINE",
-          "file_source": ".github/workflows/compare-helm-with-jsonnet.yml",
-          "start_line": 16,
-          "end_line": 27,
-          "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
-        },
-        {
-          "rule_id": "ATRUSS-PIPE-012",
-          "type": "NO_TIMEOUT",
-          "severity": "LOW",
-          "message": "Job 'goversion' omits 'timeout-minutes', risking 360-minute hung runners.",
-          "entity_type": "PIPELINE",
-          "file_source": ".github/workflows/compare-helm-with-jsonnet.yml",
-          "start_line": 29,
-          "end_line": 45,
-          "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
-        },
-        {
-          "rule_id": "ATRUSS-PIPE-012",
-          "type": "NO_TIMEOUT",
-          "severity": "LOW",
-          "message": "Job 'compare-manifests' omits 'timeout-minutes', risking 360-minute hung runners.",
-          "entity_type": "PIPELINE",
-          "file_source": ".github/workflows/compare-helm-with-jsonnet.yml",
-          "start_line": 47,
-          "end_line": 80,
-          "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
-        }
-      ]
-    },
-    {
-      "id": "deploy-pr-preview-helm-charts.yml",
-      "path": ".github/workflows/deploy-pr-preview-helm-charts.yml",
-      "name": "Deploy pr preview (Helm charts)",
-      "triggers": [
-        "pull_request"
-      ],
-      "jobs": [
-        {
-          "id": "deploy-pr-preview",
-          "name": "deploy-pr-preview",
-          "runner": "unspecified",
-          "steps_count": 0,
-          "needs": []
-        }
-      ],
-      "dag_metrics": {
-        "node_count": 1,
-        "edge_count": 0,
-        "is_valid_dag": true,
-        "max_depth": 0
-      },
-      "cross_workflow_edges": [
-        {
-          "source_workflow": ".github/workflows/deploy-pr-preview-helm-charts.yml",
-          "source_job": "deploy-pr-preview",
-          "target_workflow": "grafana/writers-toolkit/.github/workflows/deploy-preview.yml",
-          "edge_type": "workflow_call"
-        }
-      ],
-      "blast_radius": {
-        "betweenness_centrality": {
-          "deploy-pr-preview": 0.0
-        },
-        "pagerank": {
-          "deploy-pr-preview": 1.0
-        },
-        "downstream_impact": {
-          "deploy-pr-preview": []
-        },
-        "critical_nodes": [
-          "deploy-pr-preview"
-        ],
-        "max_blast_radius": 0
-      },
-      "anti_patterns": [
-        {
-          "rule_id": "ATRUSS-PIPE-001",
-          "type": "NO_TEST_GATE",
-          "severity": "CRITICAL",
-          "message": "CRITICAL: Job 'deploy-pr-preview' performs deployment without upstream test gates ('needs:' block is empty).",
-          "entity_type": "PIPELINE",
-          "file_source": ".github/workflows/deploy-pr-preview-helm-charts.yml",
-          "start_line": 13,
-          "end_line": 46,
-          "remediation": "Add a 'needs:' dependency on a test or verification job before executing deployment steps."
-        }
-      ]
     },
     {
       "id": "deploy-pr-preview-mimir.yml",
@@ -519,346 +333,6 @@
           "file_source": ".github/workflows/flaky-tests.yml",
           "start_line": 20,
           "end_line": 51,
-          "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
-        }
-      ]
-    },
-    {
-      "id": "generate-docs-helm-tests-renovate-pr.yml",
-      "path": ".github/workflows/generate-docs-helm-tests-renovate-pr.yml",
-      "name": "Regenerate docs and helm tests",
-      "triggers": [
-        "pull_request"
-      ],
-      "jobs": [
-        {
-          "id": "prepare",
-          "name": "prepare",
-          "runner": "ubuntu-latest",
-          "steps_count": 2,
-          "needs": []
-        },
-        {
-          "id": "lint_and_update",
-          "name": "lint_and_update",
-          "runner": "ubuntu-latest",
-          "steps_count": 7,
-          "needs": [
-            "prepare"
-          ]
-        },
-        {
-          "id": "commit_changes",
-          "name": "commit_changes",
-          "runner": "ubuntu-latest",
-          "steps_count": 5,
-          "needs": [
-            "lint_and_update"
-          ]
-        }
-      ],
-      "dag_metrics": {
-        "node_count": 3,
-        "edge_count": 2,
-        "is_valid_dag": true,
-        "max_depth": 2
-      },
-      "cross_workflow_edges": [],
-      "blast_radius": {
-        "betweenness_centrality": {
-          "commit_changes": 0.0,
-          "lint_and_update": 0.5,
-          "prepare": 0.0
-        },
-        "pagerank": {
-          "commit_changes": 0.474412,
-          "lint_and_update": 0.341172,
-          "prepare": 0.184417
-        },
-        "downstream_impact": {
-          "commit_changes": [],
-          "lint_and_update": [
-            "commit_changes"
-          ],
-          "prepare": [
-            "commit_changes",
-            "lint_and_update"
-          ]
-        },
-        "critical_nodes": [
-          "lint_and_update",
-          "commit_changes",
-          "prepare"
-        ],
-        "max_blast_radius": 2
-      },
-      "anti_patterns": [
-        {
-          "rule_id": "ATRUSS-PIPE-005",
-          "type": "SEQUENTIAL_ONLY",
-          "severity": "LOW",
-          "message": "Workflow executes 3 jobs strictly sequentially with zero parallel branches.",
-          "entity_type": "PIPELINE",
-          "file_source": ".github/workflows/generate-docs-helm-tests-renovate-pr.yml",
-          "start_line": 17,
-          "end_line": 130,
-          "remediation": "Parallelize independent jobs such as linting, unit testing, and security scanning to reduce pipeline cycle time."
-        },
-        {
-          "rule_id": "ATRUSS-PIPE-012",
-          "type": "NO_TIMEOUT",
-          "severity": "LOW",
-          "message": "Job 'prepare' omits 'timeout-minutes', risking 360-minute hung runners.",
-          "entity_type": "PIPELINE",
-          "file_source": ".github/workflows/generate-docs-helm-tests-renovate-pr.yml",
-          "start_line": 18,
-          "end_line": 30,
-          "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
-        },
-        {
-          "rule_id": "ATRUSS-PIPE-012",
-          "type": "NO_TIMEOUT",
-          "severity": "LOW",
-          "message": "Job 'lint_and_update' omits 'timeout-minutes', risking 360-minute hung runners.",
-          "entity_type": "PIPELINE",
-          "file_source": ".github/workflows/generate-docs-helm-tests-renovate-pr.yml",
-          "start_line": 32,
-          "end_line": 84,
-          "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
-        },
-        {
-          "rule_id": "ATRUSS-PIPE-012",
-          "type": "NO_TIMEOUT",
-          "severity": "LOW",
-          "message": "Job 'commit_changes' omits 'timeout-minutes', risking 360-minute hung runners.",
-          "entity_type": "PIPELINE",
-          "file_source": ".github/workflows/generate-docs-helm-tests-renovate-pr.yml",
-          "start_line": 86,
-          "end_line": 130,
-          "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
-        }
-      ]
-    },
-    {
-      "id": "helm-ci.yml",
-      "path": ".github/workflows/helm-ci.yml",
-      "name": "helm-ci",
-      "triggers": [
-        "pull_request"
-      ],
-      "jobs": [
-        {
-          "id": "call-lint",
-          "name": "call-lint",
-          "runner": "unspecified",
-          "steps_count": 0,
-          "needs": []
-        },
-        {
-          "id": "call-lint-test",
-          "name": "call-lint-test",
-          "runner": "unspecified",
-          "steps_count": 0,
-          "needs": []
-        },
-        {
-          "id": "prepare",
-          "name": "prepare",
-          "runner": "ubuntu-latest",
-          "steps_count": 2,
-          "needs": []
-        },
-        {
-          "id": "conftest",
-          "name": "conftest",
-          "runner": "ubuntu-latest",
-          "steps_count": 4,
-          "needs": [
-            "prepare"
-          ]
-        }
-      ],
-      "dag_metrics": {
-        "node_count": 4,
-        "edge_count": 1,
-        "is_valid_dag": true,
-        "max_depth": 1
-      },
-      "cross_workflow_edges": [
-        {
-          "source_workflow": ".github/workflows/helm-ci.yml",
-          "source_job": "call-lint",
-          "target_workflow": "grafana/helm-charts/.github/workflows/linter.yml",
-          "edge_type": "workflow_call"
-        },
-        {
-          "source_workflow": ".github/workflows/helm-ci.yml",
-          "source_job": "call-lint-test",
-          "target_workflow": "grafana/helm-charts/.github/workflows/lint-test.yaml",
-          "edge_type": "workflow_call"
-        }
-      ],
-      "blast_radius": {
-        "betweenness_centrality": {
-          "call-lint": 0.0,
-          "call-lint-test": 0.0,
-          "conftest": 0.0,
-          "prepare": 0.0
-        },
-        "pagerank": {
-          "call-lint": 0.206186,
-          "call-lint-test": 0.206186,
-          "conftest": 0.381443,
-          "prepare": 0.206186
-        },
-        "downstream_impact": {
-          "call-lint": [],
-          "call-lint-test": [],
-          "conftest": [],
-          "prepare": [
-            "conftest"
-          ]
-        },
-        "critical_nodes": [
-          "conftest",
-          "prepare",
-          "call-lint",
-          "call-lint-test"
-        ],
-        "max_blast_radius": 1
-      },
-      "anti_patterns": [
-        {
-          "rule_id": "ATRUSS-PIPE-012",
-          "type": "NO_TIMEOUT",
-          "severity": "LOW",
-          "message": "Job 'prepare' omits 'timeout-minutes', risking 360-minute hung runners.",
-          "entity_type": "PIPELINE",
-          "file_source": ".github/workflows/helm-ci.yml",
-          "start_line": 23,
-          "end_line": 34,
-          "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
-        },
-        {
-          "rule_id": "ATRUSS-PIPE-012",
-          "type": "NO_TIMEOUT",
-          "severity": "LOW",
-          "message": "Job 'conftest' omits 'timeout-minutes', risking 360-minute hung runners.",
-          "entity_type": "PIPELINE",
-          "file_source": ".github/workflows/helm-ci.yml",
-          "start_line": 36,
-          "end_line": 57,
-          "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
-        }
-      ]
-    },
-    {
-      "id": "helm-release.yaml",
-      "path": ".github/workflows/helm-release.yaml",
-      "name": "helm-release",
-      "triggers": [
-        "push"
-      ],
-      "jobs": [
-        {
-          "id": "call-update-helm-repo",
-          "name": "call-update-helm-repo",
-          "runner": "unspecified",
-          "steps_count": 0,
-          "needs": []
-        }
-      ],
-      "dag_metrics": {
-        "node_count": 1,
-        "edge_count": 0,
-        "is_valid_dag": true,
-        "max_depth": 0
-      },
-      "cross_workflow_edges": [
-        {
-          "source_workflow": ".github/workflows/helm-release.yaml",
-          "source_job": "call-update-helm-repo",
-          "target_workflow": "grafana/helm-charts/.github/workflows/update-helm-repo.yaml",
-          "edge_type": "workflow_call"
-        }
-      ],
-      "blast_radius": {
-        "betweenness_centrality": {
-          "call-update-helm-repo": 0.0
-        },
-        "pagerank": {
-          "call-update-helm-repo": 1.0
-        },
-        "downstream_impact": {
-          "call-update-helm-repo": []
-        },
-        "critical_nodes": [
-          "call-update-helm-repo"
-        ],
-        "max_blast_radius": 0
-      },
-      "anti_patterns": []
-    },
-    {
-      "id": "helm-weekly-release-pr.yaml",
-      "path": ".github/workflows/helm-weekly-release-pr.yaml",
-      "name": "helm-weekly-release-pr",
-      "triggers": [
-        "schedule",
-        "workflow_dispatch"
-      ],
-      "jobs": [
-        {
-          "id": "weekly-release-pr",
-          "name": "weekly-release-pr",
-          "runner": "ubuntu-latest",
-          "steps_count": 5,
-          "needs": []
-        }
-      ],
-      "dag_metrics": {
-        "node_count": 1,
-        "edge_count": 0,
-        "is_valid_dag": true,
-        "max_depth": 0
-      },
-      "cross_workflow_edges": [],
-      "blast_radius": {
-        "betweenness_centrality": {
-          "weekly-release-pr": 0.0
-        },
-        "pagerank": {
-          "weekly-release-pr": 1.0
-        },
-        "downstream_impact": {
-          "weekly-release-pr": []
-        },
-        "critical_nodes": [
-          "weekly-release-pr"
-        ],
-        "max_blast_radius": 0
-      },
-      "anti_patterns": [
-        {
-          "rule_id": "ATRUSS-PIPE-001",
-          "type": "NO_TEST_GATE",
-          "severity": "CRITICAL",
-          "message": "CRITICAL: Job 'weekly-release-pr' performs deployment without upstream test gates ('needs:' block is empty).",
-          "entity_type": "PIPELINE",
-          "file_source": ".github/workflows/helm-weekly-release-pr.yaml",
-          "start_line": 12,
-          "end_line": 48,
-          "remediation": "Add a 'needs:' dependency on a test or verification job before executing deployment steps."
-        },
-        {
-          "rule_id": "ATRUSS-PIPE-012",
-          "type": "NO_TIMEOUT",
-          "severity": "LOW",
-          "message": "Job 'weekly-release-pr' omits 'timeout-minutes', risking 360-minute hung runners.",
-          "entity_type": "PIPELINE",
-          "file_source": ".github/workflows/helm-weekly-release-pr.yaml",
-          "start_line": 12,
-          "end_line": 48,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         }
       ]
@@ -1079,16 +553,7 @@
           "id": "lint-jsonnet",
           "name": "lint-jsonnet",
           "runner": "ubuntu-x64",
-          "steps_count": 9,
-          "needs": [
-            "prepare"
-          ]
-        },
-        {
-          "id": "lint-helm",
-          "name": "lint-helm",
-          "runner": "ubuntu-x64",
-          "steps_count": 4,
+          "steps_count": 10,
           "needs": [
             "prepare"
           ]
@@ -1266,7 +731,6 @@
             "test-docs",
             "lint",
             "lint-jsonnet",
-            "lint-helm",
             "integration"
           ]
         },
@@ -1291,7 +755,6 @@
             "goversion",
             "lint",
             "lint-jsonnet",
-            "lint-helm",
             "test",
             "test-docs",
             "build-metaconvert-image",
@@ -1307,8 +770,8 @@
         }
       ],
       "dag_metrics": {
-        "node_count": 24,
-        "edge_count": 66,
+        "node_count": 23,
+        "edge_count": 63,
         "is_valid_dag": true,
         "max_depth": 6
       },
@@ -1322,56 +785,54 @@
       ],
       "blast_radius": {
         "betweenness_centrality": {
-          "build": 0.025692,
-          "build-copyblocks-image": 0.000988,
-          "build-dist": 0.007576,
-          "build-metaconvert-image": 0.000988,
-          "build-mimir-image": 0.000988,
-          "build-mimirtool-image": 0.002964,
+          "build": 0.028139,
+          "build-copyblocks-image": 0.001082,
+          "build-dist": 0.008297,
+          "build-metaconvert-image": 0.001082,
+          "build-mimir-image": 0.001082,
+          "build-mimirtool-image": 0.003247,
           "build-packages": 0.0,
-          "build-query-tee-image": 0.000988,
-          "build-race-enabled-image": 0.002964,
-          "deploy": 0.032609,
+          "build-query-tee-image": 0.001082,
+          "build-race-enabled-image": 0.003247,
+          "deploy": 0.03355,
           "goversion": 0.0,
-          "integration": 0.01581,
-          "lint": 0.002306,
-          "lint-helm": 0.0,
+          "integration": 0.017316,
+          "lint": 0.002525,
           "lint-jsonnet": 0.0,
           "notify-streamingpromql-failures": 0.0,
           "prepare": 0.0,
           "release": 0.0,
           "send-slack-notification-on-automated-vendoring": 0.0,
-          "test": 0.008893,
+          "test": 0.00974,
           "test-docs": 0.0,
           "warmup-go-build-cache-image-and-lint": 0.0,
           "warmup-go-build-cache-integration-tests": 0.0,
           "warmup-go-build-cache-unit-tests": 0.0
         },
         "pagerank": {
-          "build": 0.078235,
-          "build-copyblocks-image": 0.021729,
-          "build-dist": 0.021729,
-          "build-metaconvert-image": 0.021729,
-          "build-mimir-image": 0.021729,
-          "build-mimirtool-image": 0.021729,
-          "build-packages": 0.024659,
-          "build-query-tee-image": 0.021729,
-          "build-race-enabled-image": 0.027611,
-          "deploy": 0.121173,
-          "goversion": 0.019376,
-          "integration": 0.063894,
-          "lint": 0.021729,
-          "lint-helm": 0.019376,
-          "lint-jsonnet": 0.019376,
-          "notify-streamingpromql-failures": 0.026326,
-          "prepare": 0.018503,
-          "release": 0.086639,
-          "send-slack-notification-on-automated-vendoring": 0.232994,
-          "test": 0.027611,
-          "test-docs": 0.018503,
-          "warmup-go-build-cache-image-and-lint": 0.019376,
-          "warmup-go-build-cache-integration-tests": 0.024866,
-          "warmup-go-build-cache-unit-tests": 0.019376
+          "build": 0.081705,
+          "build-copyblocks-image": 0.022713,
+          "build-dist": 0.022713,
+          "build-metaconvert-image": 0.022713,
+          "build-mimir-image": 0.022713,
+          "build-mimirtool-image": 0.022713,
+          "build-packages": 0.025725,
+          "build-query-tee-image": 0.022713,
+          "build-race-enabled-image": 0.028862,
+          "deploy": 0.118001,
+          "goversion": 0.020254,
+          "integration": 0.066787,
+          "lint": 0.022713,
+          "lint-jsonnet": 0.020254,
+          "notify-streamingpromql-failures": 0.027467,
+          "prepare": 0.019289,
+          "release": 0.086809,
+          "send-slack-notification-on-automated-vendoring": 0.231205,
+          "test": 0.028862,
+          "test-docs": 0.019289,
+          "warmup-go-build-cache-image-and-lint": 0.020254,
+          "warmup-go-build-cache-integration-tests": 0.025992,
+          "warmup-go-build-cache-unit-tests": 0.020254
         },
         "downstream_impact": {
           "build": [
@@ -1450,11 +911,6 @@
             "release",
             "send-slack-notification-on-automated-vendoring"
           ],
-          "lint-helm": [
-            "deploy",
-            "release",
-            "send-slack-notification-on-automated-vendoring"
-          ],
           "lint-jsonnet": [
             "deploy",
             "release",
@@ -1475,7 +931,6 @@
             "goversion",
             "integration",
             "lint",
-            "lint-helm",
             "lint-jsonnet",
             "notify-streamingpromql-failures",
             "release",
@@ -1550,12 +1005,11 @@
           "warmup-go-build-cache-image-and-lint",
           "warmup-go-build-cache-unit-tests",
           "goversion",
-          "lint-helm",
           "lint-jsonnet",
           "prepare",
           "test-docs"
         ],
-        "max_blast_radius": 22
+        "max_blast_radius": 21
       },
       "anti_patterns": [
         {
@@ -1599,18 +1053,7 @@
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/test-build-deploy.yml",
           "start_line": 124,
-          "end_line": 163,
-          "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
-        },
-        {
-          "rule_id": "ATRUSS-PIPE-012",
-          "type": "NO_TIMEOUT",
-          "severity": "LOW",
-          "message": "Job 'lint-helm' omits 'timeout-minutes', risking 360-minute hung runners.",
-          "entity_type": "PIPELINE",
-          "file_source": ".github/workflows/test-build-deploy.yml",
-          "start_line": 164,
-          "end_line": 184,
+          "end_line": 167,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         },
         {
@@ -1620,8 +1063,8 @@
           "message": "Job 'warmup-go-build-cache-integration-tests' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/test-build-deploy.yml",
-          "start_line": 204,
-          "end_line": 241,
+          "start_line": 186,
+          "end_line": 223,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         },
         {
@@ -1631,8 +1074,8 @@
           "message": "Job 'warmup-go-build-cache-unit-tests' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/test-build-deploy.yml",
-          "start_line": 245,
-          "end_line": 281,
+          "start_line": 227,
+          "end_line": 263,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         },
         {
@@ -1642,8 +1085,8 @@
           "message": "Job 'warmup-go-build-cache-image-and-lint' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/test-build-deploy.yml",
-          "start_line": 285,
-          "end_line": 321,
+          "start_line": 267,
+          "end_line": 303,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         },
         {
@@ -1653,8 +1096,8 @@
           "message": "Job 'test' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/test-build-deploy.yml",
-          "start_line": 323,
-          "end_line": 383,
+          "start_line": 305,
+          "end_line": 365,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         },
         {
@@ -1664,8 +1107,8 @@
           "message": "Job 'notify-streamingpromql-failures' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/test-build-deploy.yml",
-          "start_line": 385,
-          "end_line": 428,
+          "start_line": 367,
+          "end_line": 410,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         },
         {
@@ -1675,8 +1118,8 @@
           "message": "Job 'build-metaconvert-image' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/test-build-deploy.yml",
-          "start_line": 432,
-          "end_line": 456,
+          "start_line": 414,
+          "end_line": 438,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         },
         {
@@ -1686,8 +1129,8 @@
           "message": "Job 'build-mimir-image' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/test-build-deploy.yml",
-          "start_line": 458,
-          "end_line": 482,
+          "start_line": 440,
+          "end_line": 464,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         },
         {
@@ -1697,8 +1140,8 @@
           "message": "Job 'build-query-tee-image' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/test-build-deploy.yml",
-          "start_line": 484,
-          "end_line": 508,
+          "start_line": 466,
+          "end_line": 490,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         },
         {
@@ -1708,8 +1151,8 @@
           "message": "Job 'build-mimirtool-image' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/test-build-deploy.yml",
-          "start_line": 510,
-          "end_line": 534,
+          "start_line": 492,
+          "end_line": 516,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         },
         {
@@ -1719,8 +1162,8 @@
           "message": "Job 'build-copyblocks-image' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/test-build-deploy.yml",
-          "start_line": 536,
-          "end_line": 560,
+          "start_line": 518,
+          "end_line": 542,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         },
         {
@@ -1730,8 +1173,8 @@
           "message": "Job 'build-dist' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/test-build-deploy.yml",
-          "start_line": 562,
-          "end_line": 597,
+          "start_line": 544,
+          "end_line": 579,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         },
         {
@@ -1741,8 +1184,8 @@
           "message": "Job 'build-packages' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/test-build-deploy.yml",
-          "start_line": 600,
-          "end_line": 632,
+          "start_line": 582,
+          "end_line": 614,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         },
         {
@@ -1752,8 +1195,8 @@
           "message": "Job 'build' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/test-build-deploy.yml",
-          "start_line": 638,
-          "end_line": 649,
+          "start_line": 620,
+          "end_line": 631,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         },
         {
@@ -1763,8 +1206,8 @@
           "message": "Job 'build-race-enabled-image' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/test-build-deploy.yml",
-          "start_line": 651,
-          "end_line": 698,
+          "start_line": 633,
+          "end_line": 680,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         },
         {
@@ -1774,8 +1217,8 @@
           "message": "Job 'integration' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/test-build-deploy.yml",
-          "start_line": 699,
-          "end_line": 770,
+          "start_line": 681,
+          "end_line": 752,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         },
         {
@@ -1785,8 +1228,8 @@
           "message": "Job 'deploy' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/test-build-deploy.yml",
-          "start_line": 771,
-          "end_line": 823,
+          "start_line": 753,
+          "end_line": 804,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         },
         {
@@ -1796,8 +1239,8 @@
           "message": "Job 'release' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/test-build-deploy.yml",
-          "start_line": 825,
-          "end_line": 868,
+          "start_line": 806,
+          "end_line": 849,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         },
         {
@@ -1807,8 +1250,8 @@
           "message": "Job 'send-slack-notification-on-automated-vendoring' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/test-build-deploy.yml",
-          "start_line": 869,
-          "end_line": 913,
+          "start_line": 850,
+          "end_line": 893,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         }
       ]

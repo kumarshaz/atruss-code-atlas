@@ -1,11 +1,11 @@
 {
   "repository": "langfuse/langfuse-k8s",
-  "sha": "75396d5e05d57424581b6a5c7abef765eac1f330",
+  "sha": "d76db4ff5fbf6a172c346e5d1b120c39324a34c8",
   "ecosystem": "Container / Helm / IaC",
   "metrics": {
     "files_analyzed": 79,
-    "loc": 9338,
-    "sloc": 8201,
+    "loc": 9478,
+    "sloc": 8336,
     "component_count": 79,
     "avg_cyclomatic_complexity": 0.0,
     "max_cyclomatic_complexity": 0,
@@ -352,7 +352,7 @@
             {
               "name": "Create Pull Request",
               "if": "steps.version-check.outputs.needs_update == 'true'",
-              "uses": "peter-evans/create-pull-request@3ffccacd46053766916f087ce41d627c0b8cf2d1",
+              "uses": "peter-evans/create-pull-request@197560e40247a4a511e4a792e6dbcfbcabd37b03",
               "with": {
                 "token": "${{ secrets.GITHUB_TOKEN }}",
                 "commit-message": "chore: bump langfuse to ${{ steps.latest-version.outputs.latest }}\n\n- Update appVersion to ${{ steps.latest-version.outputs.latest }}\n- Bump chart version to ${{ steps.update-chart.outputs.chart_version }}\n- Update generated documentation\n",

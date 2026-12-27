@@ -6,34 +6,34 @@ description: Arc42 and Pipeline report for RocketChat/EmbeddedChat
 # Repository Architecture Analysis: RocketChat/EmbeddedChat
 
 ## Metadata
-- **SHA**: `cc6f6299d55cfca5622a7b2a06b78d901eeeb57c`
+- **SHA**: `66be4f13dd4439bc11527614e8c5f7a8220c95a2`
 - **Primary Ecosystem**: JavaScript/TypeScript
 
 ## Quality Metrics
 - **ast_engine**: tree-sitter
-- **avg_cognitive_complexity**: 3.73
-- **avg_cyclomatic_complexity**: 3.63
+- **avg_cognitive_complexity**: 3.75
+- **avg_cyclomatic_complexity**: 3.64
 - **component_count**: 139
 - **dead_code_count**: 12
 - **dead_code_symbols**: 12 entry(ies)
-- **duplication_pct**: 82.59
+- **duplication_pct**: 82.73
 - **file_complexities**: 25 entry(ies)
-- **files_analyzed**: 724
+- **files_analyzed**: 727
 - **fitness_passed**: False
 - **fitness_violation_count**: 53
 - **framework**: React (Vite)
 - **import_edges**: 100 entry(ies)
-- **loc**: 49658
-- **max_cognitive_complexity**: 238
-- **max_cyclomatic_complexity**: 170
-- **sloc**: 45346
-- **test_file_count**: 5
+- **loc**: 50582
+- **max_cognitive_complexity**: 245
+- **max_cyclomatic_complexity**: 174
+- **sloc**: 46175
+- **test_file_count**: 8
 
 # Architecture: RocketChat/EmbeddedChat
 
 ## Context
 - **Repository**: `RocketChat/EmbeddedChat`
-- **SHA**: `cc6f6299d55cfca5622a7b2a06b78d901eeeb57c`
+- **SHA**: `66be4f13dd4439bc11527614e8c5f7a8220c95a2`
 - **Ecosystem**: JavaScript/TypeScript
 - **Framework**: React (Vite)
 
@@ -144,17 +144,17 @@ Showing top 60 representative components out of 139 across 2 module group(s):
 
 ## 6-Dimension Repository Scorecard
 
-- **Overall Grade**: `F` (33.20/100)
-- **Technical Debt Score**: 66.80
-- **Estimated Remediation Effort**: 320.72h
+- **Overall Grade**: `F` (32.74/100)
+- **Technical Debt Score**: 67.26
+- **Estimated Remediation Effort**: 315.86h
 
 | Dimension | Grade | Score | Weight | Details |
 | :--- | :---: | :---: | :---: | :--- |
-| Code Quality | `F` | 27.48 | 0.20 | avg_cc=3.63, max_cc=170, duplication=82.59%, dead_code=12 |
+| Code Quality | `F` | 27.44 | 0.20 | avg_cc=3.64, max_cc=174, duplication=82.73%, dead_code=12 |
 | Dependency Health | `B` | 81.67 | 0.15 | dependencies=345, outdated=0, vulnerable=23, has_lockfile=False |
-| Maintainability | `F` | 0.00 | 0.15 | avg_cognitive=3.73, max_cognitive=238, fitness_violations=53, oversized_files=5 |
-| Pipeline Health | `F` | 33.00 | 0.15 | workflows=6, operational_antipatterns=9, parallel_branches=False |
-| Security | `F` | 0.00 | 0.20 | vulnerabilities=122, secrets=0, pipeline_security_findings=11 |
+| Maintainability | `F` | 0.00 | 0.15 | avg_cognitive=3.75, max_cognitive=245, fitness_violations=53, oversized_files=5 |
+| Pipeline Health | `F` | 30.00 | 0.15 | workflows=7, operational_antipatterns=10, parallel_branches=False |
+| Security | `F` | 0.00 | 0.20 | vulnerabilities=122, secrets=0, pipeline_security_findings=8 |
 | Test Coverage | `C` | 70.00 | 0.15 | coverage=unavailable, ci_test_job=True, test_files_detected=True |
 
 ## Architecture Fitness & Workspace Boundaries
@@ -363,7 +363,7 @@ graph TD;
   classDef atlasTarget fill:#005227,stroke:#8bd99b,stroke-width:1.5px,color:#a7f6b6
   classDef atlasAlert fill:#93000a,stroke:#ffb4ab,stroke-width:1.5px,color:#ffdad6
   classDef atlasMore fill:#252a31,stroke:#8d9199,stroke-dasharray:4 4,color:#c3c6cf
-  pipeline_root(["RocketChat/EmbeddedChat (6 workflows)"]):::atlasRoot
+  pipeline_root(["RocketChat/EmbeddedChat (7 workflows)"]):::atlasRoot
   subgraph sg_grp_0_CI___Verification["CI & Verification (4 workflows · 4 jobs)"]
     direction TB
     subgraph sg_wf_0_Build_and_Lint["Build and Lint (1 jobs)"]
@@ -387,13 +387,13 @@ graph TD;
       wf_4_Playwright_Tests --> job_4_test
     end
     pipeline_root --> wf_4_Playwright_Tests
-    subgraph sg_wf_5_Pull_Request_Cleanup["Pull Request Cleanup (1 jobs)"]
+    subgraph sg_wf_6_Pull_Request_Closed["Pull Request Closed (1 jobs)"]
       direction TB
-      wf_5_Pull_Request_Cleanup(["Trigger: Pull Request Cleanup"]):::atlasWorkflow
-      job_5_cleanup["cleanup"]:::atlasJob
-      wf_5_Pull_Request_Cleanup --> job_5_cleanup
+      wf_6_Pull_Request_Closed(["Trigger: Pull Request Closed"]):::atlasWorkflow
+      job_6_notify["notify"]:::atlasJob
+      wf_6_Pull_Request_Closed --> job_6_notify
     end
-    pipeline_root --> wf_5_Pull_Request_Cleanup
+    pipeline_root --> wf_6_Pull_Request_Closed
   end
   subgraph sg_grp_1_Release___Deploy["Release & Deploy (2 workflows · 2 jobs)"]
     direction TB
@@ -411,5 +411,15 @@ graph TD;
       wf_3_Build_and_Publish --> job_3_build_and_deploy
     end
     pipeline_root --> wf_3_Build_and_Publish
+  end
+  subgraph sg_grp_2_Scheduled___Manual["Scheduled & Manual (1 workflows · 1 jobs)"]
+    direction TB
+    subgraph sg_wf_5_Pull_Request_Cleanup["Pull Request Cleanup (1 jobs)"]
+      direction TB
+      wf_5_Pull_Request_Cleanup(["Trigger: Pull Request Cleanup"]):::atlasWorkflow
+      job_5_cleanup["cleanup"]:::atlasJob
+      wf_5_Pull_Request_Cleanup --> job_5_cleanup
+    end
+    pipeline_root --> wf_5_Pull_Request_Cleanup
   end
 ```

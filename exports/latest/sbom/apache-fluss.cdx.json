@@ -2,7 +2,7 @@
   "$schema": "http://cyclonedx.org/schema/bom-1.6.schema.json",
   "bomFormat": "CycloneDX",
   "specVersion": "1.6",
-  "serialNumber": "urn:uuid:bfdd1b49-0880-4f9b-93f1-1ebf76e9a70d",
+  "serialNumber": "urn:uuid:ab4fdee9-7038-41fb-9cdc-4c458fcdbf0d",
   "version": 1,
   "metadata": {
     "tools": {
@@ -16,9 +16,9 @@
     },
     "component": {
       "type": "application",
-      "bom-ref": "pkg:github/apache/fluss@9d07c498db5ade4352d3e874738df14ad8d08f42",
+      "bom-ref": "pkg:github/apache/fluss@5af6c9c03e3758279d9321efaeabba956526ad7e",
       "name": "apache/fluss",
-      "version": "9d07c498db5ade4352d3e874738df14ad8d08f42"
+      "version": "5af6c9c03e3758279d9321efaeabba956526ad7e"
     }
   },
   "components": [
@@ -10395,6 +10395,94 @@
         {
           "name": "atruss:manifest_files",
           "value": "fluss-gateway/Cargo.lock,fluss-rust/Cargo.lock"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:cargo/parquet-variant-json@59.0.0",
+      "name": "parquet-variant-json",
+      "version": "59.0.0",
+      "purl": "pkg:cargo/parquet-variant-json@59.0.0",
+      "scope": "required",
+      "properties": [
+        {
+          "name": "atruss:ecosystem",
+          "value": "cargo"
+        },
+        {
+          "name": "atruss:is_direct",
+          "value": "true"
+        },
+        {
+          "name": "atruss:manifest_files",
+          "value": "fluss-rust/Cargo.lock,fluss-rust/crates/fluss/Cargo.toml"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:cargo/parquet-variant-json@59.2.0",
+      "name": "parquet-variant-json",
+      "version": "59.2.0",
+      "purl": "pkg:cargo/parquet-variant-json@59.2.0",
+      "scope": "optional",
+      "properties": [
+        {
+          "name": "atruss:ecosystem",
+          "value": "cargo"
+        },
+        {
+          "name": "atruss:is_direct",
+          "value": "false"
+        },
+        {
+          "name": "atruss:manifest_files",
+          "value": "fluss-gateway/Cargo.lock"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:cargo/parquet-variant@59.0.0",
+      "name": "parquet-variant",
+      "version": "59.0.0",
+      "purl": "pkg:cargo/parquet-variant@59.0.0",
+      "scope": "required",
+      "properties": [
+        {
+          "name": "atruss:ecosystem",
+          "value": "cargo"
+        },
+        {
+          "name": "atruss:is_direct",
+          "value": "true"
+        },
+        {
+          "name": "atruss:manifest_files",
+          "value": "fluss-rust/Cargo.lock,fluss-rust/crates/fluss/Cargo.toml"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:cargo/parquet-variant@59.2.0",
+      "name": "parquet-variant",
+      "version": "59.2.0",
+      "purl": "pkg:cargo/parquet-variant@59.2.0",
+      "scope": "optional",
+      "properties": [
+        {
+          "name": "atruss:ecosystem",
+          "value": "cargo"
+        },
+        {
+          "name": "atruss:is_direct",
+          "value": "false"
+        },
+        {
+          "name": "atruss:manifest_files",
+          "value": "fluss-gateway/Cargo.lock"
         }
       ]
     },
@@ -24391,7 +24479,7 @@
         },
         {
           "name": "atruss:manifest_files",
-          "value": "fluss-flink/fluss-flink-1.18/pom.xml,fluss-flink/fluss-flink-1.19/pom.xml,fluss-flink/fluss-flink-1.20/pom.xml,fluss-flink/fluss-flink-2.2/pom.xml,fluss-flink/fluss-flink-2.3/pom.xml,fluss-flink/fluss-flink-common/pom.xml,fluss-server/pom.xml"
+          "value": "fluss-client/pom.xml,fluss-flink/fluss-flink-1.18/pom.xml,fluss-flink/fluss-flink-1.19/pom.xml,fluss-flink/fluss-flink-1.20/pom.xml,fluss-flink/fluss-flink-2.2/pom.xml,fluss-flink/fluss-flink-2.3/pom.xml,fluss-flink/fluss-flink-common/pom.xml,fluss-server/pom.xml"
         }
       ]
     },
@@ -24737,7 +24825,7 @@
         },
         {
           "name": "atruss:manifest_files",
-          "value": "fluss-rust/website/package.json,website/package.json"
+          "value": "website/package.json"
         }
       ]
     },
@@ -24759,7 +24847,7 @@
         },
         {
           "name": "atruss:manifest_files",
-          "value": "fluss-rust/website/package.json,website/package.json"
+          "value": "website/package.json"
         }
       ]
     },
@@ -24803,7 +24891,7 @@
         },
         {
           "name": "atruss:manifest_files",
-          "value": "fluss-rust/website/package.json,website/package.json"
+          "value": "website/package.json"
         }
       ]
     },
@@ -24825,7 +24913,7 @@
         },
         {
           "name": "atruss:manifest_files",
-          "value": "fluss-rust/website/package.json,website/package.json"
+          "value": "website/package.json"
         }
       ]
     },
@@ -24869,7 +24957,7 @@
         },
         {
           "name": "atruss:manifest_files",
-          "value": "fluss-rust/website/package.json,website/package.json"
+          "value": "website/package.json"
         }
       ]
     },
@@ -24891,7 +24979,7 @@
         },
         {
           "name": "atruss:manifest_files",
-          "value": "fluss-rust/website/package.json,website/package.json"
+          "value": "website/package.json"
         }
       ]
     },
@@ -24957,7 +25045,7 @@
         },
         {
           "name": "atruss:manifest_files",
-          "value": "fluss-rust/website/package.json,website/package.json"
+          "value": "website/package.json"
         }
       ]
     },
@@ -25045,7 +25133,7 @@
         },
         {
           "name": "atruss:manifest_files",
-          "value": "fluss-rust/website/package.json,website/package.json"
+          "value": "website/package.json"
         }
       ]
     },
@@ -25089,7 +25177,7 @@
         },
         {
           "name": "atruss:manifest_files",
-          "value": "fluss-rust/website/package.json,website/package.json"
+          "value": "website/package.json"
         }
       ]
     },
@@ -25111,7 +25199,7 @@
         },
         {
           "name": "atruss:manifest_files",
-          "value": "fluss-rust/website/package.json,website/package.json"
+          "value": "website/package.json"
         }
       ]
     },
@@ -25133,7 +25221,7 @@
         },
         {
           "name": "atruss:manifest_files",
-          "value": "fluss-rust/website/package.json,website/package.json"
+          "value": "website/package.json"
         }
       ]
     },
@@ -25155,7 +25243,7 @@
         },
         {
           "name": "atruss:manifest_files",
-          "value": "fluss-rust/website/package.json,website/package.json"
+          "value": "website/package.json"
         }
       ]
     },
@@ -25426,7 +25514,7 @@
   ],
   "dependencies": [
     {
-      "ref": "pkg:github/apache/fluss@9d07c498db5ade4352d3e874738df14ad8d08f42",
+      "ref": "pkg:github/apache/fluss@5af6c9c03e3758279d9321efaeabba956526ad7e",
       "dependsOn": [
         "pkg:cargo/anyhow@1.0",
         "pkg:cargo/arc-swap@1.9",
@@ -25467,6 +25555,8 @@
         "pkg:cargo/ordered-float@5",
         "pkg:cargo/paimon@0.5.0",
         "pkg:cargo/parking_lot@0.12",
+        "pkg:cargo/parquet-variant-json@59.0.0",
+        "pkg:cargo/parquet-variant@59.0.0",
         "pkg:cargo/parse-display@0.10",
         "pkg:cargo/prost-build@0.14.3",
         "pkg:cargo/prost@0.14",
@@ -27647,6 +27737,22 @@
     },
     {
       "ref": "pkg:cargo/parking_lot_core@0.9.12",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:cargo/parquet-variant-json@59.0.0",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:cargo/parquet-variant-json@59.2.0",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:cargo/parquet-variant@59.0.0",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:cargo/parquet-variant@59.2.0",
       "dependsOn": []
     },
     {
@@ -31757,6 +31863,39 @@
       ]
     },
     {
+      "id": "GHSA-7xcv-9qfj-9q57",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/GHSA-7xcv-9qfj-9q57"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:maven/org.apache.kafka/kafka-clients@3.9.2",
+          "versions": [
+            {
+              "version": "3.9.2",
+              "status": "affected"
+            }
+          ]
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "REACHABLE_FROM_RUNTIME"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "fluss-kafka/pom.xml"
+        }
+      ]
+    },
+    {
       "id": "GHSA-8489-44mv-ggj8",
       "source": {
         "name": "OSV",
@@ -32194,6 +32333,33 @@
         {
           "name": "atruss:manifest_file",
           "value": "fluss-trino/pom.xml"
+        }
+      ]
+    },
+    {
+      "id": "GHSA-cggx-vw4r-j93f",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/GHSA-cggx-vw4r-j93f"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:maven/org.bouncycastle/bcprov-jdk18on"
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "REACHABLE_FROM_RUNTIME"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "fluss-client/pom.xml"
         }
       ]
     },
@@ -33392,6 +33558,33 @@
       ]
     },
     {
+      "id": "GHSA-pm27-vjq7-f5fv",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/GHSA-pm27-vjq7-f5fv"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:maven/org.xerial.snappy/snappy-java"
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "UNREACHABLE_DORMANT"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "fluss-server/pom.xml"
+        }
+      ]
+    },
+    {
       "id": "GHSA-pmxq-pj47-j8j4",
       "source": {
         "name": "OSV",
@@ -33421,6 +33614,39 @@
         {
           "name": "atruss:manifest_file",
           "value": "fluss-metrics/fluss-metrics-influxdb/pom.xml"
+        }
+      ]
+    },
+    {
+      "id": "GHSA-ppj6-m59w-vr92",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/GHSA-ppj6-m59w-vr92"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:maven/org.apache.kafka/kafka-clients@3.9.2",
+          "versions": [
+            {
+              "version": "3.9.2",
+              "status": "affected"
+            }
+          ]
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "REACHABLE_FROM_RUNTIME"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "fluss-kafka/pom.xml"
         }
       ]
     },

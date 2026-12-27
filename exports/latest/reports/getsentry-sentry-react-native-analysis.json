@@ -1,18 +1,18 @@
 {
   "repository": "getsentry/sentry-react-native",
-  "sha": "2abe6b26a811cdaddb7880a765b87809e7e74c84",
+  "sha": "52227163df11019606547dde9db4da84249f2960",
   "ecosystem": "JavaScript/TypeScript",
   "metrics": {
-    "files_analyzed": 623,
-    "loc": 108534,
-    "sloc": 83536,
-    "component_count": 135,
-    "avg_cyclomatic_complexity": 2.81,
+    "files_analyzed": 634,
+    "loc": 110724,
+    "sloc": 85178,
+    "component_count": 137,
+    "avg_cyclomatic_complexity": 2.8,
     "max_cyclomatic_complexity": 97,
     "ast_engine": "tree-sitter",
-    "avg_cognitive_complexity": 1.9,
+    "avg_cognitive_complexity": 1.89,
     "max_cognitive_complexity": 216,
-    "duplication_pct": 83.11,
+    "duplication_pct": 83.26,
     "dead_code_count": 26,
     "dead_code_symbols": [
       {
@@ -138,30 +138,30 @@
       {
         "name": "beforeSendTransaction",
         "file": "samples/react-native/src/App.tsx",
-        "line": 66
+        "line": 67
       },
       {
         "name": "beforeSendMetric",
         "file": "samples/react-native/src/App.tsx",
-        "line": 70
+        "line": 71
       }
     ],
     "file_complexities": [
       {
         "file": "packages/core/android/src/main/java/io/sentry/react/RNSentryModuleImpl.java",
-        "loc": 1756,
-        "cyclomatic": 204,
-        "cognitive": 272
+        "loc": 1765,
+        "cyclomatic": 205,
+        "cognitive": 274
       },
       {
         "file": "packages/core/src/js/tracing/integrations/appStart.ts",
-        "loc": 1259,
+        "loc": 1262,
         "cyclomatic": 154,
         "cognitive": 259
       },
       {
         "file": "packages/core/src/js/wrapper.ts",
-        "loc": 1333,
+        "loc": 1336,
         "cyclomatic": 192,
         "cognitive": 199
       },
@@ -232,16 +232,28 @@
         "cognitive": 85
       },
       {
+        "file": "packages/core/src/js/tools/metroconfig.ts",
+        "loc": 645,
+        "cyclomatic": 73,
+        "cognitive": 82
+      },
+      {
+        "file": "packages/core/src/js/tracing/integrations/nativeFrames.ts",
+        "loc": 398,
+        "cyclomatic": 47,
+        "cognitive": 77
+      },
+      {
         "file": "packages/core/src/js/profiling/integration.ts",
         "loc": 393,
         "cyclomatic": 47,
         "cognitive": 77
       },
       {
-        "file": "packages/core/src/js/tracing/integrations/nativeFrames.ts",
-        "loc": 379,
-        "cyclomatic": 41,
-        "cognitive": 73
+        "file": "packages/core/src/js/tracing/integrations/stalltracking.ts",
+        "loc": 304,
+        "cyclomatic": 40,
+        "cognitive": 72
       },
       {
         "file": "packages/core/src/js/tracing/integrations/timeToDisplayIntegration.ts",
@@ -254,6 +266,12 @@
         "loc": 321,
         "cyclomatic": 43,
         "cognitive": 65
+      },
+      {
+        "file": "packages/core/src/js/tracing/performanceApiSpans.ts",
+        "loc": 234,
+        "cyclomatic": 39,
+        "cognitive": 61
       },
       {
         "file": "packages/core/src/js/profiling/utils.ts",
@@ -275,27 +293,9 @@
       },
       {
         "file": "packages/core/src/js/tracing/onSpanEndUtils.ts",
-        "loc": 314,
-        "cyclomatic": 41,
+        "loc": 317,
+        "cyclomatic": 42,
         "cognitive": 57
-      },
-      {
-        "file": "packages/core/src/js/tracing/integrations/stalltracking.ts",
-        "loc": 233,
-        "cyclomatic": 28,
-        "cognitive": 56
-      },
-      {
-        "file": "packages/core/src/js/tools/metroconfig.ts",
-        "loc": 529,
-        "cyclomatic": 55,
-        "cognitive": 55
-      },
-      {
-        "file": "packages/core/android/src/main/java/io/sentry/react/RNSentryJSHangTracker.java",
-        "loc": 327,
-        "cyclomatic": 43,
-        "cognitive": 54
       }
     ],
     "import_edges": [
@@ -800,10 +800,10 @@
         "confidence": 0.5
       }
     ],
-    "test_file_count": 253,
+    "test_file_count": 260,
     "framework": "React (Vite)",
     "fitness_passed": false,
-    "fitness_violation_count": 13
+    "fitness_violation_count": 53
   },
   "pipelines": [
     {
@@ -1823,7 +1823,7 @@
       ],
       "jobs": {
         "changelog-preview": {
-          "uses": "getsentry/craft/.github/workflows/changelog-preview.yml@e5409592f80c355d192d13124cf2f4359d8fe27f"
+          "uses": "getsentry/craft/.github/workflows/changelog-preview.yml@31d08415ed1b7df7d58fbf4cf40a5317f802f01a"
         }
       },
       "job_nodes": [
@@ -2199,18 +2199,18 @@
             },
             {
               "name": "Initialize CodeQL",
-              "uses": "github/codeql-action/init@819595899d1cfe1cc8699600736abce75d59edb3",
+              "uses": "github/codeql-action/init@536ab0cf61cdc964bbc218ac93b5274e7c297b2c",
               "with": {
                 "languages": "${{ matrix.language }}"
               }
             },
             {
               "name": "Autobuild",
-              "uses": "github/codeql-action/autobuild@819595899d1cfe1cc8699600736abce75d59edb3"
+              "uses": "github/codeql-action/autobuild@536ab0cf61cdc964bbc218ac93b5274e7c297b2c"
             },
             {
               "name": "Perform CodeQL Analysis",
-              "uses": "github/codeql-action/analyze@819595899d1cfe1cc8699600736abce75d59edb3"
+              "uses": "github/codeql-action/analyze@536ab0cf61cdc964bbc218ac93b5274e7c297b2c"
             }
           ]
         }
@@ -2311,7 +2311,7 @@
           "runs-on": "ubuntu-latest",
           "steps": [
             {
-              "uses": "getsentry/github-workflows/danger@c7f6634b36e7fa96355f5871a43d31ed94fc2ac7",
+              "uses": "getsentry/github-workflows/danger@aae3bd4586568210ede565eaee2a9b3618ea3efd",
               "with": {
                 "extra-dangerfile": "scripts/check-additional-danger.js",
                 "extra-install-packages": "curl unzip openjdk-17-jre-headless"
@@ -2559,7 +2559,7 @@
             "matrix": {
               "rn-version": [
                 "0.71.19",
-                "0.89.0"
+                "0.89.1"
               ],
               "rn-architecture": [
                 "legacy",
@@ -2588,7 +2588,7 @@
                 },
                 {
                   "platform": "ios",
-                  "rn-version": "0.89.0",
+                  "rn-version": "0.89.1",
                   "runs-on": "macos-26-xlarge"
                 },
                 {
@@ -2624,7 +2624,7 @@
                   "ios-use-frameworks": "dynamic"
                 },
                 {
-                  "rn-version": "0.89.0",
+                  "rn-version": "0.89.1",
                   "rn-architecture": "legacy",
                   "platform": "android"
                 }
@@ -2761,7 +2761,7 @@
             "fail-fast": false,
             "matrix": {
               "rn-version": [
-                "0.89.0"
+                "0.89.1"
               ],
               "rn-architecture": [
                 "legacy",
@@ -3665,7 +3665,7 @@
           },
           "steps": [
             {
-              "uses": "getsentry/github-workflows/pr-classifiers@c7f6634b36e7fa96355f5871a43d31ed94fc2ac7",
+              "uses": "getsentry/github-workflows/pr-classifiers@aae3bd4586568210ede565eaee2a9b3618ea3efd",
               "with": {
                 "app-client-id": "${{ vars.CLASSIFIERS_APP_CLIENT_ID }}",
                 "app-private-key": "${{ secrets.CLASSIFIERS_APP_KEY }}",
@@ -3948,7 +3948,7 @@
             },
             {
               "name": "Prepare release",
-              "uses": "getsentry/craft@d11a39bc97f2be871fa700a034dfb821596e2dba",
+              "uses": "getsentry/craft@31d08415ed1b7df7d58fbf4cf40a5317f802f01a",
               "env": {
                 "GITHUB_TOKEN": "${{ steps.token.outputs.token }}"
               },
@@ -6148,7 +6148,7 @@
               "rn-version": [
                 "0.87.1",
                 "0.88.2",
-                "0.89.0"
+                "0.89.1"
               ],
               "build-type": [
                 "dev",
@@ -8102,6 +8102,7 @@
         "SPAN_ORIGIN_AUTO_NAVIGATION_REACT_NAVIGATION",
         "SPAN_ORIGIN_AUTO_RESOURCE_EXPO_ASSET",
         "SPAN_ORIGIN_AUTO_RESOURCE_EXPO_IMAGE",
+        "SPAN_ORIGIN_AUTO_UI_PERFORMANCE_API",
         "SPAN_ORIGIN_AUTO_UI_TIME_TO_DISPLAY",
         "SPAN_ORIGIN_MANUAL_APP_START",
         "SPAN_ORIGIN_MANUAL_INTERACTION",
@@ -8124,6 +8125,7 @@
         "SPAN_ORIGIN_AUTO_NAVIGATION_REACT_NAVIGATION",
         "SPAN_ORIGIN_AUTO_RESOURCE_EXPO_ASSET",
         "SPAN_ORIGIN_AUTO_RESOURCE_EXPO_IMAGE",
+        "SPAN_ORIGIN_AUTO_UI_PERFORMANCE_API",
         "SPAN_ORIGIN_AUTO_UI_TIME_TO_DISPLAY",
         "SPAN_ORIGIN_MANUAL_APP_START",
         "SPAN_ORIGIN_MANUAL_INTERACTION",
@@ -8146,6 +8148,7 @@
         "SPAN_ORIGIN_AUTO_NAVIGATION_REACT_NAVIGATION",
         "SPAN_ORIGIN_AUTO_RESOURCE_EXPO_ASSET",
         "SPAN_ORIGIN_AUTO_RESOURCE_EXPO_IMAGE",
+        "SPAN_ORIGIN_AUTO_UI_PERFORMANCE_API",
         "SPAN_ORIGIN_AUTO_UI_TIME_TO_DISPLAY",
         "SPAN_ORIGIN_MANUAL_APP_START",
         "SPAN_ORIGIN_MANUAL_INTERACTION",
@@ -8168,6 +8171,7 @@
         "SPAN_ORIGIN_AUTO_NAVIGATION_REACT_NAVIGATION",
         "SPAN_ORIGIN_AUTO_RESOURCE_EXPO_ASSET",
         "SPAN_ORIGIN_AUTO_RESOURCE_EXPO_IMAGE",
+        "SPAN_ORIGIN_AUTO_UI_PERFORMANCE_API",
         "SPAN_ORIGIN_AUTO_UI_TIME_TO_DISPLAY",
         "SPAN_ORIGIN_MANUAL_APP_START",
         "SPAN_ORIGIN_MANUAL_INTERACTION",
@@ -8287,6 +8291,13 @@
       "dependencies": []
     },
     {
+      "name": "SPAN_ORIGIN_AUTO_UI_PERFORMANCE_API",
+      "type": "UI_COMPONENT",
+      "file": "packages/core/src/js/tracing/origin.ts",
+      "ecosystem": "react_ts_js",
+      "dependencies": []
+    },
+    {
       "name": "INTEGRATION_NAME",
       "type": "UI_COMPONENT",
       "file": "packages/core/src/js/tracing/reactnativenavigation.ts",
@@ -8306,6 +8317,7 @@
         "SPAN_ORIGIN_AUTO_NAVIGATION_REACT_NAVIGATION",
         "SPAN_ORIGIN_AUTO_RESOURCE_EXPO_ASSET",
         "SPAN_ORIGIN_AUTO_RESOURCE_EXPO_IMAGE",
+        "SPAN_ORIGIN_AUTO_UI_PERFORMANCE_API",
         "SPAN_ORIGIN_AUTO_UI_TIME_TO_DISPLAY",
         "SPAN_ORIGIN_MANUAL_APP_START",
         "SPAN_ORIGIN_MANUAL_INTERACTION",
@@ -8354,6 +8366,7 @@
         "SPAN_ORIGIN_AUTO_NAVIGATION_REACT_NAVIGATION",
         "SPAN_ORIGIN_AUTO_RESOURCE_EXPO_ASSET",
         "SPAN_ORIGIN_AUTO_RESOURCE_EXPO_IMAGE",
+        "SPAN_ORIGIN_AUTO_UI_PERFORMANCE_API",
         "SPAN_ORIGIN_AUTO_UI_TIME_TO_DISPLAY",
         "SPAN_ORIGIN_MANUAL_APP_START",
         "SPAN_ORIGIN_MANUAL_INTERACTION",
@@ -8372,6 +8385,7 @@
       "ecosystem": "react_ts_js",
       "dependencies": [
         "NATIVE",
+        "ReactNativeClient",
         "SENTRY_DISCARD_REASON_ATTRIBUTE",
         "SPAN_ORIGIN_AUTO_APP_START",
         "SPAN_ORIGIN_AUTO_EXPO_ROUTER_NAVIGATION",
@@ -8383,10 +8397,13 @@
         "SPAN_ORIGIN_AUTO_NAVIGATION_REACT_NAVIGATION",
         "SPAN_ORIGIN_AUTO_RESOURCE_EXPO_ASSET",
         "SPAN_ORIGIN_AUTO_RESOURCE_EXPO_IMAGE",
+        "SPAN_ORIGIN_AUTO_UI_PERFORMANCE_API",
         "SPAN_ORIGIN_AUTO_UI_TIME_TO_DISPLAY",
         "SPAN_ORIGIN_MANUAL_APP_START",
         "SPAN_ORIGIN_MANUAL_INTERACTION",
-        "SPAN_ORIGIN_MANUAL_UI_TIME_TO_DISPLAY"
+        "SPAN_ORIGIN_MANUAL_UI_TIME_TO_DISPLAY",
+        "TestClient",
+        "TimeToFullDisplay"
       ]
     },
     {
@@ -8396,6 +8413,7 @@
       "ecosystem": "react_ts_js",
       "dependencies": [
         "NATIVE",
+        "ReactNativeClient",
         "SENTRY_DISCARD_REASON_ATTRIBUTE",
         "SPAN_ORIGIN_AUTO_APP_START",
         "SPAN_ORIGIN_AUTO_EXPO_ROUTER_NAVIGATION",
@@ -8407,10 +8425,13 @@
         "SPAN_ORIGIN_AUTO_NAVIGATION_REACT_NAVIGATION",
         "SPAN_ORIGIN_AUTO_RESOURCE_EXPO_ASSET",
         "SPAN_ORIGIN_AUTO_RESOURCE_EXPO_IMAGE",
+        "SPAN_ORIGIN_AUTO_UI_PERFORMANCE_API",
         "SPAN_ORIGIN_AUTO_UI_TIME_TO_DISPLAY",
         "SPAN_ORIGIN_MANUAL_APP_START",
         "SPAN_ORIGIN_MANUAL_INTERACTION",
-        "SPAN_ORIGIN_MANUAL_UI_TIME_TO_DISPLAY"
+        "SPAN_ORIGIN_MANUAL_UI_TIME_TO_DISPLAY",
+        "TestClient",
+        "TimeToFullDisplay"
       ]
     },
     {
@@ -8420,6 +8441,7 @@
       "ecosystem": "react_ts_js",
       "dependencies": [
         "NATIVE",
+        "ReactNativeClient",
         "SENTRY_DISCARD_REASON_ATTRIBUTE",
         "SPAN_ORIGIN_AUTO_APP_START",
         "SPAN_ORIGIN_AUTO_EXPO_ROUTER_NAVIGATION",
@@ -8431,10 +8453,13 @@
         "SPAN_ORIGIN_AUTO_NAVIGATION_REACT_NAVIGATION",
         "SPAN_ORIGIN_AUTO_RESOURCE_EXPO_ASSET",
         "SPAN_ORIGIN_AUTO_RESOURCE_EXPO_IMAGE",
+        "SPAN_ORIGIN_AUTO_UI_PERFORMANCE_API",
         "SPAN_ORIGIN_AUTO_UI_TIME_TO_DISPLAY",
         "SPAN_ORIGIN_MANUAL_APP_START",
         "SPAN_ORIGIN_MANUAL_INTERACTION",
-        "SPAN_ORIGIN_MANUAL_UI_TIME_TO_DISPLAY"
+        "SPAN_ORIGIN_MANUAL_UI_TIME_TO_DISPLAY",
+        "TestClient",
+        "TimeToFullDisplay"
       ]
     },
     {
@@ -8444,6 +8469,7 @@
       "ecosystem": "react_ts_js",
       "dependencies": [
         "NATIVE",
+        "ReactNativeClient",
         "SENTRY_DISCARD_REASON_ATTRIBUTE",
         "SPAN_ORIGIN_AUTO_APP_START",
         "SPAN_ORIGIN_AUTO_EXPO_ROUTER_NAVIGATION",
@@ -8455,10 +8481,13 @@
         "SPAN_ORIGIN_AUTO_NAVIGATION_REACT_NAVIGATION",
         "SPAN_ORIGIN_AUTO_RESOURCE_EXPO_ASSET",
         "SPAN_ORIGIN_AUTO_RESOURCE_EXPO_IMAGE",
+        "SPAN_ORIGIN_AUTO_UI_PERFORMANCE_API",
         "SPAN_ORIGIN_AUTO_UI_TIME_TO_DISPLAY",
         "SPAN_ORIGIN_MANUAL_APP_START",
         "SPAN_ORIGIN_MANUAL_INTERACTION",
-        "SPAN_ORIGIN_MANUAL_UI_TIME_TO_DISPLAY"
+        "SPAN_ORIGIN_MANUAL_UI_TIME_TO_DISPLAY",
+        "TestClient",
+        "TimeToFullDisplay"
       ]
     },
     {
@@ -8468,6 +8497,7 @@
       "ecosystem": "react_ts_js",
       "dependencies": [
         "NATIVE",
+        "ReactNativeClient",
         "SENTRY_DISCARD_REASON_ATTRIBUTE",
         "SPAN_ORIGIN_AUTO_APP_START",
         "SPAN_ORIGIN_AUTO_EXPO_ROUTER_NAVIGATION",
@@ -8479,10 +8509,13 @@
         "SPAN_ORIGIN_AUTO_NAVIGATION_REACT_NAVIGATION",
         "SPAN_ORIGIN_AUTO_RESOURCE_EXPO_ASSET",
         "SPAN_ORIGIN_AUTO_RESOURCE_EXPO_IMAGE",
+        "SPAN_ORIGIN_AUTO_UI_PERFORMANCE_API",
         "SPAN_ORIGIN_AUTO_UI_TIME_TO_DISPLAY",
         "SPAN_ORIGIN_MANUAL_APP_START",
         "SPAN_ORIGIN_MANUAL_INTERACTION",
-        "SPAN_ORIGIN_MANUAL_UI_TIME_TO_DISPLAY"
+        "SPAN_ORIGIN_MANUAL_UI_TIME_TO_DISPLAY",
+        "TestClient",
+        "TimeToFullDisplay"
       ]
     },
     {
@@ -8492,6 +8525,7 @@
       "ecosystem": "react_ts_js",
       "dependencies": [
         "NATIVE",
+        "ReactNativeClient",
         "SENTRY_DISCARD_REASON_ATTRIBUTE",
         "SPAN_ORIGIN_AUTO_APP_START",
         "SPAN_ORIGIN_AUTO_EXPO_ROUTER_NAVIGATION",
@@ -8503,10 +8537,13 @@
         "SPAN_ORIGIN_AUTO_NAVIGATION_REACT_NAVIGATION",
         "SPAN_ORIGIN_AUTO_RESOURCE_EXPO_ASSET",
         "SPAN_ORIGIN_AUTO_RESOURCE_EXPO_IMAGE",
+        "SPAN_ORIGIN_AUTO_UI_PERFORMANCE_API",
         "SPAN_ORIGIN_AUTO_UI_TIME_TO_DISPLAY",
         "SPAN_ORIGIN_MANUAL_APP_START",
         "SPAN_ORIGIN_MANUAL_INTERACTION",
-        "SPAN_ORIGIN_MANUAL_UI_TIME_TO_DISPLAY"
+        "SPAN_ORIGIN_MANUAL_UI_TIME_TO_DISPLAY",
+        "TestClient",
+        "TimeToFullDisplay"
       ]
     },
     {
@@ -8526,6 +8563,7 @@
         "SPAN_ORIGIN_AUTO_NAVIGATION_REACT_NAVIGATION",
         "SPAN_ORIGIN_AUTO_RESOURCE_EXPO_ASSET",
         "SPAN_ORIGIN_AUTO_RESOURCE_EXPO_IMAGE",
+        "SPAN_ORIGIN_AUTO_UI_PERFORMANCE_API",
         "SPAN_ORIGIN_AUTO_UI_TIME_TO_DISPLAY",
         "SPAN_ORIGIN_MANUAL_APP_START",
         "SPAN_ORIGIN_MANUAL_INTERACTION",
@@ -8550,6 +8588,7 @@
         "SPAN_ORIGIN_AUTO_NAVIGATION_REACT_NAVIGATION",
         "SPAN_ORIGIN_AUTO_RESOURCE_EXPO_ASSET",
         "SPAN_ORIGIN_AUTO_RESOURCE_EXPO_IMAGE",
+        "SPAN_ORIGIN_AUTO_UI_PERFORMANCE_API",
         "SPAN_ORIGIN_AUTO_UI_TIME_TO_DISPLAY",
         "SPAN_ORIGIN_MANUAL_APP_START",
         "SPAN_ORIGIN_MANUAL_INTERACTION",
@@ -8584,6 +8623,7 @@
         "SPAN_ORIGIN_AUTO_NAVIGATION_REACT_NAVIGATION",
         "SPAN_ORIGIN_AUTO_RESOURCE_EXPO_ASSET",
         "SPAN_ORIGIN_AUTO_RESOURCE_EXPO_IMAGE",
+        "SPAN_ORIGIN_AUTO_UI_PERFORMANCE_API",
         "SPAN_ORIGIN_AUTO_UI_TIME_TO_DISPLAY",
         "SPAN_ORIGIN_MANUAL_APP_START",
         "SPAN_ORIGIN_MANUAL_INTERACTION",
@@ -8615,6 +8655,7 @@
         "SPAN_ORIGIN_AUTO_NAVIGATION_REACT_NAVIGATION",
         "SPAN_ORIGIN_AUTO_RESOURCE_EXPO_ASSET",
         "SPAN_ORIGIN_AUTO_RESOURCE_EXPO_IMAGE",
+        "SPAN_ORIGIN_AUTO_UI_PERFORMANCE_API",
         "SPAN_ORIGIN_AUTO_UI_TIME_TO_DISPLAY",
         "SPAN_ORIGIN_MANUAL_APP_START",
         "SPAN_ORIGIN_MANUAL_INTERACTION",
@@ -8866,6 +8907,15 @@
       ]
     },
     {
+      "name": "AUTOMATIC_WEBVIEW_HOST",
+      "type": "UI_COMPONENT",
+      "file": "samples/react-native/src/Screens/WebviewAutomaticScreen.tsx",
+      "ecosystem": "react_ts_js",
+      "dependencies": [
+        "SENTRY_INTERNAL_DSN"
+      ]
+    },
+    {
       "name": "ArticleCard",
       "type": "UI_COMPONENT",
       "file": "samples/react-native/src/components/ArticleCard.tsx",
@@ -8935,14 +8985,14 @@
     "overall_score": 28.67,
     "overall_grade": "F",
     "technical_debt_score": 71.33,
-    "remediation_hours": 190.45,
+    "remediation_hours": 290.48,
     "dimensions": {
       "code_quality": {
         "name": "Code Quality",
         "score": 30.0,
         "grade": "F",
         "weight": 0.2,
-        "details": "avg_cc=2.81, max_cc=97, duplication=83.11%, dead_code=26"
+        "details": "avg_cc=2.80, max_cc=97, duplication=83.26%, dead_code=26"
       },
       "security": {
         "name": "Security",
@@ -8956,7 +9006,7 @@
         "score": 0.0,
         "grade": "F",
         "weight": 0.15,
-        "details": "avg_cognitive=1.90, max_cognitive=216, fitness_violations=13, oversized_files=9"
+        "details": "avg_cognitive=1.89, max_cognitive=216, fitness_violations=53, oversized_files=9"
       },
       "test_coverage": {
         "name": "Test Coverage",
@@ -9023,9 +9073,9 @@
     },
     {
       "name": "@sentry/react-native",
-      "version": "8.40.1",
+      "version": "8.41.0",
       "ecosystem": "npm",
-      "purl": "pkg:npm/%40sentry/react-native@8.40.1",
+      "purl": "pkg:npm/%40sentry/react-native@8.41.0",
       "manifest_file": "dev-packages/e2e-tests/package.json",
       "line": 17,
       "is_direct": true,
@@ -9140,9 +9190,9 @@
     },
     {
       "name": "react-native",
-      "version": "0.89.0",
+      "version": "0.89.1",
       "ecosystem": "npm",
-      "purl": "pkg:npm/react-native@0.89.0",
+      "purl": "pkg:npm/react-native@0.89.1",
       "manifest_file": "dev-packages/e2e-tests/package.json",
       "line": 26,
       "is_direct": true,
@@ -9493,9 +9543,9 @@
     },
     {
       "name": "sentry",
-      "version": "4.8.0",
+      "version": "4.9.0",
       "ecosystem": "npm",
-      "purl": "pkg:npm/sentry@4.8.0",
+      "purl": "pkg:npm/sentry@4.9.0",
       "manifest_file": "package.json",
       "line": 43,
       "is_direct": true,
@@ -9636,9 +9686,9 @@
     },
     {
       "name": "io.sentry:sentry-android",
-      "version": "8.69.0",
+      "version": "8.69.1",
       "ecosystem": "Maven",
-      "purl": "pkg:maven/io.sentry/sentry-android@8.69.0",
+      "purl": "pkg:maven/io.sentry/sentry-android@8.69.1",
       "manifest_file": "packages/core/android/build.gradle",
       "line": 194,
       "is_direct": true,
@@ -9649,9 +9699,9 @@
     },
     {
       "name": "io.sentry:sentry-spotlight",
-      "version": "8.69.0",
+      "version": "8.69.1",
       "ecosystem": "Maven",
-      "purl": "pkg:maven/io.sentry/sentry-spotlight@8.69.0",
+      "purl": "pkg:maven/io.sentry/sentry-spotlight@8.69.1",
       "manifest_file": "packages/core/android/build.gradle",
       "line": 195,
       "is_direct": true,
@@ -9688,9 +9738,9 @@
     },
     {
       "name": "io.sentry:sentry-android",
-      "version": "8.69.0",
+      "version": "8.69.1",
       "ecosystem": "Maven",
-      "purl": "pkg:maven/io.sentry/sentry-android@8.69.0",
+      "purl": "pkg:maven/io.sentry/sentry-android@8.69.1",
       "manifest_file": "packages/core/android/expo-handler/build.gradle",
       "line": 23,
       "is_direct": true,
@@ -9714,9 +9764,9 @@
     },
     {
       "name": "io.sentry:sentry",
-      "version": "8.69.0",
+      "version": "8.69.1",
       "ecosystem": "Maven",
-      "purl": "pkg:maven/io.sentry/sentry@8.69.0",
+      "purl": "pkg:maven/io.sentry/sentry@8.69.1",
       "manifest_file": "packages/core/android/replay-stubs/build.gradle",
       "line": 21,
       "is_direct": true,
@@ -9885,9 +9935,9 @@
     },
     {
       "name": "@react-native/babel-preset",
-      "version": "0.89.0",
+      "version": "0.89.1",
       "ecosystem": "npm",
-      "purl": "pkg:npm/%40react-native/babel-preset@0.89.0",
+      "purl": "pkg:npm/%40react-native/babel-preset@0.89.1",
       "manifest_file": "packages/core/package.json",
       "line": 108,
       "is_direct": true,
@@ -9898,9 +9948,9 @@
     },
     {
       "name": "@react-native/jest-preset",
-      "version": "0.89.0",
+      "version": "0.89.1",
       "ecosystem": "npm",
-      "purl": "pkg:npm/%40react-native/jest-preset@0.89.0",
+      "purl": "pkg:npm/%40react-native/jest-preset@0.89.1",
       "manifest_file": "packages/core/package.json",
       "line": 109,
       "is_direct": true,
@@ -10275,9 +10325,9 @@
     },
     {
       "name": "react-native",
-      "version": "0.89.0",
+      "version": "0.89.1",
       "ecosystem": "npm",
-      "purl": "pkg:npm/react-native@0.89.0",
+      "purl": "pkg:npm/react-native@0.89.1",
       "manifest_file": "packages/core/package.json",
       "line": 138,
       "is_direct": true,
@@ -10392,9 +10442,9 @@
     },
     {
       "name": "@sentry/react-native",
-      "version": "8.40.1",
+      "version": "8.41.0",
       "ecosystem": "npm",
-      "purl": "pkg:npm/%40sentry/react-native@8.40.1",
+      "purl": "pkg:npm/%40sentry/react-native@8.41.0",
       "manifest_file": "samples/expo/package.json",
       "line": 27,
       "is_direct": true,
@@ -10815,9 +10865,9 @@
     },
     {
       "name": "@sentry/react-native",
-      "version": "8.40.1",
+      "version": "8.41.0",
       "ecosystem": "npm",
-      "purl": "pkg:npm/%40sentry/react-native@8.40.1",
+      "purl": "pkg:npm/%40sentry/react-native@8.41.0",
       "manifest_file": "samples/react-native-macos/package.json",
       "line": 21,
       "is_direct": true,
@@ -11385,9 +11435,9 @@
     },
     {
       "name": "@sentry/react-native",
-      "version": "8.40.1",
+      "version": "8.41.0",
       "ecosystem": "npm",
-      "purl": "pkg:npm/%40sentry/react-native@8.40.1",
+      "purl": "pkg:npm/%40sentry/react-native@8.41.0",
       "manifest_file": "samples/react-native-tvos/package.json",
       "line": 16,
       "is_direct": true,
@@ -11719,9 +11769,9 @@
     },
     {
       "name": "@sentry/react-native",
-      "version": "8.40.1",
+      "version": "8.41.0",
       "ecosystem": "npm",
-      "purl": "pkg:npm/%40sentry/react-native@8.40.1",
+      "purl": "pkg:npm/%40sentry/react-native@8.41.0",
       "manifest_file": "samples/react-native-visionos/package.json",
       "line": 17,
       "is_direct": true,
@@ -12185,9 +12235,9 @@
     },
     {
       "name": "io.sentry:sentry-android-gradle-plugin",
-      "version": "6.29.0",
+      "version": "6.30.0",
       "ecosystem": "Maven",
-      "purl": "pkg:maven/io.sentry/sentry-android-gradle-plugin@6.29.0",
+      "purl": "pkg:maven/io.sentry/sentry-android-gradle-plugin@6.30.0",
       "manifest_file": "samples/react-native/android/build.gradle",
       "line": 19,
       "is_direct": true,
@@ -12224,9 +12274,9 @@
     },
     {
       "name": "@react-native/new-app-screen",
-      "version": "0.89.0",
+      "version": "0.89.1",
       "ecosystem": "npm",
-      "purl": "pkg:npm/%40react-native/new-app-screen@0.89.0",
+      "purl": "pkg:npm/%40react-native/new-app-screen@0.89.1",
       "manifest_file": "samples/react-native/package.json",
       "line": 45,
       "is_direct": true,
@@ -12328,9 +12378,9 @@
     },
     {
       "name": "@sentry/react-native",
-      "version": "8.40.1",
+      "version": "8.41.0",
       "ecosystem": "npm",
-      "purl": "pkg:npm/%40sentry/react-native@8.40.1",
+      "purl": "pkg:npm/%40sentry/react-native@8.41.0",
       "manifest_file": "samples/react-native/package.json",
       "line": 53,
       "is_direct": true,
@@ -12380,9 +12430,9 @@
     },
     {
       "name": "react-native",
-      "version": "0.89.0",
+      "version": "0.89.1",
       "ecosystem": "npm",
-      "purl": "pkg:npm/react-native@0.89.0",
+      "purl": "pkg:npm/react-native@0.89.1",
       "manifest_file": "samples/react-native/package.json",
       "line": 57,
       "is_direct": true,
@@ -12631,9 +12681,9 @@
     },
     {
       "name": "@react-native/babel-preset",
-      "version": "0.89.0",
+      "version": "0.89.1",
       "ecosystem": "npm",
-      "purl": "pkg:npm/%40react-native/babel-preset@0.89.0",
+      "purl": "pkg:npm/%40react-native/babel-preset@0.89.1",
       "manifest_file": "samples/react-native/package.json",
       "line": 78,
       "is_direct": true,
@@ -12644,9 +12694,9 @@
     },
     {
       "name": "@react-native/community-cli-plugin",
-      "version": "0.89.0",
+      "version": "0.89.1",
       "ecosystem": "npm",
-      "purl": "pkg:npm/%40react-native/community-cli-plugin@0.89.0",
+      "purl": "pkg:npm/%40react-native/community-cli-plugin@0.89.1",
       "manifest_file": "samples/react-native/package.json",
       "line": 79,
       "is_direct": true,
@@ -12657,9 +12707,9 @@
     },
     {
       "name": "@react-native/jest-preset",
-      "version": "0.89.0",
+      "version": "0.89.1",
       "ecosystem": "npm",
-      "purl": "pkg:npm/%40react-native/jest-preset@0.89.0",
+      "purl": "pkg:npm/%40react-native/jest-preset@0.89.1",
       "manifest_file": "samples/react-native/package.json",
       "line": 80,
       "is_direct": true,
@@ -12670,9 +12720,9 @@
     },
     {
       "name": "@react-native/metro-config",
-      "version": "0.89.0",
+      "version": "0.89.1",
       "ecosystem": "npm",
-      "purl": "pkg:npm/%40react-native/metro-config@0.89.0",
+      "purl": "pkg:npm/%40react-native/metro-config@0.89.1",
       "manifest_file": "samples/react-native/package.json",
       "line": 81,
       "is_direct": true,
@@ -12683,9 +12733,9 @@
     },
     {
       "name": "@react-native/typescript-config",
-      "version": "0.89.0",
+      "version": "0.89.1",
       "ecosystem": "npm",
-      "purl": "pkg:npm/%40react-native/typescript-config@0.89.0",
+      "purl": "pkg:npm/%40react-native/typescript-config@0.89.1",
       "manifest_file": "samples/react-native/package.json",
       "line": 82,
       "is_direct": true,
@@ -13262,7 +13312,579 @@
       "rule_id": "ATRUSS-ARCH-004",
       "type": "CIRCULAR_DEPENDENCY",
       "severity": "HIGH",
+      "message": "Circular dependency detected between architectural components. (DEFAULT_NAVIGATION_SPAN_NAME -> ReactNativeClient -> DEFAULT_NAVIGATION_SPAN_NAME)",
+      "source_component": "DEFAULT_NAVIGATION_SPAN_NAME",
+      "target_component": "ReactNativeClient",
+      "source_layer": "UI_COMPONENT",
+      "target_layer": "SERVICE",
+      "file_source": "packages/core/src/js/tracing/span.ts",
+      "start_line": 1,
+      "end_line": 1
+    },
+    {
+      "rule_id": "ATRUSS-ARCH-004",
+      "type": "CIRCULAR_DEPENDENCY",
+      "severity": "HIGH",
+      "message": "Circular dependency detected between architectural components. (DEFAULT_NAVIGATION_SPAN_NAME -> ReactNativeClient -> HERMES_CHUNK_DURATION_MS -> DEFAULT_NAVIGATION_SPAN_NAME)",
+      "source_component": "DEFAULT_NAVIGATION_SPAN_NAME",
+      "target_component": "ReactNativeClient",
+      "source_layer": "UI_COMPONENT",
+      "target_layer": "SERVICE",
+      "file_source": "packages/core/src/js/tracing/span.ts",
+      "start_line": 1,
+      "end_line": 1
+    },
+    {
+      "rule_id": "ATRUSS-ARCH-004",
+      "type": "CIRCULAR_DEPENDENCY",
+      "severity": "HIGH",
+      "message": "Circular dependency detected between architectural components. (DEFAULT_NAVIGATION_SPAN_NAME -> ReactNativeClient -> HERMES_CHUNK_DURATION_MS -> SCOPE_SPAN_FIELD -> SENTRY_DISCARD_REASON_ATTRIBUTE -> DEFAULT_NAVIGATION_SPAN_NAME)",
+      "source_component": "DEFAULT_NAVIGATION_SPAN_NAME",
+      "target_component": "ReactNativeClient",
+      "source_layer": "UI_COMPONENT",
+      "target_layer": "SERVICE",
+      "file_source": "packages/core/src/js/tracing/span.ts",
+      "start_line": 1,
+      "end_line": 1
+    },
+    {
+      "rule_id": "ATRUSS-ARCH-004",
+      "type": "CIRCULAR_DEPENDENCY",
+      "severity": "HIGH",
+      "message": "Circular dependency detected between architectural components. (DEFAULT_NAVIGATION_SPAN_NAME -> ReactNativeClient -> HERMES_CHUNK_DURATION_MS -> SPAN_THREAD_ID -> SENTRY_DISCARD_REASON_ATTRIBUTE -> DEFAULT_NAVIGATION_SPAN_NAME)",
+      "source_component": "DEFAULT_NAVIGATION_SPAN_NAME",
+      "target_component": "ReactNativeClient",
+      "source_layer": "UI_COMPONENT",
+      "target_layer": "SERVICE",
+      "file_source": "packages/core/src/js/tracing/span.ts",
+      "start_line": 1,
+      "end_line": 1
+    },
+    {
+      "rule_id": "ATRUSS-ARCH-004",
+      "type": "CIRCULAR_DEPENDENCY",
+      "severity": "HIGH",
+      "message": "Circular dependency detected between architectural components. (DEFAULT_NAVIGATION_SPAN_NAME -> ReactNativeClient -> HERMES_CHUNK_DURATION_MS -> SPAN_THREAD_NAME -> SENTRY_DISCARD_REASON_ATTRIBUTE -> DEFAULT_NAVIGATION_SPAN_NAME)",
+      "source_component": "DEFAULT_NAVIGATION_SPAN_NAME",
+      "target_component": "ReactNativeClient",
+      "source_layer": "UI_COMPONENT",
+      "target_layer": "SERVICE",
+      "file_source": "packages/core/src/js/tracing/span.ts",
+      "start_line": 1,
+      "end_line": 1
+    },
+    {
+      "rule_id": "ATRUSS-ARCH-004",
+      "type": "CIRCULAR_DEPENDENCY",
+      "severity": "HIGH",
+      "message": "Circular dependency detected between architectural components. (DEFAULT_NAVIGATION_SPAN_NAME -> ReactNativeClient -> HERMES_CHUNK_DURATION_MS -> SPAN_THREAD_NAME_JAVASCRIPT -> SENTRY_DISCARD_REASON_ATTRIBUTE -> DEFAULT_NAVIGATION_SPAN_NAME)",
+      "source_component": "DEFAULT_NAVIGATION_SPAN_NAME",
+      "target_component": "ReactNativeClient",
+      "source_layer": "UI_COMPONENT",
+      "target_layer": "SERVICE",
+      "file_source": "packages/core/src/js/tracing/span.ts",
+      "start_line": 1,
+      "end_line": 1
+    },
+    {
+      "rule_id": "ATRUSS-ARCH-004",
+      "type": "CIRCULAR_DEPENDENCY",
+      "severity": "HIGH",
+      "message": "Circular dependency detected between architectural components. (DEFAULT_NAVIGATION_SPAN_NAME -> ReactNativeClient -> HERMES_CHUNK_DURATION_MS -> SPAN_THREAD_NAME_MAIN -> SENTRY_DISCARD_REASON_ATTRIBUTE -> DEFAULT_NAVIGATION_SPAN_NAME)",
+      "source_component": "DEFAULT_NAVIGATION_SPAN_NAME",
+      "target_component": "ReactNativeClient",
+      "source_layer": "UI_COMPONENT",
+      "target_layer": "SERVICE",
+      "file_source": "packages/core/src/js/tracing/span.ts",
+      "start_line": 1,
+      "end_line": 1
+    },
+    {
+      "rule_id": "ATRUSS-ARCH-004",
+      "type": "CIRCULAR_DEPENDENCY",
+      "severity": "HIGH",
+      "message": "Circular dependency detected between architectural components. (DEFAULT_NAVIGATION_SPAN_NAME -> ReactNativeClient -> SCOPE_SPAN_FIELD -> SENTRY_DISCARD_REASON_ATTRIBUTE -> DEFAULT_NAVIGATION_SPAN_NAME)",
+      "source_component": "DEFAULT_NAVIGATION_SPAN_NAME",
+      "target_component": "ReactNativeClient",
+      "source_layer": "UI_COMPONENT",
+      "target_layer": "SERVICE",
+      "file_source": "packages/core/src/js/tracing/span.ts",
+      "start_line": 1,
+      "end_line": 1
+    },
+    {
+      "rule_id": "ATRUSS-ARCH-004",
+      "type": "CIRCULAR_DEPENDENCY",
+      "severity": "HIGH",
+      "message": "Circular dependency detected between architectural components. (DEFAULT_NAVIGATION_SPAN_NAME -> ReactNativeClient -> SPAN_THREAD_ID -> SENTRY_DISCARD_REASON_ATTRIBUTE -> DEFAULT_NAVIGATION_SPAN_NAME)",
+      "source_component": "DEFAULT_NAVIGATION_SPAN_NAME",
+      "target_component": "ReactNativeClient",
+      "source_layer": "UI_COMPONENT",
+      "target_layer": "SERVICE",
+      "file_source": "packages/core/src/js/tracing/span.ts",
+      "start_line": 1,
+      "end_line": 1
+    },
+    {
+      "rule_id": "ATRUSS-ARCH-004",
+      "type": "CIRCULAR_DEPENDENCY",
+      "severity": "HIGH",
+      "message": "Circular dependency detected between architectural components. (DEFAULT_NAVIGATION_SPAN_NAME -> ReactNativeClient -> SPAN_THREAD_NAME -> SENTRY_DISCARD_REASON_ATTRIBUTE -> DEFAULT_NAVIGATION_SPAN_NAME)",
+      "source_component": "DEFAULT_NAVIGATION_SPAN_NAME",
+      "target_component": "ReactNativeClient",
+      "source_layer": "UI_COMPONENT",
+      "target_layer": "SERVICE",
+      "file_source": "packages/core/src/js/tracing/span.ts",
+      "start_line": 1,
+      "end_line": 1
+    },
+    {
+      "rule_id": "ATRUSS-ARCH-004",
+      "type": "CIRCULAR_DEPENDENCY",
+      "severity": "HIGH",
+      "message": "Circular dependency detected between architectural components. (DEFAULT_NAVIGATION_SPAN_NAME -> ReactNativeClient -> SPAN_THREAD_NAME_JAVASCRIPT -> SENTRY_DISCARD_REASON_ATTRIBUTE -> DEFAULT_NAVIGATION_SPAN_NAME)",
+      "source_component": "DEFAULT_NAVIGATION_SPAN_NAME",
+      "target_component": "ReactNativeClient",
+      "source_layer": "UI_COMPONENT",
+      "target_layer": "SERVICE",
+      "file_source": "packages/core/src/js/tracing/span.ts",
+      "start_line": 1,
+      "end_line": 1
+    },
+    {
+      "rule_id": "ATRUSS-ARCH-004",
+      "type": "CIRCULAR_DEPENDENCY",
+      "severity": "HIGH",
+      "message": "Circular dependency detected between architectural components. (DEFAULT_NAVIGATION_SPAN_NAME -> ReactNativeClient -> SPAN_THREAD_NAME_MAIN -> SENTRY_DISCARD_REASON_ATTRIBUTE -> DEFAULT_NAVIGATION_SPAN_NAME)",
+      "source_component": "DEFAULT_NAVIGATION_SPAN_NAME",
+      "target_component": "ReactNativeClient",
+      "source_layer": "UI_COMPONENT",
+      "target_layer": "SERVICE",
+      "file_source": "packages/core/src/js/tracing/span.ts",
+      "start_line": 1,
+      "end_line": 1
+    },
+    {
+      "rule_id": "ATRUSS-ARCH-004",
+      "type": "CIRCULAR_DEPENDENCY",
+      "severity": "HIGH",
+      "message": "Circular dependency detected between architectural components. (DEFAULT_NAVIGATION_SPAN_NAME -> ReactNativeClient -> TRACE_STOP_DELAY_MS -> DEFAULT_NAVIGATION_SPAN_NAME)",
+      "source_component": "DEFAULT_NAVIGATION_SPAN_NAME",
+      "target_component": "ReactNativeClient",
+      "source_layer": "UI_COMPONENT",
+      "target_layer": "SERVICE",
+      "file_source": "packages/core/src/js/tracing/span.ts",
+      "start_line": 1,
+      "end_line": 1
+    },
+    {
+      "rule_id": "ATRUSS-ARCH-004",
+      "type": "CIRCULAR_DEPENDENCY",
+      "severity": "HIGH",
+      "message": "Circular dependency detected between architectural components. (DEFAULT_NAVIGATION_SPAN_NAME -> ReactNativeClient -> TRACE_STOP_DELAY_MS -> SCOPE_SPAN_FIELD -> SENTRY_DISCARD_REASON_ATTRIBUTE -> DEFAULT_NAVIGATION_SPAN_NAME)",
+      "source_component": "DEFAULT_NAVIGATION_SPAN_NAME",
+      "target_component": "ReactNativeClient",
+      "source_layer": "UI_COMPONENT",
+      "target_layer": "SERVICE",
+      "file_source": "packages/core/src/js/tracing/span.ts",
+      "start_line": 1,
+      "end_line": 1
+    },
+    {
+      "rule_id": "ATRUSS-ARCH-004",
+      "type": "CIRCULAR_DEPENDENCY",
+      "severity": "HIGH",
+      "message": "Circular dependency detected between architectural components. (DEFAULT_NAVIGATION_SPAN_NAME -> ReactNativeClient -> TRACE_STOP_DELAY_MS -> SPAN_THREAD_ID -> SENTRY_DISCARD_REASON_ATTRIBUTE -> DEFAULT_NAVIGATION_SPAN_NAME)",
+      "source_component": "DEFAULT_NAVIGATION_SPAN_NAME",
+      "target_component": "ReactNativeClient",
+      "source_layer": "UI_COMPONENT",
+      "target_layer": "SERVICE",
+      "file_source": "packages/core/src/js/tracing/span.ts",
+      "start_line": 1,
+      "end_line": 1
+    },
+    {
+      "rule_id": "ATRUSS-ARCH-004",
+      "type": "CIRCULAR_DEPENDENCY",
+      "severity": "HIGH",
+      "message": "Circular dependency detected between architectural components. (DEFAULT_NAVIGATION_SPAN_NAME -> ReactNativeClient -> TRACE_STOP_DELAY_MS -> SPAN_THREAD_NAME -> SENTRY_DISCARD_REASON_ATTRIBUTE -> DEFAULT_NAVIGATION_SPAN_NAME)",
+      "source_component": "DEFAULT_NAVIGATION_SPAN_NAME",
+      "target_component": "ReactNativeClient",
+      "source_layer": "UI_COMPONENT",
+      "target_layer": "SERVICE",
+      "file_source": "packages/core/src/js/tracing/span.ts",
+      "start_line": 1,
+      "end_line": 1
+    },
+    {
+      "rule_id": "ATRUSS-ARCH-004",
+      "type": "CIRCULAR_DEPENDENCY",
+      "severity": "HIGH",
+      "message": "Circular dependency detected between architectural components. (DEFAULT_NAVIGATION_SPAN_NAME -> ReactNativeClient -> TRACE_STOP_DELAY_MS -> SPAN_THREAD_NAME_JAVASCRIPT -> SENTRY_DISCARD_REASON_ATTRIBUTE -> DEFAULT_NAVIGATION_SPAN_NAME)",
+      "source_component": "DEFAULT_NAVIGATION_SPAN_NAME",
+      "target_component": "ReactNativeClient",
+      "source_layer": "UI_COMPONENT",
+      "target_layer": "SERVICE",
+      "file_source": "packages/core/src/js/tracing/span.ts",
+      "start_line": 1,
+      "end_line": 1
+    },
+    {
+      "rule_id": "ATRUSS-ARCH-004",
+      "type": "CIRCULAR_DEPENDENCY",
+      "severity": "HIGH",
+      "message": "Circular dependency detected between architectural components. (DEFAULT_NAVIGATION_SPAN_NAME -> ReactNativeClient -> TRACE_STOP_DELAY_MS -> SPAN_THREAD_NAME_MAIN -> SENTRY_DISCARD_REASON_ATTRIBUTE -> DEFAULT_NAVIGATION_SPAN_NAME)",
+      "source_component": "DEFAULT_NAVIGATION_SPAN_NAME",
+      "target_component": "ReactNativeClient",
+      "source_layer": "UI_COMPONENT",
+      "target_layer": "SERVICE",
+      "file_source": "packages/core/src/js/tracing/span.ts",
+      "start_line": 1,
+      "end_line": 1
+    },
+    {
+      "rule_id": "ATRUSS-ARCH-004",
+      "type": "CIRCULAR_DEPENDENCY",
+      "severity": "HIGH",
+      "message": "Circular dependency detected between architectural components. (DEFAULT_NAVIGATION_SPAN_NAME -> ReactNativeClient -> UI_PROFILING_INTEGRATION_NAME -> DEFAULT_NAVIGATION_SPAN_NAME)",
+      "source_component": "DEFAULT_NAVIGATION_SPAN_NAME",
+      "target_component": "ReactNativeClient",
+      "source_layer": "UI_COMPONENT",
+      "target_layer": "SERVICE",
+      "file_source": "packages/core/src/js/tracing/span.ts",
+      "start_line": 1,
+      "end_line": 1
+    },
+    {
+      "rule_id": "ATRUSS-ARCH-004",
+      "type": "CIRCULAR_DEPENDENCY",
+      "severity": "HIGH",
+      "message": "Circular dependency detected between architectural components. (DEFAULT_NAVIGATION_SPAN_NAME -> ReactNativeClient -> UI_PROFILING_INTEGRATION_NAME -> SCOPE_SPAN_FIELD -> SENTRY_DISCARD_REASON_ATTRIBUTE -> DEFAULT_NAVIGATION_SPAN_NAME)",
+      "source_component": "DEFAULT_NAVIGATION_SPAN_NAME",
+      "target_component": "ReactNativeClient",
+      "source_layer": "UI_COMPONENT",
+      "target_layer": "SERVICE",
+      "file_source": "packages/core/src/js/tracing/span.ts",
+      "start_line": 1,
+      "end_line": 1
+    },
+    {
+      "rule_id": "ATRUSS-ARCH-004",
+      "type": "CIRCULAR_DEPENDENCY",
+      "severity": "HIGH",
+      "message": "Circular dependency detected between architectural components. (DEFAULT_NAVIGATION_SPAN_NAME -> ReactNativeClient -> UI_PROFILING_INTEGRATION_NAME -> SPAN_THREAD_ID -> SENTRY_DISCARD_REASON_ATTRIBUTE -> DEFAULT_NAVIGATION_SPAN_NAME)",
+      "source_component": "DEFAULT_NAVIGATION_SPAN_NAME",
+      "target_component": "ReactNativeClient",
+      "source_layer": "UI_COMPONENT",
+      "target_layer": "SERVICE",
+      "file_source": "packages/core/src/js/tracing/span.ts",
+      "start_line": 1,
+      "end_line": 1
+    },
+    {
+      "rule_id": "ATRUSS-ARCH-004",
+      "type": "CIRCULAR_DEPENDENCY",
+      "severity": "HIGH",
+      "message": "Circular dependency detected between architectural components. (DEFAULT_NAVIGATION_SPAN_NAME -> ReactNativeClient -> UI_PROFILING_INTEGRATION_NAME -> SPAN_THREAD_NAME -> SENTRY_DISCARD_REASON_ATTRIBUTE -> DEFAULT_NAVIGATION_SPAN_NAME)",
+      "source_component": "DEFAULT_NAVIGATION_SPAN_NAME",
+      "target_component": "ReactNativeClient",
+      "source_layer": "UI_COMPONENT",
+      "target_layer": "SERVICE",
+      "file_source": "packages/core/src/js/tracing/span.ts",
+      "start_line": 1,
+      "end_line": 1
+    },
+    {
+      "rule_id": "ATRUSS-ARCH-004",
+      "type": "CIRCULAR_DEPENDENCY",
+      "severity": "HIGH",
+      "message": "Circular dependency detected between architectural components. (DEFAULT_NAVIGATION_SPAN_NAME -> ReactNativeClient -> UI_PROFILING_INTEGRATION_NAME -> SPAN_THREAD_NAME_JAVASCRIPT -> SENTRY_DISCARD_REASON_ATTRIBUTE -> DEFAULT_NAVIGATION_SPAN_NAME)",
+      "source_component": "DEFAULT_NAVIGATION_SPAN_NAME",
+      "target_component": "ReactNativeClient",
+      "source_layer": "UI_COMPONENT",
+      "target_layer": "SERVICE",
+      "file_source": "packages/core/src/js/tracing/span.ts",
+      "start_line": 1,
+      "end_line": 1
+    },
+    {
+      "rule_id": "ATRUSS-ARCH-004",
+      "type": "CIRCULAR_DEPENDENCY",
+      "severity": "HIGH",
+      "message": "Circular dependency detected between architectural components. (DEFAULT_NAVIGATION_SPAN_NAME -> ReactNativeClient -> UI_PROFILING_INTEGRATION_NAME -> SPAN_THREAD_NAME_MAIN -> SENTRY_DISCARD_REASON_ATTRIBUTE -> DEFAULT_NAVIGATION_SPAN_NAME)",
+      "source_component": "DEFAULT_NAVIGATION_SPAN_NAME",
+      "target_component": "ReactNativeClient",
+      "source_layer": "UI_COMPONENT",
+      "target_layer": "SERVICE",
+      "file_source": "packages/core/src/js/tracing/span.ts",
+      "start_line": 1,
+      "end_line": 1
+    },
+    {
+      "rule_id": "ATRUSS-ARCH-004",
+      "type": "CIRCULAR_DEPENDENCY",
+      "severity": "HIGH",
       "message": "Circular dependency detected between architectural components. (DEFAULT_NAVIGATION_SPAN_NAME -> SENTRY_DISCARD_REASON_ATTRIBUTE -> DEFAULT_NAVIGATION_SPAN_NAME)",
+      "source_component": "DEFAULT_NAVIGATION_SPAN_NAME",
+      "target_component": "SENTRY_DISCARD_REASON_ATTRIBUTE",
+      "source_layer": "UI_COMPONENT",
+      "target_layer": "UI_COMPONENT",
+      "file_source": "packages/core/src/js/tracing/span.ts",
+      "start_line": 1,
+      "end_line": 1
+    },
+    {
+      "rule_id": "ATRUSS-ARCH-004",
+      "type": "CIRCULAR_DEPENDENCY",
+      "severity": "HIGH",
+      "message": "Circular dependency detected between architectural components. (DEFAULT_NAVIGATION_SPAN_NAME -> SENTRY_DISCARD_REASON_ATTRIBUTE -> SCOPE_SPAN_FIELD -> ReactNativeClient -> DEFAULT_NAVIGATION_SPAN_NAME)",
+      "source_component": "DEFAULT_NAVIGATION_SPAN_NAME",
+      "target_component": "SENTRY_DISCARD_REASON_ATTRIBUTE",
+      "source_layer": "UI_COMPONENT",
+      "target_layer": "UI_COMPONENT",
+      "file_source": "packages/core/src/js/tracing/span.ts",
+      "start_line": 1,
+      "end_line": 1
+    },
+    {
+      "rule_id": "ATRUSS-ARCH-004",
+      "type": "CIRCULAR_DEPENDENCY",
+      "severity": "HIGH",
+      "message": "Circular dependency detected between architectural components. (DEFAULT_NAVIGATION_SPAN_NAME -> SENTRY_DISCARD_REASON_ATTRIBUTE -> SCOPE_SPAN_FIELD -> ReactNativeClient -> HERMES_CHUNK_DURATION_MS -> DEFAULT_NAVIGATION_SPAN_NAME)",
+      "source_component": "DEFAULT_NAVIGATION_SPAN_NAME",
+      "target_component": "SENTRY_DISCARD_REASON_ATTRIBUTE",
+      "source_layer": "UI_COMPONENT",
+      "target_layer": "UI_COMPONENT",
+      "file_source": "packages/core/src/js/tracing/span.ts",
+      "start_line": 1,
+      "end_line": 1
+    },
+    {
+      "rule_id": "ATRUSS-ARCH-004",
+      "type": "CIRCULAR_DEPENDENCY",
+      "severity": "HIGH",
+      "message": "Circular dependency detected between architectural components. (DEFAULT_NAVIGATION_SPAN_NAME -> SENTRY_DISCARD_REASON_ATTRIBUTE -> SCOPE_SPAN_FIELD -> ReactNativeClient -> TRACE_STOP_DELAY_MS -> DEFAULT_NAVIGATION_SPAN_NAME)",
+      "source_component": "DEFAULT_NAVIGATION_SPAN_NAME",
+      "target_component": "SENTRY_DISCARD_REASON_ATTRIBUTE",
+      "source_layer": "UI_COMPONENT",
+      "target_layer": "UI_COMPONENT",
+      "file_source": "packages/core/src/js/tracing/span.ts",
+      "start_line": 1,
+      "end_line": 1
+    },
+    {
+      "rule_id": "ATRUSS-ARCH-004",
+      "type": "CIRCULAR_DEPENDENCY",
+      "severity": "HIGH",
+      "message": "Circular dependency detected between architectural components. (DEFAULT_NAVIGATION_SPAN_NAME -> SENTRY_DISCARD_REASON_ATTRIBUTE -> SCOPE_SPAN_FIELD -> ReactNativeClient -> UI_PROFILING_INTEGRATION_NAME -> DEFAULT_NAVIGATION_SPAN_NAME)",
+      "source_component": "DEFAULT_NAVIGATION_SPAN_NAME",
+      "target_component": "SENTRY_DISCARD_REASON_ATTRIBUTE",
+      "source_layer": "UI_COMPONENT",
+      "target_layer": "UI_COMPONENT",
+      "file_source": "packages/core/src/js/tracing/span.ts",
+      "start_line": 1,
+      "end_line": 1
+    },
+    {
+      "rule_id": "ATRUSS-ARCH-004",
+      "type": "CIRCULAR_DEPENDENCY",
+      "severity": "HIGH",
+      "message": "Circular dependency detected between architectural components. (DEFAULT_NAVIGATION_SPAN_NAME -> SENTRY_DISCARD_REASON_ATTRIBUTE -> SPAN_THREAD_ID -> ReactNativeClient -> DEFAULT_NAVIGATION_SPAN_NAME)",
+      "source_component": "DEFAULT_NAVIGATION_SPAN_NAME",
+      "target_component": "SENTRY_DISCARD_REASON_ATTRIBUTE",
+      "source_layer": "UI_COMPONENT",
+      "target_layer": "UI_COMPONENT",
+      "file_source": "packages/core/src/js/tracing/span.ts",
+      "start_line": 1,
+      "end_line": 1
+    },
+    {
+      "rule_id": "ATRUSS-ARCH-004",
+      "type": "CIRCULAR_DEPENDENCY",
+      "severity": "HIGH",
+      "message": "Circular dependency detected between architectural components. (DEFAULT_NAVIGATION_SPAN_NAME -> SENTRY_DISCARD_REASON_ATTRIBUTE -> SPAN_THREAD_ID -> ReactNativeClient -> HERMES_CHUNK_DURATION_MS -> DEFAULT_NAVIGATION_SPAN_NAME)",
+      "source_component": "DEFAULT_NAVIGATION_SPAN_NAME",
+      "target_component": "SENTRY_DISCARD_REASON_ATTRIBUTE",
+      "source_layer": "UI_COMPONENT",
+      "target_layer": "UI_COMPONENT",
+      "file_source": "packages/core/src/js/tracing/span.ts",
+      "start_line": 1,
+      "end_line": 1
+    },
+    {
+      "rule_id": "ATRUSS-ARCH-004",
+      "type": "CIRCULAR_DEPENDENCY",
+      "severity": "HIGH",
+      "message": "Circular dependency detected between architectural components. (DEFAULT_NAVIGATION_SPAN_NAME -> SENTRY_DISCARD_REASON_ATTRIBUTE -> SPAN_THREAD_ID -> ReactNativeClient -> TRACE_STOP_DELAY_MS -> DEFAULT_NAVIGATION_SPAN_NAME)",
+      "source_component": "DEFAULT_NAVIGATION_SPAN_NAME",
+      "target_component": "SENTRY_DISCARD_REASON_ATTRIBUTE",
+      "source_layer": "UI_COMPONENT",
+      "target_layer": "UI_COMPONENT",
+      "file_source": "packages/core/src/js/tracing/span.ts",
+      "start_line": 1,
+      "end_line": 1
+    },
+    {
+      "rule_id": "ATRUSS-ARCH-004",
+      "type": "CIRCULAR_DEPENDENCY",
+      "severity": "HIGH",
+      "message": "Circular dependency detected between architectural components. (DEFAULT_NAVIGATION_SPAN_NAME -> SENTRY_DISCARD_REASON_ATTRIBUTE -> SPAN_THREAD_ID -> ReactNativeClient -> UI_PROFILING_INTEGRATION_NAME -> DEFAULT_NAVIGATION_SPAN_NAME)",
+      "source_component": "DEFAULT_NAVIGATION_SPAN_NAME",
+      "target_component": "SENTRY_DISCARD_REASON_ATTRIBUTE",
+      "source_layer": "UI_COMPONENT",
+      "target_layer": "UI_COMPONENT",
+      "file_source": "packages/core/src/js/tracing/span.ts",
+      "start_line": 1,
+      "end_line": 1
+    },
+    {
+      "rule_id": "ATRUSS-ARCH-004",
+      "type": "CIRCULAR_DEPENDENCY",
+      "severity": "HIGH",
+      "message": "Circular dependency detected between architectural components. (DEFAULT_NAVIGATION_SPAN_NAME -> SENTRY_DISCARD_REASON_ATTRIBUTE -> SPAN_THREAD_NAME -> ReactNativeClient -> DEFAULT_NAVIGATION_SPAN_NAME)",
+      "source_component": "DEFAULT_NAVIGATION_SPAN_NAME",
+      "target_component": "SENTRY_DISCARD_REASON_ATTRIBUTE",
+      "source_layer": "UI_COMPONENT",
+      "target_layer": "UI_COMPONENT",
+      "file_source": "packages/core/src/js/tracing/span.ts",
+      "start_line": 1,
+      "end_line": 1
+    },
+    {
+      "rule_id": "ATRUSS-ARCH-004",
+      "type": "CIRCULAR_DEPENDENCY",
+      "severity": "HIGH",
+      "message": "Circular dependency detected between architectural components. (DEFAULT_NAVIGATION_SPAN_NAME -> SENTRY_DISCARD_REASON_ATTRIBUTE -> SPAN_THREAD_NAME -> ReactNativeClient -> HERMES_CHUNK_DURATION_MS -> DEFAULT_NAVIGATION_SPAN_NAME)",
+      "source_component": "DEFAULT_NAVIGATION_SPAN_NAME",
+      "target_component": "SENTRY_DISCARD_REASON_ATTRIBUTE",
+      "source_layer": "UI_COMPONENT",
+      "target_layer": "UI_COMPONENT",
+      "file_source": "packages/core/src/js/tracing/span.ts",
+      "start_line": 1,
+      "end_line": 1
+    },
+    {
+      "rule_id": "ATRUSS-ARCH-004",
+      "type": "CIRCULAR_DEPENDENCY",
+      "severity": "HIGH",
+      "message": "Circular dependency detected between architectural components. (DEFAULT_NAVIGATION_SPAN_NAME -> SENTRY_DISCARD_REASON_ATTRIBUTE -> SPAN_THREAD_NAME -> ReactNativeClient -> TRACE_STOP_DELAY_MS -> DEFAULT_NAVIGATION_SPAN_NAME)",
+      "source_component": "DEFAULT_NAVIGATION_SPAN_NAME",
+      "target_component": "SENTRY_DISCARD_REASON_ATTRIBUTE",
+      "source_layer": "UI_COMPONENT",
+      "target_layer": "UI_COMPONENT",
+      "file_source": "packages/core/src/js/tracing/span.ts",
+      "start_line": 1,
+      "end_line": 1
+    },
+    {
+      "rule_id": "ATRUSS-ARCH-004",
+      "type": "CIRCULAR_DEPENDENCY",
+      "severity": "HIGH",
+      "message": "Circular dependency detected between architectural components. (DEFAULT_NAVIGATION_SPAN_NAME -> SENTRY_DISCARD_REASON_ATTRIBUTE -> SPAN_THREAD_NAME -> ReactNativeClient -> UI_PROFILING_INTEGRATION_NAME -> DEFAULT_NAVIGATION_SPAN_NAME)",
+      "source_component": "DEFAULT_NAVIGATION_SPAN_NAME",
+      "target_component": "SENTRY_DISCARD_REASON_ATTRIBUTE",
+      "source_layer": "UI_COMPONENT",
+      "target_layer": "UI_COMPONENT",
+      "file_source": "packages/core/src/js/tracing/span.ts",
+      "start_line": 1,
+      "end_line": 1
+    },
+    {
+      "rule_id": "ATRUSS-ARCH-004",
+      "type": "CIRCULAR_DEPENDENCY",
+      "severity": "HIGH",
+      "message": "Circular dependency detected between architectural components. (DEFAULT_NAVIGATION_SPAN_NAME -> SENTRY_DISCARD_REASON_ATTRIBUTE -> SPAN_THREAD_NAME_JAVASCRIPT -> ReactNativeClient -> DEFAULT_NAVIGATION_SPAN_NAME)",
+      "source_component": "DEFAULT_NAVIGATION_SPAN_NAME",
+      "target_component": "SENTRY_DISCARD_REASON_ATTRIBUTE",
+      "source_layer": "UI_COMPONENT",
+      "target_layer": "UI_COMPONENT",
+      "file_source": "packages/core/src/js/tracing/span.ts",
+      "start_line": 1,
+      "end_line": 1
+    },
+    {
+      "rule_id": "ATRUSS-ARCH-004",
+      "type": "CIRCULAR_DEPENDENCY",
+      "severity": "HIGH",
+      "message": "Circular dependency detected between architectural components. (DEFAULT_NAVIGATION_SPAN_NAME -> SENTRY_DISCARD_REASON_ATTRIBUTE -> SPAN_THREAD_NAME_JAVASCRIPT -> ReactNativeClient -> HERMES_CHUNK_DURATION_MS -> DEFAULT_NAVIGATION_SPAN_NAME)",
+      "source_component": "DEFAULT_NAVIGATION_SPAN_NAME",
+      "target_component": "SENTRY_DISCARD_REASON_ATTRIBUTE",
+      "source_layer": "UI_COMPONENT",
+      "target_layer": "UI_COMPONENT",
+      "file_source": "packages/core/src/js/tracing/span.ts",
+      "start_line": 1,
+      "end_line": 1
+    },
+    {
+      "rule_id": "ATRUSS-ARCH-004",
+      "type": "CIRCULAR_DEPENDENCY",
+      "severity": "HIGH",
+      "message": "Circular dependency detected between architectural components. (DEFAULT_NAVIGATION_SPAN_NAME -> SENTRY_DISCARD_REASON_ATTRIBUTE -> SPAN_THREAD_NAME_JAVASCRIPT -> ReactNativeClient -> TRACE_STOP_DELAY_MS -> DEFAULT_NAVIGATION_SPAN_NAME)",
+      "source_component": "DEFAULT_NAVIGATION_SPAN_NAME",
+      "target_component": "SENTRY_DISCARD_REASON_ATTRIBUTE",
+      "source_layer": "UI_COMPONENT",
+      "target_layer": "UI_COMPONENT",
+      "file_source": "packages/core/src/js/tracing/span.ts",
+      "start_line": 1,
+      "end_line": 1
+    },
+    {
+      "rule_id": "ATRUSS-ARCH-004",
+      "type": "CIRCULAR_DEPENDENCY",
+      "severity": "HIGH",
+      "message": "Circular dependency detected between architectural components. (DEFAULT_NAVIGATION_SPAN_NAME -> SENTRY_DISCARD_REASON_ATTRIBUTE -> SPAN_THREAD_NAME_JAVASCRIPT -> ReactNativeClient -> UI_PROFILING_INTEGRATION_NAME -> DEFAULT_NAVIGATION_SPAN_NAME)",
+      "source_component": "DEFAULT_NAVIGATION_SPAN_NAME",
+      "target_component": "SENTRY_DISCARD_REASON_ATTRIBUTE",
+      "source_layer": "UI_COMPONENT",
+      "target_layer": "UI_COMPONENT",
+      "file_source": "packages/core/src/js/tracing/span.ts",
+      "start_line": 1,
+      "end_line": 1
+    },
+    {
+      "rule_id": "ATRUSS-ARCH-004",
+      "type": "CIRCULAR_DEPENDENCY",
+      "severity": "HIGH",
+      "message": "Circular dependency detected between architectural components. (DEFAULT_NAVIGATION_SPAN_NAME -> SENTRY_DISCARD_REASON_ATTRIBUTE -> SPAN_THREAD_NAME_MAIN -> ReactNativeClient -> DEFAULT_NAVIGATION_SPAN_NAME)",
+      "source_component": "DEFAULT_NAVIGATION_SPAN_NAME",
+      "target_component": "SENTRY_DISCARD_REASON_ATTRIBUTE",
+      "source_layer": "UI_COMPONENT",
+      "target_layer": "UI_COMPONENT",
+      "file_source": "packages/core/src/js/tracing/span.ts",
+      "start_line": 1,
+      "end_line": 1
+    },
+    {
+      "rule_id": "ATRUSS-ARCH-004",
+      "type": "CIRCULAR_DEPENDENCY",
+      "severity": "HIGH",
+      "message": "Circular dependency detected between architectural components. (DEFAULT_NAVIGATION_SPAN_NAME -> SENTRY_DISCARD_REASON_ATTRIBUTE -> SPAN_THREAD_NAME_MAIN -> ReactNativeClient -> HERMES_CHUNK_DURATION_MS -> DEFAULT_NAVIGATION_SPAN_NAME)",
+      "source_component": "DEFAULT_NAVIGATION_SPAN_NAME",
+      "target_component": "SENTRY_DISCARD_REASON_ATTRIBUTE",
+      "source_layer": "UI_COMPONENT",
+      "target_layer": "UI_COMPONENT",
+      "file_source": "packages/core/src/js/tracing/span.ts",
+      "start_line": 1,
+      "end_line": 1
+    },
+    {
+      "rule_id": "ATRUSS-ARCH-004",
+      "type": "CIRCULAR_DEPENDENCY",
+      "severity": "HIGH",
+      "message": "Circular dependency detected between architectural components. (DEFAULT_NAVIGATION_SPAN_NAME -> SENTRY_DISCARD_REASON_ATTRIBUTE -> SPAN_THREAD_NAME_MAIN -> ReactNativeClient -> TRACE_STOP_DELAY_MS -> DEFAULT_NAVIGATION_SPAN_NAME)",
+      "source_component": "DEFAULT_NAVIGATION_SPAN_NAME",
+      "target_component": "SENTRY_DISCARD_REASON_ATTRIBUTE",
+      "source_layer": "UI_COMPONENT",
+      "target_layer": "UI_COMPONENT",
+      "file_source": "packages/core/src/js/tracing/span.ts",
+      "start_line": 1,
+      "end_line": 1
+    },
+    {
+      "rule_id": "ATRUSS-ARCH-004",
+      "type": "CIRCULAR_DEPENDENCY",
+      "severity": "HIGH",
+      "message": "Circular dependency detected between architectural components. (DEFAULT_NAVIGATION_SPAN_NAME -> SENTRY_DISCARD_REASON_ATTRIBUTE -> SPAN_THREAD_NAME_MAIN -> ReactNativeClient -> UI_PROFILING_INTEGRATION_NAME -> DEFAULT_NAVIGATION_SPAN_NAME)",
       "source_component": "DEFAULT_NAVIGATION_SPAN_NAME",
       "target_component": "SENTRY_DISCARD_REASON_ATTRIBUTE",
       "source_layer": "UI_COMPONENT",
@@ -13288,12 +13910,12 @@
       "rule_id": "ATRUSS-ARCH-004",
       "type": "CIRCULAR_DEPENDENCY",
       "severity": "HIGH",
-      "message": "Circular dependency detected between architectural components. (MOBILE_REPLAY_INTEGRATION_NAME -> NATIVE -> MOBILE_REPLAY_INTEGRATION_NAME)",
-      "source_component": "MOBILE_REPLAY_INTEGRATION_NAME",
-      "target_component": "NATIVE",
+      "message": "Circular dependency detected between architectural components. (HERMES_CHUNK_DURATION_MS -> SCOPE_SPAN_FIELD -> ReactNativeClient -> HERMES_CHUNK_DURATION_MS)",
+      "source_component": "HERMES_CHUNK_DURATION_MS",
+      "target_component": "SCOPE_SPAN_FIELD",
       "source_layer": "UI_COMPONENT",
       "target_layer": "UI_COMPONENT",
-      "file_source": "packages/core/src/js/replay/mobilereplay.ts",
+      "file_source": "packages/core/src/js/profiling/uiProfilingIntegration.ts",
       "start_line": 1,
       "end_line": 1
     },
@@ -13301,38 +13923,12 @@
       "rule_id": "ATRUSS-ARCH-004",
       "type": "CIRCULAR_DEPENDENCY",
       "severity": "HIGH",
-      "message": "Circular dependency detected between architectural components. (ReactNativeClient -> TRACE_STOP_DELAY_MS -> ReactNativeClient)",
-      "source_component": "ReactNativeClient",
-      "target_component": "TRACE_STOP_DELAY_MS",
-      "source_layer": "SERVICE",
-      "target_layer": "UI_COMPONENT",
-      "file_source": "packages/core/src/js/client.ts",
-      "start_line": 1,
-      "end_line": 1
-    },
-    {
-      "rule_id": "ATRUSS-ARCH-004",
-      "type": "CIRCULAR_DEPENDENCY",
-      "severity": "HIGH",
-      "message": "Circular dependency detected between architectural components. (ReactNativeClient -> UI_PROFILING_INTEGRATION_NAME -> ReactNativeClient)",
-      "source_component": "ReactNativeClient",
-      "target_component": "UI_PROFILING_INTEGRATION_NAME",
-      "source_layer": "SERVICE",
-      "target_layer": "UI_COMPONENT",
-      "file_source": "packages/core/src/js/client.ts",
-      "start_line": 1,
-      "end_line": 1
-    },
-    {
-      "rule_id": "ATRUSS-ARCH-004",
-      "type": "CIRCULAR_DEPENDENCY",
-      "severity": "HIGH",
-      "message": "Circular dependency detected between architectural components. (SCOPE_SPAN_FIELD -> SENTRY_DISCARD_REASON_ATTRIBUTE -> SCOPE_SPAN_FIELD)",
-      "source_component": "SCOPE_SPAN_FIELD",
-      "target_component": "SENTRY_DISCARD_REASON_ATTRIBUTE",
+      "message": "Circular dependency detected between architectural components. (HERMES_CHUNK_DURATION_MS -> SCOPE_SPAN_FIELD -> SENTRY_DISCARD_REASON_ATTRIBUTE -> SPAN_THREAD_ID -> ReactNativeClient -> HERMES_CHUNK_DURATION_MS)",
+      "source_component": "HERMES_CHUNK_DURATION_MS",
+      "target_component": "SCOPE_SPAN_FIELD",
       "source_layer": "UI_COMPONENT",
       "target_layer": "UI_COMPONENT",
-      "file_source": "packages/core/src/js/tracing/span.ts",
+      "file_source": "packages/core/src/js/profiling/uiProfilingIntegration.ts",
       "start_line": 1,
       "end_line": 1
     },
@@ -13340,12 +13936,12 @@
       "rule_id": "ATRUSS-ARCH-004",
       "type": "CIRCULAR_DEPENDENCY",
       "severity": "HIGH",
-      "message": "Circular dependency detected between architectural components. (SENTRY_DISCARD_REASON_ATTRIBUTE -> SPAN_THREAD_ID -> SENTRY_DISCARD_REASON_ATTRIBUTE)",
-      "source_component": "SENTRY_DISCARD_REASON_ATTRIBUTE",
-      "target_component": "SPAN_THREAD_ID",
+      "message": "Circular dependency detected between architectural components. (HERMES_CHUNK_DURATION_MS -> SCOPE_SPAN_FIELD -> SENTRY_DISCARD_REASON_ATTRIBUTE -> SPAN_THREAD_NAME -> ReactNativeClient -> HERMES_CHUNK_DURATION_MS)",
+      "source_component": "HERMES_CHUNK_DURATION_MS",
+      "target_component": "SCOPE_SPAN_FIELD",
       "source_layer": "UI_COMPONENT",
       "target_layer": "UI_COMPONENT",
-      "file_source": "packages/core/src/js/tracing/onSpanEndUtils.ts",
+      "file_source": "packages/core/src/js/profiling/uiProfilingIntegration.ts",
       "start_line": 1,
       "end_line": 1
     },
@@ -13353,38 +13949,12 @@
       "rule_id": "ATRUSS-ARCH-004",
       "type": "CIRCULAR_DEPENDENCY",
       "severity": "HIGH",
-      "message": "Circular dependency detected between architectural components. (SENTRY_DISCARD_REASON_ATTRIBUTE -> SPAN_THREAD_NAME -> SENTRY_DISCARD_REASON_ATTRIBUTE)",
-      "source_component": "SENTRY_DISCARD_REASON_ATTRIBUTE",
-      "target_component": "SPAN_THREAD_NAME",
+      "message": "Circular dependency detected between architectural components. (HERMES_CHUNK_DURATION_MS -> SCOPE_SPAN_FIELD -> SENTRY_DISCARD_REASON_ATTRIBUTE -> SPAN_THREAD_NAME_JAVASCRIPT -> ReactNativeClient -> HERMES_CHUNK_DURATION_MS)",
+      "source_component": "HERMES_CHUNK_DURATION_MS",
+      "target_component": "SCOPE_SPAN_FIELD",
       "source_layer": "UI_COMPONENT",
       "target_layer": "UI_COMPONENT",
-      "file_source": "packages/core/src/js/tracing/onSpanEndUtils.ts",
-      "start_line": 1,
-      "end_line": 1
-    },
-    {
-      "rule_id": "ATRUSS-ARCH-004",
-      "type": "CIRCULAR_DEPENDENCY",
-      "severity": "HIGH",
-      "message": "Circular dependency detected between architectural components. (SENTRY_DISCARD_REASON_ATTRIBUTE -> SPAN_THREAD_NAME_JAVASCRIPT -> SENTRY_DISCARD_REASON_ATTRIBUTE)",
-      "source_component": "SENTRY_DISCARD_REASON_ATTRIBUTE",
-      "target_component": "SPAN_THREAD_NAME_JAVASCRIPT",
-      "source_layer": "UI_COMPONENT",
-      "target_layer": "UI_COMPONENT",
-      "file_source": "packages/core/src/js/tracing/onSpanEndUtils.ts",
-      "start_line": 1,
-      "end_line": 1
-    },
-    {
-      "rule_id": "ATRUSS-ARCH-004",
-      "type": "CIRCULAR_DEPENDENCY",
-      "severity": "HIGH",
-      "message": "Circular dependency detected between architectural components. (SENTRY_DISCARD_REASON_ATTRIBUTE -> SPAN_THREAD_NAME_MAIN -> SENTRY_DISCARD_REASON_ATTRIBUTE)",
-      "source_component": "SENTRY_DISCARD_REASON_ATTRIBUTE",
-      "target_component": "SPAN_THREAD_NAME_MAIN",
-      "source_layer": "UI_COMPONENT",
-      "target_layer": "UI_COMPONENT",
-      "file_source": "packages/core/src/js/tracing/onSpanEndUtils.ts",
+      "file_source": "packages/core/src/js/profiling/uiProfilingIntegration.ts",
       "start_line": 1,
       "end_line": 1
     },
@@ -13392,7 +13962,7 @@
       "rule_id": "ATRUSS-ARCH-005",
       "type": "COMPLEXITY_THRESHOLD",
       "severity": "MEDIUM",
-      "message": "Repository duplication_pct (83.11) exceeds policy threshold (15.0).",
+      "message": "Repository duplication_pct (83.26) exceeds policy threshold (15.0).",
       "source_component": "packages/core/android/src/main/java/io/sentry/react/RNSentryModuleImpl.java",
       "target_component": "duplication_pct",
       "source_layer": "REPOSITORY",

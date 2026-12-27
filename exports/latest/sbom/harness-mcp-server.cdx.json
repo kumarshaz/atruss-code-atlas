@@ -2,7 +2,7 @@
   "$schema": "http://cyclonedx.org/schema/bom-1.6.schema.json",
   "bomFormat": "CycloneDX",
   "specVersion": "1.6",
-  "serialNumber": "urn:uuid:b804af09-d589-40e0-894c-736d7b7e3b57",
+  "serialNumber": "urn:uuid:119ab09c-5692-425d-93f4-ed0ea1bd3c30",
   "version": 1,
   "metadata": {
     "tools": {
@@ -16,9 +16,9 @@
     },
     "component": {
       "type": "application",
-      "bom-ref": "pkg:github/harness/mcp-server@5261d46666e5281b078a50ce14e3dcd79c3ccb9c",
+      "bom-ref": "pkg:github/harness/mcp-server@79044cb4ef19c8c5a466938aeb0523be1ba891a9",
       "name": "harness/mcp-server",
-      "version": "5261d46666e5281b078a50ce14e3dcd79c3ccb9c"
+      "version": "79044cb4ef19c8c5a466938aeb0523be1ba891a9"
     }
   },
   "components": [
@@ -6713,7 +6713,7 @@
   ],
   "dependencies": [
     {
-      "ref": "pkg:github/harness/mcp-server@5261d46666e5281b078a50ce14e3dcd79c3ccb9c",
+      "ref": "pkg:github/harness/mcp-server@79044cb4ef19c8c5a466938aeb0523be1ba891a9",
       "dependsOn": [
         "pkg:npm/%40hono/node-server@2.1.6",
         "pkg:npm/%40hono/node-server@2.1.8",
@@ -7966,5 +7966,72 @@
       "dependsOn": []
     }
   ],
-  "vulnerabilities": []
+  "vulnerabilities": [
+    {
+      "id": "GHSA-fchq-xxfc-3c5m",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/GHSA-fchq-xxfc-3c5m"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:npm/hono@4.13.16",
+          "versions": [
+            {
+              "version": "4.13.16",
+              "status": "affected"
+            }
+          ]
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "REACHABLE_FROM_CI"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "package.json"
+        }
+      ]
+    },
+    {
+      "id": "GHSA-fchq-xxfc-3c5m",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/GHSA-fchq-xxfc-3c5m"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:npm/hono@4.13.18",
+          "versions": [
+            {
+              "version": "4.13.18",
+              "status": "affected"
+            }
+          ]
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "REACHABLE_FROM_CI"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "pnpm-lock.yaml"
+        }
+      ]
+    }
+  ]
 }

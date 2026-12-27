@@ -6,7 +6,7 @@ description: Arc42 and Pipeline report for plausible/wordpress
 # Repository Architecture Analysis: plausible/wordpress
 
 ## Metadata
-- **SHA**: `319aa4be5601bccfd5c8c437198b93cf527f30c0`
+- **SHA**: `e3196578d356a5c1d7c6ce492fd10f355ea97c66`
 - **Primary Ecosystem**: PHP
 
 ## Quality Metrics
@@ -23,17 +23,17 @@ description: Arc42 and Pipeline report for plausible/wordpress
 - **fitness_violation_count**: 0
 - **framework**: PHP Composer
 - **import_edges**: 0 entry(ies)
-- **loc**: 61822
+- **loc**: 62461
 - **max_cognitive_complexity**: 0
 - **max_cyclomatic_complexity**: 0
-- **sloc**: 29800
+- **sloc**: 30193
 - **test_file_count**: 29
 
 # Architecture: plausible/wordpress
 
 ## Context
 - **Repository**: `plausible/wordpress`
-- **SHA**: `319aa4be5601bccfd5c8c437198b93cf527f30c0`
+- **SHA**: `e3196578d356a5c1d7c6ce492fd10f355ea97c66`
 - **Ecosystem**: PHP
 - **Framework**: PHP Composer
 
@@ -243,15 +243,15 @@ flowchart LR
     classDef atlasJob fill:#171c22,stroke:#8d9199,stroke-width:1px,color:#dfe3eb
     classDef atlasTarget fill:#005227,stroke:#8bd99b,stroke-width:1.5px,color:#a7f6b6
     subgraph code_modules["Code Modules"]
-        mod_86948673_b9bf_4e36_b271_6eeaa786999e["86948673-b9bf-4e36-b271-6eeaa786999e"]:::atlasCategory
+        mod_e49aff40_03cb_4947_8041_7d1cf299e7b8["e49aff40-03cb-4947-8041-7d1cf299e7b8"]:::atlasCategory
     end
     subgraph ci_jobs["CI/CD Jobs"]
         job_push_yml_integration["push.yml#integration"]:::atlasJob
     end
-    mod_86948673_b9bf_4e36_b271_6eeaa786999e -->|BUILT_BY| job_push_yml_integration
+    mod_e49aff40_03cb_4947_8041_7d1cf299e7b8 -->|BUILT_BY| job_push_yml_integration
 ```
 
-- `86948673-b9bf-4e36-b271-6eeaa786999e` (code_module) --[BUILT_BY]--> `push.yml#integration` (ci_job)
+- `e49aff40-03cb-4947-8041-7d1cf299e7b8` (code_module) --[BUILT_BY]--> `push.yml#integration` (ci_job)
 
 
 ## CI/CD Pipeline Topology

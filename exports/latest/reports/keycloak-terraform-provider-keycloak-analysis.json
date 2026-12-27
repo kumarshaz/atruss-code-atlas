@@ -1,11 +1,11 @@
 {
   "repository": "keycloak/terraform-provider-keycloak",
-  "sha": "161840648f47e4b48df260cb154113372cbde7bf",
+  "sha": "a1d3538af35d8aea2905c9b04b8b2058be55dff1",
   "ecosystem": "Go",
   "metrics": {
-    "files_analyzed": 446,
-    "loc": 102483,
-    "sloc": 86617,
+    "files_analyzed": 459,
+    "loc": 104980,
+    "sloc": 88749,
     "component_count": 250,
     "avg_cyclomatic_complexity": 3.86,
     "max_cyclomatic_complexity": 11,
@@ -60,7 +60,7 @@
       }
     ],
     "import_edges": [],
-    "test_file_count": 180,
+    "test_file_count": 190,
     "framework": "Go Service",
     "fitness_passed": true,
     "fitness_violation_count": 0
@@ -324,7 +324,7 @@
             {
               "name": "Import GPG key",
               "id": "import_gpg",
-              "uses": "crazy-max/ghaction-import-gpg@2dc316deee8e90f13e1a351ab510b4d5bc0c82cd",
+              "uses": "crazy-max/ghaction-import-gpg@a5df6135843fedd691afbe38f541d68ee155b7fb",
               "with": {
                 "gpg_private_key": "${{ secrets.GPG_PRIVATE_KEY }}",
                 "passphrase": "${{ secrets.GPG_PASSPHRASE }}"
@@ -465,7 +465,7 @@
             {
               "name": "Import GPG key",
               "id": "import_gpg",
-              "uses": "crazy-max/ghaction-import-gpg@2dc316deee8e90f13e1a351ab510b4d5bc0c82cd",
+              "uses": "crazy-max/ghaction-import-gpg@a5df6135843fedd691afbe38f541d68ee155b7fb",
               "with": {
                 "gpg_private_key": "${{ secrets.GPG_PRIVATE_KEY }}",
                 "passphrase": "${{ secrets.GPG_PASSPHRASE }}"
@@ -645,6 +645,7 @@
           }
         },
         "acceptance": {
+          "name": "acceptance (${{ matrix.config.keycloak-version }}, ${{ matrix.config.fgap-version || 'default' }}, shard ${{ matrix.shard }})",
           "if": "always() &&\n!cancelled() &&\n!contains(needs.verify.result, 'failure') &&\n!contains(needs.verify.result, 'cancelled') &&\n(needs.verify.outputs.code-files-changed || startsWith(github.ref, 'refs/tags/v'))\n",
           "needs": [
             "verify"
@@ -652,12 +653,17 @@
           "runs-on": "ubuntu-24.04",
           "strategy": {
             "matrix": {
-              "include": [
+              "shard": [
+                1,
+                2,
+                3
+              ],
+              "config": [
                 {
-                  "keycloak-version": "26.8.2"
+                  "keycloak-version": "26.8.4"
                 },
                 {
-                  "keycloak-version": "26.8.2",
+                  "keycloak-version": "26.8.4",
                   "fgap-version": "v1"
                 },
                 {
@@ -701,7 +707,7 @@
             "fail-fast": false
           },
           "concurrency": {
-            "group": "${{ github.head_ref || github.run_id }}-${{ matrix.keycloak-version }}-${{ matrix.fgap-version || 'default' }}",
+            "group": "${{ github.head_ref || github.run_id }}-${{ matrix.config.keycloak-version }}-${{ matrix.config.fgap-version || 'default' }}-${{ matrix.shard }}",
             "cancel-in-progress": true
           },
           "services": {
@@ -738,7 +744,7 @@
             },
             {
               "name": "Setup Gradle",
-              "uses": "gradle/actions/setup-gradle@8da46b539cd8fe6ab27ca75128919a18d757604c"
+              "uses": "gradle/actions/setup-gradle@e8fca55a592a1b6a1217db26eec54c8faaf5aceb"
             },
             {
               "name": "Build user-federation-example with Gradle",
@@ -753,7 +759,7 @@
               "id": "keycloak-version",
               "shell": "bash",
               "env": {
-                "KEYCLOAK_VERSION": "${{ matrix.keycloak-version }}"
+                "KEYCLOAK_VERSION": "${{ matrix.config.keycloak-version }}"
               },
               "run": "keycloak_version=\"${KEYCLOAK_VERSION%%-*}\"\necho \"result=$keycloak_version\" >> \"$GITHUB_OUTPUT\"\nif dpkg --compare-versions \"$keycloak_version\" ge \"26.2.0\"; then\n  echo \"kc_26_2_or_later=true\" >> \"$GITHUB_OUTPUT\"\nelse\n  echo \"kc_26_2_or_later=false\" >> \"$GITHUB_OUTPUT\"\nfi\n"
             },
@@ -761,9 +767,9 @@
               "name": "Start Keycloak Container",
               "env": {
                 "KC_26_2_OR_LATER": "${{ steps.keycloak-version.outputs.kc_26_2_or_later }}",
-                "FGAP_VERSION": "${{ matrix.fgap-version }}"
+                "FGAP_VERSION": "${{ matrix.config.fgap-version }}"
               },
-              "run": "EXTRA_FEATURES=\"\"\nEXTRA_HTTP_CLIENT_AUTH=\"\"\nEXTRA_HTTPS_CERT=\"\"\nEXTRA_HTTPS_KEY=\"\"\nEXTRA_MTLS_CERTS=\"\"\nMOUNT_FEDERATION_EXAMPLE_VOLUME=\"-v $PWD/custom-user-federation-example/build/libs/custom-user-federation-example-all.jar:/opt/keycloak/providers/custom-user-federation-example-all.jar:z\"\nMOUNT_AUTHZ_POLICY_EXAMPLE_VOLUME=\"-v $PWD/custom-authz-policy-example/build/keycloak-authz-policy-example.jar:/opt/keycloak/providers/keycloak-authz-policy-example.jar:z\"\nif [[ \"$KC_26_2_OR_LATER\" == \"true\" ]]; then\n  # When fgap-version is set explicitly use it; otherwise default to v2\n  # (the default since Keycloak 26.2). The feature must be enabled\n  # explicitly so the FGAP acceptance tests run against the intended version.\n  FGAP_FEATURE=\"${FGAP_VERSION:-v2}\"\n  EXTRA_FEATURES=\",admin-fine-grained-authz:${FGAP_FEATURE}\"\n  EXTRA_HTTP_CLIENT_AUTH=\"-e KC_HTTPS_CLIENT_AUTH=required\"\n  EXTRA_HTTPS_CERT=\"-e KC_HTTPS_CERTIFICATE_FILE=/opt/keycloak/testdata/tls/server-cert.pem\"\n  EXTRA_HTTPS_KEY=\"-e KC_HTTPS_CERTIFICATE_KEY_FILE=/opt/keycloak/testdata/tls/server-key.pem\"\n  EXTRA_MTLS_CERTS=\"-e KC_TRUSTSTORE_PATHS=/opt/keycloak/testdata/tls/ca-cert.pem,/opt/keycloak/testdata/tls/client-cert.pem\"\nfi\n\ndocker run -d --name keycloak \\\n--network ${{ job.services.postgres.network }} \\\n-p 8080:8080 \\\n-p 8443:8443 \\\n-e KC_DB=postgres \\\n-e KC_DB_URL_HOST=postgres \\\n-e KC_DB_URL_PORT=5432 \\\n-e KC_DB_URL_DATABASE=keycloak \\\n-e KC_DB_USERNAME=keycloak \\\n-e KC_DB_PASSWORD=password \\\n-e KC_LOG_LEVEL=INFO \\\n-e KC_HTTP_ACCESS_LOG_ENABLED=true \\\n-e KEYCLOAK_ADMIN=keycloak \\\n-e KEYCLOAK_ADMIN_PASSWORD=password \\\n-e KC_BOOTSTRAP_ADMIN_USERNAME=keycloak \\\n-e KC_BOOTSTRAP_ADMIN_PASSWORD=password \\\n${EXTRA_HTTP_CLIENT_AUTH} \\\n${EXTRA_HTTPS_CERT} \\\n${EXTRA_HTTPS_KEY} \\\n${EXTRA_MTLS_CERTS} \\\n-e KC_FEATURES=preview${EXTRA_FEATURES} \\\n-v $PWD/provider/testdata:/opt/keycloak/testdata:z \\\n$MOUNT_FEDERATION_EXAMPLE_VOLUME \\\n$MOUNT_AUTHZ_POLICY_EXAMPLE_VOLUME \\\nquay.io/keycloak/keycloak:${{ matrix.keycloak-version }} --verbose start-dev\n"
+              "run": "EXTRA_FEATURES=\"\"\nEXTRA_HTTP_CLIENT_AUTH=\"\"\nEXTRA_HTTPS_CERT=\"\"\nEXTRA_HTTPS_KEY=\"\"\nEXTRA_MTLS_CERTS=\"\"\nMOUNT_FEDERATION_EXAMPLE_VOLUME=\"-v $PWD/custom-user-federation-example/build/libs/custom-user-federation-example-all.jar:/opt/keycloak/providers/custom-user-federation-example-all.jar:z\"\nMOUNT_AUTHZ_POLICY_EXAMPLE_VOLUME=\"-v $PWD/custom-authz-policy-example/build/keycloak-authz-policy-example.jar:/opt/keycloak/providers/keycloak-authz-policy-example.jar:z\"\nif [[ \"$KC_26_2_OR_LATER\" == \"true\" ]]; then\n  # When fgap-version is set explicitly use it; otherwise default to v2\n  # (the default since Keycloak 26.2). The feature must be enabled\n  # explicitly so the FGAP acceptance tests run against the intended version.\n  FGAP_FEATURE=\"${FGAP_VERSION:-v2}\"\n  EXTRA_FEATURES=\",admin-fine-grained-authz:${FGAP_FEATURE}\"\n  EXTRA_HTTP_CLIENT_AUTH=\"-e KC_HTTPS_CLIENT_AUTH=required\"\n  EXTRA_HTTPS_CERT=\"-e KC_HTTPS_CERTIFICATE_FILE=/opt/keycloak/testdata/tls/server-cert.pem\"\n  EXTRA_HTTPS_KEY=\"-e KC_HTTPS_CERTIFICATE_KEY_FILE=/opt/keycloak/testdata/tls/server-key.pem\"\n  EXTRA_MTLS_CERTS=\"-e KC_TRUSTSTORE_PATHS=/opt/keycloak/testdata/tls/ca-cert.pem,/opt/keycloak/testdata/tls/client-cert.pem\"\nfi\n\ndocker run -d --name keycloak \\\n--network ${{ job.services.postgres.network }} \\\n-p 8080:8080 \\\n-p 8443:8443 \\\n-e KC_DB=postgres \\\n-e KC_DB_URL_HOST=postgres \\\n-e KC_DB_URL_PORT=5432 \\\n-e KC_DB_URL_DATABASE=keycloak \\\n-e KC_DB_USERNAME=keycloak \\\n-e KC_DB_PASSWORD=password \\\n-e KC_LOG_LEVEL=INFO \\\n-e KC_HTTP_ACCESS_LOG_ENABLED=true \\\n-e KEYCLOAK_ADMIN=keycloak \\\n-e KEYCLOAK_ADMIN_PASSWORD=password \\\n-e KC_BOOTSTRAP_ADMIN_USERNAME=keycloak \\\n-e KC_BOOTSTRAP_ADMIN_PASSWORD=password \\\n${EXTRA_HTTP_CLIENT_AUTH} \\\n${EXTRA_HTTPS_CERT} \\\n${EXTRA_HTTPS_KEY} \\\n${EXTRA_MTLS_CERTS} \\\n-e KC_FEATURES=preview${EXTRA_FEATURES} \\\n-v $PWD/provider/testdata:/opt/keycloak/testdata:z \\\n$MOUNT_FEDERATION_EXAMPLE_VOLUME \\\n$MOUNT_AUTHZ_POLICY_EXAMPLE_VOLUME \\\nquay.io/keycloak/keycloak:${{ matrix.config.keycloak-version }} --verbose start-dev\n"
             },
             {
               "name": "Copy keystore file to data folder",
@@ -775,8 +781,9 @@
             },
             {
               "name": "Test",
-              "run": "terraform version\ngo mod download\nmake testacc\n",
+              "run": "terraform version\ngo mod download\n# Use Go's test inventory so subtests stay with their parent.\nTF_ACC=1 go test -list . ./provider > \"$RUNNER_TEMP/provider-tests\"\nTEST_PATTERN=$(python3 - \"$RUNNER_TEMP/provider-tests\" <<'PY'\nimport os\nimport re\nimport sys\n\ndef shard(name):\n    # FNV-1a keeps assignments stable when tests are added.\n    h = 2166136261\n    for byte in name.encode():\n        h = ((h ^ byte) * 16777619) & 0xffffffff\n    return h % 3 + 1\n\nindex = int(os.environ[\"SHARD\"])\nwith open(sys.argv[1]) as inventory:\n    names = [line.strip() for line in inventory if re.fullmatch(r\"(Test|Example|Fuzz)\\w*\", line.strip())]\nselected = [name for name in names if shard(name) == index]\nif not selected:\n    sys.exit(\"No provider tests selected\")\nprint(f\"Shard {index} selected {len(selected)} of {len(names)} tests\", file=sys.stderr)\nprint(\"^(\" + \"|\".join(selected) + \")$\")\nPY\n)\nexport TEST_PATTERN\nmake testacc TESTARGS='-run \"$$TEST_PATTERN\"'\n",
               "env": {
+                "SHARD": "${{ matrix.shard }}",
                 "KEYCLOAK_CLIENT_ID": "terraform",
                 "KEYCLOAK_CLIENT_SECRET": "884e0f95-0f42-4a63-9b1f-94274655669e",
                 "KEYCLOAK_CLIENT_TIMEOUT": 120,
@@ -789,7 +796,7 @@
             },
             {
               "name": "Test (auth with mtls client certificate)",
-              "if": "steps.keycloak-version.outputs.kc_26_2_or_later == 'true'",
+              "if": "matrix.shard == 1 && steps.keycloak-version.outputs.kc_26_2_or_later == 'true'",
               "run": "terraform version\ngo mod download\nmake testauth\n",
               "env": {
                 "KEYCLOAK_CLIENT_ID": "terraform",
@@ -808,7 +815,7 @@
             },
             {
               "name": "Test (auth with provided access token)",
-              "if": "steps.keycloak-version.outputs.kc_26_2_or_later == 'true'",
+              "if": "matrix.shard == 1 && steps.keycloak-version.outputs.kc_26_2_or_later == 'true'",
               "run": "terraform version\ngo mod download\nmake access-token\nexport KEYCLOAK_ACCESS_TOKEN=\"$(cat ./keycloak_access_token)\"\nmake testauth\n",
               "env": {
                 "KEYCLOAK_CLIENT_ID": "terraform",
@@ -843,7 +850,7 @@
         },
         {
           "id": "acceptance",
-          "name": "acceptance",
+          "name": "acceptance (${{ matrix.config.keycloak-version }}, ${{ matrix.config.fgap-version || 'default' }}, shard ${{ matrix.shard }})",
           "runner": "ubuntu-24.04",
           "steps_count": 15,
           "needs": [
@@ -873,8 +880,8 @@
           "message": "Potential hardcoded credential in job 'acceptance' step env 'KEYCLOAK_CLIENT_SECRET'. Use GitHub Secrets instead.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/test.yml",
-          "start_line": 197,
-          "end_line": 197,
+          "start_line": 225,
+          "end_line": 225,
           "remediation": "Remove literal secret values and reference encrypted GitHub Secrets via ${{ secrets.SECRET_NAME }} or OIDC federation."
         },
         {
@@ -884,8 +891,8 @@
           "message": "Potential hardcoded credential in job 'acceptance' step env 'KEYCLOAK_CLIENT_SECRET'. Use GitHub Secrets instead.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/test.yml",
-          "start_line": 215,
-          "end_line": 215,
+          "start_line": 243,
+          "end_line": 243,
           "remediation": "Remove literal secret values and reference encrypted GitHub Secrets via ${{ secrets.SECRET_NAME }} or OIDC federation."
         },
         {
@@ -918,7 +925,7 @@
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/test.yml",
           "start_line": 40,
-          "end_line": 254,
+          "end_line": 282,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         }
       ],
@@ -978,9 +985,33 @@
       "line": 1
     },
     {
+      "name": "authentication_execution_direct_parent_test",
+      "type": "module",
+      "file": "keycloak/authentication_execution_direct_parent_test.go",
+      "line": 1
+    },
+    {
+      "name": "authentication_execution_requirement",
+      "type": "module",
+      "file": "keycloak/authentication_execution_requirement.go",
+      "line": 1
+    },
+    {
+      "name": "authentication_execution_requirement_test",
+      "type": "module",
+      "file": "keycloak/authentication_execution_requirement_test.go",
+      "line": 1
+    },
+    {
       "name": "authentication_flow",
       "type": "module",
       "file": "keycloak/authentication_flow.go",
+      "line": 1
+    },
+    {
+      "name": "authentication_flow_built_in_test",
+      "type": "module",
+      "file": "keycloak/authentication_flow_built_in_test.go",
       "line": 1
     },
     {
@@ -993,6 +1024,12 @@
       "name": "client_scope",
       "type": "module",
       "file": "keycloak/client_scope.go",
+      "line": 1
+    },
+    {
+      "name": "client_scope_bool_attributes_test",
+      "type": "module",
+      "file": "keycloak/client_scope_bool_attributes_test.go",
       "line": 1
     },
     {
@@ -1236,6 +1273,12 @@
       "line": 1
     },
     {
+      "name": "not_found_test",
+      "type": "module",
+      "file": "keycloak/not_found_test.go",
+      "line": 1
+    },
+    {
       "name": "openid_audience_protocol_mapper",
       "type": "module",
       "file": "keycloak/openid_audience_protocol_mapper.go",
@@ -1281,6 +1324,12 @@
       "name": "openid_client_authorization_js_policy",
       "type": "module",
       "file": "keycloak/openid_client_authorization_js_policy.go",
+      "line": 1
+    },
+    {
+      "name": "openid_client_authorization_lookup_test",
+      "type": "module",
+      "file": "keycloak/openid_client_authorization_lookup_test.go",
       "line": 1
     },
     {
@@ -2064,6 +2113,18 @@
       "line": 1
     },
     {
+      "name": "identity_provider_client_secret",
+      "type": "module",
+      "file": "provider/identity_provider_client_secret.go",
+      "line": 1
+    },
+    {
+      "name": "identity_provider_client_secret_test",
+      "type": "module",
+      "file": "provider/identity_provider_client_secret_test.go",
+      "line": 1
+    },
+    {
       "name": "identity_provider_import_test",
       "type": "module",
       "file": "provider/identity_provider_import_test.go",
@@ -2181,6 +2242,18 @@
       "name": "resource_keycloak_authentication_execution_config_unit_test",
       "type": "module",
       "file": "provider/resource_keycloak_authentication_execution_config_unit_test.go",
+      "line": 1
+    },
+    {
+      "name": "resource_keycloak_authentication_execution_requirement",
+      "type": "module",
+      "file": "provider/resource_keycloak_authentication_execution_requirement.go",
+      "line": 1
+    },
+    {
+      "name": "resource_keycloak_authentication_execution_requirement_test",
+      "type": "module",
+      "file": "provider/resource_keycloak_authentication_execution_requirement_test.go",
       "line": 1
     },
     {
@@ -2380,72 +2453,6 @@
       "type": "module",
       "file": "provider/resource_keycloak_group_roles.go",
       "line": 1
-    },
-    {
-      "name": "resource_keycloak_group_roles_test",
-      "type": "module",
-      "file": "provider/resource_keycloak_group_roles_test.go",
-      "line": 1
-    },
-    {
-      "name": "resource_keycloak_group_test",
-      "type": "module",
-      "file": "provider/resource_keycloak_group_test.go",
-      "line": 1
-    },
-    {
-      "name": "resource_keycloak_hardcoded_attribute_identity_provider_mapper",
-      "type": "module",
-      "file": "provider/resource_keycloak_hardcoded_attribute_identity_provider_mapper.go",
-      "line": 1
-    },
-    {
-      "name": "resource_keycloak_hardcoded_attribute_identity_provider_mapper_test",
-      "type": "module",
-      "file": "provider/resource_keycloak_hardcoded_attribute_identity_provider_mapper_test.go",
-      "line": 1
-    },
-    {
-      "name": "resource_keycloak_hardcoded_attribute_mapper",
-      "type": "module",
-      "file": "provider/resource_keycloak_hardcoded_attribute_mapper.go",
-      "line": 1
-    },
-    {
-      "name": "resource_keycloak_hardcoded_attribute_mapper_test",
-      "type": "module",
-      "file": "provider/resource_keycloak_hardcoded_attribute_mapper_test.go",
-      "line": 1
-    },
-    {
-      "name": "resource_keycloak_hardcoded_group_identity_provider_mapper",
-      "type": "module",
-      "file": "provider/resource_keycloak_hardcoded_group_identity_provider_mapper.go",
-      "line": 1
-    },
-    {
-      "name": "resource_keycloak_hardcoded_group_identity_provider_mapper_test",
-      "type": "module",
-      "file": "provider/resource_keycloak_hardcoded_group_identity_provider_mapper_test.go",
-      "line": 1
-    },
-    {
-      "name": "resource_keycloak_hardcoded_role_identity_provider_mapper",
-      "type": "module",
-      "file": "provider/resource_keycloak_hardcoded_role_identity_provider_mapper.go",
-      "line": 1
-    },
-    {
-      "name": "resource_keycloak_hardcoded_role_identity_provider_mapper_test",
-      "type": "module",
-      "file": "provider/resource_keycloak_hardcoded_role_identity_provider_mapper_test.go",
-      "line": 1
-    },
-    {
-      "name": "resource_keycloak_identity_provider_token_exchange_scope_permission",
-      "type": "module",
-      "file": "provider/resource_keycloak_identity_provider_token_exchange_scope_permission.go",
-      "line": 1
     }
   ],
   "scorecard": {
@@ -2501,9 +2508,9 @@
   "dependencies": [
     {
       "name": "org.keycloak:keycloak-services",
-      "version": "26.8.2",
+      "version": "26.8.4",
       "ecosystem": "Maven",
-      "purl": "pkg:maven/org.keycloak/keycloak-services@26.8.2",
+      "purl": "pkg:maven/org.keycloak/keycloak-services@26.8.4",
       "manifest_file": "custom-user-federation-example/build.gradle",
       "line": 12,
       "is_direct": true,
@@ -2514,9 +2521,9 @@
     },
     {
       "name": "org.keycloak:keycloak-model-storage",
-      "version": "26.8.2",
+      "version": "26.8.4",
       "ecosystem": "Maven",
-      "purl": "pkg:maven/org.keycloak/keycloak-model-storage@26.8.2",
+      "purl": "pkg:maven/org.keycloak/keycloak-model-storage@26.8.4",
       "manifest_file": "custom-user-federation-example/build.gradle",
       "line": 13,
       "is_direct": true,
@@ -3248,8 +3255,8 @@
       "type": "PRIVATE_KEY",
       "severity": "CRITICAL",
       "file_source": ".github/workflows/test.yml",
-      "start_line": 222,
-      "end_line": 222,
+      "start_line": 250,
+      "end_line": 250,
       "redacted_snippet": "-----BEGIN ... PRIVATE KEY----- [REDACTED]",
       "entropy": 6.0476,
       "message": "Private key material header detected."
@@ -3368,14 +3375,14 @@
   "fitness_violations": [],
   "code_to_cloud_edges": [
     {
-      "source": "8288edd9-b888-401b-aab2-35f75d7b505d",
+      "source": "618b8430-49d3-44e9-8aca-9a66bb8040d4",
       "source_type": "code_module",
       "target": "docker-compose-mtls.yml",
       "target_type": "container",
       "relationship": "PACKAGED_BY"
     },
     {
-      "source": "8288edd9-b888-401b-aab2-35f75d7b505d",
+      "source": "618b8430-49d3-44e9-8aca-9a66bb8040d4",
       "source_type": "code_module",
       "target": "docker-compose.yml",
       "target_type": "container",

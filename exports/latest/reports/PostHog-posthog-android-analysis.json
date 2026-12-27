@@ -1,18 +1,18 @@
 {
   "repository": "PostHog/posthog-android",
-  "sha": "802a74667cbbe88d5613a9578467e259146981e5",
+  "sha": "8a772db9c4e9a09ef3dc117ee8ceedadbb133f3f",
   "ecosystem": "Java",
   "metrics": {
-    "files_analyzed": 552,
-    "loc": 154439,
-    "sloc": 121444,
+    "files_analyzed": 570,
+    "loc": 183307,
+    "sloc": 146743,
     "component_count": 3,
-    "avg_cyclomatic_complexity": 19.54,
-    "max_cyclomatic_complexity": 1129,
+    "avg_cyclomatic_complexity": 22.18,
+    "max_cyclomatic_complexity": 1299,
     "ast_engine": "tree-sitter",
-    "avg_cognitive_complexity": 12.01,
-    "max_cognitive_complexity": 1092,
-    "duplication_pct": 82.11,
+    "avg_cognitive_complexity": 14.88,
+    "max_cognitive_complexity": 1275,
+    "duplication_pct": 83.74,
     "dead_code_count": 6,
     "dead_code_symbols": [
       {
@@ -49,15 +49,21 @@
     "file_complexities": [
       {
         "file": "posthog-android/src/main/java/com/posthog/android/replay/PostHogReplayIntegration.kt",
-        "loc": 4396,
-        "cyclomatic": 1051,
-        "cognitive": 1092
+        "loc": 4892,
+        "cyclomatic": 1173,
+        "cognitive": 1275
       },
       {
         "file": "posthog/src/main/java/com/posthog/PostHog.kt",
-        "loc": 3978,
-        "cyclomatic": 1129,
-        "cognitive": 791
+        "loc": 4460,
+        "cyclomatic": 1299,
+        "cognitive": 938
+      },
+      {
+        "file": "posthog-android/src/test/java/com/posthog/android/replay/PostHogReplayIntegrationTest.kt",
+        "loc": 14619,
+        "cyclomatic": 594,
+        "cognitive": 616
       },
       {
         "file": "posthog-server/src/main/java/com/posthog/server/internal/FlagEvaluator.kt",
@@ -66,28 +72,52 @@
         "cognitive": 465
       },
       {
-        "file": "posthog/src/main/java/com/posthog/internal/PostHogRemoteConfig.kt",
-        "loc": 2197,
-        "cyclomatic": 533,
-        "cognitive": 336
+        "file": "posthog/src/test/java/com/posthog/PostHogOkHttpInterceptorTest.kt",
+        "loc": 8549,
+        "cyclomatic": 412,
+        "cognitive": 443
       },
       {
-        "file": "posthog-android/src/test/java/com/posthog/android/replay/PostHogReplayIntegrationTest.kt",
-        "loc": 9889,
-        "cyclomatic": 373,
-        "cognitive": 307
+        "file": "posthog/src/main/java/com/posthog/internal/PostHogRemoteConfig.kt",
+        "loc": 2192,
+        "cyclomatic": 526,
+        "cognitive": 330
       },
       {
         "file": "posthog-server/src/main/java/com/posthog/server/internal/PostHogFeatureFlags.kt",
-        "loc": 1622,
-        "cyclomatic": 502,
-        "cognitive": 301
+        "loc": 1702,
+        "cyclomatic": 526,
+        "cognitive": 318
+      },
+      {
+        "file": "posthog/src/main/java/com/posthog/PostHogOkHttpInterceptor.kt",
+        "loc": 1159,
+        "cyclomatic": 347,
+        "cognitive": 236
+      },
+      {
+        "file": "posthog-server/src/test/java/com/posthog/server/internal/PostHogFeatureFlagsTest.kt",
+        "loc": 5881,
+        "cyclomatic": 271,
+        "cognitive": 234
+      },
+      {
+        "file": "posthog-android/src/main/java/com/posthog/android/errortracking/PostHogNativeCrashIntegration.kt",
+        "loc": 1169,
+        "cyclomatic": 235,
+        "cognitive": 232
       },
       {
         "file": "posthog/src/test/java/com/posthog/PostHogTest.kt",
-        "loc": 9264,
-        "cyclomatic": 306,
-        "cognitive": 195
+        "loc": 9782,
+        "cyclomatic": 332,
+        "cognitive": 228
+      },
+      {
+        "file": "posthog/src/main/java/com/posthog/internal/PostHogQueue.kt",
+        "loc": 979,
+        "cyclomatic": 166,
+        "cognitive": 209
       },
       {
         "file": "posthog-android/src/main/java/com/posthog/android/surveys/PostHogSurveysIntegration.kt",
@@ -109,21 +139,9 @@
       },
       {
         "file": "posthog/src/main/java/com/posthog/PostHogStateless.kt",
-        "loc": 1186,
-        "cyclomatic": 338,
+        "loc": 1227,
+        "cyclomatic": 347,
         "cognitive": 171
-      },
-      {
-        "file": "posthog/src/main/java/com/posthog/internal/PostHogQueue.kt",
-        "loc": 826,
-        "cyclomatic": 130,
-        "cognitive": 163
-      },
-      {
-        "file": "posthog-server/src/test/java/com/posthog/server/internal/PostHogFeatureFlagsTest.kt",
-        "loc": 5335,
-        "cyclomatic": 234,
-        "cognitive": 158
       },
       {
         "file": "posthog-server/src/test/java/com/posthog/server/internal/FlagEvaluatorTest.kt",
@@ -132,22 +150,34 @@
         "cognitive": 156
       },
       {
+        "file": "posthog/src/main/java/com/posthog/internal/PostHogApi.kt",
+        "loc": 1037,
+        "cyclomatic": 188,
+        "cognitive": 140
+      },
+      {
         "file": "posthog-maven-plugin/src/main/java/com/posthog/maven/Hog.java",
         "loc": 558,
         "cyclomatic": 97,
         "cognitive": 139
       },
       {
-        "file": "posthog/src/main/java/com/posthog/internal/PostHogApi.kt",
-        "loc": 1012,
-        "cyclomatic": 175,
-        "cognitive": 116
+        "file": "posthog-android/src/test/java/com/posthog/android/errortracking/PostHogLowMemoryKillTest.kt",
+        "loc": 2216,
+        "cyclomatic": 125,
+        "cognitive": 138
+      },
+      {
+        "file": "posthog/src/main/java/com/posthog/internal/replay/PostHogReplayNetworkState.kt",
+        "loc": 564,
+        "cyclomatic": 96,
+        "cognitive": 123
       },
       {
         "file": "posthog/src/test/java/com/posthog/internal/PostHogRemoteConfigTest.kt",
-        "loc": 5163,
-        "cyclomatic": 205,
-        "cognitive": 106
+        "loc": 5814,
+        "cyclomatic": 229,
+        "cognitive": 117
       },
       {
         "file": "posthog-android/src/main/java/com/posthog/android/internal/InteractionTarget.kt",
@@ -156,46 +186,16 @@
         "cognitive": 103
       },
       {
-        "file": "posthog-server/src/main/java/com/posthog/server/internal/PostHogMemoryQueue.kt",
-        "loc": 539,
-        "cyclomatic": 75,
-        "cognitive": 99
+        "file": "posthog/src/test/java/com/posthog/internal/replay/PostHogReplayNetworkStateTest.kt",
+        "loc": 2279,
+        "cyclomatic": 81,
+        "cognitive": 101
       },
       {
-        "file": "posthog/src/main/java/com/posthog/internal/PostHogSendCachedEventsIntegration.kt",
-        "loc": 215,
-        "cyclomatic": 52,
-        "cognitive": 94
-      },
-      {
-        "file": "posthog/src/main/java/com/posthog/internal/replay/PostHogTriggerGroupsEvaluator.kt",
-        "loc": 413,
-        "cyclomatic": 103,
-        "cognitive": 93
-      },
-      {
-        "file": "posthog-android/src/main/java/com/posthog/android/internal/PostHogElementInteractionIntegration.kt",
-        "loc": 232,
-        "cyclomatic": 47,
-        "cognitive": 81
-      },
-      {
-        "file": "posthog-android/src/main/java/com/posthog/android/internal/PostHogAndroidNetworkStatus.kt",
-        "loc": 296,
-        "cyclomatic": 50,
-        "cognitive": 77
-      },
-      {
-        "file": "posthog/src/main/java/com/posthog/internal/errortracking/ThrowableCoercer.kt",
-        "loc": 431,
-        "cyclomatic": 63,
-        "cognitive": 76
-      },
-      {
-        "file": "posthog-server/src/test/java/com/posthog/server/PostHogKnownAbsentPropertyKeysTest.kt",
-        "loc": 1103,
-        "cyclomatic": 36,
-        "cognitive": 70
+        "file": "posthog/src/main/java/com/posthog/internal/replay/PostHogNetworkPayloadCleaner.kt",
+        "loc": 574,
+        "cyclomatic": 130,
+        "cognitive": 100
       }
     ],
     "import_edges": [
@@ -700,7 +700,7 @@
         "confidence": 0.8
       }
     ],
-    "test_file_count": 283,
+    "test_file_count": 293,
     "framework": "Spring Boot",
     "fitness_passed": false,
     "fitness_violation_count": 3
@@ -755,7 +755,7 @@
             },
             {
               "name": "Call App Functions and check the captured events",
-              "uses": "ReactiveCircus/android-emulator-runner@c9c93e6ba9c4194322e114c40970d5983d9a07cc",
+              "uses": "ReactiveCircus/android-emulator-runner@a421e43855164a8197daf9d8d40fe71c6996bb0d",
               "with": {
                 "api-level": "37.0",
                 "target": "google_apis",
@@ -1060,7 +1060,7 @@
             },
             {
               "name": "Initialize CodeQL",
-              "uses": "github/codeql-action/init@915412ff23e8b7659517e607487dbeae018f2934",
+              "uses": "github/codeql-action/init@536ab0cf61cdc964bbc218ac93b5274e7c297b2c",
               "with": {
                 "languages": "${{ matrix.language }}",
                 "build-mode": "${{ matrix.build-mode }}",
@@ -1069,7 +1069,7 @@
             },
             {
               "name": "Perform CodeQL Analysis",
-              "uses": "github/codeql-action/analyze@915412ff23e8b7659517e607487dbeae018f2934",
+              "uses": "github/codeql-action/analyze@536ab0cf61cdc964bbc218ac93b5274e7c297b2c",
               "with": {
                 "category": "/language:${{matrix.language}}"
               }
@@ -1295,7 +1295,7 @@
               "uses": "actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1"
             },
             {
-              "uses": "gradle/actions/wrapper-validation@8da46b539cd8fe6ab27ca75128919a18d757604c"
+              "uses": "gradle/actions/wrapper-validation@e8fca55a592a1b6a1217db26eec54c8faaf5aceb"
             }
           ]
         }
@@ -1566,12 +1566,24 @@
               }
             },
             {
+              "name": "Ensure current package versions are tagged",
+              "env": {
+                "ALLOW_UNTAGGED": "${{ inputs.allow_untagged == true }}"
+              },
+              "run": "set -euo pipefail\nif ! packages=$(jq -er '.[] | [.name, .tagPrefix] | @tsv' scripts/release-packages.json) || [ -z \"$packages\" ]; then\n  echo \"::error::No packages found in scripts/release-packages.json\"\n  exit 1\nfi\n\nUNTAGGED=()\nUNTAGGED_RECORDS=()\nwhile IFS=$'\\t' read -r pkg tag_prefix; do\n  if [ -z \"$pkg\" ] || [ -z \"$tag_prefix\" ]; then\n    echo \"::error::Malformed entry in scripts/release-packages.json\"\n    exit 1\n  fi\n  version=$(jq -r '.version // empty' \"$pkg/package.json\")\n  if [[ ! \"$version\" =~ ^[0-9]+\\.[0-9]+\\.[0-9]+([+-][0-9A-Za-z.-]+)?$ ]]; then\n    echo \"::error::Invalid or missing version '$version' for $pkg\"\n    exit 1\n  fi\n  if [ -z \"$(git tag -l \"${tag_prefix}-v*\")\" ]; then\n    echo \"Skipping $pkg (no prior ${tag_prefix}-v* tags yet)\"\n    continue\n  fi\n  tag=\"${tag_prefix}-v${version}\"\n  if ! git rev-parse --verify --quiet \"refs/tags/${tag}\" >/dev/null; then\n    UNTAGGED+=(\"$pkg@$version (missing tag $tag)\")\n    UNTAGGED_RECORDS+=(\"$pkg:$version\")\n  fi\ndone <<< \"$packages\"\n\nif [ \"${#UNTAGGED[@]}\" -gt 0 ]; then\n  printf -v summary '%s, ' \"${UNTAGGED[@]}\"\n  summary=\"${summary%, }\"\n  if [ \"$ALLOW_UNTAGGED\" = \"true\" ]; then\n    echo \"::warning::Proceeding with allow_untagged=true past untagged version(s) on main: $summary\"\n    mkdir -p \"$RUNNER_TEMP/release\"\n    printf '%s\\n' \"${UNTAGGED_RECORDS[@]}\" > \"$RUNNER_TEMP/release/untagged-pre-bump.txt\"\n  else\n    echo \"::error::Untagged package version(s) found on main: $summary. Check Maven Central first: if already published, push the missing tag on the version bump commit and create its GitHub release by hand; otherwise re-run the failed jobs of the earlier Release workflow to finish publishing them first, or merge a changeset for each untagged package and manually dispatch Release with allow_untagged=true to abandon an unrecoverable version.\"\n    exit 1\n  fi\nfi\n"
+            },
+            {
               "name": "Setup environment",
               "uses": "./.github/actions/setup"
             },
             {
               "name": "Update versions and changelogs",
               "run": "pnpm changeset version"
+            },
+            {
+              "name": "Ensure abandoned untagged versions were bumped",
+              "if": "inputs.allow_untagged == true",
+              "run": "set -euo pipefail\nuntagged_file=\"$RUNNER_TEMP/release/untagged-pre-bump.txt\"\nif [ ! -s \"$untagged_file\" ]; then\n  exit 0\nfi\nUNBUMPED=()\nwhile IFS=':' read -r pkg old_version; do\n  [ -n \"$pkg\" ] || continue\n  new_version=$(jq -r '.version // empty' \"$pkg/package.json\")\n  if [ \"$new_version\" = \"$old_version\" ]; then\n    UNBUMPED+=(\"$pkg@$old_version\")\n  fi\ndone < \"$untagged_file\"\nif [ \"${#UNBUMPED[@]}\" -gt 0 ]; then\n  printf -v summary '%s, ' \"${UNBUMPED[@]}\"\n  summary=\"${summary%, }\"\n  echo \"::error::allow_untagged=true requires a pending changeset to bump each abandoned package ($summary); otherwise publishing would still release the abandoned version. Merge a changeset for those package(s) first, or re-run the failed jobs of the earlier Release workflow.\"\n  exit 1\nfi\n"
             },
             {
               "name": "Sync versions to gradle.properties",
@@ -1632,9 +1644,77 @@
             }
           ]
         },
+        "dry-release": {
+          "name": "Dry release",
+          "needs": "prepare-release",
+          "if": "needs.prepare-release.outputs.changed == 'true'",
+          "runs-on": "ubuntu-latest",
+          "timeout-minutes": 30,
+          "permissions": {
+            "contents": "read"
+          },
+          "steps": [
+            {
+              "name": "Checkout repository",
+              "uses": "actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+              "with": {
+                "ref": "main",
+                "fetch-depth": 0,
+                "persist-credentials": false
+              }
+            },
+            {
+              "name": "Download release patch",
+              "uses": "actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333",
+              "with": {
+                "name": "${{ needs.prepare-release.outputs.artifact }}",
+                "path": "${{ runner.temp }}/release"
+              }
+            },
+            {
+              "name": "Apply release patch",
+              "env": {
+                "PATCH_FILE": "${{ runner.temp }}/release/release.patch",
+                "EXPECTED_PATCH_SHA256": "${{ needs.prepare-release.outputs.patch-sha256 }}",
+                "SOURCE": "${{ needs.prepare-release.outputs.source }}"
+              },
+              "run": "set -euo pipefail\n[[ \"$SOURCE\" =~ ^[0-9a-f]{40}$ ]]\ngit checkout --detach \"$SOURCE\"\necho \"$EXPECTED_PATCH_SHA256  $PATCH_FILE\" | sha256sum --check --strict\ngit apply \"$PATCH_FILE\"\n"
+            },
+            {
+              "name": "Set up Java 17",
+              "uses": "actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880",
+              "with": {
+                "java-version": "17",
+                "distribution": "temurin"
+              }
+            },
+            {
+              "name": "Dry release changed packages",
+              "env": {
+                "CI": "false",
+                "GRADLE_OPTS": "-Dorg.gradle.daemon=false"
+              },
+              "run": "set -euo pipefail\nif ! packages=$(jq -er '.[] | [.name, .tagPrefix, .dryReleaseTask] | @tsv' scripts/release-packages.json) || [ -z \"$packages\" ]; then\n  echo \"::error::No packages found in scripts/release-packages.json\"\n  exit 1\nfi\n\nTASKS=()\nCHANGED_NAMES=()\nCHANGED_VERSIONS=()\nwhile IFS=$'\\t' read -r pkg tag_prefix gradle_task; do\n  if [ -z \"$pkg\" ] || [ -z \"$tag_prefix\" ] || [ -z \"$gradle_task\" ]; then\n    echo \"::error::Malformed entry in scripts/release-packages.json\"\n    exit 1\n  fi\n  version=$(jq -r '.version // empty' \"$pkg/package.json\")\n  if [[ ! \"$version\" =~ ^[0-9]+\\.[0-9]+\\.[0-9]+([+-][0-9A-Za-z.-]+)?$ ]]; then\n    {\n      echo \"RELEASE_PACKAGE_NAME=$pkg\"\n      echo \"RELEASE_PACKAGE_VERSION=unknown\"\n    } >> \"$GITHUB_ENV\"\n    echo \"::error::Invalid or missing version '$version' for $pkg\"\n    exit 1\n  fi\n  tag=\"${tag_prefix}-v${version}\"\n  if git rev-parse --verify --quiet \"refs/tags/${tag}\" >/dev/null; then\n    echo \"Skipping $pkg ($tag already exists)\"\n    continue\n  fi\n  CHANGED_NAMES+=(\"$pkg\")\n  CHANGED_VERSIONS+=(\"$version\")\n  TASKS+=(\"$gradle_task\")\ndone <<< \"$packages\"\n\nif [ \"${#TASKS[@]}\" -eq 0 ]; then\n  echo \"No untagged packages to dry-release\"\n  exit 0\nfi\n\n{\n  echo \"RELEASE_PACKAGE_NAME=$(IFS=,; echo \"${CHANGED_NAMES[*]}\")\"\n  echo \"RELEASE_PACKAGE_VERSION=$(IFS=,; echo \"${CHANGED_VERSIONS[*]}\")\"\n} >> \"$GITHUB_ENV\"\necho \"Running unsigned dry release tasks: ${TASKS[*]}\"\n./gradlew \"${TASKS[@]}\"\n"
+            },
+            {
+              "name": "Send failure event to PostHog",
+              "if": "${{ failure() }}",
+              "continue-on-error": true,
+              "uses": "PostHog/posthog-github-action@e2b4660315e1cdf938f7917358f25e47f566535e",
+              "with": {
+                "posthog-token": "${{ secrets.POSTHOG_PROJECT_API_KEY }}",
+                "event": "posthog-sdk-github-release-workflow-failure",
+                "properties": "{\n  \"commitSha\": \"${{ github.sha }}\",\n  \"jobStatus\": \"${{ job.status }}\",\n  \"ref\": \"${{ github.ref }}\",\n  \"repository\": \"${{ github.repository }}\",\n  \"sdk\": \"posthog-android\",\n  \"jobName\": \"dry-release\",\n  \"packageName\": \"${{ env.RELEASE_PACKAGE_NAME || 'unknown' }}\",\n  \"packageVersion\": \"${{ env.RELEASE_PACKAGE_VERSION || 'unknown' }}\",\n  \"actionUrl\": \"https://github.com/${{ github.repository }}/actions/runs/${{ github.run_id }}\",\n  \"alertText\": \":rotating_light: Failed to dry-release ${{ env.RELEASE_PACKAGE_NAME || 'posthog-android' }}@${{ env.RELEASE_PACKAGE_VERSION || 'unknown' }} :rotating_light:\",\n  \"alertContext\": \"The pre-approval dry release failed before approval.\"\n}"
+              }
+            }
+          ]
+        },
         "notify-approval-needed": {
           "name": "Notify Slack - Approval Needed",
-          "needs": "prepare-release",
+          "needs": [
+            "prepare-release",
+            "dry-release"
+          ],
           "if": "needs.prepare-release.outputs.changed == 'true'",
           "uses": "PostHog/.github/.github/workflows/notify-approval-needed.yml@5ba5d24966f2c416ca792654638e4ce6f19f545b",
           "with": {
@@ -1676,10 +1756,11 @@
           "name": "Release packages",
           "needs": [
             "prepare-release",
+            "dry-release",
             "notify-approval-needed"
           ],
           "runs-on": "ubuntu-latest",
-          "if": "always() && !cancelled() && needs.prepare-release.result == 'success' && needs.prepare-release.outputs.changed == 'true'",
+          "if": "always() && !cancelled() && needs.prepare-release.result == 'success' && needs.dry-release.result == 'success' && needs.prepare-release.outputs.changed == 'true'",
           "environment": "Release",
           "permissions": {
             "contents": "write"
@@ -1983,9 +2064,19 @@
           "id": "prepare-release",
           "name": "Prepare release",
           "runner": "ubuntu-latest",
-          "steps_count": 11,
+          "steps_count": 13,
           "needs": [
             "check-changesets"
+          ],
+          "environment": null
+        },
+        {
+          "id": "dry-release",
+          "name": "Dry release",
+          "runner": "ubuntu-latest",
+          "steps_count": 6,
+          "needs": [
+            "prepare-release"
           ],
           "environment": null
         },
@@ -1995,7 +2086,8 @@
           "runner": "unspecified",
           "steps_count": 0,
           "needs": [
-            "prepare-release"
+            "prepare-release",
+            "dry-release"
           ],
           "environment": null
         },
@@ -2016,6 +2108,7 @@
           "steps_count": 19,
           "needs": [
             "prepare-release",
+            "dry-release",
             "notify-approval-needed"
           ],
           "environment": "Release"
@@ -2044,13 +2137,14 @@
         }
       ],
       "dag_metrics": {
-        "node_count": 7,
-        "edge_count": 9,
+        "node_count": 8,
+        "edge_count": 12,
         "is_valid_dag": true,
-        "max_depth": 4
+        "max_depth": 5
       },
       "findings": [
         "[MEDIUM] NO_CACHE: MEDIUM: Workflow installs dependencies without 'actions/cache' or setup action caching.",
+        "[CRITICAL] TEMPLATE_INJECTION: Job 'dry-release' step 5 interpolates untrusted event context or writes untrusted data to $GITHUB_ENV/$GITHUB_PATH.",
         "[LOW] NO_TIMEOUT: Job 'check-changesets' omits 'timeout-minutes', risking 360-minute hung runners.",
         "[LOW] NO_TIMEOUT: Job 'prepare-release' omits 'timeout-minutes', risking 360-minute hung runners.",
         "[LOW] NO_TIMEOUT: Job 'release' omits 'timeout-minutes', risking 360-minute hung runners.",
@@ -2065,9 +2159,20 @@
           "message": "MEDIUM: Workflow installs dependencies without 'actions/cache' or setup action caching.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/release.yml",
-          "start_line": 73,
-          "end_line": 90,
+          "start_line": 150,
+          "end_line": 167,
           "remediation": "Enable built-in caching on setup-* actions (e.g., cache: 'pip' or 'npm') or add an explicit actions/cache step."
+        },
+        {
+          "rule_id": "ATRUSS-PIPE-009",
+          "type": "TEMPLATE_INJECTION",
+          "severity": "CRITICAL",
+          "message": "Job 'dry-release' step 5 interpolates untrusted event context or writes untrusted data to $GITHUB_ENV/$GITHUB_PATH.",
+          "entity_type": "PIPELINE",
+          "file_source": ".github/workflows/release.yml",
+          "start_line": 297,
+          "end_line": 342,
+          "remediation": "Pass untrusted GitHub context values through intermediate step 'env:' variables, quote shell expansions, and avoid writing untrusted data to $GITHUB_ENV or $GITHUB_PATH."
         },
         {
           "rule_id": "ATRUSS-PIPE-012",
@@ -2076,8 +2181,8 @@
           "message": "Job 'check-changesets' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/release.yml",
-          "start_line": 20,
-          "end_line": 43,
+          "start_line": 26,
+          "end_line": 49,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         },
         {
@@ -2087,8 +2192,8 @@
           "message": "Job 'prepare-release' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/release.yml",
-          "start_line": 46,
-          "end_line": 172,
+          "start_line": 52,
+          "end_line": 249,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         },
         {
@@ -2098,8 +2203,8 @@
           "message": "Job 'release' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/release.yml",
-          "start_line": 207,
-          "end_line": 460,
+          "start_line": 399,
+          "end_line": 652,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         },
         {
@@ -2109,8 +2214,8 @@
           "message": "Job 'notify-rejected' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/release.yml",
-          "start_line": 461,
-          "end_line": 499,
+          "start_line": 653,
+          "end_line": 691,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         },
         {
@@ -2120,8 +2225,8 @@
           "message": "Job 'notify-released' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/release.yml",
-          "start_line": 501,
-          "end_line": 518,
+          "start_line": 693,
+          "end_line": 710,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         }
       ],
@@ -2136,28 +2241,38 @@
       "blast_radius": {
         "betweenness_centrality": {
           "check-changesets": 0.0,
-          "notify-approval-needed": 0.133333,
+          "dry-release": 0.0,
+          "notify-approval-needed": 0.142857,
           "notify-rejected": 0.0,
           "notify-released": 0.0,
-          "prepare-release": 0.166667,
+          "prepare-release": 0.142857,
           "preserve-slack-thread": 0.0,
-          "release": 0.066667
+          "release": 0.071429
         },
         "pagerank": {
-          "check-changesets": 0.078236,
-          "notify-approval-needed": 0.139751,
-          "notify-rejected": 0.179948,
-          "notify-released": 0.179948,
-          "prepare-release": 0.144737,
-          "preserve-slack-thread": 0.107933,
-          "release": 0.169447
+          "check-changesets": 0.063281,
+          "dry-release": 0.09645,
+          "notify-approval-needed": 0.137442,
+          "notify-rejected": 0.163311,
+          "notify-released": 0.163311,
+          "prepare-release": 0.11707,
+          "preserve-slack-thread": 0.092487,
+          "release": 0.166648
         },
         "downstream_impact": {
           "check-changesets": [
+            "dry-release",
             "notify-approval-needed",
             "notify-rejected",
             "notify-released",
             "prepare-release",
+            "preserve-slack-thread",
+            "release"
+          ],
+          "dry-release": [
+            "notify-approval-needed",
+            "notify-rejected",
+            "notify-released",
             "preserve-slack-thread",
             "release"
           ],
@@ -2170,6 +2285,7 @@
           "notify-rejected": [],
           "notify-released": [],
           "prepare-release": [
+            "dry-release",
             "notify-approval-needed",
             "notify-rejected",
             "notify-released",
@@ -2183,15 +2299,16 @@
           ]
         },
         "critical_nodes": [
-          "prepare-release",
           "notify-approval-needed",
+          "prepare-release",
           "release",
           "notify-rejected",
           "notify-released",
+          "dry-release",
           "preserve-slack-thread",
           "check-changesets"
         ],
-        "max_blast_radius": 6
+        "max_blast_radius": 7
       }
     },
     {
@@ -2209,7 +2326,7 @@
           "with": {
             "adapter-dockerfile": "sdk_compliance_adapter/Dockerfile",
             "adapter-context": ".",
-            "test-harness-version": "1.34.0",
+            "test-harness-version": "1.43.2",
             "report-name": "android-sdk-compliance-report"
           }
         }
@@ -2368,31 +2485,31 @@
     }
   ],
   "scorecard": {
-    "overall_score": 35.15,
+    "overall_score": 34.55,
     "overall_grade": "F",
-    "technical_debt_score": 64.85,
-    "remediation_hours": 134.13,
+    "technical_debt_score": 65.45,
+    "remediation_hours": 146.11,
     "dimensions": {
       "code_quality": {
         "name": "Code Quality",
         "score": 8.0,
         "grade": "F",
         "weight": 0.2,
-        "details": "avg_cc=19.54, max_cc=1129, duplication=82.11%, dead_code=6"
+        "details": "avg_cc=22.18, max_cc=1299, duplication=83.74%, dead_code=6"
       },
       "security": {
         "name": "Security",
         "score": 0.0,
         "grade": "F",
         "weight": 0.2,
-        "details": "vulnerabilities=19, secrets=19, pipeline_security_findings=1"
+        "details": "vulnerabilities=19, secrets=20, pipeline_security_findings=2"
       },
       "maintainability": {
         "name": "Maintainability",
-        "score": 15.97,
+        "score": 12.0,
         "grade": "F",
         "weight": 0.15,
-        "details": "avg_cognitive=12.01, max_cognitive=1092, fitness_violations=3, oversized_files=19"
+        "details": "avg_cognitive=14.88, max_cognitive=1275, fitness_violations=3, oversized_files=24"
       },
       "test_coverage": {
         "name": "Test Coverage",
@@ -4594,6 +4711,17 @@
       "rule_id": "ATRUSS-SEC-005",
       "type": "HIGH_ENTROPY_SECRET",
       "severity": "HIGH",
+      "file_source": "posthog/src/test/java/com/posthog/PostHogOkHttpInterceptorTest.kt",
+      "start_line": 4784,
+      "end_line": 4784,
+      "redacted_snippet": "val singleFieldTokenPayload = \"\\n+d***REDACTED***\"",
+      "entropy": 4.5534,
+      "message": "High-entropy credential candidate (H=4.55 > 4.5) detected."
+    },
+    {
+      "rule_id": "ATRUSS-SEC-005",
+      "type": "HIGH_ENTROPY_SECRET",
+      "severity": "HIGH",
       "file_source": "posthog/src/test/java/com/posthog/internal/PostHogSerializerTest.kt",
       "start_line": 100,
       "end_line": 100,
@@ -4750,7 +4878,7 @@
       "rule_id": "ATRUSS-ARCH-005",
       "type": "COMPLEXITY_THRESHOLD",
       "severity": "MEDIUM",
-      "message": "Repository duplication_pct (82.11) exceeds policy threshold (15.0).",
+      "message": "Repository duplication_pct (83.74) exceeds policy threshold (15.0).",
       "source_component": "posthog-android/src/main/java/com/posthog/android/replay/PostHogReplayIntegration.kt",
       "target_component": "duplication_pct",
       "source_layer": "REPOSITORY",
@@ -4763,7 +4891,7 @@
       "rule_id": "ATRUSS-ARCH-005",
       "type": "COMPLEXITY_THRESHOLD",
       "severity": "MEDIUM",
-      "message": "Repository max_cognitive_complexity (1092.0) exceeds policy threshold (25.0).",
+      "message": "Repository max_cognitive_complexity (1275.0) exceeds policy threshold (25.0).",
       "source_component": "posthog-android/src/main/java/com/posthog/android/replay/PostHogReplayIntegration.kt",
       "target_component": "max_cognitive_complexity",
       "source_layer": "REPOSITORY",
@@ -4776,7 +4904,7 @@
       "rule_id": "ATRUSS-ARCH-005",
       "type": "COMPLEXITY_THRESHOLD",
       "severity": "MEDIUM",
-      "message": "Repository max_cyclomatic_complexity (1129.0) exceeds policy threshold (20.0).",
+      "message": "Repository max_cyclomatic_complexity (1299.0) exceeds policy threshold (20.0).",
       "source_component": "posthog-android/src/main/java/com/posthog/android/replay/PostHogReplayIntegration.kt",
       "target_component": "max_cyclomatic_complexity",
       "source_layer": "REPOSITORY",

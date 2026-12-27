@@ -6,7 +6,7 @@ description: Arc42 and Pipeline report for owncloud/android
 # Repository Architecture Analysis: owncloud/android
 
 ## Metadata
-- **SHA**: `1923fb9f7ac77056a348385e8e829f67f2bab07e`
+- **SHA**: `3d25f2dfd3825eedce085f9092c9d759fa44c9d9`
 - **Primary Ecosystem**: Java
 
 ## Quality Metrics

@@ -1,8 +1,8 @@
 {
   "org": "nextcloud",
   "repository": "mail",
-  "sha": "18571eba6f299586a7ea50bb2ac806b3c099c265",
-  "analyzed_at": "2026-12-20T13:14:03Z",
+  "sha": "d48c260164ee47f4c7445de86635ba916e9aecac",
+  "analyzed_at": "2026-12-27T14:11:39Z",
   "workflows": [
     {
       "id": "ai-policy.yml",
@@ -1552,8 +1552,8 @@
           "message": "Job 'dispatch' step 5 interpolates untrusted event context or writes untrusted data to $GITHUB_ENV/$GITHUB_PATH.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/sync-workflow-templates.yml",
-          "start_line": 82,
-          "end_line": 144,
+          "start_line": 81,
+          "end_line": 143,
           "remediation": "Pass untrusted GitHub context values through intermediate step 'env:' variables, quote shell expansions, and avoid writing untrusted data to $GITHUB_ENV or $GITHUB_PATH."
         },
         {
@@ -1564,7 +1564,7 @@
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/sync-workflow-templates.yml",
           "start_line": 19,
-          "end_line": 164,
+          "end_line": 163,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         }
       ]

@@ -6,34 +6,34 @@ description: Arc42 and Pipeline report for nextcloud/files_mindmap
 # Repository Architecture Analysis: nextcloud/files_mindmap
 
 ## Metadata
-- **SHA**: `016c0f54496928da72321119e9c2377eabc274de`
+- **SHA**: `5ab3e8297376b3de7599c5635d3611e0d7506eb8`
 - **Primary Ecosystem**: JavaScript/TypeScript
 
 ## Quality Metrics
 - **ast_engine**: tree-sitter
-- **avg_cognitive_complexity**: 1.69
-- **avg_cyclomatic_complexity**: 2.12
+- **avg_cognitive_complexity**: 1.68
+- **avg_cyclomatic_complexity**: 2.11
 - **component_count**: 1
 - **dead_code_count**: 9
 - **dead_code_symbols**: 9 entry(ies)
-- **duplication_pct**: 77.94
+- **duplication_pct**: 77.98
 - **file_complexities**: 25 entry(ies)
-- **files_analyzed**: 113
+- **files_analyzed**: 114
 - **fitness_passed**: False
 - **fitness_violation_count**: 3
 - **framework**: React (Vite)
 - **import_edges**: 100 entry(ies)
-- **loc**: 5773
+- **loc**: 5786
 - **max_cognitive_complexity**: 51
 - **max_cyclomatic_complexity**: 27
-- **sloc**: 5276
+- **sloc**: 5289
 - **test_file_count**: 9
 
 # Architecture: nextcloud/files_mindmap
 
 ## Context
 - **Repository**: `nextcloud/files_mindmap`
-- **SHA**: `016c0f54496928da72321119e9c2377eabc274de`
+- **SHA**: `5ab3e8297376b3de7599c5635d3611e0d7506eb8`
 - **Ecosystem**: JavaScript/TypeScript
 - **Framework**: React (Vite)
 
@@ -59,26 +59,26 @@ graph TD;
 
 - **Overall Grade**: `F` (42.19/100)
 - **Technical Debt Score**: 57.81
-- **Estimated Remediation Effort**: 175.79h
+- **Estimated Remediation Effort**: 174.80h
 
 | Dimension | Grade | Score | Weight | Details |
 | :--- | :---: | :---: | :---: | :--- |
-| Code Quality | `F` | 39.00 | 0.20 | avg_cc=2.12, max_cc=27, duplication=77.94%, dead_code=9 |
-| Dependency Health | `A` | 97.24 | 0.15 | dependencies=1160, outdated=0, vulnerable=64, has_lockfile=True |
-| Maintainability | `F` | 57.00 | 0.15 | avg_cognitive=1.69, max_cognitive=51, fitness_violations=3, oversized_files=0 |
+| Code Quality | `F` | 39.00 | 0.20 | avg_cc=2.11, max_cc=27, duplication=77.98%, dead_code=9 |
+| Dependency Health | `A` | 97.27 | 0.15 | dependencies=1155, outdated=0, vulnerable=63, has_lockfile=True |
+| Maintainability | `F` | 57.00 | 0.15 | avg_cognitive=1.68, max_cognitive=51, fitness_violations=3, oversized_files=0 |
 | Pipeline Health | `F` | 5.00 | 0.15 | workflows=8, operational_antipatterns=18, parallel_branches=True |
-| Security | `F` | 0.00 | 0.20 | vulnerabilities=115, secrets=0, pipeline_security_findings=5 |
+| Security | `F` | 0.00 | 0.20 | vulnerabilities=114, secrets=0, pipeline_security_findings=5 |
 | Test Coverage | `C` | 70.00 | 0.15 | coverage=unavailable, ci_test_job=True, test_files_detected=True |
 
 ## Architecture Fitness & Workspace Boundaries
 
-- **[MEDIUM] `ATRUSS-ARCH-005` (COMPLEXITY_THRESHOLD)**: Repository duplication_pct (77.94) exceeds policy threshold (15.0).
+- **[MEDIUM] `ATRUSS-ARCH-005` (COMPLEXITY_THRESHOLD)**: Repository duplication_pct (77.98) exceeds policy threshold (15.0).
 - **[MEDIUM] `ATRUSS-ARCH-005` (COMPLEXITY_THRESHOLD)**: Repository max_cognitive_complexity (51.0) exceeds policy threshold (25.0).
 - **[MEDIUM] `ATRUSS-ARCH-005` (COMPLEXITY_THRESHOLD)**: Repository max_cyclomatic_complexity (27.0) exceeds policy threshold (20.0).
 
 ## Supply Chain Dependencies, Vulnerabilities & Secrets
 
-- **Dependencies Parsed**: 1160 | **Vulnerabilities**: 115 | **Secrets**: 0
+- **Dependencies Parsed**: 1155 | **Vulnerabilities**: 114 | **Secrets**: 0
 
 ### Known Vulnerabilities (OSV)
 - **[MEDIUM] `GHSA-22p9-wv53-3rq4`** `linkify-it` `2.0.3` (fixed: `none`, UNREACHABLE_DORMANT)
@@ -153,7 +153,7 @@ graph TD;
 - `@nextcloud/sharing` `0.4.0` (npm, `package.json`)
 - `@nextcloud/viewer` `2.0.0-beta.22` (npm, `package-lock.json`)
 - `@nextcloud/viewer` `2.0.0-beta.22` (npm, `package.json`)
-- ... (+1130 more dependencies)
+- ... (+1125 more dependencies)
 
 ## Section 7: Code-to-Cloud Deployment Traceability
 
@@ -165,7 +165,7 @@ flowchart LR
     classDef atlasJob fill:#171c22,stroke:#8d9199,stroke-width:1px,color:#dfe3eb
     classDef atlasTarget fill:#005227,stroke:#8bd99b,stroke-width:1.5px,color:#a7f6b6
     subgraph code_modules["Code Modules"]
-        mod_aa851f14_3a58_4313_8469_8915ddc76caa["aa851f14-3a58-4313-8469-8915ddc76caa"]:::atlasCategory
+        mod_d6217afb_f7dc_4cca_a745_c868da85259d["d6217afb-f7dc-4cca-a745-c868da85259d"]:::atlasCategory
     end
     subgraph ci_jobs["CI/CD Jobs"]
         job_ai_policy_yml_check_ai_trailers["ai-policy.yml#check-ai-trailers"]:::atlasJob
@@ -181,32 +181,32 @@ flowchart LR
         job_release_relay_yml_notify["release-relay.yml#notify"]:::atlasJob
         job_sync_workflow_templates_yml_dispatch["sync-workflow-templates.yml#dispatch"]:::atlasJob
     end
-    mod_aa851f14_3a58_4313_8469_8915ddc76caa -->|BUILT_BY| job_ai_policy_yml_check_ai_trailers
-    mod_aa851f14_3a58_4313_8469_8915ddc76caa -->|BUILT_BY| job_lint_eslint_yml_changes
-    mod_aa851f14_3a58_4313_8469_8915ddc76caa -->|BUILT_BY| job_lint_eslint_yml_lint
-    mod_aa851f14_3a58_4313_8469_8915ddc76caa -->|BUILT_BY| job_lint_eslint_yml_summary
-    mod_aa851f14_3a58_4313_8469_8915ddc76caa -->|BUILT_BY| job_node_test_yml_changes
-    mod_aa851f14_3a58_4313_8469_8915ddc76caa -->|BUILT_BY| job_node_test_yml_summary
-    mod_aa851f14_3a58_4313_8469_8915ddc76caa -->|BUILT_BY| job_node_test_yml_test
-    mod_aa851f14_3a58_4313_8469_8915ddc76caa -->|BUILT_BY| job_npm_audit_fix_yml_build
-    mod_aa851f14_3a58_4313_8469_8915ddc76caa -->|BUILT_BY| job_pr_feedback_yml_pr_feedback
-    mod_aa851f14_3a58_4313_8469_8915ddc76caa -->|BUILT_BY| job_sync_workflow_templates_yml_dispatch
-    mod_aa851f14_3a58_4313_8469_8915ddc76caa -->|DEPLOYED_BY| job_appstore_build_publish_yml_build_and_publish
-    mod_aa851f14_3a58_4313_8469_8915ddc76caa -->|DEPLOYED_BY| job_release_relay_yml_notify
+    mod_d6217afb_f7dc_4cca_a745_c868da85259d -->|BUILT_BY| job_ai_policy_yml_check_ai_trailers
+    mod_d6217afb_f7dc_4cca_a745_c868da85259d -->|BUILT_BY| job_lint_eslint_yml_changes
+    mod_d6217afb_f7dc_4cca_a745_c868da85259d -->|BUILT_BY| job_lint_eslint_yml_lint
+    mod_d6217afb_f7dc_4cca_a745_c868da85259d -->|BUILT_BY| job_lint_eslint_yml_summary
+    mod_d6217afb_f7dc_4cca_a745_c868da85259d -->|BUILT_BY| job_node_test_yml_changes
+    mod_d6217afb_f7dc_4cca_a745_c868da85259d -->|BUILT_BY| job_node_test_yml_summary
+    mod_d6217afb_f7dc_4cca_a745_c868da85259d -->|BUILT_BY| job_node_test_yml_test
+    mod_d6217afb_f7dc_4cca_a745_c868da85259d -->|BUILT_BY| job_npm_audit_fix_yml_build
+    mod_d6217afb_f7dc_4cca_a745_c868da85259d -->|BUILT_BY| job_pr_feedback_yml_pr_feedback
+    mod_d6217afb_f7dc_4cca_a745_c868da85259d -->|BUILT_BY| job_sync_workflow_templates_yml_dispatch
+    mod_d6217afb_f7dc_4cca_a745_c868da85259d -->|DEPLOYED_BY| job_appstore_build_publish_yml_build_and_publish
+    mod_d6217afb_f7dc_4cca_a745_c868da85259d -->|DEPLOYED_BY| job_release_relay_yml_notify
 ```
 
-- `aa851f14-3a58-4313-8469-8915ddc76caa` (code_module) --[BUILT_BY]--> `ai-policy.yml#check-ai-trailers` (ci_job)
-- `aa851f14-3a58-4313-8469-8915ddc76caa` (code_module) --[BUILT_BY]--> `lint-eslint.yml#changes` (ci_job)
-- `aa851f14-3a58-4313-8469-8915ddc76caa` (code_module) --[BUILT_BY]--> `lint-eslint.yml#lint` (ci_job)
-- `aa851f14-3a58-4313-8469-8915ddc76caa` (code_module) --[BUILT_BY]--> `lint-eslint.yml#summary` (ci_job)
-- `aa851f14-3a58-4313-8469-8915ddc76caa` (code_module) --[BUILT_BY]--> `node-test.yml#changes` (ci_job)
-- `aa851f14-3a58-4313-8469-8915ddc76caa` (code_module) --[BUILT_BY]--> `node-test.yml#summary` (ci_job)
-- `aa851f14-3a58-4313-8469-8915ddc76caa` (code_module) --[BUILT_BY]--> `node-test.yml#test` (ci_job)
-- `aa851f14-3a58-4313-8469-8915ddc76caa` (code_module) --[BUILT_BY]--> `npm-audit-fix.yml#build` (ci_job)
-- `aa851f14-3a58-4313-8469-8915ddc76caa` (code_module) --[BUILT_BY]--> `pr-feedback.yml#pr-feedback` (ci_job)
-- `aa851f14-3a58-4313-8469-8915ddc76caa` (code_module) --[BUILT_BY]--> `sync-workflow-templates.yml#dispatch` (ci_job)
-- `aa851f14-3a58-4313-8469-8915ddc76caa` (code_module) --[DEPLOYED_BY]--> `appstore-build-publish.yml#build_and_publish` (ci_job)
-- `aa851f14-3a58-4313-8469-8915ddc76caa` (code_module) --[DEPLOYED_BY]--> `release-relay.yml#notify` (ci_job)
+- `d6217afb-f7dc-4cca-a745-c868da85259d` (code_module) --[BUILT_BY]--> `ai-policy.yml#check-ai-trailers` (ci_job)
+- `d6217afb-f7dc-4cca-a745-c868da85259d` (code_module) --[BUILT_BY]--> `lint-eslint.yml#changes` (ci_job)
+- `d6217afb-f7dc-4cca-a745-c868da85259d` (code_module) --[BUILT_BY]--> `lint-eslint.yml#lint` (ci_job)
+- `d6217afb-f7dc-4cca-a745-c868da85259d` (code_module) --[BUILT_BY]--> `lint-eslint.yml#summary` (ci_job)
+- `d6217afb-f7dc-4cca-a745-c868da85259d` (code_module) --[BUILT_BY]--> `node-test.yml#changes` (ci_job)
+- `d6217afb-f7dc-4cca-a745-c868da85259d` (code_module) --[BUILT_BY]--> `node-test.yml#summary` (ci_job)
+- `d6217afb-f7dc-4cca-a745-c868da85259d` (code_module) --[BUILT_BY]--> `node-test.yml#test` (ci_job)
+- `d6217afb-f7dc-4cca-a745-c868da85259d` (code_module) --[BUILT_BY]--> `npm-audit-fix.yml#build` (ci_job)
+- `d6217afb-f7dc-4cca-a745-c868da85259d` (code_module) --[BUILT_BY]--> `pr-feedback.yml#pr-feedback` (ci_job)
+- `d6217afb-f7dc-4cca-a745-c868da85259d` (code_module) --[BUILT_BY]--> `sync-workflow-templates.yml#dispatch` (ci_job)
+- `d6217afb-f7dc-4cca-a745-c868da85259d` (code_module) --[DEPLOYED_BY]--> `appstore-build-publish.yml#build_and_publish` (ci_job)
+- `d6217afb-f7dc-4cca-a745-c868da85259d` (code_module) --[DEPLOYED_BY]--> `release-relay.yml#notify` (ci_job)
 
 
 ## CI/CD Pipeline Topology

@@ -6,7 +6,7 @@ description: Arc42 and Pipeline report for mattermost/mattermost-operator
 # Repository Architecture Analysis: mattermost/mattermost-operator
 
 ## Metadata
-- **SHA**: `67d88e415aca0740f6ab54be82e928ecc8718254`
+- **SHA**: `0d2519bcabaede011285ec57a13aff11dd111152`
 - **Primary Ecosystem**: Go
 
 ## Quality Metrics
@@ -23,17 +23,17 @@ description: Arc42 and Pipeline report for mattermost/mattermost-operator
 - **fitness_violation_count**: 0
 - **framework**: Go Service
 - **import_edges**: 0 entry(ies)
-- **loc**: 36448
+- **loc**: 37389
 - **max_cognitive_complexity**: 0
 - **max_cyclomatic_complexity**: 0
-- **sloc**: 30116
+- **sloc**: 30927
 - **test_file_count**: 41
 
 # Architecture: mattermost/mattermost-operator
 
 ## Context
 - **Repository**: `mattermost/mattermost-operator`
-- **SHA**: `67d88e415aca0740f6ab54be82e928ecc8718254`
+- **SHA**: `0d2519bcabaede011285ec57a13aff11dd111152`
 - **Ecosystem**: Go
 - **Framework**: Go Service
 
@@ -247,8 +247,8 @@ flowchart LR
     classDef atlasJob fill:#171c22,stroke:#8d9199,stroke-width:1px,color:#dfe3eb
     classDef atlasTarget fill:#005227,stroke:#8bd99b,stroke-width:1.5px,color:#a7f6b6
     subgraph code_modules["Code Modules"]
-        mod_63aa98c1_d362_4811_a944_85bd35d998bb["63aa98c1-d362-4811-a944-85bd35d998bb"]:::atlasCategory
         mod_config_crd["config/crd"]:::atlasCategory
+        mod_d78726a0_93fe_49c1_8b1e_0a1c2a446c82["d78726a0-93fe-49c1-8b1e-0a1c2a446c82"]:::atlasCategory
     end
     subgraph build_artifacts["Build Artifacts / Containers"]
         art_Dockerfile["Dockerfile"]:::atlasWorkflow
@@ -257,14 +257,14 @@ flowchart LR
     subgraph ci_jobs["CI/CD Jobs"]
         job_ci_yml_test["ci.yml#test"]:::atlasJob
     end
-    mod_63aa98c1_d362_4811_a944_85bd35d998bb -->|PACKAGED_BY| art_Dockerfile
-    mod_63aa98c1_d362_4811_a944_85bd35d998bb -->|PACKAGED_BY| art_Dockerfile_fips
     mod_config_crd -->|BUILT_BY| job_ci_yml_test
+    mod_d78726a0_93fe_49c1_8b1e_0a1c2a446c82 -->|PACKAGED_BY| art_Dockerfile
+    mod_d78726a0_93fe_49c1_8b1e_0a1c2a446c82 -->|PACKAGED_BY| art_Dockerfile_fips
 ```
 
-- `63aa98c1-d362-4811-a944-85bd35d998bb` (code_module) --[PACKAGED_BY]--> `Dockerfile` (container)
-- `63aa98c1-d362-4811-a944-85bd35d998bb` (code_module) --[PACKAGED_BY]--> `Dockerfile.fips` (container)
 - `config/crd` (code_module) --[BUILT_BY]--> `ci.yml#test` (ci_job)
+- `d78726a0-93fe-49c1-8b1e-0a1c2a446c82` (code_module) --[PACKAGED_BY]--> `Dockerfile` (container)
+- `d78726a0-93fe-49c1-8b1e-0a1c2a446c82` (code_module) --[PACKAGED_BY]--> `Dockerfile.fips` (container)
 
 
 ## CI/CD Pipeline Topology

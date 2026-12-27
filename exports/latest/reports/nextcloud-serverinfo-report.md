@@ -6,7 +6,7 @@ description: Arc42 and Pipeline report for nextcloud/serverinfo
 # Repository Architecture Analysis: nextcloud/serverinfo
 
 ## Metadata
-- **SHA**: `2f565d78904201c88b82111cabaaf56cfbd5272d`
+- **SHA**: `e2164c426ca0310aa85f42a1af41e2d78f7b18e5`
 - **Primary Ecosystem**: PHP
 
 ## Quality Metrics
@@ -33,7 +33,7 @@ description: Arc42 and Pipeline report for nextcloud/serverinfo
 
 ## Context
 - **Repository**: `nextcloud/serverinfo`
-- **SHA**: `2f565d78904201c88b82111cabaaf56cfbd5272d`
+- **SHA**: `e2164c426ca0310aa85f42a1af41e2d78f7b18e5`
 - **Ecosystem**: PHP
 - **Framework**: PHP Composer
 
@@ -155,7 +155,7 @@ Showing top 60 representative components out of 174 across 5 module group(s):
 
 - **Overall Grade**: `D` (60.39/100)
 - **Technical Debt Score**: 39.61
-- **Estimated Remediation Effort**: 63.40h
+- **Estimated Remediation Effort**: 61.40h
 
 | Dimension | Grade | Score | Weight | Details |
 | :--- | :---: | :---: | :---: | :--- |
@@ -163,23 +163,21 @@ Showing top 60 representative components out of 174 across 5 module group(s):
 | Dependency Health | `A` | 99.25 | 0.15 | dependencies=801, outdated=0, vulnerable=12, has_lockfile=True |
 | Maintainability | `A` | 100.00 | 0.15 | avg_cognitive=0.00, max_cognitive=0, fitness_violations=0, oversized_files=0 |
 | Pipeline Health | `F` | 0.00 | 0.15 | workflows=23, operational_antipatterns=47, parallel_branches=True |
-| Security | `F` | 0.00 | 0.20 | vulnerabilities=12, secrets=0, pipeline_security_findings=8 |
+| Security | `F` | 0.00 | 0.20 | vulnerabilities=10, secrets=0, pipeline_security_findings=8 |
 | Test Coverage | `C` | 70.00 | 0.15 | coverage=unavailable, ci_test_job=True, test_files_detected=True |
 
 ## Supply Chain Dependencies, Vulnerabilities & Secrets
 
-- **Dependencies Parsed**: 801 | **Vulnerabilities**: 12 | **Secrets**: 0
+- **Dependencies Parsed**: 801 | **Vulnerabilities**: 10 | **Secrets**: 0
 
 ### Known Vulnerabilities (OSV)
 - **[MEDIUM] `GHSA-848j-6mx2-7j84`** `elliptic` `6.6.1` (fixed: `none`, UNREACHABLE_DORMANT)
-- **[MEDIUM] `GHSA-c6wh-w8c3-cv3g`** `glob` `13.0.7` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-c859-jr93-m5j4`** `minimatch` `9.0.9` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-c859-jr93-m5j4`** `minimatch` `10.2.6` (fixed: `none`, UNREACHABLE_DORMANT)
-- **[MEDIUM] `GHSA-c859-jr93-m5j4`** `minimatch` `11.0.3` (fixed: `none`, UNREACHABLE_DORMANT)
-- **[MEDIUM] `GHSA-cf2h-pxjq-68xw`** `minimatch` `11.0.3` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-c859-jr93-m5j4`** `minimatch` `9.0.9` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-g3hv-75wg-m249`** `minimatch` `9.0.9` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-g3hv-75wg-m249`** `minimatch` `10.2.6` (fixed: `none`, UNREACHABLE_DORMANT)
-- **[MEDIUM] `GHSA-hqmv-qgp3-jx75`** `minimatch` `11.0.3` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-g3hv-75wg-m249`** `minimatch` `9.0.9` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-qxr8-q827-836c`** `glob` `13.0.7` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-rfgr-cjwv-66j6`** `semver` `7.7.4` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-rfgr-cjwv-66j6`** `semver` `7.7.4` (fixed: `none`, UNREACHABLE_DORMANT)
@@ -189,8 +187,8 @@ Showing top 60 representative components out of 174 across 5 module group(s):
 - `@nextcloud/axios` `2.6.0` (npm, `package.json`)
 - `@nextcloud/browserslist-config` `3.1.2` (npm, `package-lock.json`)
 - `@nextcloud/browserslist-config` `3.1.2` (npm, `package.json`)
-- `@nextcloud/eslint-config` `9.0.1` (npm, `package-lock.json`)
-- `@nextcloud/eslint-config` `9.0.1` (npm, `package.json`)
+- `@nextcloud/eslint-config` `9.1.0` (npm, `package-lock.json`)
+- `@nextcloud/eslint-config` `9.1.0` (npm, `package.json`)
 - `@nextcloud/l10n` `3.4.1` (npm, `package-lock.json`)
 - `@nextcloud/l10n` `3.4.1` (npm, `package.json`)
 - `@nextcloud/password-confirmation` `6.2.1` (npm, `package-lock.json`)

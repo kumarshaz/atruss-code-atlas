@@ -1,19 +1,19 @@
 {
   "repository": "zulip/zulip",
-  "sha": "195f97894e70bf57735ae278d47d9c2eff813591",
+  "sha": "c34b9078a0acf58b65bf3f3dd500ac9004468251",
   "ecosystem": "Python",
   "metrics": {
-    "files_analyzed": 2077,
-    "loc": 443099,
-    "sloc": 352314,
+    "files_analyzed": 2080,
+    "loc": 443689,
+    "sloc": 352832,
     "component_count": 110,
     "avg_cyclomatic_complexity": 2.73,
     "max_cyclomatic_complexity": 350,
     "ast_engine": "tree-sitter",
-    "avg_cognitive_complexity": 2.95,
+    "avg_cognitive_complexity": 2.94,
     "max_cognitive_complexity": 959,
-    "duplication_pct": 90.31,
-    "dead_code_count": 245,
+    "duplication_pct": 90.34,
+    "dead_code_count": 246,
     "dead_code_symbols": [
       {
         "name": "remote_realm_billing_entry",
@@ -243,27 +243,27 @@
       {
         "name": "require_realm_owner",
         "file": "zerver/decorator.py",
-        "line": 134
+        "line": 137
       },
       {
         "name": "require_realm_admin",
         "file": "zerver/decorator.py",
-        "line": 152
+        "line": 155
       },
       {
         "name": "require_bot_user",
         "file": "zerver/decorator.py",
-        "line": 170
+        "line": 173
       },
       {
         "name": "check_if_user_can_manage_default_streams",
         "file": "zerver/decorator.py",
-        "line": 188
+        "line": 191
       },
       {
         "name": "log_unsupported_webhook_event",
         "file": "zerver/decorator.py",
-        "line": 336
+        "line": 353
       }
     ],
     "file_complexities": [
@@ -281,7 +281,7 @@
       },
       {
         "file": "zerver/lib/markdown/__init__.py",
-        "loc": 2867,
+        "loc": 2890,
         "cyclomatic": 304,
         "cognitive": 446
       },
@@ -293,9 +293,9 @@
       },
       {
         "file": "zerver/actions/message_send.py",
-        "loc": 2631,
-        "cyclomatic": 224,
-        "cognitive": 331
+        "loc": 2639,
+        "cyclomatic": 223,
+        "cognitive": 330
       },
       {
         "file": "zerver/lib/streams.py",
@@ -316,16 +316,16 @@
         "cognitive": 306
       },
       {
-        "file": "zerver/data_import/slack.py",
-        "loc": 2055,
-        "cyclomatic": 182,
-        "cognitive": 295
-      },
-      {
         "file": "tools/lib/template_parser.py",
         "loc": 790,
         "cyclomatic": 175,
         "cognitive": 289
+      },
+      {
+        "file": "zerver/data_import/slack.py",
+        "loc": 2003,
+        "cyclomatic": 176,
+        "cognitive": 285
       },
       {
         "file": "zerver/lib/push_notifications.py",
@@ -389,9 +389,9 @@
       },
       {
         "file": "zerver/decorator.py",
-        "loc": 1103,
-        "cyclomatic": 102,
-        "cognitive": 165
+        "loc": 1120,
+        "cyclomatic": 105,
+        "cognitive": 168
       },
       {
         "file": "corporate/views/support.py",
@@ -920,12 +920,79 @@
         "confidence": 0.8
       }
     ],
-    "test_file_count": 2308,
+    "test_file_count": 2312,
     "framework": "Django",
     "fitness_passed": false,
     "fitness_violation_count": 11
   },
   "pipelines": [
+    {
+      "id": "agent-and-workflow-files-changed-check.yml",
+      "path": ".github/workflows/agent-and-workflow-files-changed-check.yml",
+      "name": "Agent and workflow file changes",
+      "triggers": [
+        "pull_request"
+      ],
+      "jobs": {
+        "warn-about-agent-and-workflow-changes": {
+          "runs-on": "ubuntu-slim",
+          "steps": [
+            {
+              "name": "Show review guidance",
+              "run": "echo \"::warning title=Agent or workflow files changed::Read these changes yourself before running an AI agent on this branch. See the job summary for guidance.\"\ncat >> \"$GITHUB_STEP_SUMMARY\" <<'EOF'\nThis pull request changes files that instruct AI agents or define GitHub Actions workflows, such as `AGENTS.md`, `.claude/`, `.cursor/` or `.github/`.\n\n- Read the changes to these files yourself, rather than relying on an agent's summary.\n- If the author is outside the Zulip organization, don't start an AI agent on this branch. See the [guide to reviewing with an AI agent](https://zulip.readthedocs.io/en/latest/contributing/code-reviewing.html#reviewing-with-an-ai-agent).\n\nThis check always passes. It doesn't mean that anyone has reviewed these files.\nEOF\n"
+            }
+          ]
+        }
+      },
+      "job_nodes": [
+        {
+          "id": "warn-about-agent-and-workflow-changes",
+          "name": "warn-about-agent-and-workflow-changes",
+          "runner": "ubuntu-slim",
+          "steps_count": 1,
+          "needs": [],
+          "environment": null
+        }
+      ],
+      "dag_metrics": {
+        "node_count": 1,
+        "edge_count": 0,
+        "is_valid_dag": true,
+        "max_depth": 0
+      },
+      "findings": [
+        "[LOW] NO_TIMEOUT: Job 'warn-about-agent-and-workflow-changes' omits 'timeout-minutes', risking 360-minute hung runners."
+      ],
+      "anti_patterns": [
+        {
+          "rule_id": "ATRUSS-PIPE-012",
+          "type": "NO_TIMEOUT",
+          "severity": "LOW",
+          "message": "Job 'warn-about-agent-and-workflow-changes' omits 'timeout-minutes', risking 360-minute hung runners.",
+          "entity_type": "PIPELINE",
+          "file_source": ".github/workflows/agent-and-workflow-files-changed-check.yml",
+          "start_line": 37,
+          "end_line": 51,
+          "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
+        }
+      ],
+      "cross_workflow_edges": [],
+      "blast_radius": {
+        "betweenness_centrality": {
+          "warn-about-agent-and-workflow-changes": 0.0
+        },
+        "pagerank": {
+          "warn-about-agent-and-workflow-changes": 1.0
+        },
+        "downstream_impact": {
+          "warn-about-agent-and-workflow-changes": []
+        },
+        "critical_nodes": [
+          "warn-about-agent-and-workflow-changes"
+        ],
+        "max_blast_radius": 0
+      }
+    },
     {
       "id": "api-docs-update-check.yml",
       "path": ".github/workflows/api-docs-update-check.yml",
@@ -1940,13 +2007,13 @@
               "name": "Post cards",
               "env": {
                 "GITHUB_TOKEN": "${{ github.token }}",
-                "ITEM_NUMBER": "${{ inputs.item }}",
+                "ITEM_NUMBERS": "${{ inputs.items }}",
                 "ZULIP_TRIAGE_BOT_EMAIL": "${{ vars.ZULIP_TRIAGE_BOT_EMAIL }}",
                 "ZULIP_TRIAGE_BOT_API_KEY": "${{ secrets.ZULIP_TRIAGE_BOT_API_KEY }}",
                 "ZULIP_TRIAGE_CHANNEL_ID": "${{ vars.ZULIP_TRIAGE_CHANNEL_ID }}",
                 "ANTHROPIC_API_KEY": "${{ secrets.TRIAGE_BOT_ANTHROPIC_API_KEY }}"
               },
-              "run": "if [ -n \"$ITEM_NUMBER\" ]; then\n    ./tools/triage_bot/triage_bot.py --item \"$ITEM_NUMBER\"\nelse\n    ./tools/triage_bot/triage_bot.py --scan\nfi\n"
+              "run": "if [ -n \"$ITEM_NUMBERS\" ]; then\n    ./tools/triage_bot/triage_bot.py --items \"$ITEM_NUMBERS\"\nelse\n    ./tools/triage_bot/triage_bot.py --scan\nfi\n"
             }
           ]
         }
@@ -3754,31 +3821,31 @@
     }
   ],
   "scorecard": {
-    "overall_score": 37.81,
+    "overall_score": 37.34,
     "overall_grade": "F",
-    "technical_debt_score": 62.19,
-    "remediation_hours": 1116.36,
+    "technical_debt_score": 62.66,
+    "remediation_hours": 1123.23,
     "dimensions": {
       "code_quality": {
         "name": "Code Quality",
         "score": 30.0,
         "grade": "F",
         "weight": 0.2,
-        "details": "avg_cc=2.73, max_cc=350, duplication=90.31%, dead_code=245"
+        "details": "avg_cc=2.73, max_cc=350, duplication=90.34%, dead_code=246"
       },
       "security": {
         "name": "Security",
         "score": 0.0,
         "grade": "F",
         "weight": 0.2,
-        "details": "vulnerabilities=950, secrets=0, pipeline_security_findings=0"
+        "details": "vulnerabilities=956, secrets=0, pipeline_security_findings=0"
       },
       "maintainability": {
         "name": "Maintainability",
         "score": 0.0,
         "grade": "F",
         "weight": 0.15,
-        "details": "avg_cognitive=2.95, max_cognitive=959, fitness_violations=11, oversized_files=25"
+        "details": "avg_cognitive=2.94, max_cognitive=959, fitness_violations=11, oversized_files=25"
       },
       "test_coverage": {
         "name": "Test Coverage",
@@ -3789,17 +3856,17 @@
       },
       "dependency_health": {
         "name": "Dependency Health",
-        "score": 94.05,
+        "score": 93.9,
         "grade": "A",
         "weight": 0.15,
-        "details": "dependencies=664, outdated=0, vulnerable=79, has_lockfile=True"
+        "details": "dependencies=664, outdated=0, vulnerable=81, has_lockfile=True"
       },
       "pipeline_health": {
         "name": "Pipeline Health",
-        "score": 48.0,
+        "score": 45.0,
         "grade": "F",
         "weight": 0.15,
-        "details": "workflows=11, operational_antipatterns=18, parallel_branches=True"
+        "details": "workflows=12, operational_antipatterns=19, parallel_branches=True"
       }
     }
   },
@@ -4572,6 +4639,7 @@
       "latest_version": null,
       "vulnerability_ids": [
         "GHSA-7gcc-r8m5-44qm",
+        "GHSA-hmmp-q352-cg4j",
         "GHSA-jgmv-j7ww-jx2x"
       ]
     },
@@ -10077,7 +10145,10 @@
       "license": null,
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "GHSA-c3cf-rq9c-2hg9",
+        "GHSA-v94f-35v7-v735"
+      ]
     },
     {
       "name": "exceptiongroup",
@@ -12186,6 +12257,7 @@
       "is_outdated": false,
       "latest_version": null,
       "vulnerability_ids": [
+        "GHSA-h7wm-ph43-c39p",
         "PYSEC-2017-83"
       ]
     },
@@ -12529,7 +12601,9 @@
       "license": null,
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "GHSA-xmww-55xg-h3vc"
+      ]
     },
     {
       "name": "stack-data",
@@ -13259,7 +13333,8 @@
       "is_outdated": false,
       "latest_version": null,
       "vulnerability_ids": [
-        "GHSA-53pm-wgxf-c6qf"
+        "GHSA-53pm-wgxf-c6qf",
+        "GHSA-5fhc-4v76-7q52"
       ]
     },
     {
@@ -13721,6 +13796,19 @@
     },
     {
       "id": "GHSA-7gcc-r8m5-44qm",
+      "package": "koa",
+      "purl": "pkg:npm/koa@3.0.0",
+      "installed_version": "3.0.0",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "package.json",
+      "line": 62
+    },
+    {
+      "id": "GHSA-hmmp-q352-cg4j",
       "package": "koa",
       "purl": "pkg:npm/koa@3.0.0",
       "installed_version": "3.0.0",
@@ -24770,6 +24858,32 @@
       "line": 1771
     },
     {
+      "id": "GHSA-c3cf-rq9c-2hg9",
+      "package": "docutils",
+      "purl": "pkg:pypi/docutils@0.21.2",
+      "installed_version": "0.21.2",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "uv.lock",
+      "line": 1789
+    },
+    {
+      "id": "GHSA-v94f-35v7-v735",
+      "package": "docutils",
+      "purl": "pkg:pypi/docutils@0.21.2",
+      "installed_version": "0.21.2",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "uv.lock",
+      "line": 1789
+    },
+    {
       "id": "GHSA-22wc-j8c9-7gxg",
       "package": "filelock",
       "purl": "pkg:pypi/filelock@4.1.0",
@@ -25420,6 +25534,19 @@
       "line": 4419
     },
     {
+      "id": "GHSA-h7wm-ph43-c39p",
+      "package": "scrapy",
+      "purl": "pkg:pypi/scrapy@2.19.0",
+      "installed_version": "2.19.0",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "uv.lock",
+      "line": 5742
+    },
+    {
       "id": "PYSEC-2017-83",
       "package": "scrapy",
       "purl": "pkg:pypi/scrapy@2.19.0",
@@ -25628,6 +25755,19 @@
       "line": 5938
     },
     {
+      "id": "GHSA-xmww-55xg-h3vc",
+      "package": "sqlparse",
+      "purl": "pkg:pypi/sqlparse@0.6.0",
+      "installed_version": "0.6.0",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "uv.lock",
+      "line": 6079
+    },
+    {
       "id": "GHSA-5cjw-f85j-cv6r",
       "package": "tornado",
       "purl": "pkg:pypi/tornado@6.5.10",
@@ -25795,6 +25935,19 @@
       "reachability": "UNREACHABLE_DORMANT",
       "manifest_file": "uv.lock",
       "line": 6756
+    },
+    {
+      "id": "GHSA-5fhc-4v76-7q52",
+      "package": "wcmatch",
+      "purl": "pkg:pypi/wcmatch@8.5.2",
+      "installed_version": "8.5.2",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "uv.lock",
+      "line": 6756
     }
   ],
   "secrets": [],
@@ -25907,7 +26060,7 @@
       "rule_id": "ATRUSS-ARCH-005",
       "type": "COMPLEXITY_THRESHOLD",
       "severity": "MEDIUM",
-      "message": "Repository duplication_pct (90.31) exceeds policy threshold (15.0).",
+      "message": "Repository duplication_pct (90.34) exceeds policy threshold (15.0).",
       "source_component": "zerver/lib/events.py",
       "target_component": "duplication_pct",
       "source_layer": "REPOSITORY",

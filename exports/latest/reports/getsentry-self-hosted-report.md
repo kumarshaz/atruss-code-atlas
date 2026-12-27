@@ -6,7 +6,7 @@ description: Arc42 and Pipeline report for getsentry/self-hosted
 # Repository Architecture Analysis: getsentry/self-hosted
 
 ## Metadata
-- **SHA**: `e88e2b97d29b7e1104796aed637f84f69bfc41cb`
+- **SHA**: `54937926b17a12ea698c03967eedb56f5801fb97`
 - **Primary Ecosystem**: Python
 
 ## Quality Metrics
@@ -33,7 +33,7 @@ description: Arc42 and Pipeline report for getsentry/self-hosted
 
 ## Context
 - **Repository**: `getsentry/self-hosted`
-- **SHA**: `e88e2b97d29b7e1104796aed637f84f69bfc41cb`
+- **SHA**: `54937926b17a12ea698c03967eedb56f5801fb97`
 - **Ecosystem**: Python
 - **Framework**: Unknown
 
@@ -148,8 +148,8 @@ flowchart LR
     classDef atlasJob fill:#171c22,stroke:#8d9199,stroke-width:1px,color:#dfe3eb
     classDef atlasTarget fill:#005227,stroke:#8bd99b,stroke-width:1.5px,color:#a7f6b6
     subgraph code_modules["Code Modules"]
+        mod_1f423029_56f3_42c5_9008_355eff92a1ca["1f423029-56f3-42c5-9008-355eff92a1ca"]:::atlasCategory
         mod__integration_test_custom_ca_roots["_integration-test/custom-ca-roots"]:::atlasCategory
-        mod_c22f9610_974c_4b06_8fa6_d3a3f4712111["c22f9610-974c-4b06-8fa6-d3a3f4712111"]:::atlasCategory
         mod_clickhouse["clickhouse"]:::atlasCategory
         mod_cron["cron"]:::atlasCategory
         mod_sentry["sentry"]:::atlasCategory
@@ -172,8 +172,8 @@ flowchart LR
         env_fast_revert["fast-revert"]:::atlasTarget
     end
     job_fast_revert_yml_revert -->|DEPLOYS_TO| env_fast_revert
+    mod_1f423029_56f3_42c5_9008_355eff92a1ca -->|PACKAGED_BY| art_docker_compose_yml
     mod__integration_test_custom_ca_roots -->|PACKAGED_BY| art__integration_test_custom_ca_roots_docker_compose_test_yml
-    mod_c22f9610_974c_4b06_8fa6_d3a3f4712111 -->|PACKAGED_BY| art_docker_compose_yml
     mod_clickhouse -->|PACKAGED_BY| art_clickhouse_Dockerfile
     mod_clickhouse -->|PACKAGED_BY| art_docker_compose_yml
     mod_cron -->|PACKAGED_BY| art_cron_Dockerfile
@@ -186,8 +186,8 @@ flowchart LR
 ```
 
 - `fast-revert.yml#revert` (ci_job) --[DEPLOYS_TO]--> `fast-revert` (environment)
+- `1f423029-56f3-42c5-9008-355eff92a1ca` (code_module) --[PACKAGED_BY]--> `docker-compose.yml` (container)
 - `_integration-test/custom-ca-roots` (code_module) --[PACKAGED_BY]--> `_integration-test/custom-ca-roots/docker-compose.test.yml` (container)
-- `c22f9610-974c-4b06-8fa6-d3a3f4712111` (code_module) --[PACKAGED_BY]--> `docker-compose.yml` (container)
 - `clickhouse` (code_module) --[PACKAGED_BY]--> `clickhouse/Dockerfile` (container)
 - `clickhouse` (code_module) --[PACKAGED_BY]--> `docker-compose.yml` (container)
 - `cron` (code_module) --[PACKAGED_BY]--> `cron/Dockerfile` (container)

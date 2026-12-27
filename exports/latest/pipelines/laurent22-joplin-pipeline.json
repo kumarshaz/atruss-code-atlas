@@ -1,8 +1,8 @@
 {
   "org": "laurent22",
   "repository": "joplin",
-  "sha": "1f9aa555ea557f9ea53a850bbbc664974923d5dd",
-  "analyzed_at": "2026-12-20T13:14:00Z",
+  "sha": "b976a52a673b1a5820c663558ae8cb6364fefc32",
+  "analyzed_at": "2026-12-27T14:11:36Z",
   "workflows": [
     {
       "id": "automerge.yml",
@@ -80,7 +80,7 @@
           "id": "AssembleRelease",
           "name": "AssembleRelease",
           "runner": "ubuntu-latest",
-          "steps_count": 9,
+          "steps_count": 10,
           "needs": []
         }
       ],
@@ -115,7 +115,7 @@
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/build-android.yml",
           "start_line": 8,
-          "end_line": 84,
+          "end_line": 92,
           "remediation": "Add a 'needs:' dependency on a test or verification job before executing deployment steps."
         },
         {
@@ -148,7 +148,7 @@
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/build-android.yml",
           "start_line": 8,
-          "end_line": 84,
+          "end_line": 92,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         }
       ]
@@ -932,17 +932,6 @@
           "file_source": ".github/workflows/ui-tests.yml",
           "start_line": 7,
           "end_line": 47,
-          "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
-        },
-        {
-          "rule_id": "ATRUSS-PIPE-012",
-          "type": "NO_TIMEOUT",
-          "severity": "LOW",
-          "message": "Job 'Mobile' omits 'timeout-minutes', risking 360-minute hung runners.",
-          "entity_type": "PIPELINE",
-          "file_source": ".github/workflows/ui-tests.yml",
-          "start_line": 48,
-          "end_line": 65,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         },
         {

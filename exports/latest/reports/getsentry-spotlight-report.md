@@ -126,24 +126,24 @@ Showing top 60 representative components out of 108 across 2 module group(s):
 - **TraceIcon** (`packages/spotlight/src/ui/telemetry/components/traces/TraceIcon.tsx`): UI_COMPONENT (deps: PlatformIcon)
 - **TraceListFilter** (`packages/spotlight/src/ui/telemetry/components/traces/TraceListFilter.tsx`): UI_COMPONENT (deps: FilterDropdown)
 - **TraceProfileTree** (`packages/spotlight/src/ui/telemetry/components/traces/TraceDetails/components/TraceProfileTree.tsx`): UI_COMPONENT (deps: EmptyState)
+- **0bed855a-32dd-443a-9aae-cc8c73d75a07** (`package.json`): MODULE
 - **@spotlightjs/spotlight** (`packages/spotlight/package.json`): MODULE
 - **@spotlightjs/website** (`packages/website/package.json`): MODULE
 - **AICopyButton** (`packages/spotlight/src/ui/telemetry/components/events/AICopyButton.tsx`): UI_COMPONENT
-- **AnsiText** (`packages/spotlight/src/ui/telemetry/components/shared/AnsiText.tsx`): UI_COMPONENT
 
 ## 6-Dimension Repository Scorecard
 
 - **Overall Grade**: `F` (34.84/100)
 - **Technical Debt Score**: 65.16
-- **Estimated Remediation Effort**: 154.01h
+- **Estimated Remediation Effort**: 161.01h
 
 | Dimension | Grade | Score | Weight | Details |
 | :--- | :---: | :---: | :---: | :--- |
 | Code Quality | `F` | 40.00 | 0.20 | avg_cc=4.50, max_cc=40, duplication=73.61%, dead_code=2 |
-| Dependency Health | `A` | 99.04 | 0.15 | dependencies=1464, outdated=0, vulnerable=28, has_lockfile=True |
+| Dependency Health | `A` | 99.01 | 0.15 | dependencies=1464, outdated=0, vulnerable=29, has_lockfile=True |
 | Maintainability | `F` | 9.92 | 0.15 | avg_cognitive=5.36, max_cognitive=82, fitness_violations=6, oversized_files=2 |
 | Pipeline Health | `F` | 0.00 | 0.15 | workflows=3, operational_antipatterns=13, parallel_branches=True |
-| Security | `F` | 0.00 | 0.20 | vulnerabilities=58, secrets=2, pipeline_security_findings=21 |
+| Security | `F` | 0.00 | 0.20 | vulnerabilities=65, secrets=2, pipeline_security_findings=21 |
 | Test Coverage | `C` | 70.00 | 0.15 | coverage=unavailable, ci_test_job=True, test_files_detected=True |
 
 ## Architecture Fitness & Workspace Boundaries
@@ -161,7 +161,7 @@ Showing top 60 representative components out of 108 across 2 module group(s):
 
 ## Supply Chain Dependencies, Vulnerabilities & Secrets
 
-- **Dependencies Parsed**: 1464 | **Vulnerabilities**: 58 | **Secrets**: 2
+- **Dependencies Parsed**: 1464 | **Vulnerabilities**: 65 | **Secrets**: 2
 
 ### Known Vulnerabilities (OSV)
 - **[MEDIUM] `GHSA-2rq8-3rm6-2w8f`** `react-router` `7.18.4` (fixed: `none`, UNREACHABLE_DORMANT)
@@ -170,13 +170,16 @@ Showing top 60 representative components out of 108 across 2 module group(s):
 - **[MEDIUM] `GHSA-356w-63v5-8wf4`** `vite` `` (fixed: `none`, REACHABLE_FROM_RUNTIME)
 - **[MEDIUM] `GHSA-37g9-w4hg-h9qr`** `ws` `8.22.0` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-3924-r96c-gp9w`** `minimatch` `11.0.9` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-42h4-gpjh-8xhf`** `domutils` `3.2.2` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-4r4m-qw57-chr8`** `vite` `` (fixed: `none`, REACHABLE_FROM_RUNTIME)
 - **[MEDIUM] `GHSA-4w7w-66w2-5vf9`** `vite` `` (fixed: `none`, REACHABLE_FROM_RUNTIME)
 - **[MEDIUM] `GHSA-4x64-245j-54h4`** `css-what` `7.0.0` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-587h-7wmj-h5pm`** `vite` `` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-5pwf-qwq7-cwxj`** `domutils` `3.2.2` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-5xrq-8626-4rwp`** `vitest` `` (fixed: `none`, REACHABLE_FROM_RUNTIME)
 - **[MEDIUM] `GHSA-6465-jgvq-jhgp`** `@sentry/node` `` (fixed: `none`, REACHABLE_FROM_RUNTIME)
 - **[MEDIUM] `GHSA-64vr-g452-qvp3`** `vite` `` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-67qx-9g9r-35qr`** `domutils` `3.2.2` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-698v-4r3x-3vcv`** `vite` `` (fixed: `none`, REACHABLE_FROM_RUNTIME)
 - **[MEDIUM] `GHSA-6jpm-p5cq-9q44`** `terser` `5.43.1` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-82fw-gwwq-j7x9`** `vitest` `` (fixed: `none`, REACHABLE_FROM_RUNTIME)
@@ -191,7 +194,9 @@ Showing top 60 representative components out of 108 across 2 module group(s):
 - **[MEDIUM] `GHSA-9jrq-w75r-8gcw`** `vite` `` (fixed: `none`, REACHABLE_FROM_RUNTIME)
 - **[MEDIUM] `GHSA-c24v-8rfc-w8vw`** `vite` `` (fixed: `none`, REACHABLE_FROM_RUNTIME)
 - **[MEDIUM] `GHSA-c27g-q93r-2cwf`** `vite` `` (fixed: `none`, REACHABLE_FROM_RUNTIME)
-- **[MEDIUM] `GHSA-c6wh-w8c3-cv3g`** `glob` `7.2.3` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-f3vc-4w2g-4762`** `domutils` `3.2.2` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-fchq-xxfc-3c5m`** `hono` `4.13.16` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-fchq-xxfc-3c5m`** `hono` `4.13.19` (fixed: `none`, REACHABLE_FROM_RUNTIME)
 - **[MEDIUM] `GHSA-fx2h-pf6j-xcff`** `vite` `` (fixed: `none`, REACHABLE_FROM_RUNTIME)
 - **[MEDIUM] `GHSA-g4jq-h2w9-997c`** `vite` `` (fixed: `none`, REACHABLE_FROM_RUNTIME)
 - **[MEDIUM] `GHSA-g53w-52xc-2j85`** `react` `` (fixed: `none`, REACHABLE_FROM_RUNTIME)
@@ -199,11 +204,6 @@ Showing top 60 representative components out of 108 across 2 module group(s):
 - **[MEDIUM] `GHSA-hg79-j56m-fxgv`** `react` `` (fixed: `none`, REACHABLE_FROM_RUNTIME)
 - **[MEDIUM] `GHSA-jqfw-vq24-v9c3`** `vite` `` (fixed: `none`, REACHABLE_FROM_RUNTIME)
 - **[MEDIUM] `GHSA-m6qr-m48x-3xhh`** `cross-spawn` `7.0.6` (fixed: `none`, UNREACHABLE_DORMANT)
-- **[MEDIUM] `GHSA-mv48-hcvh-8jj8`** `vite` `` (fixed: `none`, REACHABLE_FROM_RUNTIME)
-- **[MEDIUM] `GHSA-mvjj-gqq2-p4hw`** `react-dom` `` (fixed: `none`, REACHABLE_FROM_RUNTIME)
-- **[MEDIUM] `GHSA-p4f5-76q4-ffq7`** `vite` `` (fixed: `none`, REACHABLE_FROM_RUNTIME)
-- **[MEDIUM] `GHSA-p9ff-h696-f583`** `vite` `` (fixed: `none`, REACHABLE_FROM_RUNTIME)
-- **[MEDIUM] `GHSA-qhgm-jj2j-75wj`** `react-router` `7.18.4` (fixed: `none`, UNREACHABLE_DORMANT)
 
 ### Secret Findings (Redacted)
 - **[CRITICAL] `ATRUSS-SEC-004`** at `.github/workflows/build.yml:90` (`-----BEGIN ... PRIVATE KEY----- [REDACTED]`)
@@ -252,7 +252,7 @@ flowchart LR
     classDef atlasJob fill:#171c22,stroke:#8d9199,stroke-width:1px,color:#dfe3eb
     classDef atlasTarget fill:#005227,stroke:#8bd99b,stroke-width:1.5px,color:#a7f6b6
     subgraph code_modules["Code Modules"]
-        mod_dd0dfb79_38cb_4081_9350_c849730e1afb["dd0dfb79-38cb-4081-9350-c849730e1afb"]:::atlasCategory
+        mod_0bed855a_32dd_443a_9aae_cc8c73d75a07["0bed855a-32dd-443a-9aae-cc8c73d75a07"]:::atlasCategory
         mod_packages_spotlight["packages/spotlight"]:::atlasCategory
     end
     subgraph build_artifacts["Build Artifacts / Containers"]
@@ -271,8 +271,8 @@ flowchart LR
     end
     job_build_yml_build -->|DEPLOYS_TO| env_____github_event_name_____push______github_ref_name_____main_____startsWith_github_ref_name___release_________Production______Preview____
     job_build_yml_electron_mac -->|DEPLOYS_TO| env_Production
-    mod_dd0dfb79_38cb_4081_9350_c849730e1afb -->|BUILT_BY| job_build_yml_docker
-    mod_dd0dfb79_38cb_4081_9350_c849730e1afb -->|PACKAGED_BY| art_Dockerfile
+    mod_0bed855a_32dd_443a_9aae_cc8c73d75a07 -->|BUILT_BY| job_build_yml_docker
+    mod_0bed855a_32dd_443a_9aae_cc8c73d75a07 -->|PACKAGED_BY| art_Dockerfile
     mod_packages_spotlight -->|BUILT_BY| job_build_yml_docker
     mod_packages_spotlight -->|BUILT_BY| job_build_yml_test_e2e_cli
     mod_packages_spotlight -->|BUILT_BY| job_build_yml_test_e2e_ui
@@ -284,8 +284,8 @@ flowchart LR
 
 - `build.yml#build` (ci_job) --[DEPLOYS_TO]--> `${{ github.event_name == 'push' && (github.ref_name == 'main' || startsWith(github.ref_name, 'release/')) && 'Production' || 'Preview' }}` (environment)
 - `build.yml#electron-mac` (ci_job) --[DEPLOYS_TO]--> `Production` (environment)
-- `dd0dfb79-38cb-4081-9350-c849730e1afb` (code_module) --[BUILT_BY]--> `build.yml#docker` (ci_job)
-- `dd0dfb79-38cb-4081-9350-c849730e1afb` (code_module) --[PACKAGED_BY]--> `Dockerfile` (container)
+- `0bed855a-32dd-443a-9aae-cc8c73d75a07` (code_module) --[BUILT_BY]--> `build.yml#docker` (ci_job)
+- `0bed855a-32dd-443a-9aae-cc8c73d75a07` (code_module) --[PACKAGED_BY]--> `Dockerfile` (container)
 - `packages/spotlight` (code_module) --[BUILT_BY]--> `build.yml#docker` (ci_job)
 - `packages/spotlight` (code_module) --[BUILT_BY]--> `build.yml#test-e2e-cli` (ci_job)
 - `packages/spotlight` (code_module) --[BUILT_BY]--> `build.yml#test-e2e-ui` (ci_job)

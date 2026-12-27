@@ -1,18 +1,18 @@
 {
   "repository": "supabase/supabase-js",
-  "sha": "f8c16e3f1596f55ae26f922122b83b307f1ff775",
+  "sha": "1da566e46d0b8ce442c17ae16b88c1afbb805cfb",
   "ecosystem": "JavaScript/TypeScript",
   "metrics": {
-    "files_analyzed": 370,
-    "loc": 103069,
-    "sloc": 71845,
+    "files_analyzed": 371,
+    "loc": 103456,
+    "sloc": 72158,
     "component_count": 45,
-    "avg_cyclomatic_complexity": 3.16,
+    "avg_cyclomatic_complexity": 3.15,
     "max_cyclomatic_complexity": 54,
     "ast_engine": "tree-sitter",
-    "avg_cognitive_complexity": 2.87,
+    "avg_cognitive_complexity": 2.86,
     "max_cognitive_complexity": 79,
-    "duplication_pct": 84.41,
+    "duplication_pct": 84.49,
     "dead_code_count": 16,
     "dead_code_symbols": [
       {
@@ -117,7 +117,7 @@
       },
       {
         "file": "packages/core/realtime-js/src/RealtimeChannel.ts",
-        "loc": 1447,
+        "loc": 1448,
         "cyclomatic": 106,
         "cognitive": 130
       },
@@ -446,6 +446,11 @@
       },
       {
         "source_file": "packages/core/auth-js/example/react/src/App.tsx",
+        "target_symbol": "params",
+        "confidence": 0.8
+      },
+      {
+        "source_file": "packages/core/auth-js/example/react/src/App.tsx",
         "target_symbol": "refreshSession",
         "confidence": 0.8
       },
@@ -743,14 +748,9 @@
         "source_file": "packages/core/auth-js/src/GoTrueAdminApi.ts",
         "target_symbol": "ListCustomProvidersParams",
         "confidence": 1.0
-      },
-      {
-        "source_file": "packages/core/auth-js/src/GoTrueAdminApi.ts",
-        "target_symbol": "OAuthClientListResponse",
-        "confidence": 1.0
       }
     ],
-    "test_file_count": 270,
+    "test_file_count": 272,
     "framework": "Next.js",
     "fitness_passed": false,
     "fitness_violation_count": 13
@@ -5561,31 +5561,31 @@
     }
   ],
   "scorecard": {
-    "overall_score": 31.24,
+    "overall_score": 31.23,
     "overall_grade": "F",
-    "technical_debt_score": 68.76,
-    "remediation_hours": 283.07,
+    "technical_debt_score": 68.77,
+    "remediation_hours": 284.09,
     "dimensions": {
       "code_quality": {
         "name": "Code Quality",
-        "score": 29.36,
+        "score": 29.4,
         "grade": "F",
         "weight": 0.2,
-        "details": "avg_cc=3.16, max_cc=54, duplication=84.41%, dead_code=16"
+        "details": "avg_cc=3.15, max_cc=54, duplication=84.49%, dead_code=16"
       },
       "security": {
         "name": "Security",
         "score": 0.0,
         "grade": "F",
         "weight": 0.2,
-        "details": "vulnerabilities=120, secrets=5, pipeline_security_findings=21"
+        "details": "vulnerabilities=121, secrets=5, pipeline_security_findings=21"
       },
       "maintainability": {
         "name": "Maintainability",
         "score": 0.0,
         "grade": "F",
         "weight": 0.15,
-        "details": "avg_cognitive=2.87, max_cognitive=79, fitness_violations=13, oversized_files=13"
+        "details": "avg_cognitive=2.86, max_cognitive=79, fitness_violations=13, oversized_files=13"
       },
       "test_coverage": {
         "name": "Test Coverage",
@@ -5596,10 +5596,10 @@
       },
       "dependency_health": {
         "name": "Dependency Health",
-        "score": 99.15,
+        "score": 99.01,
         "grade": "A",
         "weight": 0.15,
-        "details": "dependencies=1873, outdated=0, vulnerable=32, has_lockfile=True"
+        "details": "dependencies=1873, outdated=0, vulnerable=37, has_lockfile=True"
       },
       "pipeline_health": {
         "name": "Pipeline Health",
@@ -19989,7 +19989,9 @@
       "license": null,
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "GHSA-mc5p-3gj7-h877"
+      ]
     },
     {
       "name": "esbuild",
@@ -21264,8 +21266,7 @@
       "is_outdated": false,
       "latest_version": null,
       "vulnerability_ids": [
-        "GHSA-3g3m-2fjr-6pw4",
-        "GHSA-c6wh-w8c3-cv3g"
+        "GHSA-3g3m-2fjr-6pw4"
       ]
     },
     {
@@ -21279,9 +21280,7 @@
       "license": null,
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": [
-        "GHSA-c6wh-w8c3-cv3g"
-      ]
+      "vulnerability_ids": []
     },
     {
       "name": "global-directory",
@@ -23673,7 +23672,9 @@
       "license": null,
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "GHSA-hmmp-q352-cg4j"
+      ]
     },
     {
       "name": "language-subtag-registry",
@@ -25746,7 +25747,9 @@
       "license": null,
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "GHSA-wp8c-jm64-5g84"
+      ]
     },
     {
       "name": "parseurl",
@@ -31518,6 +31521,19 @@
       "line": 37
     },
     {
+      "id": "GHSA-mc5p-3gj7-h877",
+      "package": "es-toolkit",
+      "purl": "pkg:npm/es-toolkit@1.46.1",
+      "installed_version": "1.46.1",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "pnpm-lock.yaml",
+      "line": 4858
+    },
+    {
       "id": "GHSA-3g3m-2fjr-6pw4",
       "package": "glob",
       "purl": "pkg:npm/glob@10.5.0",
@@ -31531,30 +31547,17 @@
       "line": 5300
     },
     {
-      "id": "GHSA-c6wh-w8c3-cv3g",
-      "package": "glob",
-      "purl": "pkg:npm/glob@10.5.0",
-      "installed_version": "10.5.0",
+      "id": "GHSA-hmmp-q352-cg4j",
+      "package": "koa",
+      "purl": "pkg:npm/koa@2.16.4",
+      "installed_version": "2.16.4",
       "fixed_version": null,
       "severity": "MEDIUM",
       "cvss_score": null,
       "summary": "",
       "reachability": "UNREACHABLE_DORMANT",
       "manifest_file": "pnpm-lock.yaml",
-      "line": 5300
-    },
-    {
-      "id": "GHSA-c6wh-w8c3-cv3g",
-      "package": "glob",
-      "purl": "pkg:npm/glob@7.2.3",
-      "installed_version": "7.2.3",
-      "fixed_version": null,
-      "severity": "MEDIUM",
-      "cvss_score": null,
-      "summary": "",
-      "reachability": "UNREACHABLE_DORMANT",
-      "manifest_file": "pnpm-lock.yaml",
-      "line": 5305
+      "line": 6054
     },
     {
       "id": "GHSA-c859-jr93-m5j4",
@@ -31607,6 +31610,19 @@
       "reachability": "UNREACHABLE_DORMANT",
       "manifest_file": "pnpm-lock.yaml",
       "line": 6404
+    },
+    {
+      "id": "GHSA-wp8c-jm64-5g84",
+      "package": "parse5",
+      "purl": "pkg:npm/parse5@7.3.0",
+      "installed_version": "7.3.0",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "pnpm-lock.yaml",
+      "line": 6709
     },
     {
       "id": "GHSA-rfgr-cjwv-66j6",
@@ -31853,7 +31869,7 @@
       "rule_id": "ATRUSS-ARCH-005",
       "type": "COMPLEXITY_THRESHOLD",
       "severity": "MEDIUM",
-      "message": "Repository duplication_pct (84.41) exceeds policy threshold (15.0).",
+      "message": "Repository duplication_pct (84.49) exceeds policy threshold (15.0).",
       "source_component": "packages/core/auth-js/src/GoTrueClient.ts",
       "target_component": "duplication_pct",
       "source_layer": "REPOSITORY",

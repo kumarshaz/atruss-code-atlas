@@ -1,6 +1,6 @@
 {
   "repository": "nextcloud/vm",
-  "sha": "f644074e6049e9953cc270b05df581b252260d6d",
+  "sha": "b925844f7624d87f63c73b6be360920990194708",
   "ecosystem": "PHP",
   "metrics": {
     "files_analyzed": 1,
@@ -69,7 +69,6 @@
       },
       "findings": [
         "[HIGH] UNPINNED_ACTION: Job 'shellcheck' step 2 uses unpinned action 'ludeeus/action-shellcheck@2.0.0'. Pin to a 40-character commit SHA.",
-        "[HIGH] EXCESSIVE_PERMISSIONS: Workflow omits explicit 'permissions:' block, inheriting default GITHUB_TOKEN permissions.",
         "[LOW] NO_TIMEOUT: Job 'shellcheck' omits 'timeout-minutes', risking 360-minute hung runners."
       ],
       "anti_patterns": [
@@ -80,20 +79,9 @@
           "message": "Job 'shellcheck' step 2 uses unpinned action 'ludeeus/action-shellcheck@2.0.0'. Pin to a 40-character commit SHA.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/check-code-with-shellcheck.yml",
-          "start_line": 15,
-          "end_line": 15,
+          "start_line": 18,
+          "end_line": 18,
           "remediation": "Pin third-party actions to a full 40-character commit SHA (for example, uses: owner/action@<40-hex-sha> # v1.2.3)."
-        },
-        {
-          "rule_id": "ATRUSS-PIPE-011",
-          "type": "EXCESSIVE_PERMISSIONS",
-          "severity": "HIGH",
-          "message": "Workflow omits explicit 'permissions:' block, inheriting default GITHUB_TOKEN permissions.",
-          "entity_type": "PIPELINE",
-          "file_source": ".github/workflows/check-code-with-shellcheck.yml",
-          "start_line": 1,
-          "end_line": 4,
-          "remediation": "Declare explicit least-privilege 'permissions:' (for example, contents: read) at the workflow or job level."
         },
         {
           "rule_id": "ATRUSS-PIPE-012",
@@ -102,8 +90,8 @@
           "message": "Job 'shellcheck' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/check-code-with-shellcheck.yml",
-          "start_line": 9,
-          "end_line": 19,
+          "start_line": 12,
+          "end_line": 22,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         }
       ],
@@ -294,6 +282,10 @@
         "shellcheck": {
           "name": "Shellcheck testing",
           "runs-on": "ubuntu-latest",
+          "permissions": {
+            "contents": "read",
+            "pull-requests": "write"
+          },
           "steps": [
             {
               "uses": "actions/checkout@v7.0.1"
@@ -314,6 +306,10 @@
         "misspell": {
           "name": "Check spelling",
           "runs-on": "ubuntu-latest",
+          "permissions": {
+            "contents": "read",
+            "checks": "write"
+          },
           "steps": [
             {
               "name": "spelling or typos",
@@ -357,7 +353,6 @@
       "findings": [
         "[HIGH] UNPINNED_ACTION: Job 'shellcheck' step 2 uses unpinned action 'reviewdog/action-shellcheck@v1.36.0'. Pin to a 40-character commit SHA.",
         "[HIGH] UNPINNED_ACTION: Job 'misspell' step 2 uses unpinned action 'reviewdog/action-misspell@v1.31.1'. Pin to a 40-character commit SHA.",
-        "[HIGH] EXCESSIVE_PERMISSIONS: Workflow omits explicit 'permissions:' block, inheriting default GITHUB_TOKEN permissions.",
         "[LOW] NO_TIMEOUT: Job 'shellcheck' omits 'timeout-minutes', risking 360-minute hung runners.",
         "[LOW] NO_TIMEOUT: Job 'misspell' omits 'timeout-minutes', risking 360-minute hung runners."
       ],
@@ -369,8 +364,8 @@
           "message": "Job 'shellcheck' step 2 uses unpinned action 'reviewdog/action-shellcheck@v1.36.0'. Pin to a 40-character commit SHA.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/reviewdog.yml",
-          "start_line": 16,
-          "end_line": 16,
+          "start_line": 19,
+          "end_line": 19,
           "remediation": "Pin third-party actions to a full 40-character commit SHA (for example, uses: owner/action@<40-hex-sha> # v1.2.3)."
         },
         {
@@ -380,20 +375,9 @@
           "message": "Job 'misspell' step 2 uses unpinned action 'reviewdog/action-misspell@v1.31.1'. Pin to a 40-character commit SHA.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/reviewdog.yml",
-          "start_line": 31,
-          "end_line": 31,
+          "start_line": 37,
+          "end_line": 37,
           "remediation": "Pin third-party actions to a full 40-character commit SHA (for example, uses: owner/action@<40-hex-sha> # v1.2.3)."
-        },
-        {
-          "rule_id": "ATRUSS-PIPE-011",
-          "type": "EXCESSIVE_PERMISSIONS",
-          "severity": "HIGH",
-          "message": "Workflow omits explicit 'permissions:' block, inheriting default GITHUB_TOKEN permissions.",
-          "entity_type": "PIPELINE",
-          "file_source": ".github/workflows/reviewdog.yml",
-          "start_line": 1,
-          "end_line": 5,
-          "remediation": "Declare explicit least-privilege 'permissions:' (for example, contents: read) at the workflow or job level."
         },
         {
           "rule_id": "ATRUSS-PIPE-012",
@@ -403,7 +387,7 @@
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/reviewdog.yml",
           "start_line": 10,
-          "end_line": 22,
+          "end_line": 25,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         },
         {
@@ -413,8 +397,8 @@
           "message": "Job 'misspell' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/reviewdog.yml",
-          "start_line": 23,
-          "end_line": 34,
+          "start_line": 26,
+          "end_line": 40,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         }
       ],
@@ -742,10 +726,10 @@
     }
   ],
   "scorecard": {
-    "overall_score": 71.6,
+    "overall_score": 74.8,
     "overall_grade": "C",
-    "technical_debt_score": 28.4,
-    "remediation_hours": 24.1,
+    "technical_debt_score": 25.2,
+    "remediation_hours": 20.3,
     "dimensions": {
       "code_quality": {
         "name": "Code Quality",
@@ -756,10 +740,10 @@
       },
       "security": {
         "name": "Security",
-        "score": 0.0,
+        "score": 16.0,
         "grade": "F",
         "weight": 0.2,
-        "details": "vulnerabilities=0, secrets=0, pipeline_security_findings=9"
+        "details": "vulnerabilities=0, secrets=0, pipeline_security_findings=7"
       },
       "maintainability": {
         "name": "Maintainability",

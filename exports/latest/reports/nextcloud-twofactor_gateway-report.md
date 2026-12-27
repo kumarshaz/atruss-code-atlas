@@ -6,7 +6,7 @@ description: Arc42 and Pipeline report for nextcloud/twofactor_gateway
 # Repository Architecture Analysis: nextcloud/twofactor_gateway
 
 ## Metadata
-- **SHA**: `b97a50561f5e7b1b2ec202a632b1fb3ad77a5362`
+- **SHA**: `92631edf02619344a913d8db42184acf09769b34`
 - **Primary Ecosystem**: PHP
 
 ## Quality Metrics
@@ -33,7 +33,7 @@ description: Arc42 and Pipeline report for nextcloud/twofactor_gateway
 
 ## Context
 - **Repository**: `nextcloud/twofactor_gateway`
-- **SHA**: `b97a50561f5e7b1b2ec202a632b1fb3ad77a5362`
+- **SHA**: `92631edf02619344a913d8db42184acf09769b34`
 - **Ecosystem**: PHP
 - **Framework**: Symfony
 
@@ -153,26 +153,27 @@ Showing top 60 representative components out of 250 across 5 module group(s):
 
 ## 6-Dimension Repository Scorecard
 
-- **Overall Grade**: `D` (60.21/100)
-- **Technical Debt Score**: 39.79
-- **Estimated Remediation Effort**: 210.95h
+- **Overall Grade**: `D` (60.18/100)
+- **Technical Debt Score**: 39.82
+- **Estimated Remediation Effort**: 222.96h
 
 | Dimension | Grade | Score | Weight | Details |
 | :--- | :---: | :---: | :---: | :--- |
 | Code Quality | `A` | 100.00 | 0.20 | avg_cc=0.00, max_cc=0, duplication=0.00%, dead_code=0 |
-| Dependency Health | `A` | 98.09 | 0.15 | dependencies=1968, outdated=0, vulnerable=75, has_lockfile=True |
+| Dependency Health | `A` | 97.89 | 0.15 | dependencies=1968, outdated=0, vulnerable=83, has_lockfile=True |
 | Maintainability | `A` | 100.00 | 0.15 | avg_cognitive=0.00, max_cognitive=0, fitness_violations=0, oversized_files=0 |
 | Pipeline Health | `F` | 0.00 | 0.15 | workflows=19, operational_antipatterns=45, parallel_branches=True |
-| Security | `F` | 0.00 | 0.20 | vulnerabilities=161, secrets=0, pipeline_security_findings=6 |
+| Security | `F` | 0.00 | 0.20 | vulnerabilities=173, secrets=0, pipeline_security_findings=6 |
 | Test Coverage | `C` | 70.00 | 0.15 | coverage=unavailable, ci_test_job=True, test_files_detected=True |
 
 ## Supply Chain Dependencies, Vulnerabilities & Secrets
 
-- **Dependencies Parsed**: 1968 | **Vulnerabilities**: 161 | **Secrets**: 0
+- **Dependencies Parsed**: 1968 | **Vulnerabilities**: 173 | **Secrets**: 0
 
 ### Known Vulnerabilities (OSV)
 - **[MEDIUM] `GHSA-2328-f5f3-gj25`** `node-forge` `0.10.0` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-23hp-3jrh-7fpw`** `tar` `6.2.1` (fixed: `none`, REACHABLE_FROM_CI)
+- **[MEDIUM] `GHSA-26pv-57r2-4g6r`** `axios` `1.20.0` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-27r3-jxmh-p828`** `body-parser` `1.20.5` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-2g46-22mc-6gwp`** `node-forge` `0.10.0` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-2g4f-4pwh-qvx6`** `ajv` `8.17.1` (fixed: `none`, UNREACHABLE_DORMANT)
@@ -184,6 +185,7 @@ Showing top 60 representative components out of 250 across 5 module group(s):
 - **[MEDIUM] `GHSA-34x7-hfp2-rc4v`** `tar` `6.2.1` (fixed: `none`, REACHABLE_FROM_CI)
 - **[MEDIUM] `GHSA-37g9-w4hg-h9qr`** `ws` `6.2.4` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-3g3m-2fjr-6pw4`** `glob` `13.0.6` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-42h4-gpjh-8xhf`** `domutils` `3.2.2` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-4487-j8r4-4g2f`** `node-forge` `0.10.0` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-4642-5mcj-2rqw`** `node-forge` `0.10.0` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-4mjr-xmp4-gh2g`** `qs` `6.15.4` (fixed: `none`, UNREACHABLE_DORMANT)
@@ -198,19 +200,17 @@ Showing top 60 representative components out of 250 across 5 module group(s):
 - **[MEDIUM] `GHSA-5cwg-6vw7-rj6p`** `node-forge` `0.10.0` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-5gfm-wpxj-wjgq`** `node-forge` `0.10.0` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-5m6q-g25r-mvwx`** `node-forge` `0.10.0` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-5pwf-qwq7-cwxj`** `domutils` `3.2.2` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-5qxq-cgm8-6j7r`** `tar` `6.2.1` (fixed: `none`, REACHABLE_FROM_CI)
 - **[MEDIUM] `GHSA-5rrq-pxf6-6jx5`** `node-forge` `0.10.0` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-5x38-2vff-x55p`** `node-forge` `0.10.0` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-64mm-vxmg-q3vj`** `http-proxy-middleware` `0.19.1` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-65ch-62r8-g69g`** `node-forge` `0.10.0` (fixed: `none`, UNREACHABLE_DORMANT)
-- **[MEDIUM] `GHSA-6889-vf6x-f3g5`** `node-forge` `0.10.0` (fixed: `none`, UNREACHABLE_DORMANT)
-- **[MEDIUM] `GHSA-698v-4r3x-3vcv`** `vite` `7.3.6` (fixed: `none`, UNREACHABLE_DORMANT)
-- **[MEDIUM] `GHSA-6cv4-p8m7-4r25`** `node-forge` `0.10.0` (fixed: `none`, UNREACHABLE_DORMANT)
-- **[MEDIUM] `GHSA-6g55-p6wh-862q`** `postcss` `7.0.39` (fixed: `none`, UNREACHABLE_DORMANT)
-- **[MEDIUM] `GHSA-6pq8-jhm2-2vcw`** `qs` `6.15.4` (fixed: `none`, UNREACHABLE_DORMANT)
-- **[MEDIUM] `GHSA-6qrw-m8cv-hcxf`** `node-forge` `0.10.0` (fixed: `none`, UNREACHABLE_DORMANT)
-- **[MEDIUM] `GHSA-6wvx-3r32-xmcg`** `node-forge` `0.10.0` (fixed: `none`, UNREACHABLE_DORMANT)
-- **[MEDIUM] `GHSA-7487-9gcw-9w8w`** `websocket-driver` `0.7.5` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-6746-99mh-37fc`** `axios` `1.20.0` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-67qx-9g9r-35qr`** `domutils` `3.2.2` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-67xj-gfww-g738`** `postcss-selector-parser` `7.1.7` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-67xj-gfww-g738`** `postcss-selector-parser` `7.1.7` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-67xj-gfww-g738`** `postcss-selector-parser` `7.1.7` (fixed: `none`, UNREACHABLE_DORMANT)
 
 ### Inventory Sample
 - `mkdocs` `1.6.1` (PyPI, `requirements-docs.txt`)

@@ -1,12 +1,12 @@
 {
   "repository": "supabase/wrappers",
-  "sha": "e6200d846af1d395abd8469dde337303ff4d9ef8",
+  "sha": "cd9e0ef6e341e541b4a3d9cf011b93ae31f15b96",
   "ecosystem": "Rust",
   "metrics": {
-    "files_analyzed": 148,
-    "loc": 63485,
-    "sloc": 51182,
-    "component_count": 149,
+    "files_analyzed": 149,
+    "loc": 63533,
+    "sloc": 51242,
+    "component_count": 150,
     "avg_cyclomatic_complexity": 6.5,
     "max_cyclomatic_complexity": 13,
     "ast_engine": "tree-sitter",
@@ -101,7 +101,7 @@
         "confidence": 0.5
       }
     ],
-    "test_file_count": 23,
+    "test_file_count": 24,
     "framework": "Rust Cargo",
     "fitness_passed": true,
     "fitness_violation_count": 0
@@ -1668,6 +1668,12 @@
       "line": 1
     },
     {
+      "name": "mock",
+      "type": "module",
+      "file": "wasm-wrappers/fdw/slack_fdw/tests/mock.rs",
+      "line": 1
+    },
+    {
       "name": "lib",
       "type": "module",
       "file": "wasm-wrappers/fdw/snowflake_fdw/src/lib.rs",
@@ -2272,10 +2278,10 @@
     }
   ],
   "scorecard": {
-    "overall_score": 53.65,
+    "overall_score": 53.64,
     "overall_grade": "F",
-    "technical_debt_score": 46.35,
-    "remediation_hours": 287.59,
+    "technical_debt_score": 46.36,
+    "remediation_hours": 288.6,
     "dimensions": {
       "code_quality": {
         "name": "Code Quality",
@@ -2289,7 +2295,7 @@
         "score": 0.0,
         "grade": "F",
         "weight": 0.2,
-        "details": "vulnerabilities=237, secrets=6, pipeline_security_findings=5"
+        "details": "vulnerabilities=238, secrets=6, pipeline_security_findings=5"
       },
       "maintainability": {
         "name": "Maintainability",
@@ -2307,10 +2313,10 @@
       },
       "dependency_health": {
         "name": "Dependency Health",
-        "score": 94.79,
+        "score": 94.75,
         "grade": "A",
         "weight": 0.15,
-        "details": "dependencies=1132, outdated=0, vulnerable=118, has_lockfile=True"
+        "details": "dependencies=1134, outdated=0, vulnerable=119, has_lockfile=True"
       },
       "pipeline_health": {
         "name": "Pipeline Health",
@@ -12147,9 +12153,9 @@
     },
     {
       "name": "slack_fdw",
-      "version": "0.2.0",
+      "version": "0.2.1",
       "ecosystem": "cargo",
-      "purl": "pkg:cargo/slack_fdw@0.2.0",
+      "purl": "pkg:cargo/slack_fdw@0.2.1",
       "manifest_file": "Cargo.lock",
       "line": 744,
       "is_direct": false,
@@ -15415,7 +15421,9 @@
       "license": null,
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "RUSTSEC-2026-0724"
+      ]
     },
     {
       "name": "zbus_macros",
@@ -16360,6 +16368,32 @@
       "manifest_file": "wasm-wrappers/fdw/slack_fdw/Cargo.toml",
       "line": 25,
       "is_direct": true,
+      "license": null,
+      "is_outdated": false,
+      "latest_version": null,
+      "vulnerability_ids": []
+    },
+    {
+      "name": "postgres",
+      "version": "0.19",
+      "ecosystem": "cargo",
+      "purl": "pkg:cargo/postgres@0.19",
+      "manifest_file": "wasm-wrappers/fdw/slack_fdw/Cargo.toml",
+      "line": 28,
+      "is_direct": false,
+      "license": null,
+      "is_outdated": false,
+      "latest_version": null,
+      "vulnerability_ids": []
+    },
+    {
+      "name": "ureq",
+      "version": "3",
+      "ecosystem": "cargo",
+      "purl": "pkg:cargo/ureq@3",
+      "manifest_file": "wasm-wrappers/fdw/slack_fdw/Cargo.toml",
+      "line": 29,
+      "is_direct": false,
       "license": null,
       "is_outdated": false,
       "latest_version": null,
@@ -19185,6 +19219,19 @@
       "reachability": "UNREACHABLE_DORMANT",
       "manifest_file": "Cargo.lock",
       "line": 988
+    },
+    {
+      "id": "RUSTSEC-2026-0724",
+      "package": "zbus",
+      "purl": "pkg:cargo/zbus@3.15.2",
+      "installed_version": "3.15.2",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "Cargo.lock",
+      "line": 992
     },
     {
       "id": "RUSTSEC-2026-0371",

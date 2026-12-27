@@ -6,7 +6,7 @@ description: Arc42 and Pipeline report for grafana/beyla
 # Repository Architecture Analysis: grafana/beyla
 
 ## Metadata
-- **SHA**: `7a8fa41f300408067a6a3f361febf28fedfbf8e0`
+- **SHA**: `977a66823ba43e678fb38e51f381b4b13d027946`
 - **Primary Ecosystem**: Go
 
 ## Quality Metrics
@@ -33,7 +33,7 @@ description: Arc42 and Pipeline report for grafana/beyla
 
 ## Context
 - **Repository**: `grafana/beyla`
-- **SHA**: `7a8fa41f300408067a6a3f361febf28fedfbf8e0`
+- **SHA**: `977a66823ba43e678fb38e51f381b4b13d027946`
 - **Ecosystem**: Go
 - **Framework**: Go Service
 
@@ -184,22 +184,22 @@ Showing top 60 representative components out of 283 across 7 module group(s):
 
 ## 6-Dimension Repository Scorecard
 
-- **Overall Grade**: `D` (60.42/100)
-- **Technical Debt Score**: 39.58
-- **Estimated Remediation Effort**: 93.42h
+- **Overall Grade**: `D` (60.43/100)
+- **Technical Debt Score**: 39.57
+- **Estimated Remediation Effort**: 92.42h
 
 | Dimension | Grade | Score | Weight | Details |
 | :--- | :---: | :---: | :---: | :--- |
 | Code Quality | `A` | 99.81 | 0.20 | avg_cc=1.00, max_cc=1, duplication=0.13%, dead_code=0 |
-| Dependency Health | `A` | 99.70 | 0.15 | dependencies=665, outdated=0, vulnerable=4, has_lockfile=True |
+| Dependency Health | `A` | 99.77 | 0.15 | dependencies=665, outdated=0, vulnerable=3, has_lockfile=True |
 | Maintainability | `A` | 100.00 | 0.15 | avg_cognitive=0.00, max_cognitive=0, fitness_violations=0, oversized_files=0 |
 | Pipeline Health | `F` | 0.00 | 0.15 | workflows=36, operational_antipatterns=58, parallel_branches=True |
-| Security | `F` | 0.00 | 0.20 | vulnerabilities=14, secrets=2, pipeline_security_findings=4 |
+| Security | `F` | 0.00 | 0.20 | vulnerabilities=13, secrets=2, pipeline_security_findings=4 |
 | Test Coverage | `C` | 70.00 | 0.15 | coverage=unavailable, ci_test_job=True, test_files_detected=True |
 
 ## Supply Chain Dependencies, Vulnerabilities & Secrets
 
-- **Dependencies Parsed**: 665 | **Vulnerabilities**: 14 | **Secrets**: 2
+- **Dependencies Parsed**: 665 | **Vulnerabilities**: 13 | **Secrets**: 2
 
 ### Known Vulnerabilities (OSV)
 - **[MEDIUM] `GHSA-23c5-xmqv-rm74`** `minimatch` `3.1.2` (fixed: `none`, UNREACHABLE_DORMANT)
@@ -208,7 +208,6 @@ Showing top 60 representative components out of 283 across 7 module group(s):
 - **[MEDIUM] `GHSA-6j4f-fj2g-mc7p`** `brace-expansion` `1.1.11` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-7r86-cg39-jmmj`** `minimatch` `3.1.2` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-c2qf-rxjj-qqgw`** `semver` `5.7.1` (fixed: `none`, REACHABLE_FROM_RUNTIME)
-- **[MEDIUM] `GHSA-c6wh-w8c3-cv3g`** `glob` `7.2.3` (fixed: `none`, REACHABLE_FROM_CI)
 - **[MEDIUM] `GHSA-f886-m6hf-6m8v`** `brace-expansion` `1.1.11` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-mh99-v99m-4gvg`** `brace-expansion` `1.1.11` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-q2hr-2g5m-vwhr`** `brace-expansion` `1.1.11` (fixed: `none`, UNREACHABLE_DORMANT)
@@ -230,24 +229,24 @@ Showing top 60 representative components out of 283 across 7 module group(s):
 - `charset-normalizer` `3.5.3` (PyPI, `internal/test/integration/components/openai/requirements.txt`)
 - `click` `8.5.1` (PyPI, `internal/test/integration/components/openai/requirements.txt`)
 - `codespell` `2.4.3` (PyPI, `vendor/go.opentelemetry.io/otel/requirements.txt`)
-- `fastapi` `0.168.1` (PyPI, `internal/test/integration/components/openai/requirements.txt`)
+- `fastapi` `0.168.4` (PyPI, `internal/test/integration/components/openai/requirements.txt`)
 - `h11` `0.16.0` (PyPI, `internal/test/integration/components/openai/requirements.txt`)
 - `idna` `3.15` (PyPI, `sdk/components/python/requirements.extra.txt`)
 - `idna` `3.22` (PyPI, `internal/test/integration/components/openai/requirements.txt`)
-- `opentelemetry-api` `1.46.1` (PyPI, `internal/test/integration/components/openai/requirements.txt`)
+- `opentelemetry-api` `1.46.2` (PyPI, `internal/test/integration/components/openai/requirements.txt`)
 - `pydantic` `2.14.4` (PyPI, `internal/test/integration/components/openai/requirements.txt`)
 - `pydantic-core` `2.50.5` (PyPI, `internal/test/integration/components/openai/requirements.txt`)
 - `requests` `2.33.0` (PyPI, `internal/test/integration/components/openai/requirements.txt`)
 - `requests` `2.33.0` (PyPI, `sdk/components/python/requirements.extra.txt`)
-- `starlette` `1.10.0` (PyPI, `internal/test/integration/components/openai/requirements.txt`)
+- `starlette` `1.11.2` (PyPI, `internal/test/integration/components/openai/requirements.txt`)
 - `typing-extensions` `4.16.0` (PyPI, `internal/test/integration/components/openai/requirements.txt`)
 - `typing-inspection` `0.4.5` (PyPI, `internal/test/integration/components/openai/requirements.txt`)
-- `urllib3` `2.8.0` (PyPI, `internal/test/integration/components/openai/requirements.txt`)
-- `uvicorn` `0.57.0` (PyPI, `internal/test/integration/components/openai/requirements.txt`)
+- `urllib3` `2.8.1` (PyPI, `internal/test/integration/components/openai/requirements.txt`)
+- `uvicorn` `0.58.0` (PyPI, `internal/test/integration/components/openai/requirements.txt`)
 - `opentelemetry-auto-instrumentation` `*` (gem, `sdk/components/ruby/Gemfile`)
-- `github.com/aws/aws-sdk-go-v2` `1.49.0` (golang, `go.mod`)
-- `github.com/aws/aws-sdk-go-v2/credentials` `1.21.7` (golang, `go.mod`)
-- `github.com/aws/aws-sdk-go-v2/service/route53` `1.73.3` (golang, `go.mod`)
+- `github.com/aws/aws-sdk-go-v2` `1.51.1` (golang, `go.mod`)
+- `github.com/aws/aws-sdk-go-v2/credentials` `1.22.2` (golang, `go.mod`)
+- `github.com/aws/aws-sdk-go-v2/service/route53` `1.76.1` (golang, `go.mod`)
 - `github.com/caarlos0/env/v11` `11.4.2` (golang, `go.mod`)
 - `github.com/cilium/ebpf` `0.22.0` (golang, `go.mod`)
 - `github.com/ebitengine/purego` `0.11.3` (golang, `go.mod`)
@@ -265,7 +264,7 @@ flowchart LR
     classDef atlasTarget fill:#005227,stroke:#8bd99b,stroke-width:1.5px,color:#a7f6b6
     subgraph code_modules["Code Modules"]
         mod__devcontainer[".devcontainer"]:::atlasCategory
-        mod_bb640779_19a9_4658_90b3_97a5782a080c["bb640779-19a9-4658-90b3-97a5782a080c"]:::atlasCategory
+        mod_c7414a1e_3143_435b_94ef_4d0cbdbcafd1["c7414a1e-3143-435b-94ef-4d0cbdbcafd1"]:::atlasCategory
         mod_charts_beyla["charts/beyla"]:::atlasCategory
         mod_examples_greeting_apps["examples/greeting-apps"]:::atlasCategory
         mod_examples_quickstart_nodejs["examples/quickstart/nodejs"]:::atlasCategory
@@ -347,15 +346,15 @@ flowchart LR
     job_promote_patch_to_stable_yml_promote -->|DEPLOYS_TO| env_kubernetes
     mod__devcontainer -->|BUILT_BY| job_devcontainer_smoke_yml_smoke
     mod__devcontainer -->|PACKAGED_BY| art__devcontainer_Dockerfile
-    mod_bb640779_19a9_4658_90b3_97a5782a080c -->|BUILT_BY| job_build_alloy_beyla_image_yml_build
-    mod_bb640779_19a9_4658_90b3_97a5782a080c -->|BUILT_BY| job_publish_gar_main_yml_build
-    mod_bb640779_19a9_4658_90b3_97a5782a080c -->|BUILT_BY| job_publish_gar_pre_release_yml_build
-    mod_bb640779_19a9_4658_90b3_97a5782a080c -->|BUILT_BY| job_publish_gar_release_yml_build
-    mod_bb640779_19a9_4658_90b3_97a5782a080c -->|BUILT_BY| job_pull_request_beyla_integration_tests_yml_test
-    mod_bb640779_19a9_4658_90b3_97a5782a080c -->|BUILT_BY| job_pull_request_integration_tests_yml_test
-    mod_bb640779_19a9_4658_90b3_97a5782a080c -->|BUILT_BY| job_pull_request_test_docker_build_yml_build
-    mod_bb640779_19a9_4658_90b3_97a5782a080c -->|PACKAGED_BY| art_____matrix_file___
-    mod_bb640779_19a9_4658_90b3_97a5782a080c -->|PACKAGED_BY| art_Dockerfile
+    mod_c7414a1e_3143_435b_94ef_4d0cbdbcafd1 -->|BUILT_BY| job_build_alloy_beyla_image_yml_build
+    mod_c7414a1e_3143_435b_94ef_4d0cbdbcafd1 -->|BUILT_BY| job_publish_gar_main_yml_build
+    mod_c7414a1e_3143_435b_94ef_4d0cbdbcafd1 -->|BUILT_BY| job_publish_gar_pre_release_yml_build
+    mod_c7414a1e_3143_435b_94ef_4d0cbdbcafd1 -->|BUILT_BY| job_publish_gar_release_yml_build
+    mod_c7414a1e_3143_435b_94ef_4d0cbdbcafd1 -->|BUILT_BY| job_pull_request_beyla_integration_tests_yml_test
+    mod_c7414a1e_3143_435b_94ef_4d0cbdbcafd1 -->|BUILT_BY| job_pull_request_integration_tests_yml_test
+    mod_c7414a1e_3143_435b_94ef_4d0cbdbcafd1 -->|BUILT_BY| job_pull_request_test_docker_build_yml_build
+    mod_c7414a1e_3143_435b_94ef_4d0cbdbcafd1 -->|PACKAGED_BY| art_____matrix_file___
+    mod_c7414a1e_3143_435b_94ef_4d0cbdbcafd1 -->|PACKAGED_BY| art_Dockerfile
     mod_charts_beyla -->|BUILT_BY| job_helm_chart_bump_yml_bump_chart
     mod_charts_beyla -->|DEPLOYED_BY| job_helm_test_yml_run_pod_label_upgrade_test
     mod_charts_beyla -->|PACKAGED_BY| art_Dockerfile
@@ -511,15 +510,15 @@ flowchart LR
 - `promote-patch-to-stable.yml#promote` (ci_job) --[DEPLOYS_TO]--> `kubernetes` (environment)
 - `.devcontainer` (code_module) --[BUILT_BY]--> `devcontainer-smoke.yml#smoke` (ci_job)
 - `.devcontainer` (code_module) --[PACKAGED_BY]--> `.devcontainer/Dockerfile` (container)
-- `bb640779-19a9-4658-90b3-97a5782a080c` (code_module) --[BUILT_BY]--> `build-alloy-beyla-image.yml#build` (ci_job)
-- `bb640779-19a9-4658-90b3-97a5782a080c` (code_module) --[BUILT_BY]--> `publish_gar_main.yml#build` (ci_job)
-- `bb640779-19a9-4658-90b3-97a5782a080c` (code_module) --[BUILT_BY]--> `publish_gar_pre_release.yml#build` (ci_job)
-- `bb640779-19a9-4658-90b3-97a5782a080c` (code_module) --[BUILT_BY]--> `publish_gar_release.yml#build` (ci_job)
-- `bb640779-19a9-4658-90b3-97a5782a080c` (code_module) --[BUILT_BY]--> `pull_request_beyla_integration_tests.yml#test` (ci_job)
-- `bb640779-19a9-4658-90b3-97a5782a080c` (code_module) --[BUILT_BY]--> `pull_request_integration_tests.yml#test` (ci_job)
-- `bb640779-19a9-4658-90b3-97a5782a080c` (code_module) --[BUILT_BY]--> `pull_request_test_docker_build.yml#build` (ci_job)
-- `bb640779-19a9-4658-90b3-97a5782a080c` (code_module) --[PACKAGED_BY]--> `${{ matrix.file }}` (container)
-- `bb640779-19a9-4658-90b3-97a5782a080c` (code_module) --[PACKAGED_BY]--> `Dockerfile` (container)
+- `c7414a1e-3143-435b-94ef-4d0cbdbcafd1` (code_module) --[BUILT_BY]--> `build-alloy-beyla-image.yml#build` (ci_job)
+- `c7414a1e-3143-435b-94ef-4d0cbdbcafd1` (code_module) --[BUILT_BY]--> `publish_gar_main.yml#build` (ci_job)
+- `c7414a1e-3143-435b-94ef-4d0cbdbcafd1` (code_module) --[BUILT_BY]--> `publish_gar_pre_release.yml#build` (ci_job)
+- `c7414a1e-3143-435b-94ef-4d0cbdbcafd1` (code_module) --[BUILT_BY]--> `publish_gar_release.yml#build` (ci_job)
+- `c7414a1e-3143-435b-94ef-4d0cbdbcafd1` (code_module) --[BUILT_BY]--> `pull_request_beyla_integration_tests.yml#test` (ci_job)
+- `c7414a1e-3143-435b-94ef-4d0cbdbcafd1` (code_module) --[BUILT_BY]--> `pull_request_integration_tests.yml#test` (ci_job)
+- `c7414a1e-3143-435b-94ef-4d0cbdbcafd1` (code_module) --[BUILT_BY]--> `pull_request_test_docker_build.yml#build` (ci_job)
+- `c7414a1e-3143-435b-94ef-4d0cbdbcafd1` (code_module) --[PACKAGED_BY]--> `${{ matrix.file }}` (container)
+- `c7414a1e-3143-435b-94ef-4d0cbdbcafd1` (code_module) --[PACKAGED_BY]--> `Dockerfile` (container)
 - `charts/beyla` (code_module) --[BUILT_BY]--> `helm-chart-bump.yml#bump-chart` (ci_job)
 - `charts/beyla` (code_module) --[DEPLOYED_BY]--> `helm-test.yml#run-pod-label-upgrade-test` (ci_job)
 - `charts/beyla` (code_module) --[PACKAGED_BY]--> `Dockerfile` (container)

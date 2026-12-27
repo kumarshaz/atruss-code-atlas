@@ -121,10 +121,26 @@
               }
             },
             {
-              "id": "GHSA-c6wh-w8c3-cv3g",
-              "name": "VULNERABILITY_GHSA-c6wh-w8c3-cv3g",
+              "id": "GHSA-26pv-57r2-4g6r",
+              "name": "VULNERABILITY_GHSA-26pv-57r2-4g6r",
               "shortDescription": {
-                "text": "Known vulnerability GHSA-c6wh-w8c3-cv3g affecting glob."
+                "text": "Known vulnerability GHSA-26pv-57r2-4g6r affecting axios."
+              },
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "properties": {
+                "tags": [
+                  "atruss",
+                  "vulnerability"
+                ]
+              }
+            },
+            {
+              "id": "GHSA-6746-99mh-37fc",
+              "name": "VULNERABILITY_GHSA-6746-99mh-37fc",
+              "shortDescription": {
+                "text": "Known vulnerability GHSA-6746-99mh-37fc affecting axios."
               },
               "defaultConfiguration": {
                 "level": "warning"
@@ -432,6 +448,58 @@
           }
         },
         {
+          "ruleId": "GHSA-26pv-57r2-4g6r",
+          "level": "warning",
+          "message": {
+            "text": "[GHSA-26pv-57r2-4g6r] axios 1.20.0: Vulnerable package axios"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "plugins/bitwarden-atlassian-tools/mcp/bitwarden-atlassian-mcp-server/package.json",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 30,
+                  "endLine": 30
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "MEDIUM",
+            "category": "vulnerability",
+            "repository": "bitwarden/ai-plugins"
+          }
+        },
+        {
+          "ruleId": "GHSA-6746-99mh-37fc",
+          "level": "warning",
+          "message": {
+            "text": "[GHSA-6746-99mh-37fc] axios 1.20.0: Vulnerable package axios"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "plugins/bitwarden-atlassian-tools/mcp/bitwarden-atlassian-mcp-server/package.json",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 30,
+                  "endLine": 30
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "MEDIUM",
+            "category": "vulnerability",
+            "repository": "bitwarden/ai-plugins"
+          }
+        },
+        {
           "ruleId": "ATRUSS-ARCH-005",
           "level": "warning",
           "message": {
@@ -506,32 +574,6 @@
           "properties": {
             "severity": "MEDIUM",
             "category": "architecture",
-            "repository": "bitwarden/ai-plugins"
-          }
-        },
-        {
-          "ruleId": "GHSA-c6wh-w8c3-cv3g",
-          "level": "warning",
-          "message": {
-            "text": "[GHSA-c6wh-w8c3-cv3g] glob 13.0.7: Vulnerable package glob"
-          },
-          "locations": [
-            {
-              "physicalLocation": {
-                "artifactLocation": {
-                  "uri": "plugins/bitwarden-security-engineer/skills/auditing-external-claude-plugins/scripts/package-lock.json",
-                  "uriBaseId": "%SRCROOT%"
-                },
-                "region": {
-                  "startLine": 92,
-                  "endLine": 92
-                }
-              }
-            }
-          ],
-          "properties": {
-            "severity": "MEDIUM",
-            "category": "vulnerability",
             "repository": "bitwarden/ai-plugins"
           }
         },

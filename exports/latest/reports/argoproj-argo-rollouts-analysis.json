@@ -4636,10 +4636,10 @@
     }
   ],
   "scorecard": {
-    "overall_score": 60.14,
+    "overall_score": 60.13,
     "overall_grade": "D",
-    "technical_debt_score": 39.86,
-    "remediation_hours": 331.46,
+    "technical_debt_score": 39.87,
+    "remediation_hours": 343.47,
     "dimensions": {
       "code_quality": {
         "name": "Code Quality",
@@ -4653,7 +4653,7 @@
         "score": 0.0,
         "grade": "F",
         "weight": 0.2,
-        "details": "vulnerabilities=262, secrets=6, pipeline_security_findings=17"
+        "details": "vulnerabilities=274, secrets=6, pipeline_security_findings=17"
       },
       "maintainability": {
         "name": "Maintainability",
@@ -4671,10 +4671,10 @@
       },
       "dependency_health": {
         "name": "Dependency Health",
-        "score": 97.6,
+        "score": 97.55,
         "grade": "A",
         "weight": 0.15,
-        "details": "dependencies=1999, outdated=0, vulnerable=96, has_lockfile=True"
+        "details": "dependencies=1999, outdated=0, vulnerable=98, has_lockfile=True"
       },
       "pipeline_health": {
         "name": "Pipeline Health",
@@ -5005,7 +5005,9 @@
       "license": null,
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "GHSA-6gx8-r37x-4vw8"
+      ]
     },
     {
       "name": "github.com/hashicorp/go-plugin",
@@ -17546,7 +17548,12 @@
       "license": null,
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "GHSA-42h4-gpjh-8xhf",
+        "GHSA-5pwf-qwq7-cwxj",
+        "GHSA-f3vc-4w2g-4762",
+        "GHSA-pvqx-4ghw-x6gp"
+      ]
     },
     {
       "name": "domutils",
@@ -17559,7 +17566,13 @@
       "license": null,
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "GHSA-42h4-gpjh-8xhf",
+        "GHSA-5pwf-qwq7-cwxj",
+        "GHSA-67qx-9g9r-35qr",
+        "GHSA-f3vc-4w2g-4762",
+        "GHSA-pvqx-4ghw-x6gp"
+      ]
     },
     {
       "name": "dot-case",
@@ -19311,9 +19324,7 @@
       "license": null,
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": [
-        "GHSA-c6wh-w8c3-cv3g"
-      ]
+      "vulnerability_ids": []
     },
     {
       "name": "global-modules",
@@ -25130,6 +25141,7 @@
       "is_outdated": false,
       "latest_version": null,
       "vulnerability_ids": [
+        "GHSA-67xj-gfww-g738",
         "GHSA-rj75-hqrm-r3gf"
       ]
     },
@@ -25145,6 +25157,7 @@
       "is_outdated": false,
       "latest_version": null,
       "vulnerability_ids": [
+        "GHSA-67xj-gfww-g738",
         "GHSA-rj75-hqrm-r3gf",
         "GHSA-w9m9-85wc-3x92"
       ]
@@ -25161,6 +25174,7 @@
       "is_outdated": false,
       "latest_version": null,
       "vulnerability_ids": [
+        "GHSA-67xj-gfww-g738",
         "GHSA-rj75-hqrm-r3gf",
         "GHSA-w9m9-85wc-3x92"
       ]
@@ -31258,6 +31272,19 @@
       "line": 6
     },
     {
+      "id": "GHSA-6gx8-r37x-4vw8",
+      "package": "github.com/grpc-ecosystem/grpc-gateway",
+      "purl": "pkg:golang/github.com/grpc-ecosystem/grpc-gateway@1.16.0",
+      "installed_version": "1.16.0",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "go.mod",
+      "line": 22
+    },
+    {
       "id": "GO-2025-3521",
       "package": "k8s.io/kubernetes",
       "purl": "pkg:golang/k8s.io/kubernetes@1.34.5",
@@ -32025,6 +32052,123 @@
       "line": 3217
     },
     {
+      "id": "GHSA-42h4-gpjh-8xhf",
+      "package": "domutils",
+      "purl": "pkg:npm/domutils@1.7.0",
+      "installed_version": "1.7.0",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "ui/pnpm-lock.yaml",
+      "line": 3357
+    },
+    {
+      "id": "GHSA-5pwf-qwq7-cwxj",
+      "package": "domutils",
+      "purl": "pkg:npm/domutils@1.7.0",
+      "installed_version": "1.7.0",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "ui/pnpm-lock.yaml",
+      "line": 3357
+    },
+    {
+      "id": "GHSA-f3vc-4w2g-4762",
+      "package": "domutils",
+      "purl": "pkg:npm/domutils@1.7.0",
+      "installed_version": "1.7.0",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "ui/pnpm-lock.yaml",
+      "line": 3357
+    },
+    {
+      "id": "GHSA-pvqx-4ghw-x6gp",
+      "package": "domutils",
+      "purl": "pkg:npm/domutils@1.7.0",
+      "installed_version": "1.7.0",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "ui/pnpm-lock.yaml",
+      "line": 3357
+    },
+    {
+      "id": "GHSA-42h4-gpjh-8xhf",
+      "package": "domutils",
+      "purl": "pkg:npm/domutils@2.8.0",
+      "installed_version": "2.8.0",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "ui/pnpm-lock.yaml",
+      "line": 3360
+    },
+    {
+      "id": "GHSA-5pwf-qwq7-cwxj",
+      "package": "domutils",
+      "purl": "pkg:npm/domutils@2.8.0",
+      "installed_version": "2.8.0",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "ui/pnpm-lock.yaml",
+      "line": 3360
+    },
+    {
+      "id": "GHSA-67qx-9g9r-35qr",
+      "package": "domutils",
+      "purl": "pkg:npm/domutils@2.8.0",
+      "installed_version": "2.8.0",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "ui/pnpm-lock.yaml",
+      "line": 3360
+    },
+    {
+      "id": "GHSA-f3vc-4w2g-4762",
+      "package": "domutils",
+      "purl": "pkg:npm/domutils@2.8.0",
+      "installed_version": "2.8.0",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "ui/pnpm-lock.yaml",
+      "line": 3360
+    },
+    {
+      "id": "GHSA-pvqx-4ghw-x6gp",
+      "package": "domutils",
+      "purl": "pkg:npm/domutils@2.8.0",
+      "installed_version": "2.8.0",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "ui/pnpm-lock.yaml",
+      "line": 3360
+    },
+    {
       "id": "GHSA-6h5x-7c5m-7cr7",
       "package": "eventsource",
       "purl": "pkg:npm/eventsource@1.1.0",
@@ -32257,19 +32401,6 @@
       "reachability": "UNREACHABLE_DORMANT",
       "manifest_file": "ui/pnpm-lock.yaml",
       "line": 3838
-    },
-    {
-      "id": "GHSA-c6wh-w8c3-cv3g",
-      "package": "glob",
-      "purl": "pkg:npm/glob@7.1.7",
-      "installed_version": "7.1.7",
-      "fixed_version": null,
-      "severity": "MEDIUM",
-      "cvss_score": null,
-      "summary": "",
-      "reachability": "UNREACHABLE_DORMANT",
-      "manifest_file": "ui/pnpm-lock.yaml",
-      "line": 3942
     },
     {
       "id": "GHSA-64mm-vxmg-q3vj",
@@ -32974,6 +33105,19 @@
       "line": 5383
     },
     {
+      "id": "GHSA-67xj-gfww-g738",
+      "package": "postcss-selector-parser",
+      "purl": "pkg:npm/postcss-selector-parser@6.0.6",
+      "installed_version": "6.0.6",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "ui/pnpm-lock.yaml",
+      "line": 5838
+    },
+    {
       "id": "GHSA-rj75-hqrm-r3gf",
       "package": "postcss-selector-parser",
       "purl": "pkg:npm/postcss-selector-parser@6.0.6",
@@ -32985,6 +33129,19 @@
       "reachability": "UNREACHABLE_DORMANT",
       "manifest_file": "ui/pnpm-lock.yaml",
       "line": 5838
+    },
+    {
+      "id": "GHSA-67xj-gfww-g738",
+      "package": "postcss-selector-parser",
+      "purl": "pkg:npm/postcss-selector-parser@6.1.2",
+      "installed_version": "6.1.2",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "ui/pnpm-lock.yaml",
+      "line": 5842
     },
     {
       "id": "GHSA-rj75-hqrm-r3gf",
@@ -33011,6 +33168,19 @@
       "reachability": "UNREACHABLE_DORMANT",
       "manifest_file": "ui/pnpm-lock.yaml",
       "line": 5842
+    },
+    {
+      "id": "GHSA-67xj-gfww-g738",
+      "package": "postcss-selector-parser",
+      "purl": "pkg:npm/postcss-selector-parser@7.1.1",
+      "installed_version": "7.1.1",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "ui/pnpm-lock.yaml",
+      "line": 5846
     },
     {
       "id": "GHSA-rj75-hqrm-r3gf",
@@ -34508,21 +34678,21 @@
       "relationship": "DEPLOYS_TO"
     },
     {
-      "source": "68990947-07a2-4063-b9d6-028e3b1cf5b2",
+      "source": "6998355c-b3f4-43fe-b036-8a166130df45",
       "source_type": "code_module",
       "target": "image-reuse.yaml#publish",
       "target_type": "ci_job",
       "relationship": "DEPLOYED_BY"
     },
     {
-      "source": "68990947-07a2-4063-b9d6-028e3b1cf5b2",
+      "source": "6998355c-b3f4-43fe-b036-8a166130df45",
       "source_type": "code_module",
       "target": "Dockerfile",
       "target_type": "container",
       "relationship": "PACKAGED_BY"
     },
     {
-      "source": "68990947-07a2-4063-b9d6-028e3b1cf5b2",
+      "source": "6998355c-b3f4-43fe-b036-8a166130df45",
       "source_type": "code_module",
       "target": "Dockerfile.dev",
       "target_type": "container",

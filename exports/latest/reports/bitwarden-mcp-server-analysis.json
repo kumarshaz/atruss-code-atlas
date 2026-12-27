@@ -1,18 +1,18 @@
 {
   "repository": "bitwarden/mcp-server",
-  "sha": "41ef3cfb933846959035b9dde87472bc4592da16",
+  "sha": "f8b493627fa90cc8e05de33bb1ba73d61f5d9f0d",
   "ecosystem": "JavaScript/TypeScript",
   "metrics": {
-    "files_analyzed": 35,
-    "loc": 15122,
-    "sloc": 12366,
+    "files_analyzed": 37,
+    "loc": 16291,
+    "sloc": 13302,
     "component_count": 1,
-    "avg_cyclomatic_complexity": 5.66,
+    "avg_cyclomatic_complexity": 5.23,
     "max_cyclomatic_complexity": 148,
     "ast_engine": "tree-sitter",
-    "avg_cognitive_complexity": 4.99,
+    "avg_cognitive_complexity": 4.67,
     "max_cognitive_complexity": 148,
-    "duplication_pct": 90.82,
+    "duplication_pct": 89.6,
     "dead_code_count": 0,
     "dead_code_symbols": [],
     "file_complexities": [
@@ -30,9 +30,15 @@
       },
       {
         "file": "src/utils/security.ts",
-        "loc": 479,
-        "cyclomatic": 52,
-        "cognitive": 57
+        "loc": 536,
+        "cyclomatic": 58,
+        "cognitive": 72
+      },
+      {
+        "file": "src/utils/staging.ts",
+        "loc": 285,
+        "cyclomatic": 30,
+        "cognitive": 30
       },
       {
         "file": "src/utils/api.ts",
@@ -41,16 +47,16 @@
         "cognitive": 27
       },
       {
+        "file": "src/utils/cli.ts",
+        "loc": 157,
+        "cyclomatic": 16,
+        "cognitive": 26
+      },
+      {
         "file": "src/utils/bw-cli.ts",
         "loc": 164,
         "cyclomatic": 21,
         "cognitive": 24
-      },
-      {
-        "file": "src/utils/cli.ts",
-        "loc": 156,
-        "cyclomatic": 15,
-        "cognitive": 23
       },
       {
         "file": "tests/unlock.spec.ts",
@@ -65,6 +71,12 @@
         "cognitive": 14
       },
       {
+        "file": "src/handlers/cli.ts",
+        "loc": 990,
+        "cyclomatic": 157,
+        "cognitive": 13
+      },
+      {
         "file": "tests/validation.spec.ts",
         "loc": 171,
         "cyclomatic": 11,
@@ -75,6 +87,12 @@
         "loc": 58,
         "cyclomatic": 6,
         "cognitive": 9
+      },
+      {
+        "file": "tests/security.spec.ts",
+        "loc": 1321,
+        "cyclomatic": 18,
+        "cognitive": 8
       },
       {
         "file": "src/index.ts",
@@ -101,14 +119,14 @@
         "cognitive": 4
       },
       {
-        "file": "src/handlers/cli.ts",
-        "loc": 898,
-        "cyclomatic": 140,
+        "file": "tests/api.spec.ts",
+        "loc": 1162,
+        "cyclomatic": 24,
         "cognitive": 2
       },
       {
-        "file": "tests/api.spec.ts",
-        "loc": 1162,
+        "file": "src/schemas/cli.ts",
+        "loc": 680,
         "cyclomatic": 24,
         "cognitive": 2
       },
@@ -131,39 +149,21 @@
         "cognitive": 2
       },
       {
+        "file": "tests/staging.spec.ts",
+        "loc": 500,
+        "cyclomatic": 5,
+        "cognitive": 1
+      },
+      {
         "file": ".jest/setEnvVars.js",
         "loc": 9,
         "cyclomatic": 2,
         "cognitive": 1
       },
       {
-        "file": "src/schemas/cli.ts",
-        "loc": 664,
-        "cyclomatic": 21,
-        "cognitive": 0
-      },
-      {
-        "file": "tests/security.spec.ts",
-        "loc": 1115,
-        "cyclomatic": 9,
-        "cognitive": 0
-      },
-      {
         "file": "tests/utils/validation.spec.ts",
         "loc": 384,
         "cyclomatic": 9,
-        "cognitive": 0
-      },
-      {
-        "file": "tests/utils/bw-cli.spec.ts",
-        "loc": 138,
-        "cyclomatic": 2,
-        "cognitive": 0
-      },
-      {
-        "file": "tests/utils/cli-exec.spec.ts",
-        "loc": 75,
-        "cyclomatic": 2,
         "cognitive": 0
       }
     ],
@@ -525,6 +525,16 @@
       },
       {
         "source_file": "src/handlers/cli.ts",
+        "target_symbol": "runWithStagedDownload",
+        "confidence": 1.0
+      },
+      {
+        "source_file": "src/handlers/cli.ts",
+        "target_symbol": "runWithStagedUpload",
+        "confidence": 1.0
+      },
+      {
+        "source_file": "src/handlers/cli.ts",
         "target_symbol": "statusSchema",
         "confidence": 0.5
       },
@@ -657,19 +667,9 @@
         "source_file": "src/index.ts",
         "target_symbol": "handleDeviceApprovalDeny",
         "confidence": 0.5
-      },
-      {
-        "source_file": "src/index.ts",
-        "target_symbol": "handleDeviceApprovalDenyAll",
-        "confidence": 0.5
-      },
-      {
-        "source_file": "src/index.ts",
-        "target_symbol": "handleDeviceApprovalList",
-        "confidence": 0.5
       }
     ],
-    "test_file_count": 15,
+    "test_file_count": 16,
     "framework": "TypeScript",
     "fitness_passed": false,
     "fitness_violation_count": 3
@@ -1455,6 +1455,44 @@
               }
             }
           ]
+        },
+        "testing-windows": {
+          "name": "Run file path security tests (Windows)",
+          "runs-on": "windows-2025",
+          "permissions": {
+            "contents": "read"
+          },
+          "steps": [
+            {
+              "name": "Check out repo",
+              "uses": "actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0",
+              "with": {
+                "persist-credentials": false
+              }
+            },
+            {
+              "name": "Get Node version",
+              "id": "retrieve-node-version",
+              "shell": "bash",
+              "run": "NODE_NVMRC=$(cat .nvmrc)\nNODE_VERSION=${NODE_NVMRC/v/''}\necho \"node_version=$NODE_VERSION\" >> \"$GITHUB_OUTPUT\"\n"
+            },
+            {
+              "name": "Set up Node",
+              "uses": "actions/setup-node@820762786026740c76f36085b0efc47a31fe5020",
+              "with": {
+                "node-version": "${{ steps.retrieve-node-version.outputs.node_version }}",
+                "package-manager-cache": false
+              }
+            },
+            {
+              "name": "Install Node dependencies",
+              "run": "npm ci"
+            },
+            {
+              "name": "Run file path security tests",
+              "run": "npx jest tests/security.spec.ts --coverage=false"
+            }
+          ]
         }
       },
       "job_nodes": [
@@ -1465,10 +1503,18 @@
           "steps_count": 9,
           "needs": [],
           "environment": null
+        },
+        {
+          "id": "testing-windows",
+          "name": "Run file path security tests (Windows)",
+          "runner": "windows-2025",
+          "steps_count": 5,
+          "needs": [],
+          "environment": null
         }
       ],
       "dag_metrics": {
-        "node_count": 1,
+        "node_count": 2,
         "edge_count": 0,
         "is_valid_dag": true,
         "max_depth": 0
@@ -1476,7 +1522,8 @@
       "findings": [
         "[MEDIUM] NO_CACHE: MEDIUM: Workflow installs dependencies without 'actions/cache' or setup action caching.",
         "[HIGH] UNPINNED_ACTION: Job 'testing' step 4 uses unpinned action 'bitwarden/gh-actions/setup-aikido-endpoint-protection@main'. Pin to a 40-character commit SHA.",
-        "[LOW] NO_TIMEOUT: Job 'testing' omits 'timeout-minutes', risking 360-minute hung runners."
+        "[LOW] NO_TIMEOUT: Job 'testing' omits 'timeout-minutes', risking 360-minute hung runners.",
+        "[LOW] NO_TIMEOUT: Job 'testing-windows' omits 'timeout-minutes', risking 360-minute hung runners."
       ],
       "anti_patterns": [
         {
@@ -1511,21 +1558,36 @@
           "start_line": 14,
           "end_line": 71,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
+        },
+        {
+          "rule_id": "ATRUSS-PIPE-012",
+          "type": "NO_TIMEOUT",
+          "severity": "LOW",
+          "message": "Job 'testing-windows' omits 'timeout-minutes', risking 360-minute hung runners.",
+          "entity_type": "PIPELINE",
+          "file_source": ".github/workflows/test.yml",
+          "start_line": 73,
+          "end_line": 108,
+          "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         }
       ],
       "cross_workflow_edges": [],
       "blast_radius": {
         "betweenness_centrality": {
-          "testing": 0.0
+          "testing": 0.0,
+          "testing-windows": 0.0
         },
         "pagerank": {
-          "testing": 1.0
+          "testing": 0.5,
+          "testing-windows": 0.5
         },
         "downstream_impact": {
-          "testing": []
+          "testing": [],
+          "testing-windows": []
         },
         "critical_nodes": [
-          "testing"
+          "testing",
+          "testing-windows"
         ],
         "max_blast_radius": 0
       }
@@ -1541,31 +1603,31 @@
     }
   ],
   "scorecard": {
-    "overall_score": 38.81,
+    "overall_score": 39.16,
     "overall_grade": "F",
-    "technical_debt_score": 61.19,
-    "remediation_hours": 84.46,
+    "technical_debt_score": 60.84,
+    "remediation_hours": 83.13,
     "dimensions": {
       "code_quality": {
         "name": "Code Quality",
-        "score": 39.36,
+        "score": 41.08,
         "grade": "F",
         "weight": 0.2,
-        "details": "avg_cc=5.66, max_cc=148, duplication=90.82%, dead_code=0"
+        "details": "avg_cc=5.23, max_cc=148, duplication=89.60%, dead_code=0"
       },
       "security": {
         "name": "Security",
         "score": 0.0,
         "grade": "F",
         "weight": 0.2,
-        "details": "vulnerabilities=16, secrets=0, pipeline_security_findings=5"
+        "details": "vulnerabilities=13, secrets=0, pipeline_security_findings=5"
       },
       "maintainability": {
         "name": "Maintainability",
         "score": 37.0,
         "grade": "F",
         "weight": 0.15,
-        "details": "avg_cognitive=4.99, max_cognitive=148, fitness_violations=3, oversized_files=6"
+        "details": "avg_cognitive=4.67, max_cognitive=148, fitness_violations=3, oversized_files=7"
       },
       "test_coverage": {
         "name": "Test Coverage",
@@ -1576,17 +1638,17 @@
       },
       "dependency_health": {
         "name": "Dependency Health",
-        "score": 99.24,
+        "score": 99.31,
         "grade": "A",
         "weight": 0.15,
-        "details": "dependencies=726, outdated=0, vulnerable=11, has_lockfile=True"
+        "details": "dependencies=726, outdated=0, vulnerable=10, has_lockfile=True"
       },
       "pipeline_health": {
         "name": "Pipeline Health",
         "score": 0.0,
         "grade": "F",
         "weight": 0.15,
-        "details": "workflows=7, operational_antipatterns=12, parallel_branches=False"
+        "details": "workflows=7, operational_antipatterns=13, parallel_branches=True"
       }
     }
   },
@@ -5955,8 +6017,7 @@
       "is_outdated": false,
       "latest_version": null,
       "vulnerability_ids": [
-        "GHSA-3g3m-2fjr-6pw4",
-        "GHSA-c6wh-w8c3-cv3g"
+        "GHSA-3g3m-2fjr-6pw4"
       ]
     },
     {
@@ -6116,7 +6177,9 @@
       "license": "MIT",
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "GHSA-fchq-xxfc-3c5m"
+      ]
     },
     {
       "name": "html-escaper",
@@ -9993,9 +10056,7 @@
       "license": "ISC",
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": [
-        "GHSA-c6wh-w8c3-cv3g"
-      ]
+      "vulnerability_ids": []
     },
     {
       "name": "minimatch",
@@ -10792,18 +10853,16 @@
     },
     {
       "name": "zod",
-      "version": "4.4.3",
+      "version": "4.6.6",
       "ecosystem": "npm",
-      "purl": "pkg:npm/zod@4.4.3",
+      "purl": "pkg:npm/zod@4.6.6",
       "manifest_file": "package-lock.json",
       "line": 10119,
       "is_direct": true,
       "license": "MIT",
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": [
-        "GHSA-mrhx-c7xc-m3w5"
-      ]
+      "vulnerability_ids": []
     },
     {
       "name": "zod-to-json-schema",
@@ -10846,18 +10905,16 @@
     },
     {
       "name": "zod",
-      "version": "4.4.3",
+      "version": "4.6.6",
       "ecosystem": "npm",
-      "purl": "pkg:npm/zod@4.4.3",
+      "purl": "pkg:npm/zod@4.6.6",
       "manifest_file": "package.json",
       "line": 19,
       "is_direct": true,
       "license": "MIT",
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": [
-        "GHSA-mrhx-c7xc-m3w5"
-      ]
+      "vulnerability_ids": []
     },
     {
       "name": "@eslint/js",
@@ -11161,19 +11218,6 @@
       "line": 4878
     },
     {
-      "id": "GHSA-c6wh-w8c3-cv3g",
-      "package": "glob",
-      "purl": "pkg:npm/glob@10.5.0",
-      "installed_version": "10.5.0",
-      "fixed_version": null,
-      "severity": "MEDIUM",
-      "cvss_score": null,
-      "summary": "",
-      "reachability": "UNREACHABLE_DORMANT",
-      "manifest_file": "package-lock.json",
-      "line": 4878
-    },
-    {
       "id": "GHSA-c859-jr93-m5j4",
       "package": "minimatch",
       "purl": "pkg:npm/minimatch@9.0.9",
@@ -11200,6 +11244,19 @@
       "line": 4930
     },
     {
+      "id": "GHSA-fchq-xxfc-3c5m",
+      "package": "hono",
+      "purl": "pkg:npm/hono@4.13.23",
+      "installed_version": "4.13.23",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "package-lock.json",
+      "line": 5034
+    },
+    {
       "id": "GHSA-c859-jr93-m5j4",
       "package": "minimatch",
       "purl": "pkg:npm/minimatch@10.2.6",
@@ -11224,45 +11281,6 @@
       "reachability": "UNREACHABLE_DORMANT",
       "manifest_file": "package-lock.json",
       "line": 7267
-    },
-    {
-      "id": "GHSA-c6wh-w8c3-cv3g",
-      "package": "glob",
-      "purl": "pkg:npm/glob@7.2.3",
-      "installed_version": "7.2.3",
-      "fixed_version": null,
-      "severity": "MEDIUM",
-      "cvss_score": null,
-      "summary": "",
-      "reachability": "UNREACHABLE_DORMANT",
-      "manifest_file": "package-lock.json",
-      "line": 9189
-    },
-    {
-      "id": "GHSA-mrhx-c7xc-m3w5",
-      "package": "zod",
-      "purl": "pkg:npm/zod@4.4.3",
-      "installed_version": "4.4.3",
-      "fixed_version": null,
-      "severity": "MEDIUM",
-      "cvss_score": null,
-      "summary": "",
-      "reachability": "REACHABLE_FROM_RUNTIME",
-      "manifest_file": "package-lock.json",
-      "line": 10119
-    },
-    {
-      "id": "GHSA-mrhx-c7xc-m3w5",
-      "package": "zod",
-      "purl": "pkg:npm/zod@4.4.3",
-      "installed_version": "4.4.3",
-      "fixed_version": null,
-      "severity": "MEDIUM",
-      "cvss_score": null,
-      "summary": "",
-      "reachability": "REACHABLE_FROM_RUNTIME",
-      "manifest_file": "package.json",
-      "line": 19
     }
   ],
   "secrets": [],
@@ -11271,7 +11289,7 @@
       "rule_id": "ATRUSS-ARCH-005",
       "type": "COMPLEXITY_THRESHOLD",
       "severity": "MEDIUM",
-      "message": "Repository duplication_pct (90.82) exceeds policy threshold (15.0).",
+      "message": "Repository duplication_pct (89.6) exceeds policy threshold (15.0).",
       "source_component": "tests/cli-commands.spec.ts",
       "target_component": "duplication_pct",
       "source_layer": "REPOSITORY",
@@ -11330,63 +11348,70 @@
       "relationship": "DEPLOYS_TO"
     },
     {
-      "source": "bb9e5664-5ef1-480e-80b6-34cfcda99b26",
+      "source": "bc68a73a-530a-45e9-9f88-bc6acf2307ec",
       "source_type": "code_module",
       "target": "build.yml#build",
       "target_type": "ci_job",
       "relationship": "BUILT_BY"
     },
     {
-      "source": "bb9e5664-5ef1-480e-80b6-34cfcda99b26",
+      "source": "bc68a73a-530a-45e9-9f88-bc6acf2307ec",
       "source_type": "code_module",
       "target": "respond.yml#respond",
       "target_type": "ci_job",
       "relationship": "BUILT_BY"
     },
     {
-      "source": "bb9e5664-5ef1-480e-80b6-34cfcda99b26",
+      "source": "bc68a73a-530a-45e9-9f88-bc6acf2307ec",
       "source_type": "code_module",
       "target": "review-code.yml#review",
       "target_type": "ci_job",
       "relationship": "BUILT_BY"
     },
     {
-      "source": "bb9e5664-5ef1-480e-80b6-34cfcda99b26",
+      "source": "bc68a73a-530a-45e9-9f88-bc6acf2307ec",
       "source_type": "code_module",
       "target": "test.yml#testing",
       "target_type": "ci_job",
       "relationship": "BUILT_BY"
     },
     {
-      "source": "bb9e5664-5ef1-480e-80b6-34cfcda99b26",
+      "source": "bc68a73a-530a-45e9-9f88-bc6acf2307ec",
+      "source_type": "code_module",
+      "target": "test.yml#testing-windows",
+      "target_type": "ci_job",
+      "relationship": "BUILT_BY"
+    },
+    {
+      "source": "bc68a73a-530a-45e9-9f88-bc6acf2307ec",
       "source_type": "code_module",
       "target": "build.yml#publish",
       "target_type": "ci_job",
       "relationship": "DEPLOYED_BY"
     },
     {
-      "source": "bb9e5664-5ef1-480e-80b6-34cfcda99b26",
+      "source": "bc68a73a-530a-45e9-9f88-bc6acf2307ec",
       "source_type": "code_module",
       "target": "publish-npm.yml#publish",
       "target_type": "ci_job",
       "relationship": "DEPLOYED_BY"
     },
     {
-      "source": "bb9e5664-5ef1-480e-80b6-34cfcda99b26",
+      "source": "bc68a73a-530a-45e9-9f88-bc6acf2307ec",
       "source_type": "code_module",
       "target": "publish.yml#trigger",
       "target_type": "ci_job",
       "relationship": "DEPLOYED_BY"
     },
     {
-      "source": "bb9e5664-5ef1-480e-80b6-34cfcda99b26",
+      "source": "bc68a73a-530a-45e9-9f88-bc6acf2307ec",
       "source_type": "code_module",
       "target": "release.yml#trigger",
       "target_type": "ci_job",
       "relationship": "DEPLOYED_BY"
     },
     {
-      "source": "bb9e5664-5ef1-480e-80b6-34cfcda99b26",
+      "source": "bc68a73a-530a-45e9-9f88-bc6acf2307ec",
       "source_type": "code_module",
       "target": "Dockerfile",
       "target_type": "container",

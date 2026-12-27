@@ -1,6 +1,6 @@
 {
   "repository": "benchmark-action/github-action-benchmark",
-  "sha": "84ec6ea748925b6580796c05ce7a1c8fd0d15f3b",
+  "sha": "429e24ff8ffb9c41a61d7a459b3bc7f84e47ddfe",
   "ecosystem": "JavaScript/TypeScript",
   "metrics": {
     "files_analyzed": 46,
@@ -688,7 +688,7 @@
           "runs-on": "ubuntu-latest",
           "steps": [
             {
-              "uses": "actions/checkout@v4"
+              "uses": "actions/checkout@v7"
             },
             {
               "uses": "actions/setup-dotnet@v3",
@@ -702,7 +702,7 @@
             },
             {
               "name": "Store benchmark result",
-              "uses": "rhysd/github-action-benchmark@v1",
+              "uses": "benchmark-action/github-action-benchmark@v1",
               "with": {
                 "name": "Benchmark.Net Benchmark",
                 "tool": "benchmarkdotnet",
@@ -717,7 +717,7 @@
             },
             {
               "name": "Store benchmark result - separate results repo",
-              "uses": "rhysd/github-action-benchmark@v1",
+              "uses": "benchmark-action/github-action-benchmark@v1",
               "with": {
                 "name": "Benchmark.Net Benchmark",
                 "tool": "benchmarkdotnet",
@@ -751,8 +751,8 @@
         "max_depth": 0
       },
       "findings": [
-        "[HIGH] UNPINNED_ACTION: Job 'benchmark' step 4 uses unpinned action 'rhysd/github-action-benchmark@v1'. Pin to a 40-character commit SHA.",
-        "[HIGH] UNPINNED_ACTION: Job 'benchmark' step 5 uses unpinned action 'rhysd/github-action-benchmark@v1'. Pin to a 40-character commit SHA.",
+        "[HIGH] UNPINNED_ACTION: Job 'benchmark' step 4 uses unpinned action 'benchmark-action/github-action-benchmark@v1'. Pin to a 40-character commit SHA.",
+        "[HIGH] UNPINNED_ACTION: Job 'benchmark' step 5 uses unpinned action 'benchmark-action/github-action-benchmark@v1'. Pin to a 40-character commit SHA.",
         "[LOW] NO_TIMEOUT: Job 'benchmark' omits 'timeout-minutes', risking 360-minute hung runners."
       ],
       "anti_patterns": [
@@ -760,7 +760,7 @@
           "rule_id": "ATRUSS-PIPE-008",
           "type": "UNPINNED_ACTION",
           "severity": "HIGH",
-          "message": "Job 'benchmark' step 4 uses unpinned action 'rhysd/github-action-benchmark@v1'. Pin to a 40-character commit SHA.",
+          "message": "Job 'benchmark' step 4 uses unpinned action 'benchmark-action/github-action-benchmark@v1'. Pin to a 40-character commit SHA.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/benchmarkdotnet.yml",
           "start_line": 24,
@@ -771,7 +771,7 @@
           "rule_id": "ATRUSS-PIPE-008",
           "type": "UNPINNED_ACTION",
           "severity": "HIGH",
-          "message": "Job 'benchmark' step 5 uses unpinned action 'rhysd/github-action-benchmark@v1'. Pin to a 40-character commit SHA.",
+          "message": "Job 'benchmark' step 5 uses unpinned action 'benchmark-action/github-action-benchmark@v1'. Pin to a 40-character commit SHA.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/benchmarkdotnet.yml",
           "start_line": 38,
@@ -820,10 +820,10 @@
           "runs-on": "ubuntu-latest",
           "steps": [
             {
-              "uses": "actions/checkout@v4"
+              "uses": "actions/checkout@v7"
             },
             {
-              "uses": "actions/setup-node@v4",
+              "uses": "actions/setup-node@v7",
               "with": {
                 "node-version-file": ".nvmrc",
                 "cache": "npm"
@@ -953,7 +953,7 @@
           "runs-on": "ubuntu-latest",
           "steps": [
             {
-              "uses": "actions/checkout@v4"
+              "uses": "actions/checkout@v7"
             },
             {
               "name": "Build and run benchmarks with Catch2",
@@ -1079,7 +1079,7 @@
           "runs-on": "ubuntu-latest",
           "steps": [
             {
-              "uses": "actions/checkout@v4"
+              "uses": "actions/checkout@v7"
             },
             {
               "name": "Build and run benchmarks with Catch2",
@@ -1206,7 +1206,7 @@
           "runs-on": "ubuntu-latest",
           "steps": [
             {
-              "uses": "actions/checkout@v4"
+              "uses": "actions/checkout@v7"
             },
             {
               "uses": "actions/setup-dotnet@v3",
@@ -1215,7 +1215,7 @@
               }
             },
             {
-              "uses": "actions/setup-node@v4",
+              "uses": "actions/setup-node@v7",
               "with": {
                 "node-version-file": ".nvmrc",
                 "cache": "npm"
@@ -1253,10 +1253,10 @@
           "runs-on": "ubuntu-latest",
           "steps": [
             {
-              "uses": "actions/checkout@v4"
+              "uses": "actions/checkout@v7"
             },
             {
-              "uses": "actions/setup-node@v4",
+              "uses": "actions/setup-node@v7",
               "with": {
                 "node-version-file": ".nvmrc",
                 "cache": "npm"
@@ -1294,10 +1294,10 @@
           "runs-on": "ubuntu-latest",
           "steps": [
             {
-              "uses": "actions/checkout@v4"
+              "uses": "actions/checkout@v7"
             },
             {
-              "uses": "actions/setup-node@v4",
+              "uses": "actions/setup-node@v7",
               "with": {
                 "node-version-file": ".nvmrc",
                 "cache": "npm"
@@ -1335,10 +1335,10 @@
           "runs-on": "ubuntu-latest",
           "steps": [
             {
-              "uses": "actions/checkout@v4"
+              "uses": "actions/checkout@v7"
             },
             {
-              "uses": "actions/setup-node@v4",
+              "uses": "actions/setup-node@v7",
               "with": {
                 "node-version-file": ".nvmrc",
                 "cache": "npm"
@@ -1376,10 +1376,10 @@
           "runs-on": "ubuntu-latest",
           "steps": [
             {
-              "uses": "actions/checkout@v4"
+              "uses": "actions/checkout@v7"
             },
             {
-              "uses": "actions/setup-node@v4",
+              "uses": "actions/setup-node@v7",
               "with": {
                 "node-version-file": ".nvmrc",
                 "cache": "npm"
@@ -1393,10 +1393,10 @@
             },
             {
               "name": "Cache Benchmark library",
-              "uses": "actions/cache@v4",
+              "uses": "actions/cache@v6",
               "with": {
                 "path": "examples/cpp/benchmark",
-                "key": "${{ runner.os }}-googlebenchmark-v1.5.0"
+                "key": "${{ runner.os }}-googlebenchmark-${{ hashFiles('examples/cpp/Makefile') }}"
               }
             },
             {
@@ -1425,17 +1425,17 @@
           "runs-on": "ubuntu-latest",
           "steps": [
             {
-              "uses": "actions/checkout@v4"
+              "uses": "actions/checkout@v7"
             },
             {
-              "uses": "actions/setup-node@v4",
+              "uses": "actions/setup-node@v7",
               "with": {
                 "node-version-file": ".nvmrc",
                 "cache": "npm"
               }
             },
             {
-              "uses": "actions/setup-go@v4",
+              "uses": "actions/setup-go@v7",
               "with": {
                 "go-version": "stable"
               }
@@ -1472,19 +1472,19 @@
           "runs-on": "ubuntu-latest",
           "steps": [
             {
-              "uses": "actions/checkout@v4"
+              "uses": "actions/checkout@v7"
             },
             {
-              "uses": "actions/setup-node@v4",
+              "uses": "actions/setup-node@v7",
               "with": {
                 "node-version-file": ".nvmrc",
                 "cache": "npm"
               }
             },
             {
-              "uses": "actions/setup-java@v4",
+              "uses": "actions/setup-java@v6",
               "with": {
-                "distribution": "adopt",
+                "distribution": "temurin",
                 "java-version": "11"
               }
             },
@@ -1520,10 +1520,10 @@
           "runs-on": "ubuntu-latest",
           "steps": [
             {
-              "uses": "actions/checkout@v4"
+              "uses": "actions/checkout@v7"
             },
             {
-              "uses": "actions/setup-node@v4",
+              "uses": "actions/setup-node@v7",
               "with": {
                 "node-version-file": ".nvmrc",
                 "cache": "npm"
@@ -1536,7 +1536,7 @@
               "run": "npm run build"
             },
             {
-              "uses": "julia-actions/setup-julia@v1",
+              "uses": "julia-actions/setup-julia@v3",
               "with": {
                 "version": "1",
                 "arch": "x64"
@@ -1568,19 +1568,19 @@
           "runs-on": "ubuntu-latest",
           "steps": [
             {
-              "uses": "actions/checkout@v4"
+              "uses": "actions/checkout@v7"
             },
             {
-              "uses": "actions/setup-node@v4",
+              "uses": "actions/setup-node@v7",
               "with": {
                 "node-version-file": ".nvmrc",
                 "cache": "npm"
               }
             },
             {
-              "uses": "actions/setup-python@v5",
+              "uses": "actions/setup-python@v7",
               "with": {
-                "python-version": 3.9
+                "python-version": "3.15"
               }
             },
             {
@@ -1615,10 +1615,10 @@
           "runs-on": "ubuntu-latest",
           "steps": [
             {
-              "uses": "actions/checkout@v4"
+              "uses": "actions/checkout@v7"
             },
             {
-              "uses": "actions/setup-node@v4",
+              "uses": "actions/setup-node@v7",
               "with": {
                 "node-version-file": ".nvmrc",
                 "cache": "npm"
@@ -1659,10 +1659,10 @@
           "runs-on": "ubuntu-latest",
           "steps": [
             {
-              "uses": "actions/checkout@v4"
+              "uses": "actions/checkout@v7"
             },
             {
-              "uses": "actions/setup-node@v4",
+              "uses": "actions/setup-node@v7",
               "with": {
                 "node-version-file": ".nvmrc",
                 "cache": "npm"
@@ -1703,10 +1703,10 @@
           "runs-on": "ubuntu-latest",
           "steps": [
             {
-              "uses": "actions/checkout@v4"
+              "uses": "actions/checkout@v7"
             },
             {
-              "uses": "actions/setup-node@v4",
+              "uses": "actions/setup-node@v7",
               "with": {
                 "node-version-file": ".nvmrc",
                 "cache": "npm"
@@ -1719,7 +1719,7 @@
               "run": "npm run build"
             },
             {
-              "uses": "actions/setup-go@v4",
+              "uses": "actions/setup-go@v7",
               "with": {
                 "go-version": "stable"
               }
@@ -1730,7 +1730,7 @@
             },
             {
               "name": "Download previous benchmark data",
-              "uses": "actions/cache@v4",
+              "uses": "actions/cache@v6",
               "with": {
                 "path": "./cache",
                 "key": "${{ runner.os }}-ci-cache-test"
@@ -1859,7 +1859,7 @@
         "max_depth": 0
       },
       "findings": [
-        "[HIGH] UNPINNED_ACTION: Job 'julia-benchmark' step 5 uses unpinned action 'julia-actions/setup-julia@v1'. Pin to a 40-character commit SHA.",
+        "[HIGH] UNPINNED_ACTION: Job 'julia-benchmark' step 5 uses unpinned action 'julia-actions/setup-julia@v3'. Pin to a 40-character commit SHA.",
         "[HIGH] EXCESSIVE_PERMISSIONS: Workflow omits explicit 'permissions:' block, inheriting default GITHUB_TOKEN permissions.",
         "[LOW] NO_TIMEOUT: Job 'benchmarkdotnet-framework' omits 'timeout-minutes', risking 360-minute hung runners.",
         "[LOW] NO_TIMEOUT: Job 'benchmarkjs' omits 'timeout-minutes', risking 360-minute hung runners.",
@@ -1879,7 +1879,7 @@
           "rule_id": "ATRUSS-PIPE-008",
           "type": "UNPINNED_ACTION",
           "severity": "HIGH",
-          "message": "Job 'julia-benchmark' step 5 uses unpinned action 'julia-actions/setup-julia@v1'. Pin to a 40-character commit SHA.",
+          "message": "Job 'julia-benchmark' step 5 uses unpinned action 'julia-actions/setup-julia@v3'. Pin to a 40-character commit SHA.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/ci-results-repo.yml",
           "start_line": 226,
@@ -2105,10 +2105,10 @@
           "runs-on": "ubuntu-latest",
           "steps": [
             {
-              "uses": "actions/checkout@v4"
+              "uses": "actions/checkout@v7"
             },
             {
-              "uses": "actions/setup-node@v4",
+              "uses": "actions/setup-node@v7",
               "with": {
                 "node-version-file": ".nvmrc",
                 "cache": "npm"
@@ -2158,10 +2158,10 @@
           "runs-on": "ubuntu-latest",
           "steps": [
             {
-              "uses": "actions/checkout@v4"
+              "uses": "actions/checkout@v7"
             },
             {
-              "uses": "actions/setup-node@v4",
+              "uses": "actions/setup-node@v7",
               "with": {
                 "node-version-file": ".nvmrc",
                 "cache": "npm"
@@ -2205,10 +2205,10 @@
           "runs-on": "ubuntu-latest",
           "steps": [
             {
-              "uses": "actions/checkout@v4"
+              "uses": "actions/checkout@v7"
             },
             {
-              "uses": "actions/setup-node@v4",
+              "uses": "actions/setup-node@v7",
               "with": {
                 "node-version-file": ".nvmrc",
                 "cache": "npm"
@@ -2252,10 +2252,10 @@
           "runs-on": "ubuntu-latest",
           "steps": [
             {
-              "uses": "actions/checkout@v4"
+              "uses": "actions/checkout@v7"
             },
             {
-              "uses": "actions/setup-node@v4",
+              "uses": "actions/setup-node@v7",
               "with": {
                 "node-version-file": ".nvmrc",
                 "cache": "npm"
@@ -2299,10 +2299,10 @@
           "runs-on": "ubuntu-latest",
           "steps": [
             {
-              "uses": "actions/checkout@v4"
+              "uses": "actions/checkout@v7"
             },
             {
-              "uses": "actions/setup-node@v4",
+              "uses": "actions/setup-node@v7",
               "with": {
                 "node-version-file": ".nvmrc",
                 "cache": "npm"
@@ -2320,10 +2320,10 @@
             },
             {
               "name": "Cache Benchmark library",
-              "uses": "actions/cache@v4",
+              "uses": "actions/cache@v6",
               "with": {
                 "path": "examples/cpp/benchmark",
-                "key": "${{ runner.os }}-googlebenchmark-v1.5.0"
+                "key": "${{ runner.os }}-googlebenchmark-${{ hashFiles('examples/cpp/Makefile') }}"
               }
             },
             {
@@ -2354,17 +2354,17 @@
           "runs-on": "ubuntu-latest",
           "steps": [
             {
-              "uses": "actions/checkout@v4"
+              "uses": "actions/checkout@v7"
             },
             {
-              "uses": "actions/setup-node@v4",
+              "uses": "actions/setup-node@v7",
               "with": {
                 "node-version-file": ".nvmrc",
                 "cache": "npm"
               }
             },
             {
-              "uses": "actions/setup-go@v4",
+              "uses": "actions/setup-go@v7",
               "with": {
                 "go-version": "stable"
               }
@@ -2407,19 +2407,19 @@
           "runs-on": "ubuntu-latest",
           "steps": [
             {
-              "uses": "actions/checkout@v4"
+              "uses": "actions/checkout@v7"
             },
             {
-              "uses": "actions/setup-node@v4",
+              "uses": "actions/setup-node@v7",
               "with": {
                 "node-version-file": ".nvmrc",
                 "cache": "npm"
               }
             },
             {
-              "uses": "actions/setup-java@v4",
+              "uses": "actions/setup-java@v6",
               "with": {
-                "distribution": "adopt",
+                "distribution": "temurin",
                 "java-version": "11"
               }
             },
@@ -2461,10 +2461,10 @@
           "runs-on": "ubuntu-latest",
           "steps": [
             {
-              "uses": "actions/checkout@v4"
+              "uses": "actions/checkout@v7"
             },
             {
-              "uses": "actions/setup-node@v4",
+              "uses": "actions/setup-node@v7",
               "with": {
                 "node-version-file": ".nvmrc",
                 "cache": "npm"
@@ -2481,7 +2481,7 @@
               "run": "git fetch origin gh-pages:gh-pages"
             },
             {
-              "uses": "julia-actions/setup-julia@v1",
+              "uses": "julia-actions/setup-julia@v3",
               "with": {
                 "version": "1",
                 "arch": "x64"
@@ -2515,19 +2515,19 @@
           "runs-on": "ubuntu-latest",
           "steps": [
             {
-              "uses": "actions/checkout@v4"
+              "uses": "actions/checkout@v7"
             },
             {
-              "uses": "actions/setup-node@v4",
+              "uses": "actions/setup-node@v7",
               "with": {
                 "node-version-file": ".nvmrc",
                 "cache": "npm"
               }
             },
             {
-              "uses": "actions/setup-python@v5",
+              "uses": "actions/setup-python@v7",
               "with": {
-                "python-version": 3.9
+                "python-version": "3.15"
               }
             },
             {
@@ -2568,10 +2568,10 @@
           "runs-on": "ubuntu-latest",
           "steps": [
             {
-              "uses": "actions/checkout@v4"
+              "uses": "actions/checkout@v7"
             },
             {
-              "uses": "actions/setup-node@v4",
+              "uses": "actions/setup-node@v7",
               "with": {
                 "node-version-file": ".nvmrc",
                 "cache": "npm"
@@ -2613,10 +2613,10 @@
           "runs-on": "ubuntu-latest",
           "steps": [
             {
-              "uses": "actions/checkout@v4"
+              "uses": "actions/checkout@v7"
             },
             {
-              "uses": "actions/setup-node@v4",
+              "uses": "actions/setup-node@v7",
               "with": {
                 "node-version-file": ".nvmrc",
                 "cache": "npm"
@@ -2658,10 +2658,10 @@
           "runs-on": "ubuntu-latest",
           "steps": [
             {
-              "uses": "actions/checkout@v4"
+              "uses": "actions/checkout@v7"
             },
             {
-              "uses": "actions/setup-node@v4",
+              "uses": "actions/setup-node@v7",
               "with": {
                 "node-version-file": ".nvmrc",
                 "cache": "npm"
@@ -2674,7 +2674,7 @@
               "run": "npm run build"
             },
             {
-              "uses": "actions/setup-go@v4",
+              "uses": "actions/setup-go@v7",
               "with": {
                 "go-version": "stable"
               }
@@ -2685,7 +2685,7 @@
             },
             {
               "name": "Download previous benchmark data",
-              "uses": "actions/cache@v4",
+              "uses": "actions/cache@v6",
               "with": {
                 "path": "./cache",
                 "key": "${{ runner.os }}-ci-cache-test"
@@ -2713,10 +2713,10 @@
           "runs-on": "ubuntu-latest",
           "steps": [
             {
-              "uses": "actions/checkout@v4"
+              "uses": "actions/checkout@v7"
             },
             {
-              "uses": "actions/setup-node@v4",
+              "uses": "actions/setup-node@v7",
               "with": {
                 "node-version-file": ".nvmrc",
                 "cache": "npm"
@@ -2730,10 +2730,10 @@
             },
             {
               "name": "Apply yamllint",
-              "run": "sudo pip install yamllint\nyamllint --strict .github/workflows\n"
+              "run": "pipx install yamllint\nyamllint --strict .github/workflows\n"
             },
             {
-              "uses": "codecov/codecov-action@v5",
+              "uses": "codecov/codecov-action@v7",
               "env": {
                 "CODECOV_TOKEN": "${{ secrets.CODECOV_TOKEN }}"
               }
@@ -2745,10 +2745,10 @@
           "runs-on": "ubuntu-latest",
           "steps": [
             {
-              "uses": "actions/checkout@v4"
+              "uses": "actions/checkout@v7"
             },
             {
-              "uses": "actions/setup-node@v4",
+              "uses": "actions/setup-node@v7",
               "with": {
                 "node-version-file": ".nvmrc",
                 "cache": "npm"
@@ -2887,8 +2887,8 @@
         "max_depth": 0
       },
       "findings": [
-        "[HIGH] UNPINNED_ACTION: Job 'julia-benchmark' step 6 uses unpinned action 'julia-actions/setup-julia@v1'. Pin to a 40-character commit SHA.",
-        "[HIGH] UNPINNED_ACTION: Job 'unit-tests' step 6 uses unpinned action 'codecov/codecov-action@v5'. Pin to a 40-character commit SHA.",
+        "[HIGH] UNPINNED_ACTION: Job 'julia-benchmark' step 6 uses unpinned action 'julia-actions/setup-julia@v3'. Pin to a 40-character commit SHA.",
+        "[HIGH] UNPINNED_ACTION: Job 'unit-tests' step 6 uses unpinned action 'codecov/codecov-action@v7'. Pin to a 40-character commit SHA.",
         "[HIGH] EXCESSIVE_PERMISSIONS: Workflow omits explicit 'permissions:' block, inheriting default GITHUB_TOKEN permissions.",
         "[LOW] NO_TIMEOUT: Job 'benchmarkdotnet-framework' omits 'timeout-minutes', risking 360-minute hung runners.",
         "[LOW] NO_TIMEOUT: Job 'benchmarkjs' omits 'timeout-minutes', risking 360-minute hung runners.",
@@ -2910,7 +2910,7 @@
           "rule_id": "ATRUSS-PIPE-008",
           "type": "UNPINNED_ACTION",
           "severity": "HIGH",
-          "message": "Job 'julia-benchmark' step 6 uses unpinned action 'julia-actions/setup-julia@v1'. Pin to a 40-character commit SHA.",
+          "message": "Job 'julia-benchmark' step 6 uses unpinned action 'julia-actions/setup-julia@v3'. Pin to a 40-character commit SHA.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/ci.yml",
           "start_line": 250,
@@ -2921,7 +2921,7 @@
           "rule_id": "ATRUSS-PIPE-008",
           "type": "UNPINNED_ACTION",
           "severity": "HIGH",
-          "message": "Job 'unit-tests' step 6 uses unpinned action 'codecov/codecov-action@v5'. Pin to a 40-character commit SHA.",
+          "message": "Job 'unit-tests' step 6 uses unpinned action 'codecov/codecov-action@v7'. Pin to a 40-character commit SHA.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/ci.yml",
           "start_line": 408,
@@ -3176,10 +3176,10 @@
           "runs-on": "ubuntu-latest",
           "steps": [
             {
-              "uses": "actions/checkout@v4"
+              "uses": "actions/checkout@v7"
             },
             {
-              "uses": "actions/setup-go@v4",
+              "uses": "actions/setup-go@v7",
               "with": {
                 "go-version": "stable"
               }
@@ -3190,7 +3190,7 @@
             },
             {
               "name": "Download previous benchmark data",
-              "uses": "actions/cache@v4",
+              "uses": "actions/cache@v6",
               "with": {
                 "path": "./cache",
                 "key": "${{ runner.os }}-benchmark"
@@ -3288,14 +3288,14 @@
           "runs-on": "ubuntu-latest",
           "steps": [
             {
-              "uses": "actions/checkout@v4"
+              "uses": "actions/checkout@v7"
             },
             {
               "name": "Cache Benchmark library",
-              "uses": "actions/cache@v4",
+              "uses": "actions/cache@v6",
               "with": {
                 "path": "examples/cpp/benchmark",
-                "key": "${{ runner.os }}-googlebenchmark-v1.5.0"
+                "key": "${{ runner.os }}-googlebenchmark-${{ hashFiles('examples/cpp/Makefile') }}"
               }
             },
             {
@@ -3422,10 +3422,10 @@
           "runs-on": "ubuntu-latest",
           "steps": [
             {
-              "uses": "actions/checkout@v4"
+              "uses": "actions/checkout@v7"
             },
             {
-              "uses": "actions/setup-go@v4",
+              "uses": "actions/setup-go@v7",
               "with": {
                 "go-version": "stable"
               }
@@ -3554,12 +3554,12 @@
           "runs-on": "ubuntu-latest",
           "steps": [
             {
-              "uses": "actions/checkout@v4"
+              "uses": "actions/checkout@v7"
             },
             {
-              "uses": "actions/setup-java@v4",
+              "uses": "actions/setup-java@v6",
               "with": {
-                "distribution": "adopt",
+                "distribution": "temurin",
                 "java-version": "11"
               }
             },
@@ -3713,24 +3713,24 @@
           },
           "steps": [
             {
-              "uses": "actions/checkout@v4"
+              "uses": "actions/checkout@v7"
             },
             {
-              "uses": "julia-actions/setup-julia@v1",
+              "uses": "julia-actions/setup-julia@v3",
               "with": {
                 "version": "${{ matrix.version }}",
                 "arch": "${{ matrix.arch }}"
               }
             },
             {
-              "uses": "actions/cache@v4",
+              "uses": "actions/cache@v6",
               "env": {
                 "cache-name": "cache-artifacts"
               },
               "with": {
                 "path": "~/.julia/artifacts",
-                "key": "runner.os−test−env.cache−name−{{ hashFiles('**/Project.toml') }}",
-                "restore-keys": "runner.os−test−\n${{ env.cache-name }}-\n${{ runner.os }}-test-\n${{ runner.os }}-\n"
+                "key": "${{ runner.os }}-test-${{ env.cache-name }}-${{ hashFiles('**/Project.toml') }}",
+                "restore-keys": "${{ runner.os }}-test-${{ env.cache-name }}-\n${{ runner.os }}-test-\n${{ runner.os }}-\n"
               }
             },
             {
@@ -3788,7 +3788,7 @@
         "max_depth": 0
       },
       "findings": [
-        "[HIGH] UNPINNED_ACTION: Job 'benchmark' step 2 uses unpinned action 'julia-actions/setup-julia@v1'. Pin to a 40-character commit SHA.",
+        "[HIGH] UNPINNED_ACTION: Job 'benchmark' step 2 uses unpinned action 'julia-actions/setup-julia@v3'. Pin to a 40-character commit SHA.",
         "[HIGH] UNPINNED_ACTION: Job 'benchmark' step 5 uses unpinned action 'benchmark-action/github-action-benchmark@v1'. Pin to a 40-character commit SHA.",
         "[HIGH] UNPINNED_ACTION: Job 'benchmark' step 6 uses unpinned action 'benchmark-action/github-action-benchmark@v1'. Pin to a 40-character commit SHA.",
         "[LOW] NO_TIMEOUT: Job 'benchmark' omits 'timeout-minutes', risking 360-minute hung runners."
@@ -3798,7 +3798,7 @@
           "rule_id": "ATRUSS-PIPE-008",
           "type": "UNPINNED_ACTION",
           "severity": "HIGH",
-          "message": "Job 'benchmark' step 2 uses unpinned action 'julia-actions/setup-julia@v1'. Pin to a 40-character commit SHA.",
+          "message": "Job 'benchmark' step 2 uses unpinned action 'julia-actions/setup-julia@v3'. Pin to a 40-character commit SHA.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/julia.yml",
           "start_line": 26,
@@ -3812,8 +3812,8 @@
           "message": "Job 'benchmark' step 5 uses unpinned action 'benchmark-action/github-action-benchmark@v1'. Pin to a 40-character commit SHA.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/julia.yml",
-          "start_line": 50,
-          "end_line": 50,
+          "start_line": 49,
+          "end_line": 49,
           "remediation": "Pin third-party actions to a full 40-character commit SHA (for example, uses: owner/action@<40-hex-sha> # v1.2.3)."
         },
         {
@@ -3823,8 +3823,8 @@
           "message": "Job 'benchmark' step 6 uses unpinned action 'benchmark-action/github-action-benchmark@v1'. Pin to a 40-character commit SHA.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/julia.yml",
-          "start_line": 65,
-          "end_line": 65,
+          "start_line": 64,
+          "end_line": 64,
           "remediation": "Pin third-party actions to a full 40-character commit SHA (for example, uses: owner/action@<40-hex-sha> # v1.2.3)."
         },
         {
@@ -3835,7 +3835,7 @@
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/julia.yml",
           "start_line": 12,
-          "end_line": 78,
+          "end_line": 77,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         }
       ],
@@ -3869,10 +3869,10 @@
           "runs-on": "ubuntu-latest",
           "steps": [
             {
-              "uses": "actions/checkout@v4"
+              "uses": "actions/checkout@v7"
             },
             {
-              "uses": "actions/setup-go@v4",
+              "uses": "actions/setup-go@v7",
               "with": {
                 "go-version": "stable"
               }
@@ -3883,7 +3883,7 @@
             },
             {
               "name": "Download previous benchmark data",
-              "uses": "actions/cache@v4",
+              "uses": "actions/cache@v6",
               "with": {
                 "path": "./cache",
                 "key": "${{ runner.os }}-benchmark"
@@ -3976,12 +3976,12 @@
           "runs-on": "ubuntu-latest",
           "steps": [
             {
-              "uses": "actions/checkout@v4"
+              "uses": "actions/checkout@v7"
             },
             {
-              "uses": "actions/setup-python@v5",
+              "uses": "actions/setup-python@v7",
               "with": {
-                "python-version": 3.9
+                "python-version": "3.15"
               }
             },
             {
@@ -4120,7 +4120,7 @@
           "runs-on": "ubuntu-latest",
           "steps": [
             {
-              "uses": "actions/checkout@v4"
+              "uses": "actions/checkout@v7"
             },
             {
               "run": "rustup toolchain update nightly && rustup default nightly"
@@ -4249,7 +4249,7 @@
           "runs-on": "ubuntu-latest",
           "steps": [
             {
-              "uses": "actions/checkout@v4"
+              "uses": "actions/checkout@v7"
             },
             {
               "run": "rustup toolchain update nightly && rustup default nightly"
@@ -4380,10 +4380,10 @@
           "runs-on": "ubuntu-latest",
           "steps": [
             {
-              "uses": "actions/checkout@v4"
+              "uses": "actions/checkout@v7"
             },
             {
-              "uses": "typesafegithub/github-actions-typing@v1"
+              "uses": "typesafegithub/github-actions-typing@v2"
             }
           ]
         }
@@ -4405,7 +4405,7 @@
         "max_depth": 0
       },
       "findings": [
-        "[HIGH] UNPINNED_ACTION: Job 'validate-typings' step 2 uses unpinned action 'typesafegithub/github-actions-typing@v1'. Pin to a 40-character commit SHA.",
+        "[HIGH] UNPINNED_ACTION: Job 'validate-typings' step 2 uses unpinned action 'typesafegithub/github-actions-typing@v2'. Pin to a 40-character commit SHA.",
         "[HIGH] EXCESSIVE_PERMISSIONS: Workflow omits explicit 'permissions:' block, inheriting default GITHUB_TOKEN permissions.",
         "[LOW] NO_TIMEOUT: Job 'validate-typings' omits 'timeout-minutes', risking 360-minute hung runners."
       ],
@@ -4414,7 +4414,7 @@
           "rule_id": "ATRUSS-PIPE-008",
           "type": "UNPINNED_ACTION",
           "severity": "HIGH",
-          "message": "Job 'validate-typings' step 2 uses unpinned action 'typesafegithub/github-actions-typing@v1'. Pin to a 40-character commit SHA.",
+          "message": "Job 'validate-typings' step 2 uses unpinned action 'typesafegithub/github-actions-typing@v2'. Pin to a 40-character commit SHA.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/validate-action-typings.yml",
           "start_line": 15,
@@ -4529,10 +4529,10 @@
     }
   ],
   "scorecard": {
-    "overall_score": 46.16,
+    "overall_score": 46.17,
     "overall_grade": "F",
-    "technical_debt_score": 53.84,
-    "remediation_hours": 159.73,
+    "technical_debt_score": 53.83,
+    "remediation_hours": 161.72,
     "dimensions": {
       "code_quality": {
         "name": "Code Quality",
@@ -4546,7 +4546,7 @@
         "score": 0.0,
         "grade": "F",
         "weight": 0.2,
-        "details": "vulnerabilities=55, secrets=0, pipeline_security_findings=32"
+        "details": "vulnerabilities=57, secrets=0, pipeline_security_findings=32"
       },
       "maintainability": {
         "name": "Maintainability",
@@ -4564,10 +4564,10 @@
       },
       "dependency_health": {
         "name": "Dependency Health",
-        "score": 97.73,
+        "score": 97.79,
         "grade": "A",
         "weight": 0.15,
-        "details": "dependencies=573, outdated=0, vulnerable=26, has_lockfile=True"
+        "details": "dependencies=566, outdated=0, vulnerable=25, has_lockfile=True"
       },
       "pipeline_health": {
         "name": "Pipeline Health",
@@ -4607,9 +4607,9 @@
     },
     {
       "name": "criterion",
-      "version": "",
+      "version": "0.8",
       "ecosystem": "cargo",
-      "purl": "pkg:cargo/criterion",
+      "purl": "pkg:cargo/criterion@0.8",
       "manifest_file": "examples/criterion-rs/Cargo.toml",
       "line": 10,
       "is_direct": true,
@@ -4620,9 +4620,9 @@
     },
     {
       "name": "org.openjdk.jmh:jmh-core",
-      "version": "1.29",
+      "version": "1.37",
       "ecosystem": "Maven",
-      "purl": "pkg:maven/org.openjdk.jmh/jmh-core@1.29",
+      "purl": "pkg:maven/org.openjdk.jmh/jmh-core@1.37",
       "manifest_file": "examples/java/pom.xml",
       "line": 49,
       "is_direct": true,
@@ -4633,9 +4633,9 @@
     },
     {
       "name": "org.openjdk.jmh:jmh-generator-annprocess",
-      "version": "1.29",
+      "version": "1.37",
       "ecosystem": "Maven",
-      "purl": "pkg:maven/org.openjdk.jmh/jmh-generator-annprocess@1.29",
+      "purl": "pkg:maven/org.openjdk.jmh/jmh-generator-annprocess@1.37",
       "manifest_file": "examples/java/pom.xml",
       "line": 54,
       "is_direct": true,
@@ -4645,10 +4645,10 @@
       "vulnerability_ids": []
     },
     {
-      "name": "atomicwrites",
-      "version": "1.3.0",
+      "name": "iniconfig",
+      "version": "2.3.1",
       "ecosystem": "PyPI",
-      "purl": "pkg:pypi/atomicwrites@1.3.0",
+      "purl": "pkg:pypi/iniconfig@2.3.1",
       "manifest_file": "examples/pytest/requirements.txt",
       "line": 1,
       "is_direct": true,
@@ -4658,10 +4658,10 @@
       "vulnerability_ids": []
     },
     {
-      "name": "attrs",
-      "version": "19.3.0",
+      "name": "packaging",
+      "version": "26.4",
       "ecosystem": "PyPI",
-      "purl": "pkg:pypi/attrs@19.3.0",
+      "purl": "pkg:pypi/packaging@26.4",
       "manifest_file": "examples/pytest/requirements.txt",
       "line": 2,
       "is_direct": true,
@@ -4671,10 +4671,10 @@
       "vulnerability_ids": []
     },
     {
-      "name": "importlib-metadata",
-      "version": "0.23",
+      "name": "pluggy",
+      "version": "1.7.0",
       "ecosystem": "PyPI",
-      "purl": "pkg:pypi/importlib-metadata@0.23",
+      "purl": "pkg:pypi/pluggy@1.7.0",
       "manifest_file": "examples/pytest/requirements.txt",
       "line": 3,
       "is_direct": true,
@@ -4684,10 +4684,10 @@
       "vulnerability_ids": []
     },
     {
-      "name": "more-itertools",
-      "version": "7.2.0",
+      "name": "py-cpuinfo2",
+      "version": "10.1.1",
       "ecosystem": "PyPI",
-      "purl": "pkg:pypi/more-itertools@7.2.0",
+      "purl": "pkg:pypi/py-cpuinfo2@10.1.1",
       "manifest_file": "examples/pytest/requirements.txt",
       "line": 4,
       "is_direct": true,
@@ -4697,10 +4697,10 @@
       "vulnerability_ids": []
     },
     {
-      "name": "packaging",
-      "version": "19.2",
+      "name": "pygments",
+      "version": "2.21.0",
       "ecosystem": "PyPI",
-      "purl": "pkg:pypi/packaging@19.2",
+      "purl": "pkg:pypi/pygments@2.21.0",
       "manifest_file": "examples/pytest/requirements.txt",
       "line": 5,
       "is_direct": true,
@@ -4710,10 +4710,10 @@
       "vulnerability_ids": []
     },
     {
-      "name": "pluggy",
-      "version": "0.13.0",
+      "name": "pytest",
+      "version": "9.2.0",
       "ecosystem": "PyPI",
-      "purl": "pkg:pypi/pluggy@0.13.0",
+      "purl": "pkg:pypi/pytest@9.2.0",
       "manifest_file": "examples/pytest/requirements.txt",
       "line": 6,
       "is_direct": true,
@@ -4723,106 +4723,12 @@
       "vulnerability_ids": []
     },
     {
-      "name": "py",
-      "version": "1.10.0",
+      "name": "pytest-benchmark",
+      "version": "5.3.1",
       "ecosystem": "PyPI",
-      "purl": "pkg:pypi/py@1.10.0",
+      "purl": "pkg:pypi/pytest-benchmark@5.3.1",
       "manifest_file": "examples/pytest/requirements.txt",
       "line": 7,
-      "is_direct": true,
-      "license": null,
-      "is_outdated": false,
-      "latest_version": null,
-      "vulnerability_ids": []
-    },
-    {
-      "name": "py-cpuinfo",
-      "version": "5.0.0",
-      "ecosystem": "PyPI",
-      "purl": "pkg:pypi/py-cpuinfo@5.0.0",
-      "manifest_file": "examples/pytest/requirements.txt",
-      "line": 8,
-      "is_direct": true,
-      "license": null,
-      "is_outdated": false,
-      "latest_version": null,
-      "vulnerability_ids": []
-    },
-    {
-      "name": "pyparsing",
-      "version": "2.4.5",
-      "ecosystem": "PyPI",
-      "purl": "pkg:pypi/pyparsing@2.4.5",
-      "manifest_file": "examples/pytest/requirements.txt",
-      "line": 9,
-      "is_direct": true,
-      "license": null,
-      "is_outdated": false,
-      "latest_version": null,
-      "vulnerability_ids": []
-    },
-    {
-      "name": "pytest",
-      "version": "5.2.4",
-      "ecosystem": "PyPI",
-      "purl": "pkg:pypi/pytest@5.2.4",
-      "manifest_file": "examples/pytest/requirements.txt",
-      "line": 10,
-      "is_direct": true,
-      "license": null,
-      "is_outdated": false,
-      "latest_version": null,
-      "vulnerability_ids": [
-        "GHSA-6w46-j5rx-g56g",
-        "PYSEC-2026-1845"
-      ]
-    },
-    {
-      "name": "pytest-benchmark",
-      "version": "3.2.2",
-      "ecosystem": "PyPI",
-      "purl": "pkg:pypi/pytest-benchmark@3.2.2",
-      "manifest_file": "examples/pytest/requirements.txt",
-      "line": 11,
-      "is_direct": true,
-      "license": null,
-      "is_outdated": false,
-      "latest_version": null,
-      "vulnerability_ids": []
-    },
-    {
-      "name": "six",
-      "version": "1.13.0",
-      "ecosystem": "PyPI",
-      "purl": "pkg:pypi/six@1.13.0",
-      "manifest_file": "examples/pytest/requirements.txt",
-      "line": 12,
-      "is_direct": true,
-      "license": null,
-      "is_outdated": false,
-      "latest_version": null,
-      "vulnerability_ids": []
-    },
-    {
-      "name": "wcwidth",
-      "version": "0.1.7",
-      "ecosystem": "PyPI",
-      "purl": "pkg:pypi/wcwidth@0.1.7",
-      "manifest_file": "examples/pytest/requirements.txt",
-      "line": 13,
-      "is_direct": true,
-      "license": null,
-      "is_outdated": false,
-      "latest_version": null,
-      "vulnerability_ids": []
-    },
-    {
-      "name": "zipp",
-      "version": "3.19.1",
-      "ecosystem": "PyPI",
-      "purl": "pkg:pypi/zipp@3.19.1",
-      "manifest_file": "examples/pytest/requirements.txt",
-      "line": 14,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -7925,7 +7831,13 @@
       "license": null,
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "GHSA-42h4-gpjh-8xhf",
+        "GHSA-5pwf-qwq7-cwxj",
+        "GHSA-67qx-9g9r-35qr",
+        "GHSA-f3vc-4w2g-4762",
+        "GHSA-pvqx-4ghw-x6gp"
+      ]
     },
     {
       "name": "electron-to-chromium",
@@ -8816,9 +8728,7 @@
       "license": null,
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": [
-        "GHSA-c6wh-w8c3-cv3g"
-      ]
+      "vulnerability_ids": []
     },
     {
       "name": "glob-parent",
@@ -12112,32 +12022,6 @@
   ],
   "vulnerabilities": [
     {
-      "id": "GHSA-6w46-j5rx-g56g",
-      "package": "pytest",
-      "purl": "pkg:pypi/pytest@5.2.4",
-      "installed_version": "5.2.4",
-      "fixed_version": null,
-      "severity": "MEDIUM",
-      "cvss_score": null,
-      "summary": "",
-      "reachability": "REACHABLE_FROM_RUNTIME",
-      "manifest_file": "examples/pytest/requirements.txt",
-      "line": 10
-    },
-    {
-      "id": "PYSEC-2026-1845",
-      "package": "pytest",
-      "purl": "pkg:pypi/pytest@5.2.4",
-      "installed_version": "5.2.4",
-      "fixed_version": null,
-      "severity": "MEDIUM",
-      "cvss_score": null,
-      "summary": "",
-      "reachability": "REACHABLE_FROM_RUNTIME",
-      "manifest_file": "examples/pytest/requirements.txt",
-      "line": 10
-    },
-    {
       "id": "GHSA-4x5r-pxfx-6jf8",
       "package": "@babel/core",
       "purl": "pkg:npm/%40babel/core@7.23.9",
@@ -12515,6 +12399,71 @@
       "line": 2815
     },
     {
+      "id": "GHSA-42h4-gpjh-8xhf",
+      "package": "domutils",
+      "purl": "pkg:npm/domutils@2.8.0",
+      "installed_version": "2.8.0",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "package-lock.json",
+      "line": 3056
+    },
+    {
+      "id": "GHSA-5pwf-qwq7-cwxj",
+      "package": "domutils",
+      "purl": "pkg:npm/domutils@2.8.0",
+      "installed_version": "2.8.0",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "package-lock.json",
+      "line": 3056
+    },
+    {
+      "id": "GHSA-67qx-9g9r-35qr",
+      "package": "domutils",
+      "purl": "pkg:npm/domutils@2.8.0",
+      "installed_version": "2.8.0",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "package-lock.json",
+      "line": 3056
+    },
+    {
+      "id": "GHSA-f3vc-4w2g-4762",
+      "package": "domutils",
+      "purl": "pkg:npm/domutils@2.8.0",
+      "installed_version": "2.8.0",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "package-lock.json",
+      "line": 3056
+    },
+    {
+      "id": "GHSA-pvqx-4ghw-x6gp",
+      "package": "domutils",
+      "purl": "pkg:npm/domutils@2.8.0",
+      "installed_version": "2.8.0",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "package-lock.json",
+      "line": 3056
+    },
+    {
       "id": "GHSA-g7r4-m6w7-qqqr",
       "package": "esbuild",
       "purl": "pkg:npm/esbuild@0.27.7",
@@ -12578,19 +12527,6 @@
       "reachability": "UNREACHABLE_DORMANT",
       "manifest_file": "package-lock.json",
       "line": 3491
-    },
-    {
-      "id": "GHSA-c6wh-w8c3-cv3g",
-      "package": "glob",
-      "purl": "pkg:npm/glob@7.2.3",
-      "installed_version": "7.2.3",
-      "fixed_version": null,
-      "severity": "MEDIUM",
-      "cvss_score": null,
-      "summary": "",
-      "reachability": "UNREACHABLE_DORMANT",
-      "manifest_file": "package-lock.json",
-      "line": 3911
     },
     {
       "id": "GHSA-2883-xcg3-v3hh",

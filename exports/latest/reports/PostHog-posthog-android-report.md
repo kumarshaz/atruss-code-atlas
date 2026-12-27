@@ -6,34 +6,34 @@ description: Arc42 and Pipeline report for PostHog/posthog-android
 # Repository Architecture Analysis: PostHog/posthog-android
 
 ## Metadata
-- **SHA**: `802a74667cbbe88d5613a9578467e259146981e5`
+- **SHA**: `8a772db9c4e9a09ef3dc117ee8ceedadbb133f3f`
 - **Primary Ecosystem**: Java
 
 ## Quality Metrics
 - **ast_engine**: tree-sitter
-- **avg_cognitive_complexity**: 12.01
-- **avg_cyclomatic_complexity**: 19.54
+- **avg_cognitive_complexity**: 14.88
+- **avg_cyclomatic_complexity**: 22.18
 - **component_count**: 3
 - **dead_code_count**: 6
 - **dead_code_symbols**: 6 entry(ies)
-- **duplication_pct**: 82.11
+- **duplication_pct**: 83.74
 - **file_complexities**: 25 entry(ies)
-- **files_analyzed**: 552
+- **files_analyzed**: 570
 - **fitness_passed**: False
 - **fitness_violation_count**: 3
 - **framework**: Spring Boot
 - **import_edges**: 100 entry(ies)
-- **loc**: 154439
-- **max_cognitive_complexity**: 1092
-- **max_cyclomatic_complexity**: 1129
-- **sloc**: 121444
-- **test_file_count**: 283
+- **loc**: 183307
+- **max_cognitive_complexity**: 1275
+- **max_cyclomatic_complexity**: 1299
+- **sloc**: 146743
+- **test_file_count**: 293
 
 # Architecture: PostHog/posthog-android
 
 ## Context
 - **Repository**: `PostHog/posthog-android`
-- **SHA**: `802a74667cbbe88d5613a9578467e259146981e5`
+- **SHA**: `8a772db9c4e9a09ef3dc117ee8ceedadbb133f3f`
 - **Ecosystem**: Java
 - **Framework**: Spring Boot
 
@@ -61,24 +61,24 @@ graph TD;
 
 ## 6-Dimension Repository Scorecard
 
-- **Overall Grade**: `F` (35.15/100)
-- **Technical Debt Score**: 64.85
-- **Estimated Remediation Effort**: 134.13h
+- **Overall Grade**: `F` (34.55/100)
+- **Technical Debt Score**: 65.45
+- **Estimated Remediation Effort**: 146.11h
 
 | Dimension | Grade | Score | Weight | Details |
 | :--- | :---: | :---: | :---: | :--- |
-| Code Quality | `F` | 8.00 | 0.20 | avg_cc=19.54, max_cc=1129, duplication=82.11%, dead_code=6 |
+| Code Quality | `F` | 8.00 | 0.20 | avg_cc=22.18, max_cc=1299, duplication=83.74%, dead_code=6 |
 | Dependency Health | `A` | 94.68 | 0.15 | dependencies=141, outdated=0, vulnerable=15, has_lockfile=True |
-| Maintainability | `F` | 15.97 | 0.15 | avg_cognitive=12.01, max_cognitive=1092, fitness_violations=3, oversized_files=19 |
+| Maintainability | `F` | 12.00 | 0.15 | avg_cognitive=14.88, max_cognitive=1275, fitness_violations=3, oversized_files=24 |
 | Pipeline Health | `F` | 43.00 | 0.15 | workflows=11, operational_antipatterns=13, parallel_branches=True |
-| Security | `F` | 0.00 | 0.20 | vulnerabilities=19, secrets=19, pipeline_security_findings=1 |
+| Security | `F` | 0.00 | 0.20 | vulnerabilities=19, secrets=20, pipeline_security_findings=2 |
 | Test Coverage | `C` | 70.00 | 0.15 | coverage=unavailable, ci_test_job=True, test_files_detected=True |
 
 ## Architecture Fitness & Workspace Boundaries
 
-- **[MEDIUM] `ATRUSS-ARCH-005` (COMPLEXITY_THRESHOLD)**: Repository duplication_pct (82.11) exceeds policy threshold (15.0).
-- **[MEDIUM] `ATRUSS-ARCH-005` (COMPLEXITY_THRESHOLD)**: Repository max_cognitive_complexity (1092.0) exceeds policy threshold (25.0).
-- **[MEDIUM] `ATRUSS-ARCH-005` (COMPLEXITY_THRESHOLD)**: Repository max_cyclomatic_complexity (1129.0) exceeds policy threshold (20.0).
+- **[MEDIUM] `ATRUSS-ARCH-005` (COMPLEXITY_THRESHOLD)**: Repository duplication_pct (83.74) exceeds policy threshold (15.0).
+- **[MEDIUM] `ATRUSS-ARCH-005` (COMPLEXITY_THRESHOLD)**: Repository max_cognitive_complexity (1275.0) exceeds policy threshold (25.0).
+- **[MEDIUM] `ATRUSS-ARCH-005` (COMPLEXITY_THRESHOLD)**: Repository max_cyclomatic_complexity (1299.0) exceeds policy threshold (20.0).
 
 ### Workspace Packages
 - **posthog** (`posthog`, react_ts_js, pnpm)
@@ -91,7 +91,7 @@ graph TD;
 
 ## Supply Chain Dependencies, Vulnerabilities & Secrets
 
-- **Dependencies Parsed**: 141 | **Vulnerabilities**: 19 | **Secrets**: 19
+- **Dependencies Parsed**: 141 | **Vulnerabilities**: 19 | **Secrets**: 20
 
 ### Known Vulnerabilities (OSV)
 - **[MEDIUM] `GHSA-269g-pwp5-87pp`** `junit:junit` `` (fixed: `none`, REACHABLE_FROM_RUNTIME)
@@ -120,6 +120,7 @@ graph TD;
 - **[HIGH] `ATRUSS-SEC-005`** at `posthog-android/src/test/resources/json/snapshots/session-replay-request.json:41` (`"api_key": "_6SG***REDACTED***"`)
 - **[HIGH] `ATRUSS-SEC-005`** at `posthog-samples/posthog-android-sample/src/main/java/com/posthog/android/sample/MyApp.kt:15` (`//        val projectToken = "_6SG***REDACTED***"`)
 - **[HIGH] `ATRUSS-SEC-005`** at `posthog-samples/posthog-android-sample/src/main/java/com/posthog/android/sample/MyApp.kt:20` (`//        val projectToken = "phc_***REDACTED***"`)
+- **[HIGH] `ATRUSS-SEC-005`** at `posthog/src/test/java/com/posthog/PostHogOkHttpInterceptorTest.kt:4784` (`val singleFieldTokenPayload = "\n+d***REDACTED***"`)
 - **[HIGH] `ATRUSS-SEC-005`** at `posthog/src/test/java/com/posthog/internal/PostHogSerializerTest.kt:100` (`"api_key": "_6SG***REDACTED***",`)
 - **[HIGH] `ATRUSS-SEC-005`** at `posthog/src/test/java/com/posthog/internal/PostHogSerializerTest.kt:235` (`"api_key": "_6SG***REDACTED***",`)
 - **[HIGH] `ATRUSS-SEC-005`** at `posthog/src/test/resources/json/basic-remote-config-features-disabled.json:2` (`"token": "phc_***REDACTED***",`)
@@ -297,7 +298,7 @@ graph TD;
     end
     pipeline_root --> wf_9_SDK_Compliance_Tests
   end
-  subgraph sg_grp_2_Release___Deploy["Release & Deploy (2 workflows · 8 jobs)"]
+  subgraph sg_grp_2_Release___Deploy["Release & Deploy (2 workflows · 9 jobs)"]
     direction TB
     subgraph sg_wf_7_Release_failure_notification["Release failure notification (1 jobs)"]
       direction TB
@@ -306,15 +307,15 @@ graph TD;
       wf_7_Release_failure_notification --> job_7_notify_failed
     end
     pipeline_root --> wf_7_Release_failure_notification
-    subgraph sg_wf_8_Release["Release (7 jobs)"]
+    subgraph sg_wf_8_Release["Release (8 jobs)"]
       direction TB
       wf_8_Release(["Trigger: Release"]):::atlasWorkflow
       job_8_check_changesets["check-changesets"]:::atlasJob
       job_8_prepare_release["prepare-release"]:::atlasJob
-      job_8_notify_approval_needed["notify-approval-needed"]:::atlasJob
+      job_8_dry_release["dry-release"]:::atlasJob
       wf_8_Release --> job_8_check_changesets
       job_8_check_changesets --> job_8_prepare_release
-      job_8_prepare_release --> job_8_notify_approval_needed
+      job_8_prepare_release --> job_8_dry_release
     end
     pipeline_root --> wf_8_Release
   end

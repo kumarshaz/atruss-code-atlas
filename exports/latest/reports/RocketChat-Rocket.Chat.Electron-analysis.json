@@ -1,19 +1,19 @@
 {
   "repository": "RocketChat/Rocket.Chat.Electron",
-  "sha": "9c639263936ba136db050ec2e2928341e4a7fb54",
+  "sha": "1b1d3e5336bdd6c890a6c9a38557a5023a0c218a",
   "ecosystem": "JavaScript/TypeScript",
   "metrics": {
-    "files_analyzed": 811,
-    "loc": 137801,
-    "sloc": 114572,
-    "component_count": 188,
-    "avg_cyclomatic_complexity": 3.44,
+    "files_analyzed": 902,
+    "loc": 161379,
+    "sloc": 134299,
+    "component_count": 197,
+    "avg_cyclomatic_complexity": 3.37,
     "max_cyclomatic_complexity": 126,
     "ast_engine": "tree-sitter",
-    "avg_cognitive_complexity": 3.29,
-    "max_cognitive_complexity": 199,
-    "duplication_pct": 86.26,
-    "dead_code_count": 28,
+    "avg_cognitive_complexity": 3.21,
+    "max_cognitive_complexity": 201,
+    "duplication_pct": 86.04,
+    "dead_code_count": 29,
     "dead_code_symbols": [
       {
         "name": "constructor",
@@ -24,6 +24,11 @@
         "name": "toMatchAppPath",
         "file": "src/.jest/setup.ts",
         "line": 7
+      },
+      {
+        "name": "Window",
+        "file": "src/documentViewerWindow/electronInPage.ts",
+        "line": 5
       },
       {
         "name": "initialize",
@@ -133,7 +138,7 @@
       {
         "name": "heading",
         "file": "src/ui/components/ServersView/MarkdownContent.tsx",
-        "line": 102
+        "line": 105
       },
       {
         "name": "initialize",
@@ -176,6 +181,12 @@
         "cognitive": 221
       },
       {
+        "file": "src/e2eeSearch/ipc.ts",
+        "loc": 831,
+        "cyclomatic": 123,
+        "cognitive": 217
+      },
+      {
         "file": "src/logViewerWindow/logViewerWindow.tsx",
         "loc": 1232,
         "cyclomatic": 130,
@@ -201,7 +212,7 @@
       },
       {
         "file": "src/ui/main/serverView/index.ts",
-        "loc": 1109,
+        "loc": 1113,
         "cyclomatic": 94,
         "cognitive": 169
       },
@@ -219,15 +230,15 @@
       },
       {
         "file": "src/logViewerWindow/ipc.ts",
-        "loc": 718,
-        "cyclomatic": 71,
-        "cognitive": 112
+        "loc": 711,
+        "cyclomatic": 70,
+        "cognitive": 110
       },
       {
         "file": "src/logging/index.ts",
-        "loc": 419,
-        "cyclomatic": 52,
-        "cognitive": 103
+        "loc": 428,
+        "cyclomatic": 54,
+        "cognitive": 107
       },
       {
         "file": "src/app/main/app.ts",
@@ -236,10 +247,28 @@
         "cognitive": 97
       },
       {
+        "file": "src/e2eeSearch/host.ts",
+        "loc": 455,
+        "cyclomatic": 43,
+        "cognitive": 94
+      },
+      {
+        "file": "src/deepLinks/main.ts",
+        "loc": 562,
+        "cyclomatic": 92,
+        "cognitive": 93
+      },
+      {
         "file": "src/notifications/main.ts",
         "loc": 593,
         "cyclomatic": 81,
         "cognitive": 90
+      },
+      {
+        "file": "src/e2eeSearch/engine.ts",
+        "loc": 532,
+        "cyclomatic": 76,
+        "cognitive": 84
       },
       {
         "file": "scripts/docsLinks.lib.ts",
@@ -248,14 +277,20 @@
         "cognitive": 84
       },
       {
-        "file": "src/deepLinks/main.ts",
-        "loc": 463,
-        "cyclomatic": 73,
+        "file": "src/e2eeSearch/settingsStore.ts",
+        "loc": 282,
+        "cyclomatic": 44,
+        "cognitive": 80
+      },
+      {
+        "file": "src/e2eeSearch/workerHandler.ts",
+        "loc": 386,
+        "cyclomatic": 50,
         "cognitive": 74
       },
       {
         "file": "src/ui/components/ServersView/ServerPane.tsx",
-        "loc": 386,
+        "loc": 387,
         "cyclomatic": 41,
         "cognitive": 74
       },
@@ -266,46 +301,16 @@
         "cognitive": 71
       },
       {
+        "file": "src/e2eeSearch/keyStore.ts",
+        "loc": 364,
+        "cyclomatic": 40,
+        "cognitive": 71
+      },
+      {
         "file": "src/telephony/diagnostics.ts",
         "loc": 458,
         "cyclomatic": 63,
         "cognitive": 70
-      },
-      {
-        "file": "src/ui/main/trayIcon.ts",
-        "loc": 644,
-        "cyclomatic": 61,
-        "cognitive": 67
-      },
-      {
-        "file": "src/logging/privacy.ts",
-        "loc": 358,
-        "cyclomatic": 52,
-        "cognitive": 67
-      },
-      {
-        "file": "src/servers/main.ts",
-        "loc": 293,
-        "cyclomatic": 48,
-        "cognitive": 62
-      },
-      {
-        "file": "src/ui/components/ServerInfoContent.tsx",
-        "loc": 408,
-        "cyclomatic": 42,
-        "cognitive": 61
-      },
-      {
-        "file": "src/ui/components/TabBar/WorkspaceTab.tsx",
-        "loc": 376,
-        "cyclomatic": 53,
-        "cognitive": 60
-      },
-      {
-        "file": "src/ui/main/serverView/uiPreview.ts",
-        "loc": 414,
-        "cyclomatic": 57,
-        "cognitive": 58
       }
     ],
     "import_edges": [
@@ -317,6 +322,21 @@
       {
         "source_file": ".claude/skills/boot-wedge-debug/cdp-eval.mjs",
         "target_symbol": "event",
+        "confidence": 0.8
+      },
+      {
+        "source_file": ".claude/skills/boot-wedge-debug/cdp-eval.mjs",
+        "target_symbol": "fetch",
+        "confidence": 0.8
+      },
+      {
+        "source_file": ".claude/skills/boot-wedge-debug/cdp-eval.mjs",
+        "target_symbol": "id",
+        "confidence": 0.8
+      },
+      {
+        "source_file": ".claude/skills/boot-wedge-debug/cdp-eval.mjs",
+        "target_symbol": "json",
         "confidence": 0.8
       },
       {
@@ -347,6 +367,11 @@
       {
         "source_file": ".claude/skills/boot-wedge-debug/cdp-eval.mjs",
         "target_symbol": "t",
+        "confidence": 0.8
+      },
+      {
+        "source_file": ".claude/skills/boot-wedge-debug/cdp-eval.mjs",
+        "target_symbol": "type",
         "confidence": 0.8
       },
       {
@@ -386,6 +411,16 @@
       },
       {
         "source_file": "qa/scripts/export-qase-csv.mjs",
+        "target_symbol": "expected",
+        "confidence": 0.8
+      },
+      {
+        "source_file": "qa/scripts/export-qase-csv.mjs",
+        "target_symbol": "file",
+        "confidence": 0.8
+      },
+      {
+        "source_file": "qa/scripts/export-qase-csv.mjs",
         "target_symbol": "fs",
         "confidence": 0.5
       },
@@ -396,7 +431,17 @@
       },
       {
         "source_file": "qa/scripts/export-qase-csv.mjs",
+        "target_symbol": "header",
+        "confidence": 0.8
+      },
+      {
+        "source_file": "qa/scripts/export-qase-csv.mjs",
         "target_symbol": "heading",
+        "confidence": 0.8
+      },
+      {
+        "source_file": "qa/scripts/export-qase-csv.mjs",
+        "target_symbol": "id",
         "confidence": 0.8
       },
       {
@@ -426,6 +471,11 @@
       },
       {
         "source_file": "qa/scripts/export-qase-csv.mjs",
+        "target_symbol": "step",
+        "confidence": 0.8
+      },
+      {
+        "source_file": "qa/scripts/export-qase-csv.mjs",
         "target_symbol": "value",
         "confidence": 0.8
       },
@@ -441,12 +491,32 @@
       },
       {
         "source_file": "qa/scripts/validate-flows.mjs",
+        "target_symbol": "file",
+        "confidence": 0.8
+      },
+      {
+        "source_file": "qa/scripts/validate-flows.mjs",
         "target_symbol": "fs",
         "confidence": 0.5
       },
       {
         "source_file": "qa/scripts/validate-flows.mjs",
         "target_symbol": "get",
+        "confidence": 0.8
+      },
+      {
+        "source_file": "qa/scripts/validate-flows.mjs",
+        "target_symbol": "has",
+        "confidence": 0.8
+      },
+      {
+        "source_file": "qa/scripts/validate-flows.mjs",
+        "target_symbol": "id",
+        "confidence": 0.8
+      },
+      {
+        "source_file": "qa/scripts/validate-flows.mjs",
+        "target_symbol": "ids",
         "confidence": 0.8
       },
       {
@@ -491,6 +561,11 @@
       },
       {
         "source_file": "rollup.config.mjs",
+        "target_symbol": "closed",
+        "confidence": 0.8
+      },
+      {
+        "source_file": "rollup.config.mjs",
         "target_symbol": "commonjs",
         "confidence": 0.5
       },
@@ -511,6 +586,16 @@
       },
       {
         "source_file": "rollup.config.mjs",
+        "target_symbol": "fetch",
+        "confidence": 0.8
+      },
+      {
+        "source_file": "rollup.config.mjs",
+        "target_symbol": "file",
+        "confidence": 0.8
+      },
+      {
+        "source_file": "rollup.config.mjs",
         "target_symbol": "finish",
         "confidence": 0.8
       },
@@ -526,8 +611,18 @@
       },
       {
         "source_file": "rollup.config.mjs",
+        "target_symbol": "has",
+        "confidence": 0.8
+      },
+      {
+        "source_file": "rollup.config.mjs",
+        "target_symbol": "id",
+        "confidence": 0.8
+      },
+      {
+        "source_file": "rollup.config.mjs",
         "target_symbol": "json",
-        "confidence": 0.5
+        "confidence": 1.0
       },
       {
         "source_file": "rollup.config.mjs",
@@ -567,7 +662,7 @@
       {
         "source_file": "rollup.config.mjs",
         "target_symbol": "spawn",
-        "confidence": 0.5
+        "confidence": 1.0
       },
       {
         "source_file": "rollup.config.mjs",
@@ -593,6 +688,11 @@
         "source_file": "scripts/bundleVersion.lib.spec.ts",
         "target_symbol": "parseBundleVersion",
         "confidence": 1.0
+      },
+      {
+        "source_file": "scripts/bundleVersion.lib.spec.ts",
+        "target_symbol": "toMatch",
+        "confidence": 0.8
       },
       {
         "source_file": "scripts/bundleVersion.lib.ts",
@@ -656,12 +756,22 @@
       },
       {
         "source_file": "scripts/check-bundle-externals.mjs",
+        "target_symbol": "fail",
+        "confidence": 0.8
+      },
+      {
+        "source_file": "scripts/check-bundle-externals.mjs",
         "target_symbol": "fileURLToPath",
         "confidence": 0.5
       },
       {
         "source_file": "scripts/check-bundle-externals.mjs",
         "target_symbol": "get",
+        "confidence": 0.8
+      },
+      {
+        "source_file": "scripts/check-bundle-externals.mjs",
+        "target_symbol": "has",
         "confidence": 0.8
       },
       {
@@ -701,116 +811,11 @@
       },
       {
         "source_file": "scripts/check-docs-links.ts",
-        "target_symbol": "git",
+        "target_symbol": "file",
         "confidence": 0.8
-      },
-      {
-        "source_file": "scripts/check-docs-links.ts",
-        "target_symbol": "isAgentInstructionFile",
-        "confidence": 1.0
-      },
-      {
-        "source_file": "scripts/check-docs-links.ts",
-        "target_symbol": "join",
-        "confidence": 0.5
-      },
-      {
-        "source_file": "scripts/check-i18n-coverage.ts",
-        "target_symbol": "checkI18nCoverage",
-        "confidence": 1.0
-      },
-      {
-        "source_file": "scripts/check-i18n-coverage.ts",
-        "target_symbol": "formatCoverageReport",
-        "confidence": 1.0
-      },
-      {
-        "source_file": "scripts/check-i18n-coverage.ts",
-        "target_symbol": "hasCoverageGaps",
-        "confidence": 1.0
-      },
-      {
-        "source_file": "scripts/check-ticket-keys.ts",
-        "target_symbol": "execFileSync",
-        "confidence": 0.5
-      },
-      {
-        "source_file": "scripts/check-ticket-keys.ts",
-        "target_symbol": "existsSync",
-        "confidence": 0.5
-      },
-      {
-        "source_file": "scripts/check-ticket-keys.ts",
-        "target_symbol": "findTicketKeys",
-        "confidence": 1.0
-      },
-      {
-        "source_file": "scripts/check-ticket-keys.ts",
-        "target_symbol": "key",
-        "confidence": 0.8
-      },
-      {
-        "source_file": "scripts/check-ticket-keys.ts",
-        "target_symbol": "readFileSync",
-        "confidence": 0.5
-      },
-      {
-        "source_file": "scripts/docsLinks.lib.spec.ts",
-        "target_symbol": "checkCodePaths",
-        "confidence": 1.0
-      },
-      {
-        "source_file": "scripts/docsLinks.lib.spec.ts",
-        "target_symbol": "checkLinks",
-        "confidence": 1.0
-      },
-      {
-        "source_file": "scripts/docsLinks.lib.spec.ts",
-        "target_symbol": "existsSync",
-        "confidence": 0.5
-      },
-      {
-        "source_file": "scripts/docsLinks.lib.spec.ts",
-        "target_symbol": "isAgentInstructionFile",
-        "confidence": 1.0
-      },
-      {
-        "source_file": "scripts/docsLinks.lib.spec.ts",
-        "target_symbol": "isIgnored",
-        "confidence": 0.8
-      },
-      {
-        "source_file": "scripts/docsLinks.lib.spec.ts",
-        "target_symbol": "join",
-        "confidence": 0.5
-      },
-      {
-        "source_file": "scripts/docsLinks.lib.spec.ts",
-        "target_symbol": "mkdirSync",
-        "confidence": 0.5
-      },
-      {
-        "source_file": "scripts/docsLinks.lib.spec.ts",
-        "target_symbol": "mkdtempSync",
-        "confidence": 0.5
-      },
-      {
-        "source_file": "scripts/docsLinks.lib.spec.ts",
-        "target_symbol": "slug",
-        "confidence": 1.0
-      },
-      {
-        "source_file": "scripts/docsLinks.lib.spec.ts",
-        "target_symbol": "tmpdir",
-        "confidence": 0.5
-      },
-      {
-        "source_file": "scripts/docsLinks.lib.spec.ts",
-        "target_symbol": "writeFileSync",
-        "confidence": 0.5
       }
     ],
-    "test_file_count": 319,
+    "test_file_count": 357,
     "framework": "React (Vite)",
     "fitness_passed": false,
     "fitness_violation_count": 4
@@ -2570,6 +2575,7 @@
         "CertificatesSection",
         "ExperimentalSection",
         "GeneralSection",
+        "LocalSearchSection",
         "PerformanceSection",
         "TelephonySection",
         "VideoCallsSection"
@@ -2737,6 +2743,19 @@
       ]
     },
     {
+      "name": "LocalSearchSection",
+      "type": "UI_COMPONENT",
+      "file": "src/settingsWindow/sections/LocalSearchSection.tsx",
+      "ecosystem": "react_ts_js",
+      "dependencies": [
+        "ClearE2eeSearchIndex",
+        "E2EE_SEARCH_INDEX_STATS_REFRESH_MS",
+        "E2EE_SEARCH_WARNING_FOLLOW_MS",
+        "E2eeSearchIndexStats",
+        "SettingGroupDivider"
+      ]
+    },
+    {
       "name": "PerformanceSection",
       "type": "UI_COMPONENT",
       "file": "src/settingsWindow/sections/PerformanceSection.tsx",
@@ -2785,6 +2804,7 @@
         "AddServerView",
         "ClearCacheDialog",
         "Dialog",
+        "E2eeSearchSettings",
         "OutlookCredentialsDialog",
         "ScreenSharingDialog",
         "SelectClientCertificateDialog",
@@ -3150,6 +3170,13 @@
       ]
     },
     {
+      "name": "ClearE2eeSearchIndex",
+      "type": "UI_COMPONENT",
+      "file": "src/ui/components/SettingsView/features/ClearE2eeSearchIndex.tsx",
+      "ecosystem": "react_ts_js",
+      "dependencies": []
+    },
+    {
       "name": "ClearPermittedScreenCaptureServers",
       "type": "UI_COMPONENT",
       "file": "src/ui/components/SettingsView/features/ClearPermittedScreenCaptureServers.tsx",
@@ -3191,6 +3218,27 @@
       "dependencies": [
         "SettingField"
       ]
+    },
+    {
+      "name": "E2EE_SEARCH_INDEX_STATS_REFRESH_MS",
+      "type": "UI_COMPONENT",
+      "file": "src/ui/components/SettingsView/features/E2eeSearchIndexStats.tsx",
+      "ecosystem": "react_ts_js",
+      "dependencies": []
+    },
+    {
+      "name": "E2EE_SEARCH_WARNING_FOLLOW_MS",
+      "type": "UI_COMPONENT",
+      "file": "src/ui/components/SettingsView/features/E2eeSearchIndexStats.tsx",
+      "ecosystem": "react_ts_js",
+      "dependencies": []
+    },
+    {
+      "name": "E2eeSearchIndexStats",
+      "type": "UI_COMPONENT",
+      "file": "src/ui/components/SettingsView/features/E2eeSearchIndexStats.tsx",
+      "ecosystem": "react_ts_js",
+      "dependencies": []
     },
     {
       "name": "FlashFrame",
@@ -3555,6 +3603,43 @@
       "file": "src/ui/components/SettingsView/features/thumbnailMetrics.ts",
       "ecosystem": "react_ts_js",
       "dependencies": []
+    },
+    {
+      "name": "PaceField",
+      "type": "UI_COMPONENT",
+      "file": "src/ui/components/SettingsView/features/E2eeSearchSettings/PaceField.tsx",
+      "ecosystem": "react_ts_js",
+      "dependencies": [
+        "SettingField"
+      ]
+    },
+    {
+      "name": "RoomsField",
+      "type": "UI_COMPONENT",
+      "file": "src/ui/components/SettingsView/features/E2eeSearchSettings/RoomsField.tsx",
+      "ecosystem": "react_ts_js",
+      "dependencies": []
+    },
+    {
+      "name": "ServerSettings",
+      "type": "UI_COMPONENT",
+      "file": "src/ui/components/SettingsView/features/E2eeSearchSettings/ServerSettings.tsx",
+      "ecosystem": "react_ts_js",
+      "dependencies": [
+        "PaceField",
+        "RoomsField",
+        "SettingGroupDivider",
+        "ToggleField"
+      ]
+    },
+    {
+      "name": "E2eeSearchSettings",
+      "type": "UI_COMPONENT",
+      "file": "src/ui/components/SettingsView/features/E2eeSearchSettings/index.tsx",
+      "ecosystem": "react_ts_js",
+      "dependencies": [
+        "ServerSettings"
+      ]
     },
     {
       "name": "Shell",
@@ -4854,31 +4939,31 @@
     }
   ],
   "scorecard": {
-    "overall_score": 46.83,
+    "overall_score": 46.89,
     "overall_grade": "F",
-    "technical_debt_score": 53.17,
-    "remediation_hours": 148.54,
+    "technical_debt_score": 53.11,
+    "remediation_hours": 158.74,
     "dimensions": {
       "code_quality": {
         "name": "Code Quality",
-        "score": 28.24,
+        "score": 28.52,
         "grade": "F",
         "weight": 0.2,
-        "details": "avg_cc=3.44, max_cc=126, duplication=86.26%, dead_code=28"
+        "details": "avg_cc=3.37, max_cc=126, duplication=86.04%, dead_code=29"
       },
       "security": {
         "name": "Security",
         "score": 0.0,
         "grade": "F",
         "weight": 0.2,
-        "details": "vulnerabilities=67, secrets=0, pipeline_security_findings=9"
+        "details": "vulnerabilities=68, secrets=3, pipeline_security_findings=9"
       },
       "maintainability": {
         "name": "Maintainability",
         "score": 25.0,
         "grade": "F",
         "weight": 0.15,
-        "details": "avg_cognitive=3.29, max_cognitive=199, fitness_violations=4, oversized_files=14"
+        "details": "avg_cognitive=3.21, max_cognitive=201, fitness_violations=4, oversized_files=16"
       },
       "test_coverage": {
         "name": "Test Coverage",
@@ -4889,10 +4974,10 @@
       },
       "dependency_health": {
         "name": "Dependency Health",
-        "score": 80.56,
+        "score": 80.6,
         "grade": "B",
         "weight": 0.15,
-        "details": "dependencies=124, outdated=0, vulnerable=11, has_lockfile=False"
+        "details": "dependencies=125, outdated=0, vulnerable=11, has_lockfile=False"
       },
       "pipeline_health": {
         "name": "Pipeline Health",
@@ -5072,6 +5157,7 @@
       "is_outdated": false,
       "latest_version": null,
       "vulnerability_ids": [
+        "GHSA-26pv-57r2-4g6r",
         "GHSA-35jp-ww65-95wh",
         "GHSA-3g43-6gmg-66jw",
         "GHSA-3p68-rc4w-qgx5",
@@ -5083,6 +5169,7 @@
         "GHSA-542g-h47m-68v8",
         "GHSA-5c9x-8gcm-mpgx",
         "GHSA-62hf-57xw-28j9",
+        "GHSA-6746-99mh-37fc",
         "GHSA-6chq-wfr3-2hj9",
         "GHSA-777c-7fjr-54vf",
         "GHSA-7q8q-rj6j-mhjq",
@@ -5109,12 +5196,25 @@
       ]
     },
     {
+      "name": "better-sqlite3-multiple-ciphers",
+      "version": "",
+      "ecosystem": "npm",
+      "purl": "pkg:npm/better-sqlite3-multiple-ciphers",
+      "manifest_file": "package.json",
+      "line": 74,
+      "is_direct": true,
+      "license": null,
+      "is_outdated": false,
+      "latest_version": null,
+      "vulnerability_ids": []
+    },
+    {
       "name": "detect-browsers",
       "version": "6.1.0",
       "ecosystem": "npm",
       "purl": "pkg:npm/detect-browsers@6.1.0",
       "manifest_file": "package.json",
-      "line": 74,
+      "line": 75,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -5127,7 +5227,7 @@
       "ecosystem": "npm",
       "purl": "pkg:npm/dompurify@3.3.3",
       "manifest_file": "package.json",
-      "line": 75,
+      "line": 76,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -5160,7 +5260,7 @@
       "ecosystem": "npm",
       "purl": "pkg:npm/electron-dl@4.0.0",
       "manifest_file": "package.json",
-      "line": 76,
+      "line": 77,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -5173,7 +5273,7 @@
       "ecosystem": "npm",
       "purl": "pkg:npm/electron-log@5.4.3",
       "manifest_file": "package.json",
-      "line": 77,
+      "line": 78,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -5186,7 +5286,7 @@
       "ecosystem": "npm",
       "purl": "pkg:npm/electron-store@8.1.0",
       "manifest_file": "package.json",
-      "line": 78,
+      "line": 79,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -5199,7 +5299,7 @@
       "ecosystem": "npm",
       "purl": "pkg:npm/electron-updater@6.3.9",
       "manifest_file": "package.json",
-      "line": 79,
+      "line": 80,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -5212,7 +5312,7 @@
       "ecosystem": "npm",
       "purl": "pkg:npm/ews-javascript-api@0.13.2",
       "manifest_file": "package.json",
-      "line": 80,
+      "line": 81,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -5225,7 +5325,7 @@
       "ecosystem": "npm",
       "purl": "pkg:npm/github-markdown-css@5.9.0",
       "manifest_file": "package.json",
-      "line": 81,
+      "line": 82,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -5238,7 +5338,7 @@
       "ecosystem": "npm",
       "purl": "pkg:npm/highlight.js@11.11.1",
       "manifest_file": "package.json",
-      "line": 82,
+      "line": 83,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -5251,7 +5351,7 @@
       "ecosystem": "npm",
       "purl": "pkg:npm/i18next@23.7.16",
       "manifest_file": "package.json",
-      "line": 83,
+      "line": 84,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -5266,7 +5366,7 @@
       "ecosystem": "npm",
       "purl": "pkg:npm/jsonwebtoken@9.0.2",
       "manifest_file": "package.json",
-      "line": 84,
+      "line": 85,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -5279,7 +5379,7 @@
       "ecosystem": "npm",
       "purl": "pkg:npm/marked@17.0.5",
       "manifest_file": "package.json",
-      "line": 85,
+      "line": 86,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -5292,7 +5392,7 @@
       "ecosystem": "npm",
       "purl": "pkg:npm/marked-highlight@2.2.3",
       "manifest_file": "package.json",
-      "line": 86,
+      "line": 87,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -5305,7 +5405,7 @@
       "ecosystem": "npm",
       "purl": "pkg:npm/moment@2.30.1",
       "manifest_file": "package.json",
-      "line": 87,
+      "line": 88,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -5320,7 +5420,7 @@
       "ecosystem": "npm",
       "purl": "pkg:npm/react@19.2.7",
       "manifest_file": "package.json",
-      "line": 88,
+      "line": 89,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -5333,7 +5433,7 @@
       "ecosystem": "npm",
       "purl": "pkg:npm/react-dom@19.2.7",
       "manifest_file": "package.json",
-      "line": 89,
+      "line": 90,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -5346,7 +5446,7 @@
       "ecosystem": "npm",
       "purl": "pkg:npm/react-hook-form@7.80.0",
       "manifest_file": "package.json",
-      "line": 90,
+      "line": 91,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -5359,7 +5459,7 @@
       "ecosystem": "npm",
       "purl": "pkg:npm/react-i18next@15.7.4",
       "manifest_file": "package.json",
-      "line": 91,
+      "line": 92,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -5372,7 +5472,7 @@
       "ecosystem": "npm",
       "purl": "pkg:npm/react-keyed-flatten-children@3.0.0",
       "manifest_file": "package.json",
-      "line": 92,
+      "line": 93,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -5385,7 +5485,7 @@
       "ecosystem": "npm",
       "purl": "pkg:npm/react-redux@9.3.0",
       "manifest_file": "package.json",
-      "line": 93,
+      "line": 94,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -5398,7 +5498,7 @@
       "ecosystem": "npm",
       "purl": "pkg:npm/react-virtuoso@4.18.10",
       "manifest_file": "package.json",
-      "line": 94,
+      "line": 95,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -5411,7 +5511,7 @@
       "ecosystem": "npm",
       "purl": "pkg:npm/redux@5.0.1",
       "manifest_file": "package.json",
-      "line": 95,
+      "line": 96,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -5424,7 +5524,7 @@
       "ecosystem": "npm",
       "purl": "pkg:npm/reselect@5.0.1",
       "manifest_file": "package.json",
-      "line": 96,
+      "line": 97,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -5437,7 +5537,7 @@
       "ecosystem": "npm",
       "purl": "pkg:npm/rimraf@5.0.7",
       "manifest_file": "package.json",
-      "line": 97,
+      "line": 98,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -5450,7 +5550,7 @@
       "ecosystem": "npm",
       "purl": "pkg:npm/semver@7.5.4",
       "manifest_file": "package.json",
-      "line": 98,
+      "line": 99,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -5465,7 +5565,7 @@
       "ecosystem": "npm",
       "purl": "pkg:npm/%40babel/core@7.23.9",
       "manifest_file": "package.json",
-      "line": 101,
+      "line": 102,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -5480,7 +5580,7 @@
       "ecosystem": "npm",
       "purl": "pkg:npm/%40babel/eslint-parser@7.23.3",
       "manifest_file": "package.json",
-      "line": 102,
+      "line": 103,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -5493,7 +5593,7 @@
       "ecosystem": "npm",
       "purl": "pkg:npm/%40babel/plugin-proposal-class-properties@7.18.6",
       "manifest_file": "package.json",
-      "line": 103,
+      "line": 104,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -5506,7 +5606,7 @@
       "ecosystem": "npm",
       "purl": "pkg:npm/%40babel/plugin-proposal-function-bind@7.23.3",
       "manifest_file": "package.json",
-      "line": 104,
+      "line": 105,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -5519,7 +5619,7 @@
       "ecosystem": "npm",
       "purl": "pkg:npm/%40babel/preset-env@7.23.7",
       "manifest_file": "package.json",
-      "line": 105,
+      "line": 106,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -5532,7 +5632,7 @@
       "ecosystem": "npm",
       "purl": "pkg:npm/%40babel/preset-react@7.23.3",
       "manifest_file": "package.json",
-      "line": 106,
+      "line": 107,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -5545,7 +5645,7 @@
       "ecosystem": "npm",
       "purl": "pkg:npm/%40babel/preset-typescript@7.23.3",
       "manifest_file": "package.json",
-      "line": 107,
+      "line": 108,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -5558,7 +5658,7 @@
       "ecosystem": "npm",
       "purl": "pkg:npm/%40electron/fuses@1.8.0",
       "manifest_file": "package.json",
-      "line": 108,
+      "line": 109,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -5571,7 +5671,7 @@
       "ecosystem": "npm",
       "purl": "pkg:npm/%40fiahfy/icns-convert@0.0.12",
       "manifest_file": "package.json",
-      "line": 109,
+      "line": 110,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -5584,7 +5684,7 @@
       "ecosystem": "npm",
       "purl": "pkg:npm/%40fiahfy/ico-convert@0.0.12",
       "manifest_file": "package.json",
-      "line": 110,
+      "line": 111,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -5597,7 +5697,7 @@
       "ecosystem": "npm",
       "purl": "pkg:npm/%40kayahr/jest-electron-runner@29.14.0",
       "manifest_file": "package.json",
-      "line": 111,
+      "line": 112,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -5610,7 +5710,7 @@
       "ecosystem": "npm",
       "purl": "pkg:npm/%40rocket.chat/eslint-config@0.7.0",
       "manifest_file": "package.json",
-      "line": 112,
+      "line": 113,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -5623,7 +5723,7 @@
       "ecosystem": "npm",
       "purl": "pkg:npm/%40rocket.chat/prettier-config@0.31.25",
       "manifest_file": "package.json",
-      "line": 113,
+      "line": 114,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -5636,7 +5736,7 @@
       "ecosystem": "npm",
       "purl": "pkg:npm/%40rollup/plugin-babel@6.0.4",
       "manifest_file": "package.json",
-      "line": 114,
+      "line": 115,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -5649,7 +5749,7 @@
       "ecosystem": "npm",
       "purl": "pkg:npm/%40rollup/plugin-commonjs@25.0.7",
       "manifest_file": "package.json",
-      "line": 115,
+      "line": 116,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -5662,7 +5762,7 @@
       "ecosystem": "npm",
       "purl": "pkg:npm/%40rollup/plugin-json@6.1.0",
       "manifest_file": "package.json",
-      "line": 116,
+      "line": 117,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -5675,7 +5775,7 @@
       "ecosystem": "npm",
       "purl": "pkg:npm/%40rollup/plugin-node-resolve@15.2.3",
       "manifest_file": "package.json",
-      "line": 117,
+      "line": 118,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -5688,7 +5788,7 @@
       "ecosystem": "npm",
       "purl": "pkg:npm/%40rollup/plugin-replace@5.0.5",
       "manifest_file": "package.json",
-      "line": 118,
+      "line": 119,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -5701,7 +5801,7 @@
       "ecosystem": "npm",
       "purl": "pkg:npm/%40testing-library/dom@10.4.1",
       "manifest_file": "package.json",
-      "line": 119,
+      "line": 120,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -5714,7 +5814,7 @@
       "ecosystem": "npm",
       "purl": "pkg:npm/%40testing-library/jest-dom@6.9.1",
       "manifest_file": "package.json",
-      "line": 120,
+      "line": 121,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -5727,7 +5827,7 @@
       "ecosystem": "npm",
       "purl": "pkg:npm/%40testing-library/react@16.3.2",
       "manifest_file": "package.json",
-      "line": 121,
+      "line": 122,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -5740,7 +5840,7 @@
       "ecosystem": "npm",
       "purl": "pkg:npm/%40testing-library/user-event@14.5.2",
       "manifest_file": "package.json",
-      "line": 122,
+      "line": 123,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -5753,7 +5853,7 @@
       "ecosystem": "npm",
       "purl": "pkg:npm/%40types/archiver@7.0.0",
       "manifest_file": "package.json",
-      "line": 123,
+      "line": 124,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -5766,7 +5866,7 @@
       "ecosystem": "npm",
       "purl": "pkg:npm/%40types/dompurify@3.2.0",
       "manifest_file": "package.json",
-      "line": 124,
+      "line": 125,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -5779,7 +5879,7 @@
       "ecosystem": "npm",
       "purl": "pkg:npm/%40types/electron-devtools-installer@2.2.5",
       "manifest_file": "package.json",
-      "line": 125,
+      "line": 126,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -5792,7 +5892,7 @@
       "ecosystem": "npm",
       "purl": "pkg:npm/%40types/jest@29.5.11",
       "manifest_file": "package.json",
-      "line": 126,
+      "line": 127,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -5805,7 +5905,7 @@
       "ecosystem": "npm",
       "purl": "pkg:npm/%40types/jsonwebtoken@9.0.5",
       "manifest_file": "package.json",
-      "line": 127,
+      "line": 128,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -5818,7 +5918,7 @@
       "ecosystem": "npm",
       "purl": "pkg:npm/%40types/node@25.0.10",
       "manifest_file": "package.json",
-      "line": 128,
+      "line": 129,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -5831,7 +5931,7 @@
       "ecosystem": "npm",
       "purl": "pkg:npm/%40types/react@19.2.17",
       "manifest_file": "package.json",
-      "line": 129,
+      "line": 130,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -5844,7 +5944,7 @@
       "ecosystem": "npm",
       "purl": "pkg:npm/%40types/react-dom@19.2.3",
       "manifest_file": "package.json",
-      "line": 130,
+      "line": 131,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -5857,7 +5957,7 @@
       "ecosystem": "npm",
       "purl": "pkg:npm/%40typescript-eslint/eslint-plugin@6.17.0",
       "manifest_file": "package.json",
-      "line": 131,
+      "line": 132,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -5870,7 +5970,7 @@
       "ecosystem": "npm",
       "purl": "pkg:npm/%40typescript-eslint/parser@6.17.0",
       "manifest_file": "package.json",
-      "line": 132,
+      "line": 133,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -5883,7 +5983,7 @@
       "ecosystem": "npm",
       "purl": "pkg:npm/builtin-modules@3.3.0",
       "manifest_file": "package.json",
-      "line": 133,
+      "line": 134,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -5896,7 +5996,7 @@
       "ecosystem": "npm",
       "purl": "pkg:npm/chokidar@3.5.3",
       "manifest_file": "package.json",
-      "line": 134,
+      "line": 135,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -5909,7 +6009,7 @@
       "ecosystem": "npm",
       "purl": "pkg:npm/conventional-changelog-cli@4.1.0",
       "manifest_file": "package.json",
-      "line": 135,
+      "line": 136,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -5922,7 +6022,7 @@
       "ecosystem": "npm",
       "purl": "pkg:npm/convert-svg-to-png@0.6.4",
       "manifest_file": "package.json",
-      "line": 136,
+      "line": 137,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -5935,7 +6035,7 @@
       "ecosystem": "npm",
       "purl": "pkg:npm/electron@43.9.2",
       "manifest_file": "package.json",
-      "line": 137,
+      "line": 138,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -5948,7 +6048,7 @@
       "ecosystem": "npm",
       "purl": "pkg:npm/electron-builder@26.0.3",
       "manifest_file": "package.json",
-      "line": 138,
+      "line": 139,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -5961,7 +6061,7 @@
       "ecosystem": "npm",
       "purl": "pkg:npm/electron-devtools-installer@3.2.0",
       "manifest_file": "package.json",
-      "line": 139,
+      "line": 140,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -5974,7 +6074,7 @@
       "ecosystem": "npm",
       "purl": "pkg:npm/electron-notarize@1.2.2",
       "manifest_file": "package.json",
-      "line": 140,
+      "line": 141,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -5987,7 +6087,7 @@
       "ecosystem": "npm",
       "purl": "pkg:npm/eslint@8.56.0",
       "manifest_file": "package.json",
-      "line": 141,
+      "line": 142,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -6000,7 +6100,7 @@
       "ecosystem": "npm",
       "purl": "pkg:npm/eslint-config-prettier@9.1.0",
       "manifest_file": "package.json",
-      "line": 142,
+      "line": 143,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -6013,7 +6113,7 @@
       "ecosystem": "npm",
       "purl": "pkg:npm/eslint-import-resolver-typescript@3.6.1",
       "manifest_file": "package.json",
-      "line": 143,
+      "line": 144,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -6026,7 +6126,7 @@
       "ecosystem": "npm",
       "purl": "pkg:npm/eslint-plugin-import@2.26.0",
       "manifest_file": "package.json",
-      "line": 144,
+      "line": 145,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -6039,7 +6139,7 @@
       "ecosystem": "npm",
       "purl": "pkg:npm/eslint-plugin-prettier@5.1.2",
       "manifest_file": "package.json",
-      "line": 145,
+      "line": 146,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -6052,7 +6152,7 @@
       "ecosystem": "npm",
       "purl": "pkg:npm/eslint-plugin-react@7.33.2",
       "manifest_file": "package.json",
-      "line": 146,
+      "line": 147,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -6065,7 +6165,7 @@
       "ecosystem": "npm",
       "purl": "pkg:npm/eslint-plugin-react-hooks@4.6.0",
       "manifest_file": "package.json",
-      "line": 147,
+      "line": 148,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -6078,7 +6178,7 @@
       "ecosystem": "npm",
       "purl": "pkg:npm/jest@29.7.0",
       "manifest_file": "package.json",
-      "line": 148,
+      "line": 149,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -6091,7 +6191,7 @@
       "ecosystem": "npm",
       "purl": "pkg:npm/jest-environment-jsdom@29.7.0",
       "manifest_file": "package.json",
-      "line": 149,
+      "line": 150,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -6104,7 +6204,7 @@
       "ecosystem": "npm",
       "purl": "pkg:npm/jimp@0.22.10",
       "manifest_file": "package.json",
-      "line": 150,
+      "line": 151,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -6117,7 +6217,7 @@
       "ecosystem": "npm",
       "purl": "pkg:npm/nock@14.0.0",
       "manifest_file": "package.json",
-      "line": 151,
+      "line": 152,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -6130,7 +6230,7 @@
       "ecosystem": "npm",
       "purl": "pkg:npm/npm-run-all@4.1.5",
       "manifest_file": "package.json",
-      "line": 152,
+      "line": 153,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -6143,7 +6243,7 @@
       "ecosystem": "npm",
       "purl": "pkg:npm/patch-package@8.0.0",
       "manifest_file": "package.json",
-      "line": 153,
+      "line": 154,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -6156,7 +6256,7 @@
       "ecosystem": "npm",
       "purl": "pkg:npm/prettier@3.2.5",
       "manifest_file": "package.json",
-      "line": 154,
+      "line": 155,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -6169,7 +6269,7 @@
       "ecosystem": "npm",
       "purl": "pkg:npm/puppeteer@23.1.1",
       "manifest_file": "package.json",
-      "line": 155,
+      "line": 156,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -6182,7 +6282,7 @@
       "ecosystem": "npm",
       "purl": "pkg:npm/rollup@4.32.0",
       "manifest_file": "package.json",
-      "line": 156,
+      "line": 157,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -6197,7 +6297,7 @@
       "ecosystem": "npm",
       "purl": "pkg:npm/rollup-plugin-copy@3.5.0",
       "manifest_file": "package.json",
-      "line": 157,
+      "line": 158,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -6210,7 +6310,7 @@
       "ecosystem": "npm",
       "purl": "pkg:npm/ts-jest@29.4.12",
       "manifest_file": "package.json",
-      "line": 158,
+      "line": 159,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -6223,7 +6323,7 @@
       "ecosystem": "npm",
       "purl": "pkg:npm/ts-node@10.9.2",
       "manifest_file": "package.json",
-      "line": 159,
+      "line": 160,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -6236,7 +6336,7 @@
       "ecosystem": "npm",
       "purl": "pkg:npm/typescript@5.7.3",
       "manifest_file": "package.json",
-      "line": 160,
+      "line": 161,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -6249,7 +6349,7 @@
       "ecosystem": "npm",
       "purl": "pkg:npm/xvfb-maybe@0.2.1",
       "manifest_file": "package.json",
-      "line": 161,
+      "line": 162,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -6262,7 +6362,7 @@
       "ecosystem": "npm",
       "purl": "pkg:npm/yaml@1.10.2",
       "manifest_file": "package.json",
-      "line": 162,
+      "line": 163,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -6556,8 +6656,7 @@
       "is_outdated": false,
       "latest_version": null,
       "vulnerability_ids": [
-        "GHSA-3g3m-2fjr-6pw4",
-        "GHSA-c6wh-w8c3-cv3g"
+        "GHSA-3g3m-2fjr-6pw4"
       ]
     },
     {
@@ -6596,6 +6695,19 @@
     }
   ],
   "vulnerabilities": [
+    {
+      "id": "GHSA-26pv-57r2-4g6r",
+      "package": "axios",
+      "purl": "pkg:npm/axios@1.13.6",
+      "installed_version": "1.13.6",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "package.json",
+      "line": 73
+    },
     {
       "id": "GHSA-35jp-ww65-95wh",
       "package": "axios",
@@ -6728,6 +6840,19 @@
     },
     {
       "id": "GHSA-62hf-57xw-28j9",
+      "package": "axios",
+      "purl": "pkg:npm/axios@1.13.6",
+      "installed_version": "1.13.6",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "package.json",
+      "line": 73
+    },
+    {
+      "id": "GHSA-6746-99mh-37fc",
       "package": "axios",
       "purl": "pkg:npm/axios@1.13.6",
       "installed_version": "1.13.6",
@@ -7049,7 +7174,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "package.json",
-      "line": 75
+      "line": 76
     },
     {
       "id": "GHSA-55q2-fjhq-7xh7",
@@ -7062,7 +7187,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "package.json",
-      "line": 75
+      "line": 76
     },
     {
       "id": "GHSA-6688-9rhm-gjv2",
@@ -7075,7 +7200,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "package.json",
-      "line": 75
+      "line": 76
     },
     {
       "id": "GHSA-76mc-f452-cxcm",
@@ -7088,7 +7213,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "package.json",
-      "line": 75
+      "line": 76
     },
     {
       "id": "GHSA-c2j3-45gr-mqc4",
@@ -7101,7 +7226,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "package.json",
-      "line": 75
+      "line": 76
     },
     {
       "id": "GHSA-c6gr-qvv4-5v3f",
@@ -7114,7 +7239,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "package.json",
-      "line": 75
+      "line": 76
     },
     {
       "id": "GHSA-cmwh-pvxp-8882",
@@ -7127,7 +7252,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "package.json",
-      "line": 75
+      "line": 76
     },
     {
       "id": "GHSA-crv5-9vww-q3g8",
@@ -7140,7 +7265,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "package.json",
-      "line": 75
+      "line": 76
     },
     {
       "id": "GHSA-gvmj-g25r-r7wr",
@@ -7153,7 +7278,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "package.json",
-      "line": 75
+      "line": 76
     },
     {
       "id": "GHSA-h7mw-gpvr-xq4m",
@@ -7166,7 +7291,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "package.json",
-      "line": 75
+      "line": 76
     },
     {
       "id": "GHSA-hpcv-96wg-7vj8",
@@ -7179,7 +7304,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "package.json",
-      "line": 75
+      "line": 76
     },
     {
       "id": "GHSA-hrxw-jjj6-2g2j",
@@ -7192,7 +7317,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "package.json",
-      "line": 75
+      "line": 76
     },
     {
       "id": "GHSA-mrv2-3pqr-j5jr",
@@ -7205,7 +7330,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "package.json",
-      "line": 75
+      "line": 76
     },
     {
       "id": "GHSA-qm7q-q8h9-jg8q",
@@ -7218,7 +7343,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "package.json",
-      "line": 75
+      "line": 76
     },
     {
       "id": "GHSA-r47g-fvhr-h676",
@@ -7231,7 +7356,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "package.json",
-      "line": 75
+      "line": 76
     },
     {
       "id": "GHSA-rp9w-3fw7-7cwq",
@@ -7244,7 +7369,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "package.json",
-      "line": 75
+      "line": 76
     },
     {
       "id": "GHSA-v9jr-rg53-9pgp",
@@ -7257,7 +7382,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "package.json",
-      "line": 75
+      "line": 76
     },
     {
       "id": "GHSA-vxr8-fq34-vvx9",
@@ -7270,7 +7395,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "package.json",
-      "line": 75
+      "line": 76
     },
     {
       "id": "GHSA-x4vx-rjvf-j5p4",
@@ -7283,7 +7408,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "package.json",
-      "line": 75
+      "line": 76
     },
     {
       "id": "GHSA-6jcc-5g8w-32mx",
@@ -7296,7 +7421,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "package.json",
-      "line": 83
+      "line": 84
     },
     {
       "id": "GHSA-4p3w-j4w9-5jqw",
@@ -7309,7 +7434,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "package.json",
-      "line": 87
+      "line": 88
     },
     {
       "id": "GHSA-rfgr-cjwv-66j6",
@@ -7322,7 +7447,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "package.json",
-      "line": 98
+      "line": 99
     },
     {
       "id": "GHSA-4x5r-pxfx-6jf8",
@@ -7335,7 +7460,7 @@
       "summary": "",
       "reachability": "UNREACHABLE_DORMANT",
       "manifest_file": "package.json",
-      "line": 101
+      "line": 102
     },
     {
       "id": "GHSA-mw96-cpmx-2vgc",
@@ -7348,7 +7473,7 @@
       "summary": "",
       "reachability": "UNREACHABLE_DORMANT",
       "manifest_file": "package.json",
-      "line": 156
+      "line": 157
     },
     {
       "id": "GHSA-48c2-rrv3-qjmp",
@@ -7361,23 +7486,10 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "package.json",
-      "line": 162
+      "line": 163
     },
     {
       "id": "GHSA-3g3m-2fjr-6pw4",
-      "package": "glob",
-      "purl": "pkg:npm/glob@11.1.0",
-      "installed_version": "11.1.0",
-      "fixed_version": null,
-      "severity": "MEDIUM",
-      "cvss_score": null,
-      "summary": "",
-      "reachability": "REACHABLE_FROM_RUNTIME",
-      "manifest_file": "workspaces/desktop-release-action/package.json",
-      "line": 35
-    },
-    {
-      "id": "GHSA-c6wh-w8c3-cv3g",
       "package": "glob",
       "purl": "pkg:npm/glob@11.1.0",
       "installed_version": "11.1.0",
@@ -7468,7 +7580,41 @@
       "line": 37
     }
   ],
-  "secrets": [],
+  "secrets": [
+    {
+      "rule_id": "ATRUSS-SEC-005",
+      "type": "HIGH_ENTROPY_SECRET",
+      "severity": "HIGH",
+      "file_source": "src/i18n/ja.i18n.json",
+      "start_line": 214,
+      "end_line": 214,
+      "redacted_snippet": "\"keychain-timeout\": \"システム***REDACTED***\",",
+      "entropy": 5.7746,
+      "message": "High-entropy credential candidate (H=5.77 > 4.5) detected."
+    },
+    {
+      "rule_id": "ATRUSS-SEC-005",
+      "type": "HIGH_ENTROPY_SECRET",
+      "severity": "HIGH",
+      "file_source": "src/i18n/zh-CN.i18n.json",
+      "start_line": 263,
+      "end_line": 263,
+      "redacted_snippet": "\"keychain-timeout\": \"系统密钥***REDACTED***\",",
+      "entropy": 5.2197,
+      "message": "High-entropy credential candidate (H=5.22 > 4.5) detected."
+    },
+    {
+      "rule_id": "ATRUSS-SEC-005",
+      "type": "HIGH_ENTROPY_SECRET",
+      "severity": "HIGH",
+      "file_source": "src/i18n/zh-TW.i18n.json",
+      "start_line": 180,
+      "end_line": 180,
+      "redacted_snippet": "\"keychain-timeout\": \"系統金鑰***REDACTED***\",",
+      "entropy": 5.24,
+      "message": "High-entropy credential candidate (H=5.24 > 4.5) detected."
+    }
+  ],
   "fitness_violations": [
     {
       "rule_id": "ATRUSS-ARCH-004",
@@ -7487,7 +7633,7 @@
       "rule_id": "ATRUSS-ARCH-005",
       "type": "COMPLEXITY_THRESHOLD",
       "severity": "MEDIUM",
-      "message": "Repository duplication_pct (86.26) exceeds policy threshold (15.0).",
+      "message": "Repository duplication_pct (86.04) exceeds policy threshold (15.0).",
       "source_component": "src/videoCallWindow/ipc.ts",
       "target_component": "duplication_pct",
       "source_layer": "REPOSITORY",
@@ -7500,7 +7646,7 @@
       "rule_id": "ATRUSS-ARCH-005",
       "type": "COMPLEXITY_THRESHOLD",
       "severity": "MEDIUM",
-      "message": "Repository max_cognitive_complexity (199.0) exceeds policy threshold (25.0).",
+      "message": "Repository max_cognitive_complexity (201.0) exceeds policy threshold (25.0).",
       "source_component": "src/videoCallWindow/ipc.ts",
       "target_component": "max_cognitive_complexity",
       "source_layer": "REPOSITORY",

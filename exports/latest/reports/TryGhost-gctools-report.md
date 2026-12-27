@@ -6,7 +6,7 @@ description: Arc42 and Pipeline report for TryGhost/gctools
 # Repository Architecture Analysis: TryGhost/gctools
 
 ## Metadata
-- **SHA**: `f7207277c88fd25ad0eeb7b58445675033b766f9`
+- **SHA**: `120aa517e3a4dbc233f6677d5e475609b5632e27`
 - **Primary Ecosystem**: JavaScript/TypeScript
 
 ## Quality Metrics
@@ -33,7 +33,7 @@ description: Arc42 and Pipeline report for TryGhost/gctools
 
 ## Context
 - **Repository**: `TryGhost/gctools`
-- **SHA**: `f7207277c88fd25ad0eeb7b58445675033b766f9`
+- **SHA**: `120aa517e3a4dbc233f6677d5e475609b5632e27`
 - **Ecosystem**: JavaScript/TypeScript
 - **Framework**: Unknown
 
@@ -81,25 +81,25 @@ graph TD;
 - **Dependencies Parsed**: 29 | **Vulnerabilities**: 0 | **Secrets**: 0
 
 ### Inventory Sample
-- `@inquirer/confirm` `8.0.0` (npm, `package.json`)
+- `@inquirer/confirm` `8.0.2` (npm, `package.json`)
 - `@tryghost/admin-api` `1.14.17` (npm, `package.json`)
 - `@tryghost/errors` `3.4.8` (npm, `package.json`)
-- `@tryghost/listr-smart-renderer` `0.16.11` (npm, `package.json`)
-- `@tryghost/mg-assetscraper-db` `0.14.11` (npm, `package.json`)
-- `@tryghost/mg-fs-utils` `0.27.11` (npm, `package.json`)
-- `@tryghost/mg-ghost-authors` `0.11.11` (npm, `package.json`)
+- `@tryghost/listr-smart-renderer` `0.16.14` (npm, `package.json`)
+- `@tryghost/mg-assetscraper-db` `0.14.14` (npm, `package.json`)
+- `@tryghost/mg-fs-utils` `0.27.14` (npm, `package.json`)
+- `@tryghost/mg-ghost-authors` `0.11.14` (npm, `package.json`)
 - `@tryghost/pretty-cli` `3.4.4` (npm, `package.json`)
 - `@tryghost/string` `0.3.11` (npm, `package.json`)
 - `@tryghost/zip` `4.1.0` (npm, `package.json`)
-- `axios` `1.22.0` (npm, `package.json`)
+- `axios` `1.23.0` (npm, `package.json`)
 - `bluebird` `3.7.2` (npm, `package.json`)
 - `chalk` `6.0.1` (npm, `package.json`)
 - `cli-progress` `3.12.0` (npm, `package.json`)
-- `file-type` `22.3.0` (npm, `package.json`)
+- `file-type` `22.4.0` (npm, `package.json`)
 - `fs-extra` `11.4.1` (npm, `package.json`)
-- `glob` `15.0.5` (npm, `package.json`)
+- `glob` `15.0.10` (npm, `package.json`)
 - `heic-convert` `2.1.0` (npm, `package.json`)
-- `inquirer` `16.0.0` (npm, `package.json`)
+- `inquirer` `16.0.2` (npm, `package.json`)
 - `inquirer-datepicker-prompt` `0.4.3` (npm, `package.json`)
 - `inquirer-search-checkbox` `1.0.0` (npm, `package.json`)
 - `jsonwebtoken` `9.0.3` (npm, `package.json`)
@@ -121,18 +121,18 @@ flowchart LR
     classDef atlasJob fill:#171c22,stroke:#8d9199,stroke-width:1px,color:#dfe3eb
     classDef atlasTarget fill:#005227,stroke:#8bd99b,stroke-width:1.5px,color:#a7f6b6
     subgraph code_modules["Code Modules"]
-        mod_afeb752c_5652_4e75_a31f_94668bbc3402["afeb752c-5652-4e75-a31f-94668bbc3402"]:::atlasCategory
+        mod_9c4b280d_6124_4054_bb84_7a04334b839b["9c4b280d-6124-4054-bb84-7a04334b839b"]:::atlasCategory
     end
     subgraph ci_jobs["CI/CD Jobs"]
         job_test_yml_build["test.yml#build"]:::atlasJob
         job_test_yml_required_checks_pass["test.yml#required-checks-pass"]:::atlasJob
     end
-    mod_afeb752c_5652_4e75_a31f_94668bbc3402 -->|BUILT_BY| job_test_yml_build
-    mod_afeb752c_5652_4e75_a31f_94668bbc3402 -->|BUILT_BY| job_test_yml_required_checks_pass
+    mod_9c4b280d_6124_4054_bb84_7a04334b839b -->|BUILT_BY| job_test_yml_build
+    mod_9c4b280d_6124_4054_bb84_7a04334b839b -->|BUILT_BY| job_test_yml_required_checks_pass
 ```
 
-- `afeb752c-5652-4e75-a31f-94668bbc3402` (code_module) --[BUILT_BY]--> `test.yml#build` (ci_job)
-- `afeb752c-5652-4e75-a31f-94668bbc3402` (code_module) --[BUILT_BY]--> `test.yml#required-checks-pass` (ci_job)
+- `9c4b280d-6124-4054-bb84-7a04334b839b` (code_module) --[BUILT_BY]--> `test.yml#build` (ci_job)
+- `9c4b280d-6124-4054-bb84-7a04334b839b` (code_module) --[BUILT_BY]--> `test.yml#required-checks-pass` (ci_job)
 
 
 ## CI/CD Pipeline Topology

@@ -92,17 +92,17 @@ graph TD;
 
 ## 6-Dimension Repository Scorecard
 
-- **Overall Grade**: `F` (56.18/100)
-- **Technical Debt Score**: 43.82
-- **Estimated Remediation Effort**: 311.40h
+- **Overall Grade**: `F` (56.19/100)
+- **Technical Debt Score**: 43.81
+- **Estimated Remediation Effort**: 319.40h
 
 | Dimension | Grade | Score | Weight | Details |
 | :--- | :---: | :---: | :---: | :--- |
 | Code Quality | `C` | 75.00 | 0.20 | avg_cc=2.41, max_cc=11, duplication=74.72%, dead_code=0 |
-| Dependency Health | `A` | 95.56 | 0.15 | dependencies=765, outdated=0, vulnerable=68, has_lockfile=True |
+| Dependency Health | `A` | 95.62 | 0.15 | dependencies=765, outdated=0, vulnerable=67, has_lockfile=True |
 | Maintainability | `B` | 81.00 | 0.15 | avg_cognitive=2.05, max_cognitive=22, fitness_violations=1, oversized_files=2 |
 | Pipeline Health | `F` | 28.00 | 0.15 | workflows=4, operational_antipatterns=6, parallel_branches=False |
-| Security | `F` | 0.00 | 0.20 | vulnerabilities=245, secrets=11, pipeline_security_findings=4 |
+| Security | `F` | 0.00 | 0.20 | vulnerabilities=253, secrets=11, pipeline_security_findings=4 |
 | Test Coverage | `C` | 70.00 | 0.15 | coverage=unavailable, ci_test_job=False, test_files_detected=True |
 
 ## Architecture Fitness & Workspace Boundaries
@@ -111,7 +111,7 @@ graph TD;
 
 ## Supply Chain Dependencies, Vulnerabilities & Secrets
 
-- **Dependencies Parsed**: 765 | **Vulnerabilities**: 245 | **Secrets**: 11
+- **Dependencies Parsed**: 765 | **Vulnerabilities**: 253 | **Secrets**: 11
 
 ### Known Vulnerabilities (OSV)
 - **[MEDIUM] `GHSA-22p9-wv53-3rq4`** `linkify-it` `5.0.0` (fixed: `none`, UNREACHABLE_DORMANT)
@@ -125,6 +125,9 @@ graph TD;
 - **[MEDIUM] `GHSA-23c5-xmqv-rm74`** `minimatch` `3.0.4` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-253c-mchw-3w2r`** `markdown-it` `14.1.0` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-25h7-pfq9-p65f`** `flatted` `3.2.5` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-26pv-57r2-4g6r`** `axios` `0.29.0` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-26pv-57r2-4g6r`** `axios` `1.7.9` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-26pv-57r2-4g6r`** `axios` `0.29.0` (fixed: `none`, REACHABLE_FROM_RUNTIME)
 - **[MEDIUM] `GHSA-27r3-jxmh-p828`** `body-parser` `1.20.3` (fixed: `none`, REACHABLE_FROM_RUNTIME)
 - **[MEDIUM] `GHSA-27r3-jxmh-p828`** `body-parser` `1.13.3` (fixed: `none`, REACHABLE_FROM_RUNTIME)
 - **[MEDIUM] `GHSA-2883-xcg3-v3hh`** `js-yaml` `4.1.0` (fixed: `none`, UNREACHABLE_DORMANT)
@@ -151,9 +154,6 @@ graph TD;
 - **[MEDIUM] `GHSA-3ppc-4f35-3m26`** `minimatch` `3.1.2` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-3ppc-4f35-3m26`** `minimatch` `3.0.4` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-3w6x-2g7m-8v23`** `axios` `1.7.9` (fixed: `none`, REACHABLE_FROM_RUNTIME)
-- **[MEDIUM] `GHSA-3xgq-45jj-v275`** `cross-spawn` `7.0.3` (fixed: `none`, UNREACHABLE_DORMANT)
-- **[MEDIUM] `GHSA-42h9-826w-cgv3`** `axios` `0.29.0` (fixed: `none`, REACHABLE_FROM_RUNTIME)
-- **[MEDIUM] `GHSA-42h9-826w-cgv3`** `axios` `1.7.9` (fixed: `none`, REACHABLE_FROM_RUNTIME)
 
 ### Secret Findings (Redacted)
 - **[HIGH] `ATRUSS-SEC-005`** at `example/keycloak.json:3` (`"realm-public-key" : "MIGf***REDACTED***",`)

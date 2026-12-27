@@ -1008,7 +1008,7 @@
     "overall_score": 53.61,
     "overall_grade": "F",
     "technical_debt_score": 46.39,
-    "remediation_hours": 78.05,
+    "remediation_hours": 80.05,
     "dimensions": {
       "code_quality": {
         "name": "Code Quality",
@@ -1022,7 +1022,7 @@
         "score": 0.0,
         "grade": "F",
         "weight": 0.2,
-        "details": "vulnerabilities=32, secrets=1, pipeline_security_findings=4"
+        "details": "vulnerabilities=34, secrets=1, pipeline_security_findings=4"
       },
       "maintainability": {
         "name": "Maintainability",
@@ -2486,7 +2486,9 @@
       "license": "MIT",
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "GHSA-fchq-xxfc-3c5m"
+      ]
     },
     {
       "name": "http-errors",
@@ -5078,6 +5080,7 @@
         "GHSA-4m76-xfj5-7975",
         "GHSA-5r4p-p66f-jhc7",
         "GHSA-crvj-82cr-hjcx",
+        "GHSA-fchq-xxfc-3c5m",
         "GHSA-g6gw-c38x-mqfc",
         "GHSA-gqvv-2mrq-wpjv",
         "GHSA-h7mg-cq63-vhpq",
@@ -6287,6 +6290,19 @@
       "line": 550
     },
     {
+      "id": "GHSA-fchq-xxfc-3c5m",
+      "package": "hono",
+      "purl": "pkg:npm/hono@4.13.16",
+      "installed_version": "4.13.16",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "package-lock.json",
+      "line": 1570
+    },
+    {
       "id": "GHSA-jpvv-r467-5p4w",
       "package": "@hono/node-server",
       "purl": "pkg:npm/%40hono/node-server@1.19.17",
@@ -6457,6 +6473,19 @@
     },
     {
       "id": "GHSA-crvj-82cr-hjcx",
+      "package": "hono",
+      "purl": "pkg:npm/hono@4.13.3",
+      "installed_version": "4.13.3",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "pnpm-lock.yaml",
+      "line": 486
+    },
+    {
+      "id": "GHSA-fchq-xxfc-3c5m",
       "package": "hono",
       "purl": "pkg:npm/hono@4.13.3",
       "installed_version": "4.13.3",
@@ -6733,21 +6762,21 @@
   ],
   "code_to_cloud_edges": [
     {
-      "source": "edec4b20-c23f-4528-8519-58dc743669ae",
+      "source": "58de27db-f8ca-458a-b7e0-1d5f3bcf51dd",
       "source_type": "code_module",
       "target": "ci.yml#npm-compatibility",
       "target_type": "ci_job",
       "relationship": "BUILT_BY"
     },
     {
-      "source": "edec4b20-c23f-4528-8519-58dc743669ae",
+      "source": "58de27db-f8ca-458a-b7e0-1d5f3bcf51dd",
       "source_type": "code_module",
       "target": "ci.yml#pnpm",
       "target_type": "ci_job",
       "relationship": "BUILT_BY"
     },
     {
-      "source": "edec4b20-c23f-4528-8519-58dc743669ae",
+      "source": "58de27db-f8ca-458a-b7e0-1d5f3bcf51dd",
       "source_type": "code_module",
       "target": "ci.yml#publish",
       "target_type": "ci_job",

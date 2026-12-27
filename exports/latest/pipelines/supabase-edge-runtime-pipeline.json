@@ -1,8 +1,8 @@
 {
   "org": "supabase",
   "repository": "edge-runtime",
-  "sha": "3f1966ee823f6aa65df54668859afd386dab6ff7",
-  "analyzed_at": "2026-12-20T13:14:03Z",
+  "sha": "d6a03c0c95ee37a319be1c2c652d7e96f7c0f16a",
+  "analyzed_at": "2026-12-27T14:11:39Z",
   "workflows": [
     {
       "id": "ci.yml",
@@ -32,7 +32,7 @@
           "id": "cargo-test",
           "name": "cargo test",
           "runner": "blacksmith-4vcpu-ubuntu-2404",
-          "steps_count": 15,
+          "steps_count": 16,
           "needs": []
         }
       ],
@@ -74,8 +74,8 @@
           "message": "Job 'cargo-fmt' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/ci.yml",
-          "start_line": 42,
-          "end_line": 52,
+          "start_line": 43,
+          "end_line": 53,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         },
         {
@@ -85,8 +85,8 @@
           "message": "Job 'cargo-clippy' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/ci.yml",
-          "start_line": 54,
-          "end_line": 66,
+          "start_line": 55,
+          "end_line": 67,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         },
         {
@@ -96,8 +96,8 @@
           "message": "Job 'cargo-test' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/ci.yml",
-          "start_line": 68,
-          "end_line": 176,
+          "start_line": 69,
+          "end_line": 211,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         }
       ]
@@ -345,7 +345,7 @@
           "id": "release",
           "name": "release",
           "runner": "blacksmith-4vcpu-ubuntu-2404",
-          "steps_count": 2,
+          "steps_count": 3,
           "needs": []
         },
         {
@@ -447,8 +447,8 @@
           "message": "CRITICAL: Job 'release' performs deployment without upstream test gates ('needs:' block is empty).",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/release.yml",
-          "start_line": 14,
-          "end_line": 36,
+          "start_line": 16,
+          "end_line": 54,
           "remediation": "Add a 'needs:' dependency on a test or verification job before executing deployment steps."
         },
         {
@@ -458,8 +458,8 @@
           "message": "HIGH: Job 'publish_x86' performs deployment without an upstream test job in its 'needs:' chain.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/release.yml",
-          "start_line": 38,
-          "end_line": 81,
+          "start_line": 56,
+          "end_line": 99,
           "remediation": "Add a 'needs:' dependency on a test or verification job before executing deployment steps."
         },
         {
@@ -469,8 +469,8 @@
           "message": "HIGH: Job 'publish_arm' performs deployment without an upstream test job in its 'needs:' chain.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/release.yml",
-          "start_line": 82,
-          "end_line": 130,
+          "start_line": 100,
+          "end_line": 148,
           "remediation": "Add a 'needs:' dependency on a test or verification job before executing deployment steps."
         },
         {
@@ -480,8 +480,8 @@
           "message": "HIGH: Job 'merge_manifest' performs deployment without an upstream test job in its 'needs:' chain.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/release.yml",
-          "start_line": 131,
-          "end_line": 176,
+          "start_line": 149,
+          "end_line": 194,
           "remediation": "Add a 'needs:' dependency on a test or verification job before executing deployment steps."
         },
         {
@@ -491,8 +491,8 @@
           "message": "HIGH: Job 'trigger_native_release' performs deployment without an upstream test job in its 'needs:' chain.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/release.yml",
-          "start_line": 177,
-          "end_line": 194,
+          "start_line": 195,
+          "end_line": 212,
           "remediation": "Add a 'needs:' dependency on a test or verification job before executing deployment steps."
         },
         {
@@ -502,8 +502,8 @@
           "message": "Job 'release' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/release.yml",
-          "start_line": 14,
-          "end_line": 36,
+          "start_line": 16,
+          "end_line": 54,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         },
         {
@@ -513,8 +513,8 @@
           "message": "Job 'publish_x86' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/release.yml",
-          "start_line": 38,
-          "end_line": 81,
+          "start_line": 56,
+          "end_line": 99,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         },
         {
@@ -524,8 +524,8 @@
           "message": "Job 'publish_arm' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/release.yml",
-          "start_line": 82,
-          "end_line": 130,
+          "start_line": 100,
+          "end_line": 148,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         },
         {
@@ -535,8 +535,8 @@
           "message": "Job 'merge_manifest' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/release.yml",
-          "start_line": 131,
-          "end_line": 176,
+          "start_line": 149,
+          "end_line": 194,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         },
         {
@@ -546,8 +546,8 @@
           "message": "Job 'trigger_native_release' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/release.yml",
-          "start_line": 177,
-          "end_line": 194,
+          "start_line": 195,
+          "end_line": 212,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         }
       ]

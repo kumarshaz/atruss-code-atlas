@@ -6,7 +6,7 @@ description: Arc42 and Pipeline report for zulip/python-zulip-api
 # Repository Architecture Analysis: zulip/python-zulip-api
 
 ## Metadata
-- **SHA**: `e87ec713c5335ce36c3a9002be81f6776478750a`
+- **SHA**: `65705ebaa615d7554498727f8cb4e2650ce6118b`
 - **Primary Ecosystem**: Python
 
 ## Quality Metrics
@@ -16,24 +16,24 @@ description: Arc42 and Pipeline report for zulip/python-zulip-api
 - **component_count**: 10
 - **dead_code_count**: 9
 - **dead_code_symbols**: 9 entry(ies)
-- **duplication_pct**: 70.71
+- **duplication_pct**: 70.72
 - **file_complexities**: 25 entry(ies)
-- **files_analyzed**: 208
+- **files_analyzed**: 209
 - **fitness_passed**: False
 - **fitness_violation_count**: 3
 - **framework**: Unknown
 - **import_edges**: 100 entry(ies)
-- **loc**: 27207
+- **loc**: 27307
 - **max_cognitive_complexity**: 199
 - **max_cyclomatic_complexity**: 84
-- **sloc**: 21261
+- **sloc**: 21333
 - **test_file_count**: 150
 
 # Architecture: zulip/python-zulip-api
 
 ## Context
 - **Repository**: `zulip/python-zulip-api`
-- **SHA**: `e87ec713c5335ce36c3a9002be81f6776478750a`
+- **SHA**: `65705ebaa615d7554498727f8cb4e2650ce6118b`
 - **Ecosystem**: Python
 - **Framework**: Unknown
 
@@ -86,30 +86,31 @@ graph TD;
 
 ## 6-Dimension Repository Scorecard
 
-- **Overall Grade**: `F` (47.52/100)
-- **Technical Debt Score**: 52.48
-- **Estimated Remediation Effort**: 174.01h
+- **Overall Grade**: `F` (47.45/100)
+- **Technical Debt Score**: 52.55
+- **Estimated Remediation Effort**: 175.03h
 
 | Dimension | Grade | Score | Weight | Details |
 | :--- | :---: | :---: | :---: | :--- |
-| Code Quality | `F` | 32.00 | 0.20 | avg_cc=2.42, max_cc=84, duplication=70.71%, dead_code=9 |
-| Dependency Health | `C` | 77.11 | 0.15 | dependencies=38, outdated=0, vulnerable=6, has_lockfile=False |
+| Code Quality | `F` | 32.00 | 0.20 | avg_cc=2.42, max_cc=84, duplication=70.72%, dead_code=9 |
+| Dependency Health | `C` | 76.67 | 0.15 | dependencies=36, outdated=0, vulnerable=6, has_lockfile=False |
 | Maintainability | `F` | 37.00 | 0.15 | avg_cognitive=2.31, max_cognitive=199, fitness_violations=3, oversized_files=8 |
 | Pipeline Health | `A` | 90.00 | 0.15 | workflows=2, operational_antipatterns=4, parallel_branches=True |
-| Security | `F` | 0.00 | 0.20 | vulnerabilities=116, secrets=4, pipeline_security_findings=1 |
+| Security | `F` | 0.00 | 0.20 | vulnerabilities=117, secrets=4, pipeline_security_findings=1 |
 | Test Coverage | `C` | 70.00 | 0.15 | coverage=unavailable, ci_test_job=True, test_files_detected=True |
 
 ## Architecture Fitness & Workspace Boundaries
 
-- **[MEDIUM] `ATRUSS-ARCH-005` (COMPLEXITY_THRESHOLD)**: Repository duplication_pct (70.71) exceeds policy threshold (15.0).
+- **[MEDIUM] `ATRUSS-ARCH-005` (COMPLEXITY_THRESHOLD)**: Repository duplication_pct (70.72) exceeds policy threshold (15.0).
 - **[MEDIUM] `ATRUSS-ARCH-005` (COMPLEXITY_THRESHOLD)**: Repository max_cognitive_complexity (199.0) exceeds policy threshold (25.0).
 - **[MEDIUM] `ATRUSS-ARCH-005` (COMPLEXITY_THRESHOLD)**: Repository max_cyclomatic_complexity (84.0) exceeds policy threshold (20.0).
 
 ## Supply Chain Dependencies, Vulnerabilities & Secrets
 
-- **Dependencies Parsed**: 38 | **Vulnerabilities**: 116 | **Secrets**: 4
+- **Dependencies Parsed**: 36 | **Vulnerabilities**: 117 | **Secrets**: 4
 
 ### Known Vulnerabilities (OSV)
+- **[MEDIUM] `GHSA-237m-2qxv-ww7c`** `litellm` `` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-27x4-j476-jp5f`** `setuptools` `` (fixed: `none`, REACHABLE_FROM_RUNTIME)
 - **[MEDIUM] `GHSA-3cv6-jpf6-8222`** `litellm` `` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-3mjj-mr4f-qxmx`** `mercurial` `4.3.1` (fixed: `none`, REACHABLE_FROM_RUNTIME)
@@ -149,7 +150,6 @@ graph TD;
 - **[MEDIUM] `GHSA-h35f-9h28-mq5c`** `setuptools` `` (fixed: `none`, REACHABLE_FROM_RUNTIME)
 - **[MEDIUM] `GHSA-h6m6-jj8v-94jj`** `litellm` `` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-hhww-mrg2-969h`** `litellm` `` (fixed: `none`, UNREACHABLE_DORMANT)
-- **[MEDIUM] `GHSA-hx8v-g79f-8w5f`** `litellm` `` (fixed: `none`, UNREACHABLE_DORMANT)
 
 ### Secret Findings (Redacted)
 - **[HIGH] `ATRUSS-SEC-005`** at `zulip_bots/zulip_bots/bots/twitpost/test_twitpost.py:13` (`"consumer_key": "abcd***REDACTED***",`)
@@ -161,7 +161,6 @@ graph TD;
 - `Trac` `1.2.2` (PyPI, `zulip/integrations/trac/requirements.txt`)
 - `apiai` `*` (PyPI, `zulip_bots/zulip_bots/bots/dialogflow/requirements.txt`)
 - `chess` `*` (PyPI, `zulip_bots/zulip_bots/bots/chessbot/requirements.txt`)
-- `crayons` `*` (PyPI, `requirements.txt`)
 - `dropbox` `*` (PyPI, `zulip_bots/zulip_bots/bots/dropbox_share/requirements.txt`)
 - `feedparser` `6.0.10` (PyPI, `zulip/integrations/rss/requirements.txt`)
 - `gitlint` `0.13.0` (PyPI, `requirements.txt`)
@@ -172,7 +171,6 @@ graph TD;
 - `litellm` `*` (PyPI, `zulip/integrations/litellm/requirements.txt`)
 - `matrix-nio` `*` (PyPI, `zulip/integrations/bridge_with_matrix/requirements.txt`)
 - `mercurial` `4.3.1` (PyPI, `zulip/integrations/hg/requirements.txt`)
-- `mock` `*` (PyPI, `requirements.txt`)
 - `mypy` `1.8.0` (PyPI, `requirements.txt`)
 - `platformdirs` `*` (PyPI, `zulip/integrations/codebase/requirements.txt`)
 - `platformdirs` `*` (PyPI, `zulip/integrations/log2zulip/requirements.txt`)
@@ -188,7 +186,9 @@ graph TD;
 - `sleekxmpp` `1.3.2` (PyPI, `zulip/integrations/jabber/requirements.txt`)
 - `tweepy` `*` (PyPI, `zulip_bots/zulip_bots/bots/twitpost/requirements.txt`)
 - `twine` `*` (PyPI, `requirements.txt`)
-- ... (+8 more dependencies)
+- `types-httplib2` `*` (PyPI, `requirements.txt`)
+- `types-python-dateutil` `*` (PyPI, `requirements.txt`)
+- ... (+6 more dependencies)
 
 ## Section 7: Code-to-Cloud Deployment Traceability
 

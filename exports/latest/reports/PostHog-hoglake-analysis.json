@@ -1,18 +1,18 @@
 {
   "repository": "PostHog/hoglake",
-  "sha": "c19e2cc4e828582cf6420e91963bb28c225d2ed9",
+  "sha": "8b68d55310c66608ab1714a02f8adea7c6852024",
   "ecosystem": "Java",
   "metrics": {
-    "files_analyzed": 1087,
-    "loc": 436031,
-    "sloc": 332197,
+    "files_analyzed": 1093,
+    "loc": 437349,
+    "sloc": 333258,
     "component_count": 63,
-    "avg_cyclomatic_complexity": 7.8,
+    "avg_cyclomatic_complexity": 7.79,
     "max_cyclomatic_complexity": 480,
     "ast_engine": "tree-sitter",
-    "avg_cognitive_complexity": 6.35,
+    "avg_cognitive_complexity": 6.34,
     "max_cognitive_complexity": 610,
-    "duplication_pct": 81.2,
+    "duplication_pct": 81.18,
     "dead_code_count": 1,
     "dead_code_symbols": [
       {
@@ -30,8 +30,8 @@
       },
       {
         "file": "server/src/main/kotlin/com/posthog/hoglake/commit/MetadataDbCommitService.kt",
-        "loc": 2569,
-        "cyclomatic": 365,
+        "loc": 2610,
+        "cyclomatic": 369,
         "cognitive": 610
       },
       {
@@ -48,7 +48,7 @@
       },
       {
         "file": "server/src/main/kotlin/com/posthog/hoglake/api/Routes.kt",
-        "loc": 2233,
+        "loc": 2244,
         "cyclomatic": 341,
         "cognitive": 470
       },
@@ -73,7 +73,7 @@
       {
         "file": "server/src/main/kotlin/com/posthog/hoglake/commit/CommitService.kt",
         "loc": 2647,
-        "cyclomatic": 356,
+        "cyclomatic": 359,
         "cognitive": 356
       },
       {
@@ -167,10 +167,10 @@
         "cognitive": 237
       },
       {
-        "file": "server/src/test/kotlin/com/posthog/hoglake/store/BoundStoreTest.kt",
-        "loc": 1009,
-        "cyclomatic": 134,
-        "cognitive": 220
+        "file": "server/src/main/kotlin/com/posthog/hoglake/store/MountHostClient.kt",
+        "loc": 786,
+        "cyclomatic": 152,
+        "cognitive": 225
       }
     ],
     "import_edges": [
@@ -675,7 +675,7 @@
         "confidence": 1.0
       }
     ],
-    "test_file_count": 1863,
+    "test_file_count": 1867,
     "framework": "Unknown",
     "fitness_passed": false,
     "fitness_violation_count": 3
@@ -1539,7 +1539,7 @@
               "name": "Log in to Amazon ECR",
               "if": "needs.gate.outputs.dry-run != 'true'",
               "id": "ecr",
-              "uses": "aws-actions/amazon-ecr-login@7290e214a610b32bc0eef81748948b6d466a8783"
+              "uses": "aws-actions/amazon-ecr-login@4e2d8e39d7a39068ab482ed3757ebcfbe06f5e47"
             },
             {
               "name": "Select the registry",
@@ -6006,17 +6006,17 @@
     }
   ],
   "scorecard": {
-    "overall_score": 35.98,
+    "overall_score": 35.99,
     "overall_grade": "F",
-    "technical_debt_score": 64.02,
-    "remediation_hours": 334.5,
+    "technical_debt_score": 64.01,
+    "remediation_hours": 334.49,
     "dimensions": {
       "code_quality": {
         "name": "Code Quality",
-        "score": 28.8,
+        "score": 28.84,
         "grade": "F",
         "weight": 0.2,
-        "details": "avg_cc=7.80, max_cc=480, duplication=81.20%, dead_code=1"
+        "details": "avg_cc=7.79, max_cc=480, duplication=81.18%, dead_code=1"
       },
       "security": {
         "name": "Security",
@@ -6027,10 +6027,10 @@
       },
       "maintainability": {
         "name": "Maintainability",
-        "score": 32.95,
+        "score": 32.98,
         "grade": "F",
         "weight": 0.15,
-        "details": "avg_cognitive=6.35, max_cognitive=610, fitness_violations=3, oversized_files=25"
+        "details": "avg_cognitive=6.34, max_cognitive=610, fitness_violations=3, oversized_files=25"
       },
       "test_coverage": {
         "name": "Test Coverage",
@@ -6123,9 +6123,9 @@
     },
     {
       "name": "psycopg",
-      "version": "3.3.9",
+      "version": "3.3.10",
       "ecosystem": "PyPI",
-      "purl": "pkg:pypi/psycopg@3.3.9",
+      "purl": "pkg:pypi/psycopg@3.3.10",
       "manifest_file": "bench/pyproject.toml",
       "line": 17,
       "is_direct": true,
@@ -6152,9 +6152,9 @@
     },
     {
       "name": "ruff",
-      "version": "0.17.6",
+      "version": "0.17.7",
       "ecosystem": "PyPI",
-      "purl": "pkg:pypi/ruff@0.17.6",
+      "purl": "pkg:pypi/ruff@0.17.7",
       "manifest_file": "bench/pyproject.toml",
       "line": 28,
       "is_direct": true,
@@ -6259,9 +6259,9 @@
     },
     {
       "name": "ruff",
-      "version": "0.17.6",
+      "version": "0.17.7",
       "ecosystem": "PyPI",
-      "purl": "pkg:pypi/ruff@0.17.6",
+      "purl": "pkg:pypi/ruff@0.17.7",
       "manifest_file": "hedgerow/pyproject.toml",
       "line": 30,
       "is_direct": true,
@@ -6379,9 +6379,9 @@
     },
     {
       "name": "hypothesis",
-      "version": "6.170.28",
+      "version": "6.173.2",
       "ecosystem": "PyPI",
-      "purl": "pkg:pypi/hypothesis@6.170.28",
+      "purl": "pkg:pypi/hypothesis@6.173.2",
       "manifest_file": "millrace/pyproject.toml",
       "line": 39,
       "is_direct": true,
@@ -9265,9 +9265,9 @@
     },
     {
       "name": "boto3",
-      "version": "1.44.19",
+      "version": "1.44.23",
       "ecosystem": "PyPI",
-      "purl": "pkg:pypi/boto3@1.44.19",
+      "purl": "pkg:pypi/boto3@1.44.23",
       "manifest_file": "pyhoglake/pyproject.toml",
       "line": 56,
       "is_direct": true,
@@ -10139,9 +10139,9 @@
     },
     {
       "name": "boto3",
-      "version": "1.44.19",
+      "version": "1.44.23",
       "ecosystem": "PyPI",
-      "purl": "pkg:pypi/boto3@1.44.19",
+      "purl": "pkg:pypi/boto3@1.44.23",
       "manifest_file": "uv.lock",
       "line": 99,
       "is_direct": false,
@@ -10152,9 +10152,9 @@
     },
     {
       "name": "botocore",
-      "version": "1.44.19",
+      "version": "1.44.23",
       "ecosystem": "PyPI",
-      "purl": "pkg:pypi/botocore@1.44.19",
+      "purl": "pkg:pypi/botocore@1.44.23",
       "manifest_file": "uv.lock",
       "line": 113,
       "is_direct": false,
@@ -10321,9 +10321,9 @@
     },
     {
       "name": "hypothesis",
-      "version": "6.170.28",
+      "version": "6.173.2",
       "ecosystem": "PyPI",
-      "purl": "pkg:pypi/hypothesis@6.170.28",
+      "purl": "pkg:pypi/hypothesis@6.173.2",
       "manifest_file": "uv.lock",
       "line": 457,
       "is_direct": false,
@@ -10581,9 +10581,9 @@
     },
     {
       "name": "psycopg",
-      "version": "3.3.9",
+      "version": "3.3.10",
       "ecosystem": "PyPI",
-      "purl": "pkg:pypi/psycopg@3.3.9",
+      "purl": "pkg:pypi/psycopg@3.3.10",
       "manifest_file": "uv.lock",
       "line": 1010,
       "is_direct": false,
@@ -10594,9 +10594,9 @@
     },
     {
       "name": "psycopg-binary",
-      "version": "3.3.9",
+      "version": "3.3.10",
       "ecosystem": "PyPI",
-      "purl": "pkg:pypi/psycopg-binary@3.3.9",
+      "purl": "pkg:pypi/psycopg-binary@3.3.10",
       "manifest_file": "uv.lock",
       "line": 1028,
       "is_direct": false,
@@ -10737,9 +10737,9 @@
     },
     {
       "name": "ruff",
-      "version": "0.17.6",
+      "version": "0.17.7",
       "ecosystem": "PyPI",
-      "purl": "pkg:pypi/ruff@0.17.6",
+      "purl": "pkg:pypi/ruff@0.17.7",
       "manifest_file": "uv.lock",
       "line": 1337,
       "is_direct": false,
@@ -14552,7 +14552,7 @@
       "rule_id": "ATRUSS-ARCH-005",
       "type": "COMPLEXITY_THRESHOLD",
       "severity": "MEDIUM",
-      "message": "Repository duplication_pct (81.2) exceeds policy threshold (15.0).",
+      "message": "Repository duplication_pct (81.18) exceeds policy threshold (15.0).",
       "source_component": "pyhoglake/src/pyhoglake/_variant_codec.py",
       "target_component": "duplication_pct",
       "source_layer": "REPOSITORY",
@@ -14625,42 +14625,42 @@
       "relationship": "DEPLOYS_TO"
     },
     {
-      "source": "34fbb772-2188-481b-a24b-15ad1861a587",
+      "source": "72565876-c40e-464e-8731-3d703036f574",
       "source_type": "code_module",
       "target": "bench-image.yml#image",
       "target_type": "ci_job",
       "relationship": "BUILT_BY"
     },
     {
-      "source": "34fbb772-2188-481b-a24b-15ad1861a587",
+      "source": "72565876-c40e-464e-8731-3d703036f574",
       "source_type": "code_module",
       "target": "millrace-image.yml#image",
       "target_type": "ci_job",
       "relationship": "BUILT_BY"
     },
     {
-      "source": "34fbb772-2188-481b-a24b-15ad1861a587",
+      "source": "72565876-c40e-464e-8731-3d703036f574",
       "source_type": "code_module",
       "target": "webui.yml#webui-test",
       "target_type": "ci_job",
       "relationship": "BUILT_BY"
     },
     {
-      "source": "34fbb772-2188-481b-a24b-15ad1861a587",
+      "source": "72565876-c40e-464e-8731-3d703036f574",
       "source_type": "code_module",
       "target": "bench-image.yml#publish",
       "target_type": "ci_job",
       "relationship": "DEPLOYED_BY"
     },
     {
-      "source": "34fbb772-2188-481b-a24b-15ad1861a587",
+      "source": "72565876-c40e-464e-8731-3d703036f574",
       "source_type": "code_module",
       "target": "millrace-image.yml#publish",
       "target_type": "ci_job",
       "relationship": "DEPLOYED_BY"
     },
     {
-      "source": "34fbb772-2188-481b-a24b-15ad1861a587",
+      "source": "72565876-c40e-464e-8731-3d703036f574",
       "source_type": "code_module",
       "target": "server/docker-compose.yml",
       "target_type": "container",

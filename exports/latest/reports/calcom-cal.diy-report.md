@@ -6,34 +6,34 @@ description: Arc42 and Pipeline report for calcom/cal.diy
 # Repository Architecture Analysis: calcom/cal.diy
 
 ## Metadata
-- **SHA**: `ae027bb70e694e2d2c44569f398d6cbcee0389b1`
+- **SHA**: `f54cedca20f59de526c432f06d26e26ecd71b9ee`
 - **Primary Ecosystem**: JavaScript/TypeScript
 
 ## Quality Metrics
 - **ast_engine**: tree-sitter
 - **avg_cognitive_complexity**: 3.56
 - **avg_cyclomatic_complexity**: 3.75
-- **component_count**: 1685
+- **component_count**: 1686
 - **dead_code_count**: 15
 - **dead_code_symbols**: 15 entry(ies)
 - **duplication_pct**: 87.05
 - **file_complexities**: 25 entry(ies)
-- **files_analyzed**: 5075
+- **files_analyzed**: 5078
 - **fitness_passed**: False
 - **fitness_violation_count**: 32
 - **framework**: Next.js
 - **import_edges**: 100 entry(ies)
-- **loc**: 551717
+- **loc**: 552082
 - **max_cognitive_complexity**: 204
 - **max_cyclomatic_complexity**: 197
-- **sloc**: 473608
-- **test_file_count**: 517
+- **sloc**: 473907
+- **test_file_count**: 519
 
 # Architecture: calcom/cal.diy
 
 ## Context
 - **Repository**: `calcom/cal.diy`
-- **SHA**: `ae027bb70e694e2d2c44569f398d6cbcee0389b1`
+- **SHA**: `f54cedca20f59de526c432f06d26e26ecd71b9ee`
 - **Ecosystem**: JavaScript/TypeScript
 - **Framework**: Next.js
 
@@ -49,7 +49,7 @@ graph TD;
   classDef atlasTarget fill:#005227,stroke:#8bd99b,stroke-width:1.5px,color:#a7f6b6
   classDef atlasAlert fill:#93000a,stroke:#ffb4ab,stroke-width:1.5px,color:#ffdad6
   classDef atlasMore fill:#252a31,stroke:#8d9199,stroke-dasharray:4 4,color:#c3c6cf
-    repo_root(["calcom/cal.diy (1685 components)"]):::atlasRoot
+    repo_root(["calcom/cal.diy (1686 components)"]):::atlasRoot
     subgraph sg_dir_0_packages["packages (1014)"]
       direction TB
       dir_0_packages["packages (1014)"]:::atlasCategory
@@ -63,10 +63,10 @@ graph TD;
       dir_0_packages --> sub_0_more
     end
     repo_root --> dir_0_packages
-    subgraph sg_dir_1_apps["apps (666)"]
+    subgraph sg_dir_1_apps["apps (667)"]
       direction TB
-      dir_1_apps["apps (666)"]:::atlasCategory
-      sub_1_0_web["web (506)"]:::atlasWorkflow
+      dir_1_apps["apps (667)"]:::atlasCategory
+      sub_1_0_web["web (507)"]:::atlasWorkflow
       dir_1_apps --> sub_1_0_web
       sub_1_1_api["api (159)"]:::atlasWorkflow
       dir_1_apps --> sub_1_1_api
@@ -96,10 +96,10 @@ graph TD;
 
 ## Component Details
 
-Showing top 60 representative components out of 1685 across 4 module group(s):
+Showing top 60 representative components out of 1686 across 4 module group(s):
 
 - **Module `packages`** (1014 components — UI_COMPONENT: 600, SERVICE: 141, MODULE: 113)
-- **Module `apps`** (666 components — UI_COMPONENT: 425, API_ROUTE: 114, SERVICE: 82)
+- **Module `apps`** (667 components — UI_COMPONENT: 425, API_ROUTE: 115, SERVICE: 82)
 - **Module `example-apps`** (4 components — API_ROUTE: 2, MODULE: 1, UI_COMPONENT: 1)
 - **Module `(root)`** (1 components — MODULE: 1)
 
@@ -168,7 +168,7 @@ Showing top 60 representative components out of 1685 across 4 module group(s):
 
 - **Overall Grade**: `F` (28.17/100)
 - **Technical Debt Score**: 71.83
-- **Estimated Remediation Effort**: 553.12h
+- **Estimated Remediation Effort**: 555.12h
 
 | Dimension | Grade | Score | Weight | Details |
 | :--- | :---: | :---: | :---: | :--- |
@@ -176,7 +176,7 @@ Showing top 60 representative components out of 1685 across 4 module group(s):
 | Dependency Health | `B` | 81.77 | 0.15 | dependencies=837, outdated=0, vulnerable=54, has_lockfile=False |
 | Maintainability | `F` | 0.00 | 0.15 | avg_cognitive=3.56, max_cognitive=204, fitness_violations=32, oversized_files=20 |
 | Pipeline Health | `F` | 0.00 | 0.15 | workflows=50, operational_antipatterns=53, parallel_branches=True |
-| Security | `F` | 0.00 | 0.20 | vulnerabilities=252, secrets=15, pipeline_security_findings=59 |
+| Security | `F` | 0.00 | 0.20 | vulnerabilities=254, secrets=15, pipeline_security_findings=59 |
 | Test Coverage | `C` | 70.00 | 0.15 | coverage=unavailable, ci_test_job=True, test_files_detected=True |
 
 ## Architecture Fitness & Workspace Boundaries
@@ -258,12 +258,13 @@ Showing top 60 representative components out of 1685 across 4 module group(s):
 
 ## Supply Chain Dependencies, Vulnerabilities & Secrets
 
-- **Dependencies Parsed**: 837 | **Vulnerabilities**: 252 | **Secrets**: 15
+- **Dependencies Parsed**: 837 | **Vulnerabilities**: 254 | **Secrets**: 15
 
 ### Known Vulnerabilities (OSV)
 - **[MEDIUM] `GHSA-253c-mchw-3w2r`** `markdown-it` `14.1.1` (fixed: `none`, REACHABLE_FROM_RUNTIME)
 - **[MEDIUM] `GHSA-268h-hp4c-crq3`** `nodemailer` `7.0.12` (fixed: `none`, REACHABLE_FROM_RUNTIME)
 - **[MEDIUM] `GHSA-268h-hp4c-crq3`** `nodemailer` `7.0.12` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-26pv-57r2-4g6r`** `axios` `1.15.0` (fixed: `none`, REACHABLE_FROM_RUNTIME)
 - **[MEDIUM] `GHSA-27r3-jxmh-p828`** `body-parser` `1.20.3` (fixed: `none`, REACHABLE_FROM_RUNTIME)
 - **[MEDIUM] `GHSA-2x7j-588g-ccc2`** `nodemailer` `7.0.12` (fixed: `none`, REACHABLE_FROM_RUNTIME)
 - **[MEDIUM] `GHSA-2x7j-588g-ccc2`** `nodemailer` `7.0.12` (fixed: `none`, REACHABLE_FROM_RUNTIME)
@@ -300,7 +301,6 @@ Showing top 60 representative components out of 1685 across 4 module group(s):
 - **[MEDIUM] `GHSA-59h8-w5q6-mfmp`** `trigger.dev` `4.5.4` (fixed: `none`, REACHABLE_FROM_CI)
 - **[MEDIUM] `GHSA-5c9x-8gcm-mpgx`** `axios` `1.15.0` (fixed: `none`, REACHABLE_FROM_RUNTIME)
 - **[MEDIUM] `GHSA-5j98-mcp5-4vw2`** `glob` `10.4.5` (fixed: `none`, REACHABLE_FROM_RUNTIME)
-- **[MEDIUM] `GHSA-62hf-57xw-28j9`** `axios` `1.15.0` (fixed: `none`, REACHABLE_FROM_RUNTIME)
 
 ### Secret Findings (Redacted)
 - **[HIGH] `ATRUSS-SEC-005`** at `.github/actions/docker-build-and-test/action.yml:157` (`NEXTAUTH_SECRET: "EI4q***REDACTED***"`)
@@ -362,7 +362,7 @@ flowchart LR
     classDef atlasJob fill:#171c22,stroke:#8d9199,stroke-width:1px,color:#dfe3eb
     classDef atlasTarget fill:#005227,stroke:#8bd99b,stroke-width:1.5px,color:#a7f6b6
     subgraph code_modules["Code Modules"]
-        mod_8929bc61_9201_4d30_b889_da3d12f1fcdb["8929bc61-9201-4d30-b889-da3d12f1fcdb"]:::atlasCategory
+        mod_6cc3059b_4d5c_41f7_92d2_1d43f5283e53["6cc3059b-4d5c-41f7-92d2-1d43f5283e53"]:::atlasCategory
         mod_apps_api["apps/api"]:::atlasCategory
         mod_apps_api_v2["apps/api/v2"]:::atlasCategory
         mod_apps_web["apps/web"]:::atlasCategory
@@ -395,8 +395,8 @@ flowchart LR
         job_nextjs_bundle_analysis_annotation_yml_annotate["nextjs-bundle-analysis-annotation.yml#annotate"]:::atlasJob
         job_nextjs_bundle_analysis_yml_analyze["nextjs-bundle-analysis.yml#analyze"]:::atlasJob
     end
-    mod_8929bc61_9201_4d30_b889_da3d12f1fcdb -->|PACKAGED_BY| art_Dockerfile
-    mod_8929bc61_9201_4d30_b889_da3d12f1fcdb -->|PACKAGED_BY| art_docker_compose_yml
+    mod_6cc3059b_4d5c_41f7_92d2_1d43f5283e53 -->|PACKAGED_BY| art_Dockerfile
+    mod_6cc3059b_4d5c_41f7_92d2_1d43f5283e53 -->|PACKAGED_BY| art_docker_compose_yml
     mod_apps_api -->|DEPLOYED_BY| job_draft_release_yml_draft_release
     mod_apps_api -->|PACKAGED_BY| art_Dockerfile
     mod_apps_api -->|PACKAGED_BY| art_docker_compose_yml
@@ -437,8 +437,8 @@ flowchart LR
     art_packages_prisma_docker_compose_yml -->|BUILT_BY| job_check_prisma_migrations_yml_check_prisma_migrations
 ```
 
-- `8929bc61-9201-4d30-b889-da3d12f1fcdb` (code_module) --[PACKAGED_BY]--> `Dockerfile` (container)
-- `8929bc61-9201-4d30-b889-da3d12f1fcdb` (code_module) --[PACKAGED_BY]--> `docker-compose.yml` (container)
+- `6cc3059b-4d5c-41f7-92d2-1d43f5283e53` (code_module) --[PACKAGED_BY]--> `Dockerfile` (container)
+- `6cc3059b-4d5c-41f7-92d2-1d43f5283e53` (code_module) --[PACKAGED_BY]--> `docker-compose.yml` (container)
 - `apps/api` (code_module) --[DEPLOYED_BY]--> `draft-release.yml#draft_release` (ci_job)
 - `apps/api` (code_module) --[PACKAGED_BY]--> `Dockerfile` (container)
 - `apps/api` (code_module) --[PACKAGED_BY]--> `docker-compose.yml` (container)

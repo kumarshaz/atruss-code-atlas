@@ -1,12 +1,12 @@
 {
   "repository": "argoproj/argo-helm",
-  "sha": "2d73eed66fed618510c1b750324ecd433ac545ce",
+  "sha": "83cd425b64182c12afa8a0b7ffcb9b2ac4fc38dd",
   "ecosystem": "Python",
   "metrics": {
-    "files_analyzed": 309,
-    "loc": 92368,
-    "sloc": 86567,
-    "component_count": 304,
+    "files_analyzed": 310,
+    "loc": 92388,
+    "sloc": 86583,
+    "component_count": 305,
     "avg_cyclomatic_complexity": 3.78,
     "max_cyclomatic_complexity": 11,
     "ast_engine": "tree-sitter",
@@ -935,10 +935,9 @@
           "if": "github.repository == 'argoproj/argo-helm'",
           "permissions": {
             "contents": "read",
-            "id-token": "write",
-            "security-events": "write"
+            "id-token": "write"
           },
-          "uses": "revanite-io/pvtr-publish-results/.github/workflows/publish.yml@v1",
+          "uses": "revanite-io/pvtr-publish-results/.github/workflows/publish.yml@v2",
           "with": {
             "target": "argo-helm/argo-helm@0.0.0",
             "license": "CC0-1.0",
@@ -1376,7 +1375,7 @@
           "steps": [
             {
               "name": "Harden the runner (Audit all outbound calls)",
-              "uses": "step-security/harden-runner@a0aec960f8e7f7f2a0335a089fb53d28a4bedeab",
+              "uses": "step-security/harden-runner@2729a7c62761011636927c1fdd6ae297c79cf96c",
               "with": {
                 "egress-policy": "audit"
               }
@@ -1399,7 +1398,7 @@
             },
             {
               "name": "Self-hosted Renovate",
-              "uses": "renovatebot/github-action@cd01a7e29b5091242878d716318b19d554f7ee30",
+              "uses": "renovatebot/github-action@6207c0d561960041bfbfef7521f6603c895b286a",
               "with": {
                 "configurationFile": ".github/configs/renovate-config.js",
                 "renovate-version": "45.30.2",
@@ -1516,7 +1515,7 @@
             },
             {
               "name": "Upload to code-scanning",
-              "uses": "github/codeql-action/upload-sarif@915412ff23e8b7659517e607487dbeae018f2934",
+              "uses": "github/codeql-action/upload-sarif@819595899d1cfe1cc8699600736abce75d59edb3",
               "with": {
                 "sarif_file": "results.sarif"
               }
@@ -2772,6 +2771,12 @@
       "name": "values",
       "type": "module",
       "file": "charts/argo-rollouts/values.yaml",
+      "line": 1
+    },
+    {
+      "name": "dashboard-custom-port-values",
+      "type": "module",
+      "file": "charts/argo-rollouts/ci/dashboard-custom-port-values.yaml",
       "line": 1
     },
     {

@@ -6,34 +6,34 @@ description: Arc42 and Pipeline report for immich-app/immich
 # Repository Architecture Analysis: immich-app/immich
 
 ## Metadata
-- **SHA**: `57b42822b1d63d013e46cf47fe9d1dcaf47e54af`
+- **SHA**: `9fb8ce76f51f86d7d84e876dc7628e8fc3f00278`
 - **Primary Ecosystem**: JavaScript/TypeScript
 
 ## Quality Metrics
 - **ast_engine**: tree-sitter
 - **avg_cognitive_complexity**: 6.79
-- **avg_cyclomatic_complexity**: 7.22
+- **avg_cyclomatic_complexity**: 7.21
 - **component_count**: 262
 - **dead_code_count**: 236
 - **dead_code_symbols**: 50 entry(ies)
-- **duplication_pct**: 86.43
+- **duplication_pct**: 86.44
 - **file_complexities**: 25 entry(ies)
-- **files_analyzed**: 1410
+- **files_analyzed**: 1415
 - **fitness_passed**: False
 - **fitness_violation_count**: 6
 - **framework**: React (Vite)
 - **import_edges**: 100 entry(ies)
-- **loc**: 219898
+- **loc**: 221267
 - **max_cognitive_complexity**: 142
 - **max_cyclomatic_complexity**: 101
-- **sloc**: 186572
-- **test_file_count**: 663
+- **sloc**: 187762
+- **test_file_count**: 669
 
 # Architecture: immich-app/immich
 
 ## Context
 - **Repository**: `immich-app/immich`
-- **SHA**: `57b42822b1d63d013e46cf47fe9d1dcaf47e54af`
+- **SHA**: `9fb8ce76f51f86d7d84e876dc7628e8fc3f00278`
 - **Ecosystem**: JavaScript/TypeScript
 - **Framework**: React (Vite)
 
@@ -179,17 +179,17 @@ Showing top 60 representative components out of 262 across 11 module group(s):
 
 ## 6-Dimension Repository Scorecard
 
-- **Overall Grade**: `F` (27.65/100)
-- **Technical Debt Score**: 72.35
-- **Estimated Remediation Effort**: 452.37h
+- **Overall Grade**: `F` (27.63/100)
+- **Technical Debt Score**: 72.37
+- **Estimated Remediation Effort**: 461.38h
 
 | Dimension | Grade | Score | Weight | Details |
 | :--- | :---: | :---: | :---: | :--- |
-| Code Quality | `F` | 13.12 | 0.20 | avg_cc=7.22, max_cc=101, duplication=86.43%, dead_code=236 |
-| Dependency Health | `A` | 96.87 | 0.15 | dependencies=750, outdated=0, vulnerable=47, has_lockfile=True |
+| Code Quality | `F` | 13.16 | 0.20 | avg_cc=7.21, max_cc=101, duplication=86.44%, dead_code=236 |
+| Dependency Health | `A` | 96.67 | 0.15 | dependencies=750, outdated=0, vulnerable=50, has_lockfile=True |
 | Maintainability | `F` | 0.00 | 0.15 | avg_cognitive=6.79, max_cognitive=142, fitness_violations=6, oversized_files=21 |
 | Pipeline Health | `F` | 0.00 | 0.15 | workflows=27, operational_antipatterns=83, parallel_branches=True |
-| Security | `F` | 0.00 | 0.20 | vulnerabilities=157, secrets=51, pipeline_security_findings=1 |
+| Security | `F` | 0.00 | 0.20 | vulnerabilities=166, secrets=51, pipeline_security_findings=1 |
 | Test Coverage | `C` | 70.00 | 0.15 | coverage=unavailable, ci_test_job=True, test_files_detected=True |
 
 ## Architecture Fitness & Workspace Boundaries
@@ -197,7 +197,7 @@ Showing top 60 representative components out of 262 across 11 module group(s):
 - **[HIGH] `ATRUSS-ARCH-001` (LAYER_VIOLATION)**: API_ROUTE cannot directly import DATA_ACCESS_LAYER when SERVICE components exist. (ping -> PreloadModelData)
 - **[HIGH] `ATRUSS-ARCH-001` (LAYER_VIOLATION)**: API_ROUTE cannot directly import DATA_ACCESS_LAYER when SERVICE components exist. (predict -> PreloadModelData)
 - **[HIGH] `ATRUSS-ARCH-001` (LAYER_VIOLATION)**: API_ROUTE cannot directly import DATA_ACCESS_LAYER when SERVICE components exist. (root -> PreloadModelData)
-- **[MEDIUM] `ATRUSS-ARCH-005` (COMPLEXITY_THRESHOLD)**: Repository duplication_pct (86.43) exceeds policy threshold (15.0).
+- **[MEDIUM] `ATRUSS-ARCH-005` (COMPLEXITY_THRESHOLD)**: Repository duplication_pct (86.44) exceeds policy threshold (15.0).
 - **[MEDIUM] `ATRUSS-ARCH-005` (COMPLEXITY_THRESHOLD)**: Repository max_cognitive_complexity (142.0) exceeds policy threshold (25.0).
 - **[MEDIUM] `ATRUSS-ARCH-005` (COMPLEXITY_THRESHOLD)**: Repository max_cyclomatic_complexity (101.0) exceeds policy threshold (20.0).
 
@@ -216,7 +216,7 @@ Showing top 60 representative components out of 262 across 11 module group(s):
 
 ## Supply Chain Dependencies, Vulnerabilities & Secrets
 
-- **Dependencies Parsed**: 750 | **Vulnerabilities**: 157 | **Secrets**: 51
+- **Dependencies Parsed**: 750 | **Vulnerabilities**: 166 | **Secrets**: 51
 
 ### Known Vulnerabilities (OSV)
 - **[MEDIUM] `GHSA-27r3-jxmh-p828`** `body-parser` `2.2.0` (fixed: `none`, REACHABLE_FROM_RUNTIME)
@@ -303,7 +303,7 @@ Showing top 60 representative components out of 262 across 11 module group(s):
 - **[HIGH] `ATRUSS-SEC-005`** at `i18n/zh_Hans.json:323` (`"oauth_role_claim_description": "根据此声***REDACTED***",`)
 
 ### Inventory Sample
-- `fastapi` `0.166.0` (PyPI, `machine-learning/uv.lock`)
+- `fastapi` `0.168.1` (PyPI, `machine-learning/uv.lock`)
 - `fastapi` `0.95.2` (PyPI, `machine-learning/pyproject.toml`)
 - `gunicorn` `21.1.0` (PyPI, `machine-learning/pyproject.toml`)
 - `gunicorn` `27.0.1` (PyPI, `machine-learning/uv.lock`)
@@ -316,7 +316,7 @@ Showing top 60 representative components out of 262 across 11 module group(s):
 - `locust` `2.15.1` (PyPI, `machine-learning/pyproject.toml`)
 - `locust` `2.48.0` (PyPI, `machine-learning/uv.lock`)
 - `mypy` `1.3.0` (PyPI, `machine-learning/pyproject.toml`)
-- `mypy` `2.4.1` (PyPI, `machine-learning/uv.lock`)
+- `mypy` `2.5.0` (PyPI, `machine-learning/uv.lock`)
 - `numpy` `2.4.0` (PyPI, `machine-learning/pyproject.toml`)
 - `numpy` `2.5.5` (PyPI, `machine-learning/uv.lock`)
 - `nvidia-cublas-cu12` `12.2.5.6` (PyPI, `machine-learning/pyproject.toml`)
@@ -354,6 +354,7 @@ flowchart LR
         mod_mobile_android_app["mobile/android/app"]:::atlasCategory
         mod_mobile_ios["mobile/ios"]:::atlasCategory
         mod_native["native"]:::atlasCategory
+        mod_native_crates_codecs["native/crates/codecs"]:::atlasCategory
         mod_native_crates_native_core["native/crates/native_core"]:::atlasCategory
         mod_native_crates_native_core_node["native/crates/native_core_node"]:::atlasCategory
         mod_packages_cli["packages/cli"]:::atlasCategory
@@ -417,6 +418,7 @@ flowchart LR
         job_test_yml_e2e_tests_ml["test.yml#e2e-tests-ml"]:::atlasJob
         job_test_yml_e2e_tests_server_cli["test.yml#e2e-tests-server-cli"]:::atlasJob
         job_test_yml_e2e_tests_web["test.yml#e2e-tests-web"]:::atlasJob
+        job_test_yml_generated_api_up_to_date["test.yml#generated-api-up-to-date"]:::atlasJob
         job_test_yml_github_files_formatting["test.yml#github-files-formatting"]:::atlasJob
         job_test_yml_ml_unit_tests["test.yml#ml-unit-tests"]:::atlasJob
         job_test_yml_native_tests["test.yml#native-tests"]:::atlasJob
@@ -469,6 +471,8 @@ flowchart LR
     mod_e2e -->|PACKAGED_BY| art_e2e_docker_compose_dev_yml
     mod_e2e -->|PACKAGED_BY| art_e2e_docker_compose_yml
     mod_e2e -->|PACKAGED_BY| art_packages_e2e_auth_server_Dockerfile
+    mod_e2e -->|PACKAGED_BY| art_server_Dockerfile
+    mod_e2e -->|PACKAGED_BY| art_server_Dockerfile_dev
     mod_machine_learning -->|BUILT_BY| job_test_yml_e2e_tests_ml
     mod_machine_learning -->|BUILT_BY| job_test_yml_ml_unit_tests
     mod_machine_learning -->|PACKAGED_BY| art_docker_docker_compose_dev_yml
@@ -503,11 +507,16 @@ flowchart LR
     mod_mobile_ios -->|BUILT_BY| job_build_mobile_yml_build_sign_ios
     mod_mobile_ios -->|BUILT_BY| job_check_openapi_yml_check_mobile_patches
     mod_mobile_ios -->|BUILT_BY| job_static_analysis_yml_mobile_dart_analyze
+    mod_native -->|BUILT_BY| job_test_yml_generated_api_up_to_date
     mod_native -->|BUILT_BY| job_test_yml_native_tests
+    mod_native -->|BUILT_BY| job_test_yml_server_medium_tests
+    mod_native -->|BUILT_BY| job_test_yml_server_unit_tests
+    mod_native -->|BUILT_BY| job_test_yml_sql_schema_up_to_date
     mod_native -->|PACKAGED_BY| art_docker_docker_compose_dev_yml
     mod_native -->|PACKAGED_BY| art_e2e_docker_compose_dev_yml
     mod_native -->|PACKAGED_BY| art_server_Dockerfile
     mod_native -->|PACKAGED_BY| art_server_Dockerfile_dev
+    mod_native_crates_codecs -->|PACKAGED_BY| art_server_Dockerfile
     mod_native_crates_native_core -->|PACKAGED_BY| art_docker_docker_compose_dev_yml
     mod_native_crates_native_core -->|PACKAGED_BY| art_server_Dockerfile
     mod_native_crates_native_core_node -->|PACKAGED_BY| art_docker_docker_compose_dev_yml
@@ -638,7 +647,7 @@ flowchart LR
 - `e2e` (code_module) --[PACKAGED_BY]--> `e2e/docker-compose.dev.yml` (container)
 - `e2e` (code_module) --[PACKAGED_BY]--> `e2e/docker-compose.yml` (container)
 - `e2e` (code_module) --[PACKAGED_BY]--> `packages/e2e-auth-server/Dockerfile` (container)
-- `machine-learning` (code_module) --[BUILT_BY]--> `test.yml#e2e-tests-ml` (ci_job)
+- `e2e` (code_module) --[PACKAGED_BY]--> `server/Dockerfile` (container)
 
 
 ## CI/CD Pipeline Topology

@@ -1,46 +1,22 @@
 {
   "repository": "zulip/docker-zulip",
-  "sha": "c6f3587e674ad6cc463e2563612ae8c774cfeb36",
+  "sha": "c5bb6665d881461d9871e86aeced5bdbd9b949f4",
   "ecosystem": "JavaScript/TypeScript",
   "metrics": {
-    "files_analyzed": 19,
-    "loc": 291,
-    "sloc": 234,
-    "component_count": 19,
-    "avg_cyclomatic_complexity": 1.5,
-    "max_cyclomatic_complexity": 2,
+    "files_analyzed": 20,
+    "loc": 196,
+    "sloc": 180,
+    "component_count": 21,
+    "avg_cyclomatic_complexity": 0.0,
+    "max_cyclomatic_complexity": 0,
     "ast_engine": "tree-sitter",
-    "avg_cognitive_complexity": 0.5,
-    "max_cognitive_complexity": 1,
-    "duplication_pct": 8.76,
-    "dead_code_count": 1,
-    "dead_code_symbols": [
-      {
-        "name": "setup",
-        "file": "docs/conf.py",
-        "line": 102
-      }
-    ],
-    "file_complexities": [
-      {
-        "file": "docs/conf.py",
-        "loc": 103,
-        "cyclomatic": 2,
-        "cognitive": 1
-      }
-    ],
-    "import_edges": [
-      {
-        "source_file": "docs/conf.py",
-        "target_symbol": "os",
-        "confidence": 0.5
-      },
-      {
-        "source_file": "docs/conf.py",
-        "target_symbol": "yaml",
-        "confidence": 0.5
-      }
-    ],
+    "avg_cognitive_complexity": 0.0,
+    "max_cognitive_complexity": 0,
+    "duplication_pct": 0.0,
+    "dead_code_count": 0,
+    "dead_code_symbols": [],
+    "file_complexities": [],
+    "import_edges": [],
     "test_file_count": 8,
     "framework": "Unknown",
     "fitness_passed": true,
@@ -1540,7 +1516,7 @@
   ],
   "architecture_components": [
     {
-      "name": "50585743-ccc3-47be-9911-7064eacdc521",
+      "name": "d2186123-c4d1-419f-8ff5-9dca1f194594",
       "type": "MODULE",
       "file": "package.json",
       "ecosystem": "react_ts_js",
@@ -1580,6 +1556,18 @@
       "name": "compose",
       "type": "module",
       "file": "ci/config/compose.yaml",
+      "line": 1
+    },
+    {
+      "name": "allow-empty-database",
+      "type": "module",
+      "file": "ci/empty-database/allow-empty-database.yaml",
+      "line": 1
+    },
+    {
+      "name": "compose",
+      "type": "module",
+      "file": "ci/empty-database/compose.yaml",
       "line": 1
     },
     {
@@ -1656,31 +1644,31 @@
     }
   ],
   "scorecard": {
-    "overall_score": 56.33,
+    "overall_score": 59.2,
     "overall_grade": "F",
-    "technical_debt_score": 43.67,
-    "remediation_hours": 70.42,
+    "technical_debt_score": 40.8,
+    "remediation_hours": 69.7,
     "dimensions": {
       "code_quality": {
         "name": "Code Quality",
-        "score": 84.86,
-        "grade": "B",
+        "score": 100.0,
+        "grade": "A",
         "weight": 0.2,
-        "details": "avg_cc=1.50, max_cc=2, duplication=8.76%, dead_code=1"
+        "details": "avg_cc=0.00, max_cc=0, duplication=0.00%, dead_code=0"
       },
       "security": {
         "name": "Security",
         "score": 0.0,
         "grade": "F",
         "weight": 0.2,
-        "details": "vulnerabilities=32, secrets=0, pipeline_security_findings=3"
+        "details": "vulnerabilities=34, secrets=0, pipeline_security_findings=3"
       },
       "maintainability": {
         "name": "Maintainability",
         "score": 100.0,
         "grade": "A",
         "weight": 0.15,
-        "details": "avg_cognitive=0.50, max_cognitive=1, fitness_violations=0, oversized_files=0"
+        "details": "avg_cognitive=0.00, max_cognitive=0, fitness_violations=0, oversized_files=0"
       },
       "test_coverage": {
         "name": "Test Coverage",
@@ -1691,10 +1679,10 @@
       },
       "dependency_health": {
         "name": "Dependency Health",
-        "score": 92.39,
+        "score": 91.3,
         "grade": "A",
         "weight": 0.15,
-        "details": "dependencies=46, outdated=0, vulnerable=7, has_lockfile=True"
+        "details": "dependencies=46, outdated=0, vulnerable=8, has_lockfile=True"
       },
       "pipeline_health": {
         "name": "Pipeline Health",
@@ -1894,7 +1882,10 @@
       "license": null,
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "GHSA-c3cf-rq9c-2hg9",
+        "GHSA-v94f-35v7-v735"
+      ]
     },
     {
       "name": "h11",
@@ -2424,6 +2415,32 @@
       "line": 36
     },
     {
+      "id": "GHSA-c3cf-rq9c-2hg9",
+      "package": "docutils",
+      "purl": "pkg:pypi/docutils@0.22.4",
+      "installed_version": "0.22.4",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "docs/uv.lock",
+      "line": 114
+    },
+    {
+      "id": "GHSA-v94f-35v7-v735",
+      "package": "docutils",
+      "purl": "pkg:pypi/docutils@0.22.4",
+      "installed_version": "0.22.4",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "docs/uv.lock",
+      "line": 114
+    },
+    {
       "id": "GHSA-65pc-fj4g-8rjx",
       "package": "idna",
       "purl": "pkg:pypi/idna@3.11",
@@ -2801,27 +2818,6 @@
       "relationship": "DEPLOYS_TO"
     },
     {
-      "source": "50585743-ccc3-47be-9911-7064eacdc521",
-      "source_type": "code_module",
-      "target": "dockerfile-build.yaml#build",
-      "target_type": "ci_job",
-      "relationship": "BUILT_BY"
-    },
-    {
-      "source": "50585743-ccc3-47be-9911-7064eacdc521",
-      "source_type": "code_module",
-      "target": "dockerfile.yaml#build",
-      "target_type": "ci_job",
-      "relationship": "BUILT_BY"
-    },
-    {
-      "source": "50585743-ccc3-47be-9911-7064eacdc521",
-      "source_type": "code_module",
-      "target": "Dockerfile",
-      "target_type": "container",
-      "relationship": "PACKAGED_BY"
-    },
-    {
       "source": "ci/certbot",
       "source_type": "code_module",
       "target": "Dockerfile",
@@ -2938,6 +2934,27 @@
       "source_type": "code_module",
       "target": "helm/zulip/values.yaml",
       "target_type": "iac",
+      "relationship": "PACKAGED_BY"
+    },
+    {
+      "source": "d2186123-c4d1-419f-8ff5-9dca1f194594",
+      "source_type": "code_module",
+      "target": "dockerfile-build.yaml#build",
+      "target_type": "ci_job",
+      "relationship": "BUILT_BY"
+    },
+    {
+      "source": "d2186123-c4d1-419f-8ff5-9dca1f194594",
+      "source_type": "code_module",
+      "target": "dockerfile.yaml#build",
+      "target_type": "ci_job",
+      "relationship": "BUILT_BY"
+    },
+    {
+      "source": "d2186123-c4d1-419f-8ff5-9dca1f194594",
+      "source_type": "code_module",
+      "target": "Dockerfile",
+      "target_type": "container",
       "relationship": "PACKAGED_BY"
     },
     {
@@ -3415,13 +3432,6 @@
       "target": "postgresql-build.yaml#build",
       "target_type": "ci_job",
       "relationship": "BUILT_BY"
-    },
-    {
-      "source": "Dockerfile",
-      "source_type": "container",
-      "target": "helm/zulip/values.yaml",
-      "target_type": "iac",
-      "relationship": "PACKAGED_BY"
     },
     {
       "source": "postgresql/Dockerfile",

@@ -6,7 +6,7 @@ description: Arc42 and Pipeline report for TryGhost/gscan
 # Repository Architecture Analysis: TryGhost/gscan
 
 ## Metadata
-- **SHA**: `54ee4c928aa15de92c1db019bbf5227964b24eea`
+- **SHA**: `001ce8b6511daf05e6257367c01da0d0552e1731`
 - **Primary Ecosystem**: JavaScript/TypeScript
 
 ## Quality Metrics
@@ -33,7 +33,7 @@ description: Arc42 and Pipeline report for TryGhost/gscan
 
 ## Context
 - **Repository**: `TryGhost/gscan`
-- **SHA**: `54ee4c928aa15de92c1db019bbf5227964b24eea`
+- **SHA**: `001ce8b6511daf05e6257367c01da0d0552e1731`
 - **Ecosystem**: JavaScript/TypeScript
 - **Framework**: Unknown
 

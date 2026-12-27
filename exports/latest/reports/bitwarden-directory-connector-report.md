@@ -155,17 +155,17 @@ Showing top 60 representative components out of 72 across 6 module group(s):
 
 ## 6-Dimension Repository Scorecard
 
-- **Overall Grade**: `F` (38.06/100)
-- **Technical Debt Score**: 61.94
-- **Estimated Remediation Effort**: 330.97h
+- **Overall Grade**: `F` (38.03/100)
+- **Technical Debt Score**: 61.97
+- **Estimated Remediation Effort**: 342.97h
 
 | Dimension | Grade | Score | Weight | Details |
 | :--- | :---: | :---: | :---: | :--- |
 | Code Quality | `F` | 30.00 | 0.20 | avg_cc=2.82, max_cc=36, duplication=73.66%, dead_code=15 |
-| Dependency Health | `A` | 98.76 | 0.15 | dependencies=2257, outdated=0, vulnerable=56, has_lockfile=True |
+| Dependency Health | `A` | 98.54 | 0.15 | dependencies=2257, outdated=0, vulnerable=66, has_lockfile=True |
 | Maintainability | `F` | 0.00 | 0.15 | avg_cognitive=2.37, max_cognitive=66, fitness_violations=53, oversized_files=4 |
 | Pipeline Health | `F` | 45.00 | 0.15 | workflows=11, operational_antipatterns=18, parallel_branches=True |
-| Security | `F` | 0.00 | 0.20 | vulnerabilities=100, secrets=7, pipeline_security_findings=25 |
+| Security | `F` | 0.00 | 0.20 | vulnerabilities=112, secrets=7, pipeline_security_findings=25 |
 | Test Coverage | `C` | 70.00 | 0.15 | coverage=unavailable, ci_test_job=True, test_files_detected=True |
 
 ## Architecture Fitness & Workspace Boundaries
@@ -214,7 +214,7 @@ Showing top 60 representative components out of 72 across 6 module group(s):
 
 ## Supply Chain Dependencies, Vulnerabilities & Secrets
 
-- **Dependencies Parsed**: 2257 | **Vulnerabilities**: 100 | **Secrets**: 7
+- **Dependencies Parsed**: 2257 | **Vulnerabilities**: 112 | **Secrets**: 7
 
 ### Known Vulnerabilities (OSV)
 - **[MEDIUM] `GHSA-25mm-r35j-6hgm`** `tar` `7.5.22` (fixed: `none`, UNREACHABLE_DORMANT)
@@ -229,12 +229,19 @@ Showing top 60 representative components out of 72 across 6 module group(s):
 - **[MEDIUM] `GHSA-3g3m-2fjr-6pw4`** `glob` `10.5.0` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-3g3m-2fjr-6pw4`** `glob` `13.0.6` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-3wwj-8j6r-q339`** `tar` `7.5.22` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-42h4-gpjh-8xhf`** `domutils` `3.2.2` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-42h4-gpjh-8xhf`** `domutils` `2.8.0` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-434x-w66g-qw3r`** `bytes` `1.11.0` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-4pf9-5fpx-xmr6`** `tar` `7.5.22` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-4x64-245j-54h4`** `css-what` `7.0.0` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-4x64-245j-54h4`** `css-what` `6.2.2` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-587h-7wmj-h5pm`** `vite` `7.3.6` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-5pwf-qwq7-cwxj`** `domutils` `3.2.2` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-5pwf-qwq7-cwxj`** `domutils` `2.8.0` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-5qxq-cgm8-6j7r`** `tar` `7.5.22` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-67qx-9g9r-35qr`** `domutils` `3.2.2` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-67qx-9g9r-35qr`** `domutils` `2.8.0` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-67xj-gfww-g738`** `postcss-selector-parser` `7.1.7` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-698v-4r3x-3vcv`** `vite` `7.3.6` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-6jpm-p5cq-9q44`** `terser` `5.51.2` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-6wwr-g865-f46r`** `tar` `7.5.22` (fixed: `none`, UNREACHABLE_DORMANT)
@@ -247,13 +254,6 @@ Showing top 60 representative components out of 72 across 6 module group(s):
 - **[MEDIUM] `GHSA-9j36-46c5-8qff`** `css-what` `6.2.2` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-9jrq-w75r-8gcw`** `vite` `7.3.6` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-c38w-74pg-36hr`** `rsa` `0.9.10` (fixed: `none`, UNREACHABLE_DORMANT)
-- **[MEDIUM] `GHSA-c6wh-w8c3-cv3g`** `glob` `10.5.0` (fixed: `none`, UNREACHABLE_DORMANT)
-- **[MEDIUM] `GHSA-c6wh-w8c3-cv3g`** `glob` `7.2.3` (fixed: `none`, UNREACHABLE_DORMANT)
-- **[MEDIUM] `GHSA-c6wh-w8c3-cv3g`** `glob` `10.5.0` (fixed: `none`, UNREACHABLE_DORMANT)
-- **[MEDIUM] `GHSA-c6wh-w8c3-cv3g`** `glob` `10.5.0` (fixed: `none`, UNREACHABLE_DORMANT)
-- **[MEDIUM] `GHSA-c6wh-w8c3-cv3g`** `glob` `10.5.0` (fixed: `none`, UNREACHABLE_DORMANT)
-- **[MEDIUM] `GHSA-c6wh-w8c3-cv3g`** `glob` `10.5.0` (fixed: `none`, UNREACHABLE_DORMANT)
-- **[MEDIUM] `GHSA-c6wh-w8c3-cv3g`** `glob` `13.0.6` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-c859-jr93-m5j4`** `minimatch` `9.0.9` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-c859-jr93-m5j4`** `minimatch` `9.0.9` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-c859-jr93-m5j4`** `minimatch` `9.0.9` (fixed: `none`, UNREACHABLE_DORMANT)
@@ -310,7 +310,7 @@ flowchart LR
     classDef atlasJob fill:#171c22,stroke:#8d9199,stroke-width:1px,color:#dfe3eb
     classDef atlasTarget fill:#005227,stroke:#8bd99b,stroke-width:1.5px,color:#a7f6b6
     subgraph code_modules["Code Modules"]
-        mod_1d473438_625a_4f9f_8845_0b3b61d788af["1d473438-625a-4f9f-8845-0b3b61d788af"]:::atlasCategory
+        mod_7ff88a66_70a2_423e_87bd_026b92feba6b["7ff88a66-70a2-423e-87bd-026b92feba6b"]:::atlasCategory
         mod_native["native"]:::atlasCategory
     end
     subgraph build_artifacts["Build Artifacts / Containers"]
@@ -323,7 +323,7 @@ flowchart LR
         job_test_yml_rust["test.yml#rust"]:::atlasJob
         job_test_yml_testing["test.yml#testing"]:::atlasJob
     end
-    mod_1d473438_625a_4f9f_8845_0b3b61d788af -->|PACKAGED_BY| art_docker_compose_yml
+    mod_7ff88a66_70a2_423e_87bd_026b92feba6b -->|PACKAGED_BY| art_docker_compose_yml
     mod_native -->|BUILT_BY| job_build_yml_linux_cli
     mod_native -->|BUILT_BY| job_build_yml_macos_arm64_cli
     mod_native -->|BUILT_BY| job_build_yml_windows_cli
@@ -331,7 +331,7 @@ flowchart LR
     mod_native -->|BUILT_BY| job_test_yml_testing
 ```
 
-- `1d473438-625a-4f9f-8845-0b3b61d788af` (code_module) --[PACKAGED_BY]--> `docker-compose.yml` (container)
+- `7ff88a66-70a2-423e-87bd-026b92feba6b` (code_module) --[PACKAGED_BY]--> `docker-compose.yml` (container)
 - `native` (code_module) --[BUILT_BY]--> `build.yml#linux-cli` (ci_job)
 - `native` (code_module) --[BUILT_BY]--> `build.yml#macos-arm64-cli` (ci_job)
 - `native` (code_module) --[BUILT_BY]--> `build.yml#windows-cli` (ci_job)

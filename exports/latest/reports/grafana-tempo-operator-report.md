@@ -6,7 +6,7 @@ description: Arc42 and Pipeline report for grafana/tempo-operator
 # Repository Architecture Analysis: grafana/tempo-operator
 
 ## Metadata
-- **SHA**: `4f48fdda946536aafa86cae6b8a63d67da55cb12`
+- **SHA**: `4649088502e0948f2aa77cc3a85c5485ef366a98`
 - **Primary Ecosystem**: Go
 
 ## Quality Metrics
@@ -33,7 +33,7 @@ description: Arc42 and Pipeline report for grafana/tempo-operator
 
 ## Context
 - **Repository**: `grafana/tempo-operator`
-- **SHA**: `4f48fdda946536aafa86cae6b8a63d67da55cb12`
+- **SHA**: `4649088502e0948f2aa77cc3a85c5485ef366a98`
 - **Ecosystem**: Go
 - **Framework**: Go Service
 
@@ -256,7 +256,7 @@ flowchart LR
     classDef atlasJob fill:#171c22,stroke:#8d9199,stroke-width:1px,color:#dfe3eb
     classDef atlasTarget fill:#005227,stroke:#8bd99b,stroke-width:1.5px,color:#a7f6b6
     subgraph code_modules["Code Modules"]
-        mod_64171053_3882_4538_b850_e86dbab92781["64171053-3882-4538-b850-e86dbab92781"]:::atlasCategory
+        mod_63a32c11_8c4d_41ce_8900_18177e3cbd7a["63a32c11-8c4d-41ce-8900-18177e3cbd7a"]:::atlasCategory
         mod_cmd_gather["cmd/gather"]:::atlasCategory
         mod_config_manager["config/manager"]:::atlasCategory
         mod_config_manifests_openshift["config/manifests/openshift"]:::atlasCategory
@@ -283,8 +283,8 @@ flowchart LR
     end
     job_e2e_yaml_e2e_tests -->|DEPLOYS_TO| env_kubernetes
     job_e2e_yaml_upgrade_tests -->|DEPLOYS_TO| env_kubernetes
-    mod_64171053_3882_4538_b850_e86dbab92781 -->|DEPLOYED_BY| job_reusable_publish_images_yaml_publish
-    mod_64171053_3882_4538_b850_e86dbab92781 -->|PACKAGED_BY| art_Dockerfile
+    mod_63a32c11_8c4d_41ce_8900_18177e3cbd7a -->|DEPLOYED_BY| job_reusable_publish_images_yaml_publish
+    mod_63a32c11_8c4d_41ce_8900_18177e3cbd7a -->|PACKAGED_BY| art_Dockerfile
     mod_cmd_gather -->|PACKAGED_BY| art_cmd_gather_Dockerfile
     mod_config_manager -->|PACKAGED_BY| art_Dockerfile
     mod_config_manager -->|PACKAGED_BY| art_cmd_gather_Dockerfile
@@ -309,8 +309,8 @@ flowchart LR
 
 - `e2e.yaml#e2e-tests` (ci_job) --[DEPLOYS_TO]--> `kubernetes` (environment)
 - `e2e.yaml#upgrade-tests` (ci_job) --[DEPLOYS_TO]--> `kubernetes` (environment)
-- `64171053-3882-4538-b850-e86dbab92781` (code_module) --[DEPLOYED_BY]--> `reusable-publish-images.yaml#publish` (ci_job)
-- `64171053-3882-4538-b850-e86dbab92781` (code_module) --[PACKAGED_BY]--> `Dockerfile` (container)
+- `63a32c11-8c4d-41ce-8900-18177e3cbd7a` (code_module) --[DEPLOYED_BY]--> `reusable-publish-images.yaml#publish` (ci_job)
+- `63a32c11-8c4d-41ce-8900-18177e3cbd7a` (code_module) --[PACKAGED_BY]--> `Dockerfile` (container)
 - `cmd/gather` (code_module) --[PACKAGED_BY]--> `cmd/gather/Dockerfile` (container)
 - `config/manager` (code_module) --[PACKAGED_BY]--> `Dockerfile` (container)
 - `config/manager` (code_module) --[PACKAGED_BY]--> `cmd/gather/Dockerfile` (container)

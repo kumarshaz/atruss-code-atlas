@@ -2,7 +2,7 @@
   "$schema": "http://cyclonedx.org/schema/bom-1.6.schema.json",
   "bomFormat": "CycloneDX",
   "specVersion": "1.6",
-  "serialNumber": "urn:uuid:6206fe7c-6cf3-4b40-a352-098d509de5c6",
+  "serialNumber": "urn:uuid:0ccf9a12-e263-4c8b-91dd-82329c272d6b",
   "version": 1,
   "metadata": {
     "tools": {
@@ -16,9 +16,9 @@
     },
     "component": {
       "type": "application",
-      "bom-ref": "pkg:github/zulip/python-zulip-api@e87ec713c5335ce36c3a9002be81f6776478750a",
+      "bom-ref": "pkg:github/zulip/python-zulip-api@65705ebaa615d7554498727f8cb4e2650ce6118b",
       "name": "zulip/python-zulip-api",
-      "version": "e87ec713c5335ce36c3a9002be81f6776478750a"
+      "version": "65705ebaa615d7554498727f8cb4e2650ce6118b"
     }
   },
   "components": [
@@ -61,27 +61,6 @@
         {
           "name": "atruss:manifest_files",
           "value": "zulip_bots/zulip_bots/bots/chessbot/requirements.txt"
-        }
-      ]
-    },
-    {
-      "type": "library",
-      "bom-ref": "pkg:pypi/crayons",
-      "name": "crayons",
-      "purl": "pkg:pypi/crayons",
-      "scope": "required",
-      "properties": [
-        {
-          "name": "atruss:ecosystem",
-          "value": "PyPI"
-        },
-        {
-          "name": "atruss:is_direct",
-          "value": "true"
-        },
-        {
-          "name": "atruss:manifest_files",
-          "value": "requirements.txt"
         }
       ]
     },
@@ -299,27 +278,6 @@
         {
           "name": "atruss:manifest_files",
           "value": "zulip/integrations/hg/requirements.txt"
-        }
-      ]
-    },
-    {
-      "type": "library",
-      "bom-ref": "pkg:pypi/mock",
-      "name": "mock",
-      "purl": "pkg:pypi/mock",
-      "scope": "required",
-      "properties": [
-        {
-          "name": "atruss:ecosystem",
-          "value": "PyPI"
-        },
-        {
-          "name": "atruss:is_direct",
-          "value": "true"
-        },
-        {
-          "name": "atruss:manifest_files",
-          "value": "requirements.txt"
         }
       ]
     },
@@ -816,11 +774,10 @@
   ],
   "dependencies": [
     {
-      "ref": "pkg:github/zulip/python-zulip-api@e87ec713c5335ce36c3a9002be81f6776478750a",
+      "ref": "pkg:github/zulip/python-zulip-api@65705ebaa615d7554498727f8cb4e2650ce6118b",
       "dependsOn": [
         "pkg:pypi/apiai",
         "pkg:pypi/chess",
-        "pkg:pypi/crayons",
         "pkg:pypi/dropbox",
         "pkg:pypi/feedparser@6.0.10",
         "pkg:pypi/gitlint@0.13.0",
@@ -831,7 +788,6 @@
         "pkg:pypi/litellm",
         "pkg:pypi/matrix-nio",
         "pkg:pypi/mercurial@4.3.1",
-        "pkg:pypi/mock",
         "pkg:pypi/mypy@1.8.0",
         "pkg:pypi/platformdirs",
         "pkg:pypi/pysvn@0.1.0",
@@ -863,10 +819,6 @@
     },
     {
       "ref": "pkg:pypi/chess",
-      "dependsOn": []
-    },
-    {
-      "ref": "pkg:pypi/crayons",
       "dependsOn": []
     },
     {
@@ -907,10 +859,6 @@
     },
     {
       "ref": "pkg:pypi/mercurial@4.3.1",
-      "dependsOn": []
-    },
-    {
-      "ref": "pkg:pypi/mock",
       "dependsOn": []
     },
     {
@@ -1007,6 +955,33 @@
     }
   ],
   "vulnerabilities": [
+    {
+      "id": "GHSA-237m-2qxv-ww7c",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/GHSA-237m-2qxv-ww7c"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:pypi/litellm"
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "UNREACHABLE_DORMANT"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "zulip/integrations/litellm/requirements.txt"
+        }
+      ]
+    },
     {
       "id": "GHSA-27x4-j476-jp5f",
       "source": {

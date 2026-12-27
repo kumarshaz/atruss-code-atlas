@@ -6,34 +6,34 @@ description: Arc42 and Pipeline report for RocketChat/Rocket.Chat.Electron
 # Repository Architecture Analysis: RocketChat/Rocket.Chat.Electron
 
 ## Metadata
-- **SHA**: `9c639263936ba136db050ec2e2928341e4a7fb54`
+- **SHA**: `1b1d3e5336bdd6c890a6c9a38557a5023a0c218a`
 - **Primary Ecosystem**: JavaScript/TypeScript
 
 ## Quality Metrics
 - **ast_engine**: tree-sitter
-- **avg_cognitive_complexity**: 3.29
-- **avg_cyclomatic_complexity**: 3.44
-- **component_count**: 188
-- **dead_code_count**: 28
-- **dead_code_symbols**: 28 entry(ies)
-- **duplication_pct**: 86.26
+- **avg_cognitive_complexity**: 3.21
+- **avg_cyclomatic_complexity**: 3.37
+- **component_count**: 197
+- **dead_code_count**: 29
+- **dead_code_symbols**: 29 entry(ies)
+- **duplication_pct**: 86.04
 - **file_complexities**: 25 entry(ies)
-- **files_analyzed**: 811
+- **files_analyzed**: 902
 - **fitness_passed**: False
 - **fitness_violation_count**: 4
 - **framework**: React (Vite)
 - **import_edges**: 100 entry(ies)
-- **loc**: 137801
-- **max_cognitive_complexity**: 199
+- **loc**: 161379
+- **max_cognitive_complexity**: 201
 - **max_cyclomatic_complexity**: 126
-- **sloc**: 114572
-- **test_file_count**: 319
+- **sloc**: 134299
+- **test_file_count**: 357
 
 # Architecture: RocketChat/Rocket.Chat.Electron
 
 ## Context
 - **Repository**: `RocketChat/Rocket.Chat.Electron`
-- **SHA**: `9c639263936ba136db050ec2e2928341e4a7fb54`
+- **SHA**: `1b1d3e5336bdd6c890a6c9a38557a5023a0c218a`
 - **Ecosystem**: JavaScript/TypeScript
 - **Framework**: React (Vite)
 
@@ -49,13 +49,13 @@ graph TD;
   classDef atlasTarget fill:#005227,stroke:#8bd99b,stroke-width:1.5px,color:#a7f6b6
   classDef atlasAlert fill:#93000a,stroke:#ffb4ab,stroke-width:1.5px,color:#ffdad6
   classDef atlasMore fill:#252a31,stroke:#8d9199,stroke-dasharray:4 4,color:#c3c6cf
-    repo_root(["RocketChat/Rocket.Chat.Electron (188 components)"]):::atlasRoot
-    subgraph sg_dir_0_src["src (186)"]
+    repo_root(["RocketChat/Rocket.Chat.Electron (197 components)"]):::atlasRoot
+    subgraph sg_dir_0_src["src (195)"]
       direction TB
-      dir_0_src["src (186)"]:::atlasCategory
-      sub_0_0_ui["ui (146)"]:::atlasWorkflow
+      dir_0_src["src (195)"]:::atlasCategory
+      sub_0_0_ui["ui (154)"]:::atlasWorkflow
       dir_0_src --> sub_0_0_ui
-      sub_0_1_settingsWindow["settingsWindow (13)"]:::atlasWorkflow
+      sub_0_1_settingsWindow["settingsWindow (14)"]:::atlasWorkflow
       dir_0_src --> sub_0_1_settingsWindow
       sub_0_2_logViewerWindow["logViewerWindow (12)"]:::atlasWorkflow
       dir_0_src --> sub_0_2_logViewerWindow
@@ -67,8 +67,8 @@ graph TD;
     repo_root --> dir_1__root_
     dir_2_workspaces["workspaces (1)"]:::atlasCategory
     repo_root --> dir_2_workspaces
-    sub_0_1_settingsWindow -.->|"213 deps"| sub_0_0_ui
-    sub_0_more -.->|"165 deps"| sub_0_0_ui
+    sub_0_1_settingsWindow -.->|"218 deps"| sub_0_0_ui
+    sub_0_more -.->|"166 deps"| sub_0_0_ui
     sub_0_2_logViewerWindow -.->|"148 deps"| sub_0_0_ui
     sub_0_0_ui -.->|"120 deps"| sub_0_2_logViewerWindow
     sub_0_0_ui -.->|"46 deps"| sub_0_more
@@ -81,9 +81,9 @@ graph TD;
 
 ## Component Details
 
-Showing top 60 representative components out of 188 across 3 module group(s):
+Showing top 60 representative components out of 197 across 3 module group(s):
 
-- **Module `src`** (186 components — UI_COMPONENT: 172, SERVICE: 14)
+- **Module `src`** (195 components — UI_COMPONENT: 181, SERVICE: 14)
 - **Module `(root)`** (1 components — MODULE: 1)
 - **Module `workspaces`** (1 components — MODULE: 1)
 
@@ -120,17 +120,19 @@ Showing top 60 representative components out of 188 across 3 module group(s):
 - **TabBar** (`src/ui/components/TabBar/index.tsx`): UI_COMPONENT (deps: BadgeWrapper, CLIENT_CHROME_CORNER_RADIUS_PX, CaptureIndicator, DOWNLOAD_NAME_CLASS, DRAG_REGION_CLASS, Divider (+37 more))
 - **TextButton** (`src/ui/windowChrome/TextButton.tsx`): UI_COMPONENT (deps: BadgeWrapper, CLIENT_CHROME_CORNER_RADIUS_PX, CaptureIndicator, DOWNLOAD_NAME_CLASS, DRAG_REGION_CLASS, Divider (+37 more))
 - **TopBar** (`src/ui/components/TopBar/index.tsx`): UI_COMPONENT (deps: BadgeWrapper, CLIENT_CHROME_CORNER_RADIUS_PX, CaptureIndicator, DOWNLOAD_NAME_CLASS, DRAG_REGION_CLASS, Divider (+37 more))
-- **TestService** (`src/store/__tests__/index.spec.ts`): SERVICE (deps: AddServerView, ClearCacheDialog, Dialog, OutlookCredentialsDialog, ScreenSharingDialog, SelectClientCertificateDialog (+9 more))
+- **TestService** (`src/store/__tests__/index.spec.ts`): SERVICE (deps: AddServerView, ClearCacheDialog, Dialog, E2eeSearchSettings, OutlookCredentialsDialog, ScreenSharingDialog (+10 more))
 - **GeneralSection** (`src/settingsWindow/sections/GeneralSection.tsx`): UI_COMPONENT (deps: AvailableBrowsers, CheckForUpdates, DownloadsPercentage, E2ePdfPreviewSizeLimit, FlashFrame, MenuBar (+7 more))
+- **SETTINGS_SECTIONS** (`src/settingsWindow/sections.ts`): UI_COMPONENT (deps: AdvancedSection, AppearanceSection, CertificatesSection, ExperimentalSection, GeneralSection, LocalSearchSection (+3 more))
 - **ChromeThumbnailOption** (`src/ui/components/SettingsView/features/ChromeThumbnailOption.tsx`): UI_COMPONENT (deps: THUMBNAIL_FRAME_BORDER, THUMBNAIL_FRAME_PADDING, THUMBNAIL_GAP, THUMBNAIL_HEIGHT, THUMBNAIL_OPTION_WIDTH, THUMBNAIL_ROW_LENGTH (+2 more))
 - **NavigationLayout** (`src/ui/components/SettingsView/features/NavigationLayout.tsx`): UI_COMPONENT (deps: ChromeThumbnailOption, THUMBNAIL_FRAME_BORDER, THUMBNAIL_FRAME_PADDING, THUMBNAIL_GAP, THUMBNAIL_HEIGHT, THUMBNAIL_OPTION_WIDTH (+2 more))
-- **SETTINGS_SECTIONS** (`src/settingsWindow/sections.ts`): UI_COMPONENT (deps: AdvancedSection, AppearanceSection, CertificatesSection, ExperimentalSection, GeneralSection, PerformanceSection (+2 more))
 - **ThemeAppearance** (`src/ui/components/SettingsView/features/ThemeAppearance.tsx`): UI_COMPONENT (deps: ChromeThumbnailOption, THUMBNAIL_FRAME_BORDER, THUMBNAIL_FRAME_PADDING, THUMBNAIL_GAP, THUMBNAIL_HEIGHT, THUMBNAIL_OPTION_WIDTH (+2 more))
 - **AdvancedSection** (`src/settingsWindow/sections/AdvancedSection.tsx`): UI_COMPONENT (deps: DebugLogging, DetailedEventsLogging, ReportErrors, ResetWindowBounds, SettingGroupDivider, UpdateChannel (+1 more))
 - **WindowChromeThumbnail** (`src/ui/components/SettingsView/features/WindowChromeThumbnail.tsx`): UI_COMPONENT (deps: THUMBNAIL_FRAME_BORDER, THUMBNAIL_FRAME_PADDING, THUMBNAIL_GAP, THUMBNAIL_HEIGHT, THUMBNAIL_OPTION_WIDTH, THUMBNAIL_ROW_LENGTH (+1 more))
+- **LocalSearchSection** (`src/settingsWindow/sections/LocalSearchSection.tsx`): UI_COMPONENT (deps: ClearE2eeSearchIndex, E2EE_SEARCH_INDEX_STATS_REFRESH_MS, E2EE_SEARCH_WARNING_FOLLOW_MS, E2eeSearchIndexStats, SettingGroupDivider)
 - **AppearanceSection** (`src/settingsWindow/sections/AppearanceSection.tsx`): UI_COMPONENT (deps: NavigationLayout, SettingGroupDivider, ThemeAppearance, UiPreview)
 - **DownloadsStatusBar** (`src/downloadsWindow/DownloadsStatusBar.tsx`): UI_COMPONENT (deps: LogStatusBar, StatusBar, StatusItem, TextButton)
 - **LogStatusBar** (`src/logViewerWindow/LogStatusBar.tsx`): UI_COMPONENT (deps: DownloadsStatusBar, StatusBar, StatusItem, TextButton)
+- **ServerSettings** (`src/ui/components/SettingsView/features/E2eeSearchSettings/ServerSettings.tsx`): UI_COMPONENT (deps: PaceField, RoomsField, SettingGroupDivider, ToggleField)
 - **VideoCallsSection** (`src/settingsWindow/sections/VideoCallsSection.tsx`): UI_COMPONENT (deps: ClearPermittedScreenCaptureServers, InternalVideoChatWindow, ScreenCaptureFallback, VideoCallWindowPersistence)
 - **TelephonySection** (`src/settingsWindow/sections/TelephonySection.tsx`): UI_COMPONENT (deps: Telephony, TelephonyGlobalShortcut, TelephonyServer)
 - **FilterSection** (`src/ui/windowChrome/FilterSection.tsx`): UI_COMPONENT (deps: SectionLabel, TextButton)
@@ -145,29 +147,27 @@ Showing top 60 representative components out of 188 across 3 module group(s):
 - **DebugLogging** (`src/ui/components/SettingsView/features/DebugLogging.tsx`): UI_COMPONENT (deps: ToggleField)
 - **DetailedEventsLogging** (`src/ui/components/SettingsView/features/DetailedEventsLogging.tsx`): UI_COMPONENT (deps: ToggleField)
 - **DownloadsPercentage** (`src/ui/components/SettingsView/features/DownloadsPercentage.tsx`): UI_COMPONENT (deps: ToggleField)
-- **DownloadsToolbar** (`src/downloadsWindow/DownloadsToolbar.tsx`): UI_COMPONENT (deps: WindowToolbar)
-- **E2ePdfPreviewSizeLimit** (`src/ui/components/SettingsView/features/E2ePdfPreviewSizeLimit.tsx`): UI_COMPONENT (deps: SettingField)
 
 ## 6-Dimension Repository Scorecard
 
-- **Overall Grade**: `F` (46.83/100)
-- **Technical Debt Score**: 53.17
-- **Estimated Remediation Effort**: 148.54h
+- **Overall Grade**: `F` (46.89/100)
+- **Technical Debt Score**: 53.11
+- **Estimated Remediation Effort**: 158.74h
 
 | Dimension | Grade | Score | Weight | Details |
 | :--- | :---: | :---: | :---: | :--- |
-| Code Quality | `F` | 28.24 | 0.20 | avg_cc=3.44, max_cc=126, duplication=86.26%, dead_code=28 |
-| Dependency Health | `B` | 80.56 | 0.15 | dependencies=124, outdated=0, vulnerable=11, has_lockfile=False |
-| Maintainability | `F` | 25.00 | 0.15 | avg_cognitive=3.29, max_cognitive=199, fitness_violations=4, oversized_files=14 |
+| Code Quality | `F` | 28.52 | 0.20 | avg_cc=3.37, max_cc=126, duplication=86.04%, dead_code=29 |
+| Dependency Health | `B` | 80.60 | 0.15 | dependencies=125, outdated=0, vulnerable=11, has_lockfile=False |
+| Maintainability | `F` | 25.00 | 0.15 | avg_cognitive=3.21, max_cognitive=201, fitness_violations=4, oversized_files=16 |
 | Pipeline Health | `A` | 99.00 | 0.15 | workflows=4, operational_antipatterns=2, parallel_branches=True |
-| Security | `F` | 0.00 | 0.20 | vulnerabilities=67, secrets=0, pipeline_security_findings=9 |
+| Security | `F` | 0.00 | 0.20 | vulnerabilities=68, secrets=3, pipeline_security_findings=9 |
 | Test Coverage | `C` | 70.00 | 0.15 | coverage=unavailable, ci_test_job=True, test_files_detected=True |
 
 ## Architecture Fitness & Workspace Boundaries
 
 - **[HIGH] `ATRUSS-ARCH-004` (CIRCULAR_DEPENDENCY)**: Circular dependency detected between architectural components. (DownloadsStatusBar -> LogStatusBar -> DownloadsStatusBar)
-- **[MEDIUM] `ATRUSS-ARCH-005` (COMPLEXITY_THRESHOLD)**: Repository duplication_pct (86.26) exceeds policy threshold (15.0).
-- **[MEDIUM] `ATRUSS-ARCH-005` (COMPLEXITY_THRESHOLD)**: Repository max_cognitive_complexity (199.0) exceeds policy threshold (25.0).
+- **[MEDIUM] `ATRUSS-ARCH-005` (COMPLEXITY_THRESHOLD)**: Repository duplication_pct (86.04) exceeds policy threshold (15.0).
+- **[MEDIUM] `ATRUSS-ARCH-005` (COMPLEXITY_THRESHOLD)**: Repository max_cognitive_complexity (201.0) exceeds policy threshold (25.0).
 - **[MEDIUM] `ATRUSS-ARCH-005` (COMPLEXITY_THRESHOLD)**: Repository max_cyclomatic_complexity (126.0) exceeds policy threshold (20.0).
 
 ### Workspace Packages
@@ -175,9 +175,10 @@ Showing top 60 representative components out of 188 across 3 module group(s):
 
 ## Supply Chain Dependencies, Vulnerabilities & Secrets
 
-- **Dependencies Parsed**: 124 | **Vulnerabilities**: 67 | **Secrets**: 0
+- **Dependencies Parsed**: 125 | **Vulnerabilities**: 68 | **Secrets**: 3
 
 ### Known Vulnerabilities (OSV)
+- **[MEDIUM] `GHSA-26pv-57r2-4g6r`** `axios` `1.13.6` (fixed: `none`, REACHABLE_FROM_RUNTIME)
 - **[MEDIUM] `GHSA-2883-xcg3-v3hh`** `js-yaml` `4.1.0` (fixed: `none`, REACHABLE_FROM_RUNTIME)
 - **[MEDIUM] `GHSA-35jp-ww65-95wh`** `axios` `1.13.6` (fixed: `none`, REACHABLE_FROM_RUNTIME)
 - **[MEDIUM] `GHSA-39q2-94rc-95cp`** `dompurify` `3.3.3` (fixed: `none`, REACHABLE_FROM_RUNTIME)
@@ -199,6 +200,7 @@ Showing top 60 representative components out of 188 across 3 module group(s):
 - **[MEDIUM] `GHSA-5p4m-2wfm-xmqj`** `js-yaml` `4.1.0` (fixed: `none`, REACHABLE_FROM_RUNTIME)
 - **[MEDIUM] `GHSA-62hf-57xw-28j9`** `axios` `1.13.6` (fixed: `none`, REACHABLE_FROM_RUNTIME)
 - **[MEDIUM] `GHSA-6688-9rhm-gjv2`** `dompurify` `3.3.3` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-6746-99mh-37fc`** `axios` `1.13.6` (fixed: `none`, REACHABLE_FROM_RUNTIME)
 - **[MEDIUM] `GHSA-6chq-wfr3-2hj9`** `axios` `1.13.6` (fixed: `none`, REACHABLE_FROM_RUNTIME)
 - **[MEDIUM] `GHSA-6jcc-5g8w-32mx`** `i18next` `23.7.16` (fixed: `none`, REACHABLE_FROM_RUNTIME)
 - **[MEDIUM] `GHSA-76mc-f452-cxcm`** `dompurify` `3.3.3` (fixed: `none`, REACHABLE_FROM_RUNTIME)
@@ -208,7 +210,6 @@ Showing top 60 representative components out of 188 across 3 module group(s):
 - **[MEDIUM] `GHSA-9fr6-4gfg-395g`** `axios` `1.13.6` (fixed: `none`, REACHABLE_FROM_RUNTIME)
 - **[MEDIUM] `GHSA-c2j3-45gr-mqc4`** `dompurify` `3.3.3` (fixed: `none`, REACHABLE_FROM_RUNTIME)
 - **[MEDIUM] `GHSA-c6gr-qvv4-5v3f`** `dompurify` `3.3.3` (fixed: `none`, REACHABLE_FROM_RUNTIME)
-- **[MEDIUM] `GHSA-c6wh-w8c3-cv3g`** `glob` `11.1.0` (fixed: `none`, REACHABLE_FROM_RUNTIME)
 - **[MEDIUM] `GHSA-cmwh-pvxp-8882`** `dompurify` `3.3.3` (fixed: `none`, REACHABLE_FROM_RUNTIME)
 - **[MEDIUM] `GHSA-crv5-9vww-q3g8`** `dompurify` `3.3.3` (fixed: `none`, REACHABLE_FROM_RUNTIME)
 - **[MEDIUM] `GHSA-fvcv-3m26-pcqx`** `axios` `1.13.6` (fixed: `none`, REACHABLE_FROM_RUNTIME)
@@ -217,7 +218,11 @@ Showing top 60 representative components out of 188 across 3 module group(s):
 - **[MEDIUM] `GHSA-h7mw-gpvr-xq4m`** `dompurify` `3.3.3` (fixed: `none`, REACHABLE_FROM_RUNTIME)
 - **[MEDIUM] `GHSA-hfxv-24rg-xrqf`** `axios` `1.13.6` (fixed: `none`, REACHABLE_FROM_RUNTIME)
 - **[MEDIUM] `GHSA-hpcv-96wg-7vj8`** `dompurify` `3.3.3` (fixed: `none`, REACHABLE_FROM_RUNTIME)
-- **[MEDIUM] `GHSA-hrxw-jjj6-2g2j`** `dompurify` `3.3.3` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+
+### Secret Findings (Redacted)
+- **[HIGH] `ATRUSS-SEC-005`** at `src/i18n/ja.i18n.json:214` (`"keychain-timeout": "システム***REDACTED***",`)
+- **[HIGH] `ATRUSS-SEC-005`** at `src/i18n/zh-CN.i18n.json:263` (`"keychain-timeout": "系统密钥***REDACTED***",`)
+- **[HIGH] `ATRUSS-SEC-005`** at `src/i18n/zh-TW.i18n.json:180` (`"keychain-timeout": "系統金鑰***REDACTED***",`)
 
 ### Inventory Sample
 - `@actions/core` `1.10.1` (npm, `workspaces/desktop-release-action/package.json`)
@@ -250,7 +255,7 @@ Showing top 60 representative components out of 188 across 3 module group(s):
 - `@rocket.chat/icons` `0.53.0` (npm, `package.json`)
 - `@rocket.chat/prettier-config` `0.31.25` (npm, `package.json`)
 - `@rocket.chat/prettier-config` `0.31.25` (npm, `workspaces/desktop-release-action/package.json`)
-- ... (+94 more dependencies)
+- ... (+95 more dependencies)
 
 ## Section 7: Code-to-Cloud Deployment Traceability
 

@@ -6,34 +6,34 @@ description: Arc42 and Pipeline report for getsentry/sentry-javascript
 # Repository Architecture Analysis: getsentry/sentry-javascript
 
 ## Metadata
-- **SHA**: `c1af3050631e281728b4aadec5501c6d8579be69`
+- **SHA**: `1d22b6e37eb7d705d766438ad0a656762f1211dc`
 - **Primary Ecosystem**: JavaScript/TypeScript
 
 ## Quality Metrics
 - **ast_engine**: tree-sitter
-- **avg_cognitive_complexity**: 0.84
-- **avg_cyclomatic_complexity**: 1.67
-- **component_count**: 1406
-- **dead_code_count**: 64
+- **avg_cognitive_complexity**: 0.83
+- **avg_cyclomatic_complexity**: 1.66
+- **component_count**: 1378
+- **dead_code_count**: 65
 - **dead_code_symbols**: 50 entry(ies)
-- **duplication_pct**: 92.67
+- **duplication_pct**: 92.43
 - **file_complexities**: 25 entry(ies)
-- **files_analyzed**: 9997
+- **files_analyzed**: 10022
 - **fitness_passed**: False
 - **fitness_violation_count**: 12
 - **framework**: Next.js
 - **import_edges**: 100 entry(ies)
-- **loc**: 821234
+- **loc**: 820360
 - **max_cognitive_complexity**: 77
 - **max_cyclomatic_complexity**: 38
-- **sloc**: 623761
-- **test_file_count**: 2491
+- **sloc**: 623457
+- **test_file_count**: 2481
 
 # Architecture: getsentry/sentry-javascript
 
 ## Context
 - **Repository**: `getsentry/sentry-javascript`
-- **SHA**: `c1af3050631e281728b4aadec5501c6d8579be69`
+- **SHA**: `1d22b6e37eb7d705d766438ad0a656762f1211dc`
 - **Ecosystem**: JavaScript/TypeScript
 - **Framework**: Next.js
 
@@ -49,26 +49,26 @@ graph TD;
   classDef atlasTarget fill:#005227,stroke:#8bd99b,stroke-width:1.5px,color:#a7f6b6
   classDef atlasAlert fill:#93000a,stroke:#ffb4ab,stroke-width:1.5px,color:#ffdad6
   classDef atlasMore fill:#252a31,stroke:#8d9199,stroke-dasharray:4 4,color:#c3c6cf
-    repo_root(["getsentry/sentry-javascript (1406 components)"]):::atlasRoot
-    subgraph sg_dir_0_dev_packages["dev-packages (1218)"]
+    repo_root(["getsentry/sentry-javascript (1378 components)"]):::atlasRoot
+    subgraph sg_dir_0_dev_packages["dev-packages (1191)"]
       direction TB
-      dir_0_dev_packages["dev-packages (1218)"]:::atlasCategory
-      sub_0_0_e2e_tests["e2e-tests (853)"]:::atlasWorkflow
+      dir_0_dev_packages["dev-packages (1191)"]:::atlasCategory
+      sub_0_0_e2e_tests["e2e-tests (823)"]:::atlasWorkflow
       dir_0_dev_packages --> sub_0_0_e2e_tests
       sub_0_1_node_integration_tests["node-integration-tests (312)"]:::atlasWorkflow
       dir_0_dev_packages --> sub_0_1_node_integration_tests
       sub_0_2_bundler_plugin_integration_tests["bundler-plugin-integration-tests (28)"]:::atlasWorkflow
       dir_0_dev_packages --> sub_0_2_bundler_plugin_integration_tests
-      sub_0_more["+13 more submodules (25)"]:::atlasMore
+      sub_0_more["+13 more submodules (28)"]:::atlasMore
       dir_0_dev_packages --> sub_0_more
     end
     repo_root --> dir_0_dev_packages
-    subgraph sg_dir_1_packages["packages (187)"]
+    subgraph sg_dir_1_packages["packages (186)"]
       direction TB
-      dir_1_packages["packages (187)"]:::atlasCategory
+      dir_1_packages["packages (186)"]:::atlasCategory
       sub_1_0_bundler_plugins["bundler-plugins (41)"]:::atlasWorkflow
       dir_1_packages --> sub_1_0_bundler_plugins
-      sub_1_1_hono["hono (22)"]:::atlasWorkflow
+      sub_1_1_hono["hono (21)"]:::atlasWorkflow
       dir_1_packages --> sub_1_1_hono
       sub_1_2_server_utils["server-utils (12)"]:::atlasWorkflow
       dir_1_packages --> sub_1_2_server_utils
@@ -94,10 +94,10 @@ graph TD;
 
 ## Component Details
 
-Showing top 60 representative components out of 1406 across 3 module group(s):
+Showing top 60 representative components out of 1378 across 3 module group(s):
 
-- **Module `dev-packages`** (1218 components — API_ROUTE: 559, UI_COMPONENT: 415, MODULE: 216)
-- **Module `packages`** (187 components — UI_COMPONENT: 67, MODULE: 57, SERVICE: 33)
+- **Module `dev-packages`** (1191 components — API_ROUTE: 540, UI_COMPONENT: 411, MODULE: 213)
+- **Module `packages`** (186 components — UI_COMPONENT: 67, MODULE: 57, SERVICE: 33)
 - **Module `(root)`** (1 components — MODULE: 1)
 
 - **GET_api_sessions_:id** (`packages/nuxt/test/server/tracingChannels.test.ts`): API_ROUTE (deps: GET_api_anchor, GET_api_error, GET_assets_*path, GET_bounce, GET_check, GET_done (+19 more))
@@ -163,17 +163,17 @@ Showing top 60 representative components out of 1406 across 3 module group(s):
 
 ## 6-Dimension Repository Scorecard
 
-- **Overall Grade**: `F` (27.38/100)
-- **Technical Debt Score**: 72.62
-- **Estimated Remediation Effort**: 2258.19h
+- **Overall Grade**: `F` (29.65/100)
+- **Technical Debt Score**: 70.35
+- **Estimated Remediation Effort**: 2253.32h
 
 | Dimension | Grade | Score | Weight | Details |
 | :--- | :---: | :---: | :---: | :--- |
-| Code Quality | `F` | 30.00 | 0.20 | avg_cc=1.67, max_cc=38, duplication=92.67%, dead_code=64 |
-| Dependency Health | `C` | 72.56 | 0.15 | dependencies=2975, outdated=0, vulnerable=740, has_lockfile=False |
-| Maintainability | `F` | 0.00 | 0.15 | avg_cognitive=0.84, max_cognitive=77, fitness_violations=12, oversized_files=2 |
+| Code Quality | `F` | 30.00 | 0.20 | avg_cc=1.66, max_cc=38, duplication=92.43%, dead_code=65 |
+| Dependency Health | `B` | 87.65 | 0.15 | dependencies=3012, outdated=0, vulnerable=744, has_lockfile=True |
+| Maintainability | `F` | 0.00 | 0.15 | avg_cognitive=0.83, max_cognitive=77, fitness_violations=12, oversized_files=1 |
 | Pipeline Health | `F` | 0.00 | 0.15 | workflows=26, operational_antipatterns=33, parallel_branches=True |
-| Security | `F` | 0.00 | 0.20 | vulnerabilities=2040, secrets=0, pipeline_security_findings=73 |
+| Security | `F` | 0.00 | 0.20 | vulnerabilities=2037, secrets=0, pipeline_security_findings=73 |
 | Test Coverage | `C` | 70.00 | 0.15 | coverage=unavailable, ci_test_job=True, test_files_detected=True |
 
 ## Architecture Fitness & Workspace Boundaries
@@ -187,7 +187,7 @@ Showing top 60 representative components out of 1406 across 3 module group(s):
 - **[HIGH] `ATRUSS-ARCH-004` (CIRCULAR_DEPENDENCY)**: Circular dependency detected between architectural components. (Route -> WithMiddlewarePage -> Route)
 - **[HIGH] `ATRUSS-ARCH-004` (CIRCULAR_DEPENDENCY)**: Circular dependency detected between architectural components. (ServerLoaderErrorPage -> ServerLoaderPage -> ServerLoaderErrorPage)
 - **[HIGH] `ATRUSS-ARCH-004` (CIRCULAR_DEPENDENCY)**: Circular dependency detected between architectural components. (ServerRuntimeClient -> TestClient -> ServerRuntimeClient)
-- **[MEDIUM] `ATRUSS-ARCH-005` (COMPLEXITY_THRESHOLD)**: Repository duplication_pct (92.67) exceeds policy threshold (15.0).
+- **[MEDIUM] `ATRUSS-ARCH-005` (COMPLEXITY_THRESHOLD)**: Repository duplication_pct (92.43) exceeds policy threshold (15.0).
 - **[MEDIUM] `ATRUSS-ARCH-005` (COMPLEXITY_THRESHOLD)**: Repository max_cognitive_complexity (77.0) exceeds policy threshold (25.0).
 - **[MEDIUM] `ATRUSS-ARCH-005` (COMPLEXITY_THRESHOLD)**: Repository max_cyclomatic_complexity (38.0) exceeds policy threshold (20.0).
 
@@ -235,7 +235,7 @@ Showing top 60 representative components out of 1406 across 3 module group(s):
 
 ## Supply Chain Dependencies, Vulnerabilities & Secrets
 
-- **Dependencies Parsed**: 2975 | **Vulnerabilities**: 2040 | **Secrets**: 0
+- **Dependencies Parsed**: 3012 | **Vulnerabilities**: 2037 | **Secrets**: 0
 
 ### Known Vulnerabilities (OSV)
 - **[MEDIUM] `GHSA-22jm-h49p-29qw`** `@modelcontextprotocol/sdk` `1.26.0` (fixed: `none`, REACHABLE_FROM_RUNTIME)
@@ -253,6 +253,7 @@ Showing top 60 representative components out of 1406 across 3 module group(s):
 - **[MEDIUM] `GHSA-267c-6grr-h53f`** `next` `16` (fixed: `none`, REACHABLE_FROM_RUNTIME)
 - **[MEDIUM] `GHSA-26hh-7cqf-hhc6`** `next` `16` (fixed: `none`, REACHABLE_FROM_RUNTIME)
 - **[MEDIUM] `GHSA-26pp-8wgv-hjvm`** `hono` `4.7.0` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-26pv-57r2-4g6r`** `axios` `1.21.0` (fixed: `none`, REACHABLE_FROM_RUNTIME)
 - **[MEDIUM] `GHSA-26w7-cxv4-gfx2`** `astro` `4.16.19` (fixed: `none`, REACHABLE_FROM_RUNTIME)
 - **[MEDIUM] `GHSA-26w7-cxv4-gfx2`** `astro` `5.17.1` (fixed: `none`, REACHABLE_FROM_RUNTIME)
 - **[MEDIUM] `GHSA-26w7-cxv4-gfx2`** `astro` `5.17.1` (fixed: `none`, REACHABLE_FROM_RUNTIME)
@@ -277,7 +278,6 @@ Showing top 60 representative components out of 1406 across 3 module group(s):
 - **[MEDIUM] `GHSA-2pvr-wf23-7pc7`** `astro` `5.17.1` (fixed: `none`, REACHABLE_FROM_RUNTIME)
 - **[MEDIUM] `GHSA-2pvr-wf23-7pc7`** `astro` `5.17.1` (fixed: `none`, REACHABLE_FROM_RUNTIME)
 - **[MEDIUM] `GHSA-2pvr-wf23-7pc7`** `astro` `5.0.3` (fixed: `none`, REACHABLE_FROM_RUNTIME)
-- **[MEDIUM] `GHSA-2pvr-wf23-7pc7`** `astro` `6.2.0` (fixed: `none`, REACHABLE_FROM_RUNTIME)
 
 ### Inventory Sample
 - `@actions/artifact` `6.2.1` (npm, `dev-packages/size-limit-gh-action/package.json`)
@@ -290,7 +290,6 @@ Showing top 60 representative components out of 1406 across 3 module group(s):
 - `@actions/github` `9.1.1` (npm, `dev-packages/optional-e2e-gh-action/package.json`)
 - `@actions/github` `9.1.1` (npm, `dev-packages/size-limit-gh-action/package.json`)
 - `@ai-sdk/openai` `4.0.95` (npm, `dev-packages/e2e-tests/test-applications/node-openai-decisions/package.json`)
-- `@angular-devkit/build-angular` `14.2.13` (npm, `packages/angular/package.json`)
 - `@angular-devkit/build-angular` `17.1.1` (npm, `dev-packages/e2e-tests/test-applications/angular-17/package.json`)
 - `@angular-devkit/build-angular` `18.0.0` (npm, `dev-packages/e2e-tests/test-applications/angular-18/package.json`)
 - `@angular-devkit/build-angular` `19.0.0` (npm, `dev-packages/e2e-tests/test-applications/angular-19/package.json`)
@@ -299,7 +298,6 @@ Showing top 60 representative components out of 1406 across 3 module group(s):
 - `@angular/animations` `21.0.0` (npm, `dev-packages/e2e-tests/test-applications/angular-21/package.json`)
 - `@angular/animations` `22.0.0` (npm, `dev-packages/e2e-tests/test-applications/angular-22/package.json`)
 - `@angular/build` `22.0.0` (npm, `dev-packages/e2e-tests/test-applications/angular-22/package.json`)
-- `@angular/cli` `14.2.13` (npm, `packages/angular/package.json`)
 - `@angular/cli` `17.1.1` (npm, `dev-packages/e2e-tests/test-applications/angular-17/package.json`)
 - `@angular/cli` `18.0.0` (npm, `dev-packages/e2e-tests/test-applications/angular-18/package.json`)
 - `@angular/cli` `19.0.0` (npm, `dev-packages/e2e-tests/test-applications/angular-19/package.json`)
@@ -310,7 +308,9 @@ Showing top 60 representative components out of 1406 across 3 module group(s):
 - `@angular/common` `17.1.0` (npm, `dev-packages/e2e-tests/test-applications/angular-17/package.json`)
 - `@angular/common` `18.0.0` (npm, `dev-packages/e2e-tests/test-applications/angular-18/package.json`)
 - `@angular/common` `19.0.0` (npm, `dev-packages/e2e-tests/test-applications/angular-19/package.json`)
-- ... (+2945 more dependencies)
+- `@angular/common` `20.0.0` (npm, `dev-packages/e2e-tests/test-applications/angular-20/package.json`)
+- `@angular/common` `21.0.0` (npm, `dev-packages/e2e-tests/test-applications/angular-21/package.json`)
+- ... (+2982 more dependencies)
 
 ## Section 7: Code-to-Cloud Deployment Traceability
 
@@ -332,11 +332,7 @@ flowchart LR
         mod_dev_packages_e2e_tests_test_applications_astro_6["dev-packages/e2e-tests/test-applications/astro-6"]:::atlasCategory
         mod_dev_packages_e2e_tests_test_applications_astro_7["dev-packages/e2e-tests/test-applications/astro-7"]:::atlasCategory
         mod_dev_packages_e2e_tests_test_applications_bun_mysql["dev-packages/e2e-tests/test-applications/bun-mysql"]:::atlasCategory
-        mod_dev_packages_e2e_tests_test_applications_cloudflare_local_workers_tests["dev-packages/e2e-tests/test-applications/cloudflare-local-workers/tests"]:::atlasCategory
-        mod_dev_packages_e2e_tests_test_applications_cloudflare_mcp_tests["dev-packages/e2e-tests/test-applications/cloudflare-mcp/tests"]:::atlasCategory
         mod_dev_packages_e2e_tests_test_applications_cloudflare_orchestrion_mysql["dev-packages/e2e-tests/test-applications/cloudflare-orchestrion-mysql"]:::atlasCategory
-        mod_dev_packages_e2e_tests_test_applications_cloudflare_workers_tests["dev-packages/e2e-tests/test-applications/cloudflare-workers/tests"]:::atlasCategory
-        mod_dev_packages_e2e_tests_test_applications_cloudflare_workersentrypoint_tests["dev-packages/e2e-tests/test-applications/cloudflare-workersentrypoint/tests"]:::atlasCategory
         mod_dev_packages_e2e_tests_test_applications_create_remix_app_v2["dev-packages/e2e-tests/test-applications/create-remix-app-v2"]:::atlasCategory
         mod_dev_packages_e2e_tests_test_applications_deno["dev-packages/e2e-tests/test-applications/deno"]:::atlasCategory
         mod_dev_packages_e2e_tests_test_applications_express_5["dev-packages/e2e-tests/test-applications/express-5"]:::atlasCategory
@@ -383,6 +379,7 @@ flowchart LR
         mod_dev_packages_node_integration_tests_suites_tracing_redis_dc["dev-packages/node-integration-tests/suites/tracing/redis-dc"]:::atlasCategory
         mod_dev_packages_node_integration_tests_suites_tracing_tedious["dev-packages/node-integration-tests/suites/tracing/tedious"]:::atlasCategory
         mod_dev_packages_size_limit_gh_action["dev-packages/size-limit-gh-action"]:::atlasCategory
+        mod_dev_packages_size_limit_gh_action_fixtures_nextjs["dev-packages/size-limit-gh-action/fixtures/nextjs"]:::atlasCategory
         mod_packages_astro_test["packages/astro/test"]:::atlasCategory
         mod_packages_aws_serverless_test["packages/aws-serverless/test"]:::atlasCategory
         mod_packages_browser["packages/browser"]:::atlasCategory
@@ -515,123 +512,7 @@ flowchart LR
     mod_dev_packages_e2e_tests_test_applications_astro_6 -->|PACKAGED_BY| art_dev_packages_e2e_tests_test_applications_astro_6_docker_compose_yml
     mod_dev_packages_e2e_tests_test_applications_astro_7 -->|PACKAGED_BY| art_dev_packages_e2e_tests_test_applications_astro_7_docker_compose_yml
     mod_dev_packages_e2e_tests_test_applications_bun_mysql -->|PACKAGED_BY| art_dev_packages_e2e_tests_test_applications_bun_mysql_docker_compose_yml
-    mod_dev_packages_e2e_tests_test_applications_cloudflare_local_workers_tests -->|PACKAGED_BY| art_dev_packages_e2e_tests_test_applications_astro_6_docker_compose_yml
-    mod_dev_packages_e2e_tests_test_applications_cloudflare_local_workers_tests -->|PACKAGED_BY| art_dev_packages_e2e_tests_test_applications_astro_7_docker_compose_yml
-    mod_dev_packages_e2e_tests_test_applications_cloudflare_local_workers_tests -->|PACKAGED_BY| art_dev_packages_e2e_tests_test_applications_bun_mysql_docker_compose_yml
-    mod_dev_packages_e2e_tests_test_applications_cloudflare_local_workers_tests -->|PACKAGED_BY| art_dev_packages_e2e_tests_test_applications_cloudflare_orchestrion_mysql_docker_compose_yml
-    mod_dev_packages_e2e_tests_test_applications_cloudflare_local_workers_tests -->|PACKAGED_BY| art_dev_packages_e2e_tests_test_applications_create_remix_app_v2_docker_compose_yml
-    mod_dev_packages_e2e_tests_test_applications_cloudflare_local_workers_tests -->|PACKAGED_BY| art_dev_packages_e2e_tests_test_applications_deno_docker_compose_yml
-    mod_dev_packages_e2e_tests_test_applications_cloudflare_local_workers_tests -->|PACKAGED_BY| art_dev_packages_e2e_tests_test_applications_express_5_docker_compose_yml
-    mod_dev_packages_e2e_tests_test_applications_cloudflare_local_workers_tests -->|PACKAGED_BY| art_dev_packages_e2e_tests_test_applications_nestjs_bullmq_docker_compose_yml
-    mod_dev_packages_e2e_tests_test_applications_cloudflare_local_workers_tests -->|PACKAGED_BY| art_dev_packages_e2e_tests_test_applications_nextjs_16_docker_compose_yml
-    mod_dev_packages_e2e_tests_test_applications_cloudflare_local_workers_tests -->|PACKAGED_BY| art_dev_packages_e2e_tests_test_applications_node_express_esm_loader_docker_compose_yml
-    mod_dev_packages_e2e_tests_test_applications_cloudflare_local_workers_tests -->|PACKAGED_BY| art_dev_packages_e2e_tests_test_applications_nuxt_4_docker_compose_yml
-    mod_dev_packages_e2e_tests_test_applications_cloudflare_local_workers_tests -->|PACKAGED_BY| art_dev_packages_e2e_tests_test_applications_nuxt_5_docker_compose_yml
-    mod_dev_packages_e2e_tests_test_applications_cloudflare_local_workers_tests -->|PACKAGED_BY| art_dev_packages_e2e_tests_test_applications_react_router_7_framework_instrumentation_docker_compose_yml
-    mod_dev_packages_e2e_tests_test_applications_cloudflare_local_workers_tests -->|PACKAGED_BY| art_dev_packages_e2e_tests_test_applications_react_router_7_framework_docker_compose_yml
-    mod_dev_packages_e2e_tests_test_applications_cloudflare_local_workers_tests -->|PACKAGED_BY| art_dev_packages_e2e_tests_test_applications_react_router_8_framework_docker_compose_yml
-    mod_dev_packages_e2e_tests_test_applications_cloudflare_local_workers_tests -->|PACKAGED_BY| art_dev_packages_e2e_tests_test_applications_solidstart_docker_compose_yml
-    mod_dev_packages_e2e_tests_test_applications_cloudflare_local_workers_tests -->|PACKAGED_BY| art_dev_packages_e2e_tests_test_applications_sveltekit_2_docker_compose_yml
-    mod_dev_packages_e2e_tests_test_applications_cloudflare_local_workers_tests -->|PACKAGED_BY| art_dev_packages_e2e_tests_test_applications_sveltekit_cloudflare_pages_docker_compose_yml
-    mod_dev_packages_e2e_tests_test_applications_cloudflare_local_workers_tests -->|PACKAGED_BY| art_dev_packages_e2e_tests_test_applications_tanstackstart_react_static_docker_compose_yml
-    mod_dev_packages_e2e_tests_test_applications_cloudflare_local_workers_tests -->|PACKAGED_BY| art_dev_packages_e2e_tests_test_applications_tanstackstart_react_docker_compose_yml
-    mod_dev_packages_e2e_tests_test_applications_cloudflare_local_workers_tests -->|PACKAGED_BY| art_dev_packages_node_integration_tests_suites_tracing_clickhouse_docker_compose_yml
-    mod_dev_packages_e2e_tests_test_applications_cloudflare_local_workers_tests -->|PACKAGED_BY| art_dev_packages_node_integration_tests_suites_tracing_knex_mysql2_docker_compose_yml
-    mod_dev_packages_e2e_tests_test_applications_cloudflare_local_workers_tests -->|PACKAGED_BY| art_dev_packages_node_integration_tests_suites_tracing_knex_pg_docker_compose_yml
-    mod_dev_packages_e2e_tests_test_applications_cloudflare_local_workers_tests -->|PACKAGED_BY| art_dev_packages_node_integration_tests_suites_tracing_neon_docker_compose_yml
-    mod_dev_packages_e2e_tests_test_applications_cloudflare_local_workers_tests -->|PACKAGED_BY| art_dev_packages_node_integration_tests_suites_tracing_postgres_docker_compose_yml
-    mod_dev_packages_e2e_tests_test_applications_cloudflare_local_workers_tests -->|PACKAGED_BY| art_dev_packages_node_integration_tests_suites_tracing_prisma_orm_v5_docker_compose_yml
-    mod_dev_packages_e2e_tests_test_applications_cloudflare_local_workers_tests -->|PACKAGED_BY| art_dev_packages_node_integration_tests_suites_tracing_prisma_orm_v6_docker_compose_yml
-    mod_dev_packages_e2e_tests_test_applications_cloudflare_local_workers_tests -->|PACKAGED_BY| art_dev_packages_node_integration_tests_suites_tracing_prisma_orm_v7_docker_compose_yml
-    mod_dev_packages_e2e_tests_test_applications_cloudflare_local_workers_tests -->|PACKAGED_BY| art_dev_packages_node_integration_tests_suites_tracing_prisma_orm_v8_docker_compose_yml
-    mod_dev_packages_e2e_tests_test_applications_cloudflare_mcp_tests -->|PACKAGED_BY| art_dev_packages_e2e_tests_test_applications_astro_6_docker_compose_yml
-    mod_dev_packages_e2e_tests_test_applications_cloudflare_mcp_tests -->|PACKAGED_BY| art_dev_packages_e2e_tests_test_applications_astro_7_docker_compose_yml
-    mod_dev_packages_e2e_tests_test_applications_cloudflare_mcp_tests -->|PACKAGED_BY| art_dev_packages_e2e_tests_test_applications_bun_mysql_docker_compose_yml
-    mod_dev_packages_e2e_tests_test_applications_cloudflare_mcp_tests -->|PACKAGED_BY| art_dev_packages_e2e_tests_test_applications_cloudflare_orchestrion_mysql_docker_compose_yml
-    mod_dev_packages_e2e_tests_test_applications_cloudflare_mcp_tests -->|PACKAGED_BY| art_dev_packages_e2e_tests_test_applications_create_remix_app_v2_docker_compose_yml
-    mod_dev_packages_e2e_tests_test_applications_cloudflare_mcp_tests -->|PACKAGED_BY| art_dev_packages_e2e_tests_test_applications_deno_docker_compose_yml
-    mod_dev_packages_e2e_tests_test_applications_cloudflare_mcp_tests -->|PACKAGED_BY| art_dev_packages_e2e_tests_test_applications_express_5_docker_compose_yml
-    mod_dev_packages_e2e_tests_test_applications_cloudflare_mcp_tests -->|PACKAGED_BY| art_dev_packages_e2e_tests_test_applications_nestjs_bullmq_docker_compose_yml
-    mod_dev_packages_e2e_tests_test_applications_cloudflare_mcp_tests -->|PACKAGED_BY| art_dev_packages_e2e_tests_test_applications_nextjs_16_docker_compose_yml
-    mod_dev_packages_e2e_tests_test_applications_cloudflare_mcp_tests -->|PACKAGED_BY| art_dev_packages_e2e_tests_test_applications_node_express_esm_loader_docker_compose_yml
-    mod_dev_packages_e2e_tests_test_applications_cloudflare_mcp_tests -->|PACKAGED_BY| art_dev_packages_e2e_tests_test_applications_nuxt_4_docker_compose_yml
-    mod_dev_packages_e2e_tests_test_applications_cloudflare_mcp_tests -->|PACKAGED_BY| art_dev_packages_e2e_tests_test_applications_nuxt_5_docker_compose_yml
-    mod_dev_packages_e2e_tests_test_applications_cloudflare_mcp_tests -->|PACKAGED_BY| art_dev_packages_e2e_tests_test_applications_react_router_7_framework_instrumentation_docker_compose_yml
-    mod_dev_packages_e2e_tests_test_applications_cloudflare_mcp_tests -->|PACKAGED_BY| art_dev_packages_e2e_tests_test_applications_react_router_7_framework_docker_compose_yml
-    mod_dev_packages_e2e_tests_test_applications_cloudflare_mcp_tests -->|PACKAGED_BY| art_dev_packages_e2e_tests_test_applications_react_router_8_framework_docker_compose_yml
-    mod_dev_packages_e2e_tests_test_applications_cloudflare_mcp_tests -->|PACKAGED_BY| art_dev_packages_e2e_tests_test_applications_solidstart_docker_compose_yml
-    mod_dev_packages_e2e_tests_test_applications_cloudflare_mcp_tests -->|PACKAGED_BY| art_dev_packages_e2e_tests_test_applications_sveltekit_2_docker_compose_yml
-    mod_dev_packages_e2e_tests_test_applications_cloudflare_mcp_tests -->|PACKAGED_BY| art_dev_packages_e2e_tests_test_applications_sveltekit_cloudflare_pages_docker_compose_yml
-    mod_dev_packages_e2e_tests_test_applications_cloudflare_mcp_tests -->|PACKAGED_BY| art_dev_packages_e2e_tests_test_applications_tanstackstart_react_static_docker_compose_yml
-    mod_dev_packages_e2e_tests_test_applications_cloudflare_mcp_tests -->|PACKAGED_BY| art_dev_packages_e2e_tests_test_applications_tanstackstart_react_docker_compose_yml
-    mod_dev_packages_e2e_tests_test_applications_cloudflare_mcp_tests -->|PACKAGED_BY| art_dev_packages_node_integration_tests_suites_tracing_clickhouse_docker_compose_yml
-    mod_dev_packages_e2e_tests_test_applications_cloudflare_mcp_tests -->|PACKAGED_BY| art_dev_packages_node_integration_tests_suites_tracing_knex_mysql2_docker_compose_yml
-    mod_dev_packages_e2e_tests_test_applications_cloudflare_mcp_tests -->|PACKAGED_BY| art_dev_packages_node_integration_tests_suites_tracing_knex_pg_docker_compose_yml
-    mod_dev_packages_e2e_tests_test_applications_cloudflare_mcp_tests -->|PACKAGED_BY| art_dev_packages_node_integration_tests_suites_tracing_neon_docker_compose_yml
-    mod_dev_packages_e2e_tests_test_applications_cloudflare_mcp_tests -->|PACKAGED_BY| art_dev_packages_node_integration_tests_suites_tracing_postgres_docker_compose_yml
-    mod_dev_packages_e2e_tests_test_applications_cloudflare_mcp_tests -->|PACKAGED_BY| art_dev_packages_node_integration_tests_suites_tracing_prisma_orm_v5_docker_compose_yml
-    mod_dev_packages_e2e_tests_test_applications_cloudflare_mcp_tests -->|PACKAGED_BY| art_dev_packages_node_integration_tests_suites_tracing_prisma_orm_v6_docker_compose_yml
-    mod_dev_packages_e2e_tests_test_applications_cloudflare_mcp_tests -->|PACKAGED_BY| art_dev_packages_node_integration_tests_suites_tracing_prisma_orm_v7_docker_compose_yml
-    mod_dev_packages_e2e_tests_test_applications_cloudflare_mcp_tests -->|PACKAGED_BY| art_dev_packages_node_integration_tests_suites_tracing_prisma_orm_v8_docker_compose_yml
     mod_dev_packages_e2e_tests_test_applications_cloudflare_orchestrion_mysql -->|PACKAGED_BY| art_dev_packages_e2e_tests_test_applications_cloudflare_orchestrion_mysql_docker_compose_yml
-    mod_dev_packages_e2e_tests_test_applications_cloudflare_workers_tests -->|PACKAGED_BY| art_dev_packages_e2e_tests_test_applications_astro_6_docker_compose_yml
-    mod_dev_packages_e2e_tests_test_applications_cloudflare_workers_tests -->|PACKAGED_BY| art_dev_packages_e2e_tests_test_applications_astro_7_docker_compose_yml
-    mod_dev_packages_e2e_tests_test_applications_cloudflare_workers_tests -->|PACKAGED_BY| art_dev_packages_e2e_tests_test_applications_bun_mysql_docker_compose_yml
-    mod_dev_packages_e2e_tests_test_applications_cloudflare_workers_tests -->|PACKAGED_BY| art_dev_packages_e2e_tests_test_applications_cloudflare_orchestrion_mysql_docker_compose_yml
-    mod_dev_packages_e2e_tests_test_applications_cloudflare_workers_tests -->|PACKAGED_BY| art_dev_packages_e2e_tests_test_applications_create_remix_app_v2_docker_compose_yml
-    mod_dev_packages_e2e_tests_test_applications_cloudflare_workers_tests -->|PACKAGED_BY| art_dev_packages_e2e_tests_test_applications_deno_docker_compose_yml
-    mod_dev_packages_e2e_tests_test_applications_cloudflare_workers_tests -->|PACKAGED_BY| art_dev_packages_e2e_tests_test_applications_express_5_docker_compose_yml
-    mod_dev_packages_e2e_tests_test_applications_cloudflare_workers_tests -->|PACKAGED_BY| art_dev_packages_e2e_tests_test_applications_nestjs_bullmq_docker_compose_yml
-    mod_dev_packages_e2e_tests_test_applications_cloudflare_workers_tests -->|PACKAGED_BY| art_dev_packages_e2e_tests_test_applications_nextjs_16_docker_compose_yml
-    mod_dev_packages_e2e_tests_test_applications_cloudflare_workers_tests -->|PACKAGED_BY| art_dev_packages_e2e_tests_test_applications_node_express_esm_loader_docker_compose_yml
-    mod_dev_packages_e2e_tests_test_applications_cloudflare_workers_tests -->|PACKAGED_BY| art_dev_packages_e2e_tests_test_applications_nuxt_4_docker_compose_yml
-    mod_dev_packages_e2e_tests_test_applications_cloudflare_workers_tests -->|PACKAGED_BY| art_dev_packages_e2e_tests_test_applications_nuxt_5_docker_compose_yml
-    mod_dev_packages_e2e_tests_test_applications_cloudflare_workers_tests -->|PACKAGED_BY| art_dev_packages_e2e_tests_test_applications_react_router_7_framework_instrumentation_docker_compose_yml
-    mod_dev_packages_e2e_tests_test_applications_cloudflare_workers_tests -->|PACKAGED_BY| art_dev_packages_e2e_tests_test_applications_react_router_7_framework_docker_compose_yml
-    mod_dev_packages_e2e_tests_test_applications_cloudflare_workers_tests -->|PACKAGED_BY| art_dev_packages_e2e_tests_test_applications_react_router_8_framework_docker_compose_yml
-    mod_dev_packages_e2e_tests_test_applications_cloudflare_workers_tests -->|PACKAGED_BY| art_dev_packages_e2e_tests_test_applications_solidstart_docker_compose_yml
-    mod_dev_packages_e2e_tests_test_applications_cloudflare_workers_tests -->|PACKAGED_BY| art_dev_packages_e2e_tests_test_applications_sveltekit_2_docker_compose_yml
-    mod_dev_packages_e2e_tests_test_applications_cloudflare_workers_tests -->|PACKAGED_BY| art_dev_packages_e2e_tests_test_applications_sveltekit_cloudflare_pages_docker_compose_yml
-    mod_dev_packages_e2e_tests_test_applications_cloudflare_workers_tests -->|PACKAGED_BY| art_dev_packages_e2e_tests_test_applications_tanstackstart_react_static_docker_compose_yml
-    mod_dev_packages_e2e_tests_test_applications_cloudflare_workers_tests -->|PACKAGED_BY| art_dev_packages_e2e_tests_test_applications_tanstackstart_react_docker_compose_yml
-    mod_dev_packages_e2e_tests_test_applications_cloudflare_workers_tests -->|PACKAGED_BY| art_dev_packages_node_integration_tests_suites_tracing_clickhouse_docker_compose_yml
-    mod_dev_packages_e2e_tests_test_applications_cloudflare_workers_tests -->|PACKAGED_BY| art_dev_packages_node_integration_tests_suites_tracing_knex_mysql2_docker_compose_yml
-    mod_dev_packages_e2e_tests_test_applications_cloudflare_workers_tests -->|PACKAGED_BY| art_dev_packages_node_integration_tests_suites_tracing_knex_pg_docker_compose_yml
-    mod_dev_packages_e2e_tests_test_applications_cloudflare_workers_tests -->|PACKAGED_BY| art_dev_packages_node_integration_tests_suites_tracing_neon_docker_compose_yml
-    mod_dev_packages_e2e_tests_test_applications_cloudflare_workers_tests -->|PACKAGED_BY| art_dev_packages_node_integration_tests_suites_tracing_postgres_docker_compose_yml
-    mod_dev_packages_e2e_tests_test_applications_cloudflare_workers_tests -->|PACKAGED_BY| art_dev_packages_node_integration_tests_suites_tracing_prisma_orm_v5_docker_compose_yml
-    mod_dev_packages_e2e_tests_test_applications_cloudflare_workers_tests -->|PACKAGED_BY| art_dev_packages_node_integration_tests_suites_tracing_prisma_orm_v6_docker_compose_yml
-    mod_dev_packages_e2e_tests_test_applications_cloudflare_workers_tests -->|PACKAGED_BY| art_dev_packages_node_integration_tests_suites_tracing_prisma_orm_v7_docker_compose_yml
-    mod_dev_packages_e2e_tests_test_applications_cloudflare_workers_tests -->|PACKAGED_BY| art_dev_packages_node_integration_tests_suites_tracing_prisma_orm_v8_docker_compose_yml
-    mod_dev_packages_e2e_tests_test_applications_cloudflare_workersentrypoint_tests -->|PACKAGED_BY| art_dev_packages_e2e_tests_test_applications_astro_6_docker_compose_yml
-    mod_dev_packages_e2e_tests_test_applications_cloudflare_workersentrypoint_tests -->|PACKAGED_BY| art_dev_packages_e2e_tests_test_applications_astro_7_docker_compose_yml
-    mod_dev_packages_e2e_tests_test_applications_cloudflare_workersentrypoint_tests -->|PACKAGED_BY| art_dev_packages_e2e_tests_test_applications_bun_mysql_docker_compose_yml
-    mod_dev_packages_e2e_tests_test_applications_cloudflare_workersentrypoint_tests -->|PACKAGED_BY| art_dev_packages_e2e_tests_test_applications_cloudflare_orchestrion_mysql_docker_compose_yml
-    mod_dev_packages_e2e_tests_test_applications_cloudflare_workersentrypoint_tests -->|PACKAGED_BY| art_dev_packages_e2e_tests_test_applications_create_remix_app_v2_docker_compose_yml
-    mod_dev_packages_e2e_tests_test_applications_cloudflare_workersentrypoint_tests -->|PACKAGED_BY| art_dev_packages_e2e_tests_test_applications_deno_docker_compose_yml
-    mod_dev_packages_e2e_tests_test_applications_cloudflare_workersentrypoint_tests -->|PACKAGED_BY| art_dev_packages_e2e_tests_test_applications_express_5_docker_compose_yml
-    mod_dev_packages_e2e_tests_test_applications_cloudflare_workersentrypoint_tests -->|PACKAGED_BY| art_dev_packages_e2e_tests_test_applications_nestjs_bullmq_docker_compose_yml
-    mod_dev_packages_e2e_tests_test_applications_cloudflare_workersentrypoint_tests -->|PACKAGED_BY| art_dev_packages_e2e_tests_test_applications_nextjs_16_docker_compose_yml
-    mod_dev_packages_e2e_tests_test_applications_cloudflare_workersentrypoint_tests -->|PACKAGED_BY| art_dev_packages_e2e_tests_test_applications_node_express_esm_loader_docker_compose_yml
-    mod_dev_packages_e2e_tests_test_applications_cloudflare_workersentrypoint_tests -->|PACKAGED_BY| art_dev_packages_e2e_tests_test_applications_nuxt_4_docker_compose_yml
-    mod_dev_packages_e2e_tests_test_applications_cloudflare_workersentrypoint_tests -->|PACKAGED_BY| art_dev_packages_e2e_tests_test_applications_nuxt_5_docker_compose_yml
-    mod_dev_packages_e2e_tests_test_applications_cloudflare_workersentrypoint_tests -->|PACKAGED_BY| art_dev_packages_e2e_tests_test_applications_react_router_7_framework_instrumentation_docker_compose_yml
-    mod_dev_packages_e2e_tests_test_applications_cloudflare_workersentrypoint_tests -->|PACKAGED_BY| art_dev_packages_e2e_tests_test_applications_react_router_7_framework_docker_compose_yml
-    mod_dev_packages_e2e_tests_test_applications_cloudflare_workersentrypoint_tests -->|PACKAGED_BY| art_dev_packages_e2e_tests_test_applications_react_router_8_framework_docker_compose_yml
-    mod_dev_packages_e2e_tests_test_applications_cloudflare_workersentrypoint_tests -->|PACKAGED_BY| art_dev_packages_e2e_tests_test_applications_solidstart_docker_compose_yml
-    mod_dev_packages_e2e_tests_test_applications_cloudflare_workersentrypoint_tests -->|PACKAGED_BY| art_dev_packages_e2e_tests_test_applications_sveltekit_2_docker_compose_yml
-    mod_dev_packages_e2e_tests_test_applications_cloudflare_workersentrypoint_tests -->|PACKAGED_BY| art_dev_packages_e2e_tests_test_applications_sveltekit_cloudflare_pages_docker_compose_yml
-    mod_dev_packages_e2e_tests_test_applications_cloudflare_workersentrypoint_tests -->|PACKAGED_BY| art_dev_packages_e2e_tests_test_applications_tanstackstart_react_static_docker_compose_yml
-    mod_dev_packages_e2e_tests_test_applications_cloudflare_workersentrypoint_tests -->|PACKAGED_BY| art_dev_packages_e2e_tests_test_applications_tanstackstart_react_docker_compose_yml
-    mod_dev_packages_e2e_tests_test_applications_cloudflare_workersentrypoint_tests -->|PACKAGED_BY| art_dev_packages_node_integration_tests_suites_tracing_clickhouse_docker_compose_yml
-    mod_dev_packages_e2e_tests_test_applications_cloudflare_workersentrypoint_tests -->|PACKAGED_BY| art_dev_packages_node_integration_tests_suites_tracing_knex_mysql2_docker_compose_yml
-    mod_dev_packages_e2e_tests_test_applications_cloudflare_workersentrypoint_tests -->|PACKAGED_BY| art_dev_packages_node_integration_tests_suites_tracing_knex_pg_docker_compose_yml
-    mod_dev_packages_e2e_tests_test_applications_cloudflare_workersentrypoint_tests -->|PACKAGED_BY| art_dev_packages_node_integration_tests_suites_tracing_neon_docker_compose_yml
-    mod_dev_packages_e2e_tests_test_applications_cloudflare_workersentrypoint_tests -->|PACKAGED_BY| art_dev_packages_node_integration_tests_suites_tracing_postgres_docker_compose_yml
-    mod_dev_packages_e2e_tests_test_applications_cloudflare_workersentrypoint_tests -->|PACKAGED_BY| art_dev_packages_node_integration_tests_suites_tracing_prisma_orm_v5_docker_compose_yml
-    mod_dev_packages_e2e_tests_test_applications_cloudflare_workersentrypoint_tests -->|PACKAGED_BY| art_dev_packages_node_integration_tests_suites_tracing_prisma_orm_v6_docker_compose_yml
-    mod_dev_packages_e2e_tests_test_applications_cloudflare_workersentrypoint_tests -->|PACKAGED_BY| art_dev_packages_node_integration_tests_suites_tracing_prisma_orm_v7_docker_compose_yml
-    mod_dev_packages_e2e_tests_test_applications_cloudflare_workersentrypoint_tests -->|PACKAGED_BY| art_dev_packages_node_integration_tests_suites_tracing_prisma_orm_v8_docker_compose_yml
     mod_dev_packages_e2e_tests_test_applications_create_remix_app_v2 -->|PACKAGED_BY| art_dev_packages_e2e_tests_test_applications_create_remix_app_v2_docker_compose_yml
     mod_dev_packages_e2e_tests_test_applications_deno -->|PACKAGED_BY| art_dev_packages_e2e_tests_test_applications_deno_docker_compose_yml
     mod_dev_packages_e2e_tests_test_applications_express_5 -->|PACKAGED_BY| art_dev_packages_e2e_tests_test_applications_express_5_docker_compose_yml
@@ -744,6 +625,7 @@ flowchart LR
     mod_dev_packages_node_integration_tests_suites_tracing_redis_dc -->|PACKAGED_BY| art_dev_packages_node_integration_tests_suites_tracing_redis_dc_docker_compose_yml
     mod_dev_packages_node_integration_tests_suites_tracing_tedious -->|PACKAGED_BY| art_dev_packages_node_integration_tests_suites_tracing_tedious_docker_compose_yml
     mod_dev_packages_size_limit_gh_action -->|BUILT_BY| job_build_yml_job_size_check
+    mod_dev_packages_size_limit_gh_action_fixtures_nextjs -->|PACKAGED_BY| art_dev_packages_e2e_tests_test_applications_nextjs_16_docker_compose_yml
     mod_packages_astro_test -->|PACKAGED_BY| art_dev_packages_e2e_tests_test_applications_astro_6_docker_compose_yml
     mod_packages_astro_test -->|PACKAGED_BY| art_dev_packages_e2e_tests_test_applications_astro_7_docker_compose_yml
     mod_packages_astro_test -->|PACKAGED_BY| art_dev_packages_e2e_tests_test_applications_bun_mysql_docker_compose_yml
@@ -2309,24 +2191,24 @@ flowchart LR
 - `dev-packages/e2e-tests/test-applications/astro-6` (code_module) --[PACKAGED_BY]--> `dev-packages/e2e-tests/test-applications/astro-6/docker-compose.yml` (container)
 - `dev-packages/e2e-tests/test-applications/astro-7` (code_module) --[PACKAGED_BY]--> `dev-packages/e2e-tests/test-applications/astro-7/docker-compose.yml` (container)
 - `dev-packages/e2e-tests/test-applications/bun-mysql` (code_module) --[PACKAGED_BY]--> `dev-packages/e2e-tests/test-applications/bun-mysql/docker-compose.yml` (container)
-- `dev-packages/e2e-tests/test-applications/cloudflare-local-workers/tests` (code_module) --[PACKAGED_BY]--> `dev-packages/e2e-tests/test-applications/astro-6/docker-compose.yml` (container)
-- `dev-packages/e2e-tests/test-applications/cloudflare-local-workers/tests` (code_module) --[PACKAGED_BY]--> `dev-packages/e2e-tests/test-applications/astro-7/docker-compose.yml` (container)
-- `dev-packages/e2e-tests/test-applications/cloudflare-local-workers/tests` (code_module) --[PACKAGED_BY]--> `dev-packages/e2e-tests/test-applications/bun-mysql/docker-compose.yml` (container)
-- `dev-packages/e2e-tests/test-applications/cloudflare-local-workers/tests` (code_module) --[PACKAGED_BY]--> `dev-packages/e2e-tests/test-applications/cloudflare-orchestrion-mysql/docker-compose.yml` (container)
-- `dev-packages/e2e-tests/test-applications/cloudflare-local-workers/tests` (code_module) --[PACKAGED_BY]--> `dev-packages/e2e-tests/test-applications/create-remix-app-v2/docker-compose.yml` (container)
-- `dev-packages/e2e-tests/test-applications/cloudflare-local-workers/tests` (code_module) --[PACKAGED_BY]--> `dev-packages/e2e-tests/test-applications/deno/docker-compose.yml` (container)
-- `dev-packages/e2e-tests/test-applications/cloudflare-local-workers/tests` (code_module) --[PACKAGED_BY]--> `dev-packages/e2e-tests/test-applications/express-5/docker-compose.yml` (container)
-- `dev-packages/e2e-tests/test-applications/cloudflare-local-workers/tests` (code_module) --[PACKAGED_BY]--> `dev-packages/e2e-tests/test-applications/nestjs-bullmq/docker-compose.yml` (container)
-- `dev-packages/e2e-tests/test-applications/cloudflare-local-workers/tests` (code_module) --[PACKAGED_BY]--> `dev-packages/e2e-tests/test-applications/nextjs-16/docker-compose.yml` (container)
-- `dev-packages/e2e-tests/test-applications/cloudflare-local-workers/tests` (code_module) --[PACKAGED_BY]--> `dev-packages/e2e-tests/test-applications/node-express-esm-loader/docker-compose.yml` (container)
-- `dev-packages/e2e-tests/test-applications/cloudflare-local-workers/tests` (code_module) --[PACKAGED_BY]--> `dev-packages/e2e-tests/test-applications/nuxt-4/docker-compose.yml` (container)
-- `dev-packages/e2e-tests/test-applications/cloudflare-local-workers/tests` (code_module) --[PACKAGED_BY]--> `dev-packages/e2e-tests/test-applications/nuxt-5/docker-compose.yml` (container)
-- `dev-packages/e2e-tests/test-applications/cloudflare-local-workers/tests` (code_module) --[PACKAGED_BY]--> `dev-packages/e2e-tests/test-applications/react-router-7-framework-instrumentation/docker-compose.yml` (container)
-- `dev-packages/e2e-tests/test-applications/cloudflare-local-workers/tests` (code_module) --[PACKAGED_BY]--> `dev-packages/e2e-tests/test-applications/react-router-7-framework/docker-compose.yml` (container)
-- `dev-packages/e2e-tests/test-applications/cloudflare-local-workers/tests` (code_module) --[PACKAGED_BY]--> `dev-packages/e2e-tests/test-applications/react-router-8-framework/docker-compose.yml` (container)
-- `dev-packages/e2e-tests/test-applications/cloudflare-local-workers/tests` (code_module) --[PACKAGED_BY]--> `dev-packages/e2e-tests/test-applications/solidstart/docker-compose.yml` (container)
-- `dev-packages/e2e-tests/test-applications/cloudflare-local-workers/tests` (code_module) --[PACKAGED_BY]--> `dev-packages/e2e-tests/test-applications/sveltekit-2/docker-compose.yml` (container)
-- `dev-packages/e2e-tests/test-applications/cloudflare-local-workers/tests` (code_module) --[PACKAGED_BY]--> `dev-packages/e2e-tests/test-applications/sveltekit-cloudflare-pages/docker-compose.yml` (container)
+- `dev-packages/e2e-tests/test-applications/cloudflare-orchestrion-mysql` (code_module) --[PACKAGED_BY]--> `dev-packages/e2e-tests/test-applications/cloudflare-orchestrion-mysql/docker-compose.yml` (container)
+- `dev-packages/e2e-tests/test-applications/create-remix-app-v2` (code_module) --[PACKAGED_BY]--> `dev-packages/e2e-tests/test-applications/create-remix-app-v2/docker-compose.yml` (container)
+- `dev-packages/e2e-tests/test-applications/deno` (code_module) --[PACKAGED_BY]--> `dev-packages/e2e-tests/test-applications/deno/docker-compose.yml` (container)
+- `dev-packages/e2e-tests/test-applications/express-5` (code_module) --[PACKAGED_BY]--> `dev-packages/e2e-tests/test-applications/express-5/docker-compose.yml` (container)
+- `dev-packages/e2e-tests/test-applications/nestjs-bullmq` (code_module) --[PACKAGED_BY]--> `dev-packages/e2e-tests/test-applications/nestjs-bullmq/docker-compose.yml` (container)
+- `dev-packages/e2e-tests/test-applications/nextjs-16` (code_module) --[PACKAGED_BY]--> `dev-packages/e2e-tests/test-applications/nextjs-16/docker-compose.yml` (container)
+- `dev-packages/e2e-tests/test-applications/node-express` (code_module) --[PACKAGED_BY]--> `dev-packages/e2e-tests/test-applications/node-express-esm-loader/docker-compose.yml` (container)
+- `dev-packages/e2e-tests/test-applications/node-express-esm-loader` (code_module) --[PACKAGED_BY]--> `dev-packages/e2e-tests/test-applications/node-express-esm-loader/docker-compose.yml` (container)
+- `dev-packages/e2e-tests/test-applications/nuxt-3-min/server` (code_module) --[PACKAGED_BY]--> `dev-packages/node-integration-tests/suites/tracing/clickhouse/docker-compose.yml` (container)
+- `dev-packages/e2e-tests/test-applications/nuxt-3-min/server` (code_module) --[PACKAGED_BY]--> `dev-packages/node-integration-tests/suites/tracing/kafkajs/docker-compose.yml` (container)
+- `dev-packages/e2e-tests/test-applications/nuxt-3-min/server` (code_module) --[PACKAGED_BY]--> `dev-packages/node-integration-tests/suites/tracing/knex/mysql2/docker-compose.yml` (container)
+- `dev-packages/e2e-tests/test-applications/nuxt-3-min/server` (code_module) --[PACKAGED_BY]--> `dev-packages/node-integration-tests/suites/tracing/mysql2-tracing-channel/docker-compose.yml` (container)
+- `dev-packages/e2e-tests/test-applications/nuxt-3-min/server` (code_module) --[PACKAGED_BY]--> `dev-packages/node-integration-tests/suites/tracing/neon/docker-compose.yml` (container)
+- `dev-packages/e2e-tests/test-applications/nuxt-3-min/server` (code_module) --[PACKAGED_BY]--> `dev-packages/node-integration-tests/suites/tracing/tedious/docker-compose.yml` (container)
+- `dev-packages/e2e-tests/test-applications/nuxt-3/server` (code_module) --[PACKAGED_BY]--> `dev-packages/node-integration-tests/suites/tracing/clickhouse/docker-compose.yml` (container)
+- `dev-packages/e2e-tests/test-applications/nuxt-3/server` (code_module) --[PACKAGED_BY]--> `dev-packages/node-integration-tests/suites/tracing/kafkajs/docker-compose.yml` (container)
+- `dev-packages/e2e-tests/test-applications/nuxt-3/server` (code_module) --[PACKAGED_BY]--> `dev-packages/node-integration-tests/suites/tracing/knex/mysql2/docker-compose.yml` (container)
+- `dev-packages/e2e-tests/test-applications/nuxt-3/server` (code_module) --[PACKAGED_BY]--> `dev-packages/node-integration-tests/suites/tracing/mysql2-tracing-channel/docker-compose.yml` (container)
 
 
 ## CI/CD Pipeline Topology

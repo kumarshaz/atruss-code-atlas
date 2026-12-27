@@ -1488,6 +1488,22 @@
               }
             },
             {
+              "id": "GHSA-5fhc-4v76-7q52",
+              "name": "VULNERABILITY_GHSA-5fhc-4v76-7q52",
+              "shortDescription": {
+                "text": "Known vulnerability GHSA-5fhc-4v76-7q52 affecting wcmatch."
+              },
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "properties": {
+                "tags": [
+                  "atruss",
+                  "vulnerability"
+                ]
+              }
+            },
+            {
               "id": "GHSA-5h2q-4hrp-v9rr",
               "name": "VULNERABILITY_GHSA-5h2q-4hrp-v9rr",
               "shortDescription": {
@@ -3520,6 +3536,22 @@
               }
             },
             {
+              "id": "GHSA-c3cf-rq9c-2hg9",
+              "name": "VULNERABILITY_GHSA-c3cf-rq9c-2hg9",
+              "shortDescription": {
+                "text": "Known vulnerability GHSA-c3cf-rq9c-2hg9 affecting docutils."
+              },
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "properties": {
+                "tags": [
+                  "atruss",
+                  "vulnerability"
+                ]
+              }
+            },
+            {
               "id": "GHSA-c427-h43c-vf67",
               "name": "VULNERABILITY_GHSA-c427-h43c-vf67",
               "shortDescription": {
@@ -5028,6 +5060,22 @@
               "name": "VULNERABILITY_GHSA-hjx8-83j4-9x3q",
               "shortDescription": {
                 "text": "Known vulnerability GHSA-hjx8-83j4-9x3q affecting filelock."
+              },
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "properties": {
+                "tags": [
+                  "atruss",
+                  "vulnerability"
+                ]
+              }
+            },
+            {
+              "id": "GHSA-hmmp-q352-cg4j",
+              "name": "VULNERABILITY_GHSA-hmmp-q352-cg4j",
+              "shortDescription": {
+                "text": "Known vulnerability GHSA-hmmp-q352-cg4j affecting koa."
               },
               "defaultConfiguration": {
                 "level": "warning"
@@ -7504,6 +7552,22 @@
               }
             },
             {
+              "id": "GHSA-v94f-35v7-v735",
+              "name": "VULNERABILITY_GHSA-v94f-35v7-v735",
+              "shortDescription": {
+                "text": "Known vulnerability GHSA-v94f-35v7-v735 affecting docutils."
+              },
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "properties": {
+                "tags": [
+                  "atruss",
+                  "vulnerability"
+                ]
+              }
+            },
+            {
               "id": "GHSA-v9qg-3j8p-r63v",
               "name": "VULNERABILITY_GHSA-v9qg-3j8p-r63v",
               "shortDescription": {
@@ -8292,6 +8356,22 @@
               "name": "VULNERABILITY_GHSA-xjpj-3mr7-gcpf",
               "shortDescription": {
                 "text": "Known vulnerability GHSA-xjpj-3mr7-gcpf affecting handlebars."
+              },
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "properties": {
+                "tags": [
+                  "atruss",
+                  "vulnerability"
+                ]
+              }
+            },
+            {
+              "id": "GHSA-xmww-55xg-h3vc",
+              "name": "VULNERABILITY_GHSA-xmww-55xg-h3vc",
+              "shortDescription": {
+                "text": "Known vulnerability GHSA-xmww-55xg-h3vc affecting sqlparse."
               },
               "defaultConfiguration": {
                 "level": "warning"
@@ -14071,6 +14151,33 @@
           "ruleId": "ATRUSS-PIPE-012",
           "level": "note",
           "message": {
+            "text": "Job 'warn-about-agent-and-workflow-changes' omits 'timeout-minutes', risking 360-minute hung runners."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": ".github/workflows/agent-and-workflow-files-changed-check.yml",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 37,
+                  "endLine": 51
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "LOW",
+            "category": "pipeline",
+            "repository": "zulip/zulip",
+            "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
+          }
+        },
+        {
+          "ruleId": "ATRUSS-PIPE-012",
+          "level": "note",
+          "message": {
             "text": "Job 'check-feature-level-updated' omits 'timeout-minutes', risking 360-minute hung runners."
           },
           "locations": [
@@ -15260,6 +15367,32 @@
           "level": "warning",
           "message": {
             "text": "[GHSA-7gcc-r8m5-44qm] koa 3.0.0: Vulnerable package koa"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "package.json",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 62,
+                  "endLine": 62
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "MEDIUM",
+            "category": "vulnerability",
+            "repository": "zulip/zulip"
+          }
+        },
+        {
+          "ruleId": "GHSA-hmmp-q352-cg4j",
+          "level": "warning",
+          "message": {
+            "text": "[GHSA-hmmp-q352-cg4j] koa 3.0.0: Vulnerable package koa"
           },
           "locations": [
             {
@@ -37356,6 +37489,58 @@
           }
         },
         {
+          "ruleId": "GHSA-c3cf-rq9c-2hg9",
+          "level": "warning",
+          "message": {
+            "text": "[GHSA-c3cf-rq9c-2hg9] docutils 0.21.2: Vulnerable package docutils"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "uv.lock",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 1789,
+                  "endLine": 1789
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "MEDIUM",
+            "category": "vulnerability",
+            "repository": "zulip/zulip"
+          }
+        },
+        {
+          "ruleId": "GHSA-v94f-35v7-v735",
+          "level": "warning",
+          "message": {
+            "text": "[GHSA-v94f-35v7-v735] docutils 0.21.2: Vulnerable package docutils"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "uv.lock",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 1789,
+                  "endLine": 1789
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "MEDIUM",
+            "category": "vulnerability",
+            "repository": "zulip/zulip"
+          }
+        },
+        {
           "ruleId": "GHSA-22wc-j8c9-7gxg",
           "level": "warning",
           "message": {
@@ -38656,6 +38841,32 @@
           }
         },
         {
+          "ruleId": "GHSA-h7wm-ph43-c39p",
+          "level": "warning",
+          "message": {
+            "text": "[GHSA-h7wm-ph43-c39p] scrapy 2.19.0: Vulnerable package scrapy"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "uv.lock",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 5742,
+                  "endLine": 5742
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "MEDIUM",
+            "category": "vulnerability",
+            "repository": "zulip/zulip"
+          }
+        },
+        {
           "ruleId": "PYSEC-2017-83",
           "level": "warning",
           "message": {
@@ -39072,6 +39283,32 @@
           }
         },
         {
+          "ruleId": "GHSA-xmww-55xg-h3vc",
+          "level": "warning",
+          "message": {
+            "text": "[GHSA-xmww-55xg-h3vc] sqlparse 0.6.0: Vulnerable package sqlparse"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "uv.lock",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 6079,
+                  "endLine": 6079
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "MEDIUM",
+            "category": "vulnerability",
+            "repository": "zulip/zulip"
+          }
+        },
+        {
           "ruleId": "GHSA-5cjw-f85j-cv6r",
           "level": "warning",
           "message": {
@@ -39410,10 +39647,36 @@
           }
         },
         {
+          "ruleId": "GHSA-5fhc-4v76-7q52",
+          "level": "warning",
+          "message": {
+            "text": "[GHSA-5fhc-4v76-7q52] wcmatch 8.5.2: Vulnerable package wcmatch"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "uv.lock",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 6756,
+                  "endLine": 6756
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "MEDIUM",
+            "category": "vulnerability",
+            "repository": "zulip/zulip"
+          }
+        },
+        {
           "ruleId": "ATRUSS-ARCH-005",
           "level": "warning",
           "message": {
-            "text": "Repository duplication_pct (90.31) exceeds policy threshold (15.0)."
+            "text": "Repository duplication_pct (90.34) exceeds policy threshold (15.0)."
           },
           "locations": [
             {

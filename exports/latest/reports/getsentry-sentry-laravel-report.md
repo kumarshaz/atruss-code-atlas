@@ -6,7 +6,7 @@ description: Arc42 and Pipeline report for getsentry/sentry-laravel
 # Repository Architecture Analysis: getsentry/sentry-laravel
 
 ## Metadata
-- **SHA**: `de0256e3614bd294c05c68fb9953e1aa90723611`
+- **SHA**: `9fa25ff5f00ac01e25055b252398a78b54552c55`
 - **Primary Ecosystem**: PHP
 
 ## Quality Metrics
@@ -23,7 +23,7 @@ description: Arc42 and Pipeline report for getsentry/sentry-laravel
 - **fitness_violation_count**: 0
 - **framework**: Laravel
 - **import_edges**: 0 entry(ies)
-- **loc**: 21002
+- **loc**: 20998
 - **max_cognitive_complexity**: 0
 - **max_cyclomatic_complexity**: 0
 - **sloc**: 14651
@@ -33,7 +33,7 @@ description: Arc42 and Pipeline report for getsentry/sentry-laravel
 
 ## Context
 - **Repository**: `getsentry/sentry-laravel`
-- **SHA**: `de0256e3614bd294c05c68fb9953e1aa90723611`
+- **SHA**: `9fa25ff5f00ac01e25055b252398a78b54552c55`
 - **Ecosystem**: PHP
 - **Framework**: Laravel
 
@@ -242,7 +242,7 @@ flowchart LR
     classDef atlasJob fill:#171c22,stroke:#8d9199,stroke-width:1px,color:#dfe3eb
     classDef atlasTarget fill:#005227,stroke:#8bd99b,stroke-width:1.5px,color:#a7f6b6
     subgraph code_modules["Code Modules"]
-        mod_50321157_a6ff_4aec_8586_82cd62122425["50321157-a6ff-4aec-8586-82cd62122425"]:::atlasCategory
+        mod_9c94370b_b0de_48fe_ae97_e23696799e7d["9c94370b-b0de-48fe-ae97-e23696799e7d"]:::atlasCategory
     end
     subgraph ci_jobs["CI/CD Jobs"]
         job_ci_yaml_phpunit["ci.yaml#phpunit"]:::atlasJob
@@ -252,20 +252,20 @@ flowchart LR
         job_pr_classifiers_yml_classify["pr-classifiers.yml#classify"]:::atlasJob
         job_publish_release_yaml_release["publish-release.yaml#release"]:::atlasJob
     end
-    mod_50321157_a6ff_4aec_8586_82cd62122425 -->|BUILT_BY| job_ci_yaml_phpunit
-    mod_50321157_a6ff_4aec_8586_82cd62122425 -->|BUILT_BY| job_ci_yaml_phpunit_legacy
-    mod_50321157_a6ff_4aec_8586_82cd62122425 -->|BUILT_BY| job_cs_yaml_php_cs_fixer
-    mod_50321157_a6ff_4aec_8586_82cd62122425 -->|BUILT_BY| job_cs_yaml_phpstan
-    mod_50321157_a6ff_4aec_8586_82cd62122425 -->|BUILT_BY| job_pr_classifiers_yml_classify
-    mod_50321157_a6ff_4aec_8586_82cd62122425 -->|DEPLOYED_BY| job_publish_release_yaml_release
+    mod_9c94370b_b0de_48fe_ae97_e23696799e7d -->|BUILT_BY| job_ci_yaml_phpunit
+    mod_9c94370b_b0de_48fe_ae97_e23696799e7d -->|BUILT_BY| job_ci_yaml_phpunit_legacy
+    mod_9c94370b_b0de_48fe_ae97_e23696799e7d -->|BUILT_BY| job_cs_yaml_php_cs_fixer
+    mod_9c94370b_b0de_48fe_ae97_e23696799e7d -->|BUILT_BY| job_cs_yaml_phpstan
+    mod_9c94370b_b0de_48fe_ae97_e23696799e7d -->|BUILT_BY| job_pr_classifiers_yml_classify
+    mod_9c94370b_b0de_48fe_ae97_e23696799e7d -->|DEPLOYED_BY| job_publish_release_yaml_release
 ```
 
-- `50321157-a6ff-4aec-8586-82cd62122425` (code_module) --[BUILT_BY]--> `ci.yaml#phpunit` (ci_job)
-- `50321157-a6ff-4aec-8586-82cd62122425` (code_module) --[BUILT_BY]--> `ci.yaml#phpunit-legacy` (ci_job)
-- `50321157-a6ff-4aec-8586-82cd62122425` (code_module) --[BUILT_BY]--> `cs.yaml#php-cs-fixer` (ci_job)
-- `50321157-a6ff-4aec-8586-82cd62122425` (code_module) --[BUILT_BY]--> `cs.yaml#phpstan` (ci_job)
-- `50321157-a6ff-4aec-8586-82cd62122425` (code_module) --[BUILT_BY]--> `pr-classifiers.yml#classify` (ci_job)
-- `50321157-a6ff-4aec-8586-82cd62122425` (code_module) --[DEPLOYED_BY]--> `publish-release.yaml#release` (ci_job)
+- `9c94370b-b0de-48fe-ae97-e23696799e7d` (code_module) --[BUILT_BY]--> `ci.yaml#phpunit` (ci_job)
+- `9c94370b-b0de-48fe-ae97-e23696799e7d` (code_module) --[BUILT_BY]--> `ci.yaml#phpunit-legacy` (ci_job)
+- `9c94370b-b0de-48fe-ae97-e23696799e7d` (code_module) --[BUILT_BY]--> `cs.yaml#php-cs-fixer` (ci_job)
+- `9c94370b-b0de-48fe-ae97-e23696799e7d` (code_module) --[BUILT_BY]--> `cs.yaml#phpstan` (ci_job)
+- `9c94370b-b0de-48fe-ae97-e23696799e7d` (code_module) --[BUILT_BY]--> `pr-classifiers.yml#classify` (ci_job)
+- `9c94370b-b0de-48fe-ae97-e23696799e7d` (code_module) --[DEPLOYED_BY]--> `publish-release.yaml#release` (ci_job)
 
 
 ## CI/CD Pipeline Topology

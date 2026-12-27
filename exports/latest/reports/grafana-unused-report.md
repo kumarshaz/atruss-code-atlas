@@ -187,7 +187,7 @@ flowchart LR
     classDef atlasJob fill:#171c22,stroke:#8d9199,stroke-width:1px,color:#dfe3eb
     classDef atlasTarget fill:#005227,stroke:#8bd99b,stroke-width:1.5px,color:#a7f6b6
     subgraph code_modules["Code Modules"]
-        mod_986b692d_2d77_4b0d_9f9d_a4b9bf4f3cc2["986b692d-2d77-4b0d-9f9d-a4b9bf4f3cc2"]:::atlasCategory
+        mod_3dfdd517_f88a_478b_99a1_4292f6645ff1["3dfdd517-f88a-478b-99a1-4292f6645ff1"]:::atlasCategory
     end
     subgraph build_artifacts["Build Artifacts / Containers"]
         art_Dockerfile_exporter["Dockerfile.exporter"]:::atlasWorkflow
@@ -196,15 +196,15 @@ flowchart LR
         job_go_yml_build["go.yml#build"]:::atlasJob
         job_publish_yml_publish["publish.yml#publish"]:::atlasJob
     end
-    mod_986b692d_2d77_4b0d_9f9d_a4b9bf4f3cc2 -->|BUILT_BY| job_go_yml_build
-    mod_986b692d_2d77_4b0d_9f9d_a4b9bf4f3cc2 -->|DEPLOYED_BY| job_publish_yml_publish
-    mod_986b692d_2d77_4b0d_9f9d_a4b9bf4f3cc2 -->|PACKAGED_BY| art_Dockerfile_exporter
+    mod_3dfdd517_f88a_478b_99a1_4292f6645ff1 -->|BUILT_BY| job_go_yml_build
+    mod_3dfdd517_f88a_478b_99a1_4292f6645ff1 -->|DEPLOYED_BY| job_publish_yml_publish
+    mod_3dfdd517_f88a_478b_99a1_4292f6645ff1 -->|PACKAGED_BY| art_Dockerfile_exporter
     art_Dockerfile_exporter -->|BUILT_BY| job_publish_yml_publish
 ```
 
-- `986b692d-2d77-4b0d-9f9d-a4b9bf4f3cc2` (code_module) --[BUILT_BY]--> `go.yml#build` (ci_job)
-- `986b692d-2d77-4b0d-9f9d-a4b9bf4f3cc2` (code_module) --[DEPLOYED_BY]--> `publish.yml#publish` (ci_job)
-- `986b692d-2d77-4b0d-9f9d-a4b9bf4f3cc2` (code_module) --[PACKAGED_BY]--> `Dockerfile.exporter` (container)
+- `3dfdd517-f88a-478b-99a1-4292f6645ff1` (code_module) --[BUILT_BY]--> `go.yml#build` (ci_job)
+- `3dfdd517-f88a-478b-99a1-4292f6645ff1` (code_module) --[DEPLOYED_BY]--> `publish.yml#publish` (ci_job)
+- `3dfdd517-f88a-478b-99a1-4292f6645ff1` (code_module) --[PACKAGED_BY]--> `Dockerfile.exporter` (container)
 - `Dockerfile.exporter` (container) --[BUILT_BY]--> `publish.yml#publish` (ci_job)
 
 

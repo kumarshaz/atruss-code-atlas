@@ -1,11 +1,11 @@
 {
   "repository": "grafana/k8s-monitoring-helm",
-  "sha": "48e51466badb860a6a562b5164db4c82a1fea420",
+  "sha": "1f28a3825077536dd1da779e734bee6c47f93226",
   "ecosystem": "Container / Helm / IaC",
   "metrics": {
     "files_analyzed": 894,
-    "loc": 335931,
-    "sloc": 287961,
+    "loc": 335980,
+    "sloc": 287996,
     "component_count": 250,
     "avg_cyclomatic_complexity": 0.0,
     "max_cyclomatic_complexity": 0,
@@ -705,7 +705,7 @@
             },
             {
               "name": "Configure GCP Credentials",
-              "uses": "google-github-actions/auth@7c6bc770dae815cd3e89ee6cdf493a5fab2cc093",
+              "uses": "google-github-actions/auth@9f7340860df7cdfaba9f643d21e26ff0024a5e77",
               "with": {
                 "credentials_json": "${{ fromJSON(steps.get-gcp-service-account-token.outputs.secrets).GCP_SERVICE_ACCOUNT_TOKEN }}"
               }
@@ -1159,7 +1159,7 @@
             {
               "name": "Configure GCP Credentials",
               "if": "${{ steps.check-cluster-config.outputs.cluster-type == 'gke' || steps.check-cluster-config.outputs.cluster-type == 'gke-autopilot' || steps.check-cluster-config.outputs.cluster-type == 'openshift' }}",
-              "uses": "google-github-actions/auth@7c6bc770dae815cd3e89ee6cdf493a5fab2cc093",
+              "uses": "google-github-actions/auth@9f7340860df7cdfaba9f643d21e26ff0024a5e77",
               "with": {
                 "credentials_json": "${{ fromJSON(steps.get-gcp-service-account-token.outputs.secrets || '{}').GCP_SERVICE_ACCOUNT_TOKEN }}"
               }

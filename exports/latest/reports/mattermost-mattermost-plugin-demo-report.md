@@ -140,17 +140,17 @@ Showing top 60 representative components out of 156 across 2 module group(s):
 
 ## 6-Dimension Repository Scorecard
 
-- **Overall Grade**: `D` (65.87/100)
-- **Technical Debt Score**: 34.13
-- **Estimated Remediation Effort**: 102.89h
+- **Overall Grade**: `D` (65.86/100)
+- **Technical Debt Score**: 34.14
+- **Estimated Remediation Effort**: 103.89h
 
 | Dimension | Grade | Score | Weight | Details |
 | :--- | :---: | :---: | :---: | :--- |
 | Code Quality | `C` | 75.00 | 0.20 | avg_cc=1.64, max_cc=14, duplication=76.77%, dead_code=0 |
-| Dependency Health | `A` | 98.13 | 0.15 | dependencies=1124, outdated=0, vulnerable=42, has_lockfile=True |
+| Dependency Health | `A` | 98.09 | 0.15 | dependencies=1124, outdated=0, vulnerable=43, has_lockfile=True |
 | Maintainability | `A` | 94.00 | 0.15 | avg_cognitive=0.73, max_cognitive=18, fitness_violations=1, oversized_files=0 |
 | Pipeline Health | `C` | 77.00 | 0.15 | workflows=2, operational_antipatterns=2, parallel_branches=False |
-| Security | `F` | 0.00 | 0.20 | vulnerabilities=73, secrets=0, pipeline_security_findings=1 |
+| Security | `F` | 0.00 | 0.20 | vulnerabilities=74, secrets=0, pipeline_security_findings=1 |
 | Test Coverage | `C` | 70.00 | 0.15 | coverage=unavailable, ci_test_job=True, test_files_detected=True |
 
 ## Architecture Fitness & Workspace Boundaries
@@ -159,7 +159,7 @@ Showing top 60 representative components out of 156 across 2 module group(s):
 
 ## Supply Chain Dependencies, Vulnerabilities & Secrets
 
-- **Dependencies Parsed**: 1124 | **Vulnerabilities**: 73 | **Secrets**: 0
+- **Dependencies Parsed**: 1124 | **Vulnerabilities**: 74 | **Secrets**: 0
 
 ### Known Vulnerabilities (OSV)
 - **[MEDIUM] `GHSA-23c5-xmqv-rm74`** `minimatch` `3.1.2` (fixed: `none`, UNREACHABLE_DORMANT)
@@ -184,6 +184,7 @@ Showing top 60 representative components out of 156 across 2 module group(s):
 - **[MEDIUM] `GHSA-52cp-r559-cp3m`** `js-yaml` `3.14.1` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-5c6j-r48x-rmvq`** `serialize-javascript` `6.0.1` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-5p4m-2wfm-xmqj`** `js-yaml` `3.14.1` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-67xj-gfww-g738`** `postcss-selector-parser` `7.1.6` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-6j4f-fj2g-mc7p`** `brace-expansion` `1.1.11` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-6jpm-p5cq-9q44`** `terser` `5.26.0` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-73wf-gq98-2v4g`** `browserslist` `4.22.2` (fixed: `none`, UNREACHABLE_DORMANT)
@@ -196,7 +197,6 @@ Showing top 60 representative components out of 156 across 2 module group(s):
 - **[MEDIUM] `GHSA-968p-4wvh-cqc8`** `@babel/runtime` `7.23.5` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-968p-4wvh-cqc8`** `@babel/runtime` `7.23.5` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-c2c7-rcm5-vvqj`** `picomatch` `2.3.1` (fixed: `none`, UNREACHABLE_DORMANT)
-- **[MEDIUM] `GHSA-c6wh-w8c3-cv3g`** `glob` `7.2.3` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-c83g-rgw3-j3cx`** `browserslist` `4.22.2` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-f886-m6hf-6m8v`** `brace-expansion` `1.1.11` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-fv7c-fp4j-7gwp`** `@babel/plugin-transform-modules-systemjs` `7.23.3` (fixed: `none`, UNREACHABLE_DORMANT)

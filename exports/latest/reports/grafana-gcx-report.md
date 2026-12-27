@@ -6,7 +6,7 @@ description: Arc42 and Pipeline report for grafana/gcx
 # Repository Architecture Analysis: grafana/gcx
 
 ## Metadata
-- **SHA**: `bf6c26b0ea59771917ce87c4e425eb7b89c0a559`
+- **SHA**: `0266124626d2f7c2349ea0f254358d9a37187172`
 - **Primary Ecosystem**: Go
 
 ## Quality Metrics
@@ -18,22 +18,22 @@ description: Arc42 and Pipeline report for grafana/gcx
 - **dead_code_symbols**: 0 entry(ies)
 - **duplication_pct**: 0.0
 - **file_complexities**: 0 entry(ies)
-- **files_analyzed**: 2325
+- **files_analyzed**: 2328
 - **fitness_passed**: True
 - **fitness_violation_count**: 0
 - **framework**: Go Service
 - **import_edges**: 0 entry(ies)
-- **loc**: 517055
+- **loc**: 519737
 - **max_cognitive_complexity**: 0
 - **max_cyclomatic_complexity**: 0
-- **sloc**: 424138
-- **test_file_count**: 1198
+- **sloc**: 426275
+- **test_file_count**: 1200
 
 # Architecture: grafana/gcx
 
 ## Context
 - **Repository**: `grafana/gcx`
-- **SHA**: `bf6c26b0ea59771917ce87c4e425eb7b89c0a559`
+- **SHA**: `0266124626d2f7c2349ea0f254358d9a37187172`
 - **Ecosystem**: Go
 - **Framework**: Go Service
 
@@ -221,7 +221,7 @@ flowchart LR
     classDef atlasJob fill:#171c22,stroke:#8d9199,stroke-width:1px,color:#dfe3eb
     classDef atlasTarget fill:#005227,stroke:#8bd99b,stroke-width:1.5px,color:#a7f6b6
     subgraph code_modules["Code Modules"]
-        mod_714ee553_951b_486e_a24f_2c8a3aa4d13f["714ee553-951b-486e-a24f-2c8a3aa4d13f"]:::atlasCategory
+        mod_a14c6caa_cddd_40ce_ab6d_c2ec221e4194["a14c6caa-cddd-40ce-ab6d-c2ec221e4194"]:::atlasCategory
         mod_experimental_sandbox["experimental/sandbox"]:::atlasCategory
     end
     subgraph build_artifacts["Build Artifacts / Containers"]
@@ -234,9 +234,9 @@ flowchart LR
         job_publish_gcx_wasm_yaml_publish["publish-gcx-wasm.yaml#publish"]:::atlasJob
         job_sandbox_yaml_sandbox["sandbox.yaml#sandbox"]:::atlasJob
     end
-    mod_714ee553_951b_486e_a24f_2c8a3aa4d13f -->|BUILT_BY| job_publish_gcx_wasm_yaml_precompile
-    mod_714ee553_951b_486e_a24f_2c8a3aa4d13f -->|PACKAGED_BY| art_Dockerfile
-    mod_714ee553_951b_486e_a24f_2c8a3aa4d13f -->|PACKAGED_BY| art_docker_compose_yml
+    mod_a14c6caa_cddd_40ce_ab6d_c2ec221e4194 -->|BUILT_BY| job_publish_gcx_wasm_yaml_precompile
+    mod_a14c6caa_cddd_40ce_ab6d_c2ec221e4194 -->|PACKAGED_BY| art_Dockerfile
+    mod_a14c6caa_cddd_40ce_ab6d_c2ec221e4194 -->|PACKAGED_BY| art_docker_compose_yml
     mod_experimental_sandbox -->|BUILT_BY| job_publish_gcx_wasm_yaml_build
     mod_experimental_sandbox -->|BUILT_BY| job_publish_gcx_wasm_yaml_precompile
     mod_experimental_sandbox -->|BUILT_BY| job_sandbox_yaml_sandbox
@@ -244,9 +244,9 @@ flowchart LR
     art_Dockerfile -->|BUILT_BY| job_publish_gcx_wasm_yaml_precompile
 ```
 
-- `714ee553-951b-486e-a24f-2c8a3aa4d13f` (code_module) --[BUILT_BY]--> `publish-gcx-wasm.yaml#precompile` (ci_job)
-- `714ee553-951b-486e-a24f-2c8a3aa4d13f` (code_module) --[PACKAGED_BY]--> `Dockerfile` (container)
-- `714ee553-951b-486e-a24f-2c8a3aa4d13f` (code_module) --[PACKAGED_BY]--> `docker-compose.yml` (container)
+- `a14c6caa-cddd-40ce-ab6d-c2ec221e4194` (code_module) --[BUILT_BY]--> `publish-gcx-wasm.yaml#precompile` (ci_job)
+- `a14c6caa-cddd-40ce-ab6d-c2ec221e4194` (code_module) --[PACKAGED_BY]--> `Dockerfile` (container)
+- `a14c6caa-cddd-40ce-ab6d-c2ec221e4194` (code_module) --[PACKAGED_BY]--> `docker-compose.yml` (container)
 - `experimental/sandbox` (code_module) --[BUILT_BY]--> `publish-gcx-wasm.yaml#build` (ci_job)
 - `experimental/sandbox` (code_module) --[BUILT_BY]--> `publish-gcx-wasm.yaml#precompile` (ci_job)
 - `experimental/sandbox` (code_module) --[BUILT_BY]--> `sandbox.yaml#sandbox` (ci_job)

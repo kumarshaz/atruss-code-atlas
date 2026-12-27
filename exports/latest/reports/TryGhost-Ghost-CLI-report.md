@@ -6,7 +6,7 @@ description: Arc42 and Pipeline report for TryGhost/Ghost-CLI
 # Repository Architecture Analysis: TryGhost/Ghost-CLI
 
 ## Metadata
-- **SHA**: `9eaa146485ab5e522a7ed677375f641dde8010af`
+- **SHA**: `ea44ae4ac74f620e72604061f637241870c6f2a1`
 - **Primary Ecosystem**: JavaScript/TypeScript
 
 ## Quality Metrics
@@ -33,7 +33,7 @@ description: Arc42 and Pipeline report for TryGhost/Ghost-CLI
 
 ## Context
 - **Repository**: `TryGhost/Ghost-CLI`
-- **SHA**: `9eaa146485ab5e522a7ed677375f641dde8010af`
+- **SHA**: `ea44ae4ac74f620e72604061f637241870c6f2a1`
 - **Ecosystem**: JavaScript/TypeScript
 - **Framework**: Unknown
 
@@ -110,7 +110,7 @@ graph TD;
 - `global-modules` `2.0.0` (npm, `package.json`)
 - `has-ansi` `6.0.2` (npm, `package.json`)
 - `ini` `7.0.0` (npm, `package.json`)
-- `inquirer` `16.0.0` (npm, `package.json`)
+- `inquirer` `16.0.2` (npm, `package.json`)
 - `jsonwebtoken` `9.0.3` (npm, `package.json`)
 - `ky` `1.14.3` (npm, `package.json`)
 - `listr2` `12.1.0` (npm, `package.json`)

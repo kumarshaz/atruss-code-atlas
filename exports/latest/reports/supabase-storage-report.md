@@ -6,34 +6,34 @@ description: Arc42 and Pipeline report for supabase/storage
 # Repository Architecture Analysis: supabase/storage
 
 ## Metadata
-- **SHA**: `c78eed2dd8149c21333fe200773daa28aaffa67e`
+- **SHA**: `4ee0dc60f434071cbb46434d00fc355097b9ac43`
 - **Primary Ecosystem**: JavaScript/TypeScript
 
 ## Quality Metrics
 - **ast_engine**: tree-sitter
 - **avg_cognitive_complexity**: 2.79
-- **avg_cyclomatic_complexity**: 3.03
-- **component_count**: 145
+- **avg_cyclomatic_complexity**: 3.04
+- **component_count**: 152
 - **dead_code_count**: 89
 - **dead_code_symbols**: 50 entry(ies)
-- **duplication_pct**: 85.57
+- **duplication_pct**: 85.74
 - **file_complexities**: 25 entry(ies)
-- **files_analyzed**: 840
+- **files_analyzed**: 852
 - **fitness_passed**: False
 - **fitness_violation_count**: 3
 - **framework**: Express / Node API
 - **import_edges**: 100 entry(ies)
-- **loc**: 246136
+- **loc**: 255344
 - **max_cognitive_complexity**: 179
 - **max_cyclomatic_complexity**: 122
-- **sloc**: 210307
-- **test_file_count**: 362
+- **sloc**: 218174
+- **test_file_count**: 367
 
 # Architecture: supabase/storage
 
 ## Context
 - **Repository**: `supabase/storage`
-- **SHA**: `c78eed2dd8149c21333fe200773daa28aaffa67e`
+- **SHA**: `4ee0dc60f434071cbb46434d00fc355097b9ac43`
 - **Ecosystem**: JavaScript/TypeScript
 - **Framework**: Express / Node API
 
@@ -49,11 +49,11 @@ graph TD;
   classDef atlasTarget fill:#005227,stroke:#8bd99b,stroke-width:1.5px,color:#a7f6b6
   classDef atlasAlert fill:#93000a,stroke:#ffb4ab,stroke-width:1.5px,color:#ffdad6
   classDef atlasMore fill:#252a31,stroke:#8d9199,stroke-dasharray:4 4,color:#c3c6cf
-    repo_root(["supabase/storage (145 components)"]):::atlasRoot
-    subgraph sg_dir_0_src["src (139)"]
+    repo_root(["supabase/storage (152 components)"]):::atlasRoot
+    subgraph sg_dir_0_src["src (145)"]
       direction TB
-      dir_0_src["src (139)"]:::atlasCategory
-      sub_0_0_http["http (101)"]:::atlasWorkflow
+      dir_0_src["src (145)"]:::atlasCategory
+      sub_0_0_http["http (107)"]:::atlasWorkflow
       dir_0_src --> sub_0_0_http
       sub_0_1_storage["storage (19)"]:::atlasWorkflow
       dir_0_src --> sub_0_1_storage
@@ -65,12 +65,12 @@ graph TD;
     repo_root --> dir_0_src
     dir_1_rust["rust (4)"]:::atlasCategory
     repo_root --> dir_1_rust
-    dir_2__root_["(root) (1)"]:::atlasCategory
-    repo_root --> dir_2__root_
-    dir_3_acceptance["acceptance (1)"]:::atlasCategory
-    repo_root --> dir_3_acceptance
-    sub_0_0_http -.->|"3 deps"| dir_3_acceptance
-    sub_0_more -.->|"3 deps"| dir_3_acceptance
+    dir_2_acceptance["acceptance (2)"]:::atlasCategory
+    repo_root --> dir_2_acceptance
+    dir_3__root_["(root) (1)"]:::atlasCategory
+    repo_root --> dir_3__root_
+    sub_0_0_http -.->|"3 deps"| dir_2_acceptance
+    sub_0_more -.->|"3 deps"| dir_2_acceptance
     sub_0_2_internal -.->|"2 deps"| sub_0_1_storage
     sub_0_more -.->|"2 deps"| sub_0_1_storage
     sub_0_0_http -.->|"1 dep"| sub_0_1_storage
@@ -78,14 +78,15 @@ graph TD;
 
 ## Component Details
 
-Showing top 60 representative components out of 145 across 4 module group(s):
+Showing top 60 representative components out of 152 across 4 module group(s):
 
-- **Module `src`** (139 components — API_ROUTE: 119, SERVICE: 20)
+- **Module `src`** (145 components — API_ROUTE: 125, SERVICE: 20)
 - **Module `rust`** (4 components — module: 4)
+- **Module `acceptance`** (2 components — SERVICE: 2)
 - **Module `(root)`** (1 components — MODULE: 1)
-- **Module `acceptance`** (1 components — SERVICE: 1)
 
 - **PgShardStore** (`src/internal/sharding/pg.ts`): SERVICE (deps: FileStore, ProfileStore, S3Store)
+- **AdminJwksClient** (`acceptance/support/admin-jwks.ts`): SERVICE (deps: AcceptanceHttpClient)
 - **CollectingStore** (`src/storage/protocols/tus/splitter-workaround.test.ts`): SERVICE (deps: S3Store)
 - **ConcurrentStore** (`src/storage/protocols/tus/splitter-workaround.test.ts`): SERVICE (deps: S3Store)
 - **GET_.well-known_jwks.json** (`src/app.ts`): API_ROUTE (deps: AcceptanceHttpClient)
@@ -144,32 +145,31 @@ Showing top 60 representative components out of 145 across 4 module group(s):
 - **GET_lifecycle** (`src/http/plugins/xml.test.ts`): API_ROUTE
 - **GET_metadata-log** (`src/http/plugins/log-request.test.ts`): API_ROUTE
 - **GET_metrics** (`src/http/plugins/metrics.ts`): API_ROUTE
-- **GET_missing** (`src/http/error-handler.test.ts`): API_ROUTE
 
 ## 6-Dimension Repository Scorecard
 
-- **Overall Grade**: `F` (36.89/100)
-- **Technical Debt Score**: 63.11
-- **Estimated Remediation Effort**: 161.64h
+- **Overall Grade**: `F` (36.88/100)
+- **Technical Debt Score**: 63.12
+- **Estimated Remediation Effort**: 161.18h
 
 | Dimension | Grade | Score | Weight | Details |
 | :--- | :---: | :---: | :---: | :--- |
-| Code Quality | `F` | 29.88 | 0.20 | avg_cc=3.03, max_cc=122, duplication=85.57%, dead_code=89 |
+| Code Quality | `F` | 29.84 | 0.20 | avg_cc=3.04, max_cc=122, duplication=85.74%, dead_code=89 |
 | Dependency Health | `A` | 99.10 | 0.15 | dependencies=995, outdated=0, vulnerable=18, has_lockfile=True |
-| Maintainability | `F` | 37.00 | 0.15 | avg_cognitive=2.79, max_cognitive=179, fitness_violations=3, oversized_files=20 |
+| Maintainability | `F` | 37.00 | 0.15 | avg_cognitive=2.79, max_cognitive=179, fitness_violations=3, oversized_files=21 |
 | Pipeline Health | `F` | 0.00 | 0.15 | workflows=7, operational_antipatterns=14, parallel_branches=True |
-| Security | `F` | 0.00 | 0.20 | vulnerabilities=33, secrets=11, pipeline_security_findings=2 |
+| Security | `F` | 0.00 | 0.20 | vulnerabilities=31, secrets=11, pipeline_security_findings=2 |
 | Test Coverage | `C` | 70.00 | 0.15 | coverage=unavailable, ci_test_job=True, test_files_detected=True |
 
 ## Architecture Fitness & Workspace Boundaries
 
-- **[MEDIUM] `ATRUSS-ARCH-005` (COMPLEXITY_THRESHOLD)**: Repository duplication_pct (85.57) exceeds policy threshold (15.0).
+- **[MEDIUM] `ATRUSS-ARCH-005` (COMPLEXITY_THRESHOLD)**: Repository duplication_pct (85.74) exceeds policy threshold (15.0).
 - **[MEDIUM] `ATRUSS-ARCH-005` (COMPLEXITY_THRESHOLD)**: Repository max_cognitive_complexity (179.0) exceeds policy threshold (25.0).
 - **[MEDIUM] `ATRUSS-ARCH-005` (COMPLEXITY_THRESHOLD)**: Repository max_cyclomatic_complexity (122.0) exceeds policy threshold (20.0).
 
 ## Supply Chain Dependencies, Vulnerabilities & Secrets
 
-- **Dependencies Parsed**: 995 | **Vulnerabilities**: 33 | **Secrets**: 11
+- **Dependencies Parsed**: 995 | **Vulnerabilities**: 31 | **Secrets**: 11
 
 ### Known Vulnerabilities (OSV)
 - **[MEDIUM] `GHSA-2grh-hm3w-w7hv`** `tokio` `` (fixed: `none`, UNREACHABLE_DORMANT)
@@ -183,8 +183,6 @@ Showing top 60 representative components out of 145 across 4 module group(s):
 - **[MEDIUM] `GHSA-5wjr-9356-4wc8`** `tokio` `` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-7648-jmwf-vw7j`** `systeminformation` `5.33.0` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-7rrj-xr53-82p7`** `tokio` `` (fixed: `none`, UNREACHABLE_DORMANT)
-- **[MEDIUM] `GHSA-c6wh-w8c3-cv3g`** `glob` `13.0.6` (fixed: `none`, UNREACHABLE_DORMANT)
-- **[MEDIUM] `GHSA-c6wh-w8c3-cv3g`** `glob` `10.5.0` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-c859-jr93-m5j4`** `minimatch` `10.2.6` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-c859-jr93-m5j4`** `minimatch` `9.0.9` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-fg7r-2g4j-5cgr`** `tokio` `` (fixed: `none`, UNREACHABLE_DORMANT)
@@ -214,7 +212,7 @@ Showing top 60 representative components out of 145 across 4 module group(s):
 - **[HIGH] `ATRUSS-SEC-005`** at `.env.test.sample:2` (`ANON_KEY=eyJh***REDACTED***`)
 - **[HIGH] `ATRUSS-SEC-005`** at `.env.test.sample:3` (`SERVICE_KEY=eyJh***REDACTED***`)
 - **[HIGH] `ATRUSS-SEC-005`** at `monitoring/prometheus/prometheus.yml:37` (`bearer_token: "eyJh***REDACTED***"`)
-- **[HIGH] `ATRUSS-SEC-005`** at `src/http/plugins/jwt.test.ts:15` (`const secret = 'jwt-***REDACTED***'`)
+- **[HIGH] `ATRUSS-SEC-005`** at `src/http/plugins/jwt.test.ts:17` (`const secret = 'jwt-***REDACTED***'`)
 - **[HIGH] `ATRUSS-SEC-005`** at `src/scripts/pprof-client.test.ts:176` (`key: 'v1/a***REDACTED***',`)
 - **[HIGH] `ATRUSS-SEC-005`** at `src/scripts/pprof-client.test.ts:189` (`key: 'v1/a***REDACTED***',`)
 - **[HIGH] `ATRUSS-SEC-005`** at `src/scripts/pprof-client.test.ts:253` (`key: 'v1/m***REDACTED***',`)
@@ -263,8 +261,8 @@ flowchart LR
     classDef atlasTarget fill:#005227,stroke:#8bd99b,stroke-width:1.5px,color:#a7f6b6
     subgraph code_modules["Code Modules"]
         mod__docker_pgbouncer[".docker/pgbouncer"]:::atlasCategory
+        mod_0fa85aa9_f0c3_45a4_82da_b4869d85c900["0fa85aa9-f0c3-45a4-82da-b4869d85c900"]:::atlasCategory
         mod_acceptance["acceptance"]:::atlasCategory
-        mod_e6ebab4c_e2bb_43a5_84ba_9a0cc3ca5bfa["e6ebab4c-e2bb-43a5-84ba-9a0cc3ca5bfa"]:::atlasCategory
         mod_rust["rust"]:::atlasCategory
     end
     subgraph build_artifacts["Build Artifacts / Containers"]
@@ -300,14 +298,14 @@ flowchart LR
     mod__docker_pgbouncer -->|PACKAGED_BY| art__docker_docker_compose_infra_yml
     mod__docker_pgbouncer -->|PACKAGED_BY| art__docker_docker_compose_monitoring_yml
     mod__docker_pgbouncer -->|PACKAGED_BY| art__docker_pgbouncer_Dockerfile
+    mod_0fa85aa9_f0c3_45a4_82da_b4869d85c900 -->|BUILT_BY| job_rust_yml_test
+    mod_0fa85aa9_f0c3_45a4_82da_b4869d85c900 -->|PACKAGED_BY| art__docker_docker_compose_infra_oriole_pgvector_override_yml
+    mod_0fa85aa9_f0c3_45a4_82da_b4869d85c900 -->|PACKAGED_BY| art_Dockerfile
+    mod_0fa85aa9_f0c3_45a4_82da_b4869d85c900 -->|PACKAGED_BY| art_docker_compose_multi_tenant_yml
+    mod_0fa85aa9_f0c3_45a4_82da_b4869d85c900 -->|PACKAGED_BY| art_docker_compose_yml
     mod_acceptance -->|BUILT_BY| job_acceptance_yml_acceptance_local
     mod_acceptance -->|DEPLOYED_BY| job_acceptance_yml_acceptance_remote
     mod_acceptance -->|PACKAGED_BY| art__docker_docker_compose_infra_multigres_override_yml
-    mod_e6ebab4c_e2bb_43a5_84ba_9a0cc3ca5bfa -->|BUILT_BY| job_rust_yml_test
-    mod_e6ebab4c_e2bb_43a5_84ba_9a0cc3ca5bfa -->|PACKAGED_BY| art__docker_docker_compose_infra_oriole_pgvector_override_yml
-    mod_e6ebab4c_e2bb_43a5_84ba_9a0cc3ca5bfa -->|PACKAGED_BY| art_Dockerfile
-    mod_e6ebab4c_e2bb_43a5_84ba_9a0cc3ca5bfa -->|PACKAGED_BY| art_docker_compose_multi_tenant_yml
-    mod_e6ebab4c_e2bb_43a5_84ba_9a0cc3ca5bfa -->|PACKAGED_BY| art_docker_compose_yml
     mod_rust -->|BUILT_BY| job_rust_yml_test
     mod_rust -->|PACKAGED_BY| art__docker_docker_compose_infra_multigres_override_yml
     mod_rust -->|PACKAGED_BY| art__docker_docker_compose_infra_yml
@@ -334,14 +332,14 @@ flowchart LR
 - `.docker/pgbouncer` (code_module) --[PACKAGED_BY]--> `.docker/docker-compose-infra.yml` (container)
 - `.docker/pgbouncer` (code_module) --[PACKAGED_BY]--> `.docker/docker-compose-monitoring.yml` (container)
 - `.docker/pgbouncer` (code_module) --[PACKAGED_BY]--> `.docker/pgbouncer/Dockerfile` (container)
+- `0fa85aa9-f0c3-45a4-82da-b4869d85c900` (code_module) --[BUILT_BY]--> `rust.yml#test` (ci_job)
+- `0fa85aa9-f0c3-45a4-82da-b4869d85c900` (code_module) --[PACKAGED_BY]--> `.docker/docker-compose-infra-oriole-pgvector-override.yml` (container)
+- `0fa85aa9-f0c3-45a4-82da-b4869d85c900` (code_module) --[PACKAGED_BY]--> `Dockerfile` (container)
+- `0fa85aa9-f0c3-45a4-82da-b4869d85c900` (code_module) --[PACKAGED_BY]--> `docker-compose-multi-tenant.yml` (container)
+- `0fa85aa9-f0c3-45a4-82da-b4869d85c900` (code_module) --[PACKAGED_BY]--> `docker-compose.yml` (container)
 - `acceptance` (code_module) --[BUILT_BY]--> `acceptance.yml#acceptance_local` (ci_job)
 - `acceptance` (code_module) --[DEPLOYED_BY]--> `acceptance.yml#acceptance_remote` (ci_job)
 - `acceptance` (code_module) --[PACKAGED_BY]--> `.docker/docker-compose-infra-multigres-override.yml` (container)
-- `e6ebab4c-e2bb-43a5-84ba-9a0cc3ca5bfa` (code_module) --[BUILT_BY]--> `rust.yml#test` (ci_job)
-- `e6ebab4c-e2bb-43a5-84ba-9a0cc3ca5bfa` (code_module) --[PACKAGED_BY]--> `.docker/docker-compose-infra-oriole-pgvector-override.yml` (container)
-- `e6ebab4c-e2bb-43a5-84ba-9a0cc3ca5bfa` (code_module) --[PACKAGED_BY]--> `Dockerfile` (container)
-- `e6ebab4c-e2bb-43a5-84ba-9a0cc3ca5bfa` (code_module) --[PACKAGED_BY]--> `docker-compose-multi-tenant.yml` (container)
-- `e6ebab4c-e2bb-43a5-84ba-9a0cc3ca5bfa` (code_module) --[PACKAGED_BY]--> `docker-compose.yml` (container)
 - `rust` (code_module) --[BUILT_BY]--> `rust.yml#test` (ci_job)
 - `rust` (code_module) --[PACKAGED_BY]--> `.docker/docker-compose-infra-multigres-override.yml` (container)
 - `rust` (code_module) --[PACKAGED_BY]--> `.docker/docker-compose-infra.yml` (container)

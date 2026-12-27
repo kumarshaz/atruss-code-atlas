@@ -1,61 +1,9 @@
 {
   "org": "nextcloud",
   "repository": "desktop",
-  "sha": "76a95f68ba501060645dbf22ac5e57cb2d632446",
-  "analyzed_at": "2026-12-06T16:10:31Z",
+  "sha": "1017f59d379a38758f14cdeb85c3d2a2499f1535",
+  "analyzed_at": "2026-12-27T14:11:37Z",
   "workflows": [
-    {
-      "id": "bug-report-labeler.yml",
-      "path": ".github/workflows/bug-report-labeler.yml",
-      "name": "Auto-label bug reports",
-      "triggers": [
-        "issues"
-      ],
-      "jobs": [
-        {
-          "id": "add-os-label",
-          "name": "add-os-label",
-          "runner": "ubuntu-latest",
-          "steps_count": 1,
-          "needs": []
-        }
-      ],
-      "dag_metrics": {
-        "node_count": 1,
-        "edge_count": 0,
-        "is_valid_dag": true,
-        "max_depth": 0
-      },
-      "cross_workflow_edges": [],
-      "blast_radius": {
-        "betweenness_centrality": {
-          "add-os-label": 0.0
-        },
-        "pagerank": {
-          "add-os-label": 1.0
-        },
-        "downstream_impact": {
-          "add-os-label": []
-        },
-        "critical_nodes": [
-          "add-os-label"
-        ],
-        "max_blast_radius": 0
-      },
-      "anti_patterns": [
-        {
-          "rule_id": "ATRUSS-PIPE-012",
-          "type": "NO_TIMEOUT",
-          "severity": "LOW",
-          "message": "Job 'add-os-label' omits 'timeout-minutes', risking 360-minute hung runners.",
-          "entity_type": "PIPELINE",
-          "file_source": ".github/workflows/bug-report-labeler.yml",
-          "start_line": 10,
-          "end_line": 43,
-          "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
-        }
-      ]
-    },
     {
       "id": "clang-format.yml",
       "path": ".github/workflows/clang-format.yml",
@@ -194,6 +142,110 @@
       ]
     },
     {
+      "id": "label-issues.yml",
+      "path": ".github/workflows/label-issues.yml",
+      "name": "Label issues",
+      "triggers": [
+        "issues"
+      ],
+      "jobs": [
+        {
+          "id": "add-os-label",
+          "name": "add-os-label",
+          "runner": "ubuntu-latest",
+          "steps_count": 1,
+          "needs": []
+        }
+      ],
+      "dag_metrics": {
+        "node_count": 1,
+        "edge_count": 0,
+        "is_valid_dag": true,
+        "max_depth": 0
+      },
+      "cross_workflow_edges": [],
+      "blast_radius": {
+        "betweenness_centrality": {
+          "add-os-label": 0.0
+        },
+        "pagerank": {
+          "add-os-label": 1.0
+        },
+        "downstream_impact": {
+          "add-os-label": []
+        },
+        "critical_nodes": [
+          "add-os-label"
+        ],
+        "max_blast_radius": 0
+      },
+      "anti_patterns": [
+        {
+          "rule_id": "ATRUSS-PIPE-012",
+          "type": "NO_TIMEOUT",
+          "severity": "LOW",
+          "message": "Job 'add-os-label' omits 'timeout-minutes', risking 360-minute hung runners.",
+          "entity_type": "PIPELINE",
+          "file_source": ".github/workflows/label-issues.yml",
+          "start_line": 10,
+          "end_line": 43,
+          "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
+        }
+      ]
+    },
+    {
+      "id": "label-pull-requests.yml",
+      "path": ".github/workflows/label-pull-requests.yml",
+      "name": "Label pull requests",
+      "triggers": [
+        "pull_request_target"
+      ],
+      "jobs": [
+        {
+          "id": "label",
+          "name": "label",
+          "runner": "ubuntu-latest",
+          "steps_count": 1,
+          "needs": []
+        }
+      ],
+      "dag_metrics": {
+        "node_count": 1,
+        "edge_count": 0,
+        "is_valid_dag": true,
+        "max_depth": 0
+      },
+      "cross_workflow_edges": [],
+      "blast_radius": {
+        "betweenness_centrality": {
+          "label": 0.0
+        },
+        "pagerank": {
+          "label": 1.0
+        },
+        "downstream_impact": {
+          "label": []
+        },
+        "critical_nodes": [
+          "label"
+        ],
+        "max_blast_radius": 0
+      },
+      "anti_patterns": [
+        {
+          "rule_id": "ATRUSS-PIPE-012",
+          "type": "NO_TIMEOUT",
+          "severity": "LOW",
+          "message": "Job 'label' omits 'timeout-minutes', risking 360-minute hung runners.",
+          "entity_type": "PIPELINE",
+          "file_source": ".github/workflows/label-pull-requests.yml",
+          "start_line": 13,
+          "end_line": 22,
+          "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
+        }
+      ]
+    },
+    {
       "id": "linux-appimage-comment.yml",
       "path": ".github/workflows/linux-appimage-comment.yml",
       "name": "Linux Appimage Comment",
@@ -275,7 +327,7 @@
           "id": "build",
           "name": "Linux Appimage Package",
           "runner": "ubuntu-latest",
-          "steps_count": 4,
+          "steps_count": 5,
           "needs": []
         }
       ],
@@ -321,7 +373,7 @@
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/linux-appimage.yml",
           "start_line": 13,
-          "end_line": 40,
+          "end_line": 52,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         },
         {
@@ -395,7 +447,7 @@
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/linux-clang-compile-tests.yml",
           "start_line": 13,
-          "end_line": 46,
+          "end_line": 49,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         }
       ]
@@ -528,7 +580,7 @@
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/linux-flatpak.yml",
           "start_line": 13,
-          "end_line": 28,
+          "end_line": 31,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         }
       ]
@@ -711,7 +763,7 @@
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/macos-build-and-test.yml",
           "start_line": 6,
-          "end_line": 23,
+          "end_line": 26,
           "remediation": "Declare explicit least-privilege 'permissions:' (for example, contents: read) at the workflow or job level."
         },
         {
@@ -721,8 +773,8 @@
           "message": "Job 'build' runs actions/checkout without 'persist-credentials: false' and uploads build artifacts.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/macos-build-and-test.yml",
-          "start_line": 31,
-          "end_line": 31,
+          "start_line": 34,
+          "end_line": 34,
           "remediation": "Set 'with: persist-credentials: false' on actions/checkout steps in jobs that upload artifacts."
         }
       ]
@@ -739,7 +791,7 @@
           "id": "setup_craft",
           "name": "Craft and Dependencies",
           "runner": "xcode-27",
-          "steps_count": 10,
+          "steps_count": 9,
           "needs": []
         },
         {
@@ -798,6 +850,17 @@
           "start_line": 6,
           "end_line": 8,
           "remediation": "Declare explicit least-privilege 'permissions:' (for example, contents: read) at the workflow or job level."
+        },
+        {
+          "rule_id": "ATRUSS-PIPE-013",
+          "type": "ARTIFACT_CREDENTIAL_PERSISTENCE",
+          "severity": "MEDIUM",
+          "message": "Job 'setup_craft' runs actions/checkout without 'persist-credentials: false' and uploads build artifacts.",
+          "entity_type": "PIPELINE",
+          "file_source": ".github/workflows/macos-craft-ci.yml",
+          "start_line": 32,
+          "end_line": 32,
+          "remediation": "Set 'with: persist-credentials: false' on actions/checkout steps in jobs that upload artifacts."
         }
       ]
     },
@@ -1382,7 +1445,7 @@
           "id": "build",
           "name": "Windows Build and Test",
           "runner": "windows-2022",
-          "steps_count": 10,
+          "steps_count": 9,
           "needs": []
         }
       ],
@@ -1428,7 +1491,7 @@
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/windows-build-and-test.yml",
           "start_line": 13,
-          "end_line": 150,
+          "end_line": 141,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         }
       ]

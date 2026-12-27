@@ -1,18 +1,18 @@
 {
   "repository": "getsentry/snuba",
-  "sha": "6dd110957667caa713592155b436b940ee75eb0f",
+  "sha": "dc3ed1913988d87e1632426a945594da0e361522",
   "ecosystem": "Python",
   "metrics": {
     "files_analyzed": 1383,
-    "loc": 246167,
-    "sloc": 210036,
+    "loc": 246524,
+    "sloc": 210369,
     "component_count": 179,
     "avg_cyclomatic_complexity": 2.83,
     "max_cyclomatic_complexity": 84,
     "ast_engine": "tree-sitter",
     "avg_cognitive_complexity": 3.53,
     "max_cognitive_complexity": 212,
-    "duplication_pct": 80.82,
+    "duplication_pct": 80.83,
     "dead_code_count": 141,
     "dead_code_symbols": [
       {
@@ -269,7 +269,7 @@
     "file_complexities": [
       {
         "file": "snuba/web/rpc/common/common.py",
-        "loc": 1619,
+        "loc": 1627,
         "cyclomatic": 260,
         "cognitive": 435
       },
@@ -287,7 +287,7 @@
       },
       {
         "file": "snuba/web/rpc/v1/endpoint_trace_item_table.py",
-        "loc": 1214,
+        "loc": 1225,
         "cyclomatic": 162,
         "cognitive": 186
       },
@@ -365,7 +365,7 @@
       },
       {
         "file": "snuba/web/rpc/v1/endpoint_get_trace.py",
-        "loc": 706,
+        "loc": 708,
         "cyclomatic": 62,
         "cognitive": 98
       },
@@ -3541,7 +3541,7 @@
             },
             {
               "name": "Prepare release",
-              "uses": "getsentry/craft@e5409592f80c355d192d13124cf2f4359d8fe27f",
+              "uses": "getsentry/craft@354e856e32aa8e93553639cd4cc532cdaa03a6cb",
               "env": {
                 "GITHUB_TOKEN": "${{ steps.token.outputs.token }}"
               },
@@ -5250,24 +5250,24 @@
     }
   ],
   "scorecard": {
-    "overall_score": 36.65,
+    "overall_score": 36.63,
     "overall_grade": "F",
-    "technical_debt_score": 63.35,
-    "remediation_hours": 285.75,
+    "technical_debt_score": 63.37,
+    "remediation_hours": 289.76,
     "dimensions": {
       "code_quality": {
         "name": "Code Quality",
         "score": 30.0,
         "grade": "F",
         "weight": 0.2,
-        "details": "avg_cc=2.83, max_cc=84, duplication=80.82%, dead_code=141"
+        "details": "avg_cc=2.83, max_cc=84, duplication=80.83%, dead_code=141"
       },
       "security": {
         "name": "Security",
         "score": 0.0,
         "grade": "F",
         "weight": 0.2,
-        "details": "vulnerabilities=116, secrets=1, pipeline_security_findings=31"
+        "details": "vulnerabilities=120, secrets=1, pipeline_security_findings=31"
       },
       "maintainability": {
         "name": "Maintainability",
@@ -5285,10 +5285,10 @@
       },
       "dependency_health": {
         "name": "Dependency Health",
-        "score": 97.34,
+        "score": 97.17,
         "grade": "A",
         "weight": 0.15,
-        "details": "dependencies=847, outdated=0, vulnerable=45, has_lockfile=True"
+        "details": "dependencies=847, outdated=0, vulnerable=48, has_lockfile=True"
       },
       "pipeline_health": {
         "name": "Pipeline Health",
@@ -5703,9 +5703,9 @@
     },
     {
       "name": "sentry-conventions",
-      "version": "0.38.0",
+      "version": "0.39.0",
       "ecosystem": "PyPI",
-      "purl": "pkg:pypi/sentry-conventions@0.38.0",
+      "purl": "pkg:pypi/sentry-conventions@0.39.0",
       "manifest_file": "pyproject.toml",
       "line": 36,
       "is_direct": true,
@@ -5855,7 +5855,9 @@
       "license": null,
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "GHSA-xmww-55xg-h3vc"
+      ]
     },
     {
       "name": "structlog",
@@ -14956,7 +14958,10 @@
       "license": null,
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "GHSA-c3cf-rq9c-2hg9",
+        "GHSA-v94f-35v7-v735"
+      ]
     },
     {
       "name": "execnet",
@@ -15940,9 +15945,9 @@
     },
     {
       "name": "sentry-conventions",
-      "version": "0.38.0",
+      "version": "0.39.0",
       "ecosystem": "PyPI",
-      "purl": "pkg:pypi/sentry-conventions@0.38.0",
+      "purl": "pkg:pypi/sentry-conventions@0.39.0",
       "manifest_file": "uv.lock",
       "line": 1278,
       "is_direct": true,
@@ -16248,7 +16253,9 @@
       "license": null,
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "GHSA-xmww-55xg-h3vc"
+      ]
     },
     {
       "name": "structlog",
@@ -16901,6 +16908,19 @@
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "pyproject.toml",
       "line": 31
+    },
+    {
+      "id": "GHSA-xmww-55xg-h3vc",
+      "package": "sqlparse",
+      "purl": "pkg:pypi/sqlparse@0.6.0",
+      "installed_version": "0.6.0",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "pyproject.toml",
+      "line": 47
     },
     {
       "id": "RUSTSEC-2025-0056",
@@ -17579,6 +17599,32 @@
       "line": 37
     },
     {
+      "id": "GHSA-c3cf-rq9c-2hg9",
+      "package": "docutils",
+      "purl": "pkg:pypi/docutils@0.22.4",
+      "installed_version": "0.22.4",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "uv.lock",
+      "line": 326
+    },
+    {
+      "id": "GHSA-v94f-35v7-v735",
+      "package": "docutils",
+      "purl": "pkg:pypi/docutils@0.22.4",
+      "installed_version": "0.22.4",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "uv.lock",
+      "line": 326
+    },
+    {
       "id": "GHSA-22wc-j8c9-7gxg",
       "package": "filelock",
       "purl": "pkg:pypi/filelock@4.2.4",
@@ -17967,6 +18013,19 @@
       "reachability": "UNREACHABLE_DORMANT",
       "manifest_file": "uv.lock",
       "line": 353
+    },
+    {
+      "id": "GHSA-xmww-55xg-h3vc",
+      "package": "sqlparse",
+      "purl": "pkg:pypi/sqlparse@0.6.0",
+      "installed_version": "0.6.0",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "uv.lock",
+      "line": 1714
     }
   ],
   "secrets": [
@@ -17987,7 +18046,7 @@
       "rule_id": "ATRUSS-ARCH-005",
       "type": "COMPLEXITY_THRESHOLD",
       "severity": "MEDIUM",
-      "message": "Repository duplication_pct (80.82) exceeds policy threshold (15.0).",
+      "message": "Repository duplication_pct (80.83) exceeds policy threshold (15.0).",
       "source_component": "snuba/web/rpc/common/common.py",
       "target_component": "duplication_pct",
       "source_layer": "REPOSITORY",
@@ -18025,28 +18084,28 @@
   ],
   "code_to_cloud_edges": [
     {
-      "source": "64a64b47-dfca-4bdd-b6c3-724f6445c3d2",
+      "source": "3447c8ad-4ffd-4212-ad77-f2da8d0ad204",
       "source_type": "code_module",
       "target": "ci.yml#image-smoke-test",
       "target_type": "ci_job",
       "relationship": "BUILT_BY"
     },
     {
-      "source": "64a64b47-dfca-4bdd-b6c3-724f6445c3d2",
+      "source": "3447c8ad-4ffd-4212-ad77-f2da8d0ad204",
       "source_type": "code_module",
       "target": "ci.yml#snuba-image",
       "target_type": "ci_job",
       "relationship": "BUILT_BY"
     },
     {
-      "source": "64a64b47-dfca-4bdd-b6c3-724f6445c3d2",
+      "source": "3447c8ad-4ffd-4212-ad77-f2da8d0ad204",
       "source_type": "code_module",
       "target": "Dockerfile",
       "target_type": "container",
       "relationship": "PACKAGED_BY"
     },
     {
-      "source": "64a64b47-dfca-4bdd-b6c3-724f6445c3d2",
+      "source": "3447c8ad-4ffd-4212-ad77-f2da8d0ad204",
       "source_type": "code_module",
       "target": "docker-compose.gcb.yml",
       "target_type": "container",

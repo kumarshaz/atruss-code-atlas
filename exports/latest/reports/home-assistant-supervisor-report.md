@@ -6,34 +6,34 @@ description: Arc42 and Pipeline report for home-assistant/supervisor
 # Repository Architecture Analysis: home-assistant/supervisor
 
 ## Metadata
-- **SHA**: `f5fedf8b8d65e64139515f95eb6ba3175082a80a`
+- **SHA**: `2fe5dc9784a53e9e3a47f1d08da0c063322a7f00`
 - **Primary Ecosystem**: Python
 
 ## Quality Metrics
 - **ast_engine**: tree-sitter
-- **avg_cognitive_complexity**: 0.96
+- **avg_cognitive_complexity**: 0.97
 - **avg_cyclomatic_complexity**: 1.75
 - **component_count**: 27
 - **dead_code_count**: 6
 - **dead_code_symbols**: 6 entry(ies)
-- **duplication_pct**: 89.01
+- **duplication_pct**: 89.11
 - **file_complexities**: 25 entry(ies)
-- **files_analyzed**: 623
+- **files_analyzed**: 625
 - **fitness_passed**: False
 - **fitness_violation_count**: 3
 - **framework**: Django
 - **import_edges**: 100 entry(ies)
-- **loc**: 148487
+- **loc**: 150531
 - **max_cognitive_complexity**: 55
 - **max_cyclomatic_complexity**: 41
-- **sloc**: 119289
-- **test_file_count**: 364
+- **sloc**: 121069
+- **test_file_count**: 365
 
 # Architecture: home-assistant/supervisor
 
 ## Context
 - **Repository**: `home-assistant/supervisor`
-- **SHA**: `f5fedf8b8d65e64139515f95eb6ba3175082a80a`
+- **SHA**: `2fe5dc9784a53e9e3a47f1d08da0c063322a7f00`
 - **Ecosystem**: Python
 - **Framework**: Django
 
@@ -112,20 +112,20 @@ graph TD;
 
 - **Overall Grade**: `F` (36.40/100)
 - **Technical Debt Score**: 63.60
-- **Estimated Remediation Effort**: 126.20h
+- **Estimated Remediation Effort**: 126.22h
 
 | Dimension | Grade | Score | Weight | Details |
 | :--- | :---: | :---: | :---: | :--- |
-| Code Quality | `F` | 38.00 | 0.20 | avg_cc=1.75, max_cc=41, duplication=89.01%, dead_code=6 |
+| Code Quality | `F` | 38.00 | 0.20 | avg_cc=1.75, max_cc=41, duplication=89.11%, dead_code=6 |
 | Dependency Health | `B` | 85.00 | 0.15 | dependencies=42, outdated=0, vulnerable=0, has_lockfile=False |
-| Maintainability | `F` | 37.00 | 0.15 | avg_cognitive=0.96, max_cognitive=55, fitness_violations=3, oversized_files=19 |
+| Maintainability | `F` | 37.00 | 0.15 | avg_cognitive=0.97, max_cognitive=55, fitness_violations=3, oversized_files=19 |
 | Pipeline Health | `F` | 0.00 | 0.15 | workflows=9, operational_antipatterns=29, parallel_branches=True |
 | Security | `F` | 0.00 | 0.20 | vulnerabilities=0, secrets=0, pipeline_security_findings=26 |
 | Test Coverage | `C` | 70.00 | 0.15 | coverage=unavailable, ci_test_job=True, test_files_detected=True |
 
 ## Architecture Fitness & Workspace Boundaries
 
-- **[MEDIUM] `ATRUSS-ARCH-005` (COMPLEXITY_THRESHOLD)**: Repository duplication_pct (89.01) exceeds policy threshold (15.0).
+- **[MEDIUM] `ATRUSS-ARCH-005` (COMPLEXITY_THRESHOLD)**: Repository duplication_pct (89.11) exceeds policy threshold (15.0).
 - **[MEDIUM] `ATRUSS-ARCH-005` (COMPLEXITY_THRESHOLD)**: Repository max_cognitive_complexity (55.0) exceeds policy threshold (25.0).
 - **[MEDIUM] `ATRUSS-ARCH-005` (COMPLEXITY_THRESHOLD)**: Repository max_cyclomatic_complexity (41.0) exceeds policy threshold (20.0).
 
@@ -138,7 +138,7 @@ graph TD;
 - `aiodns` `4.0.4` (PyPI, `requirements.txt`)
 - `aiodocker` `0.27.0` (PyPI, `requirements.txt`)
 - `aiohttp` `3.14.5` (PyPI, `requirements.txt`)
-- `astroid` `4.4.1` (PyPI, `requirements_tests.txt`)
+- `astroid` `4.4.2` (PyPI, `requirements_tests.txt`)
 - `atomicwrites-homeassistant` `1.4.1` (PyPI, `requirements.txt`)
 - `attrs` `26.1.0` (PyPI, `requirements.txt`)
 - `awesomeversion` `25.8.0` (PyPI, `requirements.txt`)
@@ -150,7 +150,7 @@ graph TD;
 - `cpe` `1.3.1` (PyPI, `requirements.txt`)
 - `cryptography` `51.0.1` (PyPI, `requirements.txt`)
 - `dbus-fast` `5.2.0` (PyPI, `requirements.txt`)
-- `debugpy` `1.8.22` (PyPI, `requirements.txt`)
+- `debugpy` `1.8.23` (PyPI, `requirements.txt`)
 - `deepmerge` `4.0.1` (PyPI, `requirements.txt`)
 - `gitpython` `3.2.1` (PyPI, `requirements.txt`)
 - `jinja2` `3.1.6` (PyPI, `requirements.txt`)
@@ -160,7 +160,7 @@ graph TD;
 - `pre-commit` `4.7.0` (PyPI, `requirements_tests.txt`)
 - `pulsectl` `24.12.0` (PyPI, `requirements.txt`)
 - `pyjournalexport` `0.1.2` (PyPI, `requirements.txt`)
-- `pylint` `4.2.0` (PyPI, `requirements_tests.txt`)
+- `pylint` `4.2.1` (PyPI, `requirements_tests.txt`)
 - `pytest` `9.2.0` (PyPI, `requirements_tests.txt`)
 - `pytest-aiohttp` `1.1.1` (PyPI, `requirements_tests.txt`)
 - `pytest-asyncio` `1.5.0` (PyPI, `requirements_tests.txt`)
@@ -176,7 +176,7 @@ flowchart LR
     classDef atlasJob fill:#171c22,stroke:#8d9199,stroke-width:1px,color:#dfe3eb
     classDef atlasTarget fill:#005227,stroke:#8bd99b,stroke-width:1.5px,color:#a7f6b6
     subgraph code_modules["Code Modules"]
-        mod_6ea5e468_36e1_4b97_9472_06bd99d8eecd["6ea5e468-36e1-4b97-9472-06bd99d8eecd"]:::atlasCategory
+        mod_4d398815_897b_4caa_a09b_845c152437a8["4d398815-897b-4caa-a09b-845c152437a8"]:::atlasCategory
         mod_tests_fixtures_apps_local_example["tests/fixtures/apps/local/example"]:::atlasCategory
         mod_tests_fixtures_apps_local_example_image["tests/fixtures/apps/local/example_image"]:::atlasCategory
         mod_tests_fixtures_apps_local_ssh["tests/fixtures/apps/local/ssh"]:::atlasCategory
@@ -187,13 +187,13 @@ flowchart LR
         art_tests_fixtures_apps_local_example_image_Dockerfile_aarch64["tests/fixtures/apps/local/example_image/Dockerfile.aarch64"]:::atlasWorkflow
         art_tests_fixtures_apps_local_ssh_Dockerfile_aarch64["tests/fixtures/apps/local/ssh/Dockerfile.aarch64"]:::atlasWorkflow
     end
-    mod_6ea5e468_36e1_4b97_9472_06bd99d8eecd -->|PACKAGED_BY| art_Dockerfile
+    mod_4d398815_897b_4caa_a09b_845c152437a8 -->|PACKAGED_BY| art_Dockerfile
     mod_tests_fixtures_apps_local_example -->|PACKAGED_BY| art_tests_fixtures_apps_local_example_Dockerfile_aarch64
     mod_tests_fixtures_apps_local_example_image -->|PACKAGED_BY| art_tests_fixtures_apps_local_example_image_Dockerfile_aarch64
     mod_tests_fixtures_apps_local_ssh -->|PACKAGED_BY| art_tests_fixtures_apps_local_ssh_Dockerfile_aarch64
 ```
 
-- `6ea5e468-36e1-4b97-9472-06bd99d8eecd` (code_module) --[PACKAGED_BY]--> `Dockerfile` (container)
+- `4d398815-897b-4caa-a09b-845c152437a8` (code_module) --[PACKAGED_BY]--> `Dockerfile` (container)
 - `tests/fixtures/apps/local/example` (code_module) --[PACKAGED_BY]--> `tests/fixtures/apps/local/example/Dockerfile.aarch64` (container)
 - `tests/fixtures/apps/local/example_image` (code_module) --[PACKAGED_BY]--> `tests/fixtures/apps/local/example_image/Dockerfile.aarch64` (container)
 - `tests/fixtures/apps/local/ssh` (code_module) --[PACKAGED_BY]--> `tests/fixtures/apps/local/ssh/Dockerfile.aarch64` (container)

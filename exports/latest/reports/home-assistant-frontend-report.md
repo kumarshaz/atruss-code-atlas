@@ -6,34 +6,34 @@ description: Arc42 and Pipeline report for home-assistant/frontend
 # Repository Architecture Analysis: home-assistant/frontend
 
 ## Metadata
-- **SHA**: `d9abfed1477585610483fc77f96560705a6c6747`
+- **SHA**: `d4e8337112790d9a79797f86b468ac7c2033beb4`
 - **Primary Ecosystem**: JavaScript/TypeScript
 
 ## Quality Metrics
 - **ast_engine**: tree-sitter
-- **avg_cognitive_complexity**: 3.03
-- **avg_cyclomatic_complexity**: 3.48
-- **component_count**: 104
-- **dead_code_count**: 1450
+- **avg_cognitive_complexity**: 2.97
+- **avg_cyclomatic_complexity**: 3.43
+- **component_count**: 106
+- **dead_code_count**: 1372
 - **dead_code_symbols**: 50 entry(ies)
-- **duplication_pct**: 80.02
+- **duplication_pct**: 79.72
 - **file_complexities**: 25 entry(ies)
-- **files_analyzed**: 3906
+- **files_analyzed**: 3970
 - **fitness_passed**: False
 - **fitness_violation_count**: 171
 - **framework**: TypeScript
 - **import_edges**: 100 entry(ies)
-- **loc**: 802276
+- **loc**: 812553
 - **max_cognitive_complexity**: 350
 - **max_cyclomatic_complexity**: 165
-- **sloc**: 703062
-- **test_file_count**: 602
+- **sloc**: 711277
+- **test_file_count**: 629
 
 # Architecture: home-assistant/frontend
 
 ## Context
 - **Repository**: `home-assistant/frontend`
-- **SHA**: `d9abfed1477585610483fc77f96560705a6c6747`
+- **SHA**: `d4e8337112790d9a79797f86b468ac7c2033beb4`
 - **Ecosystem**: JavaScript/TypeScript
 - **Framework**: TypeScript
 
@@ -49,7 +49,7 @@ graph TD;
   classDef atlasTarget fill:#005227,stroke:#8bd99b,stroke-width:1.5px,color:#a7f6b6
   classDef atlasAlert fill:#93000a,stroke:#ffb4ab,stroke-width:1.5px,color:#ffdad6
   classDef atlasMore fill:#252a31,stroke:#8d9199,stroke-dasharray:4 4,color:#c3c6cf
-    repo_root(["home-assistant/frontend (104 components)"]):::atlasRoot
+    repo_root(["home-assistant/frontend (106 components)"]):::atlasRoot
     subgraph sg_dir_0_src["src (90)"]
       direction TB
       dir_0_src["src (90)"]:::atlasCategory
@@ -65,19 +65,19 @@ graph TD;
     repo_root --> dir_0_src
     dir_1_gallery["gallery (9)"]:::atlasCategory
     repo_root --> dir_1_gallery
-    dir_2_test["test (3)"]:::atlasCategory
-    repo_root --> dir_2_test
-    dir_3__root_["(root) (1)"]:::atlasCategory
-    repo_root --> dir_3__root_
-    dir_4_packages["packages (1)"]:::atlasCategory
-    repo_root --> dir_4_packages
+    dir_2_packages["packages (3)"]:::atlasCategory
+    repo_root --> dir_2_packages
+    dir_3_test["test (3)"]:::atlasCategory
+    repo_root --> dir_3_test
+    dir_4__root_["(root) (1)"]:::atlasCategory
+    repo_root --> dir_4__root_
     sub_0_2_panels -.->|"84 deps"| sub_0_0_fake_data
     sub_0_more -.->|"43 deps"| sub_0_0_fake_data
     sub_0_1_common -.->|"42 deps"| sub_0_0_fake_data
     sub_0_2_panels -.->|"36 deps"| sub_0_1_common
     sub_0_more -.->|"23 deps"| sub_0_1_common
     dir_1_gallery -.->|"9 deps"| sub_0_0_fake_data
-    dir_2_test -.->|"6 deps"| sub_0_1_common
+    dir_3_test -.->|"6 deps"| sub_0_1_common
     sub_0_1_common -.->|"6 deps"| sub_0_2_panels
     sub_0_more -.->|"6 deps"| sub_0_2_panels
     sub_0_2_panels -.->|"1 dep"| sub_0_more
@@ -90,13 +90,13 @@ graph TD;
 
 ## Component Details
 
-Showing top 60 representative components out of 104 across 5 module group(s):
+Showing top 60 representative components out of 106 across 5 module group(s):
 
 - **Module `src`** (90 components — API_ROUTE: 37, UI_COMPONENT: 28, DATA_ACCESS_LAYER: 25)
 - **Module `gallery`** (9 components — DATA_ACCESS_LAYER: 9)
+- **Module `packages`** (3 components — MODULE: 2, API_ROUTE: 1)
 - **Module `test`** (3 components — API_ROUTE: 3)
 - **Module `(root)`** (1 components — MODULE: 1)
-- **Module `packages`** (1 components — MODULE: 1)
 
 - **DEFAULT_ASPECT_RATIO** (`src/panels/lovelace/cards/hui-area-card.ts`): UI_COMPONENT (deps: ContextController, ContextSubscriptionController, DialogExposeEntity, EntityStatesHubController, FilteredEntityStatesController, HaCardConditionNumericStateNoEntity (+22 more))
 - **DEVICE_CLASSES** (`src/panels/lovelace/cards/hui-area-card.ts`): UI_COMPONENT (deps: ContextController, ContextSubscriptionController, DialogExposeEntity, EntityStatesHubController, FilteredEntityStatesController, HaCardConditionNumericStateNoEntity (+22 more))
@@ -161,17 +161,17 @@ Showing top 60 representative components out of 104 across 5 module group(s):
 
 ## 6-Dimension Repository Scorecard
 
-- **Overall Grade**: `F` (28.87/100)
-- **Technical Debt Score**: 71.13
-- **Estimated Remediation Effort**: 962.79h
+- **Overall Grade**: `F` (28.91/100)
+- **Technical Debt Score**: 71.09
+- **Estimated Remediation Effort**: 952.72h
 
 | Dimension | Grade | Score | Weight | Details |
 | :--- | :---: | :---: | :---: | :--- |
-| Code Quality | `F` | 28.08 | 0.20 | avg_cc=3.48, max_cc=165, duplication=80.02%, dead_code=1450 |
-| Dependency Health | `B` | 85.00 | 0.15 | dependencies=191, outdated=0, vulnerable=0, has_lockfile=False |
-| Maintainability | `F` | 0.00 | 0.15 | avg_cognitive=3.03, max_cognitive=350, fitness_violations=171, oversized_files=24 |
-| Pipeline Health | `F` | 0.00 | 0.15 | workflows=24, operational_antipatterns=51, parallel_branches=True |
-| Security | `F` | 0.00 | 0.20 | vulnerabilities=0, secrets=0, pipeline_security_findings=44 |
+| Code Quality | `F` | 28.28 | 0.20 | avg_cc=3.43, max_cc=165, duplication=79.72%, dead_code=1372 |
+| Dependency Health | `B` | 85.00 | 0.15 | dependencies=196, outdated=0, vulnerable=0, has_lockfile=False |
+| Maintainability | `F` | 0.00 | 0.15 | avg_cognitive=2.97, max_cognitive=350, fitness_violations=171, oversized_files=24 |
+| Pipeline Health | `F` | 0.00 | 0.15 | workflows=25, operational_antipatterns=55, parallel_branches=True |
+| Security | `F` | 0.00 | 0.20 | vulnerabilities=0, secrets=0, pipeline_security_findings=47 |
 | Test Coverage | `C` | 70.00 | 0.15 | coverage=unavailable, ci_test_job=True, test_files_detected=True |
 
 ## Architecture Fitness & Workspace Boundaries
@@ -220,14 +220,15 @@ Showing top 60 representative components out of 104 across 5 module group(s):
 
 ### Workspace Packages
 - **@home-assistant/components** (`packages/components`, react_ts_js, pnpm)
+- **@home-assistant/frontend-sdk** (`packages/frontend-sdk`, react_ts_js, pnpm)
 
 ## Supply Chain Dependencies, Vulnerabilities & Secrets
 
-- **Dependencies Parsed**: 191 | **Vulnerabilities**: 0 | **Secrets**: 0
+- **Dependencies Parsed**: 196 | **Vulnerabilities**: 0 | **Secrets**: 0
 
 ### Inventory Sample
 - `@ampproject/remapping` `2.3.0` (npm, `package.json`)
-- `@babel/core` `8.1.8` (npm, `package.json`)
+- `@babel/core` `8.1.9` (npm, `package.json`)
 - `@babel/helper-compilation-targets` `8.1.5` (npm, `package.json`)
 - `@babel/helper-define-polyfill-provider` `1.0.0` (npm, `package.json`)
 - `@babel/plugin-transform-class-properties` `8.1.5` (npm, `package.json`)
@@ -246,17 +247,17 @@ Showing top 60 representative components out of 104 across 5 module group(s):
 - `@codemirror/lint` `6.9.8` (npm, `package.json`)
 - `@codemirror/search` `6.7.3` (npm, `package.json`)
 - `@codemirror/state` `6.7.6` (npm, `package.json`)
-- `@codemirror/view` `6.44.3` (npm, `package.json`)
+- `@codemirror/view` `6.44.4` (npm, `package.json`)
 - `@custom-elements-manifest/analyzer` `0.11.0` (npm, `packages/components/package.json`)
 - `@date-fns/tz` `1.5.0` (npm, `package.json`)
 - `@egjs/hammerjs` `2.0.17` (npm, `package.json`)
 - `@eslint/js` `10.0.1` (npm, `package.json`)
-- `@floating-ui/dom` `1.8.0` (npm, `packages/components/package.json`)
-- `@formatjs/intl-datetimeformat` `8.2.3` (npm, `package.json`)
-- `@formatjs/intl-displaynames` `8.0.6` (npm, `package.json`)
+- `@floating-ui/dom` `1.8.1` (npm, `packages/components/package.json`)
+- `@formatjs/intl-datetimeformat` `9.0.1` (npm, `package.json`)
+- `@formatjs/intl-displaynames` `8.0.7` (npm, `package.json`)
 - `@formatjs/intl-durationformat` `0.13.3` (npm, `package.json`)
-- `@formatjs/intl-getcanonicallocales` `4.0.1` (npm, `package.json`)
-- ... (+161 more dependencies)
+- `@formatjs/intl-getcanonicallocales` `4.0.2` (npm, `package.json`)
+- ... (+166 more dependencies)
 
 ## Section 7: Code-to-Cloud Deployment Traceability
 
@@ -269,6 +270,7 @@ flowchart LR
     classDef atlasTarget fill:#005227,stroke:#8bd99b,stroke-width:1.5px,color:#a7f6b6
     subgraph code_modules["Code Modules"]
         mod__devcontainer[".devcontainer"]:::atlasCategory
+        mod__github_scripts[".github/scripts"]:::atlasCategory
         mod_test_e2e["test/e2e"]:::atlasCategory
     end
     subgraph build_artifacts["Build Artifacts / Containers"]
@@ -282,36 +284,45 @@ flowchart LR
         job_demo_deployment_yaml_deploy_master["demo_deployment.yaml#deploy_master"]:::atlasJob
         job_design_deployment_yaml_deploy["design_deployment.yaml#deploy"]:::atlasJob
         job_e2e_yaml_report["e2e.yaml#report"]:::atlasJob
+        job_packages_yaml_release_dry_run["packages.yaml#release-dry-run"]:::atlasJob
+        job_release_yaml_publish_packages["release.yaml#publish-packages"]:::atlasJob
         job_release_yaml_release["release.yaml#release"]:::atlasJob
     end
     subgraph runtime_envs["Runtime Environments"]
-        env_____github_event_name_____pull_request______Components_Storybook_preview______Components_Storybook_dev____["${{ github.event_name == 'pull_request' && 'Components Storybook preview' || 'Components Storybook dev' }}"]:::atlasTarget
+        env______inputs_production____inputs_alias______Components_Storybook_____github_event_name_____pull_request______Components_Storybook_preview______Components_Storybook_dev____["${{ (inputs.production || inputs.alias) && 'Components Storybook' || github.event_name == 'pull_request' && 'Components Storybook preview' || 'Components Storybook dev' }}"]:::atlasTarget
         env_Cast_Development["Cast Development"]:::atlasTarget
         env_Cast_Production["Cast Production"]:::atlasTarget
         env_Demo_Development["Demo Development"]:::atlasTarget
         env_Demo_Production["Demo Production"]:::atlasTarget
         env_Design["Design"]:::atlasTarget
+        env_npm["npm"]:::atlasTarget
         env_pypi["pypi"]:::atlasTarget
     end
     job_cast_deployment_yaml_deploy_dev -->|DEPLOYS_TO| env_Cast_Development
     job_cast_deployment_yaml_deploy_master -->|DEPLOYS_TO| env_Cast_Production
-    job_components_storybook_yaml_deploy -->|DEPLOYS_TO| env_____github_event_name_____pull_request______Components_Storybook_preview______Components_Storybook_dev____
+    job_components_storybook_yaml_deploy -->|DEPLOYS_TO| env______inputs_production____inputs_alias______Components_Storybook_____github_event_name_____pull_request______Components_Storybook_preview______Components_Storybook_dev____
     job_demo_deployment_yaml_deploy_dev -->|DEPLOYS_TO| env_Demo_Development
     job_demo_deployment_yaml_deploy_master -->|DEPLOYS_TO| env_Demo_Production
     job_design_deployment_yaml_deploy -->|DEPLOYS_TO| env_Design
+    job_release_yaml_publish_packages -->|DEPLOYS_TO| env_npm
     job_release_yaml_release -->|DEPLOYS_TO| env_pypi
     mod__devcontainer -->|PACKAGED_BY| art__devcontainer_Dockerfile
+    mod__github_scripts -->|DEPLOYED_BY| job_packages_yaml_release_dry_run
+    mod__github_scripts -->|DEPLOYED_BY| job_release_yaml_publish_packages
     mod_test_e2e -->|BUILT_BY| job_e2e_yaml_report
 ```
 
 - `cast_deployment.yaml#deploy_dev` (ci_job) --[DEPLOYS_TO]--> `Cast Development` (environment)
 - `cast_deployment.yaml#deploy_master` (ci_job) --[DEPLOYS_TO]--> `Cast Production` (environment)
-- `components_storybook.yaml#deploy` (ci_job) --[DEPLOYS_TO]--> `${{ github.event_name == 'pull_request' && 'Components Storybook preview' || 'Components Storybook dev' }}` (environment)
+- `components_storybook.yaml#deploy` (ci_job) --[DEPLOYS_TO]--> `${{ (inputs.production || inputs.alias) && 'Components Storybook' || github.event_name == 'pull_request' && 'Components Storybook preview' || 'Components Storybook dev' }}` (environment)
 - `demo_deployment.yaml#deploy_dev` (ci_job) --[DEPLOYS_TO]--> `Demo Development` (environment)
 - `demo_deployment.yaml#deploy_master` (ci_job) --[DEPLOYS_TO]--> `Demo Production` (environment)
 - `design_deployment.yaml#deploy` (ci_job) --[DEPLOYS_TO]--> `Design` (environment)
+- `release.yaml#publish-packages` (ci_job) --[DEPLOYS_TO]--> `npm` (environment)
 - `release.yaml#release` (ci_job) --[DEPLOYS_TO]--> `pypi` (environment)
 - `.devcontainer` (code_module) --[PACKAGED_BY]--> `.devcontainer/Dockerfile` (container)
+- `.github/scripts` (code_module) --[DEPLOYED_BY]--> `packages.yaml#release-dry-run` (ci_job)
+- `.github/scripts` (code_module) --[DEPLOYED_BY]--> `release.yaml#publish-packages` (ci_job)
 - `test/e2e` (code_module) --[BUILT_BY]--> `e2e.yaml#report` (ci_job)
 
 
@@ -327,7 +338,7 @@ graph TD;
   classDef atlasTarget fill:#005227,stroke:#8bd99b,stroke-width:1.5px,color:#a7f6b6
   classDef atlasAlert fill:#93000a,stroke:#ffb4ab,stroke-width:1.5px,color:#ffdad6
   classDef atlasMore fill:#252a31,stroke:#8d9199,stroke-dasharray:4 4,color:#c3c6cf
-  pipeline_root(["home-assistant/frontend (24 workflows)"]):::atlasRoot
+  pipeline_root(["home-assistant/frontend (25 workflows)"]):::atlasRoot
   subgraph sg_grp_0_Scheduled___Manual["Scheduled & Manual (9 workflows · 23 jobs)"]
     direction TB
     subgraph sg_wf_3_CI["CI (4 jobs)"]
@@ -362,7 +373,7 @@ graph TD;
     end
     pipeline_root --> wf_11_E2E_Tests
   end
-  subgraph sg_grp_1_CI___Verification["CI & Verification (5 workflows · 7 jobs)"]
+  subgraph sg_grp_1_CI___Verification["CI & Verification (6 workflows · 9 jobs)"]
     direction TB
     subgraph sg_wf_0_Lint_workflow_files["Lint workflow files (2 jobs)"]
       direction TB
@@ -373,17 +384,17 @@ graph TD;
       wf_0_Lint_workflow_files --> job_0_zizmor
     end
     pipeline_root --> wf_0_Lint_workflow_files
-    subgraph sg_wf_16_RelativeCI["RelativeCI (2 jobs)"]
+    subgraph sg_wf_15_Packages["Packages (2 jobs)"]
       direction TB
-      wf_16_RelativeCI(["Trigger: RelativeCI"]):::atlasWorkflow
-      job_16_upload_frontend_modern["upload-frontend-modern"]:::atlasJob
-      job_16_upload_frontend_legacy["upload-frontend-legacy"]:::atlasJob
-      wf_16_RelativeCI --> job_16_upload_frontend_modern
-      wf_16_RelativeCI --> job_16_upload_frontend_legacy
+      wf_15_Packages(["Trigger: Packages"]):::atlasWorkflow
+      job_15_changelog["changelog"]:::atlasJob
+      job_15_release_dry_run["release-dry-run"]:::atlasJob
+      wf_15_Packages --> job_15_changelog
+      wf_15_Packages --> job_15_release_dry_run
     end
-    pipeline_root --> wf_16_RelativeCI
+    pipeline_root --> wf_15_Packages
   end
-  subgraph sg_grp_2_Release___Deploy["Release & Deploy (5 workflows · 9 jobs)"]
+  subgraph sg_grp_2_Release___Deploy["Release & Deploy (5 workflows · 11 jobs)"]
     direction TB
     subgraph sg_wf_2_Cast_deployment["Cast deployment (2 jobs)"]
       direction TB
@@ -394,15 +405,15 @@ graph TD;
       wf_2_Cast_deployment --> job_2_deploy_master
     end
     pipeline_root --> wf_2_Cast_deployment
-    subgraph sg_wf_18_Release["Release (3 jobs)"]
+    subgraph sg_wf_19_Release["Release (5 jobs)"]
       direction TB
-      wf_18_Release(["Trigger: Release"]):::atlasWorkflow
-      job_18_release["release"]:::atlasJob
-      job_18_wheels_init["wheels-init"]:::atlasJob
-      wf_18_Release --> job_18_release
-      job_18_release --> job_18_wheels_init
+      wf_19_Release(["Trigger: Release"]):::atlasWorkflow
+      job_19_release["release"]:::atlasJob
+      job_19_wheels_init["wheels-init"]:::atlasJob
+      wf_19_Release --> job_19_release
+      job_19_release --> job_19_wheels_init
     end
-    pipeline_root --> wf_18_Release
+    pipeline_root --> wf_19_Release
   end
   subgraph sg_grp_3_Security___Governance["Security & Governance (4 workflows · 4 jobs)"]
     direction TB
@@ -413,9 +424,9 @@ graph TD;
   end
   subgraph sg_grp_4_Automation___Other["Automation & Other (1 workflows · 2 jobs)"]
     direction TB
-    wf_19_Restrict_task_creation["Restrict task creation (2 jobs)"]:::atlasWorkflow
-    pipeline_root --> wf_19_Restrict_task_creation
+    wf_20_Restrict_task_creation["Restrict task creation (2 jobs)"]:::atlasWorkflow
+    pipeline_root --> wf_20_Restrict_task_creation
   end
-  wf_more["+14 more workflows"]:::atlasMore
+  wf_more["+15 more workflows"]:::atlasMore
   pipeline_root --> wf_more
 ```

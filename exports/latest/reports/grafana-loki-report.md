@@ -6,7 +6,7 @@ description: Arc42 and Pipeline report for grafana/loki
 # Repository Architecture Analysis: grafana/loki
 
 ## Metadata
-- **SHA**: `a501bb0029462be29f8cb2499d9a605d6d905c27`
+- **SHA**: `15cd7ac5ecb0f53bedd140025ed40c940311b497`
 - **Primary Ecosystem**: Go
 
 ## Quality Metrics
@@ -18,22 +18,22 @@ description: Arc42 and Pipeline report for grafana/loki
 - **dead_code_symbols**: 0 entry(ies)
 - **duplication_pct**: 0.0
 - **file_complexities**: 0 entry(ies)
-- **files_analyzed**: 2751
+- **files_analyzed**: 2752
 - **fitness_passed**: True
 - **fitness_violation_count**: 0
 - **framework**: Go Service
 - **import_edges**: 0 entry(ies)
-- **loc**: 870249
+- **loc**: 871073
 - **max_cognitive_complexity**: 0
 - **max_cyclomatic_complexity**: 0
-- **sloc**: 709887
-- **test_file_count**: 1183
+- **sloc**: 710549
+- **test_file_count**: 1184
 
 # Architecture: grafana/loki
 
 ## Context
 - **Repository**: `grafana/loki`
-- **SHA**: `a501bb0029462be29f8cb2499d9a605d6d905c27`
+- **SHA**: `15cd7ac5ecb0f53bedd140025ed40c940311b497`
 - **Ecosystem**: Go
 - **Framework**: Go Service
 
@@ -179,7 +179,7 @@ Showing top 60 representative components out of 270 across 4 module group(s):
 | Dimension | Grade | Score | Weight | Details |
 | :--- | :---: | :---: | :---: | :--- |
 | Code Quality | `A` | 100.00 | 0.20 | avg_cc=0.00, max_cc=0, duplication=0.00%, dead_code=0 |
-| Dependency Health | `B` | 84.75 | 0.15 | dependencies=396, outdated=0, vulnerable=2, has_lockfile=False |
+| Dependency Health | `B` | 84.75 | 0.15 | dependencies=395, outdated=0, vulnerable=2, has_lockfile=False |
 | Maintainability | `A` | 100.00 | 0.15 | avg_cognitive=0.00, max_cognitive=0, fitness_violations=0, oversized_files=0 |
 | Pipeline Health | `F` | 0.00 | 0.15 | workflows=25, operational_antipatterns=88, parallel_branches=True |
 | Security | `F` | 0.00 | 0.20 | vulnerabilities=7, secrets=4, pipeline_security_findings=1 |
@@ -187,7 +187,7 @@ Showing top 60 representative components out of 270 across 4 module group(s):
 
 ## Supply Chain Dependencies, Vulnerabilities & Secrets
 
-- **Dependencies Parsed**: 396 | **Vulnerabilities**: 7 | **Secrets**: 4
+- **Dependencies Parsed**: 395 | **Vulnerabilities**: 7 | **Secrets**: 4
 
 ### Known Vulnerabilities (OSV)
 - **[MEDIUM] `GHSA-3gg4-6hqg-2vjx`** `logstash-core` `` (fixed: `none`, UNREACHABLE_DORMANT)
@@ -201,7 +201,7 @@ Showing top 60 representative components out of 270 across 4 module group(s):
 ### Secret Findings (Redacted)
 - **[HIGH] `ATRUSS-SEC-005`** at `docs/sources/configure/examples/thanos-storage-configs.md:63` (`"private_key_id": "abcd***REDACTED***",`)
 - **[CRITICAL] `ATRUSS-SEC-004`** at `docs/sources/configure/examples/thanos-storage-configs.md:64` (`-----BEGIN ... PRIVATE KEY----- [REDACTED]`)
-- **[HIGH] `ATRUSS-SEC-005`** at `docs/sources/setup/install/helm/reference.md:1621` (`... "test-user-2"&lt;br&gt; passwordHash: "$2y$***REDACTED***" # NGINX: generated using `htpasswd -nb...`)
+- **[HIGH] `ATRUSS-SEC-005`** at `docs/sources/setup/install/helm/reference.md:1625` (`... "test-user-2"&lt;br&gt; passwordHash: "$2y$***REDACTED***" # NGINX: generated using `htpasswd -nb...`)
 - **[HIGH] `ATRUSS-SEC-005`** at `docs/sources/setup/install/tanka.md:81` (`htpasswd_contents: 'loki***REDACTED***',`)
 
 ### Inventory Sample
@@ -219,7 +219,7 @@ Showing top 60 representative components out of 270 across 4 module group(s):
 - `github.com/Azure/azure-sdk-for-go/sdk/storage/azblob` `1.8.2` (golang, `go.mod`)
 - `github.com/DataDog/sketches-go` `1.4.8` (golang, `go.mod`)
 - `github.com/DmitriyVTitov/size` `1.5.0` (golang, `go.mod`)
-- `github.com/IBM/go-sdk-core/v5` `5.25.4` (golang, `go.mod`)
+- `github.com/IBM/go-sdk-core/v5` `5.25.5` (golang, `go.mod`)
 - `github.com/IBM/ibm-cos-sdk-go` `1.15.2` (golang, `go.mod`)
 - `github.com/Masterminds/sprig/v3` `3.3.0` (golang, `go.mod`)
 - `github.com/NYTimes/gziphandler` `1.1.1` (golang, `go.mod`)
@@ -231,11 +231,11 @@ Showing top 60 representative components out of 270 across 4 module group(s):
 - `github.com/aliyun/aliyun-oss-go-sdk` `3.0.2+incompatible` (golang, `go.mod`)
 - `github.com/aliyun/credentials-go` `1.4.15` (golang, `go.mod`)
 - `github.com/apache/arrow-go/v18` `18.9.0` (golang, `go.mod`)
-- `github.com/aws/aws-sdk-go-v2` `1.50.0` (golang, `go.mod`)
-- `github.com/aws/aws-sdk-go-v2/config` `1.34.0` (golang, `go.mod`)
-- `github.com/aws/aws-sdk-go-v2/credentials` `1.22.0` (golang, `go.mod`)
-- `github.com/aws/aws-sdk-go-v2/service/s3` `1.119.0` (golang, `go.mod`)
-- ... (+366 more dependencies)
+- `github.com/aws/aws-sdk-go-v2` `1.51.1` (golang, `go.mod`)
+- `github.com/aws/aws-sdk-go-v2/config` `1.34.2` (golang, `go.mod`)
+- `github.com/aws/aws-sdk-go-v2/credentials` `1.22.2` (golang, `go.mod`)
+- `github.com/aws/aws-sdk-go-v2/service/s3` `1.119.2` (golang, `go.mod`)
+- ... (+365 more dependencies)
 
 ## Section 7: Code-to-Cloud Deployment Traceability
 
@@ -247,7 +247,6 @@ flowchart LR
     classDef atlasJob fill:#171c22,stroke:#8d9199,stroke-width:1px,color:#dfe3eb
     classDef atlasTarget fill:#005227,stroke:#8bd99b,stroke-width:1.5px,color:#a7f6b6
     subgraph code_modules["Code Modules"]
-        mod_5453e9cf_2b71_4694_af98_ad9592d3bcf5["5453e9cf-2b71-4694-af98-ad9592d3bcf5"]:::atlasCategory
         mod_clients_cmd_docker_driver["clients/cmd/docker-driver"]:::atlasCategory
         mod_clients_cmd_fluent_bit["clients/cmd/fluent-bit"]:::atlasCategory
         mod_clients_cmd_fluentd["clients/cmd/fluentd"]:::atlasCategory
@@ -261,6 +260,7 @@ flowchart LR
         mod_cmd_migrate["cmd/migrate"]:::atlasCategory
         mod_cmd_querytee["cmd/querytee"]:::atlasCategory
         mod_debug["debug"]:::atlasCategory
+        mod_e4146fea_40cc_46a3_80b3_a6ea021b4bf0["e4146fea-40cc-46a3-80b3-a6ea021b4bf0"]:::atlasCategory
         mod_examples_getting_started["examples/getting-started"]:::atlasCategory
         mod_examples_ha_monolithic["examples/ha-monolithic"]:::atlasCategory
         mod_loki_build_image["loki-build-image"]:::atlasCategory
@@ -331,7 +331,6 @@ flowchart LR
     job_helm_diff_ci_yml_helm_diff -->|DEPLOYS_TO| env_azure
     job_helm_diff_ci_yml_helm_diff -->|DEPLOYS_TO| env_kubernetes
     job_helm_diff_ci_yml_summary_diff_outputs -->|DEPLOYS_TO| env_kubernetes
-    mod_5453e9cf_2b71_4694_af98_ad9592d3bcf5 -->|PACKAGED_BY| art_tools_dev_loki_tsdb_storage_s3_docker_compose_yml
     mod_clients_cmd_docker_driver -->|PACKAGED_BY| art_clients_cmd_docker_driver_Dockerfile
     mod_clients_cmd_docker_driver -->|PACKAGED_BY| art_clients_cmd_docker_driver_docker_compose_yaml
     mod_clients_cmd_fluent_bit -->|PACKAGED_BY| art_clients_cmd_fluent_bit_Dockerfile
@@ -412,6 +411,7 @@ flowchart LR
     mod_debug -->|PACKAGED_BY| art_tools_dev_loki_tsdb_storage_s3_docker_compose_yml
     mod_debug -->|PACKAGED_BY| art_tools_stream_generator_Dockerfile
     mod_debug -->|PACKAGED_BY| art_tools_stream_generator_docker_compose_yaml
+    mod_e4146fea_40cc_46a3_80b3_a6ea021b4bf0 -->|PACKAGED_BY| art_tools_dev_loki_tsdb_storage_s3_docker_compose_yml
     mod_examples_getting_started -->|PACKAGED_BY| art_examples_getting_started_docker_compose_yaml
     mod_examples_ha_monolithic -->|PACKAGED_BY| art_examples_ha_monolithic_docker_compose_yaml
     mod_loki_build_image -->|PACKAGED_BY| art_loki_build_image_Dockerfile
@@ -507,7 +507,6 @@ flowchart LR
 - `helm-diff-ci.yml#helm-diff` (ci_job) --[DEPLOYS_TO]--> `azure` (environment)
 - `helm-diff-ci.yml#helm-diff` (ci_job) --[DEPLOYS_TO]--> `kubernetes` (environment)
 - `helm-diff-ci.yml#summary-diff-outputs` (ci_job) --[DEPLOYS_TO]--> `kubernetes` (environment)
-- `5453e9cf-2b71-4694-af98-ad9592d3bcf5` (code_module) --[PACKAGED_BY]--> `tools/dev/loki-tsdb-storage-s3/docker-compose.yml` (container)
 - `clients/cmd/docker-driver` (code_module) --[PACKAGED_BY]--> `clients/cmd/docker-driver/Dockerfile` (container)
 - `clients/cmd/docker-driver` (code_module) --[PACKAGED_BY]--> `clients/cmd/docker-driver/docker-compose.yaml` (container)
 - `clients/cmd/fluent-bit` (code_module) --[PACKAGED_BY]--> `clients/cmd/fluent-bit/Dockerfile` (container)
@@ -540,6 +539,7 @@ flowchart LR
 - `cmd/loki` (code_module) --[PACKAGED_BY]--> `clients/cmd/docker-driver/docker-compose.yaml` (container)
 - `cmd/loki` (code_module) --[PACKAGED_BY]--> `clients/cmd/fluent-bit/Dockerfile` (container)
 - `cmd/loki` (code_module) --[PACKAGED_BY]--> `clients/cmd/fluentd/Dockerfile` (container)
+- `cmd/loki` (code_module) --[PACKAGED_BY]--> `clients/cmd/fluentd/docker/docker-compose.yml` (container)
 
 
 ## CI/CD Pipeline Topology

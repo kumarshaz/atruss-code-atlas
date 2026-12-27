@@ -136,7 +136,7 @@ flowchart LR
     classDef atlasJob fill:#171c22,stroke:#8d9199,stroke-width:1px,color:#dfe3eb
     classDef atlasTarget fill:#005227,stroke:#8bd99b,stroke-width:1.5px,color:#a7f6b6
     subgraph code_modules["Code Modules"]
-        mod_8127a276_bef4_454d_880e_eba544b292d4["8127a276-bef4-454d-880e-eba544b292d4"]:::atlasCategory
+        mod_0e8bb230_de37_452c_872b_f37cfd575d41["0e8bb230-de37-452c-872b-f37cfd575d41"]:::atlasCategory
         mod_examples_base["examples/base"]:::atlasCategory
         mod_load_tester["load-tester"]:::atlasCategory
     end
@@ -144,12 +144,12 @@ flowchart LR
         art_Dockerfile["Dockerfile"]:::atlasWorkflow
         art_load_tester_Dockerfile["load-tester/Dockerfile"]:::atlasWorkflow
     end
-    mod_8127a276_bef4_454d_880e_eba544b292d4 -->|PACKAGED_BY| art_Dockerfile
+    mod_0e8bb230_de37_452c_872b_f37cfd575d41 -->|PACKAGED_BY| art_Dockerfile
     mod_examples_base -->|PACKAGED_BY| art_load_tester_Dockerfile
     mod_load_tester -->|PACKAGED_BY| art_load_tester_Dockerfile
 ```
 
-- `8127a276-bef4-454d-880e-eba544b292d4` (code_module) --[PACKAGED_BY]--> `Dockerfile` (container)
+- `0e8bb230-de37-452c-872b-f37cfd575d41` (code_module) --[PACKAGED_BY]--> `Dockerfile` (container)
 - `examples/base` (code_module) --[PACKAGED_BY]--> `load-tester/Dockerfile` (container)
 - `load-tester` (code_module) --[PACKAGED_BY]--> `load-tester/Dockerfile` (container)
 

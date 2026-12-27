@@ -29,25 +29,6 @@
               }
             },
             {
-              "id": "ATRUSS-PIPE-011",
-              "name": "EXCESSIVE_PERMISSIONS",
-              "shortDescription": {
-                "text": "Workflow grants write-all or omits least-privilege permissions."
-              },
-              "defaultConfiguration": {
-                "level": "error"
-              },
-              "properties": {
-                "tags": [
-                  "atruss",
-                  "pipeline"
-                ]
-              },
-              "help": {
-                "text": "Declare explicit least-privilege 'permissions:' (for example, contents: read) at the workflow or job level."
-              }
-            },
-            {
               "id": "ATRUSS-PIPE-012",
               "name": "NO_TIMEOUT",
               "shortDescription": {
@@ -71,33 +52,6 @@
       },
       "results": [
         {
-          "ruleId": "ATRUSS-PIPE-011",
-          "level": "error",
-          "message": {
-            "text": "Workflow omits explicit 'permissions:' block, inheriting default GITHUB_TOKEN permissions."
-          },
-          "locations": [
-            {
-              "physicalLocation": {
-                "artifactLocation": {
-                  "uri": ".github/workflows/check-code-with-shellcheck.yml",
-                  "uriBaseId": "%SRCROOT%"
-                },
-                "region": {
-                  "startLine": 1,
-                  "endLine": 4
-                }
-              }
-            }
-          ],
-          "properties": {
-            "severity": "HIGH",
-            "category": "pipeline",
-            "repository": "nextcloud/vm",
-            "remediation": "Declare explicit least-privilege 'permissions:' (for example, contents: read) at the workflow or job level."
-          }
-        },
-        {
           "ruleId": "ATRUSS-PIPE-012",
           "level": "note",
           "message": {
@@ -111,8 +65,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 9,
-                  "endLine": 19
+                  "startLine": 12,
+                  "endLine": 22
                 }
               }
             }
@@ -138,8 +92,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 15,
-                  "endLine": 15
+                  "startLine": 18,
+                  "endLine": 18
                 }
               }
             }
@@ -206,33 +160,6 @@
           }
         },
         {
-          "ruleId": "ATRUSS-PIPE-011",
-          "level": "error",
-          "message": {
-            "text": "Workflow omits explicit 'permissions:' block, inheriting default GITHUB_TOKEN permissions."
-          },
-          "locations": [
-            {
-              "physicalLocation": {
-                "artifactLocation": {
-                  "uri": ".github/workflows/reviewdog.yml",
-                  "uriBaseId": "%SRCROOT%"
-                },
-                "region": {
-                  "startLine": 1,
-                  "endLine": 5
-                }
-              }
-            }
-          ],
-          "properties": {
-            "severity": "HIGH",
-            "category": "pipeline",
-            "repository": "nextcloud/vm",
-            "remediation": "Declare explicit least-privilege 'permissions:' (for example, contents: read) at the workflow or job level."
-          }
-        },
-        {
           "ruleId": "ATRUSS-PIPE-012",
           "level": "note",
           "message": {
@@ -247,7 +174,7 @@
                 },
                 "region": {
                   "startLine": 10,
-                  "endLine": 22
+                  "endLine": 25
                 }
               }
             }
@@ -273,8 +200,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 16,
-                  "endLine": 16
+                  "startLine": 19,
+                  "endLine": 19
                 }
               }
             }
@@ -300,8 +227,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 23,
-                  "endLine": 34
+                  "startLine": 26,
+                  "endLine": 40
                 }
               }
             }
@@ -327,8 +254,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 31,
-                  "endLine": 31
+                  "startLine": 37,
+                  "endLine": 37
                 }
               }
             }

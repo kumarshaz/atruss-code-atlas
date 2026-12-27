@@ -140,15 +140,15 @@ Showing top 60 representative components out of 313 across 2 module group(s):
 
 - **Overall Grade**: `F` (46.16/100)
 - **Technical Debt Score**: 53.84
-- **Estimated Remediation Effort**: 197.70h
+- **Estimated Remediation Effort**: 198.70h
 
 | Dimension | Grade | Score | Weight | Details |
 | :--- | :---: | :---: | :---: | :--- |
 | Code Quality | `F` | 26.32 | 0.20 | avg_cc=3.92, max_cc=100, duplication=79.96%, dead_code=27 |
-| Dependency Health | `A` | 97.62 | 0.15 | dependencies=1134, outdated=0, vulnerable=54, has_lockfile=True |
+| Dependency Health | `A` | 97.66 | 0.15 | dependencies=1134, outdated=0, vulnerable=53, has_lockfile=True |
 | Maintainability | `F` | 37.00 | 0.15 | avg_cognitive=3.54, max_cognitive=188, fitness_violations=3, oversized_files=10 |
 | Pipeline Health | `D` | 68.00 | 0.15 | workflows=6, operational_antipatterns=5, parallel_branches=False |
-| Security | `F` | 0.00 | 0.20 | vulnerabilities=129, secrets=3, pipeline_security_findings=2 |
+| Security | `F` | 0.00 | 0.20 | vulnerabilities=130, secrets=3, pipeline_security_findings=2 |
 | Test Coverage | `C` | 70.00 | 0.15 | coverage=unavailable, ci_test_job=True, test_files_detected=True |
 
 ## Architecture Fitness & Workspace Boundaries
@@ -159,7 +159,7 @@ Showing top 60 representative components out of 313 across 2 module group(s):
 
 ## Supply Chain Dependencies, Vulnerabilities & Secrets
 
-- **Dependencies Parsed**: 1134 | **Vulnerabilities**: 129 | **Secrets**: 3
+- **Dependencies Parsed**: 1134 | **Vulnerabilities**: 130 | **Secrets**: 3
 
 ### Known Vulnerabilities (OSV)
 - **[MEDIUM] `GHSA-23c5-xmqv-rm74`** `minimatch` `3.1.2` (fixed: `none`, UNREACHABLE_DORMANT)
@@ -190,6 +190,8 @@ Showing top 60 representative components out of 313 across 2 module group(s):
 - **[MEDIUM] `GHSA-58qx-3vcg-4xpx`** `ws` `8.19.0` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-5p4m-2wfm-xmqj`** `js-yaml` `4.1.1` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-5qxq-cgm8-6j7r`** `tar` `7.5.22` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-67xj-gfww-g738`** `postcss-selector-parser` `6.0.10` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-67xj-gfww-g738`** `postcss-selector-parser` `6.1.2` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-68fv-2mgg-jv7q`** `source-map-js` `1.2.1` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-698v-4r3x-3vcv`** `vite` `7.3.1` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-6fw5-9hq8-w87g`** `@graphql-tools/executor-legacy-ws` `1.1.25` (fixed: `none`, UNREACHABLE_DORMANT)
@@ -200,8 +202,6 @@ Showing top 60 representative components out of 313 across 2 module group(s):
 - **[MEDIUM] `GHSA-6wwr-g865-f46r`** `tar` `7.5.22` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-72fp-85cc-g945`** `tar` `7.5.22` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-73wf-gq98-2v4g`** `browserslist` `4.28.1` (fixed: `none`, UNREACHABLE_DORMANT)
-- **[MEDIUM] `GHSA-73wf-gq98-2v4g`** `browserslist` `4.28.2` (fixed: `none`, UNREACHABLE_DORMANT)
-- **[MEDIUM] `GHSA-7c32-79xj-j3jp`** `tar` `7.5.22` (fixed: `none`, UNREACHABLE_DORMANT)
 
 ### Secret Findings (Redacted)
 - **[HIGH] `ATRUSS-SEC-005`** at `messages/ja.json:236` (`"invalidResetToken": "このパス***REDACTED***",`)
@@ -251,7 +251,7 @@ flowchart LR
     classDef atlasJob fill:#171c22,stroke:#8d9199,stroke-width:1px,color:#dfe3eb
     classDef atlasTarget fill:#005227,stroke:#8bd99b,stroke-width:1.5px,color:#a7f6b6
     subgraph code_modules["Code Modules"]
-        mod_cb74329a_b7de_4bf6_bb23_6c9eccbf12bf["cb74329a-b7de-4bf6-bb23-6c9eccbf12bf"]:::atlasCategory
+        mod_118a91ee_e091_4c04_b9da_299aadb1d562["118a91ee-e091-4c04-b9da-299aadb1d562"]:::atlasCategory
     end
     subgraph build_artifacts["Build Artifacts / Containers"]
         art_Dockerfile["Dockerfile"]:::atlasWorkflow
@@ -265,26 +265,26 @@ flowchart LR
         job_lint_yml_lint["lint.yml#lint"]:::atlasJob
         job_update_types_yml_check_saleor_release["update_types.yml#check_saleor_release"]:::atlasJob
     end
-    mod_cb74329a_b7de_4bf6_bb23_6c9eccbf12bf -->|BUILT_BY| job_agent_skills_yml_restore
-    mod_cb74329a_b7de_4bf6_bb23_6c9eccbf12bf -->|BUILT_BY| job_build_yml_build
-    mod_cb74329a_b7de_4bf6_bb23_6c9eccbf12bf -->|BUILT_BY| job_check_licenses_yaml_default
-    mod_cb74329a_b7de_4bf6_bb23_6c9eccbf12bf -->|BUILT_BY| job_e2e_preview_yml_e2e
-    mod_cb74329a_b7de_4bf6_bb23_6c9eccbf12bf -->|BUILT_BY| job_lint_yml_lint
-    mod_cb74329a_b7de_4bf6_bb23_6c9eccbf12bf -->|DEPLOYED_BY| job_update_types_yml_check_saleor_release
-    mod_cb74329a_b7de_4bf6_bb23_6c9eccbf12bf -->|PACKAGED_BY| art_Dockerfile
-    mod_cb74329a_b7de_4bf6_bb23_6c9eccbf12bf -->|PACKAGED_BY| art_docker_compose_yml
+    mod_118a91ee_e091_4c04_b9da_299aadb1d562 -->|BUILT_BY| job_agent_skills_yml_restore
+    mod_118a91ee_e091_4c04_b9da_299aadb1d562 -->|BUILT_BY| job_build_yml_build
+    mod_118a91ee_e091_4c04_b9da_299aadb1d562 -->|BUILT_BY| job_check_licenses_yaml_default
+    mod_118a91ee_e091_4c04_b9da_299aadb1d562 -->|BUILT_BY| job_e2e_preview_yml_e2e
+    mod_118a91ee_e091_4c04_b9da_299aadb1d562 -->|BUILT_BY| job_lint_yml_lint
+    mod_118a91ee_e091_4c04_b9da_299aadb1d562 -->|DEPLOYED_BY| job_update_types_yml_check_saleor_release
+    mod_118a91ee_e091_4c04_b9da_299aadb1d562 -->|PACKAGED_BY| art_Dockerfile
+    mod_118a91ee_e091_4c04_b9da_299aadb1d562 -->|PACKAGED_BY| art_docker_compose_yml
     art_Dockerfile -->|DEPLOYED_BY| job_update_types_yml_check_saleor_release
     art_docker_compose_yml -->|DEPLOYED_BY| job_update_types_yml_check_saleor_release
 ```
 
-- `cb74329a-b7de-4bf6-bb23-6c9eccbf12bf` (code_module) --[BUILT_BY]--> `agent-skills.yml#restore` (ci_job)
-- `cb74329a-b7de-4bf6-bb23-6c9eccbf12bf` (code_module) --[BUILT_BY]--> `build.yml#build` (ci_job)
-- `cb74329a-b7de-4bf6-bb23-6c9eccbf12bf` (code_module) --[BUILT_BY]--> `check-licenses.yaml#default` (ci_job)
-- `cb74329a-b7de-4bf6-bb23-6c9eccbf12bf` (code_module) --[BUILT_BY]--> `e2e-preview.yml#e2e` (ci_job)
-- `cb74329a-b7de-4bf6-bb23-6c9eccbf12bf` (code_module) --[BUILT_BY]--> `lint.yml#lint` (ci_job)
-- `cb74329a-b7de-4bf6-bb23-6c9eccbf12bf` (code_module) --[DEPLOYED_BY]--> `update_types.yml#check_saleor_release` (ci_job)
-- `cb74329a-b7de-4bf6-bb23-6c9eccbf12bf` (code_module) --[PACKAGED_BY]--> `Dockerfile` (container)
-- `cb74329a-b7de-4bf6-bb23-6c9eccbf12bf` (code_module) --[PACKAGED_BY]--> `docker-compose.yml` (container)
+- `118a91ee-e091-4c04-b9da-299aadb1d562` (code_module) --[BUILT_BY]--> `agent-skills.yml#restore` (ci_job)
+- `118a91ee-e091-4c04-b9da-299aadb1d562` (code_module) --[BUILT_BY]--> `build.yml#build` (ci_job)
+- `118a91ee-e091-4c04-b9da-299aadb1d562` (code_module) --[BUILT_BY]--> `check-licenses.yaml#default` (ci_job)
+- `118a91ee-e091-4c04-b9da-299aadb1d562` (code_module) --[BUILT_BY]--> `e2e-preview.yml#e2e` (ci_job)
+- `118a91ee-e091-4c04-b9da-299aadb1d562` (code_module) --[BUILT_BY]--> `lint.yml#lint` (ci_job)
+- `118a91ee-e091-4c04-b9da-299aadb1d562` (code_module) --[DEPLOYED_BY]--> `update_types.yml#check_saleor_release` (ci_job)
+- `118a91ee-e091-4c04-b9da-299aadb1d562` (code_module) --[PACKAGED_BY]--> `Dockerfile` (container)
+- `118a91ee-e091-4c04-b9da-299aadb1d562` (code_module) --[PACKAGED_BY]--> `docker-compose.yml` (container)
 - `Dockerfile` (container) --[DEPLOYED_BY]--> `update_types.yml#check_saleor_release` (ci_job)
 - `docker-compose.yml` (container) --[DEPLOYED_BY]--> `update_types.yml#check_saleor_release` (ci_job)
 

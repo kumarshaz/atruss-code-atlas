@@ -1,9 +1,210 @@
 {
   "org": "home-assistant",
   "repository": "android",
-  "sha": "8dda2c56a60a077ce514d9def5ab44f72e4a2020",
-  "analyzed_at": "2026-12-20T13:14:02Z",
+  "sha": "e6229d168963f891de32c2d56bba223483a32cb3",
+  "analyzed_at": "2026-12-27T14:11:37Z",
   "workflows": [
+    {
+      "id": "e2e-r8-check.lock.yml",
+      "path": ".github/workflows/e2e-r8-check.lock.yml",
+      "name": "E2E R8 check",
+      "triggers": [
+        "workflow_dispatch"
+      ],
+      "jobs": [
+        {
+          "id": "activation",
+          "name": "activation",
+          "runner": "ubuntu-slim",
+          "steps_count": 22,
+          "needs": []
+        },
+        {
+          "id": "agent",
+          "name": "agent",
+          "runner": "ubuntu-latest",
+          "steps_count": 51,
+          "needs": [
+            "activation"
+          ]
+        },
+        {
+          "id": "conclusion",
+          "name": "conclusion",
+          "runner": "ubuntu-slim",
+          "steps_count": 19,
+          "needs": [
+            "activation",
+            "agent",
+            "detection",
+            "safe_outputs"
+          ]
+        },
+        {
+          "id": "detection",
+          "name": "detection",
+          "runner": "ubuntu-latest",
+          "steps_count": 27,
+          "needs": [
+            "activation",
+            "agent"
+          ]
+        },
+        {
+          "id": "safe_outputs",
+          "name": "safe_outputs",
+          "runner": "ubuntu-slim",
+          "steps_count": 7,
+          "needs": [
+            "activation",
+            "agent",
+            "detection"
+          ]
+        }
+      ],
+      "dag_metrics": {
+        "node_count": 5,
+        "edge_count": 10,
+        "is_valid_dag": true,
+        "max_depth": 4
+      },
+      "cross_workflow_edges": [],
+      "blast_radius": {
+        "betweenness_centrality": {
+          "activation": 0.0,
+          "agent": 0.0,
+          "conclusion": 0.0,
+          "detection": 0.0,
+          "safe_outputs": 0.0
+        },
+        "pagerank": {
+          "activation": 0.099127,
+          "agent": 0.120192,
+          "conclusion": 0.406632,
+          "detection": 0.154247,
+          "safe_outputs": 0.219801
+        },
+        "downstream_impact": {
+          "activation": [
+            "agent",
+            "conclusion",
+            "detection",
+            "safe_outputs"
+          ],
+          "agent": [
+            "conclusion",
+            "detection",
+            "safe_outputs"
+          ],
+          "conclusion": [],
+          "detection": [
+            "conclusion",
+            "safe_outputs"
+          ],
+          "safe_outputs": [
+            "conclusion"
+          ]
+        },
+        "critical_nodes": [
+          "conclusion",
+          "safe_outputs",
+          "detection",
+          "agent",
+          "activation"
+        ],
+        "max_blast_radius": 4
+      },
+      "anti_patterns": [
+        {
+          "rule_id": "ATRUSS-PIPE-004",
+          "type": "HARDCODED_SECRET",
+          "severity": "CRITICAL",
+          "message": "Potential hardcoded credential in job 'agent' step env 'GH_AW_SECRET_NAMES'. Use GitHub Secrets instead.",
+          "entity_type": "PIPELINE",
+          "file_source": ".github/workflows/e2e-r8-check.lock.yml",
+          "start_line": 1198,
+          "end_line": 1198,
+          "remediation": "Remove literal secret values and reference encrypted GitHub Secrets via ${{ secrets.SECRET_NAME }} or OIDC federation."
+        },
+        {
+          "rule_id": "ATRUSS-PIPE-004",
+          "type": "HARDCODED_SECRET",
+          "severity": "CRITICAL",
+          "message": "Potential hardcoded credential in job 'detection' step env 'GH_AW_SECRET_NAMES'. Use GitHub Secrets instead.",
+          "entity_type": "PIPELINE",
+          "file_source": ".github/workflows/e2e-r8-check.lock.yml",
+          "start_line": 2029,
+          "end_line": 2029,
+          "remediation": "Remove literal secret values and reference encrypted GitHub Secrets via ${{ secrets.SECRET_NAME }} or OIDC federation."
+        },
+        {
+          "rule_id": "ATRUSS-PIPE-004",
+          "type": "HARDCODED_SECRET",
+          "severity": "CRITICAL",
+          "message": "Potential hardcoded credential in job 'detection' step env 'GH_AW_TOKEN_USAGE_SUMMARY_TITLE'. Use GitHub Secrets instead.",
+          "entity_type": "PIPELINE",
+          "file_source": ".github/workflows/e2e-r8-check.lock.yml",
+          "start_line": 2047,
+          "end_line": 2047,
+          "remediation": "Remove literal secret values and reference encrypted GitHub Secrets via ${{ secrets.SECRET_NAME }} or OIDC federation."
+        },
+        {
+          "rule_id": "ATRUSS-PIPE-004",
+          "type": "HARDCODED_SECRET",
+          "severity": "CRITICAL",
+          "message": "Potential hardcoded credential in job 'detection' step env 'GH_AW_SECRET_NAMES'. Use GitHub Secrets instead.",
+          "entity_type": "PIPELINE",
+          "file_source": ".github/workflows/e2e-r8-check.lock.yml",
+          "start_line": 2065,
+          "end_line": 2065,
+          "remediation": "Remove literal secret values and reference encrypted GitHub Secrets via ${{ secrets.SECRET_NAME }} or OIDC federation."
+        },
+        {
+          "rule_id": "ATRUSS-PIPE-009",
+          "type": "TEMPLATE_INJECTION",
+          "severity": "CRITICAL",
+          "message": "Job 'agent' step 2 interpolates untrusted event context or writes untrusted data to $GITHUB_ENV/$GITHUB_PATH.",
+          "entity_type": "PIPELINE",
+          "file_source": ".github/workflows/e2e-r8-check.lock.yml",
+          "start_line": 577,
+          "end_line": 585,
+          "remediation": "Pass untrusted GitHub context values through intermediate step 'env:' variables, quote shell expansions, and avoid writing untrusted data to $GITHUB_ENV or $GITHUB_PATH."
+        },
+        {
+          "rule_id": "ATRUSS-PIPE-009",
+          "type": "TEMPLATE_INJECTION",
+          "severity": "CRITICAL",
+          "message": "Job 'safe_outputs' step 5 interpolates untrusted event context or writes untrusted data to $GITHUB_ENV/$GITHUB_PATH.",
+          "entity_type": "PIPELINE",
+          "file_source": ".github/workflows/e2e-r8-check.lock.yml",
+          "start_line": 2212,
+          "end_line": 2217,
+          "remediation": "Pass untrusted GitHub context values through intermediate step 'env:' variables, quote shell expansions, and avoid writing untrusted data to $GITHUB_ENV or $GITHUB_PATH."
+        },
+        {
+          "rule_id": "ATRUSS-PIPE-012",
+          "type": "NO_TIMEOUT",
+          "severity": "LOW",
+          "message": "Job 'activation' omits 'timeout-minutes', risking 360-minute hung runners.",
+          "entity_type": "PIPELINE",
+          "file_source": ".github/workflows/e2e-r8-check.lock.yml",
+          "start_line": 89,
+          "end_line": 493,
+          "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
+        },
+        {
+          "rule_id": "ATRUSS-PIPE-012",
+          "type": "NO_TIMEOUT",
+          "severity": "LOW",
+          "message": "Job 'conclusion' omits 'timeout-minutes', risking 360-minute hung runners.",
+          "entity_type": "PIPELINE",
+          "file_source": ".github/workflows/e2e-r8-check.lock.yml",
+          "start_line": 1426,
+          "end_line": 1777,
+          "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
+        }
+      ]
+    },
     {
       "id": "e2e-triage.lock.yml",
       "path": ".github/workflows/e2e-triage.lock.yml",
@@ -218,12 +419,21 @@
           "id": "maestro",
           "name": "Maestro onboarding",
           "runner": "ubuntu-latest",
-          "steps_count": 22,
+          "steps_count": 24,
           "needs": []
         },
         {
           "id": "triage-failure",
           "name": "Triage E2E failure",
+          "runner": "ubuntu-latest",
+          "steps_count": 1,
+          "needs": [
+            "maestro"
+          ]
+        },
+        {
+          "id": "check-r8",
+          "name": "Check E2E run for R8 issues",
           "runner": "ubuntu-latest",
           "steps_count": 1,
           "needs": [
@@ -241,37 +451,42 @@
         }
       ],
       "dag_metrics": {
-        "node_count": 3,
-        "edge_count": 2,
+        "node_count": 4,
+        "edge_count": 3,
         "is_valid_dag": true,
         "max_depth": 1
       },
       "cross_workflow_edges": [],
       "blast_radius": {
         "betweenness_centrality": {
+          "check-r8": 0.0,
           "close-failure-issue": 0.0,
           "maestro": 0.0,
           "triage-failure": 0.0
         },
         "pagerank": {
-          "close-failure-issue": 0.37013,
-          "maestro": 0.259741,
-          "triage-failure": 0.37013
+          "check-r8": 0.264605,
+          "close-failure-issue": 0.264605,
+          "maestro": 0.206186,
+          "triage-failure": 0.264605
         },
         "downstream_impact": {
+          "check-r8": [],
           "close-failure-issue": [],
           "maestro": [
+            "check-r8",
             "close-failure-issue",
             "triage-failure"
           ],
           "triage-failure": []
         },
         "critical_nodes": [
+          "check-r8",
           "close-failure-issue",
           "triage-failure",
           "maestro"
         ],
-        "max_blast_radius": 2
+        "max_blast_radius": 3
       },
       "anti_patterns": [
         {
@@ -282,7 +497,7 @@
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/e2e.yml",
           "start_line": 26,
-          "end_line": 333,
+          "end_line": 363,
           "remediation": "Add a 'needs:' dependency on a test or verification job before executing deployment steps."
         },
         {
@@ -292,8 +507,8 @@
           "message": "MEDIUM: Workflow installs dependencies without 'actions/cache' or setup action caching.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/e2e.yml",
-          "start_line": 70,
-          "end_line": 70,
+          "start_line": 73,
+          "end_line": 73,
           "remediation": "Enable built-in caching on setup-* actions (e.g., cache: 'pip' or 'npm') or add an explicit actions/cache step."
         },
         {
@@ -330,14 +545,25 @@
           "remediation": "Pin third-party actions to a full 40-character commit SHA (for example, uses: owner/action@<40-hex-sha> # v1.2.3)."
         },
         {
+          "rule_id": "ATRUSS-PIPE-008",
+          "type": "UNPINNED_ACTION",
+          "severity": "HIGH",
+          "message": "Job 'maestro' step 4 uses unpinned action '$/.github/actions/generate-dummy-keystore'. Pin to a 40-character commit SHA.",
+          "entity_type": "PIPELINE",
+          "file_source": ".github/workflows/e2e.yml",
+          "start_line": 66,
+          "end_line": 66,
+          "remediation": "Pin third-party actions to a full 40-character commit SHA (for example, uses: owner/action@<40-hex-sha> # v1.2.3)."
+        },
+        {
           "rule_id": "ATRUSS-PIPE-009",
           "type": "TEMPLATE_INJECTION",
           "severity": "CRITICAL",
-          "message": "Job 'maestro' step 5 interpolates untrusted event context or writes untrusted data to $GITHUB_ENV/$GITHUB_PATH.",
+          "message": "Job 'maestro' step 6 interpolates untrusted event context or writes untrusted data to $GITHUB_ENV/$GITHUB_PATH.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/e2e.yml",
-          "start_line": 73,
-          "end_line": 81,
+          "start_line": 76,
+          "end_line": 84,
           "remediation": "Pass untrusted GitHub context values through intermediate step 'env:' variables, quote shell expansions, and avoid writing untrusted data to $GITHUB_ENV or $GITHUB_PATH."
         },
         {
@@ -347,8 +573,19 @@
           "message": "Job 'triage-failure' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/e2e.yml",
-          "start_line": 338,
-          "end_line": 350,
+          "start_line": 368,
+          "end_line": 380,
+          "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
+        },
+        {
+          "rule_id": "ATRUSS-PIPE-012",
+          "type": "NO_TIMEOUT",
+          "severity": "LOW",
+          "message": "Job 'check-r8' omits 'timeout-minutes', risking 360-minute hung runners.",
+          "entity_type": "PIPELINE",
+          "file_source": ".github/workflows/e2e.yml",
+          "start_line": 386,
+          "end_line": 401,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         },
         {
@@ -358,8 +595,8 @@
           "message": "Job 'close-failure-issue' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/e2e.yml",
-          "start_line": 354,
-          "end_line": 373,
+          "start_line": 405,
+          "end_line": 424,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         }
       ]
@@ -821,7 +1058,7 @@
           "id": "emulator_wtf",
           "name": "Instrumentation Test app",
           "runner": "ubuntu-latest",
-          "steps_count": 9,
+          "steps_count": 11,
           "needs": [
             "check_inputs"
           ]
@@ -887,7 +1124,7 @@
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/pr-emulator-wtf.yml",
           "start_line": 14,
-          "end_line": 281,
+          "end_line": 299,
           "remediation": "Parallelize independent jobs such as linting, unit testing, and security scanning to reduce pipeline cycle time."
         },
         {
@@ -909,7 +1146,7 @@
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/pr-emulator-wtf.yml",
           "start_line": 46,
-          "end_line": 212,
+          "end_line": 230,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         },
         {
@@ -919,8 +1156,8 @@
           "message": "Job 'publish_test_results' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/pr-emulator-wtf.yml",
-          "start_line": 213,
-          "end_line": 281,
+          "start_line": 231,
+          "end_line": 299,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         }
       ]
@@ -1043,7 +1280,7 @@
           "id": "build_emulator_wtf_apks",
           "name": "Build Emulator.wtf APKs",
           "runner": "ubuntu-latest",
-          "steps_count": 5,
+          "steps_count": 7,
           "needs": [
             "detekt",
             "lint",
@@ -1394,11 +1631,22 @@
           "rule_id": "ATRUSS-PIPE-008",
           "type": "UNPINNED_ACTION",
           "severity": "HIGH",
+          "message": "Job 'pr_build_release' step 3 uses unpinned action '$/.github/actions/generate-dummy-keystore'. Pin to a 40-character commit SHA.",
+          "entity_type": "PIPELINE",
+          "file_source": ".github/workflows/pr.yml",
+          "start_line": 326,
+          "end_line": 326,
+          "remediation": "Pin third-party actions to a full 40-character commit SHA (for example, uses: owner/action@<40-hex-sha> # v1.2.3)."
+        },
+        {
+          "rule_id": "ATRUSS-PIPE-008",
+          "type": "UNPINNED_ACTION",
+          "severity": "HIGH",
           "message": "Job 'pr_build_release' step 4 uses unpinned action '$/.github/actions/monitor-resources'. Pin to a 40-character commit SHA.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/pr.yml",
-          "start_line": 338,
-          "end_line": 338,
+          "start_line": 328,
+          "end_line": 328,
           "remediation": "Pin third-party actions to a full 40-character commit SHA (for example, uses: owner/action@<40-hex-sha> # v1.2.3)."
         },
         {
@@ -1408,8 +1656,8 @@
           "message": "Job 'unit_tests' step 2 uses unpinned action '$/.github/actions/setup-build-env'. Pin to a 40-character commit SHA.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/pr.yml",
-          "start_line": 356,
-          "end_line": 356,
+          "start_line": 341,
+          "end_line": 341,
           "remediation": "Pin third-party actions to a full 40-character commit SHA (for example, uses: owner/action@<40-hex-sha> # v1.2.3)."
         },
         {
@@ -1419,8 +1667,8 @@
           "message": "Job 'unit_tests' step 3 uses unpinned action '$/.github/actions/monitor-resources'. Pin to a 40-character commit SHA.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/pr.yml",
-          "start_line": 365,
-          "end_line": 365,
+          "start_line": 350,
+          "end_line": 350,
           "remediation": "Pin third-party actions to a full 40-character commit SHA (for example, uses: owner/action@<40-hex-sha> # v1.2.3)."
         },
         {
@@ -1428,6 +1676,17 @@
           "type": "UNPINNED_ACTION",
           "severity": "HIGH",
           "message": "Job 'unit_tests' step 4 uses unpinned action '$/.github/actions/upload-test-results'. Pin to a 40-character commit SHA.",
+          "entity_type": "PIPELINE",
+          "file_source": ".github/workflows/pr.yml",
+          "start_line": 358,
+          "end_line": 358,
+          "remediation": "Pin third-party actions to a full 40-character commit SHA (for example, uses: owner/action@<40-hex-sha> # v1.2.3)."
+        },
+        {
+          "rule_id": "ATRUSS-PIPE-008",
+          "type": "UNPINNED_ACTION",
+          "severity": "HIGH",
+          "message": "Job 'build_emulator_wtf_apks' step 2 uses unpinned action '$/.github/actions/setup-build-env'. Pin to a 40-character commit SHA.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/pr.yml",
           "start_line": 373,
@@ -1438,11 +1697,11 @@
           "rule_id": "ATRUSS-PIPE-008",
           "type": "UNPINNED_ACTION",
           "severity": "HIGH",
-          "message": "Job 'build_emulator_wtf_apks' step 2 uses unpinned action '$/.github/actions/setup-build-env'. Pin to a 40-character commit SHA.",
+          "message": "Job 'build_emulator_wtf_apks' step 4 uses unpinned action '$/.github/actions/generate-dummy-keystore'. Pin to a 40-character commit SHA.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/pr.yml",
-          "start_line": 388,
-          "end_line": 388,
+          "start_line": 381,
+          "end_line": 381,
           "remediation": "Pin third-party actions to a full 40-character commit SHA (for example, uses: owner/action@<40-hex-sha> # v1.2.3)."
         },
         {
@@ -1452,8 +1711,8 @@
           "message": "Job 'instrumentation_test' step 3 uses unpinned action '$/.github/actions/setup-build-env'. Pin to a 40-character commit SHA.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/pr.yml",
-          "start_line": 464,
-          "end_line": 464,
+          "start_line": 460,
+          "end_line": 460,
           "remediation": "Pin third-party actions to a full 40-character commit SHA (for example, uses: owner/action@<40-hex-sha> # v1.2.3)."
         },
         {
@@ -1463,8 +1722,8 @@
           "message": "Job 'instrumentation_test' step 6 uses unpinned action '$/.github/actions/upload-test-results'. Pin to a 40-character commit SHA.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/pr.yml",
-          "start_line": 495,
-          "end_line": 495,
+          "start_line": 491,
+          "end_line": 491,
           "remediation": "Pin third-party actions to a full 40-character commit SHA (for example, uses: owner/action@<40-hex-sha> # v1.2.3)."
         },
         {
@@ -1574,7 +1833,7 @@
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/pr.yml",
           "start_line": 313,
-          "end_line": 345,
+          "end_line": 330,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         },
         {
@@ -1584,8 +1843,8 @@
           "message": "Job 'unit_tests' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/pr.yml",
-          "start_line": 347,
-          "end_line": 377,
+          "start_line": 332,
+          "end_line": 362,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         },
         {
@@ -1595,8 +1854,8 @@
           "message": "Job 'build_emulator_wtf_apks' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/pr.yml",
-          "start_line": 379,
-          "end_line": 420,
+          "start_line": 364,
+          "end_line": 416,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         },
         {
@@ -1606,8 +1865,8 @@
           "message": "Job 'instrumentation_test' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/pr.yml",
-          "start_line": 421,
-          "end_line": 499,
+          "start_line": 417,
+          "end_line": 495,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         }
       ]

@@ -1,6 +1,6 @@
 {
   "repository": "saleor/saleor",
-  "sha": "32422bc0e03eb6f099eaa327feba817a6a549190",
+  "sha": "30e96205b5ec2045a8f298aea62f831a296eecfe",
   "ecosystem": "Python",
   "metrics": {
     "files_analyzed": 4405,
@@ -1932,19 +1932,32 @@
       "jobs": {
         "build": {
           "runs-on": "ubuntu-latest",
+          "if": "${{ !contains(github.event.pull_request.labels.*.name, 'approved-breaking-change') }}",
           "permissions": {
-            "contents": "read",
-            "checks": "write"
+            "contents": "read"
           },
           "steps": [
             {
-              "uses": "actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1"
+              "uses": "actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+              "with": {
+                "persist-credentials": false
+              }
             },
             {
-              "uses": "graphql-hive/graphql-inspector@8733c10560f98b868d3eb4db1325c8edf64936b3",
+              "uses": "graphql-hive/graphql-inspector@b753b40a3cb33fa8393be4482733a699174d9bad",
+              "id": "inspector",
               "with": {
-                "schema": "${{ github.event.pull_request.base.sha }}:saleor/graphql/schema.graphql"
+                "schema": "${{ github.event.pull_request.base.sha }}:saleor/graphql/schema.graphql",
+                "create-action-check": false
               }
+            },
+            {
+              "name": "List breaking changes",
+              "if": "${{ failure() && steps.inspector.outputs.breaking-changes != '' }}",
+              "env": {
+                "BREAKING_CHANGES": "${{ steps.inspector.outputs.breaking-changes }}"
+              },
+              "run": "echo \"### Breaking changes in saleor/graphql/schema.graphql\" | tee -a \"$GITHUB_STEP_SUMMARY\"\njq -r '.[] | \"- \" + .' <<< \"$BREAKING_CHANGES\" | tee -a \"$GITHUB_STEP_SUMMARY\"\necho \"If these changes are intended, a maintainer can approve them with the approved-breaking-change label.\" | tee -a \"$GITHUB_STEP_SUMMARY\"\n"
             }
           ]
         }
@@ -1954,7 +1967,7 @@
           "id": "build",
           "name": "build",
           "runner": "ubuntu-latest",
-          "steps_count": 2,
+          "steps_count": 3,
           "needs": [],
           "environment": null
         }
@@ -1976,8 +1989,8 @@
           "message": "Job 'build' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/graphql-inspector.yml",
-          "start_line": 10,
-          "end_line": 22,
+          "start_line": 11,
+          "end_line": 47,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         }
       ],
@@ -4957,10 +4970,10 @@
     }
   ],
   "scorecard": {
-    "overall_score": 36.86,
+    "overall_score": 36.8,
     "overall_grade": "F",
-    "technical_debt_score": 63.14,
-    "remediation_hours": 261.66,
+    "technical_debt_score": 63.2,
+    "remediation_hours": 271.67,
     "dimensions": {
       "code_quality": {
         "name": "Code Quality",
@@ -4974,7 +4987,7 @@
         "score": 0.0,
         "grade": "F",
         "weight": 0.2,
-        "details": "vulnerabilities=112, secrets=1, pipeline_security_findings=2"
+        "details": "vulnerabilities=122, secrets=1, pipeline_security_findings=2"
       },
       "maintainability": {
         "name": "Maintainability",
@@ -4992,10 +5005,10 @@
       },
       "dependency_health": {
         "name": "Dependency Health",
-        "score": 98.76,
+        "score": 98.32,
         "grade": "A",
         "weight": 0.15,
-        "details": "dependencies=566, outdated=0, vulnerable=14, has_lockfile=True"
+        "details": "dependencies=566, outdated=0, vulnerable=19, has_lockfile=True"
       },
       "pipeline_health": {
         "name": "Pipeline Health",
@@ -6100,7 +6113,14 @@
       "license": "BSD-2-Clause",
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "GHSA-42h4-gpjh-8xhf",
+        "GHSA-5pwf-qwq7-cwxj",
+        "GHSA-67qx-9g9r-35qr",
+        "GHSA-f3vc-4w2g-4762",
+        "GHSA-pvqx-4ghw-x6gp",
+        "GHSA-qx47-vpjg-465w"
+      ]
     },
     {
       "name": "dotenv",
@@ -7234,7 +7254,9 @@
       "license": "MIT",
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "GHSA-wp8c-jm64-5g84"
+      ]
     },
     {
       "name": "parse5-htmlparser2-tree-adapter",
@@ -8526,7 +8548,9 @@
       "license": null,
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "GHSA-rr9w-vmjp-9cg9"
+      ]
     },
     {
       "name": "prices",
@@ -11228,7 +11252,9 @@
       "license": null,
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "GHSA-rr9w-vmjp-9cg9"
+      ]
     },
     {
       "name": "platformdirs",
@@ -12047,7 +12073,9 @@
       "license": null,
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "GHSA-xmww-55xg-h3vc"
+      ]
     },
     {
       "name": "stack-data",
@@ -12663,6 +12691,84 @@
       "line": 1047
     },
     {
+      "id": "GHSA-42h4-gpjh-8xhf",
+      "package": "domutils",
+      "purl": "pkg:npm/domutils@3.2.2",
+      "installed_version": "3.2.2",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "package-lock.json",
+      "line": 1213
+    },
+    {
+      "id": "GHSA-5pwf-qwq7-cwxj",
+      "package": "domutils",
+      "purl": "pkg:npm/domutils@3.2.2",
+      "installed_version": "3.2.2",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "package-lock.json",
+      "line": 1213
+    },
+    {
+      "id": "GHSA-67qx-9g9r-35qr",
+      "package": "domutils",
+      "purl": "pkg:npm/domutils@3.2.2",
+      "installed_version": "3.2.2",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "package-lock.json",
+      "line": 1213
+    },
+    {
+      "id": "GHSA-f3vc-4w2g-4762",
+      "package": "domutils",
+      "purl": "pkg:npm/domutils@3.2.2",
+      "installed_version": "3.2.2",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "package-lock.json",
+      "line": 1213
+    },
+    {
+      "id": "GHSA-pvqx-4ghw-x6gp",
+      "package": "domutils",
+      "purl": "pkg:npm/domutils@3.2.2",
+      "installed_version": "3.2.2",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "package-lock.json",
+      "line": 1213
+    },
+    {
+      "id": "GHSA-qx47-vpjg-465w",
+      "package": "domutils",
+      "purl": "pkg:npm/domutils@3.2.2",
+      "installed_version": "3.2.2",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "package-lock.json",
+      "line": 1213
+    },
+    {
       "id": "GHSA-22jq-vg5j-6vgg",
       "package": "ip-address",
       "purl": "pkg:npm/ip-address@10.2.0",
@@ -12830,6 +12936,19 @@
       "reachability": "UNREACHABLE_DORMANT",
       "manifest_file": "package-lock.json",
       "line": 1879
+    },
+    {
+      "id": "GHSA-wp8c-jm64-5g84",
+      "package": "parse5",
+      "purl": "pkg:npm/parse5@7.3.0",
+      "installed_version": "7.3.0",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "package-lock.json",
+      "line": 2327
     },
     {
       "id": "GHSA-3v7f-55p6-f55p",
@@ -13508,6 +13627,19 @@
       "line": 2918
     },
     {
+      "id": "GHSA-rr9w-vmjp-9cg9",
+      "package": "pillow",
+      "purl": "pkg:pypi/pillow@13.0.0",
+      "installed_version": "13.0.0",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "pyproject.toml",
+      "line": 47
+    },
+    {
       "id": "GHSA-mf5v-w3w3-f6cg",
       "package": "opentelemetry-api",
       "purl": "pkg:pypi/opentelemetry-api@1.37.0",
@@ -13948,6 +14080,32 @@
       "reachability": "UNREACHABLE_DORMANT",
       "manifest_file": "uv.lock",
       "line": 1578
+    },
+    {
+      "id": "GHSA-rr9w-vmjp-9cg9",
+      "package": "pillow",
+      "purl": "pkg:pypi/pillow@13.0.0",
+      "installed_version": "13.0.0",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "uv.lock",
+      "line": 1890
+    },
+    {
+      "id": "GHSA-xmww-55xg-h3vc",
+      "package": "sqlparse",
+      "purl": "pkg:pypi/sqlparse@0.6.0",
+      "installed_version": "0.6.0",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "uv.lock",
+      "line": 2889
     }
   ],
   "secrets": [
@@ -14111,7 +14269,7 @@
       "relationship": "PACKAGED_BY"
     },
     {
-      "source": "cfb3a086-18b2-4ed7-8822-97d090340f0c",
+      "source": "dad131d9-8635-4fbb-a0e6-793e7b7852bc",
       "source_type": "code_module",
       "target": "Dockerfile",
       "target_type": "container",

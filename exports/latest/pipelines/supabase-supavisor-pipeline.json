@@ -1,8 +1,8 @@
 {
   "org": "supabase",
   "repository": "supavisor",
-  "sha": "8429150bee4ccb8b5518e45cd3a4f5a8f63b117d",
-  "analyzed_at": "2026-12-20T13:14:01Z",
+  "sha": "a51e2e35493fe4107fcfa0befe5c3d3889d37d7a",
+  "analyzed_at": "2026-12-27T14:11:37Z",
   "workflows": [
     {
       "id": "dispatch-build-base-artifact.yml",
@@ -537,7 +537,6 @@
       "name": "Release on Dockerhub",
       "triggers": [
         "push",
-        "release",
         "workflow_dispatch"
       ],
       "jobs": [
@@ -636,8 +635,8 @@
           "message": "HIGH: Job 'build_image' performs deployment without an upstream test job in its 'needs:' chain.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/publish_docker.yml",
-          "start_line": 98,
-          "end_line": 133,
+          "start_line": 131,
+          "end_line": 166,
           "remediation": "Add a 'needs:' dependency on a test or verification job before executing deployment steps."
         },
         {
@@ -647,8 +646,8 @@
           "message": "HIGH: Job 'publish' performs deployment without an upstream test job in its 'needs:' chain.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/publish_docker.yml",
-          "start_line": 150,
-          "end_line": 156,
+          "start_line": 183,
+          "end_line": 189,
           "remediation": "Add a 'needs:' dependency on a test or verification job before executing deployment steps."
         },
         {
@@ -659,7 +658,7 @@
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/publish_docker.yml",
           "start_line": 3,
-          "end_line": 26,
+          "end_line": 24,
           "remediation": "Declare explicit least-privilege 'permissions:' (for example, contents: read) at the workflow or job level."
         },
         {
@@ -669,8 +668,8 @@
           "message": "Job 'settings' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/publish_docker.yml",
-          "start_line": 29,
-          "end_line": 97,
+          "start_line": 32,
+          "end_line": 130,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         },
         {
@@ -680,8 +679,8 @@
           "message": "Job 'merge_manifest' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/publish_docker.yml",
-          "start_line": 135,
-          "end_line": 149,
+          "start_line": 168,
+          "end_line": 182,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         }
       ]

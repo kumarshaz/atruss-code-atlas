@@ -1,11 +1,11 @@
 {
   "repository": "nextcloud/mail",
-  "sha": "18571eba6f299586a7ea50bb2ac806b3c099c265",
+  "sha": "d48c260164ee47f4c7445de86635ba916e9aecac",
   "ecosystem": "PHP",
   "metrics": {
-    "files_analyzed": 930,
-    "loc": 135240,
-    "sloc": 99111,
+    "files_analyzed": 947,
+    "loc": 140865,
+    "sloc": 103620,
     "component_count": 250,
     "avg_cyclomatic_complexity": 0.0,
     "max_cyclomatic_complexity": 0,
@@ -17,7 +17,7 @@
     "dead_code_symbols": [],
     "file_complexities": [],
     "import_edges": [],
-    "test_file_count": 569,
+    "test_file_count": 578,
     "framework": "PHP Composer",
     "fitness_passed": true,
     "fitness_violation_count": 0
@@ -250,7 +250,7 @@
             },
             {
               "name": "Set up php ${{ steps.php-versions.outputs.php-min }}",
-              "uses": "shivammathur/setup-php@eb7c497e18156a6bbabfef1d3a82760b9eda3962",
+              "uses": "shivammathur/setup-php@c91f2a269170e088f7ac26baf75b2ed61772ce8a",
               "with": {
                 "php-version": "${{ steps.php-versions.outputs.php-min }}",
                 "coverage": "none"
@@ -1161,7 +1161,7 @@
             },
             {
               "name": "Set up php${{ steps.versions.outputs.php-min }}",
-              "uses": "shivammathur/setup-php@eb7c497e18156a6bbabfef1d3a82760b9eda3962",
+              "uses": "shivammathur/setup-php@c91f2a269170e088f7ac26baf75b2ed61772ce8a",
               "with": {
                 "php-version": "${{ steps.versions.outputs.php-min }}",
                 "extensions": "bz2, ctype, curl, dom, fileinfo, gd, iconv, intl, json, libxml, mbstring, openssl, pcntl, posix, session, simplexml, xmlreader, xmlwriter, zip, zlib, sqlite, pdo_sqlite",
@@ -1287,7 +1287,7 @@
             },
             {
               "name": "Set up php ${{ matrix.php-versions }}",
-              "uses": "shivammathur/setup-php@eb7c497e18156a6bbabfef1d3a82760b9eda3962",
+              "uses": "shivammathur/setup-php@c91f2a269170e088f7ac26baf75b2ed61772ce8a",
               "with": {
                 "php-version": "${{ matrix.php-versions }}",
                 "extensions": "bz2, ctype, curl, dom, fileinfo, gd, iconv, intl, json, libxml, mbstring, openssl, pcntl, posix, session, simplexml, xmlreader, xmlwriter, zip, zlib, sqlite, pdo_sqlite",
@@ -1997,7 +1997,6 @@
             "matrix": {
               "branches": [
                 "${{ github.event.repository.default_branch }}",
-                "stable6.0",
                 "stable5.13"
               ]
             }
@@ -2050,7 +2049,7 @@
             },
             {
               "name": "Run npm ci and npm run build",
-              "if": "steps.freeze.outputs.active != 'true' && steps.checkout.outcome == 'success'",
+              "if": "steps.freeze.outputs.active != 'true' && steps.checkout.outcome == 'success' && hashFiles('.github/npmbuildbot.json') == ''",
               "env": {
                 "CYPRESS_INSTALL_BINARY": 0
               },
@@ -2060,7 +2059,7 @@
               "name": "Create Pull Request",
               "id": "create-pull-request",
               "if": "steps.freeze.outputs.active != 'true' && steps.checkout.outcome == 'success'",
-              "uses": "peter-evans/create-pull-request@3ffccacd46053766916f087ce41d627c0b8cf2d1",
+              "uses": "peter-evans/create-pull-request@197560e40247a4a511e4a792e6dbcfbcabd37b03",
               "with": {
                 "token": "${{ secrets.COMMAND_BOT_PAT }}",
                 "commit-message": "fix(deps): Fix npm audit",
@@ -2181,7 +2180,7 @@
             },
             {
               "name": "Set up php",
-              "uses": "shivammathur/setup-php@eb7c497e18156a6bbabfef1d3a82760b9eda3962",
+              "uses": "shivammathur/setup-php@c91f2a269170e088f7ac26baf75b2ed61772ce8a",
               "with": {
                 "php-version": "${{ steps.php_versions.outputs.php-available }}",
                 "extensions": "xml",
@@ -2469,7 +2468,7 @@
             },
             {
               "name": "Set up php${{ needs.matrix.outputs.php-min }}",
-              "uses": "shivammathur/setup-php@eb7c497e18156a6bbabfef1d3a82760b9eda3962",
+              "uses": "shivammathur/setup-php@c91f2a269170e088f7ac26baf75b2ed61772ce8a",
               "with": {
                 "php-version": "${{ needs.matrix.outputs.php-min }}",
                 "extensions": "bz2, ctype, curl, dom, fileinfo, gd, iconv, intl, json, libxml, mbstring, openssl, pcntl, posix, session, simplexml, xmlreader, xmlwriter, zip, zlib, sqlite, pdo_sqlite",
@@ -2897,7 +2896,6 @@
             "matrix": {
               "branches": [
                 "${{ github.event.repository.default_branch }}",
-                "stable6.0",
                 "stable5.13"
               ]
             }
@@ -2949,7 +2947,7 @@
             {
               "name": "Create Pull Request",
               "if": "steps.freeze.outputs.active != 'true'",
-              "uses": "peter-evans/create-pull-request@3ffccacd46053766916f087ce41d627c0b8cf2d1",
+              "uses": "peter-evans/create-pull-request@197560e40247a4a511e4a792e6dbcfbcabd37b03",
               "with": {
                 "token": "${{ secrets.COMMAND_BOT_WORKFLOWS }}",
                 "commit-message": "ci(actions): Update workflow templates from organization template repository",
@@ -2996,8 +2994,8 @@
           "message": "Job 'dispatch' step 5 interpolates untrusted event context or writes untrusted data to $GITHUB_ENV/$GITHUB_PATH.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/sync-workflow-templates.yml",
-          "start_line": 82,
-          "end_line": 144,
+          "start_line": 81,
+          "end_line": 143,
           "remediation": "Pass untrusted GitHub context values through intermediate step 'env:' variables, quote shell expansions, and avoid writing untrusted data to $GITHUB_ENV or $GITHUB_PATH."
         },
         {
@@ -3008,7 +3006,7 @@
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/sync-workflow-templates.yml",
           "start_line": 19,
-          "end_line": 164,
+          "end_line": 163,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         }
       ],
@@ -4212,6 +4210,12 @@
       "line": 1
     },
     {
+      "name": "AuditLogger",
+      "type": "module",
+      "file": "lib/AuditLog/AuditLogger.php",
+      "line": 1
+    },
+    {
       "name": "CleanupJob",
       "type": "module",
       "file": "lib/BackgroundJob/CleanupJob.php",
@@ -5154,6 +5158,12 @@
       "line": 1
     },
     {
+      "name": "MailboxCacheClearedEvent",
+      "type": "module",
+      "file": "lib/Events/MailboxCacheClearedEvent.php",
+      "line": 1
+    },
+    {
       "name": "MailboxesSynchronizedEvent",
       "type": "module",
       "file": "lib/Events/MailboxesSynchronizedEvent.php",
@@ -5253,6 +5263,18 @@
       "name": "FilterParserException",
       "type": "module",
       "file": "lib/Exception/FilterParserException.php",
+      "line": 1
+    },
+    {
+      "name": "GovernanceLabelNotAssignableException",
+      "type": "module",
+      "file": "lib/Exception/GovernanceLabelNotAssignableException.php",
+      "line": 1
+    },
+    {
+      "name": "GovernanceLabelNotInheritableException",
+      "type": "module",
+      "file": "lib/Exception/GovernanceLabelNotInheritableException.php",
       "line": 1
     },
     {
@@ -5568,6 +5590,12 @@
       "line": 1
     },
     {
+      "name": "ProviderCompatibility",
+      "type": "module",
+      "file": "lib/IMAP/ProviderCompatibility.php",
+      "line": 1
+    },
+    {
       "name": "Converter",
       "type": "module",
       "file": "lib/IMAP/Charset/Converter.php",
@@ -5584,43 +5612,13 @@
       "type": "module",
       "file": "lib/IMAP/Sync/Response.php",
       "line": 1
-    },
-    {
-      "name": "Synchronizer",
-      "type": "module",
-      "file": "lib/IMAP/Sync/Synchronizer.php",
-      "line": 1
-    },
-    {
-      "name": "Container",
-      "type": "module",
-      "file": "lib/IMAP/Threading/Container.php",
-      "line": 1
-    },
-    {
-      "name": "DatabaseMessage",
-      "type": "module",
-      "file": "lib/IMAP/Threading/DatabaseMessage.php",
-      "line": 1
-    },
-    {
-      "name": "Message",
-      "type": "module",
-      "file": "lib/IMAP/Threading/Message.php",
-      "line": 1
-    },
-    {
-      "name": "ThreadBuilder",
-      "type": "module",
-      "file": "lib/IMAP/Threading/ThreadBuilder.php",
-      "line": 1
     }
   ],
   "scorecard": {
-    "overall_score": 60.44,
+    "overall_score": 60.42,
     "overall_grade": "D",
-    "technical_debt_score": 39.56,
-    "remediation_hours": 116.39,
+    "technical_debt_score": 39.58,
+    "remediation_hours": 125.39,
     "dimensions": {
       "code_quality": {
         "name": "Code Quality",
@@ -5634,7 +5632,7 @@
         "score": 0.0,
         "grade": "F",
         "weight": 0.2,
-        "details": "vulnerabilities=16, secrets=18, pipeline_security_findings=11"
+        "details": "vulnerabilities=25, secrets=18, pipeline_security_findings=11"
       },
       "maintainability": {
         "name": "Maintainability",
@@ -5652,10 +5650,10 @@
       },
       "dependency_health": {
         "name": "Dependency Health",
-        "score": 99.62,
+        "score": 99.46,
         "grade": "A",
         "weight": 0.15,
-        "details": "dependencies=1301, outdated=0, vulnerable=10, has_lockfile=True"
+        "details": "dependencies=1301, outdated=0, vulnerable=14, has_lockfile=True"
       },
       "pipeline_health": {
         "name": "Pipeline Health",
@@ -8022,9 +8020,9 @@
     },
     {
       "name": "@ckeditor/ckeditor5-vue",
-      "version": "9.0.0",
+      "version": "9.0.1",
       "ecosystem": "npm",
-      "purl": "pkg:npm/%40ckeditor/ckeditor5-vue@9.0.0",
+      "purl": "pkg:npm/%40ckeditor/ckeditor5-vue@9.0.1",
       "manifest_file": "package-lock.json",
       "line": 2411,
       "is_direct": true,
@@ -11558,7 +11556,10 @@
       "license": "MIT",
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "GHSA-26pv-57r2-4g6r",
+        "GHSA-6746-99mh-37fc"
+      ]
     },
     {
       "name": "axios-retry",
@@ -13083,7 +13084,14 @@
       "license": "BSD-2-Clause",
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "GHSA-42h4-gpjh-8xhf",
+        "GHSA-5pwf-qwq7-cwxj",
+        "GHSA-67qx-9g9r-35qr",
+        "GHSA-f3vc-4w2g-4762",
+        "GHSA-pvqx-4ghw-x6gp",
+        "GHSA-qx47-vpjg-465w"
+      ]
     },
     {
       "name": "dunder-proto",
@@ -13358,7 +13366,9 @@
       "license": "MIT",
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "GHSA-mc5p-3gj7-h877"
+      ]
     },
     {
       "name": "escalade",
@@ -14284,7 +14294,6 @@
       "is_outdated": false,
       "latest_version": null,
       "vulnerability_ids": [
-        "GHSA-c6wh-w8c3-cv3g",
         "GHSA-qxr8-q827-836c"
       ]
     },
@@ -17760,7 +17769,9 @@
       "license": "MIT",
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "GHSA-wp8c-jm64-5g84"
+      ]
     },
     {
       "name": "parse5-parser-stream",
@@ -21412,9 +21423,9 @@
     },
     {
       "name": "@ckeditor/ckeditor5-vue",
-      "version": "9.0.0",
+      "version": "9.0.1",
       "ecosystem": "npm",
-      "purl": "pkg:npm/%40ckeditor/ckeditor5-vue@9.0.0",
+      "purl": "pkg:npm/%40ckeditor/ckeditor5-vue@9.0.1",
       "manifest_file": "package.json",
       "line": 30,
       "is_direct": true,
@@ -22582,9 +22593,9 @@
     },
     {
       "name": "rector/rector",
-      "version": "2.9.4",
+      "version": "2.9.6",
       "ecosystem": "composer",
-      "purl": "pkg:composer/rector/rector@2.9.4",
+      "purl": "pkg:composer/rector/rector@2.9.6",
       "manifest_file": "vendor-bin/rector/composer.json",
       "line": 3,
       "is_direct": false,
@@ -22635,6 +22646,32 @@
       "line": 4768
     },
     {
+      "id": "GHSA-26pv-57r2-4g6r",
+      "package": "axios",
+      "purl": "pkg:npm/axios@1.20.0",
+      "installed_version": "1.20.0",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "package-lock.json",
+      "line": 6256
+    },
+    {
+      "id": "GHSA-6746-99mh-37fc",
+      "package": "axios",
+      "purl": "pkg:npm/axios@1.20.0",
+      "installed_version": "1.20.0",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "package-lock.json",
+      "line": 6256
+    },
+    {
       "id": "GHSA-ghv9-86vm-4v8m",
       "package": "cross-spawn",
       "purl": "pkg:npm/cross-spawn@7.0.6",
@@ -22674,6 +22711,84 @@
       "line": 7264
     },
     {
+      "id": "GHSA-42h4-gpjh-8xhf",
+      "package": "domutils",
+      "purl": "pkg:npm/domutils@3.2.2",
+      "installed_version": "3.2.2",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "package-lock.json",
+      "line": 7709
+    },
+    {
+      "id": "GHSA-5pwf-qwq7-cwxj",
+      "package": "domutils",
+      "purl": "pkg:npm/domutils@3.2.2",
+      "installed_version": "3.2.2",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "package-lock.json",
+      "line": 7709
+    },
+    {
+      "id": "GHSA-67qx-9g9r-35qr",
+      "package": "domutils",
+      "purl": "pkg:npm/domutils@3.2.2",
+      "installed_version": "3.2.2",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "package-lock.json",
+      "line": 7709
+    },
+    {
+      "id": "GHSA-f3vc-4w2g-4762",
+      "package": "domutils",
+      "purl": "pkg:npm/domutils@3.2.2",
+      "installed_version": "3.2.2",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "package-lock.json",
+      "line": 7709
+    },
+    {
+      "id": "GHSA-pvqx-4ghw-x6gp",
+      "package": "domutils",
+      "purl": "pkg:npm/domutils@3.2.2",
+      "installed_version": "3.2.2",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "package-lock.json",
+      "line": 7709
+    },
+    {
+      "id": "GHSA-qx47-vpjg-465w",
+      "package": "domutils",
+      "purl": "pkg:npm/domutils@3.2.2",
+      "installed_version": "3.2.2",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "package-lock.json",
+      "line": 7709
+    },
+    {
       "id": "GHSA-848j-6mx2-7j84",
       "package": "elliptic",
       "purl": "pkg:npm/elliptic@6.6.1",
@@ -22687,6 +22802,19 @@
       "line": 7769
     },
     {
+      "id": "GHSA-mc5p-3gj7-h877",
+      "package": "es-toolkit",
+      "purl": "pkg:npm/es-toolkit@1.52.0",
+      "installed_version": "1.52.0",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "package-lock.json",
+      "line": 7943
+    },
+    {
       "id": "GHSA-3924-r96c-gp9w",
       "package": "minimatch",
       "purl": "pkg:npm/minimatch@11.0.8",
@@ -22698,19 +22826,6 @@
       "reachability": "UNREACHABLE_DORMANT",
       "manifest_file": "package-lock.json",
       "line": 8291
-    },
-    {
-      "id": "GHSA-c6wh-w8c3-cv3g",
-      "package": "glob",
-      "purl": "pkg:npm/glob@13.0.7",
-      "installed_version": "13.0.7",
-      "fixed_version": null,
-      "severity": "MEDIUM",
-      "cvss_score": null,
-      "summary": "",
-      "reachability": "UNREACHABLE_DORMANT",
-      "manifest_file": "package-lock.json",
-      "line": 8968
     },
     {
       "id": "GHSA-qxr8-q827-836c",
@@ -22750,6 +22865,19 @@
       "reachability": "UNREACHABLE_DORMANT",
       "manifest_file": "package-lock.json",
       "line": 11925
+    },
+    {
+      "id": "GHSA-wp8c-jm64-5g84",
+      "package": "parse5",
+      "purl": "pkg:npm/parse5@8.1.0",
+      "installed_version": "8.1.0",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "package-lock.json",
+      "line": 12725
     },
     {
       "id": "GHSA-6jpm-p5cq-9q44",
@@ -22823,8 +22951,8 @@
       "type": "HIGH_ENTROPY_SECRET",
       "severity": "HIGH",
       "file_source": "l10n/ja.js",
-      "start_line": 559,
-      "end_line": 559,
+      "start_line": 555,
+      "end_line": 555,
       "redacted_snippet": "\"Please login using a password to enable this account. The current session is using passwordless authentication, e.g. SSO or WebAuthn.\" : \"このアカ***REDACTED***\",",
       "entropy": 5.6479,
       "message": "High-entropy credential candidate (H=5.65 > 4.5) detected."
@@ -22834,8 +22962,8 @@
       "type": "HIGH_ENTROPY_SECRET",
       "severity": "HIGH",
       "file_source": "l10n/ja.js",
-      "start_line": 969,
-      "end_line": 969,
+      "start_line": 966,
+      "end_line": 966,
       "redacted_snippet": "\"Without a master user, all users authenticate with their normal username and this master password.\" : \"マスター***REDACTED***\",",
       "entropy": 4.7632,
       "message": "High-entropy credential candidate (H=4.76 > 4.5) detected."
@@ -22845,8 +22973,8 @@
       "type": "HIGH_ENTROPY_SECRET",
       "severity": "HIGH",
       "file_source": "l10n/ja.js",
-      "start_line": 987,
-      "end_line": 987,
+      "start_line": 984,
+      "end_line": 984,
       "redacted_snippet": "\"The provided PKCS #12 certificate must contain at least one certificate and exactly one private key.\" : \"指定され***REDACTED***\",",
       "entropy": 5.2803,
       "message": "High-entropy credential candidate (H=5.28 > 4.5) detected."
@@ -22856,8 +22984,8 @@
       "type": "HIGH_ENTROPY_SECRET",
       "severity": "HIGH",
       "file_source": "l10n/ja.js",
-      "start_line": 988,
-      "end_line": 988,
+      "start_line": 985,
+      "end_line": 985,
       "redacted_snippet": "\"Failed to import the certificate. Please check the password.\" : \"証明書の***REDACTED***\",",
       "entropy": 4.8397,
       "message": "High-entropy credential candidate (H=4.84 > 4.5) detected."
@@ -22867,8 +22995,8 @@
       "type": "HIGH_ENTROPY_SECRET",
       "severity": "HIGH",
       "file_source": "l10n/ja.json",
-      "start_line": 557,
-      "end_line": 557,
+      "start_line": 553,
+      "end_line": 553,
       "redacted_snippet": "\"Please login using a password to enable this account. The current session is using passwordless authentication, e.g. SSO or WebAuthn.\" : \"このアカ***REDACTED***\",",
       "entropy": 5.6479,
       "message": "High-entropy credential candidate (H=5.65 > 4.5) detected."
@@ -22878,8 +23006,8 @@
       "type": "HIGH_ENTROPY_SECRET",
       "severity": "HIGH",
       "file_source": "l10n/ja.json",
-      "start_line": 967,
-      "end_line": 967,
+      "start_line": 964,
+      "end_line": 964,
       "redacted_snippet": "\"Without a master user, all users authenticate with their normal username and this master password.\" : \"マスター***REDACTED***\",",
       "entropy": 4.7632,
       "message": "High-entropy credential candidate (H=4.76 > 4.5) detected."
@@ -22889,8 +23017,8 @@
       "type": "HIGH_ENTROPY_SECRET",
       "severity": "HIGH",
       "file_source": "l10n/ja.json",
-      "start_line": 985,
-      "end_line": 985,
+      "start_line": 982,
+      "end_line": 982,
       "redacted_snippet": "\"The provided PKCS #12 certificate must contain at least one certificate and exactly one private key.\" : \"指定され***REDACTED***\",",
       "entropy": 5.2803,
       "message": "High-entropy credential candidate (H=5.28 > 4.5) detected."
@@ -22900,8 +23028,8 @@
       "type": "HIGH_ENTROPY_SECRET",
       "severity": "HIGH",
       "file_source": "l10n/ja.json",
-      "start_line": 986,
-      "end_line": 986,
+      "start_line": 983,
+      "end_line": 983,
       "redacted_snippet": "\"Failed to import the certificate. Please check the password.\" : \"証明書の***REDACTED***\",",
       "entropy": 4.8397,
       "message": "High-entropy credential candidate (H=4.84 > 4.5) detected."
@@ -22911,8 +23039,8 @@
       "type": "HIGH_ENTROPY_SECRET",
       "severity": "HIGH",
       "file_source": "l10n/zh_CN.js",
-      "start_line": 854,
-      "end_line": 854,
+      "start_line": 851,
+      "end_line": 851,
       "redacted_snippet": "\"Without a master user, all users authenticate with their normal username and this master password.\" : \"如果没有***REDACTED***\",",
       "entropy": 4.5947,
       "message": "High-entropy credential candidate (H=4.59 > 4.5) detected."
@@ -22922,8 +23050,8 @@
       "type": "HIGH_ENTROPY_SECRET",
       "severity": "HIGH",
       "file_source": "l10n/zh_CN.json",
-      "start_line": 852,
-      "end_line": 852,
+      "start_line": 849,
+      "end_line": 849,
       "redacted_snippet": "\"Without a master user, all users authenticate with their normal username and this master password.\" : \"如果没有***REDACTED***\",",
       "entropy": 4.5947,
       "message": "High-entropy credential candidate (H=4.59 > 4.5) detected."
@@ -22933,8 +23061,8 @@
       "type": "HIGH_ENTROPY_SECRET",
       "severity": "HIGH",
       "file_source": "l10n/zh_HK.js",
-      "start_line": 1025,
-      "end_line": 1025,
+      "start_line": 1032,
+      "end_line": 1032,
       "redacted_snippet": "\"Without a master user, all users authenticate with their normal username and this master password.\" : \"如沒有設***REDACTED***\",",
       "entropy": 4.5947,
       "message": "High-entropy credential candidate (H=4.59 > 4.5) detected."
@@ -22944,8 +23072,8 @@
       "type": "HIGH_ENTROPY_SECRET",
       "severity": "HIGH",
       "file_source": "l10n/zh_HK.json",
-      "start_line": 1023,
-      "end_line": 1023,
+      "start_line": 1030,
+      "end_line": 1030,
       "redacted_snippet": "\"Without a master user, all users authenticate with their normal username and this master password.\" : \"如沒有設***REDACTED***\",",
       "entropy": 4.5947,
       "message": "High-entropy credential candidate (H=4.59 > 4.5) detected."

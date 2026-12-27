@@ -6,34 +6,34 @@ description: Arc42 and Pipeline report for grafana/ai-sdk
 # Repository Architecture Analysis: grafana/ai-sdk
 
 ## Metadata
-- **SHA**: `9606ac826f936ddb4571f6e8329300f66782c303`
+- **SHA**: `48b0cd0a3e48a7b93542810fe0e02eeda147a28f`
 - **Primary Ecosystem**: Go
 
 ## Quality Metrics
 - **ast_engine**: tree-sitter
 - **avg_cognitive_complexity**: 4.03
-- **avg_cyclomatic_complexity**: 3.48
+- **avg_cyclomatic_complexity**: 3.47
 - **component_count**: 257
 - **dead_code_count**: 1
 - **dead_code_symbols**: 1 entry(ies)
-- **duplication_pct**: 6.36
+- **duplication_pct**: 6.35
 - **file_complexities**: 25 entry(ies)
-- **files_analyzed**: 1286
+- **files_analyzed**: 1291
 - **fitness_passed**: False
 - **fitness_violation_count**: 2
 - **framework**: Go Service
 - **import_edges**: 100 entry(ies)
-- **loc**: 291715
+- **loc**: 292438
 - **max_cognitive_complexity**: 459
 - **max_cyclomatic_complexity**: 123
-- **sloc**: 262243
-- **test_file_count**: 2072
+- **sloc**: 262929
+- **test_file_count**: 2085
 
 # Architecture: grafana/ai-sdk
 
 ## Context
 - **Repository**: `grafana/ai-sdk`
-- **SHA**: `9606ac826f936ddb4571f6e8329300f66782c303`
+- **SHA**: `48b0cd0a3e48a7b93542810fe0e02eeda147a28f`
 - **Ecosystem**: Go
 - **Framework**: Go Service
 
@@ -53,13 +53,13 @@ graph TD;
     subgraph sg_dir_0_ai_gateway["ai-gateway (163)"]
       direction TB
       dir_0_ai_gateway["ai-gateway (163)"]:::atlasCategory
-      sub_0_0_pkg["pkg (61)"]:::atlasWorkflow
+      sub_0_0_pkg["pkg (60)"]:::atlasWorkflow
       dir_0_ai_gateway --> sub_0_0_pkg
       sub_0_1_internal["internal (43)"]:::atlasWorkflow
       dir_0_ai_gateway --> sub_0_1_internal
       sub_0_2_openai["openai (29)"]:::atlasWorkflow
       dir_0_ai_gateway --> sub_0_2_openai
-      sub_0_more["+4 more submodules (30)"]:::atlasMore
+      sub_0_more["+4 more submodules (31)"]:::atlasMore
       dir_0_ai_gateway --> sub_0_more
     end
     repo_root --> dir_0_ai_gateway
@@ -145,15 +145,15 @@ Showing top 60 representative components out of 257 across 4 module group(s):
 
 - **Overall Grade**: `F` (44.20/100)
 - **Technical Debt Score**: 55.80
-- **Estimated Remediation Effort**: 55.47h
+- **Estimated Remediation Effort**: 61.47h
 
 | Dimension | Grade | Score | Weight | Details |
 | :--- | :---: | :---: | :---: | :--- |
-| Code Quality | `D` | 61.54 | 0.20 | avg_cc=3.48, max_cc=123, duplication=6.36%, dead_code=1 |
-| Dependency Health | `A` | 99.63 | 0.15 | dependencies=947, outdated=0, vulnerable=7, has_lockfile=True |
+| Code Quality | `D` | 61.59 | 0.20 | avg_cc=3.47, max_cc=123, duplication=6.35%, dead_code=1 |
+| Dependency Health | `A` | 99.58 | 0.15 | dependencies=947, outdated=0, vulnerable=8, has_lockfile=True |
 | Maintainability | `F` | 43.00 | 0.15 | avg_cognitive=4.03, max_cognitive=459, fitness_violations=2, oversized_files=4 |
 | Pipeline Health | `F` | 0.00 | 0.15 | workflows=6, operational_antipatterns=22, parallel_branches=True |
-| Security | `F` | 0.00 | 0.20 | vulnerabilities=9, secrets=3, pipeline_security_findings=0 |
+| Security | `F` | 0.00 | 0.20 | vulnerabilities=15, secrets=3, pipeline_security_findings=0 |
 | Test Coverage | `C` | 70.00 | 0.15 | coverage=unavailable, ci_test_job=True, test_files_detected=True |
 
 ## Architecture Fitness & Workspace Boundaries
@@ -172,15 +172,21 @@ Showing top 60 representative components out of 257 across 4 module group(s):
 
 ## Supply Chain Dependencies, Vulnerabilities & Secrets
 
-- **Dependencies Parsed**: 947 | **Vulnerabilities**: 9 | **Secrets**: 3
+- **Dependencies Parsed**: 947 | **Vulnerabilities**: 15 | **Secrets**: 3
 
 ### Known Vulnerabilities (OSV)
 - **[MEDIUM] `GHSA-2xp8-p559-r942`** `css-what` `6.2.2` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-42h4-gpjh-8xhf`** `domutils` `3.2.2` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-48c2-rrv3-qjmp`** `yaml` `2.7.0` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-4x64-245j-54h4`** `css-what` `6.2.2` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-5pwf-qwq7-cwxj`** `domutils` `3.2.2` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-67qx-9g9r-35qr`** `domutils` `3.2.2` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-9j36-46c5-8qff`** `css-what` `6.2.2` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-c859-jr93-m5j4`** `minimatch` `10.2.6` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-f3vc-4w2g-4762`** `domutils` `3.2.2` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-g3hv-75wg-m249`** `minimatch` `10.2.6` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-pvqx-4ghw-x6gp`** `domutils` `3.2.2` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-qx47-vpjg-465w`** `domutils` `3.2.2` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-rfgr-cjwv-66j6`** `semver` `7.7.0` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-rfgr-cjwv-66j6`** `semver` `5.7.2` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-rfgr-cjwv-66j6`** `semver` `7.8.5` (fixed: `none`, UNREACHABLE_DORMANT)
@@ -233,7 +239,7 @@ flowchart LR
     classDef atlasJob fill:#171c22,stroke:#8d9199,stroke-width:1px,color:#dfe3eb
     classDef atlasTarget fill:#005227,stroke:#8bd99b,stroke-width:1.5px,color:#a7f6b6
     subgraph code_modules["Code Modules"]
-        mod_88dd5297_673e_4acd_905c_ade7bef52b5f["88dd5297-673e-4acd-905c-ade7bef52b5f"]:::atlasCategory
+        mod_34e5fef3_9a07_4883_bca2_365aba6e0091["34e5fef3-9a07-4883-bca2-365aba6e0091"]:::atlasCategory
         mod_ai_gateway["ai-gateway"]:::atlasCategory
         mod_ai_gateway__config["ai-gateway/.config"]:::atlasCategory
         mod_providers_anthropic["providers/anthropic"]:::atlasCategory
@@ -261,7 +267,7 @@ flowchart LR
         job_ci_yml_plugin_validation["ci.yml#plugin-validation"]:::atlasJob
         job_release_please_yml_release_please["release-please.yml#release-please"]:::atlasJob
     end
-    mod_88dd5297_673e_4acd_905c_ade7bef52b5f -->|PACKAGED_BY| art_ai_gateway__config_docker_compose_base_yaml
+    mod_34e5fef3_9a07_4883_bca2_365aba6e0091 -->|PACKAGED_BY| art_ai_gateway__config_docker_compose_base_yaml
     mod_ai_gateway -->|BUILT_BY| job_ci_yml_gateway_test
     mod_ai_gateway -->|BUILT_BY| job_ci_yml_module_resolution
     mod_ai_gateway -->|BUILT_BY| job_ci_yml_plugin_build
@@ -292,7 +298,7 @@ flowchart LR
     art_ai_gateway_docker_compose_yaml -->|BUILT_BY| job_ci_yml_plugin_validation
 ```
 
-- `88dd5297-673e-4acd-905c-ade7bef52b5f` (code_module) --[PACKAGED_BY]--> `ai-gateway/.config/docker-compose-base.yaml` (container)
+- `34e5fef3-9a07-4883-bca2-365aba6e0091` (code_module) --[PACKAGED_BY]--> `ai-gateway/.config/docker-compose-base.yaml` (container)
 - `ai-gateway` (code_module) --[BUILT_BY]--> `ci.yml#gateway-test` (ci_job)
 - `ai-gateway` (code_module) --[BUILT_BY]--> `ci.yml#module-resolution` (ci_job)
 - `ai-gateway` (code_module) --[BUILT_BY]--> `ci.yml#plugin-build` (ci_job)

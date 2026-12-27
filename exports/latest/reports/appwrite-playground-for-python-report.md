@@ -6,7 +6,7 @@ description: Arc42 and Pipeline report for appwrite/playground-for-python
 # Repository Architecture Analysis: appwrite/playground-for-python
 
 ## Metadata
-- **SHA**: `5e569fc722054f6e651f2c6692a7bc92dc1b4cba`
+- **SHA**: `b0818cdc68cbdf9de67a88f4c9e3abb0d0dc56e6`
 - **Primary Ecosystem**: Python
 
 ## Quality Metrics
@@ -52,7 +52,7 @@ description: Arc42 and Pipeline report for appwrite/playground-for-python
 - **Dependencies Parsed**: 1 | **Vulnerabilities**: 0 | **Secrets**: 0
 
 ### Inventory Sample
-- `appwrite` `6.0.0` (PyPI, `requirements.txt`)
+- `appwrite` `6.1.0` (PyPI, `requirements.txt`)
 
 ## Section 7: Code-to-Cloud Deployment Traceability
 
@@ -64,18 +64,18 @@ flowchart LR
     classDef atlasJob fill:#171c22,stroke:#8d9199,stroke-width:1px,color:#dfe3eb
     classDef atlasTarget fill:#005227,stroke:#8bd99b,stroke-width:1.5px,color:#a7f6b6
     subgraph code_modules["Code Modules"]
-        mod_092653dd_406e_46c4_a31f_5eeea43ecc51["092653dd-406e-46c4-a31f-5eeea43ecc51"]:::atlasCategory
+        mod_70046d55_d0ad_4c69_8731_c1ed25a451ee["70046d55-d0ad-4c69-8731-c1ed25a451ee"]:::atlasCategory
     end
     subgraph build_artifacts["Build Artifacts / Containers"]
         art_Dockerfile["Dockerfile"]:::atlasWorkflow
         art_docker_compose_yml["docker-compose.yml"]:::atlasWorkflow
     end
-    mod_092653dd_406e_46c4_a31f_5eeea43ecc51 -->|PACKAGED_BY| art_Dockerfile
-    mod_092653dd_406e_46c4_a31f_5eeea43ecc51 -->|PACKAGED_BY| art_docker_compose_yml
+    mod_70046d55_d0ad_4c69_8731_c1ed25a451ee -->|PACKAGED_BY| art_Dockerfile
+    mod_70046d55_d0ad_4c69_8731_c1ed25a451ee -->|PACKAGED_BY| art_docker_compose_yml
 ```
 
-- `092653dd-406e-46c4-a31f-5eeea43ecc51` (code_module) --[PACKAGED_BY]--> `Dockerfile` (container)
-- `092653dd-406e-46c4-a31f-5eeea43ecc51` (code_module) --[PACKAGED_BY]--> `docker-compose.yml` (container)
+- `70046d55-d0ad-4c69-8731-c1ed25a451ee` (code_module) --[PACKAGED_BY]--> `Dockerfile` (container)
+- `70046d55-d0ad-4c69-8731-c1ed25a451ee` (code_module) --[PACKAGED_BY]--> `docker-compose.yml` (container)
 
 
 ## CI/CD Pipeline Topology

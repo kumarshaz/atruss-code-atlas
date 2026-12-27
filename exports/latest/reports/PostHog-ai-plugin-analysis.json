@@ -1,18 +1,18 @@
 {
   "repository": "PostHog/ai-plugin",
-  "sha": "de8be0b2087a9c7cc5b17ffe5e8d72f021bf886c",
+  "sha": "11ab6d6fa2357fc8cec2d362d9695623916ca3fc",
   "ecosystem": "Python",
   "metrics": {
-    "files_analyzed": 20,
-    "loc": 4603,
-    "sloc": 3726,
+    "files_analyzed": 19,
+    "loc": 4447,
+    "sloc": 3601,
     "component_count": 0,
-    "avg_cyclomatic_complexity": 2.95,
+    "avg_cyclomatic_complexity": 2.9,
     "max_cyclomatic_complexity": 30,
     "ast_engine": "tree-sitter",
-    "avg_cognitive_complexity": 2.71,
+    "avg_cognitive_complexity": 2.63,
     "max_cognitive_complexity": 57,
-    "duplication_pct": 63.87,
+    "duplication_pct": 64.54,
     "dead_code_count": 0,
     "dead_code_symbols": [],
     "file_complexities": [
@@ -57,12 +57,6 @@
         "loc": 221,
         "cyclomatic": 31,
         "cognitive": 33
-      },
-      {
-        "file": "scripts/dev_test_session.py",
-        "loc": 156,
-        "cyclomatic": 19,
-        "cognitive": 26
       },
       {
         "file": "telemetry/hooks/session-end-llma.py",
@@ -216,36 +210,6 @@
       {
         "source_file": "openai-listing/tests/test_openai_listing.py",
         "target_symbol": "zipfile",
-        "confidence": 0.5
-      },
-      {
-        "source_file": "scripts/dev_test_session.py",
-        "target_symbol": "Path",
-        "confidence": 0.5
-      },
-      {
-        "source_file": "scripts/dev_test_session.py",
-        "target_symbol": "argparse",
-        "confidence": 0.5
-      },
-      {
-        "source_file": "scripts/dev_test_session.py",
-        "target_symbol": "main",
-        "confidence": 0.8
-      },
-      {
-        "source_file": "scripts/dev_test_session.py",
-        "target_symbol": "os",
-        "confidence": 0.5
-      },
-      {
-        "source_file": "scripts/dev_test_session.py",
-        "target_symbol": "subprocess",
-        "confidence": 0.5
-      },
-      {
-        "source_file": "scripts/dev_test_session.py",
-        "target_symbol": "sys",
         "confidence": 0.5
       },
       {
@@ -636,6 +600,36 @@
       {
         "source_file": "telemetry/scripts/llma_cc_ingest.py",
         "target_symbol": "json",
+        "confidence": 0.5
+      },
+      {
+        "source_file": "telemetry/scripts/llma_cc_ingest.py",
+        "target_symbol": "main",
+        "confidence": 0.8
+      },
+      {
+        "source_file": "telemetry/scripts/llma_cc_ingest.py",
+        "target_symbol": "os",
+        "confidence": 0.5
+      },
+      {
+        "source_file": "telemetry/scripts/llma_cc_ingest.py",
+        "target_symbol": "parse_session",
+        "confidence": 1.0
+      },
+      {
+        "source_file": "telemetry/scripts/llma_cc_ingest.py",
+        "target_symbol": "send_batch",
+        "confidence": 1.0
+      },
+      {
+        "source_file": "telemetry/scripts/llma_cc_ingest.py",
+        "target_symbol": "subprocess",
+        "confidence": 0.5
+      },
+      {
+        "source_file": "telemetry/scripts/llma_cc_ingest.py",
+        "target_symbol": "sys",
         "confidence": 0.5
       }
     ],
@@ -1039,14 +1033,14 @@
     "overall_score": 71.8,
     "overall_grade": "C",
     "technical_debt_score": 28.2,
-    "remediation_hours": 30.32,
+    "remediation_hours": 30.46,
     "dimensions": {
       "code_quality": {
         "name": "Code Quality",
         "score": 52.5,
         "grade": "F",
         "weight": 0.2,
-        "details": "avg_cc=2.95, max_cc=30, duplication=63.87%, dead_code=0"
+        "details": "avg_cc=2.90, max_cc=30, duplication=64.54%, dead_code=0"
       },
       "security": {
         "name": "Security",
@@ -1060,7 +1054,7 @@
         "score": 52.0,
         "grade": "F",
         "weight": 0.15,
-        "details": "avg_cognitive=2.71, max_cognitive=57, fitness_violations=3, oversized_files=1"
+        "details": "avg_cognitive=2.63, max_cognitive=57, fitness_violations=3, oversized_files=1"
       },
       "test_coverage": {
         "name": "Test Coverage",
@@ -1093,7 +1087,7 @@
       "rule_id": "ATRUSS-ARCH-005",
       "type": "COMPLEXITY_THRESHOLD",
       "severity": "MEDIUM",
-      "message": "Repository duplication_pct (63.87) exceeds policy threshold (15.0).",
+      "message": "Repository duplication_pct (64.54) exceeds policy threshold (15.0).",
       "source_component": "telemetry/posthog_llma/parser.py",
       "target_component": "duplication_pct",
       "source_layer": "REPOSITORY",

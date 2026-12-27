@@ -2,7 +2,7 @@
   "$schema": "http://cyclonedx.org/schema/bom-1.6.schema.json",
   "bomFormat": "CycloneDX",
   "specVersion": "1.6",
-  "serialNumber": "urn:uuid:1bc21c32-4e9e-4d67-b8cb-ec6a93bb8273",
+  "serialNumber": "urn:uuid:f02310e2-dc34-48ef-89a8-a23036efca62",
   "version": 1,
   "metadata": {
     "tools": {
@@ -16,9 +16,9 @@
     },
     "component": {
       "type": "application",
-      "bom-ref": "pkg:github/supabase/supabase-csharp@865c603236acbbe2a5bc2b9d82296ad7e47255fc",
+      "bom-ref": "pkg:github/supabase/supabase-csharp@1ed17cf2cd1c28b2f2556fb2977b54d4b40f59a4",
       "name": "supabase/supabase-csharp",
-      "version": "865c603236acbbe2a5bc2b9d82296ad7e47255fc"
+      "version": "1ed17cf2cd1c28b2f2556fb2977b54d4b40f59a4"
     }
   },
   "components": [
@@ -979,7 +979,7 @@
   ],
   "dependencies": [
     {
-      "ref": "pkg:github/supabase/supabase-csharp@865c603236acbbe2a5bc2b9d82296ad7e47255fc",
+      "ref": "pkg:github/supabase/supabase-csharp@1ed17cf2cd1c28b2f2556fb2977b54d4b40f59a4",
       "dependsOn": [
         "pkg:nuget/BirdMessenger",
         "pkg:nuget/BouncyCastle.Cryptography",
@@ -1510,6 +1510,33 @@
         {
           "name": "atruss:manifest_file",
           "value": "packages/extensions/AspNetCore.Authentication/AspNetCore.Authentication/AspNetCore.Authentication.csproj"
+        }
+      ]
+    },
+    {
+      "id": "GHSA-r5w3-c3gf-w53h",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/GHSA-r5w3-c3gf-w53h"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:nuget/YamlDotNet"
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "REACHABLE_FROM_RUNTIME"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "packages/CapabilityMatrix/CapabilityMatrix/CapabilityMatrix.csproj"
         }
       ]
     },

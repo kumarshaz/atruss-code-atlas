@@ -756,8 +756,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 43,
-                  "endLine": 65
+                  "startLine": 68,
+                  "endLine": 90
                 }
               }
             }
@@ -783,8 +783,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 54,
-                  "endLine": 54
+                  "startLine": 79,
+                  "endLine": 79
                 }
               }
             }
@@ -810,8 +810,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 67,
-                  "endLine": 119
+                  "startLine": 92,
+                  "endLine": 178
                 }
               }
             }
@@ -837,8 +837,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 67,
-                  "endLine": 119
+                  "startLine": 92,
+                  "endLine": 178
                 }
               }
             }
@@ -854,7 +854,7 @@
           "ruleId": "ATRUSS-PIPE-008",
           "level": "error",
           "message": {
-            "text": "Job 'deploy' step 4 uses unpinned action '$/.github/actions/netlify-deploy'. Pin to a 40-character commit SHA."
+            "text": "Job 'deploy' step 5 uses unpinned action '$/.github/actions/netlify-deploy'. Pin to a 40-character commit SHA."
           },
           "locations": [
             {
@@ -864,8 +864,35 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 106,
-                  "endLine": 106
+                  "startLine": 151,
+                  "endLine": 151
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "HIGH",
+            "category": "pipeline",
+            "repository": "home-assistant/frontend",
+            "remediation": "Pin third-party actions to a full 40-character commit SHA (for example, uses: owner/action@<40-hex-sha> # v1.2.3)."
+          }
+        },
+        {
+          "ruleId": "ATRUSS-PIPE-008",
+          "level": "error",
+          "message": {
+            "text": "Job 'deploy' step 6 uses unpinned action '$/.github/actions/netlify-deploy'. Pin to a 40-character commit SHA."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": ".github/workflows/components_storybook.yaml",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 161,
+                  "endLine": 161
                 }
               }
             }
@@ -2120,6 +2147,87 @@
           }
         },
         {
+          "ruleId": "ATRUSS-PIPE-001",
+          "level": "error",
+          "message": {
+            "text": "CRITICAL: Job 'release-dry-run' performs deployment without upstream test gates ('needs:' block is empty)."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": ".github/workflows/packages.yaml",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 74,
+                  "endLine": 109
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "CRITICAL",
+            "category": "pipeline",
+            "repository": "home-assistant/frontend",
+            "remediation": "Add a 'needs:' dependency on a test or verification job before executing deployment steps."
+          }
+        },
+        {
+          "ruleId": "ATRUSS-PIPE-003",
+          "level": "warning",
+          "message": {
+            "text": "Workflow has build and deploy stages without artifact handoff (upload-artifact / container push)."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": ".github/workflows/packages.yaml",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 74,
+                  "endLine": 109
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "MEDIUM",
+            "category": "pipeline",
+            "repository": "home-assistant/frontend",
+            "remediation": "Publish immutable build outputs with actions/upload-artifact or push signed container images before deploying."
+          }
+        },
+        {
+          "ruleId": "ATRUSS-PIPE-008",
+          "level": "error",
+          "message": {
+            "text": "Job 'release-dry-run' step 2 uses unpinned action '$/.github/actions/setup'. Pin to a 40-character commit SHA."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": ".github/workflows/packages.yaml",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 89,
+                  "endLine": 89
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "HIGH",
+            "category": "pipeline",
+            "repository": "home-assistant/frontend",
+            "remediation": "Pin third-party actions to a full 40-character commit SHA (for example, uses: owner/action@<40-hex-sha> # v1.2.3)."
+          }
+        },
+        {
           "ruleId": "ATRUSS-PIPE-012",
           "level": "note",
           "message": {
@@ -2242,7 +2350,7 @@
                 },
                 "region": {
                   "startLine": 19,
-                  "endLine": 96
+                  "endLine": 98
                 }
               }
             }
@@ -2269,7 +2377,7 @@
                 },
                 "region": {
                   "startLine": 19,
-                  "endLine": 96
+                  "endLine": 98
                 }
               }
             }
@@ -2296,7 +2404,7 @@
                 },
                 "region": {
                   "startLine": 19,
-                  "endLine": 96
+                  "endLine": 98
                 }
               }
             }
@@ -2322,8 +2430,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 39,
-                  "endLine": 39
+                  "startLine": 41,
+                  "endLine": 41
                 }
               }
             }
@@ -2349,8 +2457,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 42,
-                  "endLine": 42
+                  "startLine": 44,
+                  "endLine": 44
                 }
               }
             }
@@ -2376,8 +2484,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 98,
-                  "endLine": 134
+                  "startLine": 100,
+                  "endLine": 136
                 }
               }
             }
@@ -2403,8 +2511,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 136,
-                  "endLine": 168
+                  "startLine": 138,
+                  "endLine": 170
                 }
               }
             }
@@ -2430,8 +2538,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 136,
-                  "endLine": 168
+                  "startLine": 138,
+                  "endLine": 170
                 }
               }
             }
@@ -2457,8 +2565,89 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 148,
-                  "endLine": 148
+                  "startLine": 150,
+                  "endLine": 150
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "HIGH",
+            "category": "pipeline",
+            "repository": "home-assistant/frontend",
+            "remediation": "Pin third-party actions to a full 40-character commit SHA (for example, uses: owner/action@<40-hex-sha> # v1.2.3)."
+          }
+        },
+        {
+          "ruleId": "ATRUSS-PIPE-001",
+          "level": "error",
+          "message": {
+            "text": "HIGH: Job 'publish-packages' performs deployment without an upstream test job in its 'needs:' chain."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": ".github/workflows/release.yaml",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 176,
+                  "endLine": 211
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "HIGH",
+            "category": "pipeline",
+            "repository": "home-assistant/frontend",
+            "remediation": "Add a 'needs:' dependency on a test or verification job before executing deployment steps."
+          }
+        },
+        {
+          "ruleId": "ATRUSS-PIPE-012",
+          "level": "note",
+          "message": {
+            "text": "Job 'publish-packages' omits 'timeout-minutes', risking 360-minute hung runners."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": ".github/workflows/release.yaml",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 176,
+                  "endLine": 211
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "LOW",
+            "category": "pipeline",
+            "repository": "home-assistant/frontend",
+            "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
+          }
+        },
+        {
+          "ruleId": "ATRUSS-PIPE-008",
+          "level": "error",
+          "message": {
+            "text": "Job 'publish-packages' step 2 uses unpinned action '$/.github/actions/setup'. Pin to a 40-character commit SHA."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": ".github/workflows/release.yaml",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 200,
+                  "endLine": 200
                 }
               }
             }
@@ -4562,7 +4751,7 @@
           "ruleId": "ATRUSS-ARCH-005",
           "level": "warning",
           "message": {
-            "text": "Repository duplication_pct (80.02) exceeds policy threshold (15.0)."
+            "text": "Repository duplication_pct (79.72) exceeds policy threshold (15.0)."
           },
           "locations": [
             {

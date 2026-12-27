@@ -6,7 +6,7 @@ description: Arc42 and Pipeline report for getsentry/symbolicator
 # Repository Architecture Analysis: getsentry/symbolicator
 
 ## Metadata
-- **SHA**: `786db6219bdefbea95f32cd6f1d6005d85499feb`
+- **SHA**: `b7f37780c76e6c89b0be8f4bebd09ebf93dbd455`
 - **Primary Ecosystem**: Rust
 
 ## Quality Metrics
@@ -33,7 +33,7 @@ description: Arc42 and Pipeline report for getsentry/symbolicator
 
 ## Context
 - **Repository**: `getsentry/symbolicator`
-- **SHA**: `786db6219bdefbea95f32cd6f1d6005d85499feb`
+- **SHA**: `b7f37780c76e6c89b0be8f4bebd09ebf93dbd455`
 - **Ecosystem**: Rust
 - **Framework**: Axum / Actix / Rocket
 
@@ -306,7 +306,7 @@ flowchart LR
     classDef atlasJob fill:#171c22,stroke:#8d9199,stroke-width:1px,color:#dfe3eb
     classDef atlasTarget fill:#005227,stroke:#8bd99b,stroke-width:1.5px,color:#a7f6b6
     subgraph code_modules["Code Modules"]
-        mod_90b2b994_1fed_477d_9618_09f2bf398aea["90b2b994-1fed-477d-9618-09f2bf398aea"]:::atlasCategory
+        mod_7535bec8_ecb4_4ada_9e75_630348b46773["7535bec8-ecb4-4ada-9e75-630348b46773"]:::atlasCategory
         mod_crates_symbolicator["crates/symbolicator"]:::atlasCategory
     end
     subgraph build_artifacts["Build Artifacts / Containers"]
@@ -316,13 +316,13 @@ flowchart LR
         job_image_yml_assemble["image.yml#assemble"]:::atlasJob
         job_image_yml_prepare_self_hosted_end_to_end["image.yml#prepare-self-hosted-end-to-end"]:::atlasJob
     end
-    mod_90b2b994_1fed_477d_9618_09f2bf398aea -->|PACKAGED_BY| art_Dockerfile
+    mod_7535bec8_ecb4_4ada_9e75_630348b46773 -->|PACKAGED_BY| art_Dockerfile
     mod_crates_symbolicator -->|PACKAGED_BY| art_Dockerfile
     art_Dockerfile -->|BUILT_BY| job_image_yml_assemble
     art_Dockerfile -->|BUILT_BY| job_image_yml_prepare_self_hosted_end_to_end
 ```
 
-- `90b2b994-1fed-477d-9618-09f2bf398aea` (code_module) --[PACKAGED_BY]--> `Dockerfile` (container)
+- `7535bec8-ecb4-4ada-9e75-630348b46773` (code_module) --[PACKAGED_BY]--> `Dockerfile` (container)
 - `crates/symbolicator` (code_module) --[PACKAGED_BY]--> `Dockerfile` (container)
 - `Dockerfile` (container) --[BUILT_BY]--> `image.yml#assemble` (ci_job)
 - `Dockerfile` (container) --[BUILT_BY]--> `image.yml#prepare-self-hosted-end-to-end` (ci_job)

@@ -61,7 +61,7 @@ graph TD;
 
 - **Overall Grade**: `F` (53.61/100)
 - **Technical Debt Score**: 46.39
-- **Estimated Remediation Effort**: 78.05h
+- **Estimated Remediation Effort**: 80.05h
 
 | Dimension | Grade | Score | Weight | Details |
 | :--- | :---: | :---: | :---: | :--- |
@@ -69,7 +69,7 @@ graph TD;
 | Dependency Health | `A` | 97.36 | 0.15 | dependencies=397, outdated=0, vulnerable=21, has_lockfile=True |
 | Maintainability | `F` | 47.00 | 0.15 | avg_cognitive=4.88, max_cognitive=126, fitness_violations=3, oversized_files=2 |
 | Pipeline Health | `A` | 90.00 | 0.15 | workflows=1, operational_antipatterns=4, parallel_branches=True |
-| Security | `F` | 0.00 | 0.20 | vulnerabilities=32, secrets=1, pipeline_security_findings=4 |
+| Security | `F` | 0.00 | 0.20 | vulnerabilities=34, secrets=1, pipeline_security_findings=4 |
 | Test Coverage | `C` | 70.00 | 0.15 | coverage=unavailable, ci_test_job=True, test_files_detected=True |
 
 ## Architecture Fitness & Workspace Boundaries
@@ -80,7 +80,7 @@ graph TD;
 
 ## Supply Chain Dependencies, Vulnerabilities & Secrets
 
-- **Dependencies Parsed**: 397 | **Vulnerabilities**: 32 | **Secrets**: 1
+- **Dependencies Parsed**: 397 | **Vulnerabilities**: 34 | **Secrets**: 1
 
 ### Known Vulnerabilities (OSV)
 - **[MEDIUM] `GHSA-2883-xcg3-v3hh`** `js-yaml` `4.3.1` (fixed: `none`, UNREACHABLE_DORMANT)
@@ -97,6 +97,8 @@ graph TD;
 - **[MEDIUM] `GHSA-c859-jr93-m5j4`** `minimatch` `10.2.6` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-c859-jr93-m5j4`** `minimatch` `10.2.6` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-crvj-82cr-hjcx`** `hono` `4.13.3` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-fchq-xxfc-3c5m`** `hono` `4.13.16` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-fchq-xxfc-3c5m`** `hono` `4.13.3` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-g3hv-75wg-m249`** `minimatch` `10.2.6` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-g3hv-75wg-m249`** `minimatch` `10.2.6` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-g6gw-c38x-mqfc`** `hono` `4.13.3` (fixed: `none`, UNREACHABLE_DORMANT)
@@ -162,21 +164,21 @@ flowchart LR
     classDef atlasJob fill:#171c22,stroke:#8d9199,stroke-width:1px,color:#dfe3eb
     classDef atlasTarget fill:#005227,stroke:#8bd99b,stroke-width:1.5px,color:#a7f6b6
     subgraph code_modules["Code Modules"]
-        mod_edec4b20_c23f_4528_8519_58dc743669ae["edec4b20-c23f-4528-8519-58dc743669ae"]:::atlasCategory
+        mod_58de27db_f8ca_458a_b7e0_1d5f3bcf51dd["58de27db-f8ca-458a-b7e0-1d5f3bcf51dd"]:::atlasCategory
     end
     subgraph ci_jobs["CI/CD Jobs"]
         job_ci_yml_npm_compatibility["ci.yml#npm-compatibility"]:::atlasJob
         job_ci_yml_pnpm["ci.yml#pnpm"]:::atlasJob
         job_ci_yml_publish["ci.yml#publish"]:::atlasJob
     end
-    mod_edec4b20_c23f_4528_8519_58dc743669ae -->|BUILT_BY| job_ci_yml_npm_compatibility
-    mod_edec4b20_c23f_4528_8519_58dc743669ae -->|BUILT_BY| job_ci_yml_pnpm
-    mod_edec4b20_c23f_4528_8519_58dc743669ae -->|DEPLOYED_BY| job_ci_yml_publish
+    mod_58de27db_f8ca_458a_b7e0_1d5f3bcf51dd -->|BUILT_BY| job_ci_yml_npm_compatibility
+    mod_58de27db_f8ca_458a_b7e0_1d5f3bcf51dd -->|BUILT_BY| job_ci_yml_pnpm
+    mod_58de27db_f8ca_458a_b7e0_1d5f3bcf51dd -->|DEPLOYED_BY| job_ci_yml_publish
 ```
 
-- `edec4b20-c23f-4528-8519-58dc743669ae` (code_module) --[BUILT_BY]--> `ci.yml#npm-compatibility` (ci_job)
-- `edec4b20-c23f-4528-8519-58dc743669ae` (code_module) --[BUILT_BY]--> `ci.yml#pnpm` (ci_job)
-- `edec4b20-c23f-4528-8519-58dc743669ae` (code_module) --[DEPLOYED_BY]--> `ci.yml#publish` (ci_job)
+- `58de27db-f8ca-458a-b7e0-1d5f3bcf51dd` (code_module) --[BUILT_BY]--> `ci.yml#npm-compatibility` (ci_job)
+- `58de27db-f8ca-458a-b7e0-1d5f3bcf51dd` (code_module) --[BUILT_BY]--> `ci.yml#pnpm` (ci_job)
+- `58de27db-f8ca-458a-b7e0-1d5f3bcf51dd` (code_module) --[DEPLOYED_BY]--> `ci.yml#publish` (ci_job)
 
 
 ## CI/CD Pipeline Topology

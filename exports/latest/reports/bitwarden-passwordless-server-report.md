@@ -6,7 +6,7 @@ description: Arc42 and Pipeline report for bitwarden/passwordless-server
 # Repository Architecture Analysis: bitwarden/passwordless-server
 
 ## Metadata
-- **SHA**: `d0ada98996f74a195e85ab78ac7cabeec88ec819`
+- **SHA**: `205cfe88595201d698fa211dbbe6ef40536827fd`
 - **Primary Ecosystem**: .NET
 
 ## Quality Metrics
@@ -33,7 +33,7 @@ description: Arc42 and Pipeline report for bitwarden/passwordless-server
 
 ## Context
 - **Repository**: `bitwarden/passwordless-server`
-- **SHA**: `d0ada98996f74a195e85ab78ac7cabeec88ec819`
+- **SHA**: `205cfe88595201d698fa211dbbe6ef40536827fd`
 - **Ecosystem**: .NET
 - **Framework**: ASP.NET Core
 
@@ -153,7 +153,7 @@ Showing top 60 representative components out of 83 across 3 module group(s):
 
 - **Overall Grade**: `F` (35.32/100)
 - **Technical Debt Score**: 64.68
-- **Estimated Remediation Effort**: 159.81h
+- **Estimated Remediation Effort**: 161.81h
 
 | Dimension | Grade | Score | Weight | Details |
 | :--- | :---: | :---: | :---: | :--- |
@@ -161,7 +161,7 @@ Showing top 60 representative components out of 83 across 3 module group(s):
 | Dependency Health | `A` | 97.14 | 0.15 | dependencies=297, outdated=0, vulnerable=17, has_lockfile=True |
 | Maintainability | `F` | 0.00 | 0.15 | avg_cognitive=0.60, max_cognitive=46, fitness_violations=10, oversized_files=3 |
 | Pipeline Health | `F` | 13.00 | 0.15 | workflows=8, operational_antipatterns=14, parallel_branches=True |
-| Security | `F` | 0.00 | 0.20 | vulnerabilities=37, secrets=7, pipeline_security_findings=2 |
+| Security | `F` | 0.00 | 0.20 | vulnerabilities=39, secrets=7, pipeline_security_findings=2 |
 | Test Coverage | `C` | 70.00 | 0.15 | coverage=unavailable, ci_test_job=True, test_files_detected=True |
 
 ## Architecture Fitness & Workspace Boundaries
@@ -179,7 +179,7 @@ Showing top 60 representative components out of 83 across 3 module group(s):
 
 ## Supply Chain Dependencies, Vulnerabilities & Secrets
 
-- **Dependencies Parsed**: 297 | **Vulnerabilities**: 37 | **Secrets**: 7
+- **Dependencies Parsed**: 297 | **Vulnerabilities**: 39 | **Secrets**: 7
 
 ### Known Vulnerabilities (OSV)
 - **[MEDIUM] `GHSA-23c5-xmqv-rm74`** `minimatch` `9.0.5` (fixed: `none`, UNREACHABLE_DORMANT)
@@ -193,13 +193,15 @@ Showing top 60 representative components out of 83 across 3 module group(s):
 - **[MEDIUM] `GHSA-464h-4j8h-q5mf`** `HtmlSanitizer` `9.0.892` (fixed: `none`, REACHABLE_FROM_RUNTIME)
 - **[MEDIUM] `GHSA-48c2-rrv3-qjmp`** `yaml` `2.7.0` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-5j98-mcp5-4vw2`** `glob` `10.4.5` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-67xj-gfww-g738`** `postcss-selector-parser` `6.1.2` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-67xj-gfww-g738`** `postcss-selector-parser` `6.0.10` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-67xj-gfww-g738`** `postcss-selector-parser` `6.1.2` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-68fv-2mgg-jv7q`** `source-map-js` `1.2.1` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-6j4f-fj2g-mc7p`** `brace-expansion` `2.0.1` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-73wf-gq98-2v4g`** `browserslist` `4.24.4` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-7r86-cg39-jmmj`** `minimatch` `9.0.5` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-c2c7-rcm5-vvqj`** `picomatch` `2.3.1` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-c2c7-rcm5-vvqj`** `picomatch` `4.0.3` (fixed: `none`, UNREACHABLE_DORMANT)
-- **[MEDIUM] `GHSA-c6wh-w8c3-cv3g`** `glob` `10.4.5` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-c83g-rgw3-j3cx`** `browserslist` `4.24.4` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-c859-jr93-m5j4`** `minimatch` `9.0.5` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-f886-m6hf-6m8v`** `brace-expansion` `2.0.1` (fixed: `none`, UNREACHABLE_DORMANT)
@@ -272,7 +274,7 @@ flowchart LR
     classDef atlasJob fill:#171c22,stroke:#8d9199,stroke-width:1px,color:#dfe3eb
     classDef atlasTarget fill:#005227,stroke:#8bd99b,stroke-width:1.5px,color:#a7f6b6
     subgraph code_modules["Code Modules"]
-        mod_d05409ff_a03b_46b5_b5f6_09aeedada8ca["d05409ff-a03b-46b5-b5f6-09aeedada8ca"]:::atlasCategory
+        mod_60626c47_c5c3_4bc9_ae4a_0960ea6659a1["60626c47-c5c3-4bc9-ae4a-0960ea6659a1"]:::atlasCategory
         mod_self_host["self-host"]:::atlasCategory
         mod_self_host_examples_traefik_simple_example["self-host/examples/traefik/simple-example"]:::atlasCategory
         mod_src_AdminConsole["src/AdminConsole"]:::atlasCategory
@@ -290,9 +292,9 @@ flowchart LR
         job_docker_yml_deploy["docker.yml#deploy"]:::atlasJob
         job_docker_yml_pack["docker.yml#pack"]:::atlasJob
     end
-    mod_d05409ff_a03b_46b5_b5f6_09aeedada8ca -->|BUILT_BY| job_docker_yml_pack
-    mod_d05409ff_a03b_46b5_b5f6_09aeedada8ca -->|DEPLOYED_BY| job_docker_yml_deploy
-    mod_d05409ff_a03b_46b5_b5f6_09aeedada8ca -->|PACKAGED_BY| art_____matrix_dockerfile___
+    mod_60626c47_c5c3_4bc9_ae4a_0960ea6659a1 -->|BUILT_BY| job_docker_yml_pack
+    mod_60626c47_c5c3_4bc9_ae4a_0960ea6659a1 -->|DEPLOYED_BY| job_docker_yml_deploy
+    mod_60626c47_c5c3_4bc9_ae4a_0960ea6659a1 -->|PACKAGED_BY| art_____matrix_dockerfile___
     mod_self_host -->|PACKAGED_BY| art_self_host_Dockerfile
     mod_self_host -->|PACKAGED_BY| art_self_host_docker_compose_yml
     mod_self_host -->|PACKAGED_BY| art_self_host_examples_traefik_simple_example_docker_compose_yml
@@ -303,9 +305,9 @@ flowchart LR
     mod_src_Service -->|PACKAGED_BY| art_self_host_Dockerfile
 ```
 
-- `d05409ff-a03b-46b5-b5f6-09aeedada8ca` (code_module) --[BUILT_BY]--> `docker.yml#pack` (ci_job)
-- `d05409ff-a03b-46b5-b5f6-09aeedada8ca` (code_module) --[DEPLOYED_BY]--> `docker.yml#deploy` (ci_job)
-- `d05409ff-a03b-46b5-b5f6-09aeedada8ca` (code_module) --[PACKAGED_BY]--> `${{ matrix.dockerfile }}` (container)
+- `60626c47-c5c3-4bc9-ae4a-0960ea6659a1` (code_module) --[BUILT_BY]--> `docker.yml#pack` (ci_job)
+- `60626c47-c5c3-4bc9-ae4a-0960ea6659a1` (code_module) --[DEPLOYED_BY]--> `docker.yml#deploy` (ci_job)
+- `60626c47-c5c3-4bc9-ae4a-0960ea6659a1` (code_module) --[PACKAGED_BY]--> `${{ matrix.dockerfile }}` (container)
 - `self-host` (code_module) --[PACKAGED_BY]--> `self-host/Dockerfile` (container)
 - `self-host` (code_module) --[PACKAGED_BY]--> `self-host/docker-compose.yml` (container)
 - `self-host` (code_module) --[PACKAGED_BY]--> `self-host/examples/traefik/simple-example/docker-compose.yml` (container)

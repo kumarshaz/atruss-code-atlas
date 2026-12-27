@@ -6,34 +6,34 @@ description: Arc42 and Pipeline report for PostHog/wizard
 # Repository Architecture Analysis: PostHog/wizard
 
 ## Metadata
-- **SHA**: `789797b574ee0e9fee306982b63c8588ab0a1e1b`
+- **SHA**: `df98892af3ded32c07e61640057bf86fcaa1427b`
 - **Primary Ecosystem**: JavaScript/TypeScript
 
 ## Quality Metrics
 - **ast_engine**: tree-sitter
 - **avg_cognitive_complexity**: 2.12
-- **avg_cyclomatic_complexity**: 3.24
-- **component_count**: 368
+- **avg_cyclomatic_complexity**: 3.25
+- **component_count**: 365
 - **dead_code_count**: 11
 - **dead_code_symbols**: 11 entry(ies)
-- **duplication_pct**: 83.71
+- **duplication_pct**: 83.61
 - **file_complexities**: 25 entry(ies)
-- **files_analyzed**: 1245
+- **files_analyzed**: 1248
 - **fitness_passed**: False
 - **fitness_violation_count**: 3
 - **framework**: Next.js
 - **import_edges**: 100 entry(ies)
-- **loc**: 198170
+- **loc**: 198958
 - **max_cognitive_complexity**: 246
-- **max_cyclomatic_complexity**: 158
-- **sloc**: 162305
-- **test_file_count**: 465
+- **max_cyclomatic_complexity**: 159
+- **sloc**: 163464
+- **test_file_count**: 461
 
 # Architecture: PostHog/wizard
 
 ## Context
 - **Repository**: `PostHog/wizard`
-- **SHA**: `789797b574ee0e9fee306982b63c8588ab0a1e1b`
+- **SHA**: `df98892af3ded32c07e61640057bf86fcaa1427b`
 - **Ecosystem**: JavaScript/TypeScript
 - **Framework**: Next.js
 
@@ -49,13 +49,13 @@ graph TD;
   classDef atlasTarget fill:#005227,stroke:#8bd99b,stroke-width:1.5px,color:#a7f6b6
   classDef atlasAlert fill:#93000a,stroke:#ffb4ab,stroke-width:1.5px,color:#ffdad6
   classDef atlasMore fill:#252a31,stroke:#8d9199,stroke-dasharray:4 4,color:#c3c6cf
-    repo_root(["PostHog/wizard (368 components)"]):::atlasRoot
-    subgraph sg_dir_0_src["src (299)"]
+    repo_root(["PostHog/wizard (365 components)"]):::atlasRoot
+    subgraph sg_dir_0_src["src (296)"]
       direction TB
-      dir_0_src["src (299)"]:::atlasCategory
-      sub_0_0_tui["tui (178)"]:::atlasWorkflow
+      dir_0_src["src (296)"]:::atlasCategory
+      sub_0_0_tui["tui (176)"]:::atlasWorkflow
       dir_0_src --> sub_0_0_tui
-      sub_0_1_shared["shared (78)"]:::atlasWorkflow
+      sub_0_1_shared["shared (77)"]:::atlasWorkflow
       dir_0_src --> sub_0_1_shared
       sub_0_2_services["services (23)"]:::atlasWorkflow
       dir_0_src --> sub_0_2_services
@@ -82,9 +82,9 @@ graph TD;
 
 ## Component Details
 
-Showing top 60 representative components out of 368 across 4 module group(s):
+Showing top 60 representative components out of 365 across 4 module group(s):
 
-- **Module `src`** (299 components — UI_COMPONENT: 282, SERVICE: 16, MODULE: 1)
+- **Module `src`** (296 components — UI_COMPONENT: 279, SERVICE: 16, MODULE: 1)
 - **Module `e2e-tests`** (62 components — UI_COMPONENT: 50, MODULE: 11, API_ROUTE: 1)
 - **Module `__mocks__`** (6 components — UI_COMPONENT: 6)
 - **Module `(root)`** (1 components — MODULE: 1)
@@ -152,28 +152,28 @@ Showing top 60 representative components out of 368 across 4 module group(s):
 
 ## 6-Dimension Repository Scorecard
 
-- **Overall Grade**: `F` (45.58/100)
-- **Technical Debt Score**: 54.42
-- **Estimated Remediation Effort**: 1745.60h
+- **Overall Grade**: `F` (45.56/100)
+- **Technical Debt Score**: 54.44
+- **Estimated Remediation Effort**: 1760.08h
 
 | Dimension | Grade | Score | Weight | Details |
 | :--- | :---: | :---: | :---: | :--- |
-| Code Quality | `F` | 29.04 | 0.20 | avg_cc=3.24, max_cc=158, duplication=83.71%, dead_code=11 |
-| Dependency Health | `A` | 97.15 | 0.15 | dependencies=6696, outdated=0, vulnerable=382, has_lockfile=True |
-| Maintainability | `F` | 37.00 | 0.15 | avg_cognitive=2.12, max_cognitive=246, fitness_violations=3, oversized_files=15 |
+| Code Quality | `F` | 29.00 | 0.20 | avg_cc=3.25, max_cc=159, duplication=83.61%, dead_code=11 |
+| Dependency Health | `A` | 97.07 | 0.15 | dependencies=6696, outdated=0, vulnerable=393, has_lockfile=True |
+| Maintainability | `F` | 37.00 | 0.15 | avg_cognitive=2.12, max_cognitive=246, fitness_violations=3, oversized_files=16 |
 | Pipeline Health | `D` | 61.00 | 0.15 | workflows=9, operational_antipatterns=5, parallel_branches=True |
-| Security | `F` | 0.00 | 0.20 | vulnerabilities=1641, secrets=15, pipeline_security_findings=6 |
+| Security | `F` | 0.00 | 0.20 | vulnerabilities=1654, secrets=15, pipeline_security_findings=6 |
 | Test Coverage | `C` | 70.00 | 0.15 | coverage=unavailable, ci_test_job=True, test_files_detected=True |
 
 ## Architecture Fitness & Workspace Boundaries
 
-- **[MEDIUM] `ATRUSS-ARCH-005` (COMPLEXITY_THRESHOLD)**: Repository duplication_pct (83.71) exceeds policy threshold (15.0).
+- **[MEDIUM] `ATRUSS-ARCH-005` (COMPLEXITY_THRESHOLD)**: Repository duplication_pct (83.61) exceeds policy threshold (15.0).
 - **[MEDIUM] `ATRUSS-ARCH-005` (COMPLEXITY_THRESHOLD)**: Repository max_cognitive_complexity (246.0) exceeds policy threshold (25.0).
-- **[MEDIUM] `ATRUSS-ARCH-005` (COMPLEXITY_THRESHOLD)**: Repository max_cyclomatic_complexity (158.0) exceeds policy threshold (20.0).
+- **[MEDIUM] `ATRUSS-ARCH-005` (COMPLEXITY_THRESHOLD)**: Repository max_cyclomatic_complexity (159.0) exceeds policy threshold (20.0).
 
 ## Supply Chain Dependencies, Vulnerabilities & Secrets
 
-- **Dependencies Parsed**: 6696 | **Vulnerabilities**: 1641 | **Secrets**: 15
+- **Dependencies Parsed**: 6696 | **Vulnerabilities**: 1654 | **Secrets**: 15
 
 ### Known Vulnerabilities (OSV)
 - **[MEDIUM] `GHSA-22cc-p3c6-wpvm`** `h3` `1.13.0` (fixed: `none`, UNREACHABLE_DORMANT)
@@ -215,11 +215,11 @@ Showing top 60 representative components out of 368 across 4 module group(s):
 - **[MEDIUM] `GHSA-26hh-7cqf-hhc6`** `next` `15.5.7` (fixed: `none`, REACHABLE_FROM_RUNTIME)
 - **[MEDIUM] `GHSA-26hh-7cqf-hhc6`** `next` `15.5.7` (fixed: `none`, REACHABLE_FROM_RUNTIME)
 - **[MEDIUM] `GHSA-26hh-7cqf-hhc6`** `next` `15.5.7` (fixed: `none`, REACHABLE_FROM_RUNTIME)
-- **[MEDIUM] `GHSA-26w7-cxv4-gfx2`** `astro` `5.16.3` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-26pv-57r2-4g6r`** `axios` `1.7.4` (fixed: `none`, REACHABLE_FROM_RUNTIME)
 
 ### Secret Findings (Redacted)
-- **[HIGH] `ATRUSS-SEC-005`** at `README.md:223` (`WIZARD_CI_GATEWAY_TOKEN_FILE="$HOM***REDACTED***" \`)
-- **[HIGH] `ATRUSS-SEC-005`** at `README.md:828` (`WIZARD_CI_GATEWAY_TOKEN_FILE="$HOM***REDACTED***" \`)
+- **[HIGH] `ATRUSS-SEC-005`** at `README.md:221` (`WIZARD_CI_GATEWAY_TOKEN_FILE="$HOM***REDACTED***" \`)
+- **[HIGH] `ATRUSS-SEC-005`** at `README.md:826` (`WIZARD_CI_GATEWAY_TOKEN_FILE="$HOM***REDACTED***" \`)
 - **[HIGH] `ATRUSS-SEC-005`** at `docs/benchmarking.md:69` (`export WIZARD_CI_GATEWAY_TOKEN_FILE="$HOM***REDACTED***"`)
 - **[HIGH] `ATRUSS-SEC-005`** at `docs/local-dev.md:35` (`export WIZARD_CI_GATEWAY_TOKEN_FILE="$HOM***REDACTED***"`)
 - **[HIGH] `ATRUSS-SEC-005`** at `docs/local-dev.md:308` (`WIZARD_CI_GATEWAY_TOKEN_FILE="$HOM***REDACTED***" \`)

@@ -6,7 +6,7 @@ description: Arc42 and Pipeline report for langfuse/langfuse-k8s
 # Repository Architecture Analysis: langfuse/langfuse-k8s
 
 ## Metadata
-- **SHA**: `75396d5e05d57424581b6a5c7abef765eac1f330`
+- **SHA**: `d76db4ff5fbf6a172c346e5d1b120c39324a34c8`
 - **Primary Ecosystem**: Container / Helm / IaC
 
 ## Quality Metrics
@@ -23,17 +23,17 @@ description: Arc42 and Pipeline report for langfuse/langfuse-k8s
 - **fitness_violation_count**: 0
 - **framework**: Helm Chart
 - **import_edges**: 0 entry(ies)
-- **loc**: 9338
+- **loc**: 9478
 - **max_cognitive_complexity**: 0
 - **max_cyclomatic_complexity**: 0
-- **sloc**: 8201
+- **sloc**: 8336
 - **test_file_count**: 48
 
 # Architecture: langfuse/langfuse-k8s
 
 ## Context
 - **Repository**: `langfuse/langfuse-k8s`
-- **SHA**: `75396d5e05d57424581b6a5c7abef765eac1f330`
+- **SHA**: `d76db4ff5fbf6a172c346e5d1b120c39324a34c8`
 - **Ecosystem**: Container / Helm / IaC
 - **Framework**: Helm Chart
 

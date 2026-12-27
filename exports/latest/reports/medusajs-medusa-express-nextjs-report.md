@@ -64,7 +64,7 @@ graph TD;
 
 - **Overall Grade**: `F` (50.04/100)
 - **Technical Debt Score**: 49.96
-- **Estimated Remediation Effort**: 78.66h
+- **Estimated Remediation Effort**: 79.66h
 
 | Dimension | Grade | Score | Weight | Details |
 | :--- | :---: | :---: | :---: | :--- |
@@ -72,7 +72,7 @@ graph TD;
 | Dependency Health | `C` | 74.58 | 0.15 | dependencies=24, outdated=0, vulnerable=5, has_lockfile=False |
 | Maintainability | `C` | 79.00 | 0.15 | avg_cognitive=2.31, max_cognitive=26, fitness_violations=2, oversized_files=0 |
 | Pipeline Health | `F` | 40.00 | 0.15 | workflows=0 |
-| Security | `F` | 0.00 | 0.20 | vulnerabilities=49, secrets=0, pipeline_security_findings=0 |
+| Security | `F` | 0.00 | 0.20 | vulnerabilities=50, secrets=0, pipeline_security_findings=0 |
 | Test Coverage | `F` | 40.00 | 0.15 | coverage=unavailable, ci_test_job=False, test_files_detected=False |
 
 ## Architecture Fitness & Workspace Boundaries
@@ -82,10 +82,11 @@ graph TD;
 
 ## Supply Chain Dependencies, Vulnerabilities & Secrets
 
-- **Dependencies Parsed**: 24 | **Vulnerabilities**: 49 | **Secrets**: 0
+- **Dependencies Parsed**: 24 | **Vulnerabilities**: 50 | **Secrets**: 0
 
 ### Known Vulnerabilities (OSV)
 - **[MEDIUM] `GHSA-2464-fhr4-w9xw`** `next` `12.0.7` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-26pv-57r2-4g6r`** `axios` `0.23.0` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-2xp9-vwfh-vxw4`** `next` `12.0.7` (fixed: `none`, REACHABLE_FROM_RUNTIME)
 - **[MEDIUM] `GHSA-3g43-6gmg-66jw`** `axios` `0.23.0` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-3p68-rc4w-qgx5`** `axios` `0.23.0` (fixed: `none`, UNREACHABLE_DORMANT)
@@ -124,7 +125,6 @@ graph TD;
 - **[MEDIUM] `GHSA-pjwm-pj3p-43mv`** `axios` `0.23.0` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-pmwg-cvhr-8vh7`** `axios` `0.23.0` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-qpjv-v59x-3qc4`** `next` `12.0.7` (fixed: `none`, REACHABLE_FROM_RUNTIME)
-- **[MEDIUM] `GHSA-rgj7-g3m4-5g8c`** `sharp` `0.29.3` (fixed: `none`, UNREACHABLE_DORMANT)
 
 ### Inventory Sample
 - `@babel/core` `7.15.8` (npm, `package.json`)

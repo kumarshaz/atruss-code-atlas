@@ -1,8 +1,8 @@
 {
   "org": "mattermost",
   "repository": "mattermost",
-  "sha": "dc8079d73f0f642fffa1c03934dcc54f9700448a",
-  "analyzed_at": "2026-12-13T22:37:40Z",
+  "sha": "9af3ac39243bc34db1b46cc40e199031cba0856a",
+  "analyzed_at": "2026-12-27T14:11:36Z",
   "workflows": [
     {
       "id": "api.yml",
@@ -116,8 +116,8 @@
           "message": "CRITICAL: Job 'build-image' performs deployment without upstream test gates ('needs:' block is empty).",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/build-server-image.yml",
-          "start_line": 33,
-          "end_line": 78,
+          "start_line": 35,
+          "end_line": 80,
           "remediation": "Add a 'needs:' dependency on a test or verification job before executing deployment steps."
         },
         {
@@ -127,8 +127,8 @@
           "message": "CRITICAL: Job 'build-image-fips' performs deployment without upstream test gates ('needs:' block is empty).",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/build-server-image.yml",
-          "start_line": 80,
-          "end_line": 129,
+          "start_line": 82,
+          "end_line": 131,
           "remediation": "Add a 'needs:' dependency on a test or verification job before executing deployment steps."
         },
         {
@@ -138,8 +138,8 @@
           "message": "Job 'build-image' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/build-server-image.yml",
-          "start_line": 33,
-          "end_line": 78,
+          "start_line": 35,
+          "end_line": 80,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         },
         {
@@ -149,8 +149,8 @@
           "message": "Job 'build-image-fips' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/build-server-image.yml",
-          "start_line": 80,
-          "end_line": 129,
+          "start_line": 82,
+          "end_line": 131,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         }
       ]
@@ -424,8 +424,8 @@
           "message": "CRITICAL: Job 'check-release-notes' performs deployment without upstream test gates ('needs:' block is empty).",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/config-change-checker.yml",
-          "start_line": 25,
-          "end_line": 75,
+          "start_line": 27,
+          "end_line": 74,
           "remediation": "Add a 'needs:' dependency on a test or verification job before executing deployment steps."
         },
         {
@@ -435,8 +435,8 @@
           "message": "MEDIUM: Workflow installs dependencies without 'actions/cache' or setup action caching.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/config-change-checker.yml",
-          "start_line": 60,
-          "end_line": 60,
+          "start_line": 59,
+          "end_line": 59,
           "remediation": "Enable built-in caching on setup-* actions (e.g., cache: 'pip' or 'npm') or add an explicit actions/cache step."
         },
         {
@@ -446,8 +446,8 @@
           "message": "Job 'check-release-notes' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/config-change-checker.yml",
-          "start_line": 25,
-          "end_line": 75,
+          "start_line": 27,
+          "end_line": 74,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         }
       ]
@@ -3585,7 +3585,70 @@
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/i18n-ci-template.yml",
           "start_line": 87,
-          "end_line": 113,
+          "end_line": 120,
+          "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
+        }
+      ]
+    },
+    {
+      "id": "i18n-project-check.yml",
+      "path": ".github/workflows/i18n-project-check.yml",
+      "name": "i18n project check",
+      "triggers": [
+        "workflow_call"
+      ],
+      "jobs": [
+        {
+          "id": "check",
+          "name": "Check translations",
+          "runner": "ubuntu-24.04",
+          "steps_count": 6,
+          "needs": []
+        }
+      ],
+      "dag_metrics": {
+        "node_count": 1,
+        "edge_count": 0,
+        "is_valid_dag": true,
+        "max_depth": 0
+      },
+      "cross_workflow_edges": [],
+      "blast_radius": {
+        "betweenness_centrality": {
+          "check": 0.0
+        },
+        "pagerank": {
+          "check": 1.0
+        },
+        "downstream_impact": {
+          "check": []
+        },
+        "critical_nodes": [
+          "check"
+        ],
+        "max_blast_radius": 0
+      },
+      "anti_patterns": [
+        {
+          "rule_id": "ATRUSS-PIPE-002",
+          "type": "NO_CACHE",
+          "severity": "MEDIUM",
+          "message": "MEDIUM: Workflow installs dependencies without 'actions/cache' or setup action caching.",
+          "entity_type": "PIPELINE",
+          "file_source": ".github/workflows/i18n-project-check.yml",
+          "start_line": 71,
+          "end_line": 74,
+          "remediation": "Enable built-in caching on setup-* actions (e.g., cache: 'pip' or 'npm') or add an explicit actions/cache step."
+        },
+        {
+          "rule_id": "ATRUSS-PIPE-012",
+          "type": "NO_TIMEOUT",
+          "severity": "LOW",
+          "message": "Job 'check' omits 'timeout-minutes', risking 360-minute hung runners.",
+          "entity_type": "PIPELINE",
+          "file_source": ".github/workflows/i18n-project-check.yml",
+          "start_line": 32,
+          "end_line": 95,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         }
       ]
@@ -4305,6 +4368,58 @@
       ]
     },
     {
+      "id": "server-ci-report-scripts-test.yml",
+      "path": ".github/workflows/server-ci-report-scripts-test.yml",
+      "name": "Server CI Report Scripts Test",
+      "triggers": [
+        "pull_request"
+      ],
+      "jobs": [
+        {
+          "id": "test",
+          "name": "test",
+          "runner": "ubuntu-24.04",
+          "steps_count": 3,
+          "needs": []
+        }
+      ],
+      "dag_metrics": {
+        "node_count": 1,
+        "edge_count": 0,
+        "is_valid_dag": true,
+        "max_depth": 0
+      },
+      "cross_workflow_edges": [],
+      "blast_radius": {
+        "betweenness_centrality": {
+          "test": 0.0
+        },
+        "pagerank": {
+          "test": 1.0
+        },
+        "downstream_impact": {
+          "test": []
+        },
+        "critical_nodes": [
+          "test"
+        ],
+        "max_blast_radius": 0
+      },
+      "anti_patterns": [
+        {
+          "rule_id": "ATRUSS-PIPE-012",
+          "type": "NO_TIMEOUT",
+          "severity": "LOW",
+          "message": "Job 'test' omits 'timeout-minutes', risking 360-minute hung runners.",
+          "entity_type": "PIPELINE",
+          "file_source": ".github/workflows/server-ci-report-scripts-test.yml",
+          "start_line": 18,
+          "end_line": 33,
+          "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
+        }
+      ]
+    },
+    {
       "id": "server-ci-report.yml",
       "path": ".github/workflows/server-ci-report.yml",
       "name": "Server CI Report",
@@ -4323,7 +4438,7 @@
           "id": "publish-report",
           "name": "Publish Report ${{ matrix.test.name }}",
           "runner": "ubuntu-22.04",
-          "steps_count": 5,
+          "steps_count": 7,
           "needs": [
             "generate-report-matrix"
           ]
@@ -4366,7 +4481,7 @@
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/server-ci-report.yml",
           "start_line": 88,
-          "end_line": 265,
+          "end_line": 295,
           "remediation": "Publish immutable build outputs with actions/upload-artifact or push signed container images before deploying."
         },
         {
@@ -4388,7 +4503,7 @@
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/server-ci-report.yml",
           "start_line": 88,
-          "end_line": 265,
+          "end_line": 295,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         }
       ]
@@ -5082,7 +5197,7 @@
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/server-test-merge-template.yml",
           "start_line": 30,
-          "end_line": 105,
+          "end_line": 106,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         }
       ]

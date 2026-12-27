@@ -6,34 +6,34 @@ description: Arc42 and Pipeline report for bitwarden/android
 # Repository Architecture Analysis: bitwarden/android
 
 ## Metadata
-- **SHA**: `ee004e17e650d504d6fc01f341dcc3319dcea632`
+- **SHA**: `5065b15ffa0c37449df73ac6adfdb500c322c602`
 - **Primary Ecosystem**: Java
 
 ## Quality Metrics
 - **ast_engine**: tree-sitter
 - **avg_cognitive_complexity**: 2.5
-- **avg_cyclomatic_complexity**: 6.62
+- **avg_cyclomatic_complexity**: 6.66
 - **component_count**: 1
 - **dead_code_count**: 6
 - **dead_code_symbols**: 6 entry(ies)
 - **duplication_pct**: 95.29
 - **file_complexities**: 25 entry(ies)
-- **files_analyzed**: 2708
+- **files_analyzed**: 2716
 - **fitness_passed**: False
 - **fitness_violation_count**: 3
 - **framework**: Unknown
 - **import_edges**: 100 entry(ies)
-- **loc**: 483729
+- **loc**: 486290
 - **max_cognitive_complexity**: 106
 - **max_cyclomatic_complexity**: 340
-- **sloc**: 395039
-- **test_file_count**: 684
+- **sloc**: 397121
+- **test_file_count**: 687
 
 # Architecture: bitwarden/android
 
 ## Context
 - **Repository**: `bitwarden/android`
-- **SHA**: `ee004e17e650d504d6fc01f341dcc3319dcea632`
+- **SHA**: `5065b15ffa0c37449df73ac6adfdb500c322c602`
 - **Ecosystem**: Java
 - **Framework**: Unknown
 
@@ -57,13 +57,13 @@ graph TD;
 
 ## 6-Dimension Repository Scorecard
 
-- **Overall Grade**: `F` (31.36/100)
-- **Technical Debt Score**: 68.64
-- **Estimated Remediation Effort**: 189.22h
+- **Overall Grade**: `F` (31.33/100)
+- **Technical Debt Score**: 68.67
+- **Estimated Remediation Effort**: 189.23h
 
 | Dimension | Grade | Score | Weight | Details |
 | :--- | :---: | :---: | :---: | :--- |
-| Code Quality | `F` | 23.52 | 0.20 | avg_cc=6.62, max_cc=340, duplication=95.29%, dead_code=6 |
+| Code Quality | `F` | 23.36 | 0.20 | avg_cc=6.66, max_cc=340, duplication=95.29%, dead_code=6 |
 | Dependency Health | `C` | 70.71 | 0.15 | dependencies=14, outdated=0, vulnerable=4, has_lockfile=False |
 | Maintainability | `F` | 37.00 | 0.15 | avg_cognitive=2.50, max_cognitive=106, fitness_violations=3, oversized_files=19 |
 | Pipeline Health | `F` | 0.00 | 0.15 | workflows=22, operational_antipatterns=31, parallel_branches=True |

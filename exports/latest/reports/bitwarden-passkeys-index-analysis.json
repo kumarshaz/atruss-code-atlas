@@ -303,10 +303,10 @@
     }
   ],
   "scorecard": {
-    "overall_score": 63.22,
+    "overall_score": 61.41,
     "overall_grade": "D",
-    "technical_debt_score": 36.78,
-    "remediation_hours": 32.91,
+    "technical_debt_score": 38.59,
+    "remediation_hours": 39.36,
     "dimensions": {
       "code_quality": {
         "name": "Code Quality",
@@ -317,10 +317,10 @@
       },
       "security": {
         "name": "Security",
-        "score": 9.0,
+        "score": 0.0,
         "grade": "F",
         "weight": 0.2,
-        "details": "vulnerabilities=13, secrets=0, pipeline_security_findings=0"
+        "details": "vulnerabilities=19, secrets=0, pipeline_security_findings=0"
       },
       "maintainability": {
         "name": "Maintainability",
@@ -338,10 +338,10 @@
       },
       "dependency_health": {
         "name": "Dependency Health",
-        "score": 99.46,
+        "score": 99.39,
         "grade": "A",
         "weight": 0.15,
-        "details": "dependencies=653, outdated=0, vulnerable=7, has_lockfile=True"
+        "details": "dependencies=653, outdated=0, vulnerable=8, has_lockfile=True"
       },
       "pipeline_health": {
         "name": "Pipeline Health",
@@ -3781,7 +3781,14 @@
       "license": "BSD-2-Clause",
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "GHSA-42h4-gpjh-8xhf",
+        "GHSA-5pwf-qwq7-cwxj",
+        "GHSA-67qx-9g9r-35qr",
+        "GHSA-f3vc-4w2g-4762",
+        "GHSA-pvqx-4ghw-x6gp",
+        "GHSA-qx47-vpjg-465w"
+      ]
     },
     {
       "name": "dset",
@@ -8967,6 +8974,84 @@
       "line": 3682
     },
     {
+      "id": "GHSA-42h4-gpjh-8xhf",
+      "package": "domutils",
+      "purl": "pkg:npm/domutils@3.2.2",
+      "installed_version": "3.2.2",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "package-lock.json",
+      "line": 3692
+    },
+    {
+      "id": "GHSA-5pwf-qwq7-cwxj",
+      "package": "domutils",
+      "purl": "pkg:npm/domutils@3.2.2",
+      "installed_version": "3.2.2",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "package-lock.json",
+      "line": 3692
+    },
+    {
+      "id": "GHSA-67qx-9g9r-35qr",
+      "package": "domutils",
+      "purl": "pkg:npm/domutils@3.2.2",
+      "installed_version": "3.2.2",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "package-lock.json",
+      "line": 3692
+    },
+    {
+      "id": "GHSA-f3vc-4w2g-4762",
+      "package": "domutils",
+      "purl": "pkg:npm/domutils@3.2.2",
+      "installed_version": "3.2.2",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "package-lock.json",
+      "line": 3692
+    },
+    {
+      "id": "GHSA-pvqx-4ghw-x6gp",
+      "package": "domutils",
+      "purl": "pkg:npm/domutils@3.2.2",
+      "installed_version": "3.2.2",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "package-lock.json",
+      "line": 3692
+    },
+    {
+      "id": "GHSA-qx47-vpjg-465w",
+      "package": "domutils",
+      "purl": "pkg:npm/domutils@3.2.2",
+      "installed_version": "3.2.2",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "package-lock.json",
+      "line": 3692
+    },
+    {
       "id": "GHSA-grv7-fg5c-xmjg",
       "package": "braces",
       "purl": "pkg:npm/braces@3.0.2",
@@ -9057,14 +9142,14 @@
       "relationship": "DEPLOYS_TO"
     },
     {
-      "source": "47978c33-4c7e-480a-b370-5ed6df58eb23",
+      "source": "9c24814f-8dc8-4851-8735-7814bdaa9389",
       "source_type": "code_module",
       "target": "deploy.yml#build",
       "target_type": "ci_job",
       "relationship": "BUILT_BY"
     },
     {
-      "source": "47978c33-4c7e-480a-b370-5ed6df58eb23",
+      "source": "9c24814f-8dc8-4851-8735-7814bdaa9389",
       "source_type": "code_module",
       "target": "deploy.yml#deploy",
       "target_type": "ci_job",

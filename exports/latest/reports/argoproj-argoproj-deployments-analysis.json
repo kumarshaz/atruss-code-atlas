@@ -1,6 +1,6 @@
 {
   "repository": "argoproj/argoproj-deployments",
-  "sha": "05c35bc493a5a22a5ad78d2f125f583d8710c179",
+  "sha": "65b96bf7ebc88a61de02fa68683516c39cf3a07e",
   "ecosystem": "Container / Helm / IaC",
   "metrics": {
     "files_analyzed": 93,
@@ -637,6 +637,13 @@
   "secrets": [],
   "fitness_violations": [],
   "code_to_cloud_edges": [
+    {
+      "source": "argo-workflows",
+      "source_type": "code_module",
+      "target": "infrastructure/terraform/gcp/network/main.tf",
+      "target_type": "iac",
+      "relationship": "PACKAGED_BY"
+    },
     {
       "source": "argoproj",
       "source_type": "code_module",

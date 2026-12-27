@@ -1,6 +1,6 @@
 {
   "repository": "nextcloud/documentation",
-  "sha": "38e9cfb55beac3551edfe178ab104b9a57550f70",
+  "sha": "7f23b6ade98d4eada91b4cf0630fb0bc20b53c03",
   "ecosystem": "Python",
   "metrics": {
     "files_analyzed": 5,
@@ -3318,10 +3318,10 @@
   ],
   "architecture_components": [],
   "scorecard": {
-    "overall_score": 51.55,
+    "overall_score": 51.17,
     "overall_grade": "F",
-    "technical_debt_score": 48.45,
-    "remediation_hours": 72.23,
+    "technical_debt_score": 48.83,
+    "remediation_hours": 75.33,
     "dimensions": {
       "code_quality": {
         "name": "Code Quality",
@@ -3335,7 +3335,7 @@
         "score": 0.0,
         "grade": "F",
         "weight": 0.2,
-        "details": "vulnerabilities=0, secrets=2, pipeline_security_findings=8"
+        "details": "vulnerabilities=3, secrets=2, pipeline_security_findings=8"
       },
       "maintainability": {
         "name": "Maintainability",
@@ -3353,10 +3353,10 @@
       },
       "dependency_health": {
         "name": "Dependency Health",
-        "score": 85.0,
+        "score": 82.44,
         "grade": "B",
         "weight": 0.15,
-        "details": "dependencies=39, outdated=0, vulnerable=0, has_lockfile=False"
+        "details": "dependencies=39, outdated=0, vulnerable=2, has_lockfile=False"
       },
       "pipeline_health": {
         "name": "Pipeline Health",
@@ -3431,7 +3431,10 @@
       "license": null,
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "GHSA-c3cf-rq9c-2hg9",
+        "GHSA-v94f-35v7-v735"
+      ]
     },
     {
       "name": "idna",
@@ -3522,7 +3525,9 @@
       "license": null,
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "GHSA-rr9w-vmjp-9cg9"
+      ]
     },
     {
       "name": "Pygments",
@@ -3876,7 +3881,47 @@
       "vulnerability_ids": []
     }
   ],
-  "vulnerabilities": [],
+  "vulnerabilities": [
+    {
+      "id": "GHSA-c3cf-rq9c-2hg9",
+      "package": "docutils",
+      "purl": "pkg:pypi/docutils@0.21.2",
+      "installed_version": "0.21.2",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "requirements.txt",
+      "line": 5
+    },
+    {
+      "id": "GHSA-v94f-35v7-v735",
+      "package": "docutils",
+      "purl": "pkg:pypi/docutils@0.21.2",
+      "installed_version": "0.21.2",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "requirements.txt",
+      "line": 5
+    },
+    {
+      "id": "GHSA-rr9w-vmjp-9cg9",
+      "package": "Pillow",
+      "purl": "pkg:pypi/pillow@13.0.0",
+      "installed_version": "13.0.0",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_CI",
+      "manifest_file": "requirements.txt",
+      "line": 12
+    }
+  ],
   "secrets": [
     {
       "rule_id": "ATRUSS-SEC-005",

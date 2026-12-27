@@ -1877,10 +1877,10 @@
     }
   ],
   "scorecard": {
-    "overall_score": 35.21,
+    "overall_score": 35.11,
     "overall_grade": "F",
-    "technical_debt_score": 64.79,
-    "remediation_hours": 105.13,
+    "technical_debt_score": 64.89,
+    "remediation_hours": 106.16,
     "dimensions": {
       "code_quality": {
         "name": "Code Quality",
@@ -1894,7 +1894,7 @@
         "score": 0.0,
         "grade": "F",
         "weight": 0.2,
-        "details": "vulnerabilities=30, secrets=1, pipeline_security_findings=8"
+        "details": "vulnerabilities=31, secrets=1, pipeline_security_findings=8"
       },
       "maintainability": {
         "name": "Maintainability",
@@ -1912,10 +1912,10 @@
       },
       "dependency_health": {
         "name": "Dependency Health",
-        "score": 81.15,
+        "score": 80.51,
         "grade": "B",
         "weight": 0.15,
-        "details": "dependencies=78, outdated=0, vulnerable=6, has_lockfile=False"
+        "details": "dependencies=78, outdated=0, vulnerable=7, has_lockfile=False"
       },
       "pipeline_health": {
         "name": "Pipeline Health",
@@ -2250,7 +2250,9 @@
       "license": null,
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "GHSA-r9w7-75q6-r884"
+      ]
     },
     {
       "name": "dayjs",
@@ -2980,6 +2982,19 @@
   ],
   "vulnerabilities": [
     {
+      "id": "GHSA-r9w7-75q6-r884",
+      "package": "cron-parser",
+      "purl": "pkg:npm/cron-parser@4.9.0",
+      "installed_version": "4.9.0",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "package.json",
+      "line": 46
+    },
+    {
       "id": "GHSA-55q2-fjhq-7xh7",
       "package": "dompurify",
       "purl": "pkg:npm/dompurify@3.4.12",
@@ -3433,84 +3448,84 @@
       "relationship": "DEPLOYS_TO"
     },
     {
-      "source": "5d51b0de-fa67-4a83-a93e-e5f9c9600793",
+      "source": "4b935bec-4c46-4f51-8e94-5a2e9431c34b",
       "source_type": "code_module",
       "target": "copilot-setup-steps.yml#copilot-setup-steps",
       "target_type": "ci_job",
       "relationship": "BUILT_BY"
     },
     {
-      "source": "5d51b0de-fa67-4a83-a93e-e5f9c9600793",
+      "source": "4b935bec-4c46-4f51-8e94-5a2e9431c34b",
       "source_type": "code_module",
       "target": "dockerize-profiles.yml#dockerize-profiles",
       "target_type": "ci_job",
       "relationship": "BUILT_BY"
     },
     {
-      "source": "5d51b0de-fa67-4a83-a93e-e5f9c9600793",
+      "source": "4b935bec-4c46-4f51-8e94-5a2e9431c34b",
       "source_type": "code_module",
       "target": "e2e.yml#e2e",
       "target_type": "ci_job",
       "relationship": "BUILT_BY"
     },
     {
-      "source": "5d51b0de-fa67-4a83-a93e-e5f9c9600793",
+      "source": "4b935bec-4c46-4f51-8e94-5a2e9431c34b",
       "source_type": "code_module",
       "target": "production.yml#build",
       "target_type": "ci_job",
       "relationship": "BUILT_BY"
     },
     {
-      "source": "5d51b0de-fa67-4a83-a93e-e5f9c9600793",
+      "source": "4b935bec-4c46-4f51-8e94-5a2e9431c34b",
       "source_type": "code_module",
       "target": "stale.yml#stale",
       "target_type": "ci_job",
       "relationship": "BUILT_BY"
     },
     {
-      "source": "5d51b0de-fa67-4a83-a93e-e5f9c9600793",
+      "source": "4b935bec-4c46-4f51-8e94-5a2e9431c34b",
       "source_type": "code_module",
       "target": "tests.yml#build",
       "target_type": "ci_job",
       "relationship": "BUILT_BY"
     },
     {
-      "source": "5d51b0de-fa67-4a83-a93e-e5f9c9600793",
+      "source": "4b935bec-4c46-4f51-8e94-5a2e9431c34b",
       "source_type": "code_module",
       "target": "production.yml#deploy",
       "target_type": "ci_job",
       "relationship": "DEPLOYED_BY"
     },
     {
-      "source": "5d51b0de-fa67-4a83-a93e-e5f9c9600793",
+      "source": "4b935bec-4c46-4f51-8e94-5a2e9431c34b",
       "source_type": "code_module",
       "target": "publish.yml#publish-cloud-no-regions",
       "target_type": "ci_job",
       "relationship": "DEPLOYED_BY"
     },
     {
-      "source": "5d51b0de-fa67-4a83-a93e-e5f9c9600793",
+      "source": "4b935bec-4c46-4f51-8e94-5a2e9431c34b",
       "source_type": "code_module",
       "target": "publish.yml#publish-self-hosted",
       "target_type": "ci_job",
       "relationship": "DEPLOYED_BY"
     },
     {
-      "source": "5d51b0de-fa67-4a83-a93e-e5f9c9600793",
+      "source": "4b935bec-4c46-4f51-8e94-5a2e9431c34b",
       "source_type": "code_module",
       "target": "staging.yml#build",
       "target_type": "ci_job",
       "relationship": "DEPLOYED_BY"
     },
     {
-      "source": "5d51b0de-fa67-4a83-a93e-e5f9c9600793",
+      "source": "4b935bec-4c46-4f51-8e94-5a2e9431c34b",
       "source_type": "code_module",
       "target": "staging.yml#deploy",
       "target_type": "ci_job",
       "relationship": "DEPLOYED_BY"
     },
     {
-      "source": "5d51b0de-fa67-4a83-a93e-e5f9c9600793",
+      "source": "4b935bec-4c46-4f51-8e94-5a2e9431c34b",
       "source_type": "code_module",
       "target": "Dockerfile",
       "target_type": "container",

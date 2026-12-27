@@ -6,34 +6,34 @@ description: Arc42 and Pipeline report for supabase/wrappers
 # Repository Architecture Analysis: supabase/wrappers
 
 ## Metadata
-- **SHA**: `e6200d846af1d395abd8469dde337303ff4d9ef8`
+- **SHA**: `cd9e0ef6e341e541b4a3d9cf011b93ae31f15b96`
 - **Primary Ecosystem**: Rust
 
 ## Quality Metrics
 - **ast_engine**: tree-sitter
 - **avg_cognitive_complexity**: 11.25
 - **avg_cyclomatic_complexity**: 6.5
-- **component_count**: 149
+- **component_count**: 150
 - **dead_code_count**: 0
 - **dead_code_symbols**: 0 entry(ies)
 - **duplication_pct**: 0.03
 - **file_complexities**: 2 entry(ies)
-- **files_analyzed**: 148
+- **files_analyzed**: 149
 - **fitness_passed**: True
 - **fitness_violation_count**: 0
 - **framework**: Rust Cargo
 - **import_edges**: 14 entry(ies)
-- **loc**: 63485
+- **loc**: 63533
 - **max_cognitive_complexity**: 22
 - **max_cyclomatic_complexity**: 13
-- **sloc**: 51182
-- **test_file_count**: 23
+- **sloc**: 51242
+- **test_file_count**: 24
 
 # Architecture: supabase/wrappers
 
 ## Context
 - **Repository**: `supabase/wrappers`
-- **SHA**: `e6200d846af1d395abd8469dde337303ff4d9ef8`
+- **SHA**: `cd9e0ef6e341e541b4a3d9cf011b93ae31f15b96`
 - **Ecosystem**: Rust
 - **Framework**: Rust Cargo
 
@@ -49,7 +49,7 @@ graph TD;
   classDef atlasTarget fill:#005227,stroke:#8bd99b,stroke-width:1.5px,color:#a7f6b6
   classDef atlasAlert fill:#93000a,stroke:#ffb4ab,stroke-width:1.5px,color:#ffdad6
   classDef atlasMore fill:#252a31,stroke:#8d9199,stroke-dasharray:4 4,color:#c3c6cf
-    repo_root(["supabase/wrappers (149 components)"]):::atlasRoot
+    repo_root(["supabase/wrappers (150 components)"]):::atlasRoot
     subgraph sg_dir_0_wrappers["wrappers (98)"]
       direction TB
       dir_0_wrappers["wrappers (98)"]:::atlasCategory
@@ -63,12 +63,12 @@ graph TD;
       dir_0_wrappers --> sub_0_more
     end
     repo_root --> dir_0_wrappers
-    subgraph sg_dir_1_wasm_wrappers["wasm-wrappers (35)"]
+    subgraph sg_dir_1_wasm_wrappers["wasm-wrappers (36)"]
       direction TB
-      dir_1_wasm_wrappers["wasm-wrappers (35)"]:::atlasCategory
+      dir_1_wasm_wrappers["wasm-wrappers (36)"]:::atlasCategory
       sub_1_0_fdw_openapi_fdw["fdw/openapi_fdw (17)"]:::atlasWorkflow
       dir_1_wasm_wrappers --> sub_1_0_fdw_openapi_fdw
-      sub_1_1_fdw_slack_fdw["fdw/slack_fdw (3)"]:::atlasWorkflow
+      sub_1_1_fdw_slack_fdw["fdw/slack_fdw (4)"]:::atlasWorkflow
       dir_1_wasm_wrappers --> sub_1_1_fdw_slack_fdw
       sub_1_2_fdw_cal_fdw["fdw/cal_fdw (2)"]:::atlasWorkflow
       dir_1_wasm_wrappers --> sub_1_2_fdw_cal_fdw
@@ -84,10 +84,10 @@ graph TD;
 
 ## Component Details
 
-Showing top 60 representative components out of 149 across 4 module group(s):
+Showing top 60 representative components out of 150 across 4 module group(s):
 
 - **Module `wrappers`** (98 components — module: 95, API_ROUTE: 3)
-- **Module `wasm-wrappers`** (35 components — module: 35)
+- **Module `wasm-wrappers`** (36 components — module: 36)
 - **Module `supabase-wrappers`** (15 components — module: 15)
 - **Module `supabase-wrappers-macros`** (1 components — module: 1)
 
@@ -147,24 +147,24 @@ Showing top 60 representative components out of 149 across 4 module group(s):
 - **mapper** (`wrappers/src/fdw/iceberg_fdw/mapper.rs`): module
 - **memctx** (`supabase-wrappers/src/memctx.rs`): module
 - **mock** (`wasm-wrappers/fdw/cal_fdw/tests/mock.rs`): module
+- **mock** (`wasm-wrappers/fdw/slack_fdw/tests/mock.rs`): module
 - **mod** (`wrappers/src/fdw/airtable_fdw/mod.rs`): module
 - **mod** (`wrappers/src/fdw/auth0_fdw/auth0_client/mod.rs`): module
 - **mod** (`wrappers/src/fdw/auth0_fdw/mod.rs`): module
-- **mod** (`wrappers/src/fdw/bigquery_fdw/mod.rs`): module
 
 ## 6-Dimension Repository Scorecard
 
-- **Overall Grade**: `F` (53.65/100)
-- **Technical Debt Score**: 46.35
-- **Estimated Remediation Effort**: 287.59h
+- **Overall Grade**: `F` (53.64/100)
+- **Technical Debt Score**: 46.36
+- **Estimated Remediation Effort**: 288.60h
 
 | Dimension | Grade | Score | Weight | Details |
 | :--- | :---: | :---: | :---: | :--- |
 | Code Quality | `B` | 85.95 | 0.20 | avg_cc=6.50, max_cc=13, duplication=0.03%, dead_code=0 |
-| Dependency Health | `A` | 94.79 | 0.15 | dependencies=1132, outdated=0, vulnerable=118, has_lockfile=True |
+| Dependency Health | `A` | 94.75 | 0.15 | dependencies=1134, outdated=0, vulnerable=119, has_lockfile=True |
 | Maintainability | `C` | 78.25 | 0.15 | avg_cognitive=11.25, max_cognitive=22, fitness_violations=0, oversized_files=0 |
 | Pipeline Health | `F` | 0.00 | 0.15 | workflows=8, operational_antipatterns=18, parallel_branches=True |
-| Security | `F` | 0.00 | 0.20 | vulnerabilities=237, secrets=6, pipeline_security_findings=5 |
+| Security | `F` | 0.00 | 0.20 | vulnerabilities=238, secrets=6, pipeline_security_findings=5 |
 | Test Coverage | `C` | 70.00 | 0.15 | coverage=unavailable, ci_test_job=True, test_files_detected=True |
 
 ## Architecture Fitness & Workspace Boundaries
@@ -191,7 +191,7 @@ Showing top 60 representative components out of 149 across 4 module group(s):
 
 ## Supply Chain Dependencies, Vulnerabilities & Secrets
 
-- **Dependencies Parsed**: 1132 | **Vulnerabilities**: 237 | **Secrets**: 6
+- **Dependencies Parsed**: 1134 | **Vulnerabilities**: 238 | **Secrets**: 6
 
 ### Known Vulnerabilities (OSV)
 - **[MEDIUM] `GHSA-2326-pfpj-vx3h`** `lexical-core` `0.7.6` (fixed: `none`, UNREACHABLE_DORMANT)
@@ -274,7 +274,7 @@ Showing top 60 representative components out of 149 across 4 module group(s):
 - `chrono` `0.4.38` (cargo, `wasm-wrappers/fdw/notion_fdw/Cargo.toml`)
 - `chrono` `0.4.38` (cargo, `wasm-wrappers/fdw/paddle_fdw/Cargo.toml`)
 - `chrono` `0.4.38` (cargo, `wasm-wrappers/fdw/shopify_fdw/Cargo.toml`)
-- ... (+1102 more dependencies)
+- ... (+1104 more dependencies)
 
 ## Section 7: Code-to-Cloud Deployment Traceability
 

@@ -1,8 +1,8 @@
 {
   "org": "PostHog",
   "repository": "posthog-android",
-  "sha": "802a74667cbbe88d5613a9578467e259146981e5",
-  "analyzed_at": "2026-12-20T13:14:07Z",
+  "sha": "8a772db9c4e9a09ef3dc117ee8ceedadbb133f3f",
+  "analyzed_at": "2026-12-27T14:11:42Z",
   "workflows": [
     {
       "id": "app-functions-e2e.yml",
@@ -473,9 +473,18 @@
           "id": "prepare-release",
           "name": "Prepare release",
           "runner": "ubuntu-latest",
-          "steps_count": 11,
+          "steps_count": 13,
           "needs": [
             "check-changesets"
+          ]
+        },
+        {
+          "id": "dry-release",
+          "name": "Dry release",
+          "runner": "ubuntu-latest",
+          "steps_count": 6,
+          "needs": [
+            "prepare-release"
           ]
         },
         {
@@ -484,7 +493,8 @@
           "runner": "unspecified",
           "steps_count": 0,
           "needs": [
-            "prepare-release"
+            "prepare-release",
+            "dry-release"
           ]
         },
         {
@@ -503,6 +513,7 @@
           "steps_count": 19,
           "needs": [
             "prepare-release",
+            "dry-release",
             "notify-approval-needed"
           ]
         },
@@ -528,10 +539,10 @@
         }
       ],
       "dag_metrics": {
-        "node_count": 7,
-        "edge_count": 9,
+        "node_count": 8,
+        "edge_count": 12,
         "is_valid_dag": true,
-        "max_depth": 4
+        "max_depth": 5
       },
       "cross_workflow_edges": [
         {
@@ -544,28 +555,38 @@
       "blast_radius": {
         "betweenness_centrality": {
           "check-changesets": 0.0,
-          "notify-approval-needed": 0.133333,
+          "dry-release": 0.0,
+          "notify-approval-needed": 0.142857,
           "notify-rejected": 0.0,
           "notify-released": 0.0,
-          "prepare-release": 0.166667,
+          "prepare-release": 0.142857,
           "preserve-slack-thread": 0.0,
-          "release": 0.066667
+          "release": 0.071429
         },
         "pagerank": {
-          "check-changesets": 0.078236,
-          "notify-approval-needed": 0.139751,
-          "notify-rejected": 0.179948,
-          "notify-released": 0.179948,
-          "prepare-release": 0.144737,
-          "preserve-slack-thread": 0.107933,
-          "release": 0.169447
+          "check-changesets": 0.063281,
+          "dry-release": 0.09645,
+          "notify-approval-needed": 0.137442,
+          "notify-rejected": 0.163311,
+          "notify-released": 0.163311,
+          "prepare-release": 0.11707,
+          "preserve-slack-thread": 0.092487,
+          "release": 0.166648
         },
         "downstream_impact": {
           "check-changesets": [
+            "dry-release",
             "notify-approval-needed",
             "notify-rejected",
             "notify-released",
             "prepare-release",
+            "preserve-slack-thread",
+            "release"
+          ],
+          "dry-release": [
+            "notify-approval-needed",
+            "notify-rejected",
+            "notify-released",
             "preserve-slack-thread",
             "release"
           ],
@@ -578,6 +599,7 @@
           "notify-rejected": [],
           "notify-released": [],
           "prepare-release": [
+            "dry-release",
             "notify-approval-needed",
             "notify-rejected",
             "notify-released",
@@ -591,15 +613,16 @@
           ]
         },
         "critical_nodes": [
-          "prepare-release",
           "notify-approval-needed",
+          "prepare-release",
           "release",
           "notify-rejected",
           "notify-released",
+          "dry-release",
           "preserve-slack-thread",
           "check-changesets"
         ],
-        "max_blast_radius": 6
+        "max_blast_radius": 7
       },
       "anti_patterns": [
         {
@@ -609,9 +632,20 @@
           "message": "MEDIUM: Workflow installs dependencies without 'actions/cache' or setup action caching.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/release.yml",
-          "start_line": 73,
-          "end_line": 90,
+          "start_line": 150,
+          "end_line": 167,
           "remediation": "Enable built-in caching on setup-* actions (e.g., cache: 'pip' or 'npm') or add an explicit actions/cache step."
+        },
+        {
+          "rule_id": "ATRUSS-PIPE-009",
+          "type": "TEMPLATE_INJECTION",
+          "severity": "CRITICAL",
+          "message": "Job 'dry-release' step 5 interpolates untrusted event context or writes untrusted data to $GITHUB_ENV/$GITHUB_PATH.",
+          "entity_type": "PIPELINE",
+          "file_source": ".github/workflows/release.yml",
+          "start_line": 297,
+          "end_line": 342,
+          "remediation": "Pass untrusted GitHub context values through intermediate step 'env:' variables, quote shell expansions, and avoid writing untrusted data to $GITHUB_ENV or $GITHUB_PATH."
         },
         {
           "rule_id": "ATRUSS-PIPE-012",
@@ -620,8 +654,8 @@
           "message": "Job 'check-changesets' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/release.yml",
-          "start_line": 20,
-          "end_line": 43,
+          "start_line": 26,
+          "end_line": 49,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         },
         {
@@ -631,8 +665,8 @@
           "message": "Job 'prepare-release' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/release.yml",
-          "start_line": 46,
-          "end_line": 172,
+          "start_line": 52,
+          "end_line": 249,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         },
         {
@@ -642,8 +676,8 @@
           "message": "Job 'release' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/release.yml",
-          "start_line": 207,
-          "end_line": 460,
+          "start_line": 399,
+          "end_line": 652,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         },
         {
@@ -653,8 +687,8 @@
           "message": "Job 'notify-rejected' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/release.yml",
-          "start_line": 461,
-          "end_line": 499,
+          "start_line": 653,
+          "end_line": 691,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         },
         {
@@ -664,8 +698,8 @@
           "message": "Job 'notify-released' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/release.yml",
-          "start_line": 501,
-          "end_line": 518,
+          "start_line": 693,
+          "end_line": 710,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         }
       ]

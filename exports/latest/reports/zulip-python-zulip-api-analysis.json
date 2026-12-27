@@ -1,18 +1,18 @@
 {
   "repository": "zulip/python-zulip-api",
-  "sha": "e87ec713c5335ce36c3a9002be81f6776478750a",
+  "sha": "65705ebaa615d7554498727f8cb4e2650ce6118b",
   "ecosystem": "Python",
   "metrics": {
-    "files_analyzed": 208,
-    "loc": 27207,
-    "sloc": 21261,
+    "files_analyzed": 209,
+    "loc": 27307,
+    "sloc": 21333,
     "component_count": 10,
     "avg_cyclomatic_complexity": 2.42,
     "max_cyclomatic_complexity": 84,
     "ast_engine": "tree-sitter",
     "avg_cognitive_complexity": 2.31,
     "max_cognitive_complexity": 199,
-    "duplication_pct": 70.71,
+    "duplication_pct": 70.72,
     "dead_code_count": 9,
     "dead_code_symbols": [
       {
@@ -82,9 +82,9 @@
       },
       {
         "file": "zulip/zulip/__init__.py",
-        "loc": 1852,
-        "cyclomatic": 129,
-        "cognitive": 211
+        "loc": 1919,
+        "cyclomatic": 135,
+        "cognitive": 218
       },
       {
         "file": "zulip/integrations/bridge_with_matrix/matrix_bridge.py",
@@ -202,7 +202,7 @@
       },
       {
         "file": "zulip/integrations/bridge_with_irc/irc_mirror_backend.py",
-        "loc": 147,
+        "loc": 155,
         "cyclomatic": 17,
         "cognitive": 27
       },
@@ -272,6 +272,11 @@
       {
         "source_file": "packaged_helloworld/setup.py",
         "target_symbol": "setup",
+        "confidence": 0.5
+      },
+      {
+        "source_file": "tools/ci/sitecustomize.py",
+        "target_symbol": "multiprocessing",
         "confidence": 0.5
       },
       {
@@ -417,6 +422,11 @@
       {
         "source_file": "zulip/integrations/bridge_with_irc/irc_mirror_backend.py",
         "target_symbol": "call_on_each_message",
+        "confidence": 0.8
+      },
+      {
+        "source_file": "zulip/integrations/bridge_with_irc/irc_mirror_backend.py",
+        "target_symbol": "ensure_session",
         "confidence": 0.8
       },
       {
@@ -703,16 +713,6 @@
         "source_file": "zulip/integrations/bridge_with_matrix/matrix_bridge.py",
         "target_symbol": "parse_args",
         "confidence": 0.8
-      },
-      {
-        "source_file": "zulip/integrations/bridge_with_matrix/matrix_bridge.py",
-        "target_symbol": "re",
-        "confidence": 0.5
-      },
-      {
-        "source_file": "zulip/integrations/bridge_with_matrix/matrix_bridge.py",
-        "target_symbol": "read",
-        "confidence": 0.8
       }
     ],
     "test_file_count": 150,
@@ -755,6 +755,18 @@
                   "os": "noble",
                   "legacy_client_interface": "8",
                   "server_version": "refs/tags/8.5"
+                },
+                {
+                  "docker_image": "zulip/ci:trixie",
+                  "name": "Debian 13 (Python 3.13, backend)",
+                  "os": "trixie",
+                  "server_version": "refs/tags/12.7"
+                },
+                {
+                  "docker_image": "zulip/ci:resolute",
+                  "name": "Ubuntu 26.04 (Python 3.14, backend)",
+                  "os": "resolute",
+                  "server_version": "refs/tags/13.5"
                 }
               ]
             }
@@ -792,7 +804,7 @@
             },
             {
               "name": "Run documentation and api tests",
-              "run": "cd server\nsource tools/ci/activate-venv\n./tools/test-api\n",
+              "run": "cd server\nsource tools/ci/activate-venv\n# Switch multiprocessing to the fork start method, using\n# tools/ci/sitecustomize.py from python-zulip-api.\nPYTHONPATH=\"$PWD/../api/tools/ci\" ./tools/test-api\n",
               "env": {
                 "LEGACY_CLIENT_INTERFACE_FROM_SERVER_DOCS_VERSION": "${{ matrix.legacy_client_interface }}"
               }
@@ -835,8 +847,8 @@
           "message": "MEDIUM: Workflow installs dependencies without 'actions/cache' or setup action caching.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/zulip-ci.yml",
-          "start_line": 78,
-          "end_line": 83,
+          "start_line": 88,
+          "end_line": 93,
           "remediation": "Enable built-in caching on setup-* actions (e.g., cache: 'pip' or 'npm') or add an explicit actions/cache step."
         },
         {
@@ -847,7 +859,7 @@
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/zulip-ci.yml",
           "start_line": 18,
-          "end_line": 98,
+          "end_line": 110,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         }
       ],
@@ -892,7 +904,7 @@
             },
             {
               "name": "Install dependencies",
-              "run": "tools/provision --force"
+              "run": "tools/provision"
             },
             {
               "name": "Running Test-Suite",
@@ -912,7 +924,10 @@
               "python-version": [
                 "3.10",
                 "3.11",
-                "3.12"
+                "3.12",
+                "3.13",
+                "3.14",
+                "3.15"
               ]
             }
           },
@@ -929,7 +944,7 @@
             },
             {
               "name": "Install dependencies",
-              "run": "python tools/provision --force"
+              "run": "python tools/provision"
             },
             {
               "if": "runner.os == 'Linux'",
@@ -1110,24 +1125,24 @@
     }
   ],
   "scorecard": {
-    "overall_score": 47.52,
+    "overall_score": 47.45,
     "overall_grade": "F",
-    "technical_debt_score": 52.48,
-    "remediation_hours": 174.01,
+    "technical_debt_score": 52.55,
+    "remediation_hours": 175.03,
     "dimensions": {
       "code_quality": {
         "name": "Code Quality",
         "score": 32.0,
         "grade": "F",
         "weight": 0.2,
-        "details": "avg_cc=2.42, max_cc=84, duplication=70.71%, dead_code=9"
+        "details": "avg_cc=2.42, max_cc=84, duplication=70.72%, dead_code=9"
       },
       "security": {
         "name": "Security",
         "score": 0.0,
         "grade": "F",
         "weight": 0.2,
-        "details": "vulnerabilities=116, secrets=4, pipeline_security_findings=1"
+        "details": "vulnerabilities=117, secrets=4, pipeline_security_findings=1"
       },
       "maintainability": {
         "name": "Maintainability",
@@ -1145,10 +1160,10 @@
       },
       "dependency_health": {
         "name": "Dependency Health",
-        "score": 77.11,
+        "score": 76.67,
         "grade": "C",
         "weight": 0.15,
-        "details": "dependencies=38, outdated=0, vulnerable=6, has_lockfile=False"
+        "details": "dependencies=36, outdated=0, vulnerable=6, has_lockfile=False"
       },
       "pipeline_health": {
         "name": "Pipeline Health",
@@ -1186,38 +1201,12 @@
       ]
     },
     {
-      "name": "crayons",
-      "version": "",
-      "ecosystem": "PyPI",
-      "purl": "pkg:pypi/crayons",
-      "manifest_file": "requirements.txt",
-      "line": 2,
-      "is_direct": true,
-      "license": null,
-      "is_outdated": false,
-      "latest_version": null,
-      "vulnerability_ids": []
-    },
-    {
       "name": "twine",
       "version": "",
       "ecosystem": "PyPI",
       "purl": "pkg:pypi/twine",
       "manifest_file": "requirements.txt",
-      "line": 3,
-      "is_direct": true,
-      "license": null,
-      "is_outdated": false,
-      "latest_version": null,
-      "vulnerability_ids": []
-    },
-    {
-      "name": "mock",
-      "version": "",
-      "ecosystem": "PyPI",
-      "purl": "pkg:pypi/mock",
-      "manifest_file": "requirements.txt",
-      "line": 4,
+      "line": 2,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -1230,7 +1219,7 @@
       "ecosystem": "PyPI",
       "purl": "pkg:pypi/pytest",
       "manifest_file": "requirements.txt",
-      "line": 5,
+      "line": 3,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -1246,7 +1235,7 @@
       "ecosystem": "PyPI",
       "purl": "pkg:pypi/pytest-cov",
       "manifest_file": "requirements.txt",
-      "line": 6,
+      "line": 4,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -1259,7 +1248,7 @@
       "ecosystem": "PyPI",
       "purl": "pkg:pypi/ruff@0.2.2",
       "manifest_file": "requirements.txt",
-      "line": 7,
+      "line": 5,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -1272,7 +1261,7 @@
       "ecosystem": "PyPI",
       "purl": "pkg:pypi/zulint",
       "manifest_file": "requirements.txt",
-      "line": 11,
+      "line": 9,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -1285,7 +1274,7 @@
       "ecosystem": "PyPI",
       "purl": "pkg:pypi/mypy@1.8.0",
       "manifest_file": "requirements.txt",
-      "line": 12,
+      "line": 10,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -1298,7 +1287,7 @@
       "ecosystem": "PyPI",
       "purl": "pkg:pypi/types-httplib2",
       "manifest_file": "requirements.txt",
-      "line": 13,
+      "line": 11,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -1311,7 +1300,7 @@
       "ecosystem": "PyPI",
       "purl": "pkg:pypi/types-python-dateutil",
       "manifest_file": "requirements.txt",
-      "line": 14,
+      "line": 12,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -1324,7 +1313,7 @@
       "ecosystem": "PyPI",
       "purl": "pkg:pypi/types-pytz",
       "manifest_file": "requirements.txt",
-      "line": 15,
+      "line": 13,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -1337,7 +1326,7 @@
       "ecosystem": "PyPI",
       "purl": "pkg:pypi/types-requests",
       "manifest_file": "requirements.txt",
-      "line": 16,
+      "line": 14,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -1350,7 +1339,7 @@
       "ecosystem": "PyPI",
       "purl": "pkg:pypi/gitlint@0.13.0",
       "manifest_file": "requirements.txt",
-      "line": 17,
+      "line": 15,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -1543,6 +1532,7 @@
       "is_outdated": false,
       "latest_version": null,
       "vulnerability_ids": [
+        "GHSA-237m-2qxv-ww7c",
         "GHSA-3cv6-jpf6-8222",
         "GHSA-3xr8-qfvj-9p9j",
         "GHSA-46cm-pfwv-cgf8",
@@ -1932,7 +1922,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_CI",
       "manifest_file": "requirements.txt",
-      "line": 5
+      "line": 3
     },
     {
       "id": "PYSEC-2026-1845",
@@ -1945,7 +1935,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_CI",
       "manifest_file": "requirements.txt",
-      "line": 5
+      "line": 3
     },
     {
       "id": "GHSA-w4pr-4vjg-hffh",
@@ -2154,6 +2144,19 @@
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "zulip/integrations/hg/requirements.txt",
       "line": 1
+    },
+    {
+      "id": "GHSA-237m-2qxv-ww7c",
+      "package": "litellm",
+      "purl": "pkg:pypi/litellm",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "zulip/integrations/litellm/requirements.txt",
+      "line": 2
     },
     {
       "id": "GHSA-3cv6-jpf6-8222",
@@ -3338,7 +3341,7 @@
       "rule_id": "ATRUSS-ARCH-005",
       "type": "COMPLEXITY_THRESHOLD",
       "severity": "MEDIUM",
-      "message": "Repository duplication_pct (70.71) exceeds policy threshold (15.0).",
+      "message": "Repository duplication_pct (70.72) exceeds policy threshold (15.0).",
       "source_component": "zulip/integrations/perforce/git_p4.py",
       "target_component": "duplication_pct",
       "source_layer": "REPOSITORY",

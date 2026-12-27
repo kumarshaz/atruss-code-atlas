@@ -104,7 +104,7 @@ flowchart LR
     classDef atlasJob fill:#171c22,stroke:#8d9199,stroke-width:1px,color:#dfe3eb
     classDef atlasTarget fill:#005227,stroke:#8bd99b,stroke-width:1.5px,color:#a7f6b6
     subgraph code_modules["Code Modules"]
-        mod_5baaafbf_e249_4953_a514_3f63668173c3["5baaafbf-e249-4953-a514-3f63668173c3"]:::atlasCategory
+        mod_42291adf_1b85_4d75_8df4_a68b2d7c1924["42291adf-1b85-4d75-8df4-a68b2d7c1924"]:::atlasCategory
     end
     subgraph ci_jobs["CI/CD Jobs"]
         job_beta_release_yml_beta_version["beta-release.yml#beta-version"]:::atlasJob
@@ -120,22 +120,22 @@ flowchart LR
     end
     job_beta_release_yml_publish -->|DEPLOYS_TO| env_npm_publish_beta
     job_release_yml_publish -->|DEPLOYS_TO| env_npm_publish
-    mod_5baaafbf_e249_4953_a514_3f63668173c3 -->|BUILT_BY| job_beta_release_yml_beta_version
-    mod_5baaafbf_e249_4953_a514_3f63668173c3 -->|BUILT_BY| job_ci_yml_conformance
-    mod_5baaafbf_e249_4953_a514_3f63668173c3 -->|BUILT_BY| job_zizmor_yml_zizmor
-    mod_5baaafbf_e249_4953_a514_3f63668173c3 -->|DEPLOYED_BY| job_beta_release_yml_preparation
-    mod_5baaafbf_e249_4953_a514_3f63668173c3 -->|DEPLOYED_BY| job_beta_release_yml_publish
-    mod_5baaafbf_e249_4953_a514_3f63668173c3 -->|DEPLOYED_BY| job_release_yml_publish
+    mod_42291adf_1b85_4d75_8df4_a68b2d7c1924 -->|BUILT_BY| job_beta_release_yml_beta_version
+    mod_42291adf_1b85_4d75_8df4_a68b2d7c1924 -->|BUILT_BY| job_ci_yml_conformance
+    mod_42291adf_1b85_4d75_8df4_a68b2d7c1924 -->|BUILT_BY| job_zizmor_yml_zizmor
+    mod_42291adf_1b85_4d75_8df4_a68b2d7c1924 -->|DEPLOYED_BY| job_beta_release_yml_preparation
+    mod_42291adf_1b85_4d75_8df4_a68b2d7c1924 -->|DEPLOYED_BY| job_beta_release_yml_publish
+    mod_42291adf_1b85_4d75_8df4_a68b2d7c1924 -->|DEPLOYED_BY| job_release_yml_publish
 ```
 
 - `beta-release.yml#publish` (ci_job) --[DEPLOYS_TO]--> `npm-publish-beta` (environment)
 - `release.yml#publish` (ci_job) --[DEPLOYS_TO]--> `npm-publish` (environment)
-- `5baaafbf-e249-4953-a514-3f63668173c3` (code_module) --[BUILT_BY]--> `beta-release.yml#beta-version` (ci_job)
-- `5baaafbf-e249-4953-a514-3f63668173c3` (code_module) --[BUILT_BY]--> `ci.yml#conformance` (ci_job)
-- `5baaafbf-e249-4953-a514-3f63668173c3` (code_module) --[BUILT_BY]--> `zizmor.yml#zizmor` (ci_job)
-- `5baaafbf-e249-4953-a514-3f63668173c3` (code_module) --[DEPLOYED_BY]--> `beta-release.yml#preparation` (ci_job)
-- `5baaafbf-e249-4953-a514-3f63668173c3` (code_module) --[DEPLOYED_BY]--> `beta-release.yml#publish` (ci_job)
-- `5baaafbf-e249-4953-a514-3f63668173c3` (code_module) --[DEPLOYED_BY]--> `release.yml#publish` (ci_job)
+- `42291adf-1b85-4d75-8df4-a68b2d7c1924` (code_module) --[BUILT_BY]--> `beta-release.yml#beta-version` (ci_job)
+- `42291adf-1b85-4d75-8df4-a68b2d7c1924` (code_module) --[BUILT_BY]--> `ci.yml#conformance` (ci_job)
+- `42291adf-1b85-4d75-8df4-a68b2d7c1924` (code_module) --[BUILT_BY]--> `zizmor.yml#zizmor` (ci_job)
+- `42291adf-1b85-4d75-8df4-a68b2d7c1924` (code_module) --[DEPLOYED_BY]--> `beta-release.yml#preparation` (ci_job)
+- `42291adf-1b85-4d75-8df4-a68b2d7c1924` (code_module) --[DEPLOYED_BY]--> `beta-release.yml#publish` (ci_job)
+- `42291adf-1b85-4d75-8df4-a68b2d7c1924` (code_module) --[DEPLOYED_BY]--> `release.yml#publish` (ci_job)
 
 
 ## CI/CD Pipeline Topology

@@ -138,6 +138,22 @@
               "help": {
                 "text": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
               }
+            },
+            {
+              "id": "GHSA-fchq-xxfc-3c5m",
+              "name": "VULNERABILITY_GHSA-fchq-xxfc-3c5m",
+              "shortDescription": {
+                "text": "Known vulnerability GHSA-fchq-xxfc-3c5m affecting hono."
+              },
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "properties": {
+                "tags": [
+                  "atruss",
+                  "vulnerability"
+                ]
+              }
             }
           ]
         }
@@ -846,10 +862,62 @@
           }
         },
         {
+          "ruleId": "GHSA-fchq-xxfc-3c5m",
+          "level": "warning",
+          "message": {
+            "text": "[GHSA-fchq-xxfc-3c5m] hono 4.13.16: Vulnerable package hono"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "package.json",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 71,
+                  "endLine": 71
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "MEDIUM",
+            "category": "vulnerability",
+            "repository": "harness/mcp-server"
+          }
+        },
+        {
+          "ruleId": "GHSA-fchq-xxfc-3c5m",
+          "level": "warning",
+          "message": {
+            "text": "[GHSA-fchq-xxfc-3c5m] hono 4.13.18: Vulnerable package hono"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "pnpm-lock.yaml",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 1038,
+                  "endLine": 1038
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "MEDIUM",
+            "category": "vulnerability",
+            "repository": "harness/mcp-server"
+          }
+        },
+        {
           "ruleId": "ATRUSS-ARCH-005",
           "level": "warning",
           "message": {
-            "text": "Repository duplication_pct (95.74) exceeds policy threshold (15.0)."
+            "text": "Repository duplication_pct (95.73) exceeds policy threshold (15.0)."
           },
           "locations": [
             {
@@ -901,7 +969,7 @@
           "ruleId": "ATRUSS-ARCH-005",
           "level": "warning",
           "message": {
-            "text": "Repository max_cyclomatic_complexity (236.0) exceeds policy threshold (20.0)."
+            "text": "Repository max_cyclomatic_complexity (237.0) exceeds policy threshold (20.0)."
           },
           "locations": [
             {

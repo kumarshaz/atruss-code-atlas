@@ -6,7 +6,7 @@ description: Arc42 and Pipeline report for PostHog/context-mill
 # Repository Architecture Analysis: PostHog/context-mill
 
 ## Metadata
-- **SHA**: `ea0dc067dda350e93420cdecca6ca4965f5ce42e`
+- **SHA**: `0c0a036e569e448f8db9117ca1ef64a343933bce`
 - **Primary Ecosystem**: JavaScript/TypeScript
 
 ## Quality Metrics
@@ -16,24 +16,24 @@ description: Arc42 and Pipeline report for PostHog/context-mill
 - **component_count**: 232
 - **dead_code_count**: 17
 - **dead_code_symbols**: 17 entry(ies)
-- **duplication_pct**: 68.71
+- **duplication_pct**: 68.78
 - **file_complexities**: 25 entry(ies)
-- **files_analyzed**: 429
+- **files_analyzed**: 430
 - **fitness_passed**: False
 - **fitness_violation_count**: 20
 - **framework**: Next.js
 - **import_edges**: 100 entry(ies)
-- **loc**: 32264
+- **loc**: 32419
 - **max_cognitive_complexity**: 139
 - **max_cyclomatic_complexity**: 75
-- **sloc**: 25739
-- **test_file_count**: 53
+- **sloc**: 25863
+- **test_file_count**: 54
 
 # Architecture: PostHog/context-mill
 
 ## Context
 - **Repository**: `PostHog/context-mill`
-- **SHA**: `ea0dc067dda350e93420cdecca6ca4965f5ce42e`
+- **SHA**: `0c0a036e569e448f8db9117ca1ef64a343933bce`
 - **Ecosystem**: JavaScript/TypeScript
 - **Framework**: Next.js
 
@@ -141,17 +141,17 @@ Showing top 60 representative components out of 232 across 2 module group(s):
 
 ## 6-Dimension Repository Scorecard
 
-- **Overall Grade**: `F` (32.16/100)
-- **Technical Debt Score**: 67.84
-- **Estimated Remediation Effort**: 3453.95h
+- **Overall Grade**: `F` (32.14/100)
+- **Technical Debt Score**: 67.86
+- **Estimated Remediation Effort**: 3537.97h
 
 | Dimension | Grade | Score | Weight | Details |
 | :--- | :---: | :---: | :---: | :--- |
-| Code Quality | `F` | 30.00 | 0.20 | avg_cc=3.00, max_cc=75, duplication=68.71%, dead_code=17 |
-| Dependency Health | `A` | 96.39 | 0.15 | dependencies=13947, outdated=0, vulnerable=1006, has_lockfile=True |
+| Code Quality | `F` | 30.00 | 0.20 | avg_cc=3.00, max_cc=75, duplication=68.78%, dead_code=17 |
+| Dependency Health | `A` | 96.28 | 0.15 | dependencies=13947, outdated=0, vulnerable=1039, has_lockfile=True |
 | Maintainability | `F` | 0.00 | 0.15 | avg_cognitive=3.09, max_cognitive=139, fitness_violations=20, oversized_files=2 |
 | Pipeline Health | `F` | 8.00 | 0.15 | workflows=8, operational_antipatterns=15, parallel_branches=True |
-| Security | `F` | 0.00 | 0.20 | vulnerabilities=3351, secrets=0, pipeline_security_findings=4 |
+| Security | `F` | 0.00 | 0.20 | vulnerabilities=3435, secrets=0, pipeline_security_findings=4 |
 | Test Coverage | `C` | 70.00 | 0.15 | coverage=unavailable, ci_test_job=True, test_files_detected=True |
 
 ## Architecture Fitness & Workspace Boundaries
@@ -173,13 +173,13 @@ Showing top 60 representative components out of 232 across 2 module group(s):
 - **[HIGH] `ATRUSS-ARCH-004` (CIRCULAR_DEPENDENCY)**: Circular dependency detected between architectural components. (ErrorBoundary -> Layout -> ErrorBoundary)
 - **[HIGH] `ATRUSS-ARCH-004` (CIRCULAR_DEPENDENCY)**: Circular dependency detected between architectural components. (HomeScreen -> RootNavigator -> HomeScreen)
 - **[HIGH] `ATRUSS-ARCH-004` (CIRCULAR_DEPENDENCY)**: Circular dependency detected between architectural components. (ProfileScreen -> RootNavigator -> ProfileScreen)
-- **[MEDIUM] `ATRUSS-ARCH-005` (COMPLEXITY_THRESHOLD)**: Repository duplication_pct (68.71) exceeds policy threshold (15.0).
+- **[MEDIUM] `ATRUSS-ARCH-005` (COMPLEXITY_THRESHOLD)**: Repository duplication_pct (68.78) exceeds policy threshold (15.0).
 - **[MEDIUM] `ATRUSS-ARCH-005` (COMPLEXITY_THRESHOLD)**: Repository max_cognitive_complexity (139.0) exceeds policy threshold (25.0).
 - **[MEDIUM] `ATRUSS-ARCH-005` (COMPLEXITY_THRESHOLD)**: Repository max_cyclomatic_complexity (75.0) exceeds policy threshold (20.0).
 
 ## Supply Chain Dependencies, Vulnerabilities & Secrets
 
-- **Dependencies Parsed**: 13947 | **Vulnerabilities**: 3351 | **Secrets**: 0
+- **Dependencies Parsed**: 13947 | **Vulnerabilities**: 3435 | **Secrets**: 0
 
 ### Known Vulnerabilities (OSV)
 - **[MEDIUM] `EEF-CVE-2026-105659`** `bandit` `1.5` (fixed: `none`, UNREACHABLE_DORMANT)

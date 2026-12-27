@@ -1,24 +1,24 @@
 {
   "repository": "TryGhost/migrate",
-  "sha": "e32b2f68c4126d7fb7729f40f7927e234ea2e205",
+  "sha": "4281406ba9549d7d61e349954f77dbed9fddc1c0",
   "ecosystem": "JavaScript/TypeScript",
   "metrics": {
-    "files_analyzed": 566,
-    "loc": 111721,
-    "sloc": 94612,
+    "files_analyzed": 568,
+    "loc": 112278,
+    "sloc": 94984,
     "component_count": 40,
-    "avg_cyclomatic_complexity": 3.7,
+    "avg_cyclomatic_complexity": 3.65,
     "max_cyclomatic_complexity": 147,
     "ast_engine": "tree-sitter",
-    "avg_cognitive_complexity": 4.15,
+    "avg_cognitive_complexity": 4.13,
     "max_cognitive_complexity": 204,
-    "duplication_pct": 90.05,
+    "duplication_pct": 89.64,
     "dead_code_count": 10,
     "dead_code_symbols": [
       {
         "name": "AssetCacheOptions",
         "file": "packages/mg-assetscraper-db/src/lib/types.ts",
-        "line": 172
+        "line": 203
       },
       {
         "name": "urlFields",
@@ -74,6 +74,12 @@
         "cognitive": 392
       },
       {
+        "file": "packages/mg-assetscraper-db/src/lib/AssetScraper.ts",
+        "loc": 1487,
+        "cyclomatic": 199,
+        "cognitive": 280
+      },
+      {
         "file": "packages/mg-context/src/lib/MigrateContext.ts",
         "loc": 1447,
         "cyclomatic": 180,
@@ -84,12 +90,6 @@
         "loc": 728,
         "cyclomatic": 98,
         "cognitive": 207
-      },
-      {
-        "file": "packages/mg-assetscraper-db/src/lib/AssetScraper.ts",
-        "loc": 1093,
-        "cyclomatic": 155,
-        "cognitive": 185
       },
       {
         "file": "packages/mg-clean-html/src/lib/process.ts",
@@ -117,9 +117,9 @@
       },
       {
         "file": "packages/migrate/src/sources/substack.ts",
-        "loc": 594,
-        "cyclomatic": 70,
-        "cognitive": 139
+        "loc": 569,
+        "cyclomatic": 67,
+        "cognitive": 138
       },
       {
         "file": "packages/mg-context/src/lib/PostContext.ts",
@@ -135,33 +135,27 @@
       },
       {
         "file": "packages/migrate/src/sources/wp-api.ts",
-        "loc": 535,
-        "cyclomatic": 65,
-        "cognitive": 110
+        "loc": 503,
+        "cyclomatic": 62,
+        "cognitive": 109
       },
       {
         "file": "packages/migrate/src/sources/wp-xml.ts",
-        "loc": 470,
-        "cyclomatic": 63,
-        "cognitive": 107
+        "loc": 438,
+        "cyclomatic": 60,
+        "cognitive": 106
       },
       {
         "file": "packages/migrate/src/sources/squarespace.ts",
-        "loc": 443,
-        "cyclomatic": 56,
-        "cognitive": 105
+        "loc": 416,
+        "cyclomatic": 53,
+        "cognitive": 104
       },
       {
         "file": "packages/migrate/src/sources/tinynews.ts",
-        "loc": 425,
-        "cyclomatic": 52,
-        "cognitive": 102
-      },
-      {
-        "file": "packages/migrate/src/sources/blogger.ts",
-        "loc": 388,
-        "cyclomatic": 54,
-        "cognitive": 100
+        "loc": 398,
+        "cyclomatic": 49,
+        "cognitive": 101
       },
       {
         "file": "packages/mg-substack/src/lib/map.ts",
@@ -170,21 +164,21 @@
         "cognitive": 99
       },
       {
-        "file": "packages/migrate/src/sources/jekyll.ts",
-        "loc": 435,
-        "cyclomatic": 52,
-        "cognitive": 99
-      },
-      {
-        "file": "packages/migrate/src/sources/ghost.ts",
-        "loc": 418,
-        "cyclomatic": 52,
+        "file": "packages/migrate/src/sources/blogger.ts",
+        "loc": 364,
+        "cyclomatic": 51,
         "cognitive": 99
       },
       {
         "file": "packages/mg-linkfixer/src/lib/LinkFixer.ts",
         "loc": 359,
         "cyclomatic": 50,
+        "cognitive": 98
+      },
+      {
+        "file": "packages/migrate/src/sources/jekyll.ts",
+        "loc": 407,
+        "cyclomatic": 49,
         "cognitive": 98
       },
       {
@@ -201,20 +195,26 @@
       },
       {
         "file": "packages/migrate/src/sources/beehiiv.ts",
-        "loc": 440,
-        "cyclomatic": 52,
-        "cognitive": 96
+        "loc": 416,
+        "cyclomatic": 49,
+        "cognitive": 95
       },
       {
-        "file": "packages/migrate/src/sources/medium.ts",
-        "loc": 495,
-        "cyclomatic": 52,
+        "file": "packages/migrate/src/sources/ghost.ts",
+        "loc": 375,
+        "cyclomatic": 48,
         "cognitive": 94
       },
       {
         "file": "packages/mg-context/src/lib/SourceRecords.ts",
         "loc": 543,
         "cyclomatic": 77,
+        "cognitive": 93
+      },
+      {
+        "file": "packages/migrate/src/sources/medium.ts",
+        "loc": 470,
+        "cyclomatic": 49,
         "cognitive": 93
       }
     ],
@@ -636,6 +636,11 @@
       },
       {
         "source_file": "packages/listr-smart-renderer/src/lib/task-runner.ts",
+        "target_symbol": "TaskRunner",
+        "confidence": 0.5
+      },
+      {
+        "source_file": "packages/listr-smart-renderer/src/lib/task-runner.ts",
         "target_symbol": "TaskRunnerOptions",
         "confidence": 0.5
       },
@@ -648,6 +653,11 @@
         "source_file": "packages/listr-smart-renderer/src/lib/task-runner.ts",
         "target_symbol": "tasks",
         "confidence": 0.8
+      },
+      {
+        "source_file": "packages/listr-smart-renderer/src/lib/types.ts",
+        "target_symbol": "Listr",
+        "confidence": 0.5
       },
       {
         "source_file": "packages/listr-smart-renderer/src/lib/types.ts",
@@ -708,19 +718,9 @@
         "source_file": "packages/listr-smart-renderer/src/lib/utils.ts",
         "target_symbol": "index",
         "confidence": 0.8
-      },
-      {
-        "source_file": "packages/listr-smart-renderer/src/lib/utils.ts",
-        "target_symbol": "length",
-        "confidence": 0.8
-      },
-      {
-        "source_file": "packages/listr-smart-renderer/src/lib/utils.ts",
-        "target_symbol": "logSymbols",
-        "confidence": 0.5
       }
     ],
-    "test_file_count": 338,
+    "test_file_count": 341,
     "framework": "TypeScript",
     "fitness_passed": false,
     "fitness_violation_count": 3
@@ -1124,7 +1124,7 @@
   ],
   "architecture_components": [
     {
-      "name": "1523c8b6-232d-4928-9c55-225f7465b448",
+      "name": "7cb57be9-4c42-4585-ac6d-126d1371706b",
       "type": "MODULE",
       "file": "package.json",
       "ecosystem": "react_ts_js",
@@ -1405,31 +1405,31 @@
     }
   ],
   "scorecard": {
-    "overall_score": 44.48,
+    "overall_score": 44.52,
     "overall_grade": "F",
-    "technical_debt_score": 55.52,
-    "remediation_hours": 161.39,
+    "technical_debt_score": 55.48,
+    "remediation_hours": 164.3,
     "dimensions": {
       "code_quality": {
         "name": "Code Quality",
-        "score": 27.2,
+        "score": 27.4,
         "grade": "F",
         "weight": 0.2,
-        "details": "avg_cc=3.70, max_cc=147, duplication=90.05%, dead_code=10"
+        "details": "avg_cc=3.65, max_cc=147, duplication=89.64%, dead_code=10"
       },
       "security": {
         "name": "Security",
         "score": 0.0,
         "grade": "F",
         "weight": 0.2,
-        "details": "vulnerabilities=103, secrets=0, pipeline_security_findings=0"
+        "details": "vulnerabilities=106, secrets=0, pipeline_security_findings=0"
       },
       "maintainability": {
         "name": "Maintainability",
         "score": 37.0,
         "grade": "F",
         "weight": 0.15,
-        "details": "avg_cognitive=4.15, max_cognitive=204, fitness_violations=3, oversized_files=10"
+        "details": "avg_cognitive=4.13, max_cognitive=204, fitness_violations=3, oversized_files=10"
       },
       "test_coverage": {
         "name": "Test Coverage",
@@ -1457,9 +1457,9 @@
   "dependencies": [
     {
       "name": "@nx/js",
-      "version": "24.1.1",
+      "version": "24.2.1",
       "ecosystem": "npm",
-      "purl": "pkg:npm/%40nx/js@24.1.1",
+      "purl": "pkg:npm/%40nx/js@24.2.1",
       "manifest_file": "package.json",
       "line": 36,
       "is_direct": true,
@@ -1483,9 +1483,9 @@
     },
     {
       "name": "knip",
-      "version": "6.55.0",
+      "version": "6.58.0",
       "ecosystem": "npm",
-      "purl": "pkg:npm/knip@6.55.0",
+      "purl": "pkg:npm/knip@6.58.0",
       "manifest_file": "package.json",
       "line": 38,
       "is_direct": true,
@@ -1496,9 +1496,9 @@
     },
     {
       "name": "nx",
-      "version": "24.1.1",
+      "version": "24.2.1",
       "ecosystem": "npm",
-      "purl": "pkg:npm/nx@24.1.1",
+      "purl": "pkg:npm/nx@24.2.1",
       "manifest_file": "package.json",
       "line": 39,
       "is_direct": true,
@@ -1509,9 +1509,9 @@
     },
     {
       "name": "oxfmt",
-      "version": "0.82.0",
+      "version": "0.84.0",
       "ecosystem": "npm",
-      "purl": "pkg:npm/oxfmt@0.82.0",
+      "purl": "pkg:npm/oxfmt@0.84.0",
       "manifest_file": "package.json",
       "line": 40,
       "is_direct": true,
@@ -1522,9 +1522,9 @@
     },
     {
       "name": "oxlint",
-      "version": "1.97.0",
+      "version": "1.99.0",
       "ecosystem": "npm",
-      "purl": "pkg:npm/oxlint@1.97.0",
+      "purl": "pkg:npm/oxlint@1.99.0",
       "manifest_file": "package.json",
       "line": 41,
       "is_direct": true,
@@ -1576,9 +1576,9 @@
     },
     {
       "name": "cli-truncate",
-      "version": "6.2.0",
+      "version": "6.2.1",
       "ecosystem": "npm",
-      "purl": "pkg:npm/cli-truncate@6.2.0",
+      "purl": "pkg:npm/cli-truncate@6.2.1",
       "manifest_file": "packages/listr-smart-renderer/package.json",
       "line": 47,
       "is_direct": true,
@@ -1654,9 +1654,9 @@
     },
     {
       "name": "strip-ansi",
-      "version": "7.2.0",
+      "version": "8.0.0",
       "ecosystem": "npm",
-      "purl": "pkg:npm/strip-ansi@7.2.0",
+      "purl": "pkg:npm/strip-ansi@8.0.0",
       "manifest_file": "packages/listr-smart-renderer/package.json",
       "line": 53,
       "is_direct": true,
@@ -1836,9 +1836,9 @@
     },
     {
       "name": "file-type",
-      "version": "22.3.0",
+      "version": "22.4.0",
       "ecosystem": "npm",
-      "purl": "pkg:npm/file-type@22.3.0",
+      "purl": "pkg:npm/file-type@22.4.0",
       "manifest_file": "packages/mg-assetscraper-db/package.json",
       "line": 54,
       "is_direct": true,
@@ -2270,6 +2270,7 @@
       "vulnerability_ids": [
         "GHSA-374f-7chj-9948",
         "GHSA-3j7m-hmh3-9jmp",
+        "GHSA-8g6g-w2rq-xcmc",
         "GHSA-9mrh-v2v3-xpfm",
         "GHSA-c9rx-x947-fp3h",
         "GHSA-cgfm-xwp7-2cvr",
@@ -2457,6 +2458,7 @@
       "vulnerability_ids": [
         "GHSA-374f-7chj-9948",
         "GHSA-3j7m-hmh3-9jmp",
+        "GHSA-8g6g-w2rq-xcmc",
         "GHSA-9mrh-v2v3-xpfm",
         "GHSA-c9rx-x947-fp3h",
         "GHSA-cgfm-xwp7-2cvr",
@@ -2589,9 +2591,9 @@
     },
     {
       "name": "markdown-it-footnote",
-      "version": "4.0.0",
+      "version": "4.1.0",
       "ecosystem": "npm",
-      "purl": "pkg:npm/markdown-it-footnote@4.0.0",
+      "purl": "pkg:npm/markdown-it-footnote@4.1.0",
       "manifest_file": "packages/mg-buttondown/package.json",
       "line": 51,
       "is_direct": true,
@@ -2771,9 +2773,9 @@
     },
     {
       "name": "style-to-object",
-      "version": "2.0.2",
+      "version": "2.0.3",
       "ecosystem": "npm",
-      "purl": "pkg:npm/style-to-object@2.0.2",
+      "purl": "pkg:npm/style-to-object@2.0.3",
       "manifest_file": "packages/mg-clean-html/package.json",
       "line": 48,
       "is_direct": true,
@@ -3609,9 +3611,9 @@
     },
     {
       "name": "js-yaml",
-      "version": "5.6.0",
+      "version": "5.6.1",
       "ecosystem": "npm",
-      "purl": "pkg:npm/js-yaml@5.6.0",
+      "purl": "pkg:npm/js-yaml@5.6.1",
       "manifest_file": "packages/mg-jekyll-export/package.json",
       "line": 51,
       "is_direct": true,
@@ -4647,9 +4649,9 @@
     },
     {
       "name": "@inquirer/input",
-      "version": "7.0.0",
+      "version": "7.0.2",
       "ecosystem": "npm",
-      "purl": "pkg:npm/%40inquirer/input@7.0.0",
+      "purl": "pkg:npm/%40inquirer/input@7.0.2",
       "manifest_file": "packages/mg-stripe/package.json",
       "line": 50,
       "is_direct": true,
@@ -4660,9 +4662,9 @@
     },
     {
       "name": "@inquirer/prompts",
-      "version": "10.0.0",
+      "version": "10.0.2",
       "ecosystem": "npm",
-      "purl": "pkg:npm/%40inquirer/prompts@10.0.0",
+      "purl": "pkg:npm/%40inquirer/prompts@10.0.2",
       "manifest_file": "packages/mg-stripe/package.json",
       "line": 51,
       "is_direct": true,
@@ -4673,9 +4675,9 @@
     },
     {
       "name": "@inquirer/select",
-      "version": "7.0.0",
+      "version": "7.0.2",
       "ecosystem": "npm",
-      "purl": "pkg:npm/%40inquirer/select@7.0.0",
+      "purl": "pkg:npm/%40inquirer/select@7.0.2",
       "manifest_file": "packages/mg-stripe/package.json",
       "line": 52,
       "is_direct": true,
@@ -5155,6 +5157,7 @@
       "vulnerability_ids": [
         "GHSA-374f-7chj-9948",
         "GHSA-3j7m-hmh3-9jmp",
+        "GHSA-8g6g-w2rq-xcmc",
         "GHSA-9mrh-v2v3-xpfm",
         "GHSA-c9rx-x947-fp3h",
         "GHSA-cgfm-xwp7-2cvr",
@@ -5735,9 +5738,9 @@
     },
     {
       "name": "tldts",
-      "version": "7.6.9",
+      "version": "7.6.10",
       "ecosystem": "npm",
-      "purl": "pkg:npm/tldts@7.6.9",
+      "purl": "pkg:npm/tldts@7.6.10",
       "manifest_file": "packages/mg-wp-api/package.json",
       "line": 57,
       "is_direct": true,
@@ -5943,7 +5946,7 @@
       "ecosystem": "npm",
       "purl": "pkg:npm/%40types/node",
       "manifest_file": "packages/migrate/package.json",
-      "line": 30,
+      "line": 34,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -5956,7 +5959,7 @@
       "ecosystem": "npm",
       "purl": "pkg:npm/c8",
       "manifest_file": "packages/migrate/package.json",
-      "line": 31,
+      "line": 35,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -5969,7 +5972,7 @@
       "ecosystem": "npm",
       "purl": "pkg:npm/nock",
       "manifest_file": "packages/migrate/package.json",
-      "line": 32,
+      "line": 36,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -5982,7 +5985,7 @@
       "ecosystem": "npm",
       "purl": "pkg:npm/typescript",
       "manifest_file": "packages/migrate/package.json",
-      "line": 33,
+      "line": 37,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -5995,7 +5998,7 @@
       "ecosystem": "npm",
       "purl": "pkg:npm/%40tryghost/listr-smart-renderer",
       "manifest_file": "packages/migrate/package.json",
-      "line": 36,
+      "line": 40,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -6008,7 +6011,7 @@
       "ecosystem": "npm",
       "purl": "pkg:npm/%40tryghost/mg-assetscraper-db",
       "manifest_file": "packages/migrate/package.json",
-      "line": 37,
+      "line": 41,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -6021,7 +6024,7 @@
       "ecosystem": "npm",
       "purl": "pkg:npm/%40tryghost/mg-beehiiv",
       "manifest_file": "packages/migrate/package.json",
-      "line": 38,
+      "line": 42,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -6034,7 +6037,7 @@
       "ecosystem": "npm",
       "purl": "pkg:npm/%40tryghost/mg-beehiiv-members",
       "manifest_file": "packages/migrate/package.json",
-      "line": 39,
+      "line": 43,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -6047,7 +6050,7 @@
       "ecosystem": "npm",
       "purl": "pkg:npm/%40tryghost/mg-beehiiv-api",
       "manifest_file": "packages/migrate/package.json",
-      "line": 40,
+      "line": 44,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -6060,7 +6063,7 @@
       "ecosystem": "npm",
       "purl": "pkg:npm/%40tryghost/mg-beehiiv-api-members",
       "manifest_file": "packages/migrate/package.json",
-      "line": 41,
+      "line": 45,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -6073,7 +6076,7 @@
       "ecosystem": "npm",
       "purl": "pkg:npm/%40tryghost/mg-blogger",
       "manifest_file": "packages/migrate/package.json",
-      "line": 42,
+      "line": 46,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -6086,7 +6089,7 @@
       "ecosystem": "npm",
       "purl": "pkg:npm/%40tryghost/mg-buttondown",
       "manifest_file": "packages/migrate/package.json",
-      "line": 43,
+      "line": 47,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -6099,7 +6102,7 @@
       "ecosystem": "npm",
       "purl": "pkg:npm/%40tryghost/mg-chorus",
       "manifest_file": "packages/migrate/package.json",
-      "line": 44,
+      "line": 48,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -6112,7 +6115,7 @@
       "ecosystem": "npm",
       "purl": "pkg:npm/%40tryghost/mg-curated-export",
       "manifest_file": "packages/migrate/package.json",
-      "line": 45,
+      "line": 49,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -6125,7 +6128,7 @@
       "ecosystem": "npm",
       "purl": "pkg:npm/%40tryghost/mg-curated-members-csv",
       "manifest_file": "packages/migrate/package.json",
-      "line": 46,
+      "line": 50,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -6138,7 +6141,7 @@
       "ecosystem": "npm",
       "purl": "pkg:npm/%40tryghost/mg-fs-utils",
       "manifest_file": "packages/migrate/package.json",
-      "line": 47,
+      "line": 51,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -6151,7 +6154,7 @@
       "ecosystem": "npm",
       "purl": "pkg:npm/%40tryghost/mg-context",
       "manifest_file": "packages/migrate/package.json",
-      "line": 48,
+      "line": 52,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -6164,7 +6167,7 @@
       "ecosystem": "npm",
       "purl": "pkg:npm/%40tryghost/mg-ghost-api",
       "manifest_file": "packages/migrate/package.json",
-      "line": 49,
+      "line": 53,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -6177,7 +6180,7 @@
       "ecosystem": "npm",
       "purl": "pkg:npm/%40tryghost/mg-ghost-authors",
       "manifest_file": "packages/migrate/package.json",
-      "line": 50,
+      "line": 54,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -6190,7 +6193,7 @@
       "ecosystem": "npm",
       "purl": "pkg:npm/%40tryghost/mg-html-lexical",
       "manifest_file": "packages/migrate/package.json",
-      "line": 51,
+      "line": 55,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -6203,7 +6206,7 @@
       "ecosystem": "npm",
       "purl": "pkg:npm/%40tryghost/mg-jekyll-export",
       "manifest_file": "packages/migrate/package.json",
-      "line": 52,
+      "line": 56,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -6216,7 +6219,7 @@
       "ecosystem": "npm",
       "purl": "pkg:npm/%40tryghost/mg-json",
       "manifest_file": "packages/migrate/package.json",
-      "line": 53,
+      "line": 57,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -6229,7 +6232,7 @@
       "ecosystem": "npm",
       "purl": "pkg:npm/%40tryghost/mg-letterdrop",
       "manifest_file": "packages/migrate/package.json",
-      "line": 54,
+      "line": 58,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -6242,7 +6245,7 @@
       "ecosystem": "npm",
       "purl": "pkg:npm/%40tryghost/mg-libsyn",
       "manifest_file": "packages/migrate/package.json",
-      "line": 55,
+      "line": 59,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -6255,7 +6258,7 @@
       "ecosystem": "npm",
       "purl": "pkg:npm/%40tryghost/mg-linkfixer",
       "manifest_file": "packages/migrate/package.json",
-      "line": 56,
+      "line": 60,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -6268,7 +6271,7 @@
       "ecosystem": "npm",
       "purl": "pkg:npm/%40tryghost/mg-mailchimp-members",
       "manifest_file": "packages/migrate/package.json",
-      "line": 57,
+      "line": 61,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -6281,7 +6284,7 @@
       "ecosystem": "npm",
       "purl": "pkg:npm/%40tryghost/mg-medium-export",
       "manifest_file": "packages/migrate/package.json",
-      "line": 58,
+      "line": 62,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -6294,7 +6297,7 @@
       "ecosystem": "npm",
       "purl": "pkg:npm/%40tryghost/mg-medium-members",
       "manifest_file": "packages/migrate/package.json",
-      "line": 59,
+      "line": 63,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -6307,7 +6310,7 @@
       "ecosystem": "npm",
       "purl": "pkg:npm/%40tryghost/mg-squarespace-xml",
       "manifest_file": "packages/migrate/package.json",
-      "line": 60,
+      "line": 64,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -6320,7 +6323,7 @@
       "ecosystem": "npm",
       "purl": "pkg:npm/%40tryghost/mg-stripe",
       "manifest_file": "packages/migrate/package.json",
-      "line": 61,
+      "line": 65,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -6333,7 +6336,7 @@
       "ecosystem": "npm",
       "purl": "pkg:npm/%40tryghost/mg-substack",
       "manifest_file": "packages/migrate/package.json",
-      "line": 62,
+      "line": 66,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -6346,7 +6349,7 @@
       "ecosystem": "npm",
       "purl": "pkg:npm/%40tryghost/mg-substack-members-csv",
       "manifest_file": "packages/migrate/package.json",
-      "line": 63,
+      "line": 67,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -6359,7 +6362,7 @@
       "ecosystem": "npm",
       "purl": "pkg:npm/%40tryghost/mg-tinynews",
       "manifest_file": "packages/migrate/package.json",
-      "line": 64,
+      "line": 68,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -6372,7 +6375,7 @@
       "ecosystem": "npm",
       "purl": "pkg:npm/%40tryghost/mg-tinynews-members",
       "manifest_file": "packages/migrate/package.json",
-      "line": 65,
+      "line": 69,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -6385,7 +6388,7 @@
       "ecosystem": "npm",
       "purl": "pkg:npm/%40tryghost/mg-utils",
       "manifest_file": "packages/migrate/package.json",
-      "line": 66,
+      "line": 70,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -6398,7 +6401,7 @@
       "ecosystem": "npm",
       "purl": "pkg:npm/%40tryghost/mg-webscraper",
       "manifest_file": "packages/migrate/package.json",
-      "line": 67,
+      "line": 71,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -6411,7 +6414,7 @@
       "ecosystem": "npm",
       "purl": "pkg:npm/%40tryghost/mg-wix-csv",
       "manifest_file": "packages/migrate/package.json",
-      "line": 68,
+      "line": 72,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -6424,7 +6427,7 @@
       "ecosystem": "npm",
       "purl": "pkg:npm/%40tryghost/mg-wp-api",
       "manifest_file": "packages/migrate/package.json",
-      "line": 69,
+      "line": 73,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -6437,7 +6440,7 @@
       "ecosystem": "npm",
       "purl": "pkg:npm/%40tryghost/mg-wp-xml",
       "manifest_file": "packages/migrate/package.json",
-      "line": 70,
+      "line": 74,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -6450,7 +6453,7 @@
       "ecosystem": "npm",
       "purl": "pkg:npm/%40tryghost/pretty-cli",
       "manifest_file": "packages/migrate/package.json",
-      "line": 71,
+      "line": 75,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -6463,7 +6466,7 @@
       "ecosystem": "npm",
       "purl": "pkg:npm/%40tryghost/string",
       "manifest_file": "packages/migrate/package.json",
-      "line": 72,
+      "line": 76,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -6476,7 +6479,7 @@
       "ecosystem": "npm",
       "purl": "pkg:npm/chalk",
       "manifest_file": "packages/migrate/package.json",
-      "line": 73,
+      "line": 77,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -6491,7 +6494,7 @@
       "ecosystem": "npm",
       "purl": "pkg:npm/fs-extra",
       "manifest_file": "packages/migrate/package.json",
-      "line": 74,
+      "line": 78,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -6504,7 +6507,7 @@
       "ecosystem": "npm",
       "purl": "pkg:npm/pretty-ms@10.0.0",
       "manifest_file": "packages/migrate/package.json",
-      "line": 75,
+      "line": 79,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -6517,7 +6520,7 @@
       "ecosystem": "npm",
       "purl": "pkg:npm/update-notifier@7.3.1",
       "manifest_file": "packages/migrate/package.json",
-      "line": 76,
+      "line": 80,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -6619,6 +6622,19 @@
     },
     {
       "id": "GHSA-3j7m-hmh3-9jmp",
+      "package": "sanitize-html",
+      "purl": "pkg:npm/sanitize-html",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "packages/mg-beehiiv/package.json",
+      "line": 52
+    },
+    {
+      "id": "GHSA-8g6g-w2rq-xcmc",
       "package": "sanitize-html",
       "purl": "pkg:npm/sanitize-html",
       "installed_version": "",
@@ -6840,6 +6856,19 @@
     },
     {
       "id": "GHSA-3j7m-hmh3-9jmp",
+      "package": "sanitize-html",
+      "purl": "pkg:npm/sanitize-html",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "packages/mg-blogger/package.json",
+      "line": 54
+    },
+    {
+      "id": "GHSA-8g6g-w2rq-xcmc",
       "package": "sanitize-html",
       "purl": "pkg:npm/sanitize-html",
       "installed_version": "",
@@ -7372,6 +7401,19 @@
       "line": 51
     },
     {
+      "id": "GHSA-8g6g-w2rq-xcmc",
+      "package": "sanitize-html",
+      "purl": "pkg:npm/sanitize-html",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "packages/mg-tinynews/package.json",
+      "line": 51
+    },
+    {
       "id": "GHSA-9mrh-v2v3-xpfm",
       "package": "sanitize-html",
       "purl": "pkg:npm/sanitize-html",
@@ -7863,7 +7905,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "packages/migrate/package.json",
-      "line": 73
+      "line": 77
     }
   ],
   "secrets": [],
@@ -7872,7 +7914,7 @@
       "rule_id": "ATRUSS-ARCH-005",
       "type": "COMPLEXITY_THRESHOLD",
       "severity": "MEDIUM",
-      "message": "Repository duplication_pct (90.05) exceeds policy threshold (15.0).",
+      "message": "Repository duplication_pct (89.64) exceeds policy threshold (15.0).",
       "source_component": "packages/mg-wp-api/src/lib/processor.ts",
       "target_component": "duplication_pct",
       "source_layer": "REPOSITORY",

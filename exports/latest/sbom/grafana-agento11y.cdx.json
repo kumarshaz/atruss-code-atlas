@@ -2,7 +2,7 @@
   "$schema": "http://cyclonedx.org/schema/bom-1.6.schema.json",
   "bomFormat": "CycloneDX",
   "specVersion": "1.6",
-  "serialNumber": "urn:uuid:9e6473c4-7daf-434a-b2ce-413c6768ac21",
+  "serialNumber": "urn:uuid:4ddb0722-4bd6-475d-a2a6-5ffc17f894ec",
   "version": 1,
   "metadata": {
     "tools": {
@@ -16,9 +16,9 @@
     },
     "component": {
       "type": "application",
-      "bom-ref": "pkg:github/grafana/agento11y@9db7edf41aa81d53f9e6dbf9c77188bd346e18fd",
+      "bom-ref": "pkg:github/grafana/agento11y@c9cce4d1b23e65fd5dee8e4c4010a28ca7d844d9",
       "name": "grafana/agento11y",
-      "version": "9db7edf41aa81d53f9e6dbf9c77188bd346e18fd"
+      "version": "c9cce4d1b23e65fd5dee8e4c4010a28ca7d844d9"
     }
   },
   "components": [
@@ -618,6 +618,28 @@
     },
     {
       "type": "library",
+      "bom-ref": "pkg:golang/github.com/google/jsonschema-go@0.4.3",
+      "name": "github.com/google/jsonschema-go",
+      "version": "0.4.3",
+      "purl": "pkg:golang/github.com/google/jsonschema-go@0.4.3",
+      "scope": "optional",
+      "properties": [
+        {
+          "name": "atruss:ecosystem",
+          "value": "golang"
+        },
+        {
+          "name": "atruss:is_direct",
+          "value": "false"
+        },
+        {
+          "name": "atruss:manifest_files",
+          "value": "plugins/agento11y/go.mod"
+        }
+      ]
+    },
+    {
+      "type": "library",
       "bom-ref": "pkg:golang/github.com/google/s2a-go@0.1.9",
       "name": "github.com/google/s2a-go",
       "version": "0.1.9",
@@ -1005,6 +1027,28 @@
         {
           "name": "atruss:is_direct",
           "value": "false"
+        },
+        {
+          "name": "atruss:manifest_files",
+          "value": "plugins/agento11y/go.mod"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:golang/github.com/modelcontextprotocol/go-sdk@1.9.0",
+      "name": "github.com/modelcontextprotocol/go-sdk",
+      "version": "1.9.0",
+      "purl": "pkg:golang/github.com/modelcontextprotocol/go-sdk@1.9.0",
+      "scope": "required",
+      "properties": [
+        {
+          "name": "atruss:ecosystem",
+          "value": "golang"
+        },
+        {
+          "name": "atruss:is_direct",
+          "value": "true"
         },
         {
           "name": "atruss:manifest_files",
@@ -1432,6 +1476,50 @@
     },
     {
       "type": "library",
+      "bom-ref": "pkg:golang/github.com/segmentio/asm@1.1.3",
+      "name": "github.com/segmentio/asm",
+      "version": "1.1.3",
+      "purl": "pkg:golang/github.com/segmentio/asm@1.1.3",
+      "scope": "optional",
+      "properties": [
+        {
+          "name": "atruss:ecosystem",
+          "value": "golang"
+        },
+        {
+          "name": "atruss:is_direct",
+          "value": "false"
+        },
+        {
+          "name": "atruss:manifest_files",
+          "value": "plugins/agento11y/go.mod"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:golang/github.com/segmentio/encoding@0.5.4",
+      "name": "github.com/segmentio/encoding",
+      "version": "0.5.4",
+      "purl": "pkg:golang/github.com/segmentio/encoding@0.5.4",
+      "scope": "optional",
+      "properties": [
+        {
+          "name": "atruss:ecosystem",
+          "value": "golang"
+        },
+        {
+          "name": "atruss:is_direct",
+          "value": "false"
+        },
+        {
+          "name": "atruss:manifest_files",
+          "value": "plugins/agento11y/go.mod"
+        }
+      ]
+    },
+    {
+      "type": "library",
       "bom-ref": "pkg:golang/github.com/stretchr/testify@1.12.1",
       "name": "github.com/stretchr/testify",
       "version": "1.12.1",
@@ -1568,6 +1656,28 @@
       "name": "github.com/xo/terminfo",
       "version": "0.0.0-20220910002029-abceb7e1c41e",
       "purl": "pkg:golang/github.com/xo/terminfo@0.0.0-20220910002029-abceb7e1c41e",
+      "scope": "optional",
+      "properties": [
+        {
+          "name": "atruss:ecosystem",
+          "value": "golang"
+        },
+        {
+          "name": "atruss:is_direct",
+          "value": "false"
+        },
+        {
+          "name": "atruss:manifest_files",
+          "value": "plugins/agento11y/go.mod"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:golang/github.com/yosida95/uritemplate/v3@3.0.2",
+      "name": "github.com/yosida95/uritemplate/v3",
+      "version": "3.0.2",
+      "purl": "pkg:golang/github.com/yosida95/uritemplate/v3@3.0.2",
       "scope": "optional",
       "properties": [
         {
@@ -2202,6 +2312,28 @@
     },
     {
       "type": "library",
+      "bom-ref": "pkg:golang/golang.org/x/oauth2@0.36.0",
+      "name": "golang.org/x/oauth2",
+      "version": "0.36.0",
+      "purl": "pkg:golang/golang.org/x/oauth2@0.36.0",
+      "scope": "optional",
+      "properties": [
+        {
+          "name": "atruss:ecosystem",
+          "value": "golang"
+        },
+        {
+          "name": "atruss:is_direct",
+          "value": "false"
+        },
+        {
+          "name": "atruss:manifest_files",
+          "value": "plugins/agento11y/go.mod"
+        }
+      ]
+    },
+    {
+      "type": "library",
       "bom-ref": "pkg:golang/golang.org/x/sync@0.24.0",
       "name": "golang.org/x/sync",
       "version": "0.24.0",
@@ -2351,6 +2483,28 @@
         {
           "name": "atruss:manifest_files",
           "value": "examples/getting-started/go-decisions/go.mod,go-providers/gemini/go.mod"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:golang/golang.org/x/time@0.15.0",
+      "name": "golang.org/x/time",
+      "version": "0.15.0",
+      "purl": "pkg:golang/golang.org/x/time@0.15.0",
+      "scope": "optional",
+      "properties": [
+        {
+          "name": "atruss:ecosystem",
+          "value": "golang"
+        },
+        {
+          "name": "atruss:is_direct",
+          "value": "false"
+        },
+        {
+          "name": "atruss:manifest_files",
+          "value": "plugins/agento11y/go.mod"
         }
       ]
     },
@@ -2712,6 +2866,28 @@
       "name": "modernc.org/sqlite",
       "version": "1.56.0",
       "purl": "pkg:golang/modernc.org/sqlite@1.56.0",
+      "scope": "required",
+      "properties": [
+        {
+          "name": "atruss:ecosystem",
+          "value": "golang"
+        },
+        {
+          "name": "atruss:is_direct",
+          "value": "true"
+        },
+        {
+          "name": "atruss:manifest_files",
+          "value": "plugins/agento11y/go.mod"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:golang/mvdan.cc/sh/v3@3.14.1",
+      "name": "mvdan.cc/sh/v3",
+      "version": "3.14.1",
+      "purl": "pkg:golang/mvdan.cc/sh/v3@3.14.1",
       "scope": "required",
       "properties": [
         {
@@ -9645,10 +9821,10 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:npm/%40openai/codex-darwin-arm64@0.154.0-darwin-arm64",
+      "bom-ref": "pkg:npm/%40openai/codex-darwin-arm64@0.175.0-darwin-arm64",
       "name": "@openai/codex-darwin-arm64",
-      "version": "0.154.0-darwin-arm64",
-      "purl": "pkg:npm/%40openai/codex-darwin-arm64@0.154.0-darwin-arm64",
+      "version": "0.175.0-darwin-arm64",
+      "purl": "pkg:npm/%40openai/codex-darwin-arm64@0.175.0-darwin-arm64",
       "scope": "optional",
       "licenses": [
         {
@@ -9674,10 +9850,10 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:npm/%40openai/codex-darwin-x64@0.154.0-darwin-x64",
+      "bom-ref": "pkg:npm/%40openai/codex-darwin-x64@0.175.0-darwin-x64",
       "name": "@openai/codex-darwin-x64",
-      "version": "0.154.0-darwin-x64",
-      "purl": "pkg:npm/%40openai/codex-darwin-x64@0.154.0-darwin-x64",
+      "version": "0.175.0-darwin-x64",
+      "purl": "pkg:npm/%40openai/codex-darwin-x64@0.175.0-darwin-x64",
       "scope": "optional",
       "licenses": [
         {
@@ -9703,10 +9879,10 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:npm/%40openai/codex-linux-arm64@0.154.0-linux-arm64",
+      "bom-ref": "pkg:npm/%40openai/codex-linux-arm64@0.175.0-linux-arm64",
       "name": "@openai/codex-linux-arm64",
-      "version": "0.154.0-linux-arm64",
-      "purl": "pkg:npm/%40openai/codex-linux-arm64@0.154.0-linux-arm64",
+      "version": "0.175.0-linux-arm64",
+      "purl": "pkg:npm/%40openai/codex-linux-arm64@0.175.0-linux-arm64",
       "scope": "optional",
       "licenses": [
         {
@@ -9732,10 +9908,10 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:npm/%40openai/codex-linux-x64@0.154.0-linux-x64",
+      "bom-ref": "pkg:npm/%40openai/codex-linux-x64@0.175.0-linux-x64",
       "name": "@openai/codex-linux-x64",
-      "version": "0.154.0-linux-x64",
-      "purl": "pkg:npm/%40openai/codex-linux-x64@0.154.0-linux-x64",
+      "version": "0.175.0-linux-x64",
+      "purl": "pkg:npm/%40openai/codex-linux-x64@0.175.0-linux-x64",
       "scope": "optional",
       "licenses": [
         {
@@ -9783,10 +9959,10 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:npm/%40openai/codex-win32-arm64@0.154.0-win32-arm64",
+      "bom-ref": "pkg:npm/%40openai/codex-win32-arm64@0.175.0-win32-arm64",
       "name": "@openai/codex-win32-arm64",
-      "version": "0.154.0-win32-arm64",
-      "purl": "pkg:npm/%40openai/codex-win32-arm64@0.154.0-win32-arm64",
+      "version": "0.175.0-win32-arm64",
+      "purl": "pkg:npm/%40openai/codex-win32-arm64@0.175.0-win32-arm64",
       "scope": "optional",
       "licenses": [
         {
@@ -9812,10 +9988,10 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:npm/%40openai/codex-win32-x64@0.154.0-win32-x64",
+      "bom-ref": "pkg:npm/%40openai/codex-win32-x64@0.175.0-win32-x64",
       "name": "@openai/codex-win32-x64",
-      "version": "0.154.0-win32-x64",
-      "purl": "pkg:npm/%40openai/codex-win32-x64@0.154.0-win32-x64",
+      "version": "0.175.0-win32-x64",
+      "purl": "pkg:npm/%40openai/codex-win32-x64@0.175.0-win32-x64",
       "scope": "optional",
       "licenses": [
         {
@@ -9836,35 +10012,6 @@
         {
           "name": "atruss:manifest_files",
           "value": "plugins/agento11y/internal/entry/testdata/agent-clis/package-lock.json"
-        }
-      ]
-    },
-    {
-      "type": "library",
-      "bom-ref": "pkg:npm/%40openai/codex@0.154.0",
-      "name": "@openai/codex",
-      "version": "0.154.0",
-      "purl": "pkg:npm/%40openai/codex@0.154.0",
-      "scope": "required",
-      "licenses": [
-        {
-          "license": {
-            "id": "Apache-2.0"
-          }
-        }
-      ],
-      "properties": [
-        {
-          "name": "atruss:ecosystem",
-          "value": "npm"
-        },
-        {
-          "name": "atruss:is_direct",
-          "value": "true"
-        },
-        {
-          "name": "atruss:manifest_files",
-          "value": "plugins/agento11y/internal/entry/testdata/agent-clis/package-lock.json,plugins/agento11y/internal/entry/testdata/agent-clis/package.json"
         }
       ]
     },
@@ -10019,6 +10166,35 @@
         {
           "name": "atruss:manifest_files",
           "value": "examples/experiments/promptfoo/pnpm-lock.yaml"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:npm/%40openai/codex@0.175.0",
+      "name": "@openai/codex",
+      "version": "0.175.0",
+      "purl": "pkg:npm/%40openai/codex@0.175.0",
+      "scope": "required",
+      "licenses": [
+        {
+          "license": {
+            "id": "Apache-2.0"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:ecosystem",
+          "value": "npm"
+        },
+        {
+          "name": "atruss:is_direct",
+          "value": "true"
+        },
+        {
+          "name": "atruss:manifest_files",
+          "value": "plugins/agento11y/internal/entry/testdata/agent-clis/package-lock.json,plugins/agento11y/internal/entry/testdata/agent-clis/package.json"
         }
       ]
     },
@@ -25788,32 +25964,10 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:npm/mysql2@3.23.1",
+      "bom-ref": "pkg:npm/mysql2@3.25.0",
       "name": "mysql2",
-      "version": "3.23.1",
-      "purl": "pkg:npm/mysql2@3.23.1",
-      "scope": "optional",
-      "properties": [
-        {
-          "name": "atruss:ecosystem",
-          "value": "npm"
-        },
-        {
-          "name": "atruss:is_direct",
-          "value": "false"
-        },
-        {
-          "name": "atruss:manifest_files",
-          "value": "pnpm-lock.yaml"
-        }
-      ]
-    },
-    {
-      "type": "library",
-      "bom-ref": "pkg:npm/named-placeholders@1.1.6",
-      "name": "named-placeholders",
-      "version": "1.1.6",
-      "purl": "pkg:npm/named-placeholders@1.1.6",
+      "version": "3.25.0",
+      "purl": "pkg:npm/mysql2@3.25.0",
       "scope": "optional",
       "properties": [
         {
@@ -36891,6 +37045,28 @@
       "name": "opentelemetry-api",
       "version": "1.45.3",
       "purl": "pkg:pypi/opentelemetry-api@1.45.3",
+      "scope": "optional",
+      "properties": [
+        {
+          "name": "atruss:ecosystem",
+          "value": "PyPI"
+        },
+        {
+          "name": "atruss:is_direct",
+          "value": "false"
+        },
+        {
+          "name": "atruss:manifest_files",
+          "value": "examples/experiments/harbor/uv.lock,plugins/hermes/uv.lock,python-frameworks/deepeval/uv.lock,python-frameworks/harbor/uv.lock,python-frameworks/litellm/uv.lock"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:pypi/opentelemetry-api@1.46.2",
+      "name": "opentelemetry-api",
+      "version": "1.46.2",
+      "purl": "pkg:pypi/opentelemetry-api@1.46.2",
       "scope": "required",
       "properties": [
         {
@@ -36903,7 +37079,7 @@
         },
         {
           "name": "atruss:manifest_files",
-          "value": "examples/experiments/harbor/uv.lock,plugins/hermes/uv.lock,python-frameworks/deepeval/uv.lock,python-frameworks/harbor/uv.lock,python-frameworks/litellm/uv.lock,python/uv.lock"
+          "value": "python/uv.lock"
         }
       ]
     },
@@ -36925,7 +37101,29 @@
         },
         {
           "name": "atruss:manifest_files",
-          "value": "examples/experiments/harbor/uv.lock,plugins/hermes/uv.lock,python-frameworks/deepeval/uv.lock,python-frameworks/harbor/uv.lock,python-frameworks/litellm/uv.lock,python/uv.lock"
+          "value": "examples/experiments/harbor/uv.lock,plugins/hermes/uv.lock,python-frameworks/deepeval/uv.lock,python-frameworks/harbor/uv.lock,python-frameworks/litellm/uv.lock"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:pypi/opentelemetry-exporter-http-transport@0.67b2",
+      "name": "opentelemetry-exporter-http-transport",
+      "version": "0.67b2",
+      "purl": "pkg:pypi/opentelemetry-exporter-http-transport@0.67b2",
+      "scope": "optional",
+      "properties": [
+        {
+          "name": "atruss:ecosystem",
+          "value": "PyPI"
+        },
+        {
+          "name": "atruss:is_direct",
+          "value": "false"
+        },
+        {
+          "name": "atruss:manifest_files",
+          "value": "python/uv.lock"
         }
       ]
     },
@@ -36947,7 +37145,29 @@
         },
         {
           "name": "atruss:manifest_files",
-          "value": "examples/experiments/harbor/uv.lock,plugins/hermes/uv.lock,python-frameworks/deepeval/uv.lock,python-frameworks/harbor/uv.lock,python-frameworks/litellm/uv.lock,python/uv.lock"
+          "value": "examples/experiments/harbor/uv.lock,plugins/hermes/uv.lock,python-frameworks/deepeval/uv.lock,python-frameworks/harbor/uv.lock,python-frameworks/litellm/uv.lock"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:pypi/opentelemetry-exporter-otlp-common@0.67b2",
+      "name": "opentelemetry-exporter-otlp-common",
+      "version": "0.67b2",
+      "purl": "pkg:pypi/opentelemetry-exporter-otlp-common@0.67b2",
+      "scope": "optional",
+      "properties": [
+        {
+          "name": "atruss:ecosystem",
+          "value": "PyPI"
+        },
+        {
+          "name": "atruss:is_direct",
+          "value": "false"
+        },
+        {
+          "name": "atruss:manifest_files",
+          "value": "python/uv.lock"
         }
       ]
     },
@@ -36969,7 +37189,29 @@
         },
         {
           "name": "atruss:manifest_files",
-          "value": "examples/experiments/harbor/uv.lock,plugins/hermes/uv.lock,python-frameworks/deepeval/uv.lock,python-frameworks/harbor/uv.lock,python-frameworks/litellm/uv.lock,python/uv.lock"
+          "value": "examples/experiments/harbor/uv.lock,plugins/hermes/uv.lock,python-frameworks/deepeval/uv.lock,python-frameworks/harbor/uv.lock,python-frameworks/litellm/uv.lock"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:pypi/opentelemetry-exporter-otlp-proto-common@1.46.2",
+      "name": "opentelemetry-exporter-otlp-proto-common",
+      "version": "1.46.2",
+      "purl": "pkg:pypi/opentelemetry-exporter-otlp-proto-common@1.46.2",
+      "scope": "optional",
+      "properties": [
+        {
+          "name": "atruss:ecosystem",
+          "value": "PyPI"
+        },
+        {
+          "name": "atruss:is_direct",
+          "value": "false"
+        },
+        {
+          "name": "atruss:manifest_files",
+          "value": "python/uv.lock"
         }
       ]
     },
@@ -37045,6 +37287,28 @@
       "name": "opentelemetry-exporter-otlp-proto-grpc",
       "version": "1.45.3",
       "purl": "pkg:pypi/opentelemetry-exporter-otlp-proto-grpc@1.45.3",
+      "scope": "optional",
+      "properties": [
+        {
+          "name": "atruss:ecosystem",
+          "value": "PyPI"
+        },
+        {
+          "name": "atruss:is_direct",
+          "value": "false"
+        },
+        {
+          "name": "atruss:manifest_files",
+          "value": "examples/experiments/harbor/uv.lock,plugins/hermes/uv.lock,python-frameworks/deepeval/uv.lock,python-frameworks/harbor/uv.lock,python-frameworks/litellm/uv.lock"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:pypi/opentelemetry-exporter-otlp-proto-grpc@1.46.2",
+      "name": "opentelemetry-exporter-otlp-proto-grpc",
+      "version": "1.46.2",
+      "purl": "pkg:pypi/opentelemetry-exporter-otlp-proto-grpc@1.46.2",
       "scope": "required",
       "properties": [
         {
@@ -37057,7 +37321,7 @@
         },
         {
           "name": "atruss:manifest_files",
-          "value": "examples/experiments/harbor/uv.lock,plugins/hermes/uv.lock,python-frameworks/deepeval/uv.lock,python-frameworks/harbor/uv.lock,python-frameworks/litellm/uv.lock,python/uv.lock"
+          "value": "python/uv.lock"
         }
       ]
     },
@@ -37166,7 +37430,7 @@
         },
         {
           "name": "atruss:manifest_files",
-          "value": "examples/ai-education-assistant/education-agent/pyproject.toml,examples/ai-education-assistant/grading-service/pyproject.toml"
+          "value": "examples/ai-education-assistant/education-agent/pyproject.toml"
         }
       ]
     },
@@ -37210,7 +37474,29 @@
         },
         {
           "name": "atruss:manifest_files",
-          "value": "examples/experiments/harbor/uv.lock,plugins/hermes/uv.lock,python-frameworks/deepeval/uv.lock,python-frameworks/harbor/uv.lock,python-frameworks/litellm/uv.lock,python/uv.lock"
+          "value": "examples/experiments/harbor/uv.lock,plugins/hermes/uv.lock,python-frameworks/deepeval/uv.lock,python-frameworks/harbor/uv.lock,python-frameworks/litellm/uv.lock"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:pypi/opentelemetry-exporter-otlp-proto-http@1.46.2",
+      "name": "opentelemetry-exporter-otlp-proto-http",
+      "version": "1.46.2",
+      "purl": "pkg:pypi/opentelemetry-exporter-otlp-proto-http@1.46.2",
+      "scope": "required",
+      "properties": [
+        {
+          "name": "atruss:ecosystem",
+          "value": "PyPI"
+        },
+        {
+          "name": "atruss:is_direct",
+          "value": "true"
+        },
+        {
+          "name": "atruss:manifest_files",
+          "value": "examples/ai-education-assistant/grading-service/pyproject.toml,python/uv.lock"
         }
       ]
     },
@@ -37260,10 +37546,10 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:pypi/opentelemetry-instrumentation-fastapi@0.50b0",
+      "bom-ref": "pkg:pypi/opentelemetry-instrumentation-fastapi@0.67b2",
       "name": "opentelemetry-instrumentation-fastapi",
-      "version": "0.50b0",
-      "purl": "pkg:pypi/opentelemetry-instrumentation-fastapi@0.50b0",
+      "version": "0.67b2",
+      "purl": "pkg:pypi/opentelemetry-instrumentation-fastapi@0.67b2",
       "scope": "required",
       "properties": [
         {
@@ -37348,6 +37634,28 @@
     },
     {
       "type": "library",
+      "bom-ref": "pkg:pypi/opentelemetry-instrumentation-logging@0.67b2",
+      "name": "opentelemetry-instrumentation-logging",
+      "version": "0.67b2",
+      "purl": "pkg:pypi/opentelemetry-instrumentation-logging@0.67b2",
+      "scope": "required",
+      "properties": [
+        {
+          "name": "atruss:ecosystem",
+          "value": "PyPI"
+        },
+        {
+          "name": "atruss:is_direct",
+          "value": "true"
+        },
+        {
+          "name": "atruss:manifest_files",
+          "value": "examples/ai-education-assistant/grading-service/pyproject.toml"
+        }
+      ]
+    },
+    {
+      "type": "library",
       "bom-ref": "pkg:pypi/opentelemetry-instrumentation@0.66b3",
       "name": "opentelemetry-instrumentation",
       "version": "0.66b3",
@@ -37364,7 +37672,29 @@
         },
         {
           "name": "atruss:manifest_files",
-          "value": "python-frameworks/deepeval/uv.lock,python/uv.lock"
+          "value": "python-frameworks/deepeval/uv.lock"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:pypi/opentelemetry-instrumentation@0.67b2",
+      "name": "opentelemetry-instrumentation",
+      "version": "0.67b2",
+      "purl": "pkg:pypi/opentelemetry-instrumentation@0.67b2",
+      "scope": "optional",
+      "properties": [
+        {
+          "name": "atruss:ecosystem",
+          "value": "PyPI"
+        },
+        {
+          "name": "atruss:is_direct",
+          "value": "false"
+        },
+        {
+          "name": "atruss:manifest_files",
+          "value": "python/uv.lock"
         }
       ]
     },
@@ -37396,6 +37726,28 @@
       "name": "opentelemetry-proto",
       "version": "1.45.3",
       "purl": "pkg:pypi/opentelemetry-proto@1.45.3",
+      "scope": "optional",
+      "properties": [
+        {
+          "name": "atruss:ecosystem",
+          "value": "PyPI"
+        },
+        {
+          "name": "atruss:is_direct",
+          "value": "false"
+        },
+        {
+          "name": "atruss:manifest_files",
+          "value": "examples/experiments/harbor/uv.lock,plugins/hermes/uv.lock,python-frameworks/deepeval/uv.lock,python-frameworks/harbor/uv.lock,python-frameworks/litellm/uv.lock"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:pypi/opentelemetry-proto@1.46.2",
+      "name": "opentelemetry-proto",
+      "version": "1.46.2",
+      "purl": "pkg:pypi/opentelemetry-proto@1.46.2",
       "scope": "required",
       "properties": [
         {
@@ -37408,7 +37760,7 @@
         },
         {
           "name": "atruss:manifest_files",
-          "value": "examples/experiments/harbor/uv.lock,plugins/hermes/uv.lock,python-frameworks/deepeval/uv.lock,python-frameworks/harbor/uv.lock,python-frameworks/litellm/uv.lock,python/uv.lock"
+          "value": "python/uv.lock"
         }
       ]
     },
@@ -37517,7 +37869,7 @@
         },
         {
           "name": "atruss:manifest_files",
-          "value": "examples/ai-education-assistant/education-agent/pyproject.toml,examples/ai-education-assistant/grading-service/pyproject.toml"
+          "value": "examples/ai-education-assistant/education-agent/pyproject.toml"
         }
       ]
     },
@@ -37561,7 +37913,29 @@
         },
         {
           "name": "atruss:manifest_files",
-          "value": "examples/experiments/harbor/uv.lock,plugins/hermes/uv.lock,python-frameworks/deepeval/uv.lock,python-frameworks/harbor/uv.lock,python-frameworks/litellm/uv.lock,python/uv.lock"
+          "value": "examples/experiments/harbor/uv.lock,plugins/hermes/uv.lock,python-frameworks/deepeval/uv.lock,python-frameworks/harbor/uv.lock,python-frameworks/litellm/uv.lock"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:pypi/opentelemetry-sdk@1.46.2",
+      "name": "opentelemetry-sdk",
+      "version": "1.46.2",
+      "purl": "pkg:pypi/opentelemetry-sdk@1.46.2",
+      "scope": "required",
+      "properties": [
+        {
+          "name": "atruss:ecosystem",
+          "value": "PyPI"
+        },
+        {
+          "name": "atruss:is_direct",
+          "value": "true"
+        },
+        {
+          "name": "atruss:manifest_files",
+          "value": "examples/ai-education-assistant/grading-service/pyproject.toml,python/uv.lock"
         }
       ]
     },
@@ -37583,7 +37957,29 @@
         },
         {
           "name": "atruss:manifest_files",
-          "value": "examples/experiments/harbor/uv.lock,plugins/hermes/uv.lock,python-frameworks/deepeval/uv.lock,python-frameworks/harbor/uv.lock,python-frameworks/litellm/uv.lock,python/uv.lock"
+          "value": "examples/experiments/harbor/uv.lock,plugins/hermes/uv.lock,python-frameworks/deepeval/uv.lock,python-frameworks/harbor/uv.lock,python-frameworks/litellm/uv.lock"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:pypi/opentelemetry-semantic-conventions@0.67b2",
+      "name": "opentelemetry-semantic-conventions",
+      "version": "0.67b2",
+      "purl": "pkg:pypi/opentelemetry-semantic-conventions@0.67b2",
+      "scope": "optional",
+      "properties": [
+        {
+          "name": "atruss:ecosystem",
+          "value": "PyPI"
+        },
+        {
+          "name": "atruss:is_direct",
+          "value": "false"
+        },
+        {
+          "name": "atruss:manifest_files",
+          "value": "python/uv.lock"
         }
       ]
     },
@@ -38138,6 +38534,28 @@
     },
     {
       "type": "library",
+      "bom-ref": "pkg:pypi/pytest-env@1.1",
+      "name": "pytest-env",
+      "version": "1.1",
+      "purl": "pkg:pypi/pytest-env@1.1",
+      "scope": "required",
+      "properties": [
+        {
+          "name": "atruss:ecosystem",
+          "value": "PyPI"
+        },
+        {
+          "name": "atruss:is_direct",
+          "value": "true"
+        },
+        {
+          "name": "atruss:manifest_files",
+          "value": "examples/ai-education-assistant/grading-service/pyproject.toml"
+        }
+      ]
+    },
+    {
+      "type": "library",
       "bom-ref": "pkg:pypi/pytest-repeat@0.9.4",
       "name": "pytest-repeat",
       "version": "0.9.4",
@@ -38373,7 +38791,7 @@
         },
         {
           "name": "atruss:manifest_files",
-          "value": "examples/ai-education-assistant/education-agent/pyproject.toml,examples/ai-education-assistant/grading-service/pyproject.toml,examples/experiments/python/pyproject.toml,examples/python-langchain/pyproject.toml"
+          "value": "examples/ai-education-assistant/education-agent/pyproject.toml,examples/experiments/python/pyproject.toml,examples/python-langchain/pyproject.toml"
         }
       ]
     },
@@ -38396,6 +38814,28 @@
         {
           "name": "atruss:manifest_files",
           "value": "examples/bedrock-agentcore-otlp/app/AgentCoreOtlpDemo/pyproject.toml,examples/bedrock-agentcore/app/AgentCoreObservabilityDemo/pyproject.toml"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:pypi/python-dotenv@1.2",
+      "name": "python-dotenv",
+      "version": "1.2",
+      "purl": "pkg:pypi/python-dotenv@1.2",
+      "scope": "required",
+      "properties": [
+        {
+          "name": "atruss:ecosystem",
+          "value": "PyPI"
+        },
+        {
+          "name": "atruss:is_direct",
+          "value": "true"
+        },
+        {
+          "name": "atruss:manifest_files",
+          "value": "examples/ai-education-assistant/grading-service/pyproject.toml"
         }
       ]
     },
@@ -39326,7 +39766,7 @@
   ],
   "dependencies": [
     {
-      "ref": "pkg:github/grafana/agento11y@9db7edf41aa81d53f9e6dbf9c77188bd346e18fd",
+      "ref": "pkg:github/grafana/agento11y@c9cce4d1b23e65fd5dee8e4c4010a28ca7d844d9",
       "dependsOn": [
         "pkg:golang/github.com/anthropics/anthropic-sdk-go@1.27.1",
         "pkg:golang/github.com/charmbracelet/huh@1.0.0",
@@ -39340,6 +39780,7 @@
         "pkg:golang/github.com/grafana/agento11y/go@0.2.0",
         "pkg:golang/github.com/grafana/agento11y/go@0.8.0",
         "pkg:golang/github.com/joho/godotenv@1.5.1",
+        "pkg:golang/github.com/modelcontextprotocol/go-sdk@1.9.0",
         "pkg:golang/github.com/muesli/termenv@0.16.0",
         "pkg:golang/github.com/openai/openai-go/v3@3.29.0",
         "pkg:golang/github.com/openai/openai-go/v3@3.42.0",
@@ -39373,6 +39814,7 @@
         "pkg:golang/google.golang.org/protobuf@1.36.12",
         "pkg:golang/gopkg.in/yaml.v3@3.0.1",
         "pkg:golang/modernc.org/sqlite@1.56.0",
+        "pkg:golang/mvdan.cc/sh/v3@3.14.1",
         "pkg:maven/org.junit.platform/junit-platform-launcher",
         "pkg:npm/%40anthropic-ai/claude-code@2.1.332",
         "pkg:npm/%40anthropic-ai/sdk@0.129.0",
@@ -39397,7 +39839,7 @@
         "pkg:npm/%40mariozechner/pi-coding-agent@1.4.0",
         "pkg:npm/%40openai/agents@0.8.0",
         "pkg:npm/%40openai/agents@0.8.5",
-        "pkg:npm/%40openai/codex@0.154.0",
+        "pkg:npm/%40openai/codex@0.175.0",
         "pkg:npm/%40opencode-ai/plugin@1.3.13",
         "pkg:npm/%40opencode-ai/sdk@1.3.13",
         "pkg:npm/%40opencode/plugin@2.0.22",
@@ -39543,11 +39985,11 @@
         "pkg:pypi/openai@1.66.0",
         "pkg:pypi/opentelemetry-api@1.27.0",
         "pkg:pypi/opentelemetry-api@1.45.2",
-        "pkg:pypi/opentelemetry-api@1.45.3",
+        "pkg:pypi/opentelemetry-api@1.46.2",
         "pkg:pypi/opentelemetry-exporter-otlp-proto-grpc@1.27",
         "pkg:pypi/opentelemetry-exporter-otlp-proto-grpc@1.27.0",
         "pkg:pypi/opentelemetry-exporter-otlp-proto-grpc@1.45.2",
-        "pkg:pypi/opentelemetry-exporter-otlp-proto-grpc@1.45.3",
+        "pkg:pypi/opentelemetry-exporter-otlp-proto-grpc@1.46.2",
         "pkg:pypi/opentelemetry-exporter-otlp-proto-http",
         "pkg:pypi/opentelemetry-exporter-otlp-proto-http@1.0.0",
         "pkg:pypi/opentelemetry-exporter-otlp-proto-http@1.27",
@@ -39555,13 +39997,15 @@
         "pkg:pypi/opentelemetry-exporter-otlp-proto-http@1.29",
         "pkg:pypi/opentelemetry-exporter-otlp-proto-http@1.45.2",
         "pkg:pypi/opentelemetry-exporter-otlp-proto-http@1.45.3",
+        "pkg:pypi/opentelemetry-exporter-otlp-proto-http@1.46.2",
         "pkg:pypi/opentelemetry-instrumentation-fastapi@0.48b0",
-        "pkg:pypi/opentelemetry-instrumentation-fastapi@0.50b0",
+        "pkg:pypi/opentelemetry-instrumentation-fastapi@0.67b2",
         "pkg:pypi/opentelemetry-instrumentation-genai-openai-agents@1.3b0",
         "pkg:pypi/opentelemetry-instrumentation-genai-openai@1.3b0",
         "pkg:pypi/opentelemetry-instrumentation-httpx@0.50b0",
+        "pkg:pypi/opentelemetry-instrumentation-logging@0.67b2",
         "pkg:pypi/opentelemetry-proto@1.27.0",
-        "pkg:pypi/opentelemetry-proto@1.45.3",
+        "pkg:pypi/opentelemetry-proto@1.46.2",
         "pkg:pypi/opentelemetry-sdk",
         "pkg:pypi/opentelemetry-sdk@1.0.0",
         "pkg:pypi/opentelemetry-sdk@1.27",
@@ -39569,6 +40013,7 @@
         "pkg:pypi/opentelemetry-sdk@1.29",
         "pkg:pypi/opentelemetry-sdk@1.45.2",
         "pkg:pypi/opentelemetry-sdk@1.45.3",
+        "pkg:pypi/opentelemetry-sdk@1.46.2",
         "pkg:pypi/opentelemetry-util-genai@1.2b0",
         "pkg:pypi/packaging@23.0",
         "pkg:pypi/protobuf@6.31.1",
@@ -39581,6 +40026,7 @@
         "pkg:pypi/pytest-asyncio@1.5.0",
         "pkg:pypi/pytest-cov@6.0",
         "pkg:pypi/pytest-cov@7.1.0",
+        "pkg:pypi/pytest-env@1.1",
         "pkg:pypi/pytest@8",
         "pkg:pypi/pytest@8.0",
         "pkg:pypi/pytest@8.2.0",
@@ -39589,6 +40035,7 @@
         "pkg:pypi/python-dotenv",
         "pkg:pypi/python-dotenv@1.0",
         "pkg:pypi/python-dotenv@1.0.1",
+        "pkg:pypi/python-dotenv@1.2",
         "pkg:pypi/python-dotenv@1.2.2",
         "pkg:pypi/pyyaml@6.0.2",
         "pkg:pypi/pyyaml@6.0.4",
@@ -39711,6 +40158,10 @@
       "dependsOn": []
     },
     {
+      "ref": "pkg:golang/github.com/google/jsonschema-go@0.4.3",
+      "dependsOn": []
+    },
+    {
       "ref": "pkg:golang/github.com/google/s2a-go@0.1.9",
       "dependsOn": []
     },
@@ -39780,6 +40231,10 @@
     },
     {
       "ref": "pkg:golang/github.com/mitchellh/hashstructure/v2@2.0.2",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:golang/github.com/modelcontextprotocol/go-sdk@1.9.0",
       "dependsOn": []
     },
     {
@@ -39859,6 +40314,14 @@
       "dependsOn": []
     },
     {
+      "ref": "pkg:golang/github.com/segmentio/asm@1.1.3",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:golang/github.com/segmentio/encoding@0.5.4",
+      "dependsOn": []
+    },
+    {
       "ref": "pkg:golang/github.com/stretchr/testify@1.12.1",
       "dependsOn": []
     },
@@ -39884,6 +40347,10 @@
     },
     {
       "ref": "pkg:golang/github.com/xo/terminfo@0.0.0-20220910002029-abceb7e1c41e",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:golang/github.com/yosida95/uritemplate/v3@3.0.2",
       "dependsOn": []
     },
     {
@@ -39999,6 +40466,10 @@
       "dependsOn": []
     },
     {
+      "ref": "pkg:golang/golang.org/x/oauth2@0.36.0",
+      "dependsOn": []
+    },
+    {
       "ref": "pkg:golang/golang.org/x/sync@0.24.0",
       "dependsOn": []
     },
@@ -40024,6 +40495,10 @@
     },
     {
       "ref": "pkg:golang/golang.org/x/text@0.44.0",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:golang/golang.org/x/time@0.15.0",
       "dependsOn": []
     },
     {
@@ -40092,6 +40567,10 @@
     },
     {
       "ref": "pkg:golang/modernc.org/sqlite@1.56.0",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:golang/mvdan.cc/sh/v3@3.14.1",
       "dependsOn": []
     },
     {
@@ -41279,19 +41758,19 @@
       "dependsOn": []
     },
     {
-      "ref": "pkg:npm/%40openai/codex-darwin-arm64@0.154.0-darwin-arm64",
+      "ref": "pkg:npm/%40openai/codex-darwin-arm64@0.175.0-darwin-arm64",
       "dependsOn": []
     },
     {
-      "ref": "pkg:npm/%40openai/codex-darwin-x64@0.154.0-darwin-x64",
+      "ref": "pkg:npm/%40openai/codex-darwin-x64@0.175.0-darwin-x64",
       "dependsOn": []
     },
     {
-      "ref": "pkg:npm/%40openai/codex-linux-arm64@0.154.0-linux-arm64",
+      "ref": "pkg:npm/%40openai/codex-linux-arm64@0.175.0-linux-arm64",
       "dependsOn": []
     },
     {
-      "ref": "pkg:npm/%40openai/codex-linux-x64@0.154.0-linux-x64",
+      "ref": "pkg:npm/%40openai/codex-linux-x64@0.175.0-linux-x64",
       "dependsOn": []
     },
     {
@@ -41299,15 +41778,11 @@
       "dependsOn": []
     },
     {
-      "ref": "pkg:npm/%40openai/codex-win32-arm64@0.154.0-win32-arm64",
+      "ref": "pkg:npm/%40openai/codex-win32-arm64@0.175.0-win32-arm64",
       "dependsOn": []
     },
     {
-      "ref": "pkg:npm/%40openai/codex-win32-x64@0.154.0-win32-x64",
-      "dependsOn": []
-    },
-    {
-      "ref": "pkg:npm/%40openai/codex@0.154.0",
+      "ref": "pkg:npm/%40openai/codex-win32-x64@0.175.0-win32-x64",
       "dependsOn": []
     },
     {
@@ -41336,6 +41811,10 @@
     },
     {
       "ref": "pkg:npm/%40openai/codex@0.156.1-win32-x64",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:npm/%40openai/codex@0.175.0",
       "dependsOn": []
     },
     {
@@ -44083,11 +44562,7 @@
       "dependsOn": []
     },
     {
-      "ref": "pkg:npm/mysql2@3.23.1",
-      "dependsOn": []
-    },
-    {
-      "ref": "pkg:npm/named-placeholders@1.1.6",
+      "ref": "pkg:npm/mysql2@3.25.0",
       "dependsOn": []
     },
     {
@@ -46055,7 +46530,15 @@
       "dependsOn": []
     },
     {
+      "ref": "pkg:pypi/opentelemetry-api@1.46.2",
+      "dependsOn": []
+    },
+    {
       "ref": "pkg:pypi/opentelemetry-exporter-http-transport@0.66b3",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:pypi/opentelemetry-exporter-http-transport@0.67b2",
       "dependsOn": []
     },
     {
@@ -46063,7 +46546,15 @@
       "dependsOn": []
     },
     {
+      "ref": "pkg:pypi/opentelemetry-exporter-otlp-common@0.67b2",
+      "dependsOn": []
+    },
+    {
       "ref": "pkg:pypi/opentelemetry-exporter-otlp-proto-common@1.45.3",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:pypi/opentelemetry-exporter-otlp-proto-common@1.46.2",
       "dependsOn": []
     },
     {
@@ -46080,6 +46571,10 @@
     },
     {
       "ref": "pkg:pypi/opentelemetry-exporter-otlp-proto-grpc@1.45.3",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:pypi/opentelemetry-exporter-otlp-proto-grpc@1.46.2",
       "dependsOn": []
     },
     {
@@ -46111,6 +46606,10 @@
       "dependsOn": []
     },
     {
+      "ref": "pkg:pypi/opentelemetry-exporter-otlp-proto-http@1.46.2",
+      "dependsOn": []
+    },
+    {
       "ref": "pkg:pypi/opentelemetry-instrumentation-asgi@0.66b3",
       "dependsOn": []
     },
@@ -46119,7 +46618,7 @@
       "dependsOn": []
     },
     {
-      "ref": "pkg:pypi/opentelemetry-instrumentation-fastapi@0.50b0",
+      "ref": "pkg:pypi/opentelemetry-instrumentation-fastapi@0.67b2",
       "dependsOn": []
     },
     {
@@ -46135,7 +46634,15 @@
       "dependsOn": []
     },
     {
+      "ref": "pkg:pypi/opentelemetry-instrumentation-logging@0.67b2",
+      "dependsOn": []
+    },
+    {
       "ref": "pkg:pypi/opentelemetry-instrumentation@0.66b3",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:pypi/opentelemetry-instrumentation@0.67b2",
       "dependsOn": []
     },
     {
@@ -46144,6 +46651,10 @@
     },
     {
       "ref": "pkg:pypi/opentelemetry-proto@1.45.3",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:pypi/opentelemetry-proto@1.46.2",
       "dependsOn": []
     },
     {
@@ -46175,7 +46686,15 @@
       "dependsOn": []
     },
     {
+      "ref": "pkg:pypi/opentelemetry-sdk@1.46.2",
+      "dependsOn": []
+    },
+    {
       "ref": "pkg:pypi/opentelemetry-semantic-conventions@0.66b3",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:pypi/opentelemetry-semantic-conventions@0.67b2",
       "dependsOn": []
     },
     {
@@ -46279,6 +46798,10 @@
       "dependsOn": []
     },
     {
+      "ref": "pkg:pypi/pytest-env@1.1",
+      "dependsOn": []
+    },
+    {
       "ref": "pkg:pypi/pytest-repeat@0.9.4",
       "dependsOn": []
     },
@@ -46324,6 +46847,10 @@
     },
     {
       "ref": "pkg:pypi/python-dotenv@1.0.1",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:pypi/python-dotenv@1.2",
       "dependsOn": []
     },
     {
@@ -47211,6 +47738,39 @@
       ]
     },
     {
+      "id": "GHSA-42h4-gpjh-8xhf",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/GHSA-42h4-gpjh-8xhf"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:npm/domutils@3.2.2",
+          "versions": [
+            {
+              "version": "3.2.2",
+              "status": "affected"
+            }
+          ]
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "UNREACHABLE_DORMANT"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "pnpm-lock.yaml"
+        }
+      ]
+    },
+    {
       "id": "GHSA-42r5-vhpq-m858",
       "source": {
         "name": "OSV",
@@ -47925,6 +48485,39 @@
       ]
     },
     {
+      "id": "GHSA-5pwf-qwq7-cwxj",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/GHSA-5pwf-qwq7-cwxj"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:npm/domutils@3.2.2",
+          "versions": [
+            {
+              "version": "3.2.2",
+              "status": "affected"
+            }
+          ]
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "UNREACHABLE_DORMANT"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "pnpm-lock.yaml"
+        }
+      ]
+    },
+    {
       "id": "GHSA-5qxg-3g64-7g62",
       "source": {
         "name": "OSV",
@@ -48086,6 +48679,39 @@
         {
           "name": "atruss:manifest_file",
           "value": "python-frameworks/litellm/uv.lock"
+        }
+      ]
+    },
+    {
+      "id": "GHSA-67qx-9g9r-35qr",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/GHSA-67qx-9g9r-35qr"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:npm/domutils@3.2.2",
+          "versions": [
+            {
+              "version": "3.2.2",
+              "status": "affected"
+            }
+          ]
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "UNREACHABLE_DORMANT"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "pnpm-lock.yaml"
         }
       ]
     },
@@ -49200,138 +49826,6 @@
       ]
     },
     {
-      "id": "GHSA-c6wh-w8c3-cv3g",
-      "source": {
-        "name": "OSV",
-        "url": "https://osv.dev/vulnerability/GHSA-c6wh-w8c3-cv3g"
-      },
-      "ratings": [
-        {
-          "severity": "medium"
-        }
-      ],
-      "affects": [
-        {
-          "ref": "pkg:npm/glob@10.5.0",
-          "versions": [
-            {
-              "version": "10.5.0",
-              "status": "affected"
-            }
-          ]
-        }
-      ],
-      "properties": [
-        {
-          "name": "atruss:reachability",
-          "value": "REACHABLE_FROM_CI"
-        },
-        {
-          "name": "atruss:manifest_file",
-          "value": "pnpm-lock.yaml"
-        }
-      ]
-    },
-    {
-      "id": "GHSA-c6wh-w8c3-cv3g",
-      "source": {
-        "name": "OSV",
-        "url": "https://osv.dev/vulnerability/GHSA-c6wh-w8c3-cv3g"
-      },
-      "ratings": [
-        {
-          "severity": "medium"
-        }
-      ],
-      "affects": [
-        {
-          "ref": "pkg:npm/glob@13.0.5",
-          "versions": [
-            {
-              "version": "13.0.5",
-              "status": "affected"
-            }
-          ]
-        }
-      ],
-      "properties": [
-        {
-          "name": "atruss:reachability",
-          "value": "REACHABLE_FROM_CI"
-        },
-        {
-          "name": "atruss:manifest_file",
-          "value": "pnpm-lock.yaml"
-        }
-      ]
-    },
-    {
-      "id": "GHSA-c6wh-w8c3-cv3g",
-      "source": {
-        "name": "OSV",
-        "url": "https://osv.dev/vulnerability/GHSA-c6wh-w8c3-cv3g"
-      },
-      "ratings": [
-        {
-          "severity": "medium"
-        }
-      ],
-      "affects": [
-        {
-          "ref": "pkg:npm/glob@13.0.7",
-          "versions": [
-            {
-              "version": "13.0.7",
-              "status": "affected"
-            }
-          ]
-        }
-      ],
-      "properties": [
-        {
-          "name": "atruss:reachability",
-          "value": "REACHABLE_FROM_CI"
-        },
-        {
-          "name": "atruss:manifest_file",
-          "value": "examples/experiments/promptfoo/pnpm-lock.yaml"
-        }
-      ]
-    },
-    {
-      "id": "GHSA-c6wh-w8c3-cv3g",
-      "source": {
-        "name": "OSV",
-        "url": "https://osv.dev/vulnerability/GHSA-c6wh-w8c3-cv3g"
-      },
-      "ratings": [
-        {
-          "severity": "medium"
-        }
-      ],
-      "affects": [
-        {
-          "ref": "pkg:npm/glob@7.2.3",
-          "versions": [
-            {
-              "version": "7.2.3",
-              "status": "affected"
-            }
-          ]
-        }
-      ],
-      "properties": [
-        {
-          "name": "atruss:reachability",
-          "value": "REACHABLE_FROM_CI"
-        },
-        {
-          "name": "atruss:manifest_file",
-          "value": "pnpm-lock.yaml"
-        }
-      ]
-    },
-    {
       "id": "GHSA-c7vg-7rqj-fjhq",
       "source": {
         "name": "OSV",
@@ -49842,6 +50336,39 @@
       ]
     },
     {
+      "id": "GHSA-f3vc-4w2g-4762",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/GHSA-f3vc-4w2g-4762"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:npm/domutils@3.2.2",
+          "versions": [
+            {
+              "version": "3.2.2",
+              "status": "affected"
+            }
+          ]
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "UNREACHABLE_DORMANT"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "pnpm-lock.yaml"
+        }
+      ]
+    },
+    {
       "id": "GHSA-f65c-c2qh-wf3m",
       "source": {
         "name": "OSV",
@@ -49937,6 +50464,72 @@
         {
           "name": "atruss:manifest_file",
           "value": "python-frameworks/litellm/pyproject.toml"
+        }
+      ]
+    },
+    {
+      "id": "GHSA-fchq-xxfc-3c5m",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/GHSA-fchq-xxfc-3c5m"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:npm/hono@4.13.16",
+          "versions": [
+            {
+              "version": "4.13.16",
+              "status": "affected"
+            }
+          ]
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "UNREACHABLE_DORMANT"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "pnpm-lock.yaml"
+        }
+      ]
+    },
+    {
+      "id": "GHSA-fchq-xxfc-3c5m",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/GHSA-fchq-xxfc-3c5m"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:npm/hono@4.13.23",
+          "versions": [
+            {
+              "version": "4.13.23",
+              "status": "affected"
+            }
+          ]
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "UNREACHABLE_DORMANT"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "examples/experiments/promptfoo/pnpm-lock.yaml"
         }
       ]
     },
@@ -51648,6 +52241,39 @@
       ]
     },
     {
+      "id": "GHSA-mf9w-mj56-hr94",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/GHSA-mf9w-mj56-hr94"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:pypi/python-dotenv@1.2",
+          "versions": [
+            {
+              "version": "1.2",
+              "status": "affected"
+            }
+          ]
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "REACHABLE_FROM_RUNTIME"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "examples/ai-education-assistant/grading-service/pyproject.toml"
+        }
+      ]
+    },
+    {
       "id": "GHSA-mfx4-hv73-q22v",
       "source": {
         "name": "OSV",
@@ -52131,6 +52757,39 @@
       ]
     },
     {
+      "id": "GHSA-pvqx-4ghw-x6gp",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/GHSA-pvqx-4ghw-x6gp"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:npm/domutils@3.2.2",
+          "versions": [
+            {
+              "version": "3.2.2",
+              "status": "affected"
+            }
+          ]
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "UNREACHABLE_DORMANT"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "pnpm-lock.yaml"
+        }
+      ]
+    },
+    {
       "id": "GHSA-pw86-h8fm-j323",
       "source": {
         "name": "OSV",
@@ -52544,6 +53203,39 @@
         {
           "name": "atruss:manifest_file",
           "value": "examples/experiments/promptfoo/pnpm-lock.yaml"
+        }
+      ]
+    },
+    {
+      "id": "GHSA-qx47-vpjg-465w",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/GHSA-qx47-vpjg-465w"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:npm/domutils@3.2.2",
+          "versions": [
+            {
+              "version": "3.2.2",
+              "status": "affected"
+            }
+          ]
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "UNREACHABLE_DORMANT"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "pnpm-lock.yaml"
         }
       ]
     },
@@ -54395,6 +55087,39 @@
         {
           "name": "atruss:manifest_file",
           "value": "examples/bedrock-agentcore-otlp/app/AgentCoreOtlpDemo/pyproject.toml"
+        }
+      ]
+    },
+    {
+      "id": "PYSEC-2026-2270",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/PYSEC-2026-2270"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:pypi/python-dotenv@1.2",
+          "versions": [
+            {
+              "version": "1.2",
+              "status": "affected"
+            }
+          ]
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "REACHABLE_FROM_RUNTIME"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "examples/ai-education-assistant/grading-service/pyproject.toml"
         }
       ]
     },

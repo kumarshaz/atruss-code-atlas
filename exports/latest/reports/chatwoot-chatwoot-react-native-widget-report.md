@@ -60,7 +60,7 @@ graph TD;
 
 - **Overall Grade**: `F` (55.68/100)
 - **Technical Debt Score**: 44.32
-- **Estimated Remediation Effort**: 261.90h
+- **Estimated Remediation Effort**: 255.90h
 
 | Dimension | Grade | Score | Weight | Details |
 | :--- | :---: | :---: | :---: | :--- |
@@ -68,7 +68,7 @@ graph TD;
 | Dependency Health | `A` | 97.22 | 0.15 | dependencies=1225, outdated=0, vulnerable=68, has_lockfile=True |
 | Maintainability | `A` | 94.00 | 0.15 | avg_cognitive=2.08, max_cognitive=16, fitness_violations=1, oversized_files=0 |
 | Pipeline Health | `F` | 40.00 | 0.15 | workflows=0 |
-| Security | `F` | 0.00 | 0.20 | vulnerabilities=231, secrets=0, pipeline_security_findings=0 |
+| Security | `F` | 0.00 | 0.20 | vulnerabilities=225, secrets=0, pipeline_security_findings=0 |
 | Test Coverage | `F` | 40.00 | 0.15 | coverage=unavailable, ci_test_job=False, test_files_detected=False |
 
 ## Architecture Fitness & Workspace Boundaries
@@ -77,7 +77,7 @@ graph TD;
 
 ## Supply Chain Dependencies, Vulnerabilities & Secrets
 
-- **Dependencies Parsed**: 1225 | **Vulnerabilities**: 231 | **Secrets**: 0
+- **Dependencies Parsed**: 1225 | **Vulnerabilities**: 225 | **Secrets**: 0
 
 ### Known Vulnerabilities (OSV)
 - **[MEDIUM] `GHSA-2328-f5f3-gj25`** `node-forge` `1.3.1` (fixed: `none`, UNREACHABLE_DORMANT)

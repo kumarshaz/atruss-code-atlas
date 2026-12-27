@@ -1,18 +1,18 @@
 {
   "repository": "PostHog/duckgres",
-  "sha": "0db9dd679c92273c289e4f3b333222f9892b86f4",
+  "sha": "3dd07acb3cedb30b8d0ce5adad677125c2197107",
   "ecosystem": "Go",
   "metrics": {
-    "files_analyzed": 1041,
-    "loc": 334366,
-    "sloc": 266981,
+    "files_analyzed": 1082,
+    "loc": 346819,
+    "sloc": 277268,
     "component_count": 322,
     "avg_cyclomatic_complexity": 4.45,
     "max_cyclomatic_complexity": 92,
     "ast_engine": "tree-sitter",
     "avg_cognitive_complexity": 5.14,
     "max_cognitive_complexity": 730,
-    "duplication_pct": 4.72,
+    "duplication_pct": 4.55,
     "dead_code_count": 0,
     "dead_code_symbols": [],
     "file_complexities": [
@@ -669,7 +669,7 @@
         "confidence": 1.0
       }
     ],
-    "test_file_count": 624,
+    "test_file_count": 651,
     "framework": "Go Gin / Echo / Fiber",
     "fitness_passed": false,
     "fitness_violation_count": 2
@@ -2384,7 +2384,7 @@
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/container-image-worker-cd.yml",
           "start_line": 57,
-          "end_line": 272,
+          "end_line": 274,
           "remediation": "Add a 'needs:' dependency on a test or verification job before executing deployment steps."
         },
         {
@@ -2394,8 +2394,8 @@
           "message": "HIGH: Job 'manifest' performs deployment without an upstream test job in its 'needs:' chain.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/container-image-worker-cd.yml",
-          "start_line": 273,
-          "end_line": 341,
+          "start_line": 275,
+          "end_line": 343,
           "remediation": "Add a 'needs:' dependency on a test or verification job before executing deployment steps."
         },
         {
@@ -2406,7 +2406,7 @@
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/container-image-worker-cd.yml",
           "start_line": 36,
-          "end_line": 341,
+          "end_line": 343,
           "remediation": "Parallelize independent jobs such as linting, unit testing, and security scanning to reduce pipeline cycle time."
         },
         {
@@ -2439,7 +2439,7 @@
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/container-image-worker-cd.yml",
           "start_line": 57,
-          "end_line": 272,
+          "end_line": 274,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         },
         {
@@ -2449,8 +2449,8 @@
           "message": "Job 'manifest' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/container-image-worker-cd.yml",
-          "start_line": 273,
-          "end_line": 341,
+          "start_line": 275,
+          "end_line": 343,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         }
       ],
@@ -2577,7 +2577,8 @@
               "with": {
                 "oauth-client-id": "${{ vars.TS_WIF_CLIENT_ID_MW_DEV }}",
                 "audience": "${{ vars.TS_WIF_AUDIENCE_MW_DEV }}",
-                "tags": "tag:github-runner"
+                "tags": "tag:github-runner",
+                "version": "1.106.6"
               }
             },
             {
@@ -2667,7 +2668,8 @@
               "with": {
                 "oauth-client-id": "${{ vars.TS_WIF_CLIENT_ID_MW_DEV }}",
                 "audience": "${{ vars.TS_WIF_AUDIENCE_MW_DEV }}",
-                "tags": "tag:github-runner"
+                "tags": "tag:github-runner",
+                "version": "1.106.6"
               }
             },
             {
@@ -2716,7 +2718,8 @@
               "with": {
                 "oauth-client-id": "${{ vars.TS_WIF_CLIENT_ID_MW_DEV }}",
                 "audience": "${{ vars.TS_WIF_AUDIENCE_MW_DEV }}",
-                "tags": "tag:github-runner"
+                "tags": "tag:github-runner",
+                "version": "1.106.6"
               }
             },
             {
@@ -2801,8 +2804,8 @@
           "message": "CRITICAL: Job 'e2e-cleanup' performs deployment without upstream test gates ('needs:' block is empty).",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/e2e-mw-dev.yml",
-          "start_line": 270,
-          "end_line": 300,
+          "start_line": 272,
+          "end_line": 303,
           "remediation": "Add a 'needs:' dependency on a test or verification job before executing deployment steps."
         },
         {
@@ -2813,7 +2816,7 @@
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/e2e-mw-dev.yml",
           "start_line": 101,
-          "end_line": 198,
+          "end_line": 199,
           "remediation": "Publish immutable build outputs with actions/upload-artifact or push signed container images before deploying."
         },
         {
@@ -2823,8 +2826,8 @@
           "message": "Job 'e2e' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/e2e-mw-dev.yml",
-          "start_line": 202,
-          "end_line": 210,
+          "start_line": 203,
+          "end_line": 211,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         }
       ],
@@ -3296,7 +3299,8 @@
               "with": {
                 "oauth-client-id": "${{ vars.TS_WIF_CLIENT_ID_MW_DEV }}",
                 "audience": "${{ vars.TS_WIF_AUDIENCE_MW_DEV }}",
-                "tags": "tag:github-runner"
+                "tags": "tag:github-runner",
+                "version": "1.106.6"
               }
             },
             {
@@ -3401,7 +3405,7 @@
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/scenario-dev.yml",
           "start_line": 55,
-          "end_line": 192,
+          "end_line": 193,
           "remediation": "Add a 'needs:' dependency on a test or verification job before executing deployment steps."
         },
         {
@@ -3635,6 +3639,12 @@
       "name": "main_test",
       "type": "module",
       "file": "main_test.go",
+      "line": 1
+    },
+    {
+      "name": "parser_hygiene_test",
+      "type": "module",
+      "file": "parser_hygiene_test.go",
       "line": 1
     },
     {
@@ -3878,6 +3888,18 @@
       "line": 1
     },
     {
+      "name": "protocol_limits",
+      "type": "module",
+      "file": "configresolve/protocol_limits.go",
+      "line": 1
+    },
+    {
+      "name": "protocol_limits_test",
+      "type": "module",
+      "file": "configresolve/protocol_limits_test.go",
+      "line": 1
+    },
+    {
       "name": "resolve",
       "type": "module",
       "file": "configresolve/resolve.go",
@@ -3965,6 +3987,12 @@
       "name": "admission_reclaimer_test",
       "type": "module",
       "file": "controlplane/admission_reclaimer_test.go",
+      "line": 1
+    },
+    {
+      "name": "auth_handshake_limits_test",
+      "type": "module",
+      "file": "controlplane/auth_handshake_limits_test.go",
       "line": 1
     },
     {
@@ -4445,6 +4473,18 @@
       "name": "pod_env",
       "type": "module",
       "file": "controlplane/pod_env.go",
+      "line": 1
+    },
+    {
+      "name": "pod_security",
+      "type": "module",
+      "file": "controlplane/pod_security.go",
+      "line": 1
+    },
+    {
+      "name": "pod_security_test",
+      "type": "module",
+      "file": "controlplane/pod_security_test.go",
       "line": 1
     },
     {
@@ -5078,42 +5118,6 @@
       "line": 1
     },
     {
-      "name": "trino_pool_watermark_test",
-      "type": "module",
-      "file": "controlplane/trino_pool_watermark_test.go",
-      "line": 1
-    },
-    {
-      "name": "trino_pool_wiring",
-      "type": "module",
-      "file": "controlplane/trino_pool_wiring.go",
-      "line": 1
-    },
-    {
-      "name": "trino_pool_wiring_test",
-      "type": "module",
-      "file": "controlplane/trino_pool_wiring_test.go",
-      "line": 1
-    },
-    {
-      "name": "trino_registry",
-      "type": "module",
-      "file": "controlplane/trino_registry.go",
-      "line": 1
-    },
-    {
-      "name": "trino_registry_test",
-      "type": "module",
-      "file": "controlplane/trino_registry_test.go",
-      "line": 1
-    },
-    {
-      "name": "trino_service_auth",
-      "type": "module",
-      "file": "controlplane/trino_service_auth.go",
-      "line": 1
-    },
-    {
       "name": "duckgres-admin-ui",
       "type": "MODULE",
       "file": "controlplane/admin/ui/package.json",
@@ -5617,24 +5621,24 @@
     }
   ],
   "scorecard": {
-    "overall_score": 43.9,
+    "overall_score": 43.94,
     "overall_grade": "F",
-    "technical_debt_score": 56.1,
-    "remediation_hours": 167.47,
+    "technical_debt_score": 56.06,
+    "remediation_hours": 168.43,
     "dimensions": {
       "code_quality": {
         "name": "Code Quality",
-        "score": 62.12,
+        "score": 62.38,
         "grade": "D",
         "weight": 0.2,
-        "details": "avg_cc=4.45, max_cc=92, duplication=4.72%, dead_code=0"
+        "details": "avg_cc=4.45, max_cc=92, duplication=4.55%, dead_code=0"
       },
       "security": {
         "name": "Security",
         "score": 0.0,
         "grade": "F",
         "weight": 0.2,
-        "details": "vulnerabilities=104, secrets=1, pipeline_security_findings=3"
+        "details": "vulnerabilities=105, secrets=1, pipeline_security_findings=3"
       },
       "maintainability": {
         "name": "Maintainability",
@@ -5652,10 +5656,10 @@
       },
       "dependency_health": {
         "name": "Dependency Health",
-        "score": 97.24,
+        "score": 97.18,
         "grade": "A",
         "weight": 0.15,
-        "details": "dependencies=779, outdated=0, vulnerable=43, has_lockfile=True"
+        "details": "dependencies=779, outdated=0, vulnerable=44, has_lockfile=True"
       },
       "pipeline_health": {
         "name": "Pipeline Health",
@@ -9868,8 +9872,7 @@
       "is_outdated": false,
       "latest_version": null,
       "vulnerability_ids": [
-        "GHSA-3g3m-2fjr-6pw4",
-        "GHSA-c6wh-w8c3-cv3g"
+        "GHSA-3g3m-2fjr-6pw4"
       ]
     },
     {
@@ -10927,7 +10930,9 @@
       "license": "MIT",
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "GHSA-wp8c-jm64-5g84"
+      ]
     },
     {
       "name": "path-exists",
@@ -11152,6 +11157,7 @@
       "is_outdated": false,
       "latest_version": null,
       "vulnerability_ids": [
+        "GHSA-67xj-gfww-g738",
         "GHSA-rj75-hqrm-r3gf"
       ]
     },
@@ -13466,10 +13472,10 @@
       "vulnerability_ids": []
     },
     {
-      "name": "github.com/pganalyze/pg_query_go/v6",
-      "version": "6.1.0",
+      "name": "github.com/pganalyze/pg_query_go/v18",
+      "version": "18.1.0",
       "ecosystem": "golang",
-      "purl": "pkg:golang/github.com/pganalyze/pg_query_go/v6@6.1.0",
+      "purl": "pkg:golang/github.com/pganalyze/pg_query_go/v18@18.1.0",
       "manifest_file": "go.mod",
       "line": 31,
       "is_direct": true,
@@ -16227,19 +16233,6 @@
       "line": 4632
     },
     {
-      "id": "GHSA-c6wh-w8c3-cv3g",
-      "package": "glob",
-      "purl": "pkg:npm/glob@10.5.0",
-      "installed_version": "10.5.0",
-      "fixed_version": null,
-      "severity": "MEDIUM",
-      "cvss_score": null,
-      "summary": "",
-      "reachability": "UNREACHABLE_DORMANT",
-      "manifest_file": "controlplane/admin/ui/package-lock.json",
-      "line": 4632
-    },
-    {
       "id": "GHSA-6j4f-fj2g-mc7p",
       "package": "brace-expansion",
       "purl": "pkg:npm/brace-expansion@2.1.2",
@@ -16396,6 +16389,19 @@
       "line": 5454
     },
     {
+      "id": "GHSA-wp8c-jm64-5g84",
+      "package": "parse5",
+      "purl": "pkg:npm/parse5@7.3.0",
+      "installed_version": "7.3.0",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "controlplane/admin/ui/package-lock.json",
+      "line": 5596
+    },
+    {
       "id": "GHSA-fxqj-rqcc-2cmp",
       "package": "postcss",
       "purl": "pkg:npm/postcss@8.5.16",
@@ -16420,6 +16426,19 @@
       "reachability": "UNREACHABLE_DORMANT",
       "manifest_file": "controlplane/admin/ui/package-lock.json",
       "line": 5717
+    },
+    {
+      "id": "GHSA-67xj-gfww-g738",
+      "package": "postcss-selector-parser",
+      "purl": "pkg:npm/postcss-selector-parser@6.1.4",
+      "installed_version": "6.1.4",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "controlplane/admin/ui/package-lock.json",
+      "line": 5860
     },
     {
       "id": "GHSA-rj75-hqrm-r3gf",
@@ -17364,84 +17383,84 @@
       "relationship": "DEPLOYS_TO"
     },
     {
-      "source": "76157669-4507-4d87-bf7f-90bc67a9fb4a",
+      "source": "56d9ff50-5a7e-4aca-8350-7ca7e7889aae",
       "source_type": "code_module",
       "target": "_image-build.yml#build",
       "target_type": "ci_job",
       "relationship": "DEPLOYED_BY"
     },
     {
-      "source": "76157669-4507-4d87-bf7f-90bc67a9fb4a",
+      "source": "56d9ff50-5a7e-4aca-8350-7ca7e7889aae",
       "source_type": "code_module",
       "target": "container-image-cache-proxy-cd.yml#build",
       "target_type": "ci_job",
       "relationship": "DEPLOYED_BY"
     },
     {
-      "source": "76157669-4507-4d87-bf7f-90bc67a9fb4a",
+      "source": "56d9ff50-5a7e-4aca-8350-7ca7e7889aae",
       "source_type": "code_module",
       "target": "container-image-cd.yml#build",
       "target_type": "ci_job",
       "relationship": "DEPLOYED_BY"
     },
     {
-      "source": "76157669-4507-4d87-bf7f-90bc67a9fb4a",
+      "source": "56d9ff50-5a7e-4aca-8350-7ca7e7889aae",
       "source_type": "code_module",
       "target": "container-image-controlplane-cd.yml#build",
       "target_type": "ci_job",
       "relationship": "DEPLOYED_BY"
     },
     {
-      "source": "76157669-4507-4d87-bf7f-90bc67a9fb4a",
+      "source": "56d9ff50-5a7e-4aca-8350-7ca7e7889aae",
       "source_type": "code_module",
       "target": "container-image-worker-cd.yml#build",
       "target_type": "ci_job",
       "relationship": "DEPLOYED_BY"
     },
     {
-      "source": "76157669-4507-4d87-bf7f-90bc67a9fb4a",
+      "source": "56d9ff50-5a7e-4aca-8350-7ca7e7889aae",
       "source_type": "code_module",
       "target": "${{ inputs.dockerfile }}",
       "target_type": "container",
       "relationship": "PACKAGED_BY"
     },
     {
-      "source": "76157669-4507-4d87-bf7f-90bc67a9fb4a",
+      "source": "56d9ff50-5a7e-4aca-8350-7ca7e7889aae",
       "source_type": "code_module",
       "target": "Dockerfile",
       "target_type": "container",
       "relationship": "PACKAGED_BY"
     },
     {
-      "source": "76157669-4507-4d87-bf7f-90bc67a9fb4a",
+      "source": "56d9ff50-5a7e-4aca-8350-7ca7e7889aae",
       "source_type": "code_module",
       "target": "Dockerfile.controlplane",
       "target_type": "container",
       "relationship": "PACKAGED_BY"
     },
     {
-      "source": "76157669-4507-4d87-bf7f-90bc67a9fb4a",
+      "source": "56d9ff50-5a7e-4aca-8350-7ca7e7889aae",
       "source_type": "code_module",
       "target": "Dockerfile.worker",
       "target_type": "container",
       "relationship": "PACKAGED_BY"
     },
     {
-      "source": "76157669-4507-4d87-bf7f-90bc67a9fb4a",
+      "source": "56d9ff50-5a7e-4aca-8350-7ca7e7889aae",
       "source_type": "code_module",
       "target": "docker-compose.yaml",
       "target_type": "container",
       "relationship": "PACKAGED_BY"
     },
     {
-      "source": "76157669-4507-4d87-bf7f-90bc67a9fb4a",
+      "source": "56d9ff50-5a7e-4aca-8350-7ca7e7889aae",
       "source_type": "code_module",
       "target": "scripts/client-compat/docker-compose.yml",
       "target_type": "container",
       "relationship": "PACKAGED_BY"
     },
     {
-      "source": "76157669-4507-4d87-bf7f-90bc67a9fb4a",
+      "source": "56d9ff50-5a7e-4aca-8350-7ca7e7889aae",
       "source_type": "code_module",
       "target": "tests/integration/docker-compose.yml",
       "target_type": "container",

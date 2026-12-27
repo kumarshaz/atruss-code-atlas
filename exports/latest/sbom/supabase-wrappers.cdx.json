@@ -2,7 +2,7 @@
   "$schema": "http://cyclonedx.org/schema/bom-1.6.schema.json",
   "bomFormat": "CycloneDX",
   "specVersion": "1.6",
-  "serialNumber": "urn:uuid:c770f5a2-1d6c-4f8b-9759-e33feecc86ff",
+  "serialNumber": "urn:uuid:81ae52c9-c57c-49b4-9f7f-af7a050c9b14",
   "version": 1,
   "metadata": {
     "tools": {
@@ -16,9 +16,9 @@
     },
     "component": {
       "type": "application",
-      "bom-ref": "pkg:github/supabase/wrappers@e6200d846af1d395abd8469dde337303ff4d9ef8",
+      "bom-ref": "pkg:github/supabase/wrappers@cd9e0ef6e341e541b4a3d9cf011b93ae31f15b96",
       "name": "supabase/wrappers",
-      "version": "e6200d846af1d395abd8469dde337303ff4d9ef8"
+      "version": "cd9e0ef6e341e541b4a3d9cf011b93ae31f15b96"
     }
   },
   "components": [
@@ -13503,7 +13503,7 @@
         },
         {
           "name": "atruss:manifest_files",
-          "value": "wasm-wrappers/fdw/cal_fdw/Cargo.toml"
+          "value": "wasm-wrappers/fdw/cal_fdw/Cargo.toml,wasm-wrappers/fdw/slack_fdw/Cargo.toml"
         }
       ]
     },
@@ -17227,10 +17227,10 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:cargo/slack_fdw@0.2.0",
+      "bom-ref": "pkg:cargo/slack_fdw@0.2.1",
       "name": "slack_fdw",
-      "version": "0.2.0",
-      "purl": "pkg:cargo/slack_fdw@0.2.0",
+      "version": "0.2.1",
+      "purl": "pkg:cargo/slack_fdw@0.2.1",
       "scope": "optional",
       "properties": [
         {
@@ -19684,7 +19684,7 @@
         },
         {
           "name": "atruss:manifest_files",
-          "value": "wasm-wrappers/fdw/cal_fdw/Cargo.toml"
+          "value": "wasm-wrappers/fdw/cal_fdw/Cargo.toml,wasm-wrappers/fdw/slack_fdw/Cargo.toml"
         }
       ]
     },
@@ -23537,7 +23537,7 @@
   ],
   "dependencies": [
     {
-      "ref": "pkg:github/supabase/wrappers@e6200d846af1d395abd8469dde337303ff4d9ef8",
+      "ref": "pkg:github/supabase/wrappers@cd9e0ef6e341e541b4a3d9cf011b93ae31f15b96",
       "dependsOn": [
         "pkg:cargo/anyhow@1.0.81",
         "pkg:cargo/arrow-array-compat@58",
@@ -26750,7 +26750,7 @@
       "dependsOn": []
     },
     {
-      "ref": "pkg:cargo/slack_fdw@0.2.0",
+      "ref": "pkg:cargo/slack_fdw@0.2.1",
       "dependsOn": []
     },
     {
@@ -35242,6 +35242,39 @@
           "versions": [
             {
               "version": "36.0.9",
+              "status": "affected"
+            }
+          ]
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "UNREACHABLE_DORMANT"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "Cargo.lock"
+        }
+      ]
+    },
+    {
+      "id": "RUSTSEC-2026-0724",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/RUSTSEC-2026-0724"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:cargo/zbus@3.15.2",
+          "versions": [
+            {
+              "version": "3.15.2",
               "status": "affected"
             }
           ]

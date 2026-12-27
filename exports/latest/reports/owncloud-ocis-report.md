@@ -6,7 +6,7 @@ description: Arc42 and Pipeline report for owncloud/ocis
 # Repository Architecture Analysis: owncloud/ocis
 
 ## Metadata
-- **SHA**: `087bd41ca187d263fc332521a9859eac0e582ae5`
+- **SHA**: `cf55a029ca36bc087ab16f544af27241ab4e4ee0`
 - **Primary Ecosystem**: Go
 
 ## Quality Metrics
@@ -18,22 +18,22 @@ description: Arc42 and Pipeline report for owncloud/ocis
 - **dead_code_symbols**: 0 entry(ies)
 - **duplication_pct**: 0.0
 - **file_complexities**: 0 entry(ies)
-- **files_analyzed**: 1610
+- **files_analyzed**: 1630
 - **fitness_passed**: True
 - **fitness_violation_count**: 0
 - **framework**: Go Service
 - **import_edges**: 0 entry(ies)
-- **loc**: 222251
+- **loc**: 227190
 - **max_cognitive_complexity**: 0
 - **max_cyclomatic_complexity**: 0
-- **sloc**: 179328
-- **test_file_count**: 1471
+- **sloc**: 183311
+- **test_file_count**: 1490
 
 # Architecture: owncloud/ocis
 
 ## Context
 - **Repository**: `owncloud/ocis`
-- **SHA**: `087bd41ca187d263fc332521a9859eac0e582ae5`
+- **SHA**: `cf55a029ca36bc087ab16f544af27241ab4e4ee0`
 - **Ecosystem**: Go
 - **Framework**: Go Service
 
@@ -50,16 +50,16 @@ graph TD;
   classDef atlasAlert fill:#93000a,stroke:#ffb4ab,stroke-width:1.5px,color:#ffdad6
   classDef atlasMore fill:#252a31,stroke:#8d9199,stroke-dasharray:4 4,color:#c3c6cf
     repo_root(["owncloud/ocis (320 components)"]):::atlasRoot
-    subgraph sg_dir_0_ocis_pkg["ocis-pkg (160)"]
+    subgraph sg_dir_0_ocis_pkg["ocis-pkg (162)"]
       direction TB
-      dir_0_ocis_pkg["ocis-pkg (160)"]:::atlasCategory
+      dir_0_ocis_pkg["ocis-pkg (162)"]:::atlasCategory
       sub_0_0_config["config (14)"]:::atlasWorkflow
       dir_0_ocis_pkg --> sub_0_0_config
       sub_0_1_service["service (12)"]:::atlasWorkflow
       dir_0_ocis_pkg --> sub_0_1_service
       sub_0_2_kql["kql (11)"]:::atlasWorkflow
       dir_0_ocis_pkg --> sub_0_2_kql
-      sub_0_more["+35 more submodules (123)"]:::atlasMore
+      sub_0_more["+36 more submodules (125)"]:::atlasMore
       dir_0_ocis_pkg --> sub_0_more
     end
     repo_root --> dir_0_ocis_pkg
@@ -72,22 +72,26 @@ graph TD;
       dir_1_deployments --> sub_1_1_installer
     end
     repo_root --> dir_1_deployments
-    subgraph sg_dir_2_ocis["ocis (36)"]
+    subgraph sg_dir_2_ocis["ocis (50)"]
       direction TB
-      dir_2_ocis["ocis (36)"]:::atlasCategory
-      sub_2_0_pkg["pkg (35)"]:::atlasWorkflow
+      dir_2_ocis["ocis (50)"]:::atlasCategory
+      sub_2_0_pkg["pkg (49)"]:::atlasWorkflow
       dir_2_ocis --> sub_2_0_pkg
       sub_2_1_cmd["cmd (1)"]:::atlasWorkflow
       dir_2_ocis --> sub_2_1_cmd
     end
     repo_root --> dir_2_ocis
-    subgraph sg_dir_3_protogen["protogen (28)"]
+    subgraph sg_dir_3_protogen["protogen (12)"]
       direction TB
-      dir_3_protogen["protogen (28)"]:::atlasCategory
-      sub_3_0_gen_ocis_messages["gen/ocis/messages (14)"]:::atlasWorkflow
-      dir_3_protogen --> sub_3_0_gen_ocis_messages
-      sub_3_1_gen_ocis_services["gen/ocis/services (14)"]:::atlasWorkflow
-      dir_3_protogen --> sub_3_1_gen_ocis_services
+      dir_3_protogen["protogen (12)"]:::atlasCategory
+      sub_3_0_gen_ocis_messages_search["gen/ocis/messages/search (3)"]:::atlasWorkflow
+      dir_3_protogen --> sub_3_0_gen_ocis_messages_search
+      sub_3_1_gen_ocis_messages_settings["gen/ocis/messages/settings (3)"]:::atlasWorkflow
+      dir_3_protogen --> sub_3_1_gen_ocis_messages_settings
+      sub_3_2_gen_ocis_messages_eventhistory["gen/ocis/messages/eventhistory (2)"]:::atlasWorkflow
+      dir_3_protogen --> sub_3_2_gen_ocis_messages_eventhistory
+      sub_3_more["+2 more submodules (4)"]:::atlasMore
+      dir_3_protogen --> sub_3_more
     end
     repo_root --> dir_3_protogen
     dir_4_internal["internal (2)"]:::atlasCategory
@@ -100,10 +104,10 @@ graph TD;
 
 Showing top 60 representative components out of 320 across 6 module group(s):
 
-- **Module `ocis-pkg`** (160 components — module: 160)
+- **Module `ocis-pkg`** (162 components — module: 162)
 - **Module `deployments`** (93 components — module: 93)
-- **Module `ocis`** (36 components — module: 36)
-- **Module `protogen`** (28 components — module: 28)
+- **Module `ocis`** (50 components — module: 50)
+- **Module `protogen`** (12 components — module: 12)
 - **Module `internal`** (2 components — module: 2)
 - **Module `tests`** (1 components — module: 1)
 
@@ -118,6 +122,8 @@ Showing top 60 representative components out of 320 across 6 module group(s):
 - **apply** (`deployments/installer/apply.go`): module
 - **apps** (`deployments/examples/ocis_ocm/config/ocis/apps.yaml`): module
 - **ast** (`ocis-pkg/ast/ast.go`): module
+- **autoaccept** (`ocis-pkg/autoaccept/autoaccept.go`): module
+- **autoaccept_test** (`ocis-pkg/autoaccept/autoaccept_test.go`): module
 - **backup** (`deployments/installer/backup.go`): module
 - **backup** (`ocis/pkg/backup/backup.go`): module
 - **backup** (`ocis/pkg/command/backup.go`): module
@@ -156,54 +162,62 @@ Showing top 60 representative components out of 320 across 6 module group(s):
 - **config** (`ocis-pkg/config/config.go`): module
 - **config** (`ocis-pkg/tracing/config.go`): module
 - **config** (`ocis/pkg/runtime/config/config.go`): module
+- **config** (`ocis/pkg/shares/stuckupload/config.go`): module
 - **config_suite_test** (`ocis-pkg/config/config_suite_test.go`): module
 - **config_test** (`ocis-pkg/config/config_test.go`): module
+- **config_test** (`ocis/pkg/shares/stuckupload/config_test.go`): module
 - **connect** (`ocis-pkg/kql/connect.go`): module
 - **context** (`ocis-pkg/oidc/context.go`): module
 - **creds_fields_test** (`ocis-pkg/config/creds_fields_test.go`): module
 - **creds_scope** (`ocis-pkg/config/envdecode/creds_scope.go`): module
 - **creds_scope_test** (`ocis-pkg/config/envdecode/creds_scope_test.go`): module
-- **crypto** (`ocis-pkg/crypto/crypto.go`): module
-- **crypto_suite_test** (`ocis-pkg/crypto/crypto_suite_test.go`): module
-- **crypto_test** (`ocis-pkg/crypto/crypto_test.go`): module
-- **csp** (`deployments/examples/ocis_full/config/ocis/csp.yaml`): module
 
 ## 6-Dimension Repository Scorecard
 
-- **Overall Grade**: `D` (65.61/100)
-- **Technical Debt Score**: 34.39
-- **Estimated Remediation Effort**: 143.60h
+- **Overall Grade**: `D` (65.59/100)
+- **Technical Debt Score**: 34.41
+- **Estimated Remediation Effort**: 132.60h
 
 | Dimension | Grade | Score | Weight | Details |
 | :--- | :---: | :---: | :---: | :--- |
 | Code Quality | `A` | 100.00 | 0.20 | avg_cc=0.00, max_cc=0, duplication=0.00%, dead_code=0 |
-| Dependency Health | `A` | 99.07 | 0.15 | dependencies=2307, outdated=0, vulnerable=43, has_lockfile=True |
+| Dependency Health | `A` | 98.96 | 0.15 | dependencies=2310, outdated=0, vulnerable=48, has_lockfile=True |
 | Maintainability | `A` | 100.00 | 0.15 | avg_cognitive=0.00, max_cognitive=0, fitness_violations=0, oversized_files=0 |
 | Pipeline Health | `F` | 35.00 | 0.15 | workflows=14, operational_antipatterns=9, parallel_branches=True |
-| Security | `F` | 0.00 | 0.20 | vulnerabilities=48, secrets=20, pipeline_security_findings=23 |
+| Security | `F` | 0.00 | 0.20 | vulnerabilities=57, secrets=10, pipeline_security_findings=23 |
 | Test Coverage | `C` | 70.00 | 0.15 | coverage=unavailable, ci_test_job=True, test_files_detected=True |
 
 ## Supply Chain Dependencies, Vulnerabilities & Secrets
 
-- **Dependencies Parsed**: 2307 | **Vulnerabilities**: 48 | **Secrets**: 20
+- **Dependencies Parsed**: 2310 | **Vulnerabilities**: 57 | **Secrets**: 10
 
 ### Known Vulnerabilities (OSV)
+- **[MEDIUM] `GHSA-26pv-57r2-4g6r`** `axios` `1.20.0` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-2rq8-3rm6-2w8f`** `react-router` `8.4.0` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-2xp8-p559-r942`** `css-what` `6.2.2` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-3924-r96c-gp9w`** `minimatch` `11.0.9` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-3g3m-2fjr-6pw4`** `glob` `13.0.0` (fixed: `none`, REACHABLE_FROM_RUNTIME)
 - **[MEDIUM] `GHSA-3rg7-wf37-54rm`** `symfony/http-foundation` `5.4` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-3rm2-h79c-8qw6`** `md-editor-v3` `6.5.0` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-42h4-gpjh-8xhf`** `domutils` `3.2.2` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-42h4-gpjh-8xhf`** `domutils` `2.8.0` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-48c2-rrv3-qjmp`** `yaml` `2.8.1` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-4w3g-jfj2-cw2q`** `github.com/go-jose/go-jose/v3` `3.0.5` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-4x64-245j-54h4`** `css-what` `6.2.2` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-5pwf-qwq7-cwxj`** `domutils` `3.2.2` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-5pwf-qwq7-cwxj`** `domutils` `2.8.0` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-6746-99mh-37fc`** `axios` `1.20.0` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-67qx-9g9r-35qr`** `domutils` `3.2.2` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-67qx-9g9r-35qr`** `domutils` `2.8.0` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-67xj-gfww-g738`** `postcss-selector-parser` `7.1.6` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-6jpm-p5cq-9q44`** `terser` `5.30.4` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-94pj-82f3-465w`** `guzzlehttp/guzzle` `7.7` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-9965-vmph-33xx`** `validator` `13.12.0` (fixed: `none`, REACHABLE_FROM_CI)
 - **[MEDIUM] `GHSA-9j36-46c5-8qff`** `css-what` `6.2.2` (fixed: `none`, UNREACHABLE_DORMANT)
-- **[MEDIUM] `GHSA-c6wh-w8c3-cv3g`** `glob` `13.0.0` (fixed: `none`, REACHABLE_FROM_RUNTIME)
 - **[MEDIUM] `GHSA-cwxw-98qj-8qjx`** `guzzlehttp/guzzle` `7.7` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-f283-ghqc-fg79`** `guzzlehttp/guzzle` `7.7` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-f3vc-4w2g-4762`** `domutils` `3.2.2` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-f3vc-4w2g-4762`** `domutils` `2.8.0` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-f7vp-7xgx-4w4r`** `guzzlehttp/guzzle` `7.7` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-g446-98w2-8p5w`** `guzzlehttp/guzzle` `7.7` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-h95v-h523-3mw8`** `guzzlehttp/guzzle` `7.7` (fixed: `none`, UNREACHABLE_DORMANT)
@@ -212,22 +226,12 @@ Showing top 60 representative components out of 320 across 6 module group(s):
 - **[MEDIUM] `GHSA-mrhx-c7xc-m3w5`** `zod` `3.25.76` (fixed: `none`, REACHABLE_FROM_RUNTIME)
 - **[MEDIUM] `GHSA-mrqx-rp3w-jpjp`** `symfony/http-foundation` `5.4` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-p4f5-76q4-ffq7`** `vite` `8.3.4` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-pvqx-4ghw-x6gp`** `domutils` `3.2.2` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-pvqx-4ghw-x6gp`** `domutils` `2.8.0` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-qhgm-jj2j-75wj`** `react-router` `8.4.0` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-qx47-vpjg-465w`** `domutils` `3.2.2` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-r925-mgvr-h9cc`** `symfony/http-foundation` `5.4` (fixed: `none`, UNREACHABLE_DORMANT)
-- **[MEDIUM] `GHSA-rfgr-cjwv-66j6`** `semver` `7.7.3` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-rfgr-cjwv-66j6`** `semver` `7.7.4` (fixed: `none`, UNREACHABLE_DORMANT)
-- **[MEDIUM] `GHSA-rfgr-cjwv-66j6`** `semver` `5.7.2` (fixed: `none`, UNREACHABLE_DORMANT)
-- **[MEDIUM] `GHSA-rfgr-cjwv-66j6`** `semver` `6.3.1` (fixed: `none`, UNREACHABLE_DORMANT)
-- **[MEDIUM] `GHSA-rfgr-cjwv-66j6`** `semver` `7.7.3` (fixed: `none`, UNREACHABLE_DORMANT)
-- **[MEDIUM] `GHSA-rfgr-cjwv-66j6`** `semver` `7.7.4` (fixed: `none`, UNREACHABLE_DORMANT)
-- **[MEDIUM] `GHSA-rfgr-cjwv-66j6`** `semver` `7.8.4` (fixed: `none`, UNREACHABLE_DORMANT)
-- **[MEDIUM] `GHSA-rfgr-cjwv-66j6`** `semver` `7.8.5` (fixed: `none`, UNREACHABLE_DORMANT)
-- **[MEDIUM] `GHSA-v5mv-p594-2x33`** `guzzlehttp/guzzle` `7.7` (fixed: `none`, UNREACHABLE_DORMANT)
-- **[MEDIUM] `GHSA-vghf-hv5q-vc2g`** `validator` `13.12.0` (fixed: `none`, REACHABLE_FROM_CI)
-- **[MEDIUM] `GHSA-vj5c-m527-mpff`** `style-dictionary` `5.1.1` (fixed: `none`, UNREACHABLE_DORMANT)
-- **[MEDIUM] `GHSA-vvj3-c3rp-c85p`** `phpunit/phpunit` `9.6` (fixed: `none`, UNREACHABLE_DORMANT)
-- **[MEDIUM] `GHSA-vvm8-gf78-28g4`** `github.com/go-jose/go-jose/v3` `3.0.5` (fixed: `none`, UNREACHABLE_DORMANT)
-- **[MEDIUM] `GHSA-wm3w-8rrp-j577`** `guzzlehttp/guzzle` `7.7` (fixed: `none`, UNREACHABLE_DORMANT)
 
 ### Secret Findings (Redacted)
 - **[HIGH] `ATRUSS-SEC-005`** at `deployments/examples/ocis_full/config/keycloak/clients/android_app.json:8` (`"secret": "dInF***REDACTED***",`)
@@ -240,16 +244,6 @@ Showing top 60 representative components out of 320 across 6 module group(s):
 - **[HIGH] `ATRUSS-SEC-005`** at `deployments/examples/ocis_full/config/keycloak/ocis-realm.dist.json:1089` (`"secret": "dInF***REDACTED***",`)
 - **[HIGH] `ATRUSS-SEC-005`** at `deployments/examples/ocis_full/config/keycloak/ocis-realm.dist.json:1150` (`"secret": "KFeF***REDACTED***",`)
 - **[HIGH] `ATRUSS-SEC-005`** at `deployments/examples/ocis_full/config/keycloak/ocis-realm.dist.json:1364` (`"secret": "UBnt***REDACTED***",`)
-- **[HIGH] `ATRUSS-SEC-005`** at `deployments/examples/ocis_keycloak/config/keycloak/clients/android_app.json:8` (`"secret": "dInF***REDACTED***",`)
-- **[HIGH] `ATRUSS-SEC-005`** at `deployments/examples/ocis_keycloak/config/keycloak/clients/cyberduck.json:9` (`"secret": "yoqI***REDACTED***",`)
-- **[HIGH] `ATRUSS-SEC-005`** at `deployments/examples/ocis_keycloak/config/keycloak/clients/desktop_client.json:8` (`"secret": "UBnt***REDACTED***",`)
-- **[HIGH] `ATRUSS-SEC-005`** at `deployments/examples/ocis_keycloak/config/keycloak/clients/ios_app.json:8` (`"secret": "KFeF***REDACTED***",`)
-- **[HIGH] `ATRUSS-SEC-005`** at `deployments/examples/ocis_keycloak/config/keycloak/ocis-realm.dist.json:835` (`"secret": "pIw3***REDACTED***",`)
-- **[HIGH] `ATRUSS-SEC-005`** at `deployments/examples/ocis_keycloak/config/keycloak/ocis-realm.dist.json:879` (`"secret": "PY3v***REDACTED***",`)
-- **[HIGH] `ATRUSS-SEC-005`** at `deployments/examples/ocis_keycloak/config/keycloak/ocis-realm.dist.json:1001` (`"secret": "3mks***REDACTED***",`)
-- **[HIGH] `ATRUSS-SEC-005`** at `deployments/examples/ocis_keycloak/config/keycloak/ocis-realm.dist.json:1034` (`"secret": "dInF***REDACTED***",`)
-- **[HIGH] `ATRUSS-SEC-005`** at `deployments/examples/ocis_keycloak/config/keycloak/ocis-realm.dist.json:1095` (`"secret": "KFeF***REDACTED***",`)
-- **[HIGH] `ATRUSS-SEC-005`** at `deployments/examples/ocis_keycloak/config/keycloak/ocis-realm.dist.json:1309` (`"secret": "UBnt***REDACTED***",`)
 
 ### Inventory Sample
 - `codespell` `2.4.3` (PyPI, `vendor/go.opentelemetry.io/otel/requirements.txt`)
@@ -282,7 +276,7 @@ Showing top 60 representative components out of 320 across 6 module group(s):
 - `github.com/blevesearch/bleve/v2` `2.6.4` (golang, `go.mod`)
 - `github.com/cenkalti/backoff` `2.2.1+incompatible` (golang, `go.mod`)
 - `github.com/cenkalti/backoff/v5` `5.0.3` (golang, `go.mod`)
-- ... (+2277 more dependencies)
+- ... (+2280 more dependencies)
 
 ## Section 7: Code-to-Cloud Deployment Traceability
 
@@ -295,7 +289,7 @@ flowchart LR
     classDef atlasTarget fill:#005227,stroke:#8bd99b,stroke-width:1.5px,color:#a7f6b6
     subgraph code_modules["Code Modules"]
         mod__oss_scanner[".oss-scanner"]:::atlasCategory
-        mod_cb0ced70_1471_4f29_a6b5_1fdd41cf9a96["cb0ced70-1471-4f29-a6b5-1fdd41cf9a96"]:::atlasCategory
+        mod_1e91aaca_c252_4375_aed3_1b9452b2fb1f["1e91aaca-c252-4375-aed3-1b9452b2fb1f"]:::atlasCategory
         mod_deployments_examples_ocis_full["deployments/examples/ocis_full"]:::atlasCategory
         mod_deployments_examples_ocis_hello["deployments/examples/ocis_hello"]:::atlasCategory
         mod_deployments_examples_ocis_keycloak["deployments/examples/ocis_keycloak"]:::atlasCategory
@@ -362,7 +356,7 @@ flowchart LR
     job_k8s_yml_api_tests -->|DEPLOYS_TO| env_kubernetes
     job_k8s_yml_e2e_tests -->|DEPLOYS_TO| env_kubernetes
     mod__oss_scanner -->|PACKAGED_BY| art__oss_scanner_Dockerfile
-    mod_cb0ced70_1471_4f29_a6b5_1fdd41cf9a96 -->|PACKAGED_BY| art_Dockerfile
+    mod_1e91aaca_c252_4375_aed3_1b9452b2fb1f -->|PACKAGED_BY| art_Dockerfile
     mod_deployments_examples_ocis_full -->|PACKAGED_BY| art_deployments_examples_ocis_full_docker_compose_yml
     mod_deployments_examples_ocis_hello -->|PACKAGED_BY| art_deployments_examples_ocis_hello_docker_compose_yml
     mod_deployments_examples_ocis_hello -->|PACKAGED_BY| art_deployments_examples_ocis_hello_monitoring_tracing_docker_compose_additions_yml
@@ -452,7 +446,7 @@ flowchart LR
 - `k8s.yml#api-tests` (ci_job) --[DEPLOYS_TO]--> `kubernetes` (environment)
 - `k8s.yml#e2e-tests` (ci_job) --[DEPLOYS_TO]--> `kubernetes` (environment)
 - `.oss-scanner` (code_module) --[PACKAGED_BY]--> `.oss-scanner/Dockerfile` (container)
-- `cb0ced70-1471-4f29-a6b5-1fdd41cf9a96` (code_module) --[PACKAGED_BY]--> `Dockerfile` (container)
+- `1e91aaca-c252-4375-aed3-1b9452b2fb1f` (code_module) --[PACKAGED_BY]--> `Dockerfile` (container)
 - `deployments/examples/ocis_full` (code_module) --[PACKAGED_BY]--> `deployments/examples/ocis_full/docker-compose.yml` (container)
 - `deployments/examples/ocis_hello` (code_module) --[PACKAGED_BY]--> `deployments/examples/ocis_hello/docker-compose.yml` (container)
 - `deployments/examples/ocis_hello` (code_module) --[PACKAGED_BY]--> `deployments/examples/ocis_hello/monitoring_tracing/docker-compose-additions.yml` (container)

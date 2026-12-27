@@ -6,7 +6,7 @@ description: Arc42 and Pipeline report for backstage/demo
 # Repository Architecture Analysis: backstage/demo
 
 ## Metadata
-- **SHA**: `9c59b8cc3be4e86baff7a4918a18fd3bc4ef19bd`
+- **SHA**: `28cda2e55cddb0b6a364babfa9c2231a2a23ef55`
 - **Primary Ecosystem**: JavaScript/TypeScript
 
 ## Quality Metrics
@@ -33,7 +33,7 @@ description: Arc42 and Pipeline report for backstage/demo
 
 ## Context
 - **Repository**: `backstage/demo`
-- **SHA**: `9c59b8cc3be4e86baff7a4918a18fd3bc4ef19bd`
+- **SHA**: `28cda2e55cddb0b6a364babfa9c2231a2a23ef55`
 - **Ecosystem**: JavaScript/TypeScript
 - **Framework**: React (Vite)
 
@@ -175,15 +175,15 @@ graph TD;
 
 ### Inventory Sample
 - `@backstage-community/plugin-badges` `1.0.0` (npm, `packages/app/package.json`)
-- `@backstage-community/plugin-badges-backend` `0.30.0` (npm, `packages/backend/package.json`)
-- `@backstage-community/plugin-cost-insights` `0.34.0` (npm, `packages/app/package.json`)
+- `@backstage-community/plugin-badges-backend` `0.31.0` (npm, `packages/backend/package.json`)
+- `@backstage-community/plugin-cost-insights` `0.35.0` (npm, `packages/app/package.json`)
 - `@backstage-community/plugin-explore` `1.0.0` (npm, `packages/app/package.json`)
-- `@backstage-community/plugin-explore-backend` `0.18.0` (npm, `packages/backend/package.json`)
+- `@backstage-community/plugin-explore-backend` `0.19.0` (npm, `packages/backend/package.json`)
 - `@backstage-community/plugin-github-actions` `1.0.0` (npm, `packages/app/package.json`)
-- `@backstage-community/plugin-search-backend-module-explore` `0.13.0` (npm, `packages/backend/package.json`)
+- `@backstage-community/plugin-search-backend-module-explore` `0.14.0` (npm, `packages/backend/package.json`)
 - `@backstage-community/plugin-tech-radar` `2.0.0` (npm, `packages/app/package.json`)
-- `@backstage-community/plugin-todo` `0.27.0` (npm, `packages/app/package.json`)
-- `@backstage-community/plugin-todo-backend` `0.28.0` (npm, `packages/backend/package.json`)
+- `@backstage-community/plugin-todo` `0.28.0` (npm, `packages/app/package.json`)
+- `@backstage-community/plugin-todo-backend` `0.29.0` (npm, `packages/backend/package.json`)
 - `@backstage/backend-defaults` `*` (npm, `packages/backend/package.json`)
 - `@backstage/backend-plugin-api` `*` (npm, `packages/backend/package.json`)
 - `@backstage/backend-plugin-api` `*` (npm, `plugins/catalog-backend-module-example-processor/package.json`)
@@ -216,7 +216,7 @@ flowchart LR
     classDef atlasJob fill:#171c22,stroke:#8d9199,stroke-width:1px,color:#dfe3eb
     classDef atlasTarget fill:#005227,stroke:#8bd99b,stroke-width:1.5px,color:#a7f6b6
     subgraph code_modules["Code Modules"]
-        mod_712f5f89_ae34_4da9_9654_b192d90d1ee4["712f5f89-ae34-4da9-9654-b192d90d1ee4"]:::atlasCategory
+        mod_11db4c01_e1d3_4379_b277_8bceb3c60633["11db4c01-e1d3-4379-b277-8bceb3c60633"]:::atlasCategory
         mod_open_telemetry["open-telemetry"]:::atlasCategory
         mod_packages_app["packages/app"]:::atlasCategory
         mod_packages_backend["packages/backend"]:::atlasCategory
@@ -233,16 +233,16 @@ flowchart LR
         env_github_pages["github-pages"]:::atlasTarget
     end
     job_pages_yml_deploy -->|DEPLOYS_TO| env_github_pages
-    mod_712f5f89_ae34_4da9_9654_b192d90d1ee4 -->|BUILT_BY| job_pull_yml_build
-    mod_712f5f89_ae34_4da9_9654_b192d90d1ee4 -->|PACKAGED_BY| art_Dockerfile
+    mod_11db4c01_e1d3_4379_b277_8bceb3c60633 -->|BUILT_BY| job_pull_yml_build
+    mod_11db4c01_e1d3_4379_b277_8bceb3c60633 -->|PACKAGED_BY| art_Dockerfile
     mod_open_telemetry -->|PACKAGED_BY| art_open_telemetry_docker_compose_yaml
     mod_packages_app -->|PACKAGED_BY| art_Dockerfile
     mod_packages_backend -->|PACKAGED_BY| art_Dockerfile
 ```
 
 - `pages.yml#deploy` (ci_job) --[DEPLOYS_TO]--> `github-pages` (environment)
-- `712f5f89-ae34-4da9-9654-b192d90d1ee4` (code_module) --[BUILT_BY]--> `pull.yml#build` (ci_job)
-- `712f5f89-ae34-4da9-9654-b192d90d1ee4` (code_module) --[PACKAGED_BY]--> `Dockerfile` (container)
+- `11db4c01-e1d3-4379-b277-8bceb3c60633` (code_module) --[BUILT_BY]--> `pull.yml#build` (ci_job)
+- `11db4c01-e1d3-4379-b277-8bceb3c60633` (code_module) --[PACKAGED_BY]--> `Dockerfile` (container)
 - `open-telemetry` (code_module) --[PACKAGED_BY]--> `open-telemetry/docker-compose.yaml` (container)
 - `packages/app` (code_module) --[PACKAGED_BY]--> `Dockerfile` (container)
 - `packages/backend` (code_module) --[PACKAGED_BY]--> `Dockerfile` (container)

@@ -93,7 +93,7 @@ graph TD;
 
 - **Overall Grade**: `F` (35.82/100)
 - **Technical Debt Score**: 64.18
-- **Estimated Remediation Effort**: 188.26h
+- **Estimated Remediation Effort**: 191.26h
 
 | Dimension | Grade | Score | Weight | Details |
 | :--- | :---: | :---: | :---: | :--- |
@@ -101,7 +101,7 @@ graph TD;
 | Dependency Health | `A` | 97.17 | 0.15 | dependencies=566, outdated=0, vulnerable=32, has_lockfile=True |
 | Maintainability | `F` | 23.77 | 0.15 | avg_cognitive=9.41, max_cognitive=84, fitness_violations=3, oversized_files=5 |
 | Pipeline Health | `F` | 40.00 | 0.15 | workflows=0 |
-| Security | `F` | 0.00 | 0.20 | vulnerabilities=145, secrets=0, pipeline_security_findings=0 |
+| Security | `F` | 0.00 | 0.20 | vulnerabilities=148, secrets=0, pipeline_security_findings=0 |
 | Test Coverage | `F` | 40.00 | 0.15 | coverage=unavailable, ci_test_job=False, test_files_detected=False |
 
 ## Architecture Fitness & Workspace Boundaries
@@ -112,13 +112,15 @@ graph TD;
 
 ## Supply Chain Dependencies, Vulnerabilities & Secrets
 
-- **Dependencies Parsed**: 566 | **Vulnerabilities**: 145 | **Secrets**: 0
+- **Dependencies Parsed**: 566 | **Vulnerabilities**: 148 | **Secrets**: 0
 
 ### Known Vulnerabilities (OSV)
 - **[MEDIUM] `GHSA-23c5-xmqv-rm74`** `minimatch` `9.0.5` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-23c5-xmqv-rm74`** `minimatch` `9.0.5` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-23c5-xmqv-rm74`** `minimatch` `3.1.2` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-25h7-pfq9-p65f`** `flatted` `3.3.3` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-26pv-57r2-4g6r`** `axios` `1.10.0` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-26pv-57r2-4g6r`** `axios` `1.6.0` (fixed: `none`, REACHABLE_FROM_RUNTIME)
 - **[MEDIUM] `GHSA-2883-xcg3-v3hh`** `js-yaml` `4.1.0` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-28wg-ghj8-5hjv`** `nanoid` `3.3.11` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-2g4f-4pwh-qvx6`** `ajv` `6.12.6` (fixed: `none`, UNREACHABLE_DORMANT)
@@ -153,8 +155,6 @@ graph TD;
 - **[MEDIUM] `GHSA-5c9x-8gcm-mpgx`** `axios` `1.10.0` (fixed: `none`, REACHABLE_FROM_RUNTIME)
 - **[MEDIUM] `GHSA-5c9x-8gcm-mpgx`** `axios` `1.6.0` (fixed: `none`, REACHABLE_FROM_RUNTIME)
 - **[MEDIUM] `GHSA-5j98-mcp5-4vw2`** `glob` `10.4.5` (fixed: `none`, UNREACHABLE_DORMANT)
-- **[MEDIUM] `GHSA-5p4m-2wfm-xmqj`** `js-yaml` `4.1.0` (fixed: `none`, UNREACHABLE_DORMANT)
-- **[MEDIUM] `GHSA-62hf-57xw-28j9`** `axios` `1.10.0` (fixed: `none`, REACHABLE_FROM_RUNTIME)
 
 ### Inventory Sample
 - `@faker-js/faker` `9.8.0` (npm, `package.json`)
@@ -199,18 +199,18 @@ flowchart LR
     classDef atlasJob fill:#171c22,stroke:#8d9199,stroke-width:1px,color:#dfe3eb
     classDef atlasTarget fill:#005227,stroke:#8bd99b,stroke-width:1.5px,color:#a7f6b6
     subgraph code_modules["Code Modules"]
-        mod_d9deeeb9_82f9_413e_9e6c_c50b510d7828["d9deeeb9-82f9-413e-9e6c-c50b510d7828"]:::atlasCategory
+        mod_e9d130e9_cd72_46de_a298_3b58ab8df6e7["e9d130e9-cd72-46de-a298-3b58ab8df6e7"]:::atlasCategory
     end
     subgraph build_artifacts["Build Artifacts / Containers"]
         art_Dockerfile["Dockerfile"]:::atlasWorkflow
         art_docker_compose_yml["docker-compose.yml"]:::atlasWorkflow
     end
-    mod_d9deeeb9_82f9_413e_9e6c_c50b510d7828 -->|PACKAGED_BY| art_Dockerfile
-    mod_d9deeeb9_82f9_413e_9e6c_c50b510d7828 -->|PACKAGED_BY| art_docker_compose_yml
+    mod_e9d130e9_cd72_46de_a298_3b58ab8df6e7 -->|PACKAGED_BY| art_Dockerfile
+    mod_e9d130e9_cd72_46de_a298_3b58ab8df6e7 -->|PACKAGED_BY| art_docker_compose_yml
 ```
 
-- `d9deeeb9-82f9-413e-9e6c-c50b510d7828` (code_module) --[PACKAGED_BY]--> `Dockerfile` (container)
-- `d9deeeb9-82f9-413e-9e6c-c50b510d7828` (code_module) --[PACKAGED_BY]--> `docker-compose.yml` (container)
+- `e9d130e9-cd72-46de-a298-3b58ab8df6e7` (code_module) --[PACKAGED_BY]--> `Dockerfile` (container)
+- `e9d130e9-cd72-46de-a298-3b58ab8df6e7` (code_module) --[PACKAGED_BY]--> `docker-compose.yml` (container)
 
 
 ## CI/CD Pipeline Topology

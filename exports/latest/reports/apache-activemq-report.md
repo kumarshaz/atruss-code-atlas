@@ -6,7 +6,7 @@ description: Arc42 and Pipeline report for apache/activemq
 # Repository Architecture Analysis: apache/activemq
 
 ## Metadata
-- **SHA**: `1b26966887c8f2dfe393ad349434fc20f0ce99f5`
+- **SHA**: `c8f0f7cc7ef6e9effcd49051c68eadf636f64a4d`
 - **Primary Ecosystem**: Java
 
 ## Quality Metrics
@@ -16,24 +16,24 @@ description: Arc42 and Pipeline report for apache/activemq
 - **component_count**: 80
 - **dead_code_count**: 27
 - **dead_code_symbols**: 27 entry(ies)
-- **duplication_pct**: 92.75
+- **duplication_pct**: 92.74
 - **file_complexities**: 25 entry(ies)
-- **files_analyzed**: 4707
+- **files_analyzed**: 4709
 - **fitness_passed**: False
 - **fitness_violation_count**: 3
 - **framework**: Java Maven/Gradle
 - **import_edges**: 100 entry(ies)
-- **loc**: 797372
+- **loc**: 797705
 - **max_cognitive_complexity**: 144
 - **max_cyclomatic_complexity**: 68
-- **sloc**: 496658
-- **test_file_count**: 2778
+- **sloc**: 496891
+- **test_file_count**: 2780
 
 # Architecture: apache/activemq
 
 ## Context
 - **Repository**: `apache/activemq`
-- **SHA**: `1b26966887c8f2dfe393ad349434fc20f0ce99f5`
+- **SHA**: `c8f0f7cc7ef6e9effcd49051c68eadf636f64a4d`
 - **Ecosystem**: Java
 - **Framework**: Java Maven/Gradle
 
@@ -162,26 +162,26 @@ Showing top 60 representative components out of 80 across 41 module group(s):
 
 - **Overall Grade**: `F` (43.99/100)
 - **Technical Debt Score**: 56.01
-- **Estimated Remediation Effort**: 2149.80h
+- **Estimated Remediation Effort**: 2157.80h
 
 | Dimension | Grade | Score | Weight | Details |
 | :--- | :---: | :---: | :---: | :--- |
-| Code Quality | `F` | 30.00 | 0.20 | avg_cc=1.70, max_cc=68, duplication=92.75%, dead_code=27 |
+| Code Quality | `F` | 30.00 | 0.20 | avg_cc=1.70, max_cc=68, duplication=92.74%, dead_code=27 |
 | Dependency Health | `D` | 69.24 | 0.15 | dependencies=644, outdated=0, vulnerable=203, has_lockfile=False |
 | Maintainability | `F` | 37.00 | 0.15 | avg_cognitive=1.29, max_cognitive=144, fitness_violations=3, oversized_files=25 |
 | Pipeline Health | `C` | 77.00 | 0.15 | workflows=6, operational_antipatterns=2, parallel_branches=False |
-| Security | `F` | 0.00 | 0.20 | vulnerabilities=2062, secrets=0, pipeline_security_findings=4 |
+| Security | `F` | 0.00 | 0.20 | vulnerabilities=2070, secrets=0, pipeline_security_findings=4 |
 | Test Coverage | `C` | 70.00 | 0.15 | coverage=unavailable, ci_test_job=True, test_files_detected=True |
 
 ## Architecture Fitness & Workspace Boundaries
 
-- **[MEDIUM] `ATRUSS-ARCH-005` (COMPLEXITY_THRESHOLD)**: Repository duplication_pct (92.75) exceeds policy threshold (15.0).
+- **[MEDIUM] `ATRUSS-ARCH-005` (COMPLEXITY_THRESHOLD)**: Repository duplication_pct (92.74) exceeds policy threshold (15.0).
 - **[MEDIUM] `ATRUSS-ARCH-005` (COMPLEXITY_THRESHOLD)**: Repository max_cognitive_complexity (144.0) exceeds policy threshold (25.0).
 - **[MEDIUM] `ATRUSS-ARCH-005` (COMPLEXITY_THRESHOLD)**: Repository max_cyclomatic_complexity (68.0) exceeds policy threshold (20.0).
 
 ## Supply Chain Dependencies, Vulnerabilities & Secrets
 
-- **Dependencies Parsed**: 644 | **Vulnerabilities**: 2062 | **Secrets**: 0
+- **Dependencies Parsed**: 644 | **Vulnerabilities**: 2070 | **Secrets**: 0
 
 ### Known Vulnerabilities (OSV)
 - **[MEDIUM] `GHSA-22wj-vf5f-wrvj`** `com.h2database:h2` `` (fixed: `none`, REACHABLE_FROM_RUNTIME)

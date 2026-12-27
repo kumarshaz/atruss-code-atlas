@@ -6,7 +6,7 @@ description: Arc42 and Pipeline report for plausible/ecto_ch
 # Repository Architecture Analysis: plausible/ecto_ch
 
 ## Metadata
-- **SHA**: `e38510481a0df86da244ed9ec6e1ab1094e99180`
+- **SHA**: `b98e859a4597a36acf1aff2b71c5e1bae795e23b`
 - **Primary Ecosystem**: Elixir
 
 ## Quality Metrics
@@ -23,17 +23,17 @@ description: Arc42 and Pipeline report for plausible/ecto_ch
 - **fitness_violation_count**: 0
 - **framework**: Elixir Mix
 - **import_edges**: 0 entry(ies)
-- **loc**: 16605
+- **loc**: 16656
 - **max_cognitive_complexity**: 0
 - **max_cyclomatic_complexity**: 0
-- **sloc**: 12932
+- **sloc**: 12972
 - **test_file_count**: 41
 
 # Architecture: plausible/ecto_ch
 
 ## Context
 - **Repository**: `plausible/ecto_ch`
-- **SHA**: `e38510481a0df86da244ed9ec6e1ab1094e99180`
+- **SHA**: `b98e859a4597a36acf1aff2b71c5e1bae795e23b`
 - **Ecosystem**: Elixir
 - **Framework**: Elixir Mix
 
@@ -171,15 +171,15 @@ flowchart LR
     classDef atlasJob fill:#171c22,stroke:#8d9199,stroke-width:1px,color:#dfe3eb
     classDef atlasTarget fill:#005227,stroke:#8bd99b,stroke-width:1.5px,color:#a7f6b6
     subgraph code_modules["Code Modules"]
-        mod_c22738d1_6c73_4f9b_980d_a4e7872a7ddb["c22738d1-6c73-4f9b-980d-a4e7872a7ddb"]:::atlasCategory
+        mod_875be638_214e_4ae9_adc4_a93d2b90efa8["875be638-214e-4ae9-adc4-a93d2b90efa8"]:::atlasCategory
     end
     subgraph ci_jobs["CI/CD Jobs"]
         job_ci_yml_test["ci.yml#test"]:::atlasJob
     end
-    mod_c22738d1_6c73_4f9b_980d_a4e7872a7ddb -->|BUILT_BY| job_ci_yml_test
+    mod_875be638_214e_4ae9_adc4_a93d2b90efa8 -->|BUILT_BY| job_ci_yml_test
 ```
 
-- `c22738d1-6c73-4f9b-980d-a4e7872a7ddb` (code_module) --[BUILT_BY]--> `ci.yml#test` (ci_job)
+- `875be638-214e-4ae9-adc4-a93d2b90efa8` (code_module) --[BUILT_BY]--> `ci.yml#test` (ci_job)
 
 
 ## CI/CD Pipeline Topology

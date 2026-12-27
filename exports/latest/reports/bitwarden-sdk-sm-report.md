@@ -150,7 +150,7 @@ Showing top 60 representative components out of 80 across 2 module group(s):
 
 - **Overall Grade**: `F` (46.40/100)
 - **Technical Debt Score**: 53.60
-- **Estimated Remediation Effort**: 386.06h
+- **Estimated Remediation Effort**: 384.06h
 
 | Dimension | Grade | Score | Weight | Details |
 | :--- | :---: | :---: | :---: | :--- |
@@ -158,7 +158,7 @@ Showing top 60 representative components out of 80 across 2 module group(s):
 | Dependency Health | `A` | 97.36 | 0.15 | dependencies=740, outdated=0, vulnerable=39, has_lockfile=True |
 | Maintainability | `F` | 58.00 | 0.15 | avg_cognitive=1.34, max_cognitive=56, fitness_violations=2, oversized_files=1 |
 | Pipeline Health | `F` | 0.00 | 0.15 | workflows=46, operational_antipatterns=125, parallel_branches=True |
-| Security | `F` | 0.00 | 0.20 | vulnerabilities=129, secrets=8, pipeline_security_findings=78 |
+| Security | `F` | 0.00 | 0.20 | vulnerabilities=127, secrets=8, pipeline_security_findings=78 |
 | Test Coverage | `C` | 70.00 | 0.15 | coverage=unavailable, ci_test_job=True, test_files_detected=True |
 
 ## Architecture Fitness & Workspace Boundaries
@@ -179,7 +179,7 @@ Showing top 60 representative components out of 80 across 2 module group(s):
 
 ## Supply Chain Dependencies, Vulnerabilities & Secrets
 
-- **Dependencies Parsed**: 740 | **Vulnerabilities**: 129 | **Secrets**: 8
+- **Dependencies Parsed**: 740 | **Vulnerabilities**: 127 | **Secrets**: 8
 
 ### Known Vulnerabilities (OSV)
 - **[MEDIUM] `GHSA-23hp-3jrh-7fpw`** `tar` `7.5.16` (fixed: `none`, UNREACHABLE_DORMANT)
@@ -210,8 +210,6 @@ Showing top 60 representative components out of 80 across 2 module group(s):
 - **[MEDIUM] `GHSA-9239-v992-p74f`** `tar` `7.5.16` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-9hmx-4f52-v64x`** `tar` `7.5.16` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-c38w-74pg-36hr`** `rsa` `0.10.0-rc.18` (fixed: `none`, UNREACHABLE_DORMANT)
-- **[MEDIUM] `GHSA-c6wh-w8c3-cv3g`** `glob` `13.0.6` (fixed: `none`, UNREACHABLE_DORMANT)
-- **[MEDIUM] `GHSA-c6wh-w8c3-cv3g`** `glob` `13.0.6` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-c859-jr93-m5j4`** `minimatch` `10.2.4` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-c859-jr93-m5j4`** `minimatch` `10.2.4` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-c8m5-c952-6cm4`** `rustls` `0.23.43` (fixed: `none`, UNREACHABLE_DORMANT)
@@ -222,6 +220,8 @@ Showing top 60 representative components out of 80 across 2 module group(s):
 - **[MEDIUM] `GHSA-g3hv-75wg-m249`** `minimatch` `10.2.4` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-g3hv-75wg-m249`** `minimatch` `10.2.4` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-gvrf-jx37-rjv5`** `tar` `7.5.16` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-gvwx-54wh-qm9j`** `tar` `7.5.16` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-h2v8-394m-p7vv`** `rustls` `0.23.43` (fixed: `none`, UNREACHABLE_DORMANT)
 
 ### Secret Findings (Redacted)
 - **[HIGH] `ATRUSS-SEC-005`** at `crates/fake-server/README.md:20` (`export BWS_ACCESS_TOKEN="0.ec***REDACTED***"`)
@@ -276,7 +276,7 @@ flowchart LR
     classDef atlasJob fill:#171c22,stroke:#8d9199,stroke-width:1px,color:#dfe3eb
     classDef atlasTarget fill:#005227,stroke:#8bd99b,stroke-width:1.5px,color:#a7f6b6
     subgraph code_modules["Code Modules"]
-        mod_a079de4c_423a_40b5_ab53_7b3e8f1e7c61["a079de4c-423a-40b5-ab53-7b3e8f1e7c61"]:::atlasCategory
+        mod_ab25560f_b53f_4739_9faf_6cf301245ae3["ab25560f-b53f-4739-9faf-6cf301245ae3"]:::atlasCategory
         mod_crates_bitwarden["crates/bitwarden"]:::atlasCategory
         mod_crates_bitwarden_napi["crates/bitwarden-napi"]:::atlasCategory
         mod_crates_bitwarden_py["crates/bitwarden-py"]:::atlasCategory
@@ -341,8 +341,8 @@ flowchart LR
     job_publish_wasm_yml_npm -->|DEPLOYS_TO| env_Bitwarden_SDK_WASM___Production
     job_rustdoc_yml_deploy -->|DEPLOYS_TO| env_github_pages
     job_rustdoc_yml_rustdoc -->|DEPLOYS_TO| env_github_pages
-    mod_a079de4c_423a_40b5_ab53_7b3e8f1e7c61 -->|BUILT_BY| job_build_cli_docker_yml_build_docker
-    mod_a079de4c_423a_40b5_ab53_7b3e8f1e7c61 -->|DEPLOYED_BY| job_publish_bws_yml_publish_docker
+    mod_ab25560f_b53f_4739_9faf_6cf301245ae3 -->|BUILT_BY| job_build_cli_docker_yml_build_docker
+    mod_ab25560f_b53f_4739_9faf_6cf301245ae3 -->|DEPLOYED_BY| job_publish_bws_yml_publish_docker
     mod_crates_bitwarden -->|BUILT_BY| job_release_python_yml_setup
     mod_crates_bitwarden -->|BUILT_BY| job_rust_test_yml_coverage
     mod_crates_bitwarden -->|BUILT_BY| job_rust_test_yml_wasm
@@ -408,8 +408,8 @@ flowchart LR
 - `publish-wasm.yml#npm` (ci_job) --[DEPLOYS_TO]--> `Bitwarden SDK WASM - Production` (environment)
 - `rustdoc.yml#deploy` (ci_job) --[DEPLOYS_TO]--> `github-pages` (environment)
 - `rustdoc.yml#rustdoc` (ci_job) --[DEPLOYS_TO]--> `github-pages` (environment)
-- `a079de4c-423a-40b5-ab53-7b3e8f1e7c61` (code_module) --[BUILT_BY]--> `build-cli-docker.yml#build-docker` (ci_job)
-- `a079de4c-423a-40b5-ab53-7b3e8f1e7c61` (code_module) --[DEPLOYED_BY]--> `publish-bws.yml#publish-docker` (ci_job)
+- `ab25560f-b53f-4739-9faf-6cf301245ae3` (code_module) --[BUILT_BY]--> `build-cli-docker.yml#build-docker` (ci_job)
+- `ab25560f-b53f-4739-9faf-6cf301245ae3` (code_module) --[DEPLOYED_BY]--> `publish-bws.yml#publish-docker` (ci_job)
 - `crates/bitwarden` (code_module) --[BUILT_BY]--> `release-python.yml#setup` (ci_job)
 - `crates/bitwarden` (code_module) --[BUILT_BY]--> `rust-test.yml#coverage` (ci_job)
 - `crates/bitwarden` (code_module) --[BUILT_BY]--> `rust-test.yml#wasm` (ci_job)

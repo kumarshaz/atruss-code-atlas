@@ -1,11 +1,11 @@
 {
   "repository": "TryGhost/Ghost",
-  "sha": "7fd13bcbced2e074e4b3ea1598f19a09174c0875",
+  "sha": "87c6cc1c7abd4962debeae1685c75afd3494a832",
   "ecosystem": "JavaScript/TypeScript",
   "metrics": {
     "files_analyzed": 8135,
-    "loc": 1403656,
-    "sloc": 1154603,
+    "loc": 1403664,
+    "sloc": 1154610,
     "component_count": 2168,
     "avg_cyclomatic_complexity": 3.93,
     "max_cyclomatic_complexity": 127,
@@ -1095,7 +1095,7 @@
               "run": "pnpm lint:dependencies"
             },
             {
-              "uses": "tryghost/actions/actions/slack-build@d85b49c8297331792c3d7f54075ffc84a4898a7f",
+              "uses": "tryghost/actions/actions/slack-build@bd150db80201d28051e7f6508764a26d8f08ba8d",
               "if": "failure() && github.event_name == 'push' && github.ref == 'refs/heads/main'",
               "with": {
                 "status": "${{ job.status }}"
@@ -1483,7 +1483,7 @@
               }
             },
             {
-              "uses": "tryghost/actions/actions/slack-build@d85b49c8297331792c3d7f54075ffc84a4898a7f",
+              "uses": "tryghost/actions/actions/slack-build@bd150db80201d28051e7f6508764a26d8f08ba8d",
               "if": "failure() && github.event_name == 'push' && github.ref == 'refs/heads/main'",
               "with": {
                 "status": "${{ job.status }}"
@@ -1528,7 +1528,7 @@
               }
             },
             {
-              "uses": "tryghost/actions/actions/slack-build@d85b49c8297331792c3d7f54075ffc84a4898a7f",
+              "uses": "tryghost/actions/actions/slack-build@bd150db80201d28051e7f6508764a26d8f08ba8d",
               "if": "failure() && github.event_name == 'push' && github.ref == 'refs/heads/main'",
               "with": {
                 "status": "${{ job.status }}"
@@ -1605,7 +1605,7 @@
               }
             },
             {
-              "uses": "tryghost/actions/actions/slack-build@d85b49c8297331792c3d7f54075ffc84a4898a7f",
+              "uses": "tryghost/actions/actions/slack-build@bd150db80201d28051e7f6508764a26d8f08ba8d",
               "if": "failure() && github.event_name == 'push' && github.ref == 'refs/heads/main'",
               "with": {
                 "status": "${{ job.status }}"
@@ -1625,7 +1625,7 @@
           "if": "needs.job_setup.outputs.is_tag == 'true' || needs.job_setup.outputs.changed_core == 'true'",
           "services": {
             "mysql": {
-              "image": "mysql:8.3@sha256:9de9d54fecee6253130e65154b930978b1fcc336bcc86dfd06e89b72a2588ebe",
+              "image": "mysql:8.4@sha256:40cbe63f35f4ebcf8261d4bf3eceabce8a7d0043fef38b36315206a0c91a60ea",
               "env": {
                 "MYSQL_DATABASE": "ghost_testing",
                 "MYSQL_ROOT_PASSWORD": "root"
@@ -1636,7 +1636,7 @@
               "options": "--tmpfs /var/lib/mysql --health-cmd \"mysqladmin ping -h 127.0.0.1 -uroot -proot\" --health-interval=2s --health-timeout=5s --health-retries=60"
             },
             "redis": {
-              "image": "redis:7.4@sha256:6b645a37f49b0546582468706b32e71a8b7fbb5ba4583d0f9e27a8004716b738",
+              "image": "redis:7.4@sha256:19f8c410eb398a34e767a57c9fd37cb9fb6e8c7b34439db8e8b856d861c10669",
               "ports": [
                 "6379:6379"
               ],
@@ -1706,7 +1706,7 @@
               }
             },
             {
-              "uses": "tryghost/actions/actions/slack-build@d85b49c8297331792c3d7f54075ffc84a4898a7f",
+              "uses": "tryghost/actions/actions/slack-build@bd150db80201d28051e7f6508764a26d8f08ba8d",
               "if": "failure() && github.event_name == 'push' && github.ref == 'refs/heads/main'",
               "with": {
                 "status": "${{ job.status }}"
@@ -1726,7 +1726,7 @@
           "if": "needs.job_setup.outputs.is_tag == 'true' || needs.job_setup.outputs.changed_core == 'true'",
           "services": {
             "mysql": {
-              "image": "mysql:8.3@sha256:9de9d54fecee6253130e65154b930978b1fcc336bcc86dfd06e89b72a2588ebe",
+              "image": "mysql:8.4@sha256:40cbe63f35f4ebcf8261d4bf3eceabce8a7d0043fef38b36315206a0c91a60ea",
               "env": {
                 "MYSQL_DATABASE": "ghost_testing",
                 "MYSQL_ROOT_PASSWORD": "root"
@@ -1737,7 +1737,7 @@
               "options": "--tmpfs /var/lib/mysql --health-cmd \"mysqladmin ping -h 127.0.0.1 -uroot -proot\" --health-interval=2s --health-timeout=5s --health-retries=60"
             },
             "redis": {
-              "image": "redis:7.4@sha256:6b645a37f49b0546582468706b32e71a8b7fbb5ba4583d0f9e27a8004716b738",
+              "image": "redis:7.4@sha256:19f8c410eb398a34e767a57c9fd37cb9fb6e8c7b34439db8e8b856d861c10669",
               "ports": [
                 "6379:6379"
               ],
@@ -1804,7 +1804,7 @@
           "if": "needs.job_setup.outputs.is_tag == 'true' || needs.job_setup.outputs.changed_core == 'true'",
           "services": {
             "mysql": {
-              "image": "mysql:8.3@sha256:9de9d54fecee6253130e65154b930978b1fcc336bcc86dfd06e89b72a2588ebe",
+              "image": "mysql:8.4@sha256:40cbe63f35f4ebcf8261d4bf3eceabce8a7d0043fef38b36315206a0c91a60ea",
               "env": {
                 "MYSQL_DATABASE": "ghost_testing",
                 "MYSQL_ROOT_PASSWORD": "root"
@@ -1854,7 +1854,7 @@
               "run": "if [ -n \"$(git status --porcelain)\" ]; then\n  echo \"Tests generated unexpected file changes. Commit them before merging:\"\n  git status\n  git diff\n  exit 1\nfi\n"
             },
             {
-              "uses": "tryghost/actions/actions/slack-build@d85b49c8297331792c3d7f54075ffc84a4898a7f",
+              "uses": "tryghost/actions/actions/slack-build@bd150db80201d28051e7f6508764a26d8f08ba8d",
               "if": "failure() && github.event_name == 'push' && github.ref == 'refs/heads/main'",
               "with": {
                 "status": "${{ job.status }}"
@@ -1982,7 +1982,7 @@
               }
             },
             {
-              "uses": "tryghost/actions/actions/slack-build@d85b49c8297331792c3d7f54075ffc84a4898a7f",
+              "uses": "tryghost/actions/actions/slack-build@bd150db80201d28051e7f6508764a26d8f08ba8d",
               "if": "failure() && github.event_name == 'push' && github.ref == 'refs/heads/main'",
               "with": {
                 "status": "${{ job.status }}"
@@ -2058,7 +2058,7 @@
               "run": "for shard in 1 2 3 4; do\n  node tools/scripts/ci/summarize-admin-acceptance.ts \\\n    --report=\"clients/admin/test-results/acceptance-${shard}.json\" \\\n    --shard=\"${shard}/4\" >> \"$GITHUB_STEP_SUMMARY\"\ndone\n"
             },
             {
-              "uses": "tryghost/actions/actions/slack-build@d85b49c8297331792c3d7f54075ffc84a4898a7f",
+              "uses": "tryghost/actions/actions/slack-build@bd150db80201d28051e7f6508764a26d8f08ba8d",
               "if": "failure() && github.event_name == 'push' && github.ref == 'refs/heads/main'",
               "with": {
                 "status": "${{ job.status }}"
@@ -2148,7 +2148,7 @@
               "run": "[ -f ~/.ghost/logs/*.log ] && cat ~/.ghost/logs/*.log\n"
             },
             {
-              "uses": "tryghost/actions/actions/slack-build@d85b49c8297331792c3d7f54075ffc84a4898a7f",
+              "uses": "tryghost/actions/actions/slack-build@bd150db80201d28051e7f6508764a26d8f08ba8d",
               "if": "failure() && github.event_name == 'push' && github.ref == 'refs/heads/main'",
               "with": {
                 "status": "${{ job.status }}"
@@ -2186,7 +2186,7 @@
               "run": "pnpm nx run @tryghost/e2e:test:fixtures"
             },
             {
-              "uses": "tryghost/actions/actions/slack-build@d85b49c8297331792c3d7f54075ffc84a4898a7f",
+              "uses": "tryghost/actions/actions/slack-build@bd150db80201d28051e7f6508764a26d8f08ba8d",
               "if": "failure() && github.event_name == 'push' && github.ref == 'refs/heads/main'",
               "with": {
                 "status": "${{ job.status }}"
@@ -2254,7 +2254,7 @@
               }
             },
             {
-              "uses": "tryghost/actions/actions/slack-build@d85b49c8297331792c3d7f54075ffc84a4898a7f",
+              "uses": "tryghost/actions/actions/slack-build@bd150db80201d28051e7f6508764a26d8f08ba8d",
               "if": "failure() && github.event_name == 'push' && github.ref == 'refs/heads/main'",
               "with": {
                 "status": "${{ job.status }}"
@@ -2384,7 +2384,7 @@
               }
             },
             {
-              "uses": "tryghost/actions/actions/slack-build@d85b49c8297331792c3d7f54075ffc84a4898a7f",
+              "uses": "tryghost/actions/actions/slack-build@bd150db80201d28051e7f6508764a26d8f08ba8d",
               "if": "failure() && github.event_name == 'push' && github.ref == 'refs/heads/main'",
               "with": {
                 "status": "${{ job.status }}"
@@ -2755,7 +2755,7 @@
             {
               "name": "Upload E2E test coverage",
               "if": "contains(needs.job_acceptance-tests.result, 'success')",
-              "uses": "codecov/codecov-action@303a32d7a59b442fa8d48b6a1cc6825c09c847a5",
+              "uses": "codecov/codecov-action@84b928902c8a96b3233d9019a0c1384c2a593d32",
               "with": {
                 "flags": "e2e-tests",
                 "files": "ghost/acceptance-coverage-e2e/cobertura-coverage.xml,ghost/acceptance-coverage-integration/cobertura-coverage.xml",
@@ -2774,7 +2774,7 @@
             {
               "name": "Upload E2E (better-auth) test coverage",
               "if": "contains(needs.job_better-auth-tests.result, 'success')",
-              "uses": "codecov/codecov-action@303a32d7a59b442fa8d48b6a1cc6825c09c847a5",
+              "uses": "codecov/codecov-action@84b928902c8a96b3233d9019a0c1384c2a593d32",
               "with": {
                 "flags": "e2e-better-auth-tests",
                 "files": "ghost/coverage-e2e-better-auth/cobertura-coverage.xml",
@@ -2794,7 +2794,7 @@
             {
               "name": "Upload Unit test coverage",
               "if": "(contains(needs.job_unit-tests.result, 'success') || contains(needs.job_nx_cloud.result, 'success')) && hashFiles('ghost/coverage-unit/cobertura-coverage.xml') != ''",
-              "uses": "codecov/codecov-action@303a32d7a59b442fa8d48b6a1cc6825c09c847a5",
+              "uses": "codecov/codecov-action@84b928902c8a96b3233d9019a0c1384c2a593d32",
               "with": {
                 "flags": "unit-tests",
                 "files": "ghost/coverage-unit/cobertura-coverage.xml",
@@ -4523,7 +4523,7 @@
             },
             {
               "name": "Install gh-aw extension",
-              "uses": "github/gh-aw/actions/setup-cli@3b881d0d905b233d6051ea3db0b5b96578eb94f5",
+              "uses": "github/gh-aw/actions/setup-cli@f6424c4173ca7bfd2039befda9d0501e9ce2a116",
               "with": {
                 "version": "v0.49.3"
               }
@@ -6485,7 +6485,7 @@
           "if": "github.repository_owner == 'TryGhost'",
           "steps": [
             {
-              "uses": "tryghost/actions/actions/label-actions@d85b49c8297331792c3d7f54075ffc84a4898a7f"
+              "uses": "tryghost/actions/actions/label-actions@bd150db80201d28051e7f6508764a26d8f08ba8d"
             }
           ]
         }
@@ -7297,7 +7297,7 @@
             {
               "name": "Get GitHub App token",
               "id": "app-token",
-              "uses": "actions/create-github-app-token@f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc",
+              "uses": "actions/create-github-app-token@acaece7d8da19e4b5d04e168913c70a76932682e",
               "with": {
                 "app-id": "${{ secrets.TRYGHOST_RENOVATE_APP_ID }}",
                 "private-key": "${{ secrets.TRYGHOST_RENOVATE_APP_PRIVATE_KEY }}",
@@ -7322,7 +7322,7 @@
             },
             {
               "name": "Self-hosted Renovate",
-              "uses": "renovatebot/github-action@cd01a7e29b5091242878d716318b19d554f7ee30",
+              "uses": "renovatebot/github-action@6207c0d561960041bfbfef7521f6603c895b286a",
               "with": {
                 "token": "${{ steps.app-token.outputs.token }}"
               },
@@ -7844,7 +7844,7 @@
           },
           "services": {
             "tinybird": {
-              "image": "tinybirdco/tinybird-local:latest@sha256:e66bff70e5f2ec8170dc3e5b611a80bc5fe3559b340c3c3b6af2c59b3478de53",
+              "image": "tinybirdco/tinybird-local:latest@sha256:44dd8678805d12a74e14068242a0ac9fc036f58bf8a1ac92c6c518482b7874d0",
               "env": {
                 "TB_LOCAL_CSV_WORKERS": "1",
                 "TB_LOCAL_MCP": "false",
@@ -31346,7 +31346,7 @@
     "overall_score": 29.71,
     "overall_grade": "F",
     "technical_debt_score": 70.29,
-    "remediation_hours": 1836.37,
+    "remediation_hours": 1838.37,
     "dimensions": {
       "code_quality": {
         "name": "Code Quality",
@@ -31360,7 +31360,7 @@
         "score": 0.0,
         "grade": "F",
         "weight": 0.2,
-        "details": "vulnerabilities=1456, secrets=0, pipeline_security_findings=19"
+        "details": "vulnerabilities=1458, secrets=0, pipeline_security_findings=19"
       },
       "maintainability": {
         "name": "Maintainability",
@@ -31395,9 +31395,9 @@
   "dependencies": [
     {
       "name": "@anthropic-ai/sdk",
-      "version": "1.22.0",
+      "version": "1.25.0",
       "ecosystem": "npm",
-      "purl": "pkg:npm/%40anthropic-ai/sdk@1.22.0",
+      "purl": "pkg:npm/%40anthropic-ai/sdk@1.25.0",
       "manifest_file": ".github/scripts/i18n-review/package-lock.json",
       "line": 23,
       "is_direct": true,
@@ -31408,9 +31408,9 @@
     },
     {
       "name": "@babel/runtime",
-      "version": "7.29.19",
+      "version": "7.29.20",
       "ecosystem": "npm",
-      "purl": "pkg:npm/%40babel/runtime@7.29.19",
+      "purl": "pkg:npm/%40babel/runtime@7.29.20",
       "manifest_file": ".github/scripts/i18n-review/package-lock.json",
       "line": 45,
       "is_direct": false,
@@ -32344,9 +32344,9 @@
     },
     {
       "name": "globals",
-      "version": "17.15.0",
+      "version": "17.15.1",
       "ecosystem": "npm",
-      "purl": "pkg:npm/globals@17.15.0",
+      "purl": "pkg:npm/globals@17.15.1",
       "manifest_file": ".github/scripts/i18n-review/package-lock.json",
       "line": 944,
       "is_direct": true,
@@ -32513,9 +32513,9 @@
     },
     {
       "name": "json-with-bigint",
-      "version": "3.5.13",
+      "version": "3.5.14",
       "ecosystem": "npm",
-      "purl": "pkg:npm/json-with-bigint@3.5.13",
+      "purl": "pkg:npm/json-with-bigint@3.5.14",
       "manifest_file": ".github/scripts/i18n-review/package-lock.json",
       "line": 1091,
       "is_direct": false,
@@ -32890,9 +32890,9 @@
     },
     {
       "name": "@anthropic-ai/sdk",
-      "version": "1.22.0",
+      "version": "1.25.0",
       "ecosystem": "npm",
-      "purl": "pkg:npm/%40anthropic-ai/sdk@1.22.0",
+      "purl": "pkg:npm/%40anthropic-ai/sdk@1.25.0",
       "manifest_file": ".github/scripts/i18n-review/package.json",
       "line": 14,
       "is_direct": true,
@@ -32942,9 +32942,9 @@
     },
     {
       "name": "globals",
-      "version": "17.15.0",
+      "version": "17.15.1",
       "ecosystem": "npm",
-      "purl": "pkg:npm/globals@17.15.0",
+      "purl": "pkg:npm/globals@17.15.1",
       "manifest_file": ".github/scripts/i18n-review/package.json",
       "line": 20,
       "is_direct": true,
@@ -33082,9 +33082,9 @@
     },
     {
       "name": "html2canvas-pro",
-      "version": "2.6.6",
+      "version": "2.6.9",
       "ecosystem": "npm",
-      "purl": "pkg:npm/html2canvas-pro@2.6.6",
+      "purl": "pkg:npm/html2canvas-pro@2.6.9",
       "manifest_file": "clients/activitypub/package.json",
       "line": 35,
       "is_direct": true,
@@ -33126,9 +33126,9 @@
     },
     {
       "name": "react-hook-form",
-      "version": "7.93.0",
+      "version": "7.94.0",
       "ecosystem": "npm",
-      "purl": "pkg:npm/react-hook-form@7.93.0",
+      "purl": "pkg:npm/react-hook-form@7.94.0",
       "manifest_file": "clients/activitypub/package.json",
       "line": 38,
       "is_direct": true,
@@ -33192,9 +33192,9 @@
     },
     {
       "name": "use-debounce",
-      "version": "10.1.1",
+      "version": "10.1.3",
       "ecosystem": "npm",
-      "purl": "pkg:npm/use-debounce@10.1.1",
+      "purl": "pkg:npm/use-debounce@10.1.3",
       "manifest_file": "clients/activitypub/package.json",
       "line": 41,
       "is_direct": true,
@@ -35019,9 +35019,9 @@
     },
     {
       "name": "use-debounce",
-      "version": "10.1.1",
+      "version": "10.1.3",
       "ecosystem": "npm",
-      "purl": "pkg:npm/use-debounce@10.1.1",
+      "purl": "pkg:npm/use-debounce@10.1.3",
       "manifest_file": "clients/admin/package.json",
       "line": 80,
       "is_direct": true,
@@ -37179,9 +37179,9 @@
     },
     {
       "name": "react-hook-form",
-      "version": "7.93.0",
+      "version": "7.94.0",
       "ecosystem": "npm",
-      "purl": "pkg:npm/react-hook-form@7.93.0",
+      "purl": "pkg:npm/react-hook-form@7.94.0",
       "manifest_file": "clients/shade/package.json",
       "line": 185,
       "is_direct": true,
@@ -38946,9 +38946,9 @@
     },
     {
       "name": "eslint-plugin-playwright",
-      "version": "2.12.2",
+      "version": "2.12.3",
       "ecosystem": "npm",
-      "purl": "pkg:npm/eslint-plugin-playwright@2.12.2",
+      "purl": "pkg:npm/eslint-plugin-playwright@2.12.3",
       "manifest_file": "e2e/package.json",
       "line": 53,
       "is_direct": true,
@@ -39478,9 +39478,9 @@
     },
     {
       "name": "@aws-sdk/client-s3",
-      "version": "3.1192.0",
+      "version": "3.1197.0",
       "ecosystem": "npm",
-      "purl": "pkg:npm/%40aws-sdk/client-s3@3.1192.0",
+      "purl": "pkg:npm/%40aws-sdk/client-s3@3.1197.0",
       "manifest_file": "ghost/package.json",
       "line": 85,
       "is_direct": true,
@@ -40423,6 +40423,7 @@
         "GHSA-hjpm-7mrm-26w8",
         "GHSA-p6v2-xcpg-h6xw",
         "GHSA-pw9m-5jxm-xr6h",
+        "GHSA-q747-mqgr-4gh7",
         "GHSA-q84f-53jg-9ppm",
         "GHSA-qq9h-g4jm-xgf3",
         "GHSA-r4xp-prcw-77qf",
@@ -40621,9 +40622,9 @@
     },
     {
       "name": "countries-and-timezones",
-      "version": "3.11.0",
+      "version": "3.13.0",
       "ecosystem": "npm",
-      "purl": "pkg:npm/countries-and-timezones@3.11.0",
+      "purl": "pkg:npm/countries-and-timezones@3.13.0",
       "manifest_file": "ghost/package.json",
       "line": 170,
       "is_direct": true,
@@ -41001,6 +41002,7 @@
         "GHSA-f577-qrjj-4474",
         "GHSA-f67f-6cw9-8mq4",
         "GHSA-f6gv-hh8j-q8vq",
+        "GHSA-fchq-xxfc-3c5m",
         "GHSA-g6gw-c38x-mqfc",
         "GHSA-gq3j-xvxp-8hrf",
         "GHSA-gqvv-2mrq-wpjv",
@@ -42310,9 +42312,9 @@
     },
     {
       "name": "globals",
-      "version": "17.15.0",
+      "version": "17.15.1",
       "ecosystem": "npm",
-      "purl": "pkg:npm/globals@17.15.0",
+      "purl": "pkg:npm/globals@17.15.1",
       "manifest_file": "ghost/package.json",
       "line": 282,
       "is_direct": true,
@@ -42323,9 +42325,9 @@
     },
     {
       "name": "html-validate",
-      "version": "11.28.0",
+      "version": "11.30.0",
       "ecosystem": "npm",
-      "purl": "pkg:npm/html-validate@11.28.0",
+      "purl": "pkg:npm/html-validate@11.30.0",
       "manifest_file": "ghost/package.json",
       "line": 283,
       "is_direct": true,
@@ -44588,9 +44590,9 @@
     },
     {
       "name": "prettier",
-      "version": "3.10.2",
+      "version": "3.10.3",
       "ecosystem": "npm",
-      "purl": "pkg:npm/prettier@3.10.2",
+      "purl": "pkg:npm/prettier@3.10.3",
       "manifest_file": "koenig/kg-lexical-html-renderer/package.json",
       "line": 50,
       "is_direct": true,
@@ -44787,9 +44789,9 @@
     },
     {
       "name": "markdown-it",
-      "version": "14.3.4",
+      "version": "14.4.0",
       "ecosystem": "npm",
-      "purl": "pkg:npm/markdown-it@14.3.4",
+      "purl": "pkg:npm/markdown-it@14.4.0",
       "manifest_file": "koenig/kg-markdown-html-renderer/package.json",
       "line": 41,
       "is_direct": true,
@@ -60579,6 +60581,19 @@
       "line": 155
     },
     {
+      "id": "GHSA-q747-mqgr-4gh7",
+      "package": "better-auth",
+      "purl": "pkg:npm/better-auth",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "ghost/package.json",
+      "line": 155
+    },
+    {
       "id": "GHSA-q84f-53jg-9ppm",
       "package": "better-auth",
       "purl": "pkg:npm/better-auth",
@@ -61711,6 +61726,19 @@
     },
     {
       "id": "GHSA-f6gv-hh8j-q8vq",
+      "package": "hono",
+      "purl": "pkg:npm/hono",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "ghost/package.json",
+      "line": 192
+    },
+    {
+      "id": "GHSA-fchq-xxfc-3c5m",
       "package": "hono",
       "purl": "pkg:npm/hono",
       "installed_version": "",
@@ -71866,49 +71894,49 @@
       "relationship": "BUILT_BY"
     },
     {
-      "source": "ade2cb8c-c78b-42a7-b765-acaacbfd6e1d",
+      "source": "94da0752-c731-4b9d-8b56-66ec1f70bf98",
       "source_type": "code_module",
       "target": "ci.yml#job_docker",
       "target_type": "ci_job",
       "relationship": "BUILT_BY"
     },
     {
-      "source": "ade2cb8c-c78b-42a7-b765-acaacbfd6e1d",
+      "source": "94da0752-c731-4b9d-8b56-66ec1f70bf98",
       "source_type": "code_module",
       "target": "docker-nightly.yml#build",
       "target_type": "ci_job",
       "relationship": "BUILT_BY"
     },
     {
-      "source": "ade2cb8c-c78b-42a7-b765-acaacbfd6e1d",
+      "source": "94da0752-c731-4b9d-8b56-66ec1f70bf98",
       "source_type": "code_module",
       "target": "e2e-scheduled.yml#build",
       "target_type": "ci_job",
       "relationship": "BUILT_BY"
     },
     {
-      "source": "ade2cb8c-c78b-42a7-b765-acaacbfd6e1d",
+      "source": "94da0752-c731-4b9d-8b56-66ec1f70bf98",
       "source_type": "code_module",
       "target": "e2e-tests.yml#tests",
       "target_type": "ci_job",
       "relationship": "BUILT_BY"
     },
     {
-      "source": "ade2cb8c-c78b-42a7-b765-acaacbfd6e1d",
+      "source": "94da0752-c731-4b9d-8b56-66ec1f70bf98",
       "source_type": "code_module",
       "target": "e2e-runner-image.yml#publish",
       "target_type": "ci_job",
       "relationship": "DEPLOYED_BY"
     },
     {
-      "source": "ade2cb8c-c78b-42a7-b765-acaacbfd6e1d",
+      "source": "94da0752-c731-4b9d-8b56-66ec1f70bf98",
       "source_type": "code_module",
       "target": "publish-tb-cli.yml#publish",
       "target_type": "ci_job",
       "relationship": "DEPLOYED_BY"
     },
     {
-      "source": "ade2cb8c-c78b-42a7-b765-acaacbfd6e1d",
+      "source": "94da0752-c731-4b9d-8b56-66ec1f70bf98",
       "source_type": "code_module",
       "target": "Dockerfile.production",
       "target_type": "container",

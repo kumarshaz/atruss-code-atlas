@@ -1,18 +1,18 @@
 {
   "repository": "directus/directus",
-  "sha": "0eb92cb17d28074ea2517bae94943eacf831e31c",
+  "sha": "7ef25318fc81c6d713b03e8ba2cc78ee1989facf",
   "ecosystem": "JavaScript/TypeScript",
   "metrics": {
-    "files_analyzed": 3531,
-    "loc": 430638,
-    "sloc": 340306,
+    "files_analyzed": 3537,
+    "loc": 431195,
+    "sloc": 340744,
     "component_count": 438,
-    "avg_cyclomatic_complexity": 4.22,
+    "avg_cyclomatic_complexity": 4.19,
     "max_cyclomatic_complexity": 81,
     "ast_engine": "tree-sitter",
-    "avg_cognitive_complexity": 5.05,
-    "max_cognitive_complexity": 348,
-    "duplication_pct": 87.74,
+    "avg_cognitive_complexity": 4.93,
+    "max_cognitive_complexity": 167,
+    "duplication_pct": 87.75,
     "dead_code_count": 65,
     "dead_code_symbols": [
       {
@@ -274,12 +274,6 @@
         "cognitive": 409
       },
       {
-        "file": "app/src/composables/use-relation-multiple.ts",
-        "loc": 917,
-        "cyclomatic": 173,
-        "cognitive": 348
-      },
-      {
         "file": "api/src/services/import/import.ts",
         "loc": 875,
         "cyclomatic": 126,
@@ -416,6 +410,12 @@
         "loc": 247,
         "cyclomatic": 54,
         "cognitive": 116
+      },
+      {
+        "file": "api/src/utils/generate-translations.ts",
+        "loc": 602,
+        "cyclomatic": 83,
+        "cognitive": 114
       }
     ],
     "import_edges": [
@@ -920,7 +920,7 @@
         "confidence": 0.8
       }
     ],
-    "test_file_count": 1413,
+    "test_file_count": 1417,
     "framework": "React (Vite)",
     "fitness_passed": false,
     "fitness_violation_count": 3
@@ -6720,31 +6720,31 @@
     }
   ],
   "scorecard": {
-    "overall_score": 34.41,
+    "overall_score": 34.46,
     "overall_grade": "F",
-    "technical_debt_score": 65.59,
-    "remediation_hours": 1305.2,
+    "technical_debt_score": 65.54,
+    "remediation_hours": 1315.18,
     "dimensions": {
       "code_quality": {
         "name": "Code Quality",
-        "score": 25.12,
+        "score": 25.24,
         "grade": "F",
         "weight": 0.2,
-        "details": "avg_cc=4.22, max_cc=81, duplication=87.74%, dead_code=65"
+        "details": "avg_cc=4.19, max_cc=81, duplication=87.75%, dead_code=65"
       },
       "security": {
         "name": "Security",
         "score": 0.0,
         "grade": "F",
         "weight": 0.2,
-        "details": "vulnerabilities=1160, secrets=0, pipeline_security_findings=36"
+        "details": "vulnerabilities=1170, secrets=0, pipeline_security_findings=36"
       },
       "maintainability": {
         "name": "Maintainability",
-        "score": 36.85,
+        "score": 37.0,
         "grade": "F",
         "weight": 0.15,
-        "details": "avg_cognitive=5.05, max_cognitive=348, fitness_violations=3, oversized_files=16"
+        "details": "avg_cognitive=4.93, max_cognitive=167, fitness_violations=3, oversized_files=16"
       },
       "test_coverage": {
         "name": "Test Coverage",
@@ -7425,6 +7425,7 @@
       "is_outdated": false,
       "latest_version": null,
       "vulnerability_ids": [
+        "GHSA-26pv-57r2-4g6r",
         "GHSA-35jp-ww65-95wh",
         "GHSA-3g43-6gmg-66jw",
         "GHSA-3p68-rc4w-qgx5",
@@ -7442,6 +7443,7 @@
         "GHSA-5c9x-8gcm-mpgx",
         "GHSA-62hf-57xw-28j9",
         "GHSA-654m-c8p4-x5fp",
+        "GHSA-6746-99mh-37fc",
         "GHSA-6chq-wfr3-2hj9",
         "GHSA-777c-7fjr-54vf",
         "GHSA-7q8q-rj6j-mhjq",
@@ -8392,6 +8394,7 @@
       "is_outdated": false,
       "latest_version": null,
       "vulnerability_ids": [
+        "GHSA-2m3w-6mh6-8j3w",
         "GHSA-qvjc-g5vr-mfgr"
       ]
     },
@@ -8600,6 +8603,7 @@
       "vulnerability_ids": [
         "GHSA-374f-7chj-9948",
         "GHSA-3j7m-hmh3-9jmp",
+        "GHSA-8g6g-w2rq-xcmc",
         "GHSA-9mrh-v2v3-xpfm",
         "GHSA-c9rx-x947-fp3h",
         "GHSA-cgfm-xwp7-2cvr",
@@ -10545,6 +10549,7 @@
       "is_outdated": false,
       "latest_version": null,
       "vulnerability_ids": [
+        "GHSA-26pv-57r2-4g6r",
         "GHSA-35jp-ww65-95wh",
         "GHSA-3g43-6gmg-66jw",
         "GHSA-3p68-rc4w-qgx5",
@@ -10562,6 +10567,7 @@
         "GHSA-5c9x-8gcm-mpgx",
         "GHSA-62hf-57xw-28j9",
         "GHSA-654m-c8p4-x5fp",
+        "GHSA-6746-99mh-37fc",
         "GHSA-6chq-wfr3-2hj9",
         "GHSA-777c-7fjr-54vf",
         "GHSA-7q8q-rj6j-mhjq",
@@ -12157,6 +12163,7 @@
       "is_outdated": false,
       "latest_version": null,
       "vulnerability_ids": [
+        "GHSA-26pv-57r2-4g6r",
         "GHSA-35jp-ww65-95wh",
         "GHSA-3g43-6gmg-66jw",
         "GHSA-3p68-rc4w-qgx5",
@@ -12174,6 +12181,7 @@
         "GHSA-5c9x-8gcm-mpgx",
         "GHSA-62hf-57xw-28j9",
         "GHSA-654m-c8p4-x5fp",
+        "GHSA-6746-99mh-37fc",
         "GHSA-6chq-wfr3-2hj9",
         "GHSA-777c-7fjr-54vf",
         "GHSA-7q8q-rj6j-mhjq",
@@ -16483,6 +16491,7 @@
       "is_outdated": false,
       "latest_version": null,
       "vulnerability_ids": [
+        "GHSA-26pv-57r2-4g6r",
         "GHSA-35jp-ww65-95wh",
         "GHSA-3g43-6gmg-66jw",
         "GHSA-3p68-rc4w-qgx5",
@@ -16500,6 +16509,7 @@
         "GHSA-5c9x-8gcm-mpgx",
         "GHSA-62hf-57xw-28j9",
         "GHSA-654m-c8p4-x5fp",
+        "GHSA-6746-99mh-37fc",
         "GHSA-6chq-wfr3-2hj9",
         "GHSA-777c-7fjr-54vf",
         "GHSA-7q8q-rj6j-mhjq",
@@ -18071,6 +18081,19 @@
       "line": 115
     },
     {
+      "id": "GHSA-26pv-57r2-4g6r",
+      "package": "axios",
+      "purl": "pkg:npm/axios",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "api/package.json",
+      "line": 117
+    },
+    {
       "id": "GHSA-35jp-ww65-95wh",
       "package": "axios",
       "purl": "pkg:npm/axios",
@@ -18280,6 +18303,19 @@
     },
     {
       "id": "GHSA-654m-c8p4-x5fp",
+      "package": "axios",
+      "purl": "pkg:npm/axios",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "api/package.json",
+      "line": 117
+    },
+    {
+      "id": "GHSA-6746-99mh-37fc",
       "package": "axios",
       "purl": "pkg:npm/axios",
       "installed_version": "",
@@ -21100,6 +21136,19 @@
       "line": 163
     },
     {
+      "id": "GHSA-2m3w-6mh6-8j3w",
+      "package": "papaparse",
+      "purl": "pkg:npm/papaparse",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "api/package.json",
+      "line": 172
+    },
+    {
       "id": "GHSA-qvjc-g5vr-mfgr",
       "package": "papaparse",
       "purl": "pkg:npm/papaparse",
@@ -21348,6 +21397,19 @@
     },
     {
       "id": "GHSA-3j7m-hmh3-9jmp",
+      "package": "sanitize-html",
+      "purl": "pkg:npm/sanitize-html",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "api/package.json",
+      "line": 186
+    },
+    {
+      "id": "GHSA-8g6g-w2rq-xcmc",
       "package": "sanitize-html",
       "purl": "pkg:npm/sanitize-html",
       "installed_version": "",
@@ -22582,6 +22644,19 @@
       "line": 124
     },
     {
+      "id": "GHSA-26pv-57r2-4g6r",
+      "package": "axios",
+      "purl": "pkg:npm/axios",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "app/package.json",
+      "line": 125
+    },
+    {
       "id": "GHSA-35jp-ww65-95wh",
       "package": "axios",
       "purl": "pkg:npm/axios",
@@ -22791,6 +22866,19 @@
     },
     {
       "id": "GHSA-654m-c8p4-x5fp",
+      "package": "axios",
+      "purl": "pkg:npm/axios",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "app/package.json",
+      "line": 125
+    },
+    {
+      "id": "GHSA-6746-99mh-37fc",
       "package": "axios",
       "purl": "pkg:npm/axios",
       "installed_version": "",
@@ -26105,6 +26193,19 @@
       "line": 46
     },
     {
+      "id": "GHSA-26pv-57r2-4g6r",
+      "package": "axios",
+      "purl": "pkg:npm/axios",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "packages/composables/package.json",
+      "line": 34
+    },
+    {
       "id": "GHSA-35jp-ww65-95wh",
       "package": "axios",
       "purl": "pkg:npm/axios",
@@ -26314,6 +26415,19 @@
     },
     {
       "id": "GHSA-654m-c8p4-x5fp",
+      "package": "axios",
+      "purl": "pkg:npm/axios",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "packages/composables/package.json",
+      "line": 34
+    },
+    {
+      "id": "GHSA-6746-99mh-37fc",
       "package": "axios",
       "purl": "pkg:npm/axios",
       "installed_version": "",
@@ -31032,6 +31146,19 @@
       "line": 44
     },
     {
+      "id": "GHSA-26pv-57r2-4g6r",
+      "package": "axios",
+      "purl": "pkg:npm/axios",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "packages/update-check/package.json",
+      "line": 31
+    },
+    {
       "id": "GHSA-35jp-ww65-95wh",
       "package": "axios",
       "purl": "pkg:npm/axios",
@@ -31241,6 +31368,19 @@
     },
     {
       "id": "GHSA-654m-c8p4-x5fp",
+      "package": "axios",
+      "purl": "pkg:npm/axios",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "packages/update-check/package.json",
+      "line": 31
+    },
+    {
+      "id": "GHSA-6746-99mh-37fc",
       "package": "axios",
       "purl": "pkg:npm/axios",
       "installed_version": "",
@@ -33001,7 +33141,7 @@
       "rule_id": "ATRUSS-ARCH-005",
       "type": "COMPLEXITY_THRESHOLD",
       "severity": "MEDIUM",
-      "message": "Repository duplication_pct (87.74) exceeds policy threshold (15.0).",
+      "message": "Repository duplication_pct (87.75) exceeds policy threshold (15.0).",
       "source_component": "api/src/services/payload.ts",
       "target_component": "duplication_pct",
       "source_layer": "REPOSITORY",
@@ -33014,7 +33154,7 @@
       "rule_id": "ATRUSS-ARCH-005",
       "type": "COMPLEXITY_THRESHOLD",
       "severity": "MEDIUM",
-      "message": "Repository max_cognitive_complexity (348.0) exceeds policy threshold (25.0).",
+      "message": "Repository max_cognitive_complexity (167.0) exceeds policy threshold (25.0).",
       "source_component": "api/src/services/payload.ts",
       "target_component": "max_cognitive_complexity",
       "source_layer": "REPOSITORY",
@@ -33038,6 +33178,48 @@
     }
   ],
   "code_to_cloud_edges": [
+    {
+      "source": "6fb7198e-14dd-4d33-8566-738161c1bee0",
+      "source_type": "code_module",
+      "target": "release.yml#build-images",
+      "target_type": "ci_job",
+      "relationship": "BUILT_BY"
+    },
+    {
+      "source": "6fb7198e-14dd-4d33-8566-738161c1bee0",
+      "source_type": "code_module",
+      "target": "release.yml#generate-sbom",
+      "target_type": "ci_job",
+      "relationship": "BUILT_BY"
+    },
+    {
+      "source": "6fb7198e-14dd-4d33-8566-738161c1bee0",
+      "source_type": "code_module",
+      "target": "${{ matrix.variant.file }}",
+      "target_type": "container",
+      "relationship": "PACKAGED_BY"
+    },
+    {
+      "source": "6fb7198e-14dd-4d33-8566-738161c1bee0",
+      "source_type": "code_module",
+      "target": "Dockerfile",
+      "target_type": "container",
+      "relationship": "PACKAGED_BY"
+    },
+    {
+      "source": "6fb7198e-14dd-4d33-8566-738161c1bee0",
+      "source_type": "code_module",
+      "target": "Dockerfile.dhi",
+      "target_type": "container",
+      "relationship": "PACKAGED_BY"
+    },
+    {
+      "source": "6fb7198e-14dd-4d33-8566-738161c1bee0",
+      "source_type": "code_module",
+      "target": "docker-compose.yml",
+      "target_type": "container",
+      "relationship": "PACKAGED_BY"
+    },
     {
       "source": "api",
       "source_type": "code_module",
@@ -33089,48 +33271,6 @@
     },
     {
       "source": "directus",
-      "source_type": "code_module",
-      "target": "docker-compose.yml",
-      "target_type": "container",
-      "relationship": "PACKAGED_BY"
-    },
-    {
-      "source": "ffa96703-8a87-4824-bfc9-b1660ee9f0dc",
-      "source_type": "code_module",
-      "target": "release.yml#build-images",
-      "target_type": "ci_job",
-      "relationship": "BUILT_BY"
-    },
-    {
-      "source": "ffa96703-8a87-4824-bfc9-b1660ee9f0dc",
-      "source_type": "code_module",
-      "target": "release.yml#generate-sbom",
-      "target_type": "ci_job",
-      "relationship": "BUILT_BY"
-    },
-    {
-      "source": "ffa96703-8a87-4824-bfc9-b1660ee9f0dc",
-      "source_type": "code_module",
-      "target": "${{ matrix.variant.file }}",
-      "target_type": "container",
-      "relationship": "PACKAGED_BY"
-    },
-    {
-      "source": "ffa96703-8a87-4824-bfc9-b1660ee9f0dc",
-      "source_type": "code_module",
-      "target": "Dockerfile",
-      "target_type": "container",
-      "relationship": "PACKAGED_BY"
-    },
-    {
-      "source": "ffa96703-8a87-4824-bfc9-b1660ee9f0dc",
-      "source_type": "code_module",
-      "target": "Dockerfile.dhi",
-      "target_type": "container",
-      "relationship": "PACKAGED_BY"
-    },
-    {
-      "source": "ffa96703-8a87-4824-bfc9-b1660ee9f0dc",
       "source_type": "code_module",
       "target": "docker-compose.yml",
       "target_type": "container",

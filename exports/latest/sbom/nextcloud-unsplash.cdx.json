@@ -2,7 +2,7 @@
   "$schema": "http://cyclonedx.org/schema/bom-1.6.schema.json",
   "bomFormat": "CycloneDX",
   "specVersion": "1.6",
-  "serialNumber": "urn:uuid:b4a3713c-f0ae-4929-903b-5c15860c32ef",
+  "serialNumber": "urn:uuid:973e75c9-c743-4eb8-aea8-5196f5688551",
   "version": 1,
   "metadata": {
     "tools": {
@@ -16,9 +16,9 @@
     },
     "component": {
       "type": "application",
-      "bom-ref": "pkg:github/nextcloud/unsplash@5825c3048b81c65197cc9acb8d25a2a43cfdf470",
+      "bom-ref": "pkg:github/nextcloud/unsplash@a1373ffc376a8867027d174d04deca5aed1c4d87",
       "name": "nextcloud/unsplash",
-      "version": "5825c3048b81c65197cc9acb8d25a2a43cfdf470"
+      "version": "a1373ffc376a8867027d174d04deca5aed1c4d87"
     }
   },
   "components": [
@@ -3368,7 +3368,7 @@
   ],
   "dependencies": [
     {
-      "ref": "pkg:github/nextcloud/unsplash@5825c3048b81c65197cc9acb8d25a2a43cfdf470",
+      "ref": "pkg:github/nextcloud/unsplash@a1373ffc376a8867027d174d04deca5aed1c4d87",
       "dependsOn": [
         "pkg:npm/%40nextcloud/e2e-test-server@0.4.0",
         "pkg:npm/%40playwright/test@1.52.0",
@@ -3842,6 +3842,39 @@
   ],
   "vulnerabilities": [
     {
+      "id": "GHSA-26pv-57r2-4g6r",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/GHSA-26pv-57r2-4g6r"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:npm/axios@1.15.2",
+          "versions": [
+            {
+              "version": "1.15.2",
+              "status": "affected"
+            }
+          ]
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "UNREACHABLE_DORMANT"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "package-lock.json"
+        }
+      ]
+    },
+    {
       "id": "GHSA-2pr8-phx7-x9h3",
       "source": {
         "name": "OSV",
@@ -4287,6 +4320,39 @@
           "versions": [
             {
               "version": "7.5.5",
+              "status": "affected"
+            }
+          ]
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "UNREACHABLE_DORMANT"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "package-lock.json"
+        }
+      ]
+    },
+    {
+      "id": "GHSA-6746-99mh-37fc",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/GHSA-6746-99mh-37fc"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:npm/axios@1.15.2",
+          "versions": [
+            {
+              "version": "1.15.2",
               "status": "affected"
             }
           ]

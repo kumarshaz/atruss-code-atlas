@@ -6,7 +6,7 @@ description: Arc42 and Pipeline report for getsentry/sentry-dotnet
 # Repository Architecture Analysis: getsentry/sentry-dotnet
 
 ## Metadata
-- **SHA**: `16523e0dee5c2c5b30415ed868a7d6d494c26d87`
+- **SHA**: `860dd80cf7b48a52369b974b3862517fa73509ce`
 - **Primary Ecosystem**: .NET
 
 ## Quality Metrics
@@ -14,26 +14,26 @@ description: Arc42 and Pipeline report for getsentry/sentry-dotnet
 - **avg_cognitive_complexity**: 0.66
 - **avg_cyclomatic_complexity**: 1.62
 - **component_count**: 157
-- **dead_code_count**: 523
+- **dead_code_count**: 524
 - **dead_code_symbols**: 50 entry(ies)
-- **duplication_pct**: 88.75
+- **duplication_pct**: 88.77
 - **file_complexities**: 25 entry(ies)
-- **files_analyzed**: 1430
+- **files_analyzed**: 1432
 - **fitness_passed**: False
 - **fitness_violation_count**: 5
 - **framework**: ASP.NET Core
 - **import_edges**: 100 entry(ies)
-- **loc**: 168345
+- **loc**: 168721
 - **max_cognitive_complexity**: 37
 - **max_cyclomatic_complexity**: 54
-- **sloc**: 122991
-- **test_file_count**: 860
+- **sloc**: 123252
+- **test_file_count**: 861
 
 # Architecture: getsentry/sentry-dotnet
 
 ## Context
 - **Repository**: `getsentry/sentry-dotnet`
-- **SHA**: `16523e0dee5c2c5b30415ed868a7d6d494c26d87`
+- **SHA**: `860dd80cf7b48a52369b974b3862517fa73509ce`
 - **Ecosystem**: .NET
 - **Framework**: ASP.NET Core
 
@@ -182,33 +182,57 @@ Showing top 60 representative components out of 157 across 5 module group(s):
 
 - **Overall Grade**: `F` (30.87/100)
 - **Technical Debt Score**: 69.13
-- **Estimated Remediation Effort**: 270.28h
+- **Estimated Remediation Effort**: 294.54h
 
 | Dimension | Grade | Score | Weight | Details |
 | :--- | :---: | :---: | :---: | :--- |
-| Code Quality | `F` | 30.00 | 0.20 | avg_cc=1.62, max_cc=54, duplication=88.75%, dead_code=523 |
+| Code Quality | `F` | 30.00 | 0.20 | avg_cc=1.62, max_cc=54, duplication=88.77%, dead_code=524 |
 | Dependency Health | `B` | 82.78 | 0.15 | dependencies=248, outdated=0, vulnerable=11, has_lockfile=False |
 | Maintainability | `F` | 13.00 | 0.15 | avg_cognitive=0.66, max_cognitive=37, fitness_violations=5, oversized_files=13 |
 | Pipeline Health | `F` | 0.00 | 0.15 | workflows=19, operational_antipatterns=35, parallel_branches=True |
-| Security | `F` | 0.00 | 0.20 | vulnerabilities=3, secrets=6, pipeline_security_findings=27 |
+| Security | `F` | 0.00 | 0.20 | vulnerabilities=27, secrets=6, pipeline_security_findings=27 |
 | Test Coverage | `C` | 70.00 | 0.15 | coverage=unavailable, ci_test_job=True, test_files_detected=True |
 
 ## Architecture Fitness & Workspace Boundaries
 
 - **[HIGH] `ATRUSS-ARCH-004` (CIRCULAR_DEPENDENCY)**: Circular dependency detected between architectural components. (BlazorSentryIntegration -> SentryCircuitHandler -> BlazorSentryIntegration)
 - **[HIGH] `ATRUSS-ARCH-004` (CIRCULAR_DEPENDENCY)**: Circular dependency detected between architectural components. (TransactionController -> VersionController -> TransactionController)
-- **[MEDIUM] `ATRUSS-ARCH-005` (COMPLEXITY_THRESHOLD)**: Repository duplication_pct (88.75) exceeds policy threshold (15.0).
+- **[MEDIUM] `ATRUSS-ARCH-005` (COMPLEXITY_THRESHOLD)**: Repository duplication_pct (88.77) exceeds policy threshold (15.0).
 - **[MEDIUM] `ATRUSS-ARCH-005` (COMPLEXITY_THRESHOLD)**: Repository max_cognitive_complexity (37.0) exceeds policy threshold (25.0).
 - **[MEDIUM] `ATRUSS-ARCH-005` (COMPLEXITY_THRESHOLD)**: Repository max_cyclomatic_complexity (54.0) exceeds policy threshold (20.0).
 
 ## Supply Chain Dependencies, Vulnerabilities & Secrets
 
-- **Dependencies Parsed**: 248 | **Vulnerabilities**: 3 | **Secrets**: 6
+- **Dependencies Parsed**: 248 | **Vulnerabilities**: 27 | **Secrets**: 6
 
 ### Known Vulnerabilities (OSV)
 - **[MEDIUM] `GHSA-4625-4j76-fww9`** `OpenTelemetry.Exporter.OpenTelemetryProtocol` `1.12.0` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-4f7c-pmjv-c25w`** `log4net` `2.0.12` (fixed: `none`, REACHABLE_FROM_RUNTIME)
 - **[MEDIUM] `GHSA-4f7c-pmjv-c25w`** `log4net` `2.0.15` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-834f-w75c-wxm6`** `log4net` `2.0.12` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-834f-w75c-wxm6`** `log4net` `2.0.15` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-834f-w75c-wxm6`** `log4net` `3.4.0` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-g956-ph29-3vq5`** `log4net` `2.0.12` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-g956-ph29-3vq5`** `log4net` `2.0.15` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-g956-ph29-3vq5`** `log4net` `3.4.0` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-j8mm-w573-8v6c`** `log4net` `2.0.12` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-j8mm-w573-8v6c`** `log4net` `2.0.15` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-j8mm-w573-8v6c`** `log4net` `3.4.0` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-jqh7-qm7m-vcgg`** `log4net` `2.0.12` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-jqh7-qm7m-vcgg`** `log4net` `2.0.15` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-jqh7-qm7m-vcgg`** `log4net` `3.4.0` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-qwr2-h49j-j5m8`** `log4net` `2.0.12` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-qwr2-h49j-j5m8`** `log4net` `2.0.15` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-qwr2-h49j-j5m8`** `log4net` `3.4.0` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-r5vq-477m-wcfc`** `log4net` `2.0.12` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-r5vq-477m-wcfc`** `log4net` `2.0.15` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-r5vq-477m-wcfc`** `log4net` `3.4.0` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-r886-mf8r-26c7`** `log4net` `2.0.12` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-r886-mf8r-26c7`** `log4net` `2.0.15` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-r886-mf8r-26c7`** `log4net` `3.4.0` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-wf3f-44xg-jxj3`** `log4net` `2.0.12` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-wf3f-44xg-jxj3`** `log4net` `2.0.15` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-wf3f-44xg-jxj3`** `log4net` `3.4.0` (fixed: `none`, REACHABLE_FROM_RUNTIME)
 
 ### Secret Findings (Redacted)
 - **[HIGH] `ATRUSS-SEC-005`** at `Sentry.sln.DotSettings:2` (`<s:String x:Key="/Def***REDACTED***">EF</s:String>`)

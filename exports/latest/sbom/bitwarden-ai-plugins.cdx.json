@@ -2,7 +2,7 @@
   "$schema": "http://cyclonedx.org/schema/bom-1.6.schema.json",
   "bomFormat": "CycloneDX",
   "specVersion": "1.6",
-  "serialNumber": "urn:uuid:5c7bd2ae-98c2-4781-8eb2-133623395131",
+  "serialNumber": "urn:uuid:1e66bc65-f352-4355-9d20-0691813dece0",
   "version": 1,
   "metadata": {
     "tools": {
@@ -16,9 +16,9 @@
     },
     "component": {
       "type": "application",
-      "bom-ref": "pkg:github/bitwarden/ai-plugins@ce0bf7be2a6e9a324e6c61fe5b5dd59ed074b31a",
+      "bom-ref": "pkg:github/bitwarden/ai-plugins@b9570d33a67c20bf0818a218844acc81bc09bad9",
       "name": "bitwarden/ai-plugins",
-      "version": "ce0bf7be2a6e9a324e6c61fe5b5dd59ed074b31a"
+      "version": "b9570d33a67c20bf0818a218844acc81bc09bad9"
     }
   },
   "components": [
@@ -833,7 +833,7 @@
   ],
   "dependencies": [
     {
-      "ref": "pkg:github/bitwarden/ai-plugins@ce0bf7be2a6e9a324e6c61fe5b5dd59ed074b31a",
+      "ref": "pkg:github/bitwarden/ai-plugins@b9570d33a67c20bf0818a218844acc81bc09bad9",
       "dependsOn": [
         "pkg:npm/%40modelcontextprotocol/sdk@1.32.0",
         "pkg:npm/%40types/node@26.6.6",
@@ -978,10 +978,10 @@
   ],
   "vulnerabilities": [
     {
-      "id": "GHSA-c6wh-w8c3-cv3g",
+      "id": "GHSA-26pv-57r2-4g6r",
       "source": {
         "name": "OSV",
-        "url": "https://osv.dev/vulnerability/GHSA-c6wh-w8c3-cv3g"
+        "url": "https://osv.dev/vulnerability/GHSA-26pv-57r2-4g6r"
       },
       "ratings": [
         {
@@ -990,10 +990,10 @@
       ],
       "affects": [
         {
-          "ref": "pkg:npm/glob@13.0.7",
+          "ref": "pkg:npm/axios@1.20.0",
           "versions": [
             {
-              "version": "13.0.7",
+              "version": "1.20.0",
               "status": "affected"
             }
           ]
@@ -1002,11 +1002,44 @@
       "properties": [
         {
           "name": "atruss:reachability",
-          "value": "UNREACHABLE_DORMANT"
+          "value": "REACHABLE_FROM_RUNTIME"
         },
         {
           "name": "atruss:manifest_file",
-          "value": "plugins/bitwarden-security-engineer/skills/auditing-external-claude-plugins/scripts/package-lock.json"
+          "value": "plugins/bitwarden-atlassian-tools/mcp/bitwarden-atlassian-mcp-server/package.json"
+        }
+      ]
+    },
+    {
+      "id": "GHSA-6746-99mh-37fc",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/GHSA-6746-99mh-37fc"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:npm/axios@1.20.0",
+          "versions": [
+            {
+              "version": "1.20.0",
+              "status": "affected"
+            }
+          ]
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "REACHABLE_FROM_RUNTIME"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "plugins/bitwarden-atlassian-tools/mcp/bitwarden-atlassian-mcp-server/package.json"
         }
       ]
     },

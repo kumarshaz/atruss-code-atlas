@@ -6,7 +6,7 @@ description: Arc42 and Pipeline report for nextcloud/notifications
 # Repository Architecture Analysis: nextcloud/notifications
 
 ## Metadata
-- **SHA**: `a49cb60083928301aab83aa0d07f85807912ac47`
+- **SHA**: `4f62f5a1eefaf7a5f501a941b74199c9c0cd5fb9`
 - **Primary Ecosystem**: PHP
 
 ## Quality Metrics
@@ -33,7 +33,7 @@ description: Arc42 and Pipeline report for nextcloud/notifications
 
 ## Context
 - **Repository**: `nextcloud/notifications`
-- **SHA**: `a49cb60083928301aab83aa0d07f85807912ac47`
+- **SHA**: `4f62f5a1eefaf7a5f501a941b74199c9c0cd5fb9`
 - **Ecosystem**: PHP
 - **Framework**: Symfony
 
@@ -155,31 +155,33 @@ Showing top 60 representative components out of 88 across 5 module group(s):
 
 ## 6-Dimension Repository Scorecard
 
-- **Overall Grade**: `D` (60.40/100)
-- **Technical Debt Score**: 39.60
-- **Estimated Remediation Effort**: 68.90h
+- **Overall Grade**: `D` (60.41/100)
+- **Technical Debt Score**: 39.59
+- **Estimated Remediation Effort**: 68.40h
 
 | Dimension | Grade | Score | Weight | Details |
 | :--- | :---: | :---: | :---: | :--- |
 | Code Quality | `A` | 100.00 | 0.20 | avg_cc=0.00, max_cc=0, duplication=0.00%, dead_code=0 |
-| Dependency Health | `A` | 99.35 | 0.15 | dependencies=929, outdated=0, vulnerable=12, has_lockfile=True |
+| Dependency Health | `A` | 99.41 | 0.15 | dependencies=927, outdated=0, vulnerable=11, has_lockfile=True |
 | Maintainability | `A` | 100.00 | 0.15 | avg_cognitive=0.00, max_cognitive=0, fitness_violations=0, oversized_files=0 |
-| Pipeline Health | `F` | 0.00 | 0.15 | workflows=27, operational_antipatterns=54, parallel_branches=True |
-| Security | `F` | 0.00 | 0.20 | vulnerabilities=9, secrets=4, pipeline_security_findings=6 |
+| Pipeline Health | `F` | 0.00 | 0.15 | workflows=27, operational_antipatterns=50, parallel_branches=True |
+| Security | `F` | 0.00 | 0.20 | vulnerabilities=11, secrets=4, pipeline_security_findings=6 |
 | Test Coverage | `C` | 70.00 | 0.15 | coverage=unavailable, ci_test_job=True, test_files_detected=True |
 
 ## Supply Chain Dependencies, Vulnerabilities & Secrets
 
-- **Dependencies Parsed**: 929 | **Vulnerabilities**: 9 | **Secrets**: 4
+- **Dependencies Parsed**: 927 | **Vulnerabilities**: 11 | **Secrets**: 4
 
 ### Known Vulnerabilities (OSV)
+- **[MEDIUM] `GHSA-42h4-gpjh-8xhf`** `domutils` `3.2.2` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-5pwf-qwq7-cwxj`** `domutils` `3.2.2` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-67qx-9g9r-35qr`** `domutils` `3.2.2` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-848j-6mx2-7j84`** `elliptic` `6.6.1` (fixed: `none`, UNREACHABLE_DORMANT)
-- **[MEDIUM] `GHSA-c6wh-w8c3-cv3g`** `glob` `7.2.3` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-c859-jr93-m5j4`** `minimatch` `9.0.9` (fixed: `none`, UNREACHABLE_DORMANT)
-- **[MEDIUM] `GHSA-c859-jr93-m5j4`** `minimatch` `11.0.3` (fixed: `none`, UNREACHABLE_DORMANT)
-- **[MEDIUM] `GHSA-cf2h-pxjq-68xw`** `minimatch` `11.0.3` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-f3vc-4w2g-4762`** `domutils` `3.2.2` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-g3hv-75wg-m249`** `minimatch` `9.0.9` (fixed: `none`, UNREACHABLE_DORMANT)
-- **[MEDIUM] `GHSA-hqmv-qgp3-jx75`** `minimatch` `11.0.3` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-pvqx-4ghw-x6gp`** `domutils` `3.2.2` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-qx47-vpjg-465w`** `domutils` `3.2.2` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-rfgr-cjwv-66j6`** `semver` `7.7.4` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-rfgr-cjwv-66j6`** `semver` `7.7.4` (fixed: `none`, UNREACHABLE_DORMANT)
 
@@ -206,21 +208,21 @@ Showing top 60 representative components out of 88 across 5 module group(s):
 - `@nextcloud/capabilities` `1.2.1` (npm, `package.json`)
 - `@nextcloud/dialogs` `8.0.0` (npm, `package-lock.json`)
 - `@nextcloud/dialogs` `8.0.0` (npm, `package.json`)
-- `@nextcloud/eslint-config` `9.0.1` (npm, `package-lock.json`)
-- `@nextcloud/eslint-config` `9.0.1` (npm, `package.json`)
+- `@nextcloud/eslint-config` `9.1.0` (npm, `package-lock.json`)
+- `@nextcloud/eslint-config` `9.1.0` (npm, `package.json`)
 - `@nextcloud/event-bus` `3.3.3` (npm, `package-lock.json`)
 - `@nextcloud/event-bus` `3.3.3` (npm, `package.json`)
 - `@nextcloud/initial-state` `3.0.0` (npm, `package-lock.json`)
 - `@nextcloud/initial-state` `3.0.0` (npm, `package.json`)
-- `@nextcloud/l10n` `3.4.1` (npm, `package-lock.json`)
-- `@nextcloud/l10n` `3.4.1` (npm, `package.json`)
+- `@nextcloud/l10n` `3.5.0` (npm, `package-lock.json`)
+- `@nextcloud/l10n` `3.5.0` (npm, `package.json`)
 - `@nextcloud/notify_push` `1.4.0` (npm, `package-lock.json`)
 - `@nextcloud/notify_push` `1.4.0` (npm, `package.json`)
 - `@nextcloud/router` `3.1.0` (npm, `package.json`)
 - `@nextcloud/router` `3.2.0` (npm, `package-lock.json`)
 - `@nextcloud/stylelint-config` `3.2.2` (npm, `package-lock.json`)
 - `@nextcloud/stylelint-config` `3.2.2` (npm, `package.json`)
-- ... (+899 more dependencies)
+- ... (+897 more dependencies)
 
 
 ## CI/CD Pipeline Topology
@@ -236,31 +238,31 @@ graph TD;
   classDef atlasAlert fill:#93000a,stroke:#ffb4ab,stroke-width:1.5px,color:#ffdad6
   classDef atlasMore fill:#252a31,stroke:#8d9199,stroke-dasharray:4 4,color:#c3c6cf
   pipeline_root(["nextcloud/notifications (27 workflows)"]):::atlasRoot
-  subgraph sg_grp_0_CI___Verification["CI & Verification (16 workflows · 32 jobs)"]
+  subgraph sg_grp_0_CI___Verification["CI & Verification (17 workflows · 33 jobs)"]
     direction TB
-    subgraph sg_wf_8_Lint_eslint["Lint eslint (3 jobs)"]
+    subgraph sg_wf_7_Lint_eslint["Lint eslint (3 jobs)"]
       direction TB
-      wf_8_Lint_eslint(["Trigger: Lint eslint"]):::atlasWorkflow
-      job_8_changes["changes"]:::atlasJob
-      job_8_lint["lint"]:::atlasJob
-      job_8_summary["summary"]:::atlasJob
-      wf_8_Lint_eslint --> job_8_changes
-      job_8_changes --> job_8_lint
-      job_8_changes --> job_8_summary
-      job_8_lint --> job_8_summary
+      wf_7_Lint_eslint(["Trigger: Lint eslint"]):::atlasWorkflow
+      job_7_changes["changes"]:::atlasJob
+      job_7_lint["lint"]:::atlasJob
+      job_7_summary["summary"]:::atlasJob
+      wf_7_Lint_eslint --> job_7_changes
+      job_7_changes --> job_7_lint
+      job_7_changes --> job_7_summary
+      job_7_lint --> job_7_summary
     end
-    pipeline_root --> wf_8_Lint_eslint
-    subgraph sg_wf_11_Lint_php["Lint php (3 jobs)"]
+    pipeline_root --> wf_7_Lint_eslint
+    subgraph sg_wf_10_Lint_php["Lint php (3 jobs)"]
       direction TB
-      wf_11_Lint_php(["Trigger: Lint php"]):::atlasWorkflow
-      job_11_matrix["matrix"]:::atlasJob
-      job_11_php_lint["php-lint"]:::atlasJob
-      job_11_summary["summary"]:::atlasJob
-      wf_11_Lint_php --> job_11_matrix
-      job_11_matrix --> job_11_php_lint
-      job_11_php_lint --> job_11_summary
+      wf_10_Lint_php(["Trigger: Lint php"]):::atlasWorkflow
+      job_10_matrix["matrix"]:::atlasJob
+      job_10_php_lint["php-lint"]:::atlasJob
+      job_10_summary["summary"]:::atlasJob
+      wf_10_Lint_php --> job_10_matrix
+      job_10_matrix --> job_10_php_lint
+      job_10_php_lint --> job_10_summary
     end
-    pipeline_root --> wf_11_Lint_php
+    pipeline_root --> wf_10_Lint_php
     subgraph sg_wf_14_Build_Javascript["Build Javascript (3 jobs)"]
       direction TB
       wf_14_Build_Javascript(["Trigger: Build Javascript"]):::atlasWorkflow
@@ -273,6 +275,18 @@ graph TD;
       job_14_build --> job_14_summary
     end
     pipeline_root --> wf_14_Build_Javascript
+    subgraph sg_wf_17_PHPUnit_MySQL["PHPUnit MySQL (3 jobs)"]
+      direction TB
+      wf_17_PHPUnit_MySQL(["Trigger: PHPUnit MySQL"]):::atlasWorkflow
+      job_17_changes_and_matrix["changes-and-matrix"]:::atlasJob
+      job_17_phpunit_mysql["phpunit-mysql"]:::atlasJob
+      job_17_summary["summary"]:::atlasJob
+      wf_17_PHPUnit_MySQL --> job_17_changes_and_matrix
+      job_17_changes_and_matrix --> job_17_phpunit_mysql
+      job_17_changes_and_matrix --> job_17_summary
+      job_17_phpunit_mysql --> job_17_summary
+    end
+    pipeline_root --> wf_17_PHPUnit_MySQL
   end
   subgraph sg_grp_1_Security___Governance["Security & Governance (7 workflows · 7 jobs)"]
     direction TB
@@ -283,49 +297,37 @@ graph TD;
       wf_1_Block_merges_during_freezes --> job_1_block_merges_during_freeze
     end
     pipeline_root --> wf_1_Block_merges_during_freezes
-    subgraph sg_wf_6_Auto_approve_Dependabot_PRs["Auto approve Dependabot PRs (1 jobs)"]
+    subgraph sg_wf_5_Auto_approve_Dependabot_PRs["Auto approve Dependabot PRs (1 jobs)"]
       direction TB
-      wf_6_Auto_approve_Dependabot_PRs(["Trigger: Auto approve Dependabot PRs"]):::atlasWorkflow
-      job_6_auto_approve_merge["auto-approve-merge"]:::atlasJob
-      wf_6_Auto_approve_Dependabot_PRs --> job_6_auto_approve_merge
+      wf_5_Auto_approve_Dependabot_PRs(["Trigger: Auto approve Dependabot PRs"]):::atlasWorkflow
+      job_5_auto_approve_merge["auto-approve-merge"]:::atlasJob
+      wf_5_Auto_approve_Dependabot_PRs --> job_5_auto_approve_merge
     end
-    pipeline_root --> wf_6_Auto_approve_Dependabot_PRs
-    subgraph sg_wf_7_Block_fixup_and_squash_commits["Block fixup and squash commits (1 jobs)"]
+    pipeline_root --> wf_5_Auto_approve_Dependabot_PRs
+    subgraph sg_wf_6_Block_fixup_and_squash_commits["Block fixup and squash commits (1 jobs)"]
       direction TB
-      wf_7_Block_fixup_and_squash_commits(["Trigger: Block fixup and squash commits"]):::atlasWorkflow
-      job_7_commit_message_check["commit-message-check"]:::atlasJob
-      wf_7_Block_fixup_and_squash_commits --> job_7_commit_message_check
+      wf_6_Block_fixup_and_squash_commits(["Trigger: Block fixup and squash commits"]):::atlasWorkflow
+      job_6_commit_message_check["commit-message-check"]:::atlasJob
+      wf_6_Block_fixup_and_squash_commits --> job_6_commit_message_check
     end
-    pipeline_root --> wf_7_Block_fixup_and_squash_commits
+    pipeline_root --> wf_6_Block_fixup_and_squash_commits
   end
-  subgraph sg_grp_2_Automation___Other["Automation & Other (2 workflows · 6 jobs)"]
+  subgraph sg_grp_2_Scheduled___Manual["Scheduled & Manual (2 workflows · 2 jobs)"]
     direction TB
-    subgraph sg_wf_4_Compile_Command["Compile Command (4 jobs)"]
+    subgraph sg_wf_24_Update_workflows["Update workflows (1 jobs)"]
       direction TB
-      wf_4_Compile_Command(["Trigger: Compile Command"]):::atlasWorkflow
-      job_4_init["init"]:::atlasJob
-      job_4_build["build"]:::atlasJob
-      job_4_push["push"]:::atlasJob
-      wf_4_Compile_Command --> job_4_init
-      job_4_init --> job_4_build
-      job_4_init --> job_4_push
-      job_4_build --> job_4_push
+      wf_24_Update_workflows(["Trigger: Update workflows"]):::atlasWorkflow
+      job_24_dispatch["dispatch"]:::atlasJob
+      wf_24_Update_workflows --> job_24_dispatch
     end
-    pipeline_root --> wf_4_Compile_Command
-    subgraph sg_wf_5_OpenAPI_Command["OpenAPI Command (2 jobs)"]
-      direction TB
-      wf_5_OpenAPI_Command(["Trigger: OpenAPI Command"]):::atlasWorkflow
-      job_5_init["init"]:::atlasJob
-      wf_5_OpenAPI_Command --> job_5_init
-    end
-    pipeline_root --> wf_5_OpenAPI_Command
-  end
-  subgraph sg_grp_3_Scheduled___Manual["Scheduled & Manual (2 workflows · 2 jobs)"]
-    direction TB
-    wf_24_Update_workflows["Update workflows (1 jobs)"]:::atlasWorkflow
     pipeline_root --> wf_24_Update_workflows
     wf_25_Update_nextcloud_ocp["Update nextcloud/ocp (1 jobs)"]:::atlasWorkflow
     pipeline_root --> wf_25_Update_nextcloud_ocp
+  end
+  subgraph sg_grp_3_Automation___Other["Automation & Other (1 workflows · 2 jobs)"]
+    direction TB
+    wf_4_OpenAPI_Command["OpenAPI Command (2 jobs)"]:::atlasWorkflow
+    pipeline_root --> wf_4_OpenAPI_Command
   end
   wf_more["+17 more workflows"]:::atlasMore
   pipeline_root --> wf_more

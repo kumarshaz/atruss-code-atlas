@@ -188,6 +188,22 @@
               }
             },
             {
+              "id": "GHSA-77xx-rxvh-q682",
+              "name": "VULNERABILITY_GHSA-77xx-rxvh-q682",
+              "shortDescription": {
+                "text": "Known vulnerability GHSA-77xx-rxvh-q682 affecting org.hsqldb:hsqldb."
+              },
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "properties": {
+                "tags": [
+                  "atruss",
+                  "vulnerability"
+                ]
+              }
+            },
+            {
               "id": "GHSA-f62v-xpxf-3v68",
               "name": "VULNERABILITY_GHSA-f62v-xpxf-3v68",
               "shortDescription": {
@@ -362,7 +378,7 @@
             {
               "physicalLocation": {
                 "artifactLocation": {
-                  "uri": ".github/workflows/verify-deploy-on-push.yml",
+                  "uri": ".github/workflows/verify-deploy-on-push-master.yml",
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
@@ -389,7 +405,7 @@
             {
               "physicalLocation": {
                 "artifactLocation": {
-                  "uri": ".github/workflows/verify-deploy-on-push.yml",
+                  "uri": ".github/workflows/verify-deploy-on-push-master.yml",
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
@@ -416,7 +432,7 @@
             {
               "physicalLocation": {
                 "artifactLocation": {
-                  "uri": ".github/workflows/verify-deploy-on-push.yml",
+                  "uri": ".github/workflows/verify-deploy-on-push-master.yml",
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
@@ -443,7 +459,7 @@
             {
               "physicalLocation": {
                 "artifactLocation": {
-                  "uri": ".github/workflows/verify-deploy-on-push.yml",
+                  "uri": ".github/workflows/verify-deploy-on-push-master.yml",
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
@@ -470,7 +486,7 @@
             {
               "physicalLocation": {
                 "artifactLocation": {
-                  "uri": ".github/workflows/verify-deploy-on-push.yml",
+                  "uri": ".github/workflows/verify-deploy-on-push-master.yml",
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
@@ -497,7 +513,7 @@
             {
               "physicalLocation": {
                 "artifactLocation": {
-                  "uri": ".github/workflows/verify-on-pr.yml",
+                  "uri": ".github/workflows/verify-on-pr-master.yml",
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
@@ -524,7 +540,7 @@
             {
               "physicalLocation": {
                 "artifactLocation": {
-                  "uri": ".github/workflows/verify-on-pr.yml",
+                  "uri": ".github/workflows/verify-on-pr-master.yml",
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
@@ -539,6 +555,33 @@
             "category": "pipeline",
             "repository": "apache/cayenne",
             "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
+          }
+        },
+        {
+          "ruleId": "ATRUSS-PIPE-011",
+          "level": "error",
+          "message": {
+            "text": "Workflow omits explicit 'permissions:' block, inheriting default GITHUB_TOKEN permissions."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": ".github/workflows/verify-other-dbs.yml",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 19,
+                  "endLine": 24
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "HIGH",
+            "category": "pipeline",
+            "repository": "apache/cayenne",
+            "remediation": "Declare explicit least-privilege 'permissions:' (for example, contents: read) at the workflow or job level."
           }
         },
         {
@@ -776,6 +819,32 @@
           }
         },
         {
+          "ruleId": "GHSA-77xx-rxvh-q682",
+          "level": "warning",
+          "message": {
+            "text": "[GHSA-77xx-rxvh-q682] org.hsqldb:hsqldb : Vulnerable package org.hsqldb:hsqldb"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "cayenne-modeler/pom.xml",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 96,
+                  "endLine": 96
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "MEDIUM",
+            "category": "vulnerability",
+            "repository": "apache/cayenne"
+          }
+        },
+        {
           "ruleId": "GHSA-j288-q9x7-2f5v",
           "level": "warning",
           "message": {
@@ -805,7 +874,7 @@
           "ruleId": "ATRUSS-ARCH-005",
           "level": "warning",
           "message": {
-            "text": "Repository duplication_pct (93.58) exceeds policy threshold (15.0)."
+            "text": "Repository duplication_pct (93.55) exceeds policy threshold (15.0)."
           },
           "locations": [
             {

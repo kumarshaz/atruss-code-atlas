@@ -151,21 +151,21 @@ flowchart LR
     classDef atlasJob fill:#171c22,stroke:#8d9199,stroke-width:1px,color:#dfe3eb
     classDef atlasTarget fill:#005227,stroke:#8bd99b,stroke-width:1.5px,color:#a7f6b6
     subgraph code_modules["Code Modules"]
-        mod_93eb0c6c_d85d_4c0a_b53f_4fe819aa4bb3["93eb0c6c-d85d-4c0a-b53f-4fe819aa4bb3"]:::atlasCategory
+        mod_aa87d37b_8731_4676_9619_90db29a4b8af["aa87d37b-8731-4676-9619-90db29a4b8af"]:::atlasCategory
     end
     subgraph ci_jobs["CI/CD Jobs"]
         job_build_test_yml_build["build-test.yml#build"]:::atlasJob
         job_lint_yml_lint["lint.yml#lint"]:::atlasJob
         job_version_bump_yml_bump_version["version-bump.yml#bump_version"]:::atlasJob
     end
-    mod_93eb0c6c_d85d_4c0a_b53f_4fe819aa4bb3 -->|BUILT_BY| job_build_test_yml_build
-    mod_93eb0c6c_d85d_4c0a_b53f_4fe819aa4bb3 -->|BUILT_BY| job_lint_yml_lint
-    mod_93eb0c6c_d85d_4c0a_b53f_4fe819aa4bb3 -->|BUILT_BY| job_version_bump_yml_bump_version
+    mod_aa87d37b_8731_4676_9619_90db29a4b8af -->|BUILT_BY| job_build_test_yml_build
+    mod_aa87d37b_8731_4676_9619_90db29a4b8af -->|BUILT_BY| job_lint_yml_lint
+    mod_aa87d37b_8731_4676_9619_90db29a4b8af -->|BUILT_BY| job_version_bump_yml_bump_version
 ```
 
-- `93eb0c6c-d85d-4c0a-b53f-4fe819aa4bb3` (code_module) --[BUILT_BY]--> `build-test.yml#build` (ci_job)
-- `93eb0c6c-d85d-4c0a-b53f-4fe819aa4bb3` (code_module) --[BUILT_BY]--> `lint.yml#lint` (ci_job)
-- `93eb0c6c-d85d-4c0a-b53f-4fe819aa4bb3` (code_module) --[BUILT_BY]--> `version-bump.yml#bump_version` (ci_job)
+- `aa87d37b-8731-4676-9619-90db29a4b8af` (code_module) --[BUILT_BY]--> `build-test.yml#build` (ci_job)
+- `aa87d37b-8731-4676-9619-90db29a4b8af` (code_module) --[BUILT_BY]--> `lint.yml#lint` (ci_job)
+- `aa87d37b-8731-4676-9619-90db29a4b8af` (code_module) --[BUILT_BY]--> `version-bump.yml#bump_version` (ci_job)
 
 
 ## CI/CD Pipeline Topology

@@ -6,7 +6,7 @@ description: Arc42 and Pipeline report for backstage/charts
 # Repository Architecture Analysis: backstage/charts
 
 ## Metadata
-- **SHA**: `d7bcccce27493532b6cadb9fc8d745f4364d0d40`
+- **SHA**: `488f894181f0b80de34cfceb3de0e5dc3183b851`
 - **Primary Ecosystem**: Container / Helm / IaC
 
 ## Quality Metrics
@@ -33,7 +33,7 @@ description: Arc42 and Pipeline report for backstage/charts
 
 ## Context
 - **Repository**: `backstage/charts`
-- **SHA**: `d7bcccce27493532b6cadb9fc8d745f4364d0d40`
+- **SHA**: `488f894181f0b80de34cfceb3de0e5dc3183b851`
 - **Ecosystem**: Container / Helm / IaC
 - **Framework**: Helm Chart
 

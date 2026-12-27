@@ -6,7 +6,7 @@ description: Arc42 and Pipeline report for home-assistant/operating-system
 # Repository Architecture Analysis: home-assistant/operating-system
 
 ## Metadata
-- **SHA**: `a43060f01944c2ffe3086c29e3535c30fc70bbd8`
+- **SHA**: `4dff12b5db8284a873661cee704d97c01c4db75f`
 - **Primary Ecosystem**: Python
 
 ## Quality Metrics
@@ -72,7 +72,7 @@ flowchart LR
     classDef atlasJob fill:#171c22,stroke:#8d9199,stroke-width:1px,color:#dfe3eb
     classDef atlasTarget fill:#005227,stroke:#8bd99b,stroke-width:1.5px,color:#a7f6b6
     subgraph code_modules["Code Modules"]
-        mod_8921a89e_740a_4a40_94a2_fd89a97578a7["8921a89e-740a-4a40-94a2-fd89a97578a7"]:::atlasCategory
+        mod_5b1179ba_a3d0_4531_a64b_4ecbd499036a["5b1179ba-a3d0-4531-a64b-4ecbd499036a"]:::atlasCategory
         mod_tests["tests"]:::atlasCategory
     end
     subgraph build_artifacts["Build Artifacts / Containers"]
@@ -95,9 +95,9 @@ flowchart LR
     job_build_yaml_build -->|DEPLOYS_TO| env_aws
     job_build_yaml_bump_version -->|DEPLOYS_TO| env_____needs_prepare_outputs_channel___
     job_build_yaml_sign -->|DEPLOYS_TO| env_aws
-    mod_8921a89e_740a_4a40_94a2_fd89a97578a7 -->|BUILT_BY| job_build_yaml_prepare
-    mod_8921a89e_740a_4a40_94a2_fd89a97578a7 -->|BUILT_BY| job_pr_checks_yml_linters
-    mod_8921a89e_740a_4a40_94a2_fd89a97578a7 -->|PACKAGED_BY| art_Dockerfile
+    mod_5b1179ba_a3d0_4531_a64b_4ecbd499036a -->|BUILT_BY| job_build_yaml_prepare
+    mod_5b1179ba_a3d0_4531_a64b_4ecbd499036a -->|BUILT_BY| job_pr_checks_yml_linters
+    mod_5b1179ba_a3d0_4531_a64b_4ecbd499036a -->|PACKAGED_BY| art_Dockerfile
     mod_tests -->|BUILT_BY| job_test_yaml_test
     art_Dockerfile -->|BUILT_BY| job_build_yaml_prepare
     art_Dockerfile -->|BUILT_BY| job_pr_checks_yml_linters
@@ -107,9 +107,9 @@ flowchart LR
 - `build.yaml#build` (ci_job) --[DEPLOYS_TO]--> `aws` (environment)
 - `build.yaml#bump_version` (ci_job) --[DEPLOYS_TO]--> `${{ needs.prepare.outputs.channel }}` (environment)
 - `build.yaml#sign` (ci_job) --[DEPLOYS_TO]--> `aws` (environment)
-- `8921a89e-740a-4a40-94a2-fd89a97578a7` (code_module) --[BUILT_BY]--> `build.yaml#prepare` (ci_job)
-- `8921a89e-740a-4a40-94a2-fd89a97578a7` (code_module) --[BUILT_BY]--> `pr-checks.yml#linters` (ci_job)
-- `8921a89e-740a-4a40-94a2-fd89a97578a7` (code_module) --[PACKAGED_BY]--> `Dockerfile` (container)
+- `5b1179ba-a3d0-4531-a64b-4ecbd499036a` (code_module) --[BUILT_BY]--> `build.yaml#prepare` (ci_job)
+- `5b1179ba-a3d0-4531-a64b-4ecbd499036a` (code_module) --[BUILT_BY]--> `pr-checks.yml#linters` (ci_job)
+- `5b1179ba-a3d0-4531-a64b-4ecbd499036a` (code_module) --[PACKAGED_BY]--> `Dockerfile` (container)
 - `tests` (code_module) --[BUILT_BY]--> `test.yaml#test` (ci_job)
 - `Dockerfile` (container) --[BUILT_BY]--> `build.yaml#prepare` (ci_job)
 - `Dockerfile` (container) --[BUILT_BY]--> `pr-checks.yml#linters` (ci_job)

@@ -1,18 +1,18 @@
 {
   "repository": "supabase/supabase-csharp",
-  "sha": "865c603236acbbe2a5bc2b9d82296ad7e47255fc",
+  "sha": "1ed17cf2cd1c28b2f2556fb2977b54d4b40f59a4",
   "ecosystem": ".NET",
   "metrics": {
-    "files_analyzed": 1514,
-    "loc": 128698,
-    "sloc": 91777,
-    "component_count": 108,
+    "files_analyzed": 1516,
+    "loc": 128942,
+    "sloc": 91985,
+    "component_count": 109,
     "avg_cyclomatic_complexity": 1.29,
     "max_cyclomatic_complexity": 42,
     "ast_engine": "tree-sitter",
-    "avg_cognitive_complexity": 0.29,
+    "avg_cognitive_complexity": 0.28,
     "max_cognitive_complexity": 37,
-    "duplication_pct": 91.09,
+    "duplication_pct": 91.1,
     "dead_code_count": 250,
     "dead_code_symbols": [
       {
@@ -269,9 +269,9 @@
     "file_complexities": [
       {
         "file": "packages/Gotrue/Gotrue/Client.cs",
-        "loc": 1556,
-        "cyclomatic": 153,
-        "cognitive": 147
+        "loc": 1563,
+        "cyclomatic": 154,
+        "cognitive": 148
       },
       {
         "file": "packages/Realtime/Realtime/RealtimeChannel.cs",
@@ -293,8 +293,8 @@
       },
       {
         "file": "packages/Storage/Storage/StorageFileApi.cs",
-        "loc": 1254,
-        "cyclomatic": 77,
+        "loc": 1256,
+        "cyclomatic": 79,
         "cognitive": 60
       },
       {
@@ -406,16 +406,16 @@
         "cognitive": 22
       },
       {
-        "file": "packages/Gotrue/Gotrue.Tests/Support/TotpGenerator.cs",
-        "loc": 104,
-        "cyclomatic": 18,
+        "file": "packages/Functions/Functions/Client.cs",
+        "loc": 355,
+        "cyclomatic": 26,
         "cognitive": 20
       },
       {
-        "file": "packages/Functions/Functions/Client.cs",
-        "loc": 354,
+        "file": "packages/Supabase/Supabase/Client.cs",
+        "loc": 366,
         "cyclomatic": 25,
-        "cognitive": 19
+        "cognitive": 20
       }
     ],
     "import_edges": [
@@ -1063,7 +1063,7 @@
               "name": "Setup Supabase CLI",
               "uses": "supabase/setup-cli@v3",
               "with": {
-                "version": "beta"
+                "version": "${{ github.event_name == 'schedule' && 'beta' || 'latest' }}"
               }
             },
             {
@@ -1186,6 +1186,29 @@
             {
               "name": "Check spelling with typos",
               "uses": "crate-ci/typos@530a344fe896d73d3051f14d9985d10463c95fba"
+            }
+          ]
+        },
+        "links": {
+          "name": "Check links",
+          "runs-on": "ubuntu-latest",
+          "permissions": {
+            "contents": "read"
+          },
+          "steps": [
+            {
+              "uses": "actions/checkout@v7",
+              "with": {
+                "persist-credentials": false
+              }
+            },
+            {
+              "name": "Check links between repository files with lychee",
+              "uses": "lycheeverse/lychee-action@e7477775783ea5526144ba13e8db5eec57747ce8",
+              "with": {
+                "args": "'./**/*.md'",
+                "jobSummary": false
+              }
             }
           ]
         },
@@ -1353,6 +1376,14 @@
           "environment": null
         },
         {
+          "id": "links",
+          "name": "Check links",
+          "runner": "ubuntu-latest",
+          "steps_count": 2,
+          "needs": [],
+          "environment": null
+        },
+        {
           "id": "quality-gate-tests",
           "name": "Quality gate tests",
           "runner": "ubuntu-latest",
@@ -1374,7 +1405,7 @@
         }
       ],
       "dag_metrics": {
-        "node_count": 9,
+        "node_count": 10,
         "edge_count": 8,
         "is_valid_dag": true,
         "max_depth": 3
@@ -1390,6 +1421,7 @@
         "[LOW] NO_TIMEOUT: Job 'scheduled-run-failure' omits 'timeout-minutes', risking 360-minute hung runners.",
         "[LOW] NO_TIMEOUT: Job 'compare-baselines' omits 'timeout-minutes', risking 360-minute hung runners.",
         "[LOW] NO_TIMEOUT: Job 'spelling' omits 'timeout-minutes', risking 360-minute hung runners.",
+        "[LOW] NO_TIMEOUT: Job 'links' omits 'timeout-minutes', risking 360-minute hung runners.",
         "[LOW] NO_TIMEOUT: Job 'quality-gate-tests' omits 'timeout-minutes', risking 360-minute hung runners.",
         "[LOW] NO_TIMEOUT: Job 'capability-matrix' omits 'timeout-minutes', risking 360-minute hung runners.",
         "[MEDIUM] ARTIFACT_CREDENTIAL_PERSISTENCE: Job 'gate-unit' runs actions/checkout without 'persist-credentials: false' and uploads build artifacts.",
@@ -1511,11 +1543,22 @@
           "rule_id": "ATRUSS-PIPE-012",
           "type": "NO_TIMEOUT",
           "severity": "LOW",
-          "message": "Job 'quality-gate-tests' omits 'timeout-minutes', risking 360-minute hung runners.",
+          "message": "Job 'links' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/build-and-test.yml",
           "start_line": 247,
-          "end_line": 293,
+          "end_line": 261,
+          "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
+        },
+        {
+          "rule_id": "ATRUSS-PIPE-012",
+          "type": "NO_TIMEOUT",
+          "severity": "LOW",
+          "message": "Job 'quality-gate-tests' omits 'timeout-minutes', risking 360-minute hung runners.",
+          "entity_type": "PIPELINE",
+          "file_source": ".github/workflows/build-and-test.yml",
+          "start_line": 263,
+          "end_line": 309,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         },
         {
@@ -1525,8 +1568,8 @@
           "message": "Job 'capability-matrix' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/build-and-test.yml",
-          "start_line": 295,
-          "end_line": 320,
+          "start_line": 311,
+          "end_line": 336,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         },
         {
@@ -1558,34 +1601,36 @@
           "message": "Job 'quality-gate-tests' runs actions/checkout without 'persist-credentials: false' and uploads build artifacts.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/build-and-test.yml",
-          "start_line": 255,
-          "end_line": 255,
+          "start_line": 271,
+          "end_line": 271,
           "remediation": "Set 'with: persist-credentials: false' on actions/checkout steps in jobs that upload artifacts."
         }
       ],
       "cross_workflow_edges": [],
       "blast_radius": {
         "betweenness_centrality": {
-          "build-and-test": 0.053571,
+          "build-and-test": 0.041667,
           "capability-matrix": 0.0,
           "changes": 0.0,
           "compare-baselines": 0.0,
           "gate-e2e": 0.0,
           "gate-unit": 0.0,
+          "links": 0.0,
           "quality-gate-tests": 0.0,
           "scheduled-run-failure": 0.0,
           "spelling": 0.0
         },
         "pagerank": {
-          "build-and-test": 0.2175,
-          "capability-matrix": 0.080556,
-          "changes": 0.068851,
-          "compare-baselines": 0.068851,
-          "gate-e2e": 0.080556,
-          "gate-unit": 0.080556,
-          "quality-gate-tests": 0.080556,
-          "scheduled-run-failure": 0.253724,
-          "spelling": 0.068851
+          "build-and-test": 0.203489,
+          "capability-matrix": 0.075366,
+          "changes": 0.064416,
+          "compare-baselines": 0.064416,
+          "gate-e2e": 0.075366,
+          "gate-unit": 0.075366,
+          "links": 0.064416,
+          "quality-gate-tests": 0.075366,
+          "scheduled-run-failure": 0.237383,
+          "spelling": 0.064416
         },
         "downstream_impact": {
           "build-and-test": [
@@ -1609,6 +1654,7 @@
             "build-and-test",
             "scheduled-run-failure"
           ],
+          "links": [],
           "quality-gate-tests": [],
           "scheduled-run-failure": [],
           "spelling": []
@@ -1622,6 +1668,7 @@
           "quality-gate-tests",
           "changes",
           "compare-baselines",
+          "links",
           "spelling"
         ],
         "max_blast_radius": 6
@@ -1695,10 +1742,19 @@
               "run": "dotnet run --project packages/CapabilityMatrix/CapabilityMatrix/CapabilityMatrix.csproj -- \\\n  generate --spec _sdk-spec/packages/capability-matrix/capabilities\n"
             },
             {
+              "name": "Generate token",
+              "id": "app-token",
+              "uses": "actions/create-github-app-token@f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc",
+              "with": {
+                "app-id": "${{ secrets.RELEASER_APP_ID }}",
+                "private-key": "${{ secrets.RELEASER_PRIVATE_KEY }}"
+              }
+            },
+            {
               "name": "Open PR with the regenerated compliance file",
               "uses": "peter-evans/create-pull-request@v8",
               "with": {
-                "token": "${{ secrets.PAT_AUTOMATION_STEPS }}",
+                "token": "${{ steps.app-token.outputs.token }}",
                 "add-paths": "sdk-compliance.yaml",
                 "base": "master",
                 "branch": "automation/sync-sdk-compliance",
@@ -1724,7 +1780,7 @@
           "id": "sync",
           "name": "Sync capability matrix",
           "runner": "ubuntu-latest",
-          "steps_count": 5,
+          "steps_count": 6,
           "needs": [
             "changes"
           ],
@@ -1738,7 +1794,7 @@
         "max_depth": 1
       },
       "findings": [
-        "[HIGH] UNPINNED_ACTION: Job 'sync' step 5 uses unpinned action 'peter-evans/create-pull-request@v8'. Pin to a 40-character commit SHA.",
+        "[HIGH] UNPINNED_ACTION: Job 'sync' step 6 uses unpinned action 'peter-evans/create-pull-request@v8'. Pin to a 40-character commit SHA.",
         "[LOW] NO_TIMEOUT: Job 'changes' omits 'timeout-minutes', risking 360-minute hung runners.",
         "[LOW] NO_TIMEOUT: Job 'sync' omits 'timeout-minutes', risking 360-minute hung runners."
       ],
@@ -1747,11 +1803,11 @@
           "rule_id": "ATRUSS-PIPE-008",
           "type": "UNPINNED_ACTION",
           "severity": "HIGH",
-          "message": "Job 'sync' step 5 uses unpinned action 'peter-evans/create-pull-request@v8'. Pin to a 40-character commit SHA.",
+          "message": "Job 'sync' step 6 uses unpinned action 'peter-evans/create-pull-request@v8'. Pin to a 40-character commit SHA.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/capability-matrix-sync.yml",
-          "start_line": 59,
-          "end_line": 59,
+          "start_line": 66,
+          "end_line": 66,
           "remediation": "Pin third-party actions to a full 40-character commit SHA (for example, uses: owner/action@<40-hex-sha> # v1.2.3)."
         },
         {
@@ -1773,7 +1829,7 @@
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/capability-matrix-sync.yml",
           "start_line": 29,
-          "end_line": 70,
+          "end_line": 77,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         }
       ],
@@ -1861,10 +1917,19 @@
               "run": "before=\"${{ github.event.before }}\"\nif [[ \"$before\" =~ ^0+$ ]] || ! git cat-file -e \"$before\" 2>/dev/null; then\n  before=\"HEAD~1\"\nfi\n./scripts/quality-gate/format-suggest.sh packages --base-ref \"$before\"\n"
             },
             {
+              "name": "Generate token",
+              "id": "app-token",
+              "uses": "actions/create-github-app-token@f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc",
+              "with": {
+                "app-id": "${{ secrets.RELEASER_APP_ID }}",
+                "private-key": "${{ secrets.RELEASER_PRIVATE_KEY }}"
+              }
+            },
+            {
               "name": "Open PR with formatting fix",
               "uses": "peter-evans/create-pull-request@v8",
               "with": {
-                "token": "${{ secrets.PAT_AUTOMATION_STEPS }}",
+                "token": "${{ steps.app-token.outputs.token }}",
                 "add-paths": "*.cs",
                 "base": "master",
                 "branch": "automation/format-master",
@@ -1890,7 +1955,7 @@
           "id": "format-master",
           "name": "Format changed files",
           "runner": "ubuntu-latest",
-          "steps_count": 4,
+          "steps_count": 5,
           "needs": [
             "changes"
           ],
@@ -1904,7 +1969,7 @@
         "max_depth": 1
       },
       "findings": [
-        "[HIGH] UNPINNED_ACTION: Job 'format-master' step 4 uses unpinned action 'peter-evans/create-pull-request@v8'. Pin to a 40-character commit SHA.",
+        "[HIGH] UNPINNED_ACTION: Job 'format-master' step 5 uses unpinned action 'peter-evans/create-pull-request@v8'. Pin to a 40-character commit SHA.",
         "[LOW] NO_TIMEOUT: Job 'changes' omits 'timeout-minutes', risking 360-minute hung runners.",
         "[LOW] NO_TIMEOUT: Job 'format-master' omits 'timeout-minutes', risking 360-minute hung runners."
       ],
@@ -1913,11 +1978,11 @@
           "rule_id": "ATRUSS-PIPE-008",
           "type": "UNPINNED_ACTION",
           "severity": "HIGH",
-          "message": "Job 'format-master' step 4 uses unpinned action 'peter-evans/create-pull-request@v8'. Pin to a 40-character commit SHA.",
+          "message": "Job 'format-master' step 5 uses unpinned action 'peter-evans/create-pull-request@v8'. Pin to a 40-character commit SHA.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/format-master.yml",
-          "start_line": 56,
-          "end_line": 56,
+          "start_line": 63,
+          "end_line": 63,
           "remediation": "Pin third-party actions to a full 40-character commit SHA (for example, uses: owner/action@<40-hex-sha> # v1.2.3)."
         },
         {
@@ -1939,7 +2004,7 @@
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/format-master.yml",
           "start_line": 28,
-          "end_line": 66,
+          "end_line": 73,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         }
       ],
@@ -2120,8 +2185,7 @@
       "path": ".github/workflows/release.yml",
       "name": "Publish NuGet Package",
       "triggers": [
-        "push",
-        "workflow_dispatch"
+        "push"
       ],
       "jobs": {
         "release-please": {
@@ -2160,7 +2224,7 @@
         },
         "publish": {
           "needs": "release-please",
-          "if": "${{ github.repository_owner == 'supabase' && (needs.release-please.outputs.releases_created == 'true'|| github.event_name == 'workflow_dispatch') }}",
+          "if": "${{ github.repository_owner == 'supabase' && needs.release-please.outputs.releases_created == 'true' }}",
           "name": "Publish tested packages",
           "runs-on": "ubuntu-latest",
           "permissions": {
@@ -2185,7 +2249,8 @@
                 "ref": "${{ github.sha }}",
                 "check-name": "Waiting for the test suite to finish",
                 "repo-token": "${{ secrets.GITHUB_TOKEN }}",
-                "wait-interval": 10
+                "wait-interval": 10,
+                "checks-discovery-timeout": 1800
               }
             },
             {
@@ -2227,7 +2292,7 @@
             "release-please",
             "publish"
           ],
-          "if": "${{ github.repository_owner == 'supabase' && (needs.release-please.outputs.releases_created == 'true'|| github.event_name == 'workflow_dispatch') }}",
+          "if": "${{ github.repository_owner == 'supabase' && needs.release-please.outputs.releases_created == 'true' }}",
           "name": "Mark public API shipped",
           "runs-on": "ubuntu-latest",
           "permissions": {
@@ -2332,8 +2397,8 @@
           "message": "CRITICAL: Job 'release-please' performs deployment without upstream test gates ('needs:' block is empty).",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/release.yml",
-          "start_line": 10,
-          "end_line": 34,
+          "start_line": 9,
+          "end_line": 33,
           "remediation": "Add a 'needs:' dependency on a test or verification job before executing deployment steps."
         },
         {
@@ -2343,8 +2408,8 @@
           "message": "Workflow has build and deploy stages without artifact handoff (upload-artifact / container push).",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/release.yml",
-          "start_line": 10,
-          "end_line": 34,
+          "start_line": 9,
+          "end_line": 33,
           "remediation": "Publish immutable build outputs with actions/upload-artifact or push signed container images before deploying."
         },
         {
@@ -2354,8 +2419,8 @@
           "message": "Job 'release-please' step 2 uses unpinned action 'googleapis/release-please-action@v5'. Pin to a 40-character commit SHA.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/release.yml",
-          "start_line": 28,
-          "end_line": 28,
+          "start_line": 27,
+          "end_line": 27,
           "remediation": "Pin third-party actions to a full 40-character commit SHA (for example, uses: owner/action@<40-hex-sha> # v1.2.3)."
         },
         {
@@ -2365,8 +2430,8 @@
           "message": "Job 'publish' step 3 uses unpinned action 'lewagon/wait-on-check-action@v1.9.1'. Pin to a 40-character commit SHA.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/release.yml",
-          "start_line": 53,
-          "end_line": 53,
+          "start_line": 52,
+          "end_line": 52,
           "remediation": "Pin third-party actions to a full 40-character commit SHA (for example, uses: owner/action@<40-hex-sha> # v1.2.3)."
         },
         {
@@ -2398,8 +2463,8 @@
           "message": "Job 'release-please' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/release.yml",
-          "start_line": 10,
-          "end_line": 34,
+          "start_line": 9,
+          "end_line": 33,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         },
         {
@@ -2409,7 +2474,7 @@
           "message": "Job 'publish' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/release.yml",
-          "start_line": 36,
+          "start_line": 35,
           "end_line": 95,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         },
@@ -3192,6 +3257,13 @@
       "dependencies": []
     },
     {
+      "name": "RecordingHandler",
+      "type": "SERVICE",
+      "file": "packages/Supabase/Supabase.Tests/FunctionsUrlTests.cs",
+      "ecosystem": ".net",
+      "dependencies": []
+    },
+    {
       "name": "UnreachableHandler",
       "type": "SERVICE",
       "file": "packages/Supabase/Supabase.Tests/SupabaseClientCompositionTests.cs",
@@ -3312,31 +3384,31 @@
     }
   ],
   "scorecard": {
-    "overall_score": 31.84,
+    "overall_score": 31.39,
     "overall_grade": "F",
-    "technical_debt_score": 68.16,
-    "remediation_hours": 218.26,
+    "technical_debt_score": 68.61,
+    "remediation_hours": 219.87,
     "dimensions": {
       "code_quality": {
         "name": "Code Quality",
         "score": 30.0,
         "grade": "F",
         "weight": 0.2,
-        "details": "avg_cc=1.29, max_cc=42, duplication=91.09%, dead_code=250"
+        "details": "avg_cc=1.29, max_cc=42, duplication=91.10%, dead_code=250"
       },
       "security": {
         "name": "Security",
         "score": 0.0,
         "grade": "F",
         "weight": 0.2,
-        "details": "vulnerabilities=45, secrets=10, pipeline_security_findings=12"
+        "details": "vulnerabilities=46, secrets=10, pipeline_security_findings=12"
       },
       "maintainability": {
         "name": "Maintainability",
         "score": 0.0,
         "grade": "F",
         "weight": 0.15,
-        "details": "avg_cognitive=0.29, max_cognitive=37, fitness_violations=7, oversized_files=8"
+        "details": "avg_cognitive=0.28, max_cognitive=37, fitness_violations=7, oversized_files=8"
       },
       "test_coverage": {
         "name": "Test Coverage",
@@ -3354,10 +3426,10 @@
       },
       "pipeline_health": {
         "name": "Pipeline Health",
-        "score": 22.0,
+        "score": 19.0,
         "grade": "F",
         "weight": 0.15,
-        "details": "workflows=5, operational_antipatterns=20, parallel_branches=True"
+        "details": "workflows=5, operational_antipatterns=21, parallel_branches=True"
       }
     }
   },
@@ -3452,6 +3524,7 @@
       "is_outdated": false,
       "latest_version": null,
       "vulnerability_ids": [
+        "GHSA-r5w3-c3gf-w53h",
         "GHSA-rpch-cqj9-h65r"
       ]
     },
@@ -4950,7 +5023,7 @@
       "ecosystem": "NuGet",
       "purl": "pkg:nuget/Microsoft.CodeAnalysis.PublicApiAnalyzers",
       "manifest_file": "packages/extensions/AspNetCore.Authentication/AspNetCore.Authentication/AspNetCore.Authentication.csproj",
-      "line": 38,
+      "line": 37,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -4963,7 +5036,7 @@
       "ecosystem": "NuGet",
       "purl": "pkg:nuget/Microsoft.AspNetCore.Authentication.JwtBearer",
       "manifest_file": "packages/extensions/AspNetCore.Authentication/AspNetCore.Authentication/AspNetCore.Authentication.csproj",
-      "line": 42,
+      "line": 41,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -4978,7 +5051,7 @@
       "ecosystem": "NuGet",
       "purl": "pkg:nuget/Microsoft.Bcl.Cryptography",
       "manifest_file": "packages/extensions/AspNetCore.Authentication/AspNetCore.Authentication/AspNetCore.Authentication.csproj",
-      "line": 43,
+      "line": 42,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -6185,6 +6258,19 @@
   ],
   "vulnerabilities": [
     {
+      "id": "GHSA-r5w3-c3gf-w53h",
+      "package": "YamlDotNet",
+      "purl": "pkg:nuget/YamlDotNet",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "packages/CapabilityMatrix/CapabilityMatrix/CapabilityMatrix.csproj",
+      "line": 24
+    },
+    {
       "id": "GHSA-rpch-cqj9-h65r",
       "package": "YamlDotNet",
       "purl": "pkg:nuget/YamlDotNet",
@@ -6676,7 +6762,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "packages/extensions/AspNetCore.Authentication/AspNetCore.Authentication/AspNetCore.Authentication.csproj",
-      "line": 42
+      "line": 41
     },
     {
       "id": "GHSA-jhxf-6qff-p2jg",
@@ -6689,7 +6775,7 @@
       "summary": "",
       "reachability": "UNREACHABLE_DORMANT",
       "manifest_file": "packages/extensions/AspNetCore.Authentication/AspNetCore.Authentication/AspNetCore.Authentication.csproj",
-      "line": 43
+      "line": 42
     },
     {
       "id": "GHSA-5crp-9r3c-p9vr",
@@ -6853,8 +6939,8 @@
       "type": "HIGH_ENTROPY_SECRET",
       "severity": "HIGH",
       "file_source": "packages/Supabase/Supabase.Tests/SupabaseClientDatabaseTests.cs",
-      "start_line": 23,
-      "end_line": 23,
+      "start_line": 24,
+      "end_line": 24,
       "redacted_snippet": "private const string ServiceKey = \"sb_s***REDACTED***\";",
       "entropy": 4.7841,
       "message": "High-entropy credential candidate (H=4.78 > 4.5) detected."
@@ -6939,7 +7025,7 @@
       "rule_id": "ATRUSS-ARCH-005",
       "type": "COMPLEXITY_THRESHOLD",
       "severity": "MEDIUM",
-      "message": "Repository duplication_pct (91.09) exceeds policy threshold (15.0).",
+      "message": "Repository duplication_pct (91.1) exceeds policy threshold (15.0).",
       "source_component": "packages/Gotrue/Gotrue/Client.cs",
       "target_component": "duplication_pct",
       "source_layer": "REPOSITORY",

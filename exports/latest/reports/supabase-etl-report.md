@@ -6,7 +6,7 @@ description: Arc42 and Pipeline report for supabase/etl
 # Repository Architecture Analysis: supabase/etl
 
 ## Metadata
-- **SHA**: `d8ca5dffbdeea3c4e12d15832f4150cebbc927c2`
+- **SHA**: `8c9e45834c60a375a635e76df3382e07c181389c`
 - **Primary Ecosystem**: Rust
 
 ## Quality Metrics
@@ -16,24 +16,24 @@ description: Arc42 and Pipeline report for supabase/etl
 - **component_count**: 269
 - **dead_code_count**: 0
 - **dead_code_symbols**: 0 entry(ies)
-- **duplication_pct**: 0.68
+- **duplication_pct**: 0.67
 - **file_complexities**: 25 entry(ies)
-- **files_analyzed**: 478
+- **files_analyzed**: 492
 - **fitness_passed**: False
 - **fitness_violation_count**: 2
 - **framework**: Axum / Actix / Rocket
 - **import_edges**: 100 entry(ies)
-- **loc**: 218044
+- **loc**: 220318
 - **max_cognitive_complexity**: 38
 - **max_cyclomatic_complexity**: 52
-- **sloc**: 167063
-- **test_file_count**: 120
+- **sloc**: 168708
+- **test_file_count**: 124
 
 # Architecture: supabase/etl
 
 ## Context
 - **Repository**: `supabase/etl`
-- **SHA**: `d8ca5dffbdeea3c4e12d15832f4150cebbc927c2`
+- **SHA**: `8c9e45834c60a375a635e76df3382e07c181389c`
 - **Ecosystem**: Rust
 - **Framework**: Axum / Actix / Rocket
 
@@ -55,11 +55,11 @@ graph TD;
       dir_0_crates["crates (250)"]:::atlasCategory
       sub_0_0_etl["etl (178)"]:::atlasWorkflow
       dir_0_crates --> sub_0_0_etl
-      sub_0_1_etl_destinations["etl-destinations (38)"]:::atlasWorkflow
+      sub_0_1_etl_destinations["etl-destinations (37)"]:::atlasWorkflow
       dir_0_crates --> sub_0_1_etl_destinations
-      sub_0_2_etl_config["etl-config (18)"]:::atlasWorkflow
-      dir_0_crates --> sub_0_2_etl_config
-      sub_0_more["+1 more submodules (16)"]:::atlasMore
+      sub_0_2_etl_benchmarks["etl-benchmarks (18)"]:::atlasWorkflow
+      dir_0_crates --> sub_0_2_etl_benchmarks
+      sub_0_more["+1 more submodules (17)"]:::atlasMore
       dir_0_crates --> sub_0_more
     end
     repo_root --> dir_0_crates
@@ -143,21 +143,21 @@ Showing top 60 representative components out of 269 across 3 module group(s):
 - **copy_locks** (`crates/etl/tests/postgres/copy_locks.rs`): module
 - **core** (`crates/etl-destinations/src/bigquery/core.rs`): module
 - **core** (`crates/etl-destinations/src/clickhouse/core.rs`): module
-- **core** (`crates/etl-destinations/src/ducklake/core.rs`): module
+- **counters** (`crates/etl-benchmarks/src/hot_paths/counters.rs`): module
 
 ## 6-Dimension Repository Scorecard
 
-- **Overall Grade**: `F` (48.33/100)
-- **Technical Debt Score**: 51.67
-- **Estimated Remediation Effort**: 411.05h
+- **Overall Grade**: `F` (48.32/100)
+- **Technical Debt Score**: 51.68
+- **Estimated Remediation Effort**: 421.05h
 
 | Dimension | Grade | Score | Weight | Details |
 | :--- | :---: | :---: | :---: | :--- |
-| Code Quality | `C` | 73.30 | 0.20 | avg_cc=3.17, max_cc=52, duplication=0.68%, dead_code=0 |
-| Dependency Health | `A` | 96.48 | 0.15 | dependencies=1675, outdated=0, vulnerable=118, has_lockfile=True |
+| Code Quality | `C` | 73.31 | 0.20 | avg_cc=3.17, max_cc=52, duplication=0.67%, dead_code=0 |
+| Dependency Health | `A` | 96.39 | 0.15 | dependencies=1688, outdated=0, vulnerable=122, has_lockfile=True |
 | Maintainability | `F` | 58.00 | 0.15 | avg_cognitive=2.47, max_cognitive=38, fitness_violations=2, oversized_files=1 |
 | Pipeline Health | `F` | 0.00 | 0.15 | workflows=17, operational_antipatterns=12, parallel_branches=True |
-| Security | `F` | 0.00 | 0.20 | vulnerabilities=350, secrets=2, pipeline_security_findings=11 |
+| Security | `F` | 0.00 | 0.20 | vulnerabilities=358, secrets=2, pipeline_security_findings=12 |
 | Test Coverage | `C` | 70.00 | 0.15 | coverage=unavailable, ci_test_job=True, test_files_detected=True |
 
 ## Architecture Fitness & Workspace Boundaries
@@ -166,20 +166,22 @@ Showing top 60 representative components out of 269 across 3 module group(s):
 - **[MEDIUM] `ATRUSS-ARCH-005` (COMPLEXITY_THRESHOLD)**: Repository max_cyclomatic_complexity (52.0) exceeds policy threshold (20.0).
 
 ### Workspace Packages
-- **etl** (`crates/etl`, rust, cargo) -> internal deps: `etl-config, etl-postgres, etl-telemetry`
+- **etl** (`crates/etl`, rust, cargo) -> internal deps: `etl-config, etl-json, etl-postgres, etl-telemetry`
 - **etl-benchmarks** (`crates/etl-benchmarks`, rust, cargo) -> internal deps: `etl, etl-config, etl-destinations, etl-telemetry`
 - **etl-config** (`crates/etl-config`, rust, cargo)
 - **etl-destinations** (`crates/etl-destinations`, rust, cargo) -> internal deps: `etl, etl-config, etl-maintenance, etl-postgres, etl-telemetry`
 - **etl-examples** (`crates/etl-examples`, rust, cargo) -> internal deps: `etl, etl-destinations`
+- **etl-json** (`crates/etl-json`, rust, cargo)
+- **etl-loader** (`crates/etl-loader`, rust, cargo) -> internal deps: `etl-config`
 - **etl-maintenance** (`crates/etl-maintenance`, rust, cargo) -> internal deps: `etl, etl-config, etl-telemetry`
 - **etl-postgres** (`crates/etl-postgres`, rust, cargo) -> internal deps: `etl-config`
-- **etl-replicator** (`crates/etl-replicator`, rust, cargo) -> internal deps: `etl, etl-config, etl-destinations, etl-maintenance, etl-telemetry`
+- **etl-replicator** (`crates/etl-replicator`, rust, cargo) -> internal deps: `etl, etl-config, etl-destinations, etl-loader, etl-maintenance, etl-telemetry`
 - **etl-telemetry** (`crates/etl-telemetry`, rust, cargo) -> internal deps: `etl-config`
-- **xtask** (`crates/xtask`, rust, cargo) -> internal deps: `etl-config`
+- **xtask** (`crates/xtask`, rust, cargo) -> internal deps: `etl-config, etl-loader`
 
 ## Supply Chain Dependencies, Vulnerabilities & Secrets
 
-- **Dependencies Parsed**: 1675 | **Vulnerabilities**: 350 | **Secrets**: 2
+- **Dependencies Parsed**: 1688 | **Vulnerabilities**: 358 | **Secrets**: 2
 
 ### Known Vulnerabilities (OSV)
 - **[MEDIUM] `GHSA-2grh-hm3w-w7hv`** `tokio` `` (fixed: `none`, UNREACHABLE_DORMANT)
@@ -225,7 +227,7 @@ Showing top 60 representative components out of 269 across 3 module group(s):
 
 ### Secret Findings (Redacted)
 - **[CRITICAL] `ATRUSS-SEC-004`** at `crates/etl-destinations/src/snowflake/auth.rs:352` (`-----BEGIN ... PRIVATE KEY----- [REDACTED]`)
-- **[CRITICAL] `ATRUSS-SEC-004`** at `crates/etl/src/postgres/client/raw.rs:1021` (`-----BEGIN ... PRIVATE KEY----- [REDACTED]`)
+- **[CRITICAL] `ATRUSS-SEC-004`** at `crates/etl/src/postgres/client/raw.rs:1011` (`-----BEGIN ... PRIVATE KEY----- [REDACTED]`)
 
 ### Inventory Sample
 - `anyhow` `*` (cargo, `crates/etl-benchmarks/Cargo.toml`)
@@ -252,13 +254,13 @@ Showing top 60 representative components out of 269 across 3 module group(s):
 - `clap` `*` (cargo, `crates/etl-benchmarks/Cargo.toml`)
 - `clap` `*` (cargo, `crates/etl-examples/Cargo.toml`)
 - `clap` `*` (cargo, `crates/xtask/Cargo.toml`)
-- `clickhouse` `*` (cargo, `crates/etl-benchmarks/Cargo.toml`)
 - `clickhouse` `*` (cargo, `crates/etl-destinations/Cargo.toml`)
-- `config` `*` (cargo, `crates/etl-config/Cargo.toml`)
+- `config` `*` (cargo, `crates/etl-loader/Cargo.toml`)
 - `configcat` `*` (cargo, `crates/etl-replicator/Cargo.toml`)
 - `const-oid` `*` (cargo, `crates/etl-postgres/Cargo.toml`)
 - `duckdb` `*` (cargo, `crates/etl-destinations/Cargo.toml`)
-- ... (+1645 more dependencies)
+- `duckdb` `*` (cargo, `crates/etl-maintenance/Cargo.toml`)
+- ... (+1658 more dependencies)
 
 ## Section 7: Code-to-Cloud Deployment Traceability
 
@@ -271,6 +273,7 @@ flowchart LR
     classDef atlasTarget fill:#005227,stroke:#8bd99b,stroke-width:1.5px,color:#a7f6b6
     subgraph code_modules["Code Modules"]
         mod_crates_etl["crates/etl"]:::atlasCategory
+        mod_crates_etl_benchmarks["crates/etl-benchmarks"]:::atlasCategory
         mod_crates_etl_replicator["crates/etl-replicator"]:::atlasCategory
         mod_fuzz["fuzz"]:::atlasCategory
         mod_scripts_docker["scripts/docker"]:::atlasCategory
@@ -285,6 +288,7 @@ flowchart LR
     end
     subgraph ci_jobs["CI/CD Jobs"]
         job_benchmark_yml_benchmark["benchmark.yml#benchmark"]:::atlasJob
+        job_benchmark_yml_plan["benchmark.yml#plan"]:::atlasJob
         job_ci_metrics_yml_sync["ci-metrics.yml#sync"]:::atlasJob
         job_ci_yml_clippy["ci.yml#clippy"]:::atlasJob
         job_ci_yml_fuzz_corpus["ci.yml#fuzz-corpus"]:::atlasJob
@@ -302,12 +306,14 @@ flowchart LR
     job_ci_metrics_yml_sync -->|DEPLOYS_TO| env_ci_metrics
     job_docs_yml_build -->|DEPLOYS_TO| env_github_pages
     job_docs_yml_deploy -->|DEPLOYS_TO| env_github_pages
+    mod_crates_etl -->|BUILT_BY| job_benchmark_yml_plan
     mod_crates_etl -->|BUILT_BY| job_ci_yml_clippy
     mod_crates_etl -->|DEPLOYED_BY| job_prepare_release_yml_prepare
     mod_crates_etl -->|DEPLOYED_BY| job_release_yml_tag
     mod_crates_etl -->|PACKAGED_BY| art_crates_etl_replicator_Dockerfile
     mod_crates_etl -->|PACKAGED_BY| art_scripts_docker_docker_compose_multigres_yaml
     mod_crates_etl -->|PACKAGED_BY| art_scripts_docker_docker_compose_yaml
+    mod_crates_etl_benchmarks -->|BUILT_BY| job_benchmark_yml_plan
     mod_crates_etl_replicator -->|BUILT_BY| job_ci_yml_clippy
     mod_crates_etl_replicator -->|DEPLOYED_BY| job_prepare_release_yml_prepare
     mod_crates_etl_replicator -->|DEPLOYED_BY| job_release_yml_tag
@@ -335,12 +341,14 @@ flowchart LR
 - `ci-metrics.yml#sync` (ci_job) --[DEPLOYS_TO]--> `ci-metrics` (environment)
 - `docs.yml#build` (ci_job) --[DEPLOYS_TO]--> `github-pages` (environment)
 - `docs.yml#deploy` (ci_job) --[DEPLOYS_TO]--> `github-pages` (environment)
+- `crates/etl` (code_module) --[BUILT_BY]--> `benchmark.yml#plan` (ci_job)
 - `crates/etl` (code_module) --[BUILT_BY]--> `ci.yml#clippy` (ci_job)
 - `crates/etl` (code_module) --[DEPLOYED_BY]--> `prepare-release.yml#prepare` (ci_job)
 - `crates/etl` (code_module) --[DEPLOYED_BY]--> `release.yml#tag` (ci_job)
 - `crates/etl` (code_module) --[PACKAGED_BY]--> `crates/etl-replicator/Dockerfile` (container)
 - `crates/etl` (code_module) --[PACKAGED_BY]--> `scripts/docker/docker-compose-multigres.yaml` (container)
 - `crates/etl` (code_module) --[PACKAGED_BY]--> `scripts/docker/docker-compose.yaml` (container)
+- `crates/etl-benchmarks` (code_module) --[BUILT_BY]--> `benchmark.yml#plan` (ci_job)
 - `crates/etl-replicator` (code_module) --[BUILT_BY]--> `ci.yml#clippy` (ci_job)
 - `crates/etl-replicator` (code_module) --[DEPLOYED_BY]--> `prepare-release.yml#prepare` (ci_job)
 - `crates/etl-replicator` (code_module) --[DEPLOYED_BY]--> `release.yml#tag` (ci_job)

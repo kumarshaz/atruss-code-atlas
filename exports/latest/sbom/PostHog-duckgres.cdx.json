@@ -2,7 +2,7 @@
   "$schema": "http://cyclonedx.org/schema/bom-1.6.schema.json",
   "bomFormat": "CycloneDX",
   "specVersion": "1.6",
-  "serialNumber": "urn:uuid:379d1ac7-5bdd-45e4-b1f9-74011c6d1405",
+  "serialNumber": "urn:uuid:d045b759-b7d4-40dc-91f9-d3a71ed6758b",
   "version": 1,
   "metadata": {
     "tools": {
@@ -16,9 +16,9 @@
     },
     "component": {
       "type": "application",
-      "bom-ref": "pkg:github/PostHog/duckgres@0db9dd679c92273c289e4f3b333222f9892b86f4",
+      "bom-ref": "pkg:github/PostHog/duckgres@3dd07acb3cedb30b8d0ce5adad677125c2197107",
       "name": "PostHog/duckgres",
-      "version": "0db9dd679c92273c289e4f3b333222f9892b86f4"
+      "version": "3dd07acb3cedb30b8d0ce5adad677125c2197107"
     }
   },
   "components": [
@@ -2642,10 +2642,10 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:golang/github.com/pganalyze/pg_query_go/v6@6.1.0",
-      "name": "github.com/pganalyze/pg_query_go/v6",
-      "version": "6.1.0",
-      "purl": "pkg:golang/github.com/pganalyze/pg_query_go/v6@6.1.0",
+      "bom-ref": "pkg:golang/github.com/pganalyze/pg_query_go/v18@18.1.0",
+      "name": "github.com/pganalyze/pg_query_go/v18",
+      "version": "18.1.0",
+      "purl": "pkg:golang/github.com/pganalyze/pg_query_go/v18@18.1.0",
       "scope": "required",
       "properties": [
         {
@@ -20470,7 +20470,7 @@
   ],
   "dependencies": [
     {
-      "ref": "pkg:github/PostHog/duckgres@0db9dd679c92273c289e4f3b333222f9892b86f4",
+      "ref": "pkg:github/PostHog/duckgres@3dd07acb3cedb30b8d0ce5adad677125c2197107",
       "dependsOn": [
         "pkg:cargo/native-tls@0.2",
         "pkg:cargo/postgres-native-tls@0.5",
@@ -20500,7 +20500,7 @@
         "pkg:golang/github.com/jackc/pgx/v5@5.9.2",
         "pkg:golang/github.com/lib/pq@1.10.9",
         "pkg:golang/github.com/open-policy-agent/opa@1.16.2",
-        "pkg:golang/github.com/pganalyze/pg_query_go/v6@6.1.0",
+        "pkg:golang/github.com/pganalyze/pg_query_go/v18@18.1.0",
         "pkg:golang/github.com/posthog/posthog-go/v2@2.1.1",
         "pkg:golang/github.com/pressly/goose/v3@3.26.0",
         "pkg:golang/github.com/prometheus/client_golang@1.23.2",
@@ -21071,7 +21071,7 @@
       "dependsOn": []
     },
     {
-      "ref": "pkg:golang/github.com/pganalyze/pg_query_go/v6@6.1.0",
+      "ref": "pkg:golang/github.com/pganalyze/pg_query_go/v18@18.1.0",
       "dependsOn": []
     },
     {
@@ -24108,6 +24108,39 @@
       ]
     },
     {
+      "id": "GHSA-67xj-gfww-g738",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/GHSA-67xj-gfww-g738"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:npm/postcss-selector-parser@6.1.4",
+          "versions": [
+            {
+              "version": "6.1.4",
+              "status": "affected"
+            }
+          ]
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "UNREACHABLE_DORMANT"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "controlplane/admin/ui/package-lock.json"
+        }
+      ]
+    },
+    {
       "id": "GHSA-68fv-2mgg-jv7q",
       "source": {
         "name": "OSV",
@@ -24496,39 +24529,6 @@
         {
           "name": "atruss:reachability",
           "value": "REACHABLE_FROM_RUNTIME"
-        },
-        {
-          "name": "atruss:manifest_file",
-          "value": "controlplane/admin/ui/package-lock.json"
-        }
-      ]
-    },
-    {
-      "id": "GHSA-c6wh-w8c3-cv3g",
-      "source": {
-        "name": "OSV",
-        "url": "https://osv.dev/vulnerability/GHSA-c6wh-w8c3-cv3g"
-      },
-      "ratings": [
-        {
-          "severity": "medium"
-        }
-      ],
-      "affects": [
-        {
-          "ref": "pkg:npm/glob@10.5.0",
-          "versions": [
-            {
-              "version": "10.5.0",
-              "status": "affected"
-            }
-          ]
-        }
-      ],
-      "properties": [
-        {
-          "name": "atruss:reachability",
-          "value": "UNREACHABLE_DORMANT"
         },
         {
           "name": "atruss:manifest_file",
@@ -25873,6 +25873,39 @@
           "versions": [
             {
               "version": "2.10.40",
+              "status": "affected"
+            }
+          ]
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "UNREACHABLE_DORMANT"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "controlplane/admin/ui/package-lock.json"
+        }
+      ]
+    },
+    {
+      "id": "GHSA-wp8c-jm64-5g84",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/GHSA-wp8c-jm64-5g84"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:npm/parse5@7.3.0",
+          "versions": [
+            {
+              "version": "7.3.0",
               "status": "affected"
             }
           ]

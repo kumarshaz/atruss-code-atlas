@@ -2,7 +2,7 @@
   "$schema": "http://cyclonedx.org/schema/bom-1.6.schema.json",
   "bomFormat": "CycloneDX",
   "specVersion": "1.6",
-  "serialNumber": "urn:uuid:850f2917-aad1-45ce-b925-0f1aca7be385",
+  "serialNumber": "urn:uuid:0ad58b96-1e49-45b2-a696-d496962f34b4",
   "version": 1,
   "metadata": {
     "tools": {
@@ -16,9 +16,9 @@
     },
     "component": {
       "type": "application",
-      "bom-ref": "pkg:github/PostHog/posthog-python@7e9009942691e233c381c35992b2de3d56d9ea3c",
+      "bom-ref": "pkg:github/PostHog/posthog-python@d59fd916f9ae28919fa96ed9422b330857adb40a",
       "name": "PostHog/posthog-python",
-      "version": "7e9009942691e233c381c35992b2de3d56d9ea3c"
+      "version": "d59fd916f9ae28919fa96ed9422b330857adb40a"
     }
   },
   "components": [
@@ -464,10 +464,10 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:pypi/anthropic@2.17.0",
+      "bom-ref": "pkg:pypi/anthropic@2.20.0",
       "name": "anthropic",
-      "version": "2.17.0",
-      "purl": "pkg:pypi/anthropic@2.17.0",
+      "version": "2.20.0",
+      "purl": "pkg:pypi/anthropic@2.20.0",
       "scope": "required",
       "properties": [
         {
@@ -2881,28 +2881,6 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:pypi/docutils@0.21.2",
-      "name": "docutils",
-      "version": "0.21.2",
-      "purl": "pkg:pypi/docutils@0.21.2",
-      "scope": "optional",
-      "properties": [
-        {
-          "name": "atruss:ecosystem",
-          "value": "PyPI"
-        },
-        {
-          "name": "atruss:is_direct",
-          "value": "false"
-        },
-        {
-          "name": "atruss:manifest_files",
-          "value": "uv.lock"
-        }
-      ]
-    },
-    {
-      "type": "library",
       "bom-ref": "pkg:pypi/docutils@0.22.4",
       "name": "docutils",
       "version": "0.22.4",
@@ -2920,6 +2898,28 @@
         {
           "name": "atruss:manifest_files",
           "value": "examples/example-ai-pydantic-ai/uv.lock"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:pypi/docutils@0.23.1",
+      "name": "docutils",
+      "version": "0.23.1",
+      "purl": "pkg:pypi/docutils@0.23.1",
+      "scope": "optional",
+      "properties": [
+        {
+          "name": "atruss:ecosystem",
+          "value": "PyPI"
+        },
+        {
+          "name": "atruss:is_direct",
+          "value": "false"
+        },
+        {
+          "name": "atruss:manifest_files",
+          "value": "uv.lock"
         }
       ]
     },
@@ -6574,10 +6574,10 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:pypi/litellm@1.100.4",
+      "bom-ref": "pkg:pypi/litellm@1.101.3",
       "name": "litellm",
-      "version": "1.100.4",
-      "purl": "pkg:pypi/litellm@1.100.4",
+      "version": "1.101.3",
+      "purl": "pkg:pypi/litellm@1.101.3",
       "scope": "required",
       "properties": [
         {
@@ -8067,10 +8067,10 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:pypi/openai@3.65.0",
+      "bom-ref": "pkg:pypi/openai@3.68.0",
       "name": "openai",
-      "version": "3.65.0",
-      "purl": "pkg:pypi/openai@3.65.0",
+      "version": "3.68.0",
+      "purl": "pkg:pypi/openai@3.68.0",
       "scope": "optional",
       "properties": [
         {
@@ -8177,10 +8177,10 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:pypi/openfeature-provider-posthog@0.2.67",
+      "bom-ref": "pkg:pypi/openfeature-provider-posthog@0.2.69",
       "name": "openfeature-provider-posthog",
-      "version": "0.2.67",
-      "purl": "pkg:pypi/openfeature-provider-posthog@0.2.67",
+      "version": "0.2.69",
+      "purl": "pkg:pypi/openfeature-provider-posthog@0.2.69",
       "scope": "optional",
       "properties": [
         {
@@ -10215,7 +10215,7 @@
         },
         {
           "name": "atruss:manifest_files",
-          "value": "examples/example-ai-litellm/uv.lock,playgrounds/fastapi-async-client/uv.lock"
+          "value": "playgrounds/fastapi-async-client/uv.lock"
         }
       ]
     },
@@ -10303,7 +10303,7 @@
         },
         {
           "name": "atruss:manifest_files",
-          "value": "examples/example-ai-crewai/uv.lock,examples/example-ai-dspy/uv.lock,examples/example-ai-langchain/uv.lock,examples/example-ai-langgraph/uv.lock"
+          "value": "examples/example-ai-langchain/uv.lock,examples/example-ai-langgraph/uv.lock"
         }
       ]
     },
@@ -10326,6 +10326,28 @@
         {
           "name": "atruss:manifest_files",
           "value": "integration_tests/django5/uv.lock"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:pypi/posthog@8.20.1",
+      "name": "posthog",
+      "version": "8.20.1",
+      "purl": "pkg:pypi/posthog@8.20.1",
+      "scope": "required",
+      "properties": [
+        {
+          "name": "atruss:ecosystem",
+          "value": "PyPI"
+        },
+        {
+          "name": "atruss:is_direct",
+          "value": "true"
+        },
+        {
+          "name": "atruss:manifest_files",
+          "value": "examples/example-ai-crewai/uv.lock,examples/example-ai-dspy/uv.lock,examples/example-ai-litellm/uv.lock"
         }
       ]
     },
@@ -14939,12 +14961,12 @@
   ],
   "dependencies": [
     {
-      "ref": "pkg:github/PostHog/posthog-python@7e9009942691e233c381c35992b2de3d56d9ea3c",
+      "ref": "pkg:github/PostHog/posthog-python@d59fd916f9ae28919fa96ed9422b330857adb40a",
       "dependsOn": [
         "pkg:pypi/anthropic@0.72",
         "pkg:pypi/anthropic@0.80.0",
         "pkg:pypi/anthropic@0.87.0",
-        "pkg:pypi/anthropic@2.17.0",
+        "pkg:pypi/anthropic@2.20.0",
         "pkg:pypi/autogen-agentchat@0.4.0",
         "pkg:pypi/autogen-agentchat@0.7.5",
         "pkg:pypi/autogen-ext@0.4.0",
@@ -15015,7 +15037,7 @@
         "pkg:pypi/langgraph@1.2.14",
         "pkg:pypi/langgraph@1.2.25",
         "pkg:pypi/linkify-it-py@2.2.0",
-        "pkg:pypi/litellm@1.100.4",
+        "pkg:pypi/litellm@1.101.3",
         "pkg:pypi/llama-index-llms-openai@0.3.0",
         "pkg:pypi/llama-index-llms-openai@0.7.5",
         "pkg:pypi/llama-index@0.11.0",
@@ -15097,6 +15119,7 @@
         "pkg:pypi/posthog@8.15.6",
         "pkg:pypi/posthog@8.16.0",
         "pkg:pypi/posthog@8.16.1",
+        "pkg:pypi/posthog@8.20.1",
         "pkg:pypi/pre-commit",
         "pkg:pypi/pre-commit@4.2.0",
         "pkg:pypi/psutil@7.2.2",
@@ -15238,7 +15261,7 @@
       "dependsOn": []
     },
     {
-      "ref": "pkg:pypi/anthropic@2.17.0",
+      "ref": "pkg:pypi/anthropic@2.20.0",
       "dependsOn": []
     },
     {
@@ -15678,11 +15701,11 @@
       "dependsOn": []
     },
     {
-      "ref": "pkg:pypi/docutils@0.21.2",
+      "ref": "pkg:pypi/docutils@0.22.4",
       "dependsOn": []
     },
     {
-      "ref": "pkg:pypi/docutils@0.22.4",
+      "ref": "pkg:pypi/docutils@0.23.1",
       "dependsOn": []
     },
     {
@@ -16350,7 +16373,7 @@
       "dependsOn": []
     },
     {
-      "ref": "pkg:pypi/litellm@1.100.4",
+      "ref": "pkg:pypi/litellm@1.101.3",
       "dependsOn": []
     },
     {
@@ -16622,7 +16645,7 @@
       "dependsOn": []
     },
     {
-      "ref": "pkg:pypi/openai@3.65.0",
+      "ref": "pkg:pypi/openai@3.68.0",
       "dependsOn": []
     },
     {
@@ -16642,7 +16665,7 @@
       "dependsOn": []
     },
     {
-      "ref": "pkg:pypi/openfeature-provider-posthog@0.2.67",
+      "ref": "pkg:pypi/openfeature-provider-posthog@0.2.69",
       "dependsOn": []
     },
     {
@@ -17031,6 +17054,10 @@
     },
     {
       "ref": "pkg:pypi/posthog@8.16.1",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:pypi/posthog@8.20.1",
       "dependsOn": []
     },
     {
@@ -20975,6 +21002,39 @@
       ]
     },
     {
+      "id": "GHSA-c3cf-rq9c-2hg9",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/GHSA-c3cf-rq9c-2hg9"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:pypi/docutils@0.22.4",
+          "versions": [
+            {
+              "version": "0.22.4",
+              "status": "affected"
+            }
+          ]
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "UNREACHABLE_DORMANT"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "examples/example-ai-pydantic-ai/uv.lock"
+        }
+      ]
+    },
+    {
       "id": "GHSA-c67j-w6g6-q2cm",
       "source": {
         "name": "OSV",
@@ -24134,6 +24194,39 @@
       ]
     },
     {
+      "id": "GHSA-rr9w-vmjp-9cg9",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/GHSA-rr9w-vmjp-9cg9"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:pypi/pillow@12.3.0",
+          "versions": [
+            {
+              "version": "12.3.0",
+              "status": "affected"
+            }
+          ]
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "UNREACHABLE_DORMANT"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "examples/example-ai-autogen/uv.lock"
+        }
+      ]
+    },
+    {
       "id": "GHSA-v3c8-3pr6-gr7p",
       "source": {
         "name": "OSV",
@@ -24328,6 +24421,39 @@
         {
           "name": "atruss:manifest_file",
           "value": "pyproject.toml"
+        }
+      ]
+    },
+    {
+      "id": "GHSA-v94f-35v7-v735",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/GHSA-v94f-35v7-v735"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:pypi/docutils@0.22.4",
+          "versions": [
+            {
+              "version": "0.22.4",
+              "status": "affected"
+            }
+          ]
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "UNREACHABLE_DORMANT"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "examples/example-ai-pydantic-ai/uv.lock"
         }
       ]
     },
@@ -25102,6 +25228,39 @@
         {
           "name": "atruss:manifest_file",
           "value": "uv.lock"
+        }
+      ]
+    },
+    {
+      "id": "GHSA-xmww-55xg-h3vc",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/GHSA-xmww-55xg-h3vc"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:pypi/sqlparse@0.6.0",
+          "versions": [
+            {
+              "version": "0.6.0",
+              "status": "affected"
+            }
+          ]
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "UNREACHABLE_DORMANT"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "integration_tests/django5/uv.lock"
         }
       ]
     },

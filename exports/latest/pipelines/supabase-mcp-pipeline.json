@@ -1,8 +1,8 @@
 {
   "org": "supabase",
   "repository": "mcp",
-  "sha": "33e00c9091d9bb9228b8769f13f3742f874ecd43",
-  "analyzed_at": "2026-12-20T13:14:02Z",
+  "sha": "f3e9cf1d11165998acdf5bc9b54a62ea2008cbd1",
+  "analyzed_at": "2026-12-27T14:11:38Z",
   "workflows": [
     {
       "id": "auto-approve-management-api-types.yml",
@@ -16,7 +16,7 @@
           "id": "approve-and-merge",
           "name": "Approve and enable auto-merge",
           "runner": "ubuntu-latest",
-          "steps_count": 4,
+          "steps_count": 5,
           "needs": []
         }
       ],
@@ -51,17 +51,6 @@
       },
       "anti_patterns": [
         {
-          "rule_id": "ATRUSS-PIPE-001",
-          "type": "NO_TEST_GATE",
-          "severity": "CRITICAL",
-          "message": "CRITICAL: Job 'approve-and-merge' performs deployment without upstream test gates ('needs:' block is empty).",
-          "entity_type": "PIPELINE",
-          "file_source": ".github/workflows/auto-approve-management-api-types.yml",
-          "start_line": 11,
-          "end_line": 141,
-          "remediation": "Add a 'needs:' dependency on a test or verification job before executing deployment steps."
-        },
-        {
           "rule_id": "ATRUSS-PIPE-012",
           "type": "NO_TIMEOUT",
           "severity": "LOW",
@@ -69,7 +58,7 @@
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/auto-approve-management-api-types.yml",
           "start_line": 11,
-          "end_line": 141,
+          "end_line": 166,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         }
       ]

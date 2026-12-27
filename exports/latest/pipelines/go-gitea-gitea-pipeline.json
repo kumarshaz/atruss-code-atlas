@@ -1,8 +1,8 @@
 {
   "org": "go-gitea",
   "repository": "gitea",
-  "sha": "b32c60f139786dfe50d498f78ea94719f5ede9e1",
-  "analyzed_at": "2026-12-20T13:14:00Z",
+  "sha": "ae0081bfc1c23cfb7e16c1bbfafd3c6bddedfa76",
+  "analyzed_at": "2026-12-27T14:11:36Z",
   "workflows": [
     {
       "id": "cache-prune.yml",
@@ -851,8 +851,26 @@
           ]
         },
         {
-          "id": "test-windows-sqlite",
-          "name": "test-windows-sqlite",
+          "id": "test-windows-sqlite-shard-1",
+          "name": "test-windows-sqlite-shard-1",
+          "runner": "windows-latest",
+          "steps_count": 3,
+          "needs": [
+            "files-changed"
+          ]
+        },
+        {
+          "id": "test-windows-sqlite-shard-2",
+          "name": "test-windows-sqlite-shard-2",
+          "runner": "windows-latest",
+          "steps_count": 3,
+          "needs": [
+            "files-changed"
+          ]
+        },
+        {
+          "id": "test-windows-sqlite-shard-3",
+          "name": "test-windows-sqlite-shard-3",
           "runner": "windows-latest",
           "steps_count": 3,
           "needs": [
@@ -879,8 +897,8 @@
         }
       ],
       "dag_metrics": {
-        "node_count": 9,
-        "edge_count": 8,
+        "node_count": 11,
+        "edge_count": 10,
         "is_valid_dag": true,
         "max_depth": 1
       },
@@ -901,19 +919,23 @@
           "test-pgsql-shard-2": 0.0,
           "test-sqlite": 0.0,
           "test-unit": 0.0,
-          "test-windows-sqlite": 0.0,
+          "test-windows-sqlite-shard-1": 0.0,
+          "test-windows-sqlite-shard-2": 0.0,
+          "test-windows-sqlite-shard-3": 0.0,
           "test-windows-unit": 0.0
         },
         "pagerank": {
-          "files-changed": 0.101523,
-          "test-mssql": 0.11231,
-          "test-mysql": 0.11231,
-          "test-pgsql-shard-1": 0.11231,
-          "test-pgsql-shard-2": 0.11231,
-          "test-sqlite": 0.11231,
-          "test-unit": 0.11231,
-          "test-windows-sqlite": 0.11231,
-          "test-windows-unit": 0.11231
+          "files-changed": 0.084388,
+          "test-mssql": 0.091561,
+          "test-mysql": 0.091561,
+          "test-pgsql-shard-1": 0.091561,
+          "test-pgsql-shard-2": 0.091561,
+          "test-sqlite": 0.091561,
+          "test-unit": 0.091561,
+          "test-windows-sqlite-shard-1": 0.091561,
+          "test-windows-sqlite-shard-2": 0.091561,
+          "test-windows-sqlite-shard-3": 0.091561,
+          "test-windows-unit": 0.091561
         },
         "downstream_impact": {
           "files-changed": [
@@ -923,7 +945,9 @@
             "test-pgsql-shard-2",
             "test-sqlite",
             "test-unit",
-            "test-windows-sqlite",
+            "test-windows-sqlite-shard-1",
+            "test-windows-sqlite-shard-2",
+            "test-windows-sqlite-shard-3",
             "test-windows-unit"
           ],
           "test-mssql": [],
@@ -932,7 +956,9 @@
           "test-pgsql-shard-2": [],
           "test-sqlite": [],
           "test-unit": [],
-          "test-windows-sqlite": [],
+          "test-windows-sqlite-shard-1": [],
+          "test-windows-sqlite-shard-2": [],
+          "test-windows-sqlite-shard-3": [],
           "test-windows-unit": []
         },
         "critical_nodes": [
@@ -942,11 +968,13 @@
           "test-pgsql-shard-2",
           "test-sqlite",
           "test-unit",
-          "test-windows-sqlite",
+          "test-windows-sqlite-shard-1",
+          "test-windows-sqlite-shard-2",
+          "test-windows-sqlite-shard-3",
           "test-windows-unit",
           "files-changed"
         ],
-        "max_blast_radius": 8
+        "max_blast_radius": 10
       },
       "anti_patterns": [
         {
@@ -978,8 +1006,8 @@
           "message": "Job 'test-mysql' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/pull-db-tests.yml",
-          "start_line": 203,
-          "end_line": 248,
+          "start_line": 223,
+          "end_line": 268,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         },
         {
@@ -989,8 +1017,8 @@
           "message": "Job 'test-mssql' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/pull-db-tests.yml",
-          "start_line": 250,
-          "end_line": 281,
+          "start_line": 270,
+          "end_line": 301,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         }
       ]

@@ -1,8 +1,8 @@
 {
   "org": "mastodon",
   "repository": "mastodon",
-  "sha": "404178eb7d9a31ea55464c1811dff2eb26fcafe5",
-  "analyzed_at": "2026-12-20T13:14:01Z",
+  "sha": "aa681189f3ef03f319cdb8674c3bdb623f6da4f1",
+  "analyzed_at": "2026-12-27T14:11:36Z",
   "workflows": [
     {
       "id": "build-container-image.yml",
@@ -608,7 +608,19 @@
         ],
         "max_blast_radius": 0
       },
-      "anti_patterns": []
+      "anti_patterns": [
+        {
+          "rule_id": "ATRUSS-PIPE-004",
+          "type": "HARDCODED_SECRET",
+          "severity": "CRITICAL",
+          "message": "Potential hardcoded credential in workflow env 'SECRET_KEY_BASE'. Use GitHub Secrets instead.",
+          "entity_type": "PIPELINE",
+          "file_source": ".github/workflows/check-i18n.yml",
+          "start_line": 13,
+          "end_line": 13,
+          "remediation": "Remove literal secret values and reference encrypted GitHub Secrets via ${{ secrets.SECRET_NAME }} or OIDC federation."
+        }
+      ]
     },
     {
       "id": "chromatic.yml",
@@ -891,7 +903,7 @@
           "id": "lint",
           "name": "lint",
           "runner": "ubuntu-26.04",
-          "steps_count": 3,
+          "steps_count": 4,
           "needs": []
         }
       ],

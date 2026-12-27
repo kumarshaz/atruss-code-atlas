@@ -2,7 +2,7 @@
   "$schema": "http://cyclonedx.org/schema/bom-1.6.schema.json",
   "bomFormat": "CycloneDX",
   "specVersion": "1.6",
-  "serialNumber": "urn:uuid:49d1c6fc-9276-4760-96a4-daeef665ed8d",
+  "serialNumber": "urn:uuid:00e9e6a4-e63d-4461-99e1-bd2472bc4621",
   "version": 1,
   "metadata": {
     "tools": {
@@ -16,9 +16,9 @@
     },
     "component": {
       "type": "application",
-      "bom-ref": "pkg:github/getsentry/snuba@6dd110957667caa713592155b436b940ee75eb0f",
+      "bom-ref": "pkg:github/getsentry/snuba@dc3ed1913988d87e1632426a945594da0e361522",
       "name": "getsentry/snuba",
-      "version": "6dd110957667caa713592155b436b940ee75eb0f"
+      "version": "dc3ed1913988d87e1632426a945594da0e361522"
     }
   },
   "components": [
@@ -16281,10 +16281,10 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:pypi/sentry-conventions@0.38.0",
+      "bom-ref": "pkg:pypi/sentry-conventions@0.39.0",
       "name": "sentry-conventions",
-      "version": "0.38.0",
-      "purl": "pkg:pypi/sentry-conventions@0.38.0",
+      "version": "0.39.0",
+      "purl": "pkg:pypi/sentry-conventions@0.39.0",
       "scope": "required",
       "properties": [
         {
@@ -17228,7 +17228,7 @@
   ],
   "dependencies": [
     {
-      "ref": "pkg:github/getsentry/snuba@6dd110957667caa713592155b436b940ee75eb0f",
+      "ref": "pkg:github/getsentry/snuba@dc3ed1913988d87e1632426a945594da0e361522",
       "dependsOn": [
         "pkg:cargo/adler@1.0.2",
         "pkg:cargo/anyhow@1.0.69",
@@ -17356,7 +17356,7 @@
         "pkg:pypi/ruff@0.14.10",
         "pkg:pypi/rust-snuba@0.0.0",
         "pkg:pypi/sentry-arroyo@2.46.0",
-        "pkg:pypi/sentry-conventions@0.38.0",
+        "pkg:pypi/sentry-conventions@0.39.0",
         "pkg:pypi/sentry-devenv@1.28.0",
         "pkg:pypi/sentry-kafka-schemas@3.0.3",
         "pkg:pypi/sentry-options@1.2.1",
@@ -20345,7 +20345,7 @@
       "dependsOn": []
     },
     {
-      "ref": "pkg:pypi/sentry-conventions@0.38.0",
+      "ref": "pkg:pypi/sentry-conventions@0.39.0",
       "dependsOn": []
     },
     {
@@ -21320,6 +21320,39 @@
       ]
     },
     {
+      "id": "GHSA-c3cf-rq9c-2hg9",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/GHSA-c3cf-rq9c-2hg9"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:pypi/docutils@0.22.4",
+          "versions": [
+            {
+              "version": "0.22.4",
+              "status": "affected"
+            }
+          ]
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "UNREACHABLE_DORMANT"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "uv.lock"
+        }
+      ]
+    },
+    {
       "id": "GHSA-c7vg-7rqj-fjhq",
       "source": {
         "name": "OSV",
@@ -22166,6 +22199,39 @@
       ]
     },
     {
+      "id": "GHSA-v94f-35v7-v735",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/GHSA-v94f-35v7-v735"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:pypi/docutils@0.22.4",
+          "versions": [
+            {
+              "version": "0.22.4",
+              "status": "affected"
+            }
+          ]
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "UNREACHABLE_DORMANT"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "uv.lock"
+        }
+      ]
+    },
+    {
       "id": "GHSA-vggp-mrgc-7g8j",
       "source": {
         "name": "OSV",
@@ -22383,6 +22449,39 @@
         {
           "name": "atruss:reachability",
           "value": "REACHABLE_FROM_RUNTIME"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "pyproject.toml"
+        }
+      ]
+    },
+    {
+      "id": "GHSA-xmww-55xg-h3vc",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/GHSA-xmww-55xg-h3vc"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:pypi/sqlparse@0.6.0",
+          "versions": [
+            {
+              "version": "0.6.0",
+              "status": "affected"
+            }
+          ]
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "UNREACHABLE_DORMANT"
         },
         {
           "name": "atruss:manifest_file",

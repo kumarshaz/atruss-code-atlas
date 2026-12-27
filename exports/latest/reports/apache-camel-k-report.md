@@ -6,7 +6,7 @@ description: Arc42 and Pipeline report for apache/camel-k
 # Repository Architecture Analysis: apache/camel-k
 
 ## Metadata
-- **SHA**: `ab8f966c9553dd2cf617d96a43afff9d29e319b7`
+- **SHA**: `6d2d0206d65fecd275a517a49583c51ed22e239f`
 - **Primary Ecosystem**: Go
 
 ## Quality Metrics
@@ -23,7 +23,7 @@ description: Arc42 and Pipeline report for apache/camel-k
 - **fitness_violation_count**: 0
 - **framework**: Go Service
 - **import_edges**: 0 entry(ies)
-- **loc**: 220519
+- **loc**: 220524
 - **max_cognitive_complexity**: 0
 - **max_cyclomatic_complexity**: 0
 - **sloc**: 184208
@@ -33,7 +33,7 @@ description: Arc42 and Pipeline report for apache/camel-k
 
 ## Context
 - **Repository**: `apache/camel-k`
-- **SHA**: `ab8f966c9553dd2cf617d96a43afff9d29e319b7`
+- **SHA**: `6d2d0206d65fecd275a517a49583c51ed22e239f`
 - **Ecosystem**: Go
 - **Framework**: Go Service
 
@@ -188,15 +188,15 @@ Showing top 60 representative components out of 300 across 5 module group(s):
 - `github.com/camel-tooling/camel-monitor-operator` `1.0.0` (golang, `go.mod`)
 - `github.com/evanphx/json-patch` `5.9.11+incompatible` (golang, `go.mod`)
 - `github.com/gertd/go-pluralize` `0.2.1` (golang, `go.mod`)
-- `github.com/go-git/go-git/v5` `5.19.4` (golang, `go.mod`)
+- `github.com/go-git/go-git/v5` `5.19.5` (golang, `go.mod`)
 - `github.com/go-logr/logr` `1.4.4` (golang, `go.mod`)
-- `github.com/go-viper/mapstructure/v2` `2.5.0` (golang, `go.mod`)
+- `github.com/go-viper/mapstructure/v2` `2.6.0` (golang, `go.mod`)
 - `github.com/google/go-github/v72` `72.0.0` (golang, `go.mod`)
 - `github.com/google/uuid` `1.6.0` (golang, `go.mod`)
 - `github.com/jpillora/backoff` `1.1.0` (golang, `go.mod`)
 - `github.com/magiconair/properties` `1.19.0` (golang, `go.mod`)
 - `github.com/mattn/go-shellwords` `1.0.17` (golang, `go.mod`)
-- `github.com/onsi/gomega` `1.44.0` (golang, `go.mod`)
+- `github.com/onsi/gomega` `1.47.1` (golang, `go.mod`)
 - `github.com/openshift/api` `0.0.0-20260708103422-b1cc68a860b3` (golang, `go.mod`)
 - `github.com/operator-framework/api` `0.47.1` (golang, `go.mod`)
 - `github.com/prometheus-operator/prometheus-operator/pkg/apis/monitoring` `0.96.0` (golang, `go.mod`)

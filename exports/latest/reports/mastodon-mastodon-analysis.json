@@ -1,11 +1,11 @@
 {
   "repository": "mastodon/mastodon",
-  "sha": "404178eb7d9a31ea55464c1811dff2eb26fcafe5",
+  "sha": "aa681189f3ef03f319cdb8674c3bdb623f6da4f1",
   "ecosystem": "Ruby",
   "metrics": {
-    "files_analyzed": 3394,
-    "loc": 199260,
-    "sloc": 149187,
+    "files_analyzed": 3396,
+    "loc": 199363,
+    "sloc": 149264,
     "component_count": 255,
     "avg_cyclomatic_complexity": 5.55,
     "max_cyclomatic_complexity": 110,
@@ -1338,8 +1338,22 @@
         "is_valid_dag": true,
         "max_depth": 0
       },
-      "findings": [],
-      "anti_patterns": [],
+      "findings": [
+        "[CRITICAL] HARDCODED_SECRET: Potential hardcoded credential in workflow env 'SECRET_KEY_BASE'. Use GitHub Secrets instead."
+      ],
+      "anti_patterns": [
+        {
+          "rule_id": "ATRUSS-PIPE-004",
+          "type": "HARDCODED_SECRET",
+          "severity": "CRITICAL",
+          "message": "Potential hardcoded credential in workflow env 'SECRET_KEY_BASE'. Use GitHub Secrets instead.",
+          "entity_type": "PIPELINE",
+          "file_source": ".github/workflows/check-i18n.yml",
+          "start_line": 13,
+          "end_line": 13,
+          "remediation": "Remove literal secret values and reference encrypted GitHub Secrets via ${{ secrets.SECRET_NAME }} or OIDC federation."
+        }
+      ],
       "cross_workflow_edges": [],
       "blast_radius": {
         "betweenness_centrality": {
@@ -1413,7 +1427,7 @@
             },
             {
               "name": "Run Chromatic",
-              "uses": "chromaui/action@eebcb78905f6b78acdca530daa021bce5502cb90",
+              "uses": "chromaui/action@b89b03bdfe16d94ac5117dde8d322d02d278d9ff",
               "with": {
                 "projectToken": "${{ secrets.CHROMATIC_PROJECT_TOKEN }}",
                 "zip": true,
@@ -1513,14 +1527,14 @@
             },
             {
               "name": "Initialize CodeQL",
-              "uses": "github/codeql-action/init@819595899d1cfe1cc8699600736abce75d59edb3",
+              "uses": "github/codeql-action/init@536ab0cf61cdc964bbc218ac93b5274e7c297b2c",
               "with": {
                 "languages": "${{ matrix.language }}"
               }
             },
             {
               "name": "Perform CodeQL Analysis",
-              "uses": "github/codeql-action/analyze@819595899d1cfe1cc8699600736abce75d59edb3",
+              "uses": "github/codeql-action/analyze@536ab0cf61cdc964bbc218ac93b5274e7c297b2c",
               "with": {
                 "category": "/language:${{matrix.language}}"
               }
@@ -1613,7 +1627,7 @@
             },
             {
               "name": "Create Pull Request",
-              "uses": "peter-evans/create-pull-request@3ffccacd46053766916f087ce41d627c0b8cf2d1",
+              "uses": "peter-evans/create-pull-request@197560e40247a4a511e4a792e6dbcfbcabd37b03",
               "with": {
                 "commit-message": "New Crowdin translations",
                 "title": "New Crowdin Translations for ${{ github.base_ref || github.ref_name }} (automated)",
@@ -1727,7 +1741,7 @@
             },
             {
               "name": "Create Pull Request",
-              "uses": "peter-evans/create-pull-request@3ffccacd46053766916f087ce41d627c0b8cf2d1",
+              "uses": "peter-evans/create-pull-request@197560e40247a4a511e4a792e6dbcfbcabd37b03",
               "with": {
                 "commit-message": "New Crowdin translations",
                 "title": "New Crowdin Translations (automated)",
@@ -1908,10 +1922,19 @@
               "uses": "./.github/actions/setup-javascript"
             },
             {
+              "name": "Cache ESLint results",
+              "uses": "actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9",
+              "with": {
+                "path": ".eslintcache\nstreaming/.eslintcache\n",
+                "key": "eslint-${{ runner.os }}-${{ hashFiles('yarn.lock') }}-${{ github.sha }}",
+                "restore-keys": "eslint-${{ runner.os }}-${{ hashFiles('yarn.lock') }}-\n"
+              }
+            },
+            {
               "parallel": [
                 {
                   "name": "JS Linting",
-                  "run": "yarn workspaces foreach --all --parallel run lint:js --max-warnings 0"
+                  "run": "yarn workspaces foreach --all --parallel run lint:js --max-warnings 0 --cache-strategy content"
                 },
                 {
                   "name": "Typecheck",
@@ -1935,7 +1958,7 @@
           "id": "lint",
           "name": "lint",
           "runner": "ubuntu-26.04",
-          "steps_count": 3,
+          "steps_count": 4,
           "needs": [],
           "environment": null
         }
@@ -4514,7 +4537,7 @@
     "overall_score": 48.81,
     "overall_grade": "F",
     "technical_debt_score": 51.19,
-    "remediation_hours": 146.38,
+    "remediation_hours": 148.38,
     "dimensions": {
       "code_quality": {
         "name": "Code Quality",
@@ -4528,7 +4551,7 @@
         "score": 0.0,
         "grade": "F",
         "weight": 0.2,
-        "details": "vulnerabilities=94, secrets=4, pipeline_security_findings=14"
+        "details": "vulnerabilities=94, secrets=4, pipeline_security_findings=15"
       },
       "maintainability": {
         "name": "Maintainability",
@@ -6770,9 +6793,9 @@
     },
     {
       "name": "@floating-ui/react-dom",
-      "version": "2.1.9",
+      "version": "2.1.10",
       "ecosystem": "npm",
-      "purl": "pkg:npm/%40floating-ui/react-dom@2.1.9",
+      "purl": "pkg:npm/%40floating-ui/react-dom@2.1.10",
       "manifest_file": "package.json",
       "line": 48,
       "is_direct": true,
@@ -6796,9 +6819,9 @@
     },
     {
       "name": "@formatjs/intl-pluralrules",
-      "version": "7.2.1",
+      "version": "7.2.2",
       "ecosystem": "npm",
-      "purl": "pkg:npm/%40formatjs/intl-pluralrules@7.2.1",
+      "purl": "pkg:npm/%40formatjs/intl-pluralrules@7.2.2",
       "manifest_file": "package.json",
       "line": 50,
       "is_direct": true,
@@ -7082,9 +7105,9 @@
     },
     {
       "name": "core-js",
-      "version": "3.51.0",
+      "version": "3.52.0",
       "ecosystem": "npm",
-      "purl": "pkg:npm/core-js@3.51.0",
+      "purl": "pkg:npm/core-js@3.52.0",
       "manifest_file": "package.json",
       "line": 72,
       "is_direct": true,
@@ -7316,9 +7339,9 @@
     },
     {
       "name": "js-yaml",
-      "version": "5.6.0",
+      "version": "5.6.1",
       "ecosystem": "npm",
-      "purl": "pkg:npm/js-yaml@5.6.0",
+      "purl": "pkg:npm/js-yaml@5.6.1",
       "manifest_file": "package.json",
       "line": 90,
       "is_direct": true,
@@ -8187,9 +8210,9 @@
     },
     {
       "name": "chromatic",
-      "version": "18.17.0",
+      "version": "19.0.1",
       "ecosystem": "npm",
-      "purl": "pkg:npm/chromatic@18.17.0",
+      "purl": "pkg:npm/chromatic@19.0.1",
       "manifest_file": "package.json",
       "line": 159,
       "is_direct": true,
@@ -8421,9 +8444,9 @@
     },
     {
       "name": "playwright",
-      "version": "1.66.0",
+      "version": "1.66.1",
       "ecosystem": "npm",
-      "purl": "pkg:npm/playwright@1.66.0",
+      "purl": "pkg:npm/playwright@1.66.1",
       "manifest_file": "package.json",
       "line": 177,
       "is_direct": true,
@@ -8577,9 +8600,9 @@
     },
     {
       "name": "ioredis",
-      "version": "6.1.1",
+      "version": "6.2.0",
       "ecosystem": "npm",
-      "purl": "pkg:npm/ioredis@6.1.1",
+      "purl": "pkg:npm/ioredis@6.2.0",
       "manifest_file": "streaming/package.json",
       "line": 24,
       "is_direct": true,
@@ -8655,9 +8678,9 @@
     },
     {
       "name": "ws",
-      "version": "8.23.2",
+      "version": "8.23.4",
       "ecosystem": "npm",
-      "purl": "pkg:npm/ws@8.23.2",
+      "purl": "pkg:npm/ws@8.23.4",
       "manifest_file": "streaming/package.json",
       "line": 30,
       "is_direct": true,
@@ -10060,8 +10083,8 @@
       "type": "HIGH_ENTROPY_SECRET",
       "severity": "HIGH",
       "file_source": "app/javascript/mastodon/locales/th.json",
-      "start_line": 412,
-      "end_line": 412,
+      "start_line": 403,
+      "end_line": 403,
       "redacted_snippet": "\"keyboard_shortcuts.toggle_hidden\": \"แสดง***REDACTED***\",",
       "entropy": 4.501,
       "message": "High-entropy credential candidate (H=4.50 > 4.5) detected."
@@ -10104,28 +10127,28 @@
       "relationship": "PACKAGED_BY"
     },
     {
-      "source": "df3e1009-7298-4fcd-9dcf-dc85ef2d9907",
+      "source": "ad88c819-ddba-4a4c-9374-508b05cfc957",
       "source_type": "code_module",
       "target": "build-container-image.yml#build-image",
       "target_type": "ci_job",
       "relationship": "BUILT_BY"
     },
     {
-      "source": "df3e1009-7298-4fcd-9dcf-dc85ef2d9907",
+      "source": "ad88c819-ddba-4a4c-9374-508b05cfc957",
       "source_type": "code_module",
       "target": "${{ inputs.file_to_build }}",
       "target_type": "container",
       "relationship": "PACKAGED_BY"
     },
     {
-      "source": "df3e1009-7298-4fcd-9dcf-dc85ef2d9907",
+      "source": "ad88c819-ddba-4a4c-9374-508b05cfc957",
       "source_type": "code_module",
       "target": "Dockerfile",
       "target_type": "container",
       "relationship": "PACKAGED_BY"
     },
     {
-      "source": "df3e1009-7298-4fcd-9dcf-dc85ef2d9907",
+      "source": "ad88c819-ddba-4a4c-9374-508b05cfc957",
       "source_type": "code_module",
       "target": "docker-compose.yml",
       "target_type": "container",

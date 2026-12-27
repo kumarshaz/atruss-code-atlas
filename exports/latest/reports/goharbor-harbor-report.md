@@ -6,7 +6,7 @@ description: Arc42 and Pipeline report for goharbor/harbor
 # Repository Architecture Analysis: goharbor/harbor
 
 ## Metadata
-- **SHA**: `f962686769fc218146a49fc8cd23f1b218ab7363`
+- **SHA**: `d6fb13fa7adfb8575490e8b2de95d38e16b1785e`
 - **Primary Ecosystem**: Go
 
 ## Quality Metrics
@@ -27,13 +27,13 @@ description: Arc42 and Pipeline report for goharbor/harbor
 - **max_cognitive_complexity**: 91
 - **max_cyclomatic_complexity**: 77
 - **sloc**: 1961
-- **test_file_count**: 1213
+- **test_file_count**: 1214
 
 # Architecture: goharbor/harbor
 
 ## Context
 - **Repository**: `goharbor/harbor`
-- **SHA**: `f962686769fc218146a49fc8cd23f1b218ab7363`
+- **SHA**: `d6fb13fa7adfb8575490e8b2de95d38e16b1785e`
 - **Ecosystem**: Go
 - **Framework**: Go Service
 
@@ -71,17 +71,17 @@ graph TD;
 
 ## 6-Dimension Repository Scorecard
 
-- **Overall Grade**: `F` (41.26/100)
-- **Technical Debt Score**: 58.74
-- **Estimated Remediation Effort**: 316.80h
+- **Overall Grade**: `F` (41.24/100)
+- **Technical Debt Score**: 58.76
+- **Estimated Remediation Effort**: 331.80h
 
 | Dimension | Grade | Score | Weight | Details |
 | :--- | :---: | :---: | :---: | :--- |
 | Code Quality | `F` | 37.60 | 0.20 | avg_cc=3.60, max_cc=77, duplication=69.30%, dead_code=5 |
-| Dependency Health | `A` | 97.95 | 0.15 | dependencies=2193, outdated=0, vulnerable=90, has_lockfile=True |
+| Dependency Health | `A` | 97.79 | 0.15 | dependencies=2193, outdated=0, vulnerable=97, has_lockfile=True |
 | Maintainability | `F` | 57.00 | 0.15 | avg_cognitive=3.26, max_cognitive=91, fitness_violations=3, oversized_files=0 |
 | Pipeline Health | `F` | 0.00 | 0.15 | workflows=11, operational_antipatterns=21, parallel_branches=True |
-| Security | `F` | 0.00 | 0.20 | vulnerabilities=202, secrets=15, pipeline_security_findings=20 |
+| Security | `F` | 0.00 | 0.20 | vulnerabilities=217, secrets=15, pipeline_security_findings=20 |
 | Test Coverage | `C` | 70.00 | 0.15 | coverage=unavailable, ci_test_job=True, test_files_detected=True |
 
 ## Architecture Fitness & Workspace Boundaries
@@ -92,11 +92,12 @@ graph TD;
 
 ## Supply Chain Dependencies, Vulnerabilities & Secrets
 
-- **Dependencies Parsed**: 2193 | **Vulnerabilities**: 202 | **Secrets**: 15
+- **Dependencies Parsed**: 2193 | **Vulnerabilities**: 217 | **Secrets**: 15
 
 ### Known Vulnerabilities (OSV)
 - **[MEDIUM] `GHSA-22jm-h49p-29qw`** `@modelcontextprotocol/sdk` `1.26.0` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-25mm-r35j-6hgm`** `tar` `7.5.22` (fixed: `none`, REACHABLE_FROM_CI)
+- **[MEDIUM] `GHSA-26pv-57r2-4g6r`** `axios` `1.20.0` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-27r3-jxmh-p828`** `body-parser` `2.3.0` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-27r3-jxmh-p828`** `body-parser` `2.3.0` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-27r3-jxmh-p828`** `body-parser` `1.20.6` (fixed: `none`, UNREACHABLE_DORMANT)
@@ -122,6 +123,8 @@ graph TD;
 - **[MEDIUM] `GHSA-3wwx-pv8p-q78v`** `undici` `6.28.0` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-3wwx-pv8p-q78v`** `undici` `7.29.0` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-3xpg-4rpp-hhhm`** `undici` `7.29.0` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-42h4-gpjh-8xhf`** `domutils` `2.8.0` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-42h4-gpjh-8xhf`** `domutils` `3.2.2` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-46jr-4wx8-v453`** `@modelcontextprotocol/sdk` `1.26.0` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-46wx-v44x-9hh2`** `hono` `4.13.13` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-4h7h-rv7c-7m2v`** `hono` `4.13.13` (fixed: `none`, UNREACHABLE_DORMANT)
@@ -132,9 +135,6 @@ graph TD;
 - **[MEDIUM] `GHSA-4qv8-2p9j-2685`** `undici` `6.28.0` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-4qv8-2p9j-2685`** `undici` `7.29.0` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-4vjg-vx72-qq4g`** `systeminformation` `5.33.1` (fixed: `none`, UNREACHABLE_DORMANT)
-- **[MEDIUM] `GHSA-4w3g-jfj2-cw2q`** `github.com/go-jose/go-jose/v4` `4.1.4` (fixed: `none`, UNREACHABLE_DORMANT)
-- **[MEDIUM] `GHSA-4w7w-5xrc-9h26`** `undici` `7.29.0` (fixed: `none`, UNREACHABLE_DORMANT)
-- **[MEDIUM] `GHSA-4x64-245j-54h4`** `css-what` `6.2.2` (fixed: `none`, UNREACHABLE_DORMANT)
 
 ### Secret Findings (Redacted)
 - **[CRITICAL] `ATRUSS-SEC-004`** at `src/common/http/transport_test.go:78` (`-----BEGIN ... PRIVATE KEY----- [REDACTED]`)
@@ -169,7 +169,7 @@ graph TD;
 - `github.com/casbin/casbin/v3` `3.11.0` (golang, `src/go.mod`)
 - `github.com/cenkalti/backoff/v4` `4.3.0` (golang, `src/go.mod`)
 - `github.com/cloudevents/sdk-go/v2` `2.16.2` (golang, `src/go.mod`)
-- `github.com/coreos/go-oidc/v3` `3.15.0` (golang, `src/go.mod`)
+- `github.com/coreos/go-oidc/v3` `3.21.0` (golang, `src/go.mod`)
 - `github.com/dghubble/sling` `1.4.2` (golang, `src/go.mod`)
 - `github.com/docker/distribution` `2.8.3+incompatible` (golang, `src/go.mod`)
 - `github.com/docker/libtrust` `0.0.0-20160708172513-aabc10ec26b7` (golang, `src/go.mod`)

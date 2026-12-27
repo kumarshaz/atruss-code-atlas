@@ -6,34 +6,34 @@ description: Arc42 and Pipeline report for woodpecker-ci/helm
 # Repository Architecture Analysis: woodpecker-ci/helm
 
 ## Metadata
-- **SHA**: `e583af4c06518344e8c9d9b266ee0d62095a75d8`
+- **SHA**: `d8331517631ba05276f1bdb8c8ba2e74c154d3d6`
 - **Primary Ecosystem**: Container / Helm / IaC
 
 ## Quality Metrics
 - **ast_engine**: fallback
 - **avg_cognitive_complexity**: 0.0
 - **avg_cyclomatic_complexity**: 0.0
-- **component_count**: 45
+- **component_count**: 46
 - **dead_code_count**: 0
 - **dead_code_symbols**: 0 entry(ies)
 - **duplication_pct**: 0.0
 - **file_complexities**: 0 entry(ies)
-- **files_analyzed**: 45
+- **files_analyzed**: 46
 - **fitness_passed**: True
 - **fitness_violation_count**: 0
 - **framework**: Helm Chart
 - **import_edges**: 0 entry(ies)
-- **loc**: 3149
+- **loc**: 3169
 - **max_cognitive_complexity**: 0
 - **max_cyclomatic_complexity**: 0
-- **sloc**: 2550
+- **sloc**: 2572
 - **test_file_count**: 1
 
 # Architecture: woodpecker-ci/helm
 
 ## Context
 - **Repository**: `woodpecker-ci/helm`
-- **SHA**: `e583af4c06518344e8c9d9b266ee0d62095a75d8`
+- **SHA**: `d8331517631ba05276f1bdb8c8ba2e74c154d3d6`
 - **Ecosystem**: Container / Helm / IaC
 - **Framework**: Helm Chart
 
@@ -49,11 +49,11 @@ graph TD;
   classDef atlasTarget fill:#005227,stroke:#8bd99b,stroke-width:1.5px,color:#a7f6b6
   classDef atlasAlert fill:#93000a,stroke:#ffb4ab,stroke-width:1.5px,color:#ffdad6
   classDef atlasMore fill:#252a31,stroke:#8d9199,stroke-dasharray:4 4,color:#c3c6cf
-    repo_root(["woodpecker-ci/helm (45 components)"]):::atlasRoot
-    subgraph sg_dir_0_charts_woodpecker_charts["charts/woodpecker/charts (40)"]
+    repo_root(["woodpecker-ci/helm (46 components)"]):::atlasRoot
+    subgraph sg_dir_0_charts_woodpecker_charts["charts/woodpecker/charts (41)"]
       direction TB
-      dir_0_charts_woodpecker_charts["charts/woodpecker/charts (40)"]:::atlasCategory
-      sub_0_0_server["server (21)"]:::atlasWorkflow
+      dir_0_charts_woodpecker_charts["charts/woodpecker/charts (41)"]:::atlasCategory
+      sub_0_0_server["server (22)"]:::atlasWorkflow
       dir_0_charts_woodpecker_charts --> sub_0_0_server
       sub_0_1_agent["agent (19)"]:::atlasWorkflow
       dir_0_charts_woodpecker_charts --> sub_0_1_agent
@@ -106,6 +106,7 @@ graph TD;
 - **namespace** (`charts/woodpecker/charts/server/unittests/namespace/namespace.yaml`): module
 - **initContainers** (`charts/woodpecker/charts/server/unittests/statefulset/initContainers.yaml`): module
 - **metadata** (`charts/woodpecker/charts/server/unittests/statefulset/metadata.yaml`): module
+- **probes** (`charts/woodpecker/charts/server/unittests/statefulset/probes.yaml`): module
 - **pvc** (`charts/woodpecker/charts/server/unittests/statefulset/pvc.yaml`): module
 - **secrets** (`charts/woodpecker/charts/server/unittests/statefulset/secrets.yaml`): module
 - **topologySpreadConstraints** (`charts/woodpecker/charts/server/unittests/statefulset/topologySpreadConstraints.yaml`): module

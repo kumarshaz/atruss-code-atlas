@@ -6,7 +6,7 @@ description: Arc42 and Pipeline report for backstage/mkdocs-techdocs-core
 # Repository Architecture Analysis: backstage/mkdocs-techdocs-core
 
 ## Metadata
-- **SHA**: `50424024673772162f9e0d17dbcb5bf7b558d895`
+- **SHA**: `a439a6b4c47956f8abb65e8160921f5093f5f3d6`
 - **Primary Ecosystem**: Python
 
 ## Quality Metrics
@@ -67,7 +67,7 @@ description: Arc42 and Pipeline report for backstage/mkdocs-techdocs-core
 - `mkdocs-monorepo-plugin` `1.1.2` (PyPI, `requirements.txt`)
 - `mkdocs-redirects` `1.2.3` (PyPI, `requirements.txt`)
 - `plantuml-markdown` `3.11.6` (PyPI, `requirements.txt`)
-- `pygments` `2.21.0` (PyPI, `requirements.txt`)
+- `pygments` `2.21.1` (PyPI, `requirements.txt`)
 - `pymdown-extensions` `14.0` (PyPI, `requirements.txt`)
 
 ## Section 7: Code-to-Cloud Deployment Traceability
@@ -80,7 +80,7 @@ flowchart LR
     classDef atlasJob fill:#171c22,stroke:#8d9199,stroke-width:1px,color:#dfe3eb
     classDef atlasTarget fill:#005227,stroke:#8bd99b,stroke-width:1.5px,color:#a7f6b6
     subgraph code_modules["Code Modules"]
-        mod_99459b8e_13a0_44b7_adcb_55ef2583a139["99459b8e-13a0-44b7-adcb-55ef2583a139"]:::atlasCategory
+        mod_300178b8_97f7_4da3_9cc7_724d744f1d89["300178b8-97f7-4da3-9cc7-724d744f1d89"]:::atlasCategory
     end
     subgraph ci_jobs["CI/CD Jobs"]
         job_automate_stale_yml_stale["automate-stale.yml#stale"]:::atlasJob
@@ -90,20 +90,20 @@ flowchart LR
         job_test_yml_build["test.yml#build"]:::atlasJob
         job_validate_renovate_yml_validate["validate-renovate.yml#validate"]:::atlasJob
     end
-    mod_99459b8e_13a0_44b7_adcb_55ef2583a139 -->|BUILT_BY| job_automate_stale_yml_stale
-    mod_99459b8e_13a0_44b7_adcb_55ef2583a139 -->|BUILT_BY| job_lint_yml_lint
-    mod_99459b8e_13a0_44b7_adcb_55ef2583a139 -->|BUILT_BY| job_pypi_publish_yml_build
-    mod_99459b8e_13a0_44b7_adcb_55ef2583a139 -->|BUILT_BY| job_test_yml_build
-    mod_99459b8e_13a0_44b7_adcb_55ef2583a139 -->|BUILT_BY| job_validate_renovate_yml_validate
-    mod_99459b8e_13a0_44b7_adcb_55ef2583a139 -->|DEPLOYED_BY| job_manual_versioning_yml_release
+    mod_300178b8_97f7_4da3_9cc7_724d744f1d89 -->|BUILT_BY| job_automate_stale_yml_stale
+    mod_300178b8_97f7_4da3_9cc7_724d744f1d89 -->|BUILT_BY| job_lint_yml_lint
+    mod_300178b8_97f7_4da3_9cc7_724d744f1d89 -->|BUILT_BY| job_pypi_publish_yml_build
+    mod_300178b8_97f7_4da3_9cc7_724d744f1d89 -->|BUILT_BY| job_test_yml_build
+    mod_300178b8_97f7_4da3_9cc7_724d744f1d89 -->|BUILT_BY| job_validate_renovate_yml_validate
+    mod_300178b8_97f7_4da3_9cc7_724d744f1d89 -->|DEPLOYED_BY| job_manual_versioning_yml_release
 ```
 
-- `99459b8e-13a0-44b7-adcb-55ef2583a139` (code_module) --[BUILT_BY]--> `automate-stale.yml#stale` (ci_job)
-- `99459b8e-13a0-44b7-adcb-55ef2583a139` (code_module) --[BUILT_BY]--> `lint.yml#lint` (ci_job)
-- `99459b8e-13a0-44b7-adcb-55ef2583a139` (code_module) --[BUILT_BY]--> `pypi-publish.yml#build` (ci_job)
-- `99459b8e-13a0-44b7-adcb-55ef2583a139` (code_module) --[BUILT_BY]--> `test.yml#build` (ci_job)
-- `99459b8e-13a0-44b7-adcb-55ef2583a139` (code_module) --[BUILT_BY]--> `validate-renovate.yml#validate` (ci_job)
-- `99459b8e-13a0-44b7-adcb-55ef2583a139` (code_module) --[DEPLOYED_BY]--> `manual-versioning.yml#release` (ci_job)
+- `300178b8-97f7-4da3-9cc7-724d744f1d89` (code_module) --[BUILT_BY]--> `automate-stale.yml#stale` (ci_job)
+- `300178b8-97f7-4da3-9cc7-724d744f1d89` (code_module) --[BUILT_BY]--> `lint.yml#lint` (ci_job)
+- `300178b8-97f7-4da3-9cc7-724d744f1d89` (code_module) --[BUILT_BY]--> `pypi-publish.yml#build` (ci_job)
+- `300178b8-97f7-4da3-9cc7-724d744f1d89` (code_module) --[BUILT_BY]--> `test.yml#build` (ci_job)
+- `300178b8-97f7-4da3-9cc7-724d744f1d89` (code_module) --[BUILT_BY]--> `validate-renovate.yml#validate` (ci_job)
+- `300178b8-97f7-4da3-9cc7-724d744f1d89` (code_module) --[DEPLOYED_BY]--> `manual-versioning.yml#release` (ci_job)
 
 
 ## CI/CD Pipeline Topology

@@ -6,7 +6,7 @@ description: Arc42 and Pipeline report for supabase/auth
 # Repository Architecture Analysis: supabase/auth
 
 ## Metadata
-- **SHA**: `2732acc2ae3ded09b71f5964decc631b8a2fe6bb`
+- **SHA**: `59ac1a40e42d1c3bad4320bd369c53ec3a960789`
 - **Primary Ecosystem**: Go
 
 ## Quality Metrics
@@ -23,17 +23,17 @@ description: Arc42 and Pipeline report for supabase/auth
 - **fitness_violation_count**: 0
 - **framework**: Go Service
 - **import_edges**: 0 entry(ies)
-- **loc**: 107528
+- **loc**: 107568
 - **max_cognitive_complexity**: 0
 - **max_cyclomatic_complexity**: 0
-- **sloc**: 83823
+- **sloc**: 83861
 - **test_file_count**: 173
 
 # Architecture: supabase/auth
 
 ## Context
 - **Repository**: `supabase/auth`
-- **SHA**: `2732acc2ae3ded09b71f5964decc631b8a2fe6bb`
+- **SHA**: `59ac1a40e42d1c3bad4320bd369c53ec3a960789`
 - **Ecosystem**: Go
 - **Framework**: Go Service
 
@@ -145,22 +145,22 @@ Showing top 60 representative components out of 250 across 6 module group(s):
 
 ## 6-Dimension Repository Scorecard
 
-- **Overall Grade**: `D` (62.06/100)
-- **Technical Debt Score**: 37.94
-- **Estimated Remediation Effort**: 122.98h
+- **Overall Grade**: `D` (62.12/100)
+- **Technical Debt Score**: 37.88
+- **Estimated Remediation Effort**: 118.97h
 
 | Dimension | Grade | Score | Weight | Details |
 | :--- | :---: | :---: | :---: | :--- |
 | Code Quality | `A` | 100.00 | 0.20 | avg_cc=0.00, max_cc=0, duplication=0.00%, dead_code=0 |
-| Dependency Health | `B` | 81.43 | 0.15 | dependencies=252, outdated=0, vulnerable=18, has_lockfile=False |
+| Dependency Health | `B` | 81.80 | 0.15 | dependencies=250, outdated=0, vulnerable=16, has_lockfile=False |
 | Maintainability | `A` | 100.00 | 0.15 | avg_cognitive=0.00, max_cognitive=0, fitness_violations=0, oversized_files=0 |
 | Pipeline Health | `F` | 29.00 | 0.15 | workflows=5, operational_antipatterns=10, parallel_branches=True |
-| Security | `F` | 0.00 | 0.20 | vulnerabilities=42, secrets=29, pipeline_security_findings=2 |
+| Security | `F` | 0.00 | 0.20 | vulnerabilities=38, secrets=29, pipeline_security_findings=2 |
 | Test Coverage | `C` | 70.00 | 0.15 | coverage=unavailable, ci_test_job=True, test_files_detected=True |
 
 ## Supply Chain Dependencies, Vulnerabilities & Secrets
 
-- **Dependencies Parsed**: 252 | **Vulnerabilities**: 42 | **Secrets**: 29
+- **Dependencies Parsed**: 250 | **Vulnerabilities**: 38 | **Secrets**: 29
 
 ### Known Vulnerabilities (OSV)
 - **[MEDIUM] `GHSA-2v4p-qf9q-27wj`** `google.golang.org/grpc` `1.83.1` (fixed: `none`, UNREACHABLE_DORMANT)
@@ -168,9 +168,7 @@ Showing top 60 representative components out of 250 across 6 module group(s):
 - **[MEDIUM] `GHSA-fh4f-47mf-f2gj`** `github.com/getkin/kin-openapi` `0.135.0` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-g8cf-rcjf-c8cf`** `github.com/getkin/kin-openapi` `0.135.0` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-j6qf-3m9c-vwj3`** `github.com/go-chi/chi/v5` `5.3.2` (fixed: `none`, UNREACHABLE_DORMANT)
-- **[MEDIUM] `GHSA-j88v-2chj-qfwx`** `github.com/jackc/pgx/v4` `4.18.2` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-jpcw-4wr7-c3vq`** `github.com/getkin/kin-openapi` `0.135.0` (fixed: `none`, UNREACHABLE_DORMANT)
-- **[MEDIUM] `GHSA-jqcq-xjh3-6g23`** `github.com/jackc/pgproto3/v2` `2.3.3` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-mh7x-f8wq-4jhx`** `github.com/getkin/kin-openapi` `0.135.0` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-mmfr-pmjx-hw9w`** `github.com/getkin/kin-openapi` `0.135.0` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-q7gw-24fr-5p69`** `go.opentelemetry.io/otel/trace` `1.45.0` (fixed: `none`, UNREACHABLE_DORMANT)
@@ -178,8 +176,6 @@ Showing top 60 representative components out of 250 across 6 module group(s):
 - **[MEDIUM] `GHSA-rj39-cv6w-8wv7`** `github.com/getkin/kin-openapi` `0.135.0` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-rjwr-m7qx-3fjr`** `github.com/oapi-codegen/oapi-codegen/v2` `2.7.0` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-xhj3-7xw9-vr34`** `github.com/getkin/kin-openapi` `0.135.0` (fixed: `none`, UNREACHABLE_DORMANT)
-- **[MEDIUM] `GO-2026-4518`** `github.com/jackc/pgproto3/v2` `2.3.3` (fixed: `none`, UNREACHABLE_DORMANT)
-- **[MEDIUM] `GO-2026-5004`** `github.com/jackc/pgx/v4` `4.18.2` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GO-2026-5932`** `golang.org/x/crypto` `0.57.0` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GO-2026-6016`** `github.com/oapi-codegen/oapi-codegen/v2` `2.7.0` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GO-2026-6095`** `github.com/getkin/kin-openapi` `0.135.0` (fixed: `none`, UNREACHABLE_DORMANT)
@@ -203,6 +199,8 @@ Showing top 60 representative components out of 250 across 6 module group(s):
 - **[MEDIUM] `GO-2026-6909`** `github.com/crewjam/saml` `0.4.14` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GO-2026-6974`** `go.opentelemetry.io/otel/trace` `1.45.0` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GO-2026-6975`** `go.opentelemetry.io/otel` `1.45.0` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GO-2026-7051`** `golang.org/x/net` `0.59.0` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GO-2026-7052`** `golang.org/x/net` `0.59.0` (fixed: `none`, UNREACHABLE_DORMANT)
 
 ### Secret Findings (Redacted)
 - **[HIGH] `ATRUSS-SEC-005`** at `hack/test.env:132` (`GOTRUE_SAML_PRIVATE_KEY="MIIE***REDACTED***"`)
@@ -232,11 +230,11 @@ Showing top 60 representative components out of 250 across 6 module group(s):
 - **[HIGH] `ATRUSS-SEC-005`** at `internal/conf/saml_test.go:290` (`validPrivateKeyNext = "MIIE***REDACTED***"`)
 - **[HIGH] `ATRUSS-SEC-005`** at `internal/conf/saml_test.go:293` (`invalidRSA1024Key = "MIIC***REDACTED***"`)
 - **[HIGH] `ATRUSS-SEC-005`** at `internal/conf/saml_test.go:296` (`invalidWrongExponentKey = "MIIE***REDACTED***"`)
-- **[HIGH] `ATRUSS-SEC-005`** at `internal/crypto/crypto_test.go:99` (`"key-id": "pwFo***REDACTED***",`)
-- **[HIGH] `ATRUSS-SEC-005`** at `internal/crypto/crypto_test.go:171` (`"key-id": "pwFo***REDACTED***",`)
+- **[HIGH] `ATRUSS-SEC-005`** at `internal/crypto/crypto_test.go:105` (`"key-id": "pwFo***REDACTED***",`)
+- **[HIGH] `ATRUSS-SEC-005`** at `internal/crypto/crypto_test.go:177` (`"key-id": "pwFo***REDACTED***",`)
 
 ### Inventory Sample
-- `github.com/Masterminds/semver/v3` `3.1.1` (golang, `go.mod`)
+- `github.com/Masterminds/semver/v3` `3.4.0` (golang, `go.mod`)
 - `github.com/XSAM/otelsql` `0.26.0` (golang, `go.mod`)
 - `github.com/aaronarduino/goqrsvg` `0.0.0-20220419053939-17e843f1dd40` (golang, `go.mod`)
 - `github.com/ajstarks/svgo` `0.0.0-20211024235047-1546f124cd8b` (golang, `go.mod`)
@@ -256,17 +254,17 @@ Showing top 60 representative components out of 250 across 6 module group(s):
 - `github.com/fxamacker/cbor/v2` `2.9.1` (golang, `go.mod`)
 - `github.com/go-chi/chi/v5` `5.3.2` (golang, `go.mod`)
 - `github.com/go-webauthn/webauthn` `0.16.5` (golang, `go.mod`)
-- `github.com/gobuffalo/pop/v6` `6.1.1` (golang, `go.mod`)
+- `github.com/gobuffalo/pop/v6` `6.4.1` (golang, `go.mod`)
 - `github.com/gobwas/glob` `0.2.3` (golang, `go.mod`)
-- `github.com/gofrs/uuid` `4.3.1+incompatible` (golang, `go.mod`)
+- `github.com/gofrs/uuid` `4.4.0+incompatible` (golang, `go.mod`)
 - `github.com/golang-jwt/jwt/v5` `5.3.1` (golang, `go.mod`)
-- `github.com/jackc/pgconn` `1.14.3` (golang, `go.mod`)
 - `github.com/jackc/pgerrcode` `0.0.0-20201024163028-a0d42d470451` (golang, `go.mod`)
-- `github.com/jmoiron/sqlx` `1.3.5` (golang, `go.mod`)
+- `github.com/jackc/pgx/v5` `5.11.0` (golang, `go.mod`)
+- `github.com/jmoiron/sqlx` `1.4.0` (golang, `go.mod`)
 - `github.com/joho/godotenv` `1.5.1` (golang, `go.mod`)
 - `github.com/kelseyhightower/envconfig` `1.4.0` (golang, `go.mod`)
 - `github.com/lestrrat-go/jwx/v2` `2.1.0` (golang, `go.mod`)
-- ... (+222 more dependencies)
+- ... (+220 more dependencies)
 
 ## Section 7: Code-to-Cloud Deployment Traceability
 
@@ -278,7 +276,7 @@ flowchart LR
     classDef atlasJob fill:#171c22,stroke:#8d9199,stroke-width:1px,color:#dfe3eb
     classDef atlasTarget fill:#005227,stroke:#8bd99b,stroke-width:1.5px,color:#a7f6b6
     subgraph code_modules["Code Modules"]
-        mod_4f2f4993_e2b4_4418_ae5e_159a99bd0070["4f2f4993-e2b4-4418-ae5e-159a99bd0070"]:::atlasCategory
+        mod_bbb95bef_3014_4e6e_baea_44b4201984ae["bbb95bef-3014-4e6e-baea-44b4201984ae"]:::atlasCategory
         mod_internal_forks_godotenv["internal/forks/godotenv"]:::atlasCategory
     end
     subgraph build_artifacts["Build Artifacts / Containers"]
@@ -295,11 +293,11 @@ flowchart LR
         env_aws["aws"]:::atlasTarget
     end
     job_release_yml_release_please -->|DEPLOYS_TO| env_aws
-    mod_4f2f4993_e2b4_4418_ae5e_159a99bd0070 -->|DEPLOYED_BY| job_publish_yml_publish
-    mod_4f2f4993_e2b4_4418_ae5e_159a99bd0070 -->|PACKAGED_BY| art_Dockerfile
-    mod_4f2f4993_e2b4_4418_ae5e_159a99bd0070 -->|PACKAGED_BY| art_Dockerfile_dev
-    mod_4f2f4993_e2b4_4418_ae5e_159a99bd0070 -->|PACKAGED_BY| art_Dockerfile_postgres_dev
-    mod_4f2f4993_e2b4_4418_ae5e_159a99bd0070 -->|PACKAGED_BY| art_docker_compose_dev_yml
+    mod_bbb95bef_3014_4e6e_baea_44b4201984ae -->|DEPLOYED_BY| job_publish_yml_publish
+    mod_bbb95bef_3014_4e6e_baea_44b4201984ae -->|PACKAGED_BY| art_Dockerfile
+    mod_bbb95bef_3014_4e6e_baea_44b4201984ae -->|PACKAGED_BY| art_Dockerfile_dev
+    mod_bbb95bef_3014_4e6e_baea_44b4201984ae -->|PACKAGED_BY| art_Dockerfile_postgres_dev
+    mod_bbb95bef_3014_4e6e_baea_44b4201984ae -->|PACKAGED_BY| art_docker_compose_dev_yml
     mod_internal_forks_godotenv -->|PACKAGED_BY| art_Dockerfile
     mod_internal_forks_godotenv -->|PACKAGED_BY| art_Dockerfile_dev
     art_Dockerfile -->|BUILT_BY| job_publish_yml_publish
@@ -307,11 +305,11 @@ flowchart LR
 ```
 
 - `release.yml#release_please` (ci_job) --[DEPLOYS_TO]--> `aws` (environment)
-- `4f2f4993-e2b4-4418-ae5e-159a99bd0070` (code_module) --[DEPLOYED_BY]--> `publish.yml#publish` (ci_job)
-- `4f2f4993-e2b4-4418-ae5e-159a99bd0070` (code_module) --[PACKAGED_BY]--> `Dockerfile` (container)
-- `4f2f4993-e2b4-4418-ae5e-159a99bd0070` (code_module) --[PACKAGED_BY]--> `Dockerfile.dev` (container)
-- `4f2f4993-e2b4-4418-ae5e-159a99bd0070` (code_module) --[PACKAGED_BY]--> `Dockerfile.postgres.dev` (container)
-- `4f2f4993-e2b4-4418-ae5e-159a99bd0070` (code_module) --[PACKAGED_BY]--> `docker-compose-dev.yml` (container)
+- `bbb95bef-3014-4e6e-baea-44b4201984ae` (code_module) --[DEPLOYED_BY]--> `publish.yml#publish` (ci_job)
+- `bbb95bef-3014-4e6e-baea-44b4201984ae` (code_module) --[PACKAGED_BY]--> `Dockerfile` (container)
+- `bbb95bef-3014-4e6e-baea-44b4201984ae` (code_module) --[PACKAGED_BY]--> `Dockerfile.dev` (container)
+- `bbb95bef-3014-4e6e-baea-44b4201984ae` (code_module) --[PACKAGED_BY]--> `Dockerfile.postgres.dev` (container)
+- `bbb95bef-3014-4e6e-baea-44b4201984ae` (code_module) --[PACKAGED_BY]--> `docker-compose-dev.yml` (container)
 - `internal/forks/godotenv` (code_module) --[PACKAGED_BY]--> `Dockerfile` (container)
 - `internal/forks/godotenv` (code_module) --[PACKAGED_BY]--> `Dockerfile.dev` (container)
 - `Dockerfile` (container) --[BUILT_BY]--> `publish.yml#publish` (ci_job)

@@ -6,7 +6,7 @@ description: Arc42 and Pipeline report for apache/parquet-java
 # Repository Architecture Analysis: apache/parquet-java
 
 ## Metadata
-- **SHA**: `ff4201876590afcbec8a79937f6bcb595fdb2901`
+- **SHA**: `efa3e57614903881b581bca59955c9df61ac0e01`
 - **Primary Ecosystem**: Java
 
 ## Quality Metrics
@@ -18,22 +18,22 @@ description: Arc42 and Pipeline report for apache/parquet-java
 - **dead_code_symbols**: 50 entry(ies)
 - **duplication_pct**: 93.49
 - **file_complexities**: 25 entry(ies)
-- **files_analyzed**: 977
+- **files_analyzed**: 978
 - **fitness_passed**: False
 - **fitness_violation_count**: 3
 - **framework**: Java Maven/Gradle
 - **import_edges**: 100 entry(ies)
-- **loc**: 235886
+- **loc**: 235990
 - **max_cognitive_complexity**: 77
 - **max_cyclomatic_complexity**: 56
-- **sloc**: 167021
-- **test_file_count**: 404
+- **sloc**: 167100
+- **test_file_count**: 405
 
 # Architecture: apache/parquet-java
 
 ## Context
 - **Repository**: `apache/parquet-java`
-- **SHA**: `ff4201876590afcbec8a79937f6bcb595fdb2901`
+- **SHA**: `efa3e57614903881b581bca59955c9df61ac0e01`
 - **Ecosystem**: Java
 - **Framework**: Java Maven/Gradle
 
@@ -192,7 +192,7 @@ graph TD;
 - `com.fasterxml.jackson.core:jackson-core` `*` (Maven, `parquet-jackson/pom.xml`)
 - `com.fasterxml.jackson.core:jackson-databind` `*` (Maven, `parquet-jackson/pom.xml`)
 - `com.github.luben:zstd-jni` `*` (Maven, `parquet-hadoop/pom.xml`)
-- `com.google.api.grpc:proto-google-common-protos` `2.82.0` (Maven, `parquet-protobuf/pom.xml`)
+- `com.google.api.grpc:proto-google-common-protos` `2.84.0` (Maven, `parquet-protobuf/pom.xml`)
 - `com.google.code.findbugs:jsr305` `*` (Maven, `parquet-cli/pom.xml`)
 - `com.google.code.findbugs:jsr305` `*` (Maven, `parquet-protobuf/pom.xml`)
 - `com.google.guava:guava` `*` (Maven, `parquet-avro/pom.xml`)
@@ -200,9 +200,9 @@ graph TD;
 - `com.google.guava:guava` `*` (Maven, `parquet-hadoop/pom.xml`)
 - `com.google.guava:guava` `*` (Maven, `parquet-protobuf/pom.xml`)
 - `com.google.guava:guava` `*` (Maven, `parquet-thrift/pom.xml`)
-- `com.google.protobuf:protobuf-java` `4.36.2` (Maven, `parquet-cli/pom.xml`)
-- `com.google.protobuf:protobuf-java` `4.36.2` (Maven, `parquet-protobuf/pom.xml`)
-- `com.google.protobuf:protobuf-java-util` `4.36.2` (Maven, `parquet-protobuf/pom.xml`)
+- `com.google.protobuf:protobuf-java` `4.37.1` (Maven, `parquet-cli/pom.xml`)
+- `com.google.protobuf:protobuf-java` `4.37.1` (Maven, `parquet-protobuf/pom.xml`)
+- `com.google.protobuf:protobuf-java-util` `4.37.1` (Maven, `parquet-protobuf/pom.xml`)
 - `com.google.re2j:re2j` `1.9` (Maven, `parquet-thrift/pom.xml`)
 - `com.google.truth.extensions:truth-proto-extension` `1.4.5` (Maven, `parquet-protobuf/pom.xml`)
 - `com.squareup.okhttp3:okhttp-jvm` `5.5.1` (Maven, `parquet-hadoop/pom.xml`)

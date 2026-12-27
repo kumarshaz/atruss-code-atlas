@@ -1,18 +1,18 @@
 {
   "repository": "supabase/storage",
-  "sha": "c78eed2dd8149c21333fe200773daa28aaffa67e",
+  "sha": "4ee0dc60f434071cbb46434d00fc355097b9ac43",
   "ecosystem": "JavaScript/TypeScript",
   "metrics": {
-    "files_analyzed": 840,
-    "loc": 246136,
-    "sloc": 210307,
-    "component_count": 145,
-    "avg_cyclomatic_complexity": 3.03,
+    "files_analyzed": 852,
+    "loc": 255344,
+    "sloc": 218174,
+    "component_count": 152,
+    "avg_cyclomatic_complexity": 3.04,
     "max_cyclomatic_complexity": 122,
     "ast_engine": "tree-sitter",
     "avg_cognitive_complexity": 2.79,
     "max_cognitive_complexity": 179,
-    "duplication_pct": 85.57,
+    "duplication_pct": 85.74,
     "dead_code_count": 89,
     "dead_code_symbols": [
       {
@@ -269,21 +269,21 @@
     "file_complexities": [
       {
         "file": "src/storage/database/pg.ts",
-        "loc": 4276,
-        "cyclomatic": 489,
-        "cognitive": 644
+        "loc": 4359,
+        "cyclomatic": 496,
+        "cognitive": 650
       },
       {
         "file": "src/storage/protocols/s3/s3-handler.ts",
-        "loc": 2152,
-        "cyclomatic": 305,
-        "cognitive": 344
+        "loc": 2342,
+        "cyclomatic": 339,
+        "cognitive": 388
       },
       {
         "file": "src/storage/object.ts",
-        "loc": 2228,
-        "cyclomatic": 213,
-        "cognitive": 282
+        "loc": 2263,
+        "cyclomatic": 221,
+        "cognitive": 294
       },
       {
         "file": "src/internal/queue/middleware.ts",
@@ -311,7 +311,7 @@
       },
       {
         "file": "src/storage/protocols/vector/vector-store.ts",
-        "loc": 896,
+        "loc": 899,
         "cyclomatic": 103,
         "cognitive": 160
       },
@@ -341,9 +341,15 @@
       },
       {
         "file": "src/storage/protocols/vector/adapter/pgvector/index.ts",
-        "loc": 933,
+        "loc": 935,
         "cyclomatic": 102,
         "cognitive": 142
+      },
+      {
+        "file": "src/storage/backend/file.ts",
+        "loc": 999,
+        "cyclomatic": 115,
+        "cognitive": 137
       },
       {
         "file": "src/http/routes/admin/tenants.ts",
@@ -352,16 +358,22 @@
         "cognitive": 134
       },
       {
-        "file": "src/storage/backend/file.ts",
-        "loc": 979,
-        "cyclomatic": 110,
-        "cognitive": 131
+        "file": "src/storage/uploader.ts",
+        "loc": 824,
+        "cyclomatic": 93,
+        "cognitive": 122
       },
       {
         "file": "src/internal/auth/jwt.ts",
         "loc": 719,
         "cyclomatic": 108,
         "cognitive": 121
+      },
+      {
+        "file": "src/storage/protocols/tus/s3-locker.ts",
+        "loc": 630,
+        "cyclomatic": 85,
+        "cognitive": 120
       },
       {
         "file": "acceptance/scripts/run-managed-local.ts",
@@ -371,7 +383,7 @@
       },
       {
         "file": "src/storage/protocols/s3/signature-v4-stream.ts",
-        "loc": 555,
+        "loc": 569,
         "cyclomatic": 87,
         "cognitive": 114
       },
@@ -380,12 +392,6 @@
         "loc": 904,
         "cyclomatic": 110,
         "cognitive": 112
-      },
-      {
-        "file": "src/storage/uploader.ts",
-        "loc": 770,
-        "cyclomatic": 83,
-        "cognitive": 109
       },
       {
         "file": "src/storage/lifecycle/executor.ts",
@@ -400,22 +406,16 @@
         "cognitive": 103
       },
       {
-        "file": "src/storage/protocols/tus/s3-locker.ts",
-        "loc": 475,
-        "cyclomatic": 59,
-        "cognitive": 98
+        "file": "src/storage/protocols/iceberg/catalog/tenant-catalog.ts",
+        "loc": 882,
+        "cyclomatic": 65,
+        "cognitive": 96
       },
       {
         "file": "src/storage/lifecycle/configuration.ts",
         "loc": 499,
         "cyclomatic": 85,
         "cognitive": 94
-      },
-      {
-        "file": "src/storage/protocols/s3/signature-v4.ts",
-        "loc": 733,
-        "cyclomatic": 88,
-        "cognitive": 93
       }
     ],
     "import_edges": [
@@ -446,8 +446,18 @@
       },
       {
         "source_file": "acceptance/scripts/reset-project.ts",
+        "target_symbol": "AdminJwksClient",
+        "confidence": 1.0
+      },
+      {
+        "source_file": "acceptance/scripts/reset-project.ts",
         "target_symbol": "ListObjectsV2Response",
         "confidence": 0.8
+      },
+      {
+        "source_file": "acceptance/scripts/reset-project.ts",
+        "target_symbol": "STORAGE_URL_SIGNING_KIND",
+        "confidence": 1.0
       },
       {
         "source_file": "acceptance/scripts/reset-project.ts",
@@ -471,12 +481,27 @@
       },
       {
         "source_file": "acceptance/scripts/reset-project.ts",
+        "target_symbol": "create",
+        "confidence": 0.8
+      },
+      {
+        "source_file": "acceptance/scripts/reset-project.ts",
         "target_symbol": "createRestClient",
         "confidence": 1.0
       },
       {
         "source_file": "acceptance/scripts/reset-project.ts",
+        "target_symbol": "createStandby",
+        "confidence": 0.8
+      },
+      {
+        "source_file": "acceptance/scripts/reset-project.ts",
         "target_symbol": "deadline",
+        "confidence": 0.8
+      },
+      {
+        "source_file": "acceptance/scripts/reset-project.ts",
+        "target_symbol": "delete",
         "confidence": 0.8
       },
       {
@@ -501,12 +526,27 @@
       },
       {
         "source_file": "acceptance/scripts/reset-project.ts",
+        "target_symbol": "getActiveUrlSigningKey",
+        "confidence": 0.8
+      },
+      {
+        "source_file": "acceptance/scripts/reset-project.ts",
         "target_symbol": "json",
         "confidence": 0.8
       },
       {
         "source_file": "acceptance/scripts/reset-project.ts",
+        "target_symbol": "kind",
+        "confidence": 0.8
+      },
+      {
+        "source_file": "acceptance/scripts/reset-project.ts",
         "target_symbol": "length",
+        "confidence": 0.8
+      },
+      {
+        "source_file": "acceptance/scripts/reset-project.ts",
+        "target_symbol": "list",
         "confidence": 0.8
       },
       {
@@ -548,6 +588,11 @@
         "source_file": "acceptance/scripts/reset-project.ts",
         "target_symbol": "setTimeout",
         "confidence": 0.5
+      },
+      {
+        "source_file": "acceptance/scripts/reset-project.ts",
+        "target_symbol": "swapToStandby",
+        "confidence": 0.8
       },
       {
         "source_file": "acceptance/scripts/run-managed-local.ts",
@@ -771,6 +816,11 @@
       },
       {
         "source_file": "acceptance/specs/admin.test.ts",
+        "target_symbol": "JwksListItem",
+        "confidence": 1.0
+      },
+      {
+        "source_file": "acceptance/specs/admin.test.ts",
         "target_symbol": "ListBucketsCommand",
         "confidence": 0.5
       },
@@ -781,7 +831,27 @@
       },
       {
         "source_file": "acceptance/specs/admin.test.ts",
+        "target_symbol": "STORAGE_URL_SIGNING_KIND",
+        "confidence": 1.0
+      },
+      {
+        "source_file": "acceptance/specs/admin.test.ts",
+        "target_symbol": "STORAGE_URL_STANDBY_KIND",
+        "confidence": 1.0
+      },
+      {
+        "source_file": "acceptance/specs/admin.test.ts",
         "target_symbol": "SignedUrlResponse",
+        "confidence": 0.8
+      },
+      {
+        "source_file": "acceptance/specs/admin.test.ts",
+        "target_symbol": "TenantSummary",
+        "confidence": 0.8
+      },
+      {
+        "source_file": "acceptance/specs/admin.test.ts",
+        "target_symbol": "WellKnownJwksResponse",
         "confidence": 0.8
       },
       {
@@ -846,81 +916,11 @@
       },
       {
         "source_file": "acceptance/specs/admin.test.ts",
-        "target_symbol": "find",
+        "target_symbol": "error",
         "confidence": 0.8
-      },
-      {
-        "source_file": "acceptance/specs/admin.test.ts",
-        "target_symbol": "get",
-        "confidence": 0.8
-      },
-      {
-        "source_file": "acceptance/specs/admin.test.ts",
-        "target_symbol": "getAcceptanceConfig",
-        "confidence": 1.0
-      },
-      {
-        "source_file": "acceptance/specs/admin.test.ts",
-        "target_symbol": "isUuid",
-        "confidence": 1.0
-      },
-      {
-        "source_file": "acceptance/specs/admin.test.ts",
-        "target_symbol": "json",
-        "confidence": 0.8
-      },
-      {
-        "source_file": "acceptance/specs/admin.test.ts",
-        "target_symbol": "key",
-        "confidence": 0.8
-      },
-      {
-        "source_file": "acceptance/specs/admin.test.ts",
-        "target_symbol": "kind",
-        "confidence": 0.8
-      },
-      {
-        "source_file": "acceptance/specs/admin.test.ts",
-        "target_symbol": "length",
-        "confidence": 0.8
-      },
-      {
-        "source_file": "acceptance/specs/admin.test.ts",
-        "target_symbol": "message",
-        "confidence": 0.8
-      },
-      {
-        "source_file": "acceptance/specs/admin.test.ts",
-        "target_symbol": "now",
-        "confidence": 0.8
-      },
-      {
-        "source_file": "acceptance/specs/admin.test.ts",
-        "target_symbol": "payload",
-        "confidence": 0.8
-      },
-      {
-        "source_file": "acceptance/specs/admin.test.ts",
-        "target_symbol": "randomUUID",
-        "confidence": 0.5
-      },
-      {
-        "source_file": "acceptance/specs/admin.test.ts",
-        "target_symbol": "request",
-        "confidence": 0.8
-      },
-      {
-        "source_file": "acceptance/specs/admin.test.ts",
-        "target_symbol": "requireConfigValue",
-        "confidence": 1.0
-      },
-      {
-        "source_file": "acceptance/specs/admin.test.ts",
-        "target_symbol": "requireServiceKey",
-        "confidence": 1.0
       }
     ],
-    "test_file_count": 362,
+    "test_file_count": 367,
     "framework": "Express / Node API",
     "fitness_passed": false,
     "fitness_violation_count": 3
@@ -1279,6 +1279,14 @@
             {
               "name": "Build",
               "run": "npm run build"
+            },
+            {
+              "name": "Export API docs",
+              "run": "cp .env.sample .env\nnpm run docs:export\n",
+              "env": {
+                "VECTOR_ENABLED": true,
+                "ICEBERG_ENABLED": true
+              }
             }
           ]
         },
@@ -1504,7 +1512,7 @@
           "id": "lint_build",
           "name": "Lint & Build",
           "runner": "blacksmith-4vcpu-ubuntu-2404",
-          "steps_count": 4,
+          "steps_count": 5,
           "needs": [],
           "environment": null
         },
@@ -2604,6 +2612,15 @@
       "dependencies": []
     },
     {
+      "name": "AdminJwksClient",
+      "type": "SERVICE",
+      "file": "acceptance/support/admin-jwks.ts",
+      "ecosystem": "react_ts_js",
+      "dependencies": [
+        "AcceptanceHttpClient"
+      ]
+    },
+    {
       "name": "AcceptanceHttpClient",
       "type": "SERVICE",
       "file": "acceptance/support/http.ts",
@@ -2833,6 +2850,13 @@
       "dependencies": []
     },
     {
+      "name": "GET_reject",
+      "type": "API_ROUTE",
+      "file": "src/http/plugins/header-validator.test.ts",
+      "ecosystem": "react_ts_js",
+      "dependencies": []
+    },
+    {
       "name": "GET_root",
       "type": "API_ROUTE",
       "file": "src/http/plugins/iceberg.test.ts",
@@ -2861,7 +2885,35 @@
       "dependencies": []
     },
     {
+      "name": "POST_vectors",
+      "type": "API_ROUTE",
+      "file": "src/http/plugins/jwt.test.ts",
+      "ecosystem": "react_ts_js",
+      "dependencies": []
+    },
+    {
       "name": "GET_request-log",
+      "type": "API_ROUTE",
+      "file": "src/http/plugins/log-request.test.ts",
+      "ecosystem": "react_ts_js",
+      "dependencies": []
+    },
+    {
+      "name": "POST_vector_QueryVectors",
+      "type": "API_ROUTE",
+      "file": "src/http/plugins/log-request.test.ts",
+      "ecosystem": "react_ts_js",
+      "dependencies": []
+    },
+    {
+      "name": "POST_iceberg_v1_:prefix_namespaces_:namespace_tables_:table",
+      "type": "API_ROUTE",
+      "file": "src/http/plugins/log-request.test.ts",
+      "ecosystem": "react_ts_js",
+      "dependencies": []
+    },
+    {
+      "name": "POST_raw-resource_:bucket",
       "type": "API_ROUTE",
       "file": "src/http/plugins/log-request.test.ts",
       "ecosystem": "react_ts_js",
@@ -2971,6 +3023,13 @@
     },
     {
       "name": "GET_:Bucket_*",
+      "type": "API_ROUTE",
+      "file": "src/http/plugins/signature-v4.test.ts",
+      "ecosystem": "react_ts_js",
+      "dependencies": []
+    },
+    {
+      "name": "PUT_:Bucket_*",
       "type": "API_ROUTE",
       "file": "src/http/plugins/signature-v4.test.ts",
       "ecosystem": "react_ts_js",
@@ -3647,31 +3706,31 @@
     }
   ],
   "scorecard": {
-    "overall_score": 36.89,
+    "overall_score": 36.88,
     "overall_grade": "F",
-    "technical_debt_score": 63.11,
-    "remediation_hours": 161.64,
+    "technical_debt_score": 63.12,
+    "remediation_hours": 161.18,
     "dimensions": {
       "code_quality": {
         "name": "Code Quality",
-        "score": 29.88,
+        "score": 29.84,
         "grade": "F",
         "weight": 0.2,
-        "details": "avg_cc=3.03, max_cc=122, duplication=85.57%, dead_code=89"
+        "details": "avg_cc=3.04, max_cc=122, duplication=85.74%, dead_code=89"
       },
       "security": {
         "name": "Security",
         "score": 0.0,
         "grade": "F",
         "weight": 0.2,
-        "details": "vulnerabilities=33, secrets=11, pipeline_security_findings=2"
+        "details": "vulnerabilities=31, secrets=11, pipeline_security_findings=2"
       },
       "maintainability": {
         "name": "Maintainability",
         "score": 37.0,
         "grade": "F",
         "weight": 0.15,
-        "details": "avg_cognitive=2.79, max_cognitive=179, fitness_violations=3, oversized_files=20"
+        "details": "avg_cognitive=2.79, max_cognitive=179, fitness_violations=3, oversized_files=21"
       },
       "test_coverage": {
         "name": "Test Coverage",
@@ -10165,7 +10224,6 @@
       "latest_version": null,
       "vulnerability_ids": [
         "GHSA-3g3m-2fjr-6pw4",
-        "GHSA-c6wh-w8c3-cv3g",
         "GHSA-qxr8-q827-836c"
       ]
     },
@@ -12433,8 +12491,7 @@
       "is_outdated": false,
       "latest_version": null,
       "vulnerability_ids": [
-        "GHSA-3g3m-2fjr-6pw4",
-        "GHSA-c6wh-w8c3-cv3g"
+        "GHSA-3g3m-2fjr-6pw4"
       ]
     },
     {
@@ -16757,19 +16814,6 @@
       "line": 7438
     },
     {
-      "id": "GHSA-c6wh-w8c3-cv3g",
-      "package": "glob",
-      "purl": "pkg:npm/glob@13.0.6",
-      "installed_version": "13.0.6",
-      "fixed_version": null,
-      "severity": "MEDIUM",
-      "cvss_score": null,
-      "summary": "",
-      "reachability": "UNREACHABLE_DORMANT",
-      "manifest_file": "package-lock.json",
-      "line": 7438
-    },
-    {
       "id": "GHSA-qxr8-q827-836c",
       "package": "glob",
       "purl": "pkg:npm/glob@13.0.6",
@@ -16810,19 +16854,6 @@
     },
     {
       "id": "GHSA-3g3m-2fjr-6pw4",
-      "package": "glob",
-      "purl": "pkg:npm/glob@10.5.0",
-      "installed_version": "10.5.0",
-      "fixed_version": null,
-      "severity": "MEDIUM",
-      "cvss_score": null,
-      "summary": "",
-      "reachability": "UNREACHABLE_DORMANT",
-      "manifest_file": "package-lock.json",
-      "line": 9533
-    },
-    {
-      "id": "GHSA-c6wh-w8c3-cv3g",
       "package": "glob",
       "purl": "pkg:npm/glob@10.5.0",
       "installed_version": "10.5.0",
@@ -17191,8 +17222,8 @@
       "type": "HIGH_ENTROPY_SECRET",
       "severity": "HIGH",
       "file_source": "src/http/plugins/jwt.test.ts",
-      "start_line": 15,
-      "end_line": 15,
+      "start_line": 17,
+      "end_line": 17,
       "redacted_snippet": "const secret = 'jwt-***REDACTED***'",
       "entropy": 4.5675,
       "message": "High-entropy credential candidate (H=4.57 > 4.5) detected."
@@ -17236,7 +17267,7 @@
       "rule_id": "ATRUSS-ARCH-005",
       "type": "COMPLEXITY_THRESHOLD",
       "severity": "MEDIUM",
-      "message": "Repository duplication_pct (85.57) exceeds policy threshold (15.0).",
+      "message": "Repository duplication_pct (85.74) exceeds policy threshold (15.0).",
       "source_component": "src/storage/database/pg.ts",
       "target_component": "duplication_pct",
       "source_layer": "REPOSITORY",
@@ -17344,6 +17375,41 @@
       "relationship": "PACKAGED_BY"
     },
     {
+      "source": "0fa85aa9-f0c3-45a4-82da-b4869d85c900",
+      "source_type": "code_module",
+      "target": "rust.yml#test",
+      "target_type": "ci_job",
+      "relationship": "BUILT_BY"
+    },
+    {
+      "source": "0fa85aa9-f0c3-45a4-82da-b4869d85c900",
+      "source_type": "code_module",
+      "target": ".docker/docker-compose-infra-oriole-pgvector-override.yml",
+      "target_type": "container",
+      "relationship": "PACKAGED_BY"
+    },
+    {
+      "source": "0fa85aa9-f0c3-45a4-82da-b4869d85c900",
+      "source_type": "code_module",
+      "target": "Dockerfile",
+      "target_type": "container",
+      "relationship": "PACKAGED_BY"
+    },
+    {
+      "source": "0fa85aa9-f0c3-45a4-82da-b4869d85c900",
+      "source_type": "code_module",
+      "target": "docker-compose-multi-tenant.yml",
+      "target_type": "container",
+      "relationship": "PACKAGED_BY"
+    },
+    {
+      "source": "0fa85aa9-f0c3-45a4-82da-b4869d85c900",
+      "source_type": "code_module",
+      "target": "docker-compose.yml",
+      "target_type": "container",
+      "relationship": "PACKAGED_BY"
+    },
+    {
       "source": "acceptance",
       "source_type": "code_module",
       "target": "acceptance.yml#acceptance_local",
@@ -17361,41 +17427,6 @@
       "source": "acceptance",
       "source_type": "code_module",
       "target": ".docker/docker-compose-infra-multigres-override.yml",
-      "target_type": "container",
-      "relationship": "PACKAGED_BY"
-    },
-    {
-      "source": "e6ebab4c-e2bb-43a5-84ba-9a0cc3ca5bfa",
-      "source_type": "code_module",
-      "target": "rust.yml#test",
-      "target_type": "ci_job",
-      "relationship": "BUILT_BY"
-    },
-    {
-      "source": "e6ebab4c-e2bb-43a5-84ba-9a0cc3ca5bfa",
-      "source_type": "code_module",
-      "target": ".docker/docker-compose-infra-oriole-pgvector-override.yml",
-      "target_type": "container",
-      "relationship": "PACKAGED_BY"
-    },
-    {
-      "source": "e6ebab4c-e2bb-43a5-84ba-9a0cc3ca5bfa",
-      "source_type": "code_module",
-      "target": "Dockerfile",
-      "target_type": "container",
-      "relationship": "PACKAGED_BY"
-    },
-    {
-      "source": "e6ebab4c-e2bb-43a5-84ba-9a0cc3ca5bfa",
-      "source_type": "code_module",
-      "target": "docker-compose-multi-tenant.yml",
-      "target_type": "container",
-      "relationship": "PACKAGED_BY"
-    },
-    {
-      "source": "e6ebab4c-e2bb-43a5-84ba-9a0cc3ca5bfa",
-      "source_type": "code_module",
-      "target": "docker-compose.yml",
       "target_type": "container",
       "relationship": "PACKAGED_BY"
     },

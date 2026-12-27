@@ -61,15 +61,15 @@ graph TD;
 
 - **Overall Grade**: `F` (56.03/100)
 - **Technical Debt Score**: 43.97
-- **Estimated Remediation Effort**: 327.48h
+- **Estimated Remediation Effort**: 326.48h
 
 | Dimension | Grade | Score | Weight | Details |
 | :--- | :---: | :---: | :---: | :--- |
 | Code Quality | `D` | 69.00 | 0.20 | avg_cc=2.13, max_cc=19, duplication=74.94%, dead_code=0 |
-| Dependency Health | `A` | 97.01 | 0.15 | dependencies=1222, outdated=0, vulnerable=73, has_lockfile=True |
+| Dependency Health | `A` | 97.05 | 0.15 | dependencies=1222, outdated=0, vulnerable=72, has_lockfile=True |
 | Maintainability | `D` | 64.50 | 0.15 | avg_cognitive=1.52, max_cognitive=29, fitness_violations=2, oversized_files=2 |
 | Pipeline Health | `F` | 50.00 | 0.15 | workflows=5, operational_antipatterns=7, parallel_branches=True |
-| Security | `F` | 0.00 | 0.20 | vulnerabilities=280, secrets=0, pipeline_security_findings=6 |
+| Security | `F` | 0.00 | 0.20 | vulnerabilities=279, secrets=0, pipeline_security_findings=6 |
 | Test Coverage | `C` | 70.00 | 0.15 | coverage=unavailable, ci_test_job=True, test_files_detected=True |
 
 ## Architecture Fitness & Workspace Boundaries
@@ -79,7 +79,7 @@ graph TD;
 
 ## Supply Chain Dependencies, Vulnerabilities & Secrets
 
-- **Dependencies Parsed**: 1222 | **Vulnerabilities**: 280 | **Secrets**: 0
+- **Dependencies Parsed**: 1222 | **Vulnerabilities**: 279 | **Secrets**: 0
 
 ### Known Vulnerabilities (OSV)
 - **[MEDIUM] `GHSA-22r3-9w55-cj54`** `pkg` `5.8.1` (fixed: `none`, REACHABLE_FROM_CI)
@@ -166,7 +166,7 @@ flowchart LR
     classDef atlasJob fill:#171c22,stroke:#8d9199,stroke-width:1px,color:#dfe3eb
     classDef atlasTarget fill:#005227,stroke:#8bd99b,stroke-width:1.5px,color:#a7f6b6
     subgraph code_modules["Code Modules"]
-        mod_23c1fdab_a0b7_4013_9d6a_56fe868bf6ba["23c1fdab-a0b7-4013-9d6a-56fe868bf6ba"]:::atlasCategory
+        mod_335afdba_921b_4c27_be54_28525ce8efd8["335afdba-921b-4c27-be54-28525ce8efd8"]:::atlasCategory
     end
     subgraph ci_jobs["CI/CD Jobs"]
         job_clear_staging_cloud_yml_run_functional_tests["clear-staging-cloud.yml#run-functional-tests"]:::atlasJob
@@ -177,22 +177,22 @@ flowchart LR
         job_release_yml_publish["release.yml#publish"]:::atlasJob
         job_tests_nightly_yml_run_functional_tests["tests-nightly.yml#run-functional-tests"]:::atlasJob
     end
-    mod_23c1fdab_a0b7_4013_9d6a_56fe868bf6ba -->|BUILT_BY| job_clear_staging_cloud_yml_run_functional_tests
-    mod_23c1fdab_a0b7_4013_9d6a_56fe868bf6ba -->|BUILT_BY| job_pr_yml_build
-    mod_23c1fdab_a0b7_4013_9d6a_56fe868bf6ba -->|BUILT_BY| job_pr_yml_lint
-    mod_23c1fdab_a0b7_4013_9d6a_56fe868bf6ba -->|BUILT_BY| job_pr_yml_test
-    mod_23c1fdab_a0b7_4013_9d6a_56fe868bf6ba -->|BUILT_BY| job_tests_nightly_yml_run_functional_tests
-    mod_23c1fdab_a0b7_4013_9d6a_56fe868bf6ba -->|DEPLOYED_BY| job_prepare_release_yml_publish
-    mod_23c1fdab_a0b7_4013_9d6a_56fe868bf6ba -->|DEPLOYED_BY| job_release_yml_publish
+    mod_335afdba_921b_4c27_be54_28525ce8efd8 -->|BUILT_BY| job_clear_staging_cloud_yml_run_functional_tests
+    mod_335afdba_921b_4c27_be54_28525ce8efd8 -->|BUILT_BY| job_pr_yml_build
+    mod_335afdba_921b_4c27_be54_28525ce8efd8 -->|BUILT_BY| job_pr_yml_lint
+    mod_335afdba_921b_4c27_be54_28525ce8efd8 -->|BUILT_BY| job_pr_yml_test
+    mod_335afdba_921b_4c27_be54_28525ce8efd8 -->|BUILT_BY| job_tests_nightly_yml_run_functional_tests
+    mod_335afdba_921b_4c27_be54_28525ce8efd8 -->|DEPLOYED_BY| job_prepare_release_yml_publish
+    mod_335afdba_921b_4c27_be54_28525ce8efd8 -->|DEPLOYED_BY| job_release_yml_publish
 ```
 
-- `23c1fdab-a0b7-4013-9d6a-56fe868bf6ba` (code_module) --[BUILT_BY]--> `clear-staging-cloud.yml#run-functional-tests` (ci_job)
-- `23c1fdab-a0b7-4013-9d6a-56fe868bf6ba` (code_module) --[BUILT_BY]--> `pr.yml#build` (ci_job)
-- `23c1fdab-a0b7-4013-9d6a-56fe868bf6ba` (code_module) --[BUILT_BY]--> `pr.yml#lint` (ci_job)
-- `23c1fdab-a0b7-4013-9d6a-56fe868bf6ba` (code_module) --[BUILT_BY]--> `pr.yml#test` (ci_job)
-- `23c1fdab-a0b7-4013-9d6a-56fe868bf6ba` (code_module) --[BUILT_BY]--> `tests-nightly.yml#run-functional-tests` (ci_job)
-- `23c1fdab-a0b7-4013-9d6a-56fe868bf6ba` (code_module) --[DEPLOYED_BY]--> `prepare-release.yml#publish` (ci_job)
-- `23c1fdab-a0b7-4013-9d6a-56fe868bf6ba` (code_module) --[DEPLOYED_BY]--> `release.yml#publish` (ci_job)
+- `335afdba-921b-4c27-be54-28525ce8efd8` (code_module) --[BUILT_BY]--> `clear-staging-cloud.yml#run-functional-tests` (ci_job)
+- `335afdba-921b-4c27-be54-28525ce8efd8` (code_module) --[BUILT_BY]--> `pr.yml#build` (ci_job)
+- `335afdba-921b-4c27-be54-28525ce8efd8` (code_module) --[BUILT_BY]--> `pr.yml#lint` (ci_job)
+- `335afdba-921b-4c27-be54-28525ce8efd8` (code_module) --[BUILT_BY]--> `pr.yml#test` (ci_job)
+- `335afdba-921b-4c27-be54-28525ce8efd8` (code_module) --[BUILT_BY]--> `tests-nightly.yml#run-functional-tests` (ci_job)
+- `335afdba-921b-4c27-be54-28525ce8efd8` (code_module) --[DEPLOYED_BY]--> `prepare-release.yml#publish` (ci_job)
+- `335afdba-921b-4c27-be54-28525ce8efd8` (code_module) --[DEPLOYED_BY]--> `release.yml#publish` (ci_job)
 
 
 ## CI/CD Pipeline Topology

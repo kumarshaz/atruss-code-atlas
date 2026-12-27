@@ -149,17 +149,17 @@ Showing top 60 representative components out of 64 across 3 module group(s):
 
 ## 6-Dimension Repository Scorecard
 
-- **Overall Grade**: `F` (44.89/100)
-- **Technical Debt Score**: 55.11
-- **Estimated Remediation Effort**: 170.12h
+- **Overall Grade**: `F` (44.85/100)
+- **Technical Debt Score**: 55.15
+- **Estimated Remediation Effort**: 184.13h
 
 | Dimension | Grade | Score | Weight | Details |
 | :--- | :---: | :---: | :---: | :--- |
 | Code Quality | `F` | 32.64 | 0.20 | avg_cc=4.34, max_cc=60, duplication=86.71%, dead_code=6 |
-| Dependency Health | `A` | 98.77 | 0.15 | dependencies=1177, outdated=0, vulnerable=29, has_lockfile=True |
+| Dependency Health | `A` | 98.51 | 0.15 | dependencies=1177, outdated=0, vulnerable=35, has_lockfile=True |
 | Maintainability | `F` | 37.00 | 0.15 | avg_cognitive=4.36, max_cognitive=219, fitness_violations=3, oversized_files=25 |
 | Pipeline Health | `F` | 50.00 | 0.15 | workflows=10, operational_antipatterns=11, parallel_branches=False |
-| Security | `F` | 0.00 | 0.20 | vulnerabilities=78, secrets=1, pipeline_security_findings=6 |
+| Security | `F` | 0.00 | 0.20 | vulnerabilities=92, secrets=1, pipeline_security_findings=6 |
 | Test Coverage | `C` | 70.00 | 0.15 | coverage=unavailable, ci_test_job=True, test_files_detected=True |
 
 ## Architecture Fitness & Workspace Boundaries
@@ -181,7 +181,7 @@ Showing top 60 representative components out of 64 across 3 module group(s):
 
 ## Supply Chain Dependencies, Vulnerabilities & Secrets
 
-- **Dependencies Parsed**: 1177 | **Vulnerabilities**: 78 | **Secrets**: 1
+- **Dependencies Parsed**: 1177 | **Vulnerabilities**: 92 | **Secrets**: 1
 
 ### Known Vulnerabilities (OSV)
 - **[MEDIUM] `GHSA-22jm-h49p-29qw`** `@modelcontextprotocol/sdk` `1.31.0` (fixed: `none`, UNREACHABLE_DORMANT)
@@ -199,6 +199,7 @@ Showing top 60 representative components out of 64 across 3 module group(s):
 - **[MEDIUM] `GHSA-3gg2-335m-rxc6`** `hono` `4.13.11` (fixed: `none`, REACHABLE_FROM_RUNTIME)
 - **[MEDIUM] `GHSA-3gg2-335m-rxc6`** `hono` `4.13.11` (fixed: `none`, REACHABLE_FROM_RUNTIME)
 - **[MEDIUM] `GHSA-3gg2-335m-rxc6`** `hono` `4.13.13` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-42h4-gpjh-8xhf`** `domutils` `3.2.2` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-46jr-4wx8-v453`** `@modelcontextprotocol/sdk` `1.31.0` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-46wx-v44x-9hh2`** `hono` `4.13.11` (fixed: `none`, REACHABLE_FROM_RUNTIME)
 - **[MEDIUM] `GHSA-46wx-v44x-9hh2`** `hono` `4.13.11` (fixed: `none`, REACHABLE_FROM_RUNTIME)
@@ -216,14 +217,13 @@ Showing top 60 representative components out of 64 across 3 module group(s):
 - **[MEDIUM] `GHSA-55wc-3pg8-jfw6`** `undici` `8.10.2` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-587h-7wmj-h5pm`** `vite` `8.2.2` (fixed: `none`, REACHABLE_FROM_RUNTIME)
 - **[MEDIUM] `GHSA-58qx-3vcg-4xpx`** `ws` `8.18.3` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-5pwf-qwq7-cwxj`** `domutils` `3.2.2` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-67qx-9g9r-35qr`** `domutils` `3.2.2` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-67xj-gfww-g738`** `postcss-selector-parser` `7.1.6` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-698v-4r3x-3vcv`** `vite` `8.2.2` (fixed: `none`, REACHABLE_FROM_RUNTIME)
 - **[MEDIUM] `GHSA-6prh-2h8m-c8cw`** `@modelcontextprotocol/sdk` `1.31.0` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-96hv-2xvq-fx4p`** `ws` `8.18.3` (fixed: `none`, REACHABLE_FROM_RUNTIME)
 - **[MEDIUM] `GHSA-9fm3-97px-rjf6`** `undici` `6.28.1` (fixed: `none`, UNREACHABLE_DORMANT)
-- **[MEDIUM] `GHSA-9fm3-97px-rjf6`** `undici` `8.10.2` (fixed: `none`, UNREACHABLE_DORMANT)
-- **[MEDIUM] `GHSA-9j36-46c5-8qff`** `css-what` `7.0.0` (fixed: `none`, UNREACHABLE_DORMANT)
-- **[MEDIUM] `GHSA-9jrq-w75r-8gcw`** `vite` `8.2.2` (fixed: `none`, REACHABLE_FROM_RUNTIME)
-- **[MEDIUM] `GHSA-c859-jr93-m5j4`** `minimatch` `10.2.6` (fixed: `none`, UNREACHABLE_DORMANT)
 
 ### Secret Findings (Redacted)
 - **[CRITICAL] `ATRUSS-SEC-004`** at `packages/warden/src/cli/commands/setup-app.test.ts:20` (`-----BEGIN ... PRIVATE KEY----- [REDACTED]`)

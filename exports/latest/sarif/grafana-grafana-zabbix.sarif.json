@@ -67,6 +67,22 @@
               }
             },
             {
+              "id": "GHSA-2m3w-6mh6-8j3w",
+              "name": "VULNERABILITY_GHSA-2m3w-6mh6-8j3w",
+              "shortDescription": {
+                "text": "Known vulnerability GHSA-2m3w-6mh6-8j3w affecting papaparse."
+              },
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "properties": {
+                "tags": [
+                  "atruss",
+                  "vulnerability"
+                ]
+              }
+            },
+            {
               "id": "GHSA-337j-9hxr-rhxg",
               "name": "VULNERABILITY_GHSA-337j-9hxr-rhxg",
               "shortDescription": {
@@ -103,6 +119,22 @@
               "name": "VULNERABILITY_GHSA-5pm8-86m8-9m6r",
               "shortDescription": {
                 "text": "Known vulnerability GHSA-5pm8-86m8-9m6r affecting basic-ftp."
+              },
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "properties": {
+                "tags": [
+                  "atruss",
+                  "vulnerability"
+                ]
+              }
+            },
+            {
+              "id": "GHSA-67xj-gfww-g738",
+              "name": "VULNERABILITY_GHSA-67xj-gfww-g738",
+              "shortDescription": {
+                "text": "Known vulnerability GHSA-67xj-gfww-g738 affecting postcss-selector-parser."
               },
               "defaultConfiguration": {
                 "level": "warning"
@@ -435,6 +467,22 @@
               }
             },
             {
+              "id": "GHSA-wp8c-jm64-5g84",
+              "name": "VULNERABILITY_GHSA-wp8c-jm64-5g84",
+              "shortDescription": {
+                "text": "Known vulnerability GHSA-wp8c-jm64-5g84 affecting parse5."
+              },
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "properties": {
+                "tags": [
+                  "atruss",
+                  "vulnerability"
+                ]
+              }
+            },
+            {
               "id": "GHSA-wrjc-x8rr-h8h6",
               "name": "VULNERABILITY_GHSA-wrjc-x8rr-h8h6",
               "shortDescription": {
@@ -455,38 +503,6 @@
               "name": "VULNERABILITY_GHSA-x8j4-g9rr-8j87",
               "shortDescription": {
                 "text": "Known vulnerability GHSA-x8j4-g9rr-8j87 affecting react-router."
-              },
-              "defaultConfiguration": {
-                "level": "warning"
-              },
-              "properties": {
-                "tags": [
-                  "atruss",
-                  "vulnerability"
-                ]
-              }
-            },
-            {
-              "id": "GO-2026-7051",
-              "name": "VULNERABILITY_GO-2026-7051",
-              "shortDescription": {
-                "text": "Known vulnerability GO-2026-7051 affecting golang.org/x/net."
-              },
-              "defaultConfiguration": {
-                "level": "warning"
-              },
-              "properties": {
-                "tags": [
-                  "atruss",
-                  "vulnerability"
-                ]
-              }
-            },
-            {
-              "id": "GO-2026-7052",
-              "name": "VULNERABILITY_GO-2026-7052",
-              "shortDescription": {
-                "text": "Known vulnerability GO-2026-7052 affecting golang.org/x/net."
               },
               "defaultConfiguration": {
                 "level": "warning"
@@ -716,58 +732,6 @@
             "category": "pipeline",
             "repository": "grafana/grafana-zabbix",
             "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
-          }
-        },
-        {
-          "ruleId": "GO-2026-7051",
-          "level": "warning",
-          "message": {
-            "text": "[GO-2026-7051] golang.org/x/net 0.62.0: Vulnerable package golang.org/x/net"
-          },
-          "locations": [
-            {
-              "physicalLocation": {
-                "artifactLocation": {
-                  "uri": "go.mod",
-                  "uriBaseId": "%SRCROOT%"
-                },
-                "region": {
-                  "startLine": 22,
-                  "endLine": 22
-                }
-              }
-            }
-          ],
-          "properties": {
-            "severity": "MEDIUM",
-            "category": "vulnerability",
-            "repository": "grafana/grafana-zabbix"
-          }
-        },
-        {
-          "ruleId": "GO-2026-7052",
-          "level": "warning",
-          "message": {
-            "text": "[GO-2026-7052] golang.org/x/net 0.62.0: Vulnerable package golang.org/x/net"
-          },
-          "locations": [
-            {
-              "physicalLocation": {
-                "artifactLocation": {
-                  "uri": "go.mod",
-                  "uriBaseId": "%SRCROOT%"
-                },
-                "region": {
-                  "startLine": 22,
-                  "endLine": 22
-                }
-              }
-            }
-          ],
-          "properties": {
-            "severity": "MEDIUM",
-            "category": "vulnerability",
-            "repository": "grafana/grafana-zabbix"
           }
         },
         {
@@ -1395,6 +1359,84 @@
           }
         },
         {
+          "ruleId": "GHSA-2m3w-6mh6-8j3w",
+          "level": "warning",
+          "message": {
+            "text": "[GHSA-2m3w-6mh6-8j3w] papaparse 5.5.3: Vulnerable package papaparse"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "package-lock.json",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 13301,
+                  "endLine": 13301
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "MEDIUM",
+            "category": "vulnerability",
+            "repository": "grafana/grafana-zabbix"
+          }
+        },
+        {
+          "ruleId": "GHSA-wp8c-jm64-5g84",
+          "level": "warning",
+          "message": {
+            "text": "[GHSA-wp8c-jm64-5g84] parse5 7.3.0: Vulnerable package parse5"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "package-lock.json",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 13360,
+                  "endLine": 13360
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "MEDIUM",
+            "category": "vulnerability",
+            "repository": "grafana/grafana-zabbix"
+          }
+        },
+        {
+          "ruleId": "GHSA-67xj-gfww-g738",
+          "level": "warning",
+          "message": {
+            "text": "[GHSA-67xj-gfww-g738] postcss-selector-parser 7.1.7: Vulnerable package postcss-selector-parser"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "package-lock.json",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 13733,
+                  "endLine": 13733
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "MEDIUM",
+            "category": "vulnerability",
+            "repository": "grafana/grafana-zabbix"
+          }
+        },
+        {
           "ruleId": "GHSA-337j-9hxr-rhxg",
           "level": "warning",
           "message": {
@@ -1540,32 +1582,6 @@
                 "region": {
                   "startLine": 16077,
                   "endLine": 16077
-                }
-              }
-            }
-          ],
-          "properties": {
-            "severity": "MEDIUM",
-            "category": "vulnerability",
-            "repository": "grafana/grafana-zabbix"
-          }
-        },
-        {
-          "ruleId": "GHSA-c6wh-w8c3-cv3g",
-          "level": "warning",
-          "message": {
-            "text": "[GHSA-c6wh-w8c3-cv3g] glob 7.2.3: Vulnerable package glob"
-          },
-          "locations": [
-            {
-              "physicalLocation": {
-                "artifactLocation": {
-                  "uri": "package-lock.json",
-                  "uriBaseId": "%SRCROOT%"
-                },
-                "region": {
-                  "startLine": 16249,
-                  "endLine": 16249
                 }
               }
             }

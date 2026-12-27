@@ -868,10 +868,10 @@
     }
   ],
   "scorecard": {
-    "overall_score": 80.62,
-    "overall_grade": "B",
-    "technical_debt_score": 19.38,
-    "remediation_hours": 19.46,
+    "overall_score": 77.64,
+    "overall_grade": "C",
+    "technical_debt_score": 22.36,
+    "remediation_hours": 22.21,
     "dimensions": {
       "code_quality": {
         "name": "Code Quality",
@@ -882,10 +882,10 @@
       },
       "security": {
         "name": "Security",
-        "score": 74.0,
-        "grade": "C",
+        "score": 60.0,
+        "grade": "D",
         "weight": 0.2,
-        "details": "vulnerabilities=2, secrets=0, pipeline_security_findings=1"
+        "details": "vulnerabilities=4, secrets=0, pipeline_security_findings=1"
       },
       "maintainability": {
         "name": "Maintainability",
@@ -903,10 +903,10 @@
       },
       "dependency_health": {
         "name": "Dependency Health",
-        "score": 83.81,
+        "score": 82.62,
         "grade": "B",
         "weight": 0.15,
-        "details": "dependencies=42, outdated=0, vulnerable=1, has_lockfile=False"
+        "details": "dependencies=42, outdated=0, vulnerable=2, has_lockfile=False"
       },
       "pipeline_health": {
         "name": "Pipeline Health",
@@ -1020,7 +1020,10 @@
       "license": null,
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "GHSA-26pv-57r2-4g6r",
+        "GHSA-6746-99mh-37fc"
+      ]
     },
     {
       "name": "axios-curlirize",
@@ -1469,6 +1472,32 @@
     }
   ],
   "vulnerabilities": [
+    {
+      "id": "GHSA-26pv-57r2-4g6r",
+      "package": "axios",
+      "purl": "pkg:npm/axios@1.20.0",
+      "installed_version": "1.20.0",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "package.json",
+      "line": 31
+    },
+    {
+      "id": "GHSA-6746-99mh-37fc",
+      "package": "axios",
+      "purl": "pkg:npm/axios@1.20.0",
+      "installed_version": "1.20.0",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "package.json",
+      "line": 31
+    },
     {
       "id": "GHSA-5v7r-6r5c-r473",
       "package": "file-type",

@@ -6,33 +6,33 @@ description: Arc42 and Pipeline report for supabase/supabase-csharp
 # Repository Architecture Analysis: supabase/supabase-csharp
 
 ## Metadata
-- **SHA**: `865c603236acbbe2a5bc2b9d82296ad7e47255fc`
+- **SHA**: `1ed17cf2cd1c28b2f2556fb2977b54d4b40f59a4`
 - **Primary Ecosystem**: .NET
 
 ## Quality Metrics
 - **ast_engine**: tree-sitter
-- **avg_cognitive_complexity**: 0.29
+- **avg_cognitive_complexity**: 0.28
 - **avg_cyclomatic_complexity**: 1.29
-- **component_count**: 108
+- **component_count**: 109
 - **dead_code_count**: 250
 - **dead_code_symbols**: 50 entry(ies)
-- **duplication_pct**: 91.09
+- **duplication_pct**: 91.1
 - **file_complexities**: 25 entry(ies)
-- **files_analyzed**: 1514
+- **files_analyzed**: 1516
 - **fitness_passed**: False
 - **fitness_violation_count**: 7
 - **framework**: ASP.NET Core
 - **import_edges**: 100 entry(ies)
-- **loc**: 128698
+- **loc**: 128942
 - **max_cognitive_complexity**: 37
 - **max_cyclomatic_complexity**: 42
-- **sloc**: 91777
+- **sloc**: 91985
 
 # Architecture: supabase/supabase-csharp
 
 ## Context
 - **Repository**: `supabase/supabase-csharp`
-- **SHA**: `865c603236acbbe2a5bc2b9d82296ad7e47255fc`
+- **SHA**: `1ed17cf2cd1c28b2f2556fb2977b54d4b40f59a4`
 - **Ecosystem**: .NET
 - **Framework**: ASP.NET Core
 
@@ -48,17 +48,17 @@ graph TD;
   classDef atlasTarget fill:#005227,stroke:#8bd99b,stroke-width:1.5px,color:#a7f6b6
   classDef atlasAlert fill:#93000a,stroke:#ffb4ab,stroke-width:1.5px,color:#ffdad6
   classDef atlasMore fill:#252a31,stroke:#8d9199,stroke-dasharray:4 4,color:#c3c6cf
-    repo_root(["supabase/supabase-csharp (108 components)"]):::atlasRoot
-    subgraph sg_dir_0_packages["packages (66)"]
+    repo_root(["supabase/supabase-csharp (109 components)"]):::atlasRoot
+    subgraph sg_dir_0_packages["packages (67)"]
       direction TB
-      dir_0_packages["packages (66)"]:::atlasCategory
+      dir_0_packages["packages (67)"]:::atlasCategory
       sub_0_0_extensions["extensions (17)"]:::atlasWorkflow
       dir_0_packages --> sub_0_0_extensions
       sub_0_1_Gotrue["Gotrue (12)"]:::atlasWorkflow
       dir_0_packages --> sub_0_1_Gotrue
       sub_0_2_Storage["Storage (10)"]:::atlasWorkflow
       dir_0_packages --> sub_0_2_Storage
-      sub_0_more["+8 more submodules (27)"]:::atlasMore
+      sub_0_more["+8 more submodules (28)"]:::atlasMore
       dir_0_packages --> sub_0_more
     end
     repo_root --> dir_0_packages
@@ -81,9 +81,9 @@ graph TD;
 
 ## Component Details
 
-Showing top 60 representative components out of 108 across 2 module group(s):
+Showing top 60 representative components out of 109 across 2 module group(s):
 
-- **Module `packages`** (66 components — SERVICE: 30, MODULE: 23, API_ROUTE: 12)
+- **Module `packages`** (67 components — SERVICE: 31, MODULE: 23, API_ROUTE: 12)
 - **Module `scripts`** (42 components — MODULE: 42)
 
 - **Supabase** (`packages/Supabase/Supabase/Supabase.csproj`): MODULE (deps: Core, Functions, Gotrue, Postgrest, Realtime, Storage)
@@ -149,17 +149,17 @@ Showing top 60 representative components out of 108 across 2 module group(s):
 
 ## 6-Dimension Repository Scorecard
 
-- **Overall Grade**: `F` (31.84/100)
-- **Technical Debt Score**: 68.16
-- **Estimated Remediation Effort**: 218.26h
+- **Overall Grade**: `F` (31.39/100)
+- **Technical Debt Score**: 68.61
+- **Estimated Remediation Effort**: 219.87h
 
 | Dimension | Grade | Score | Weight | Details |
 | :--- | :---: | :---: | :---: | :--- |
-| Code Quality | `F` | 30.00 | 0.20 | avg_cc=1.29, max_cc=42, duplication=91.09%, dead_code=250 |
+| Code Quality | `F` | 30.00 | 0.20 | avg_cc=1.29, max_cc=42, duplication=91.10%, dead_code=250 |
 | Dependency Health | `B` | 80.28 | 0.15 | dependencies=212, outdated=0, vulnerable=20, has_lockfile=False |
-| Maintainability | `F` | 0.00 | 0.15 | avg_cognitive=0.29, max_cognitive=37, fitness_violations=7, oversized_files=8 |
-| Pipeline Health | `F` | 22.00 | 0.15 | workflows=5, operational_antipatterns=20, parallel_branches=True |
-| Security | `F` | 0.00 | 0.20 | vulnerabilities=45, secrets=10, pipeline_security_findings=12 |
+| Maintainability | `F` | 0.00 | 0.15 | avg_cognitive=0.28, max_cognitive=37, fitness_violations=7, oversized_files=8 |
+| Pipeline Health | `F` | 19.00 | 0.15 | workflows=5, operational_antipatterns=21, parallel_branches=True |
+| Security | `F` | 0.00 | 0.20 | vulnerabilities=46, secrets=10, pipeline_security_findings=12 |
 | Test Coverage | `C` | 70.00 | 0.15 | coverage=unavailable, ci_test_job=True, test_files_detected=True |
 
 ## Architecture Fitness & Workspace Boundaries
@@ -168,13 +168,13 @@ Showing top 60 representative components out of 108 across 2 module group(s):
 - **[HIGH] `ATRUSS-ARCH-004` (CIRCULAR_DEPENDENCY)**: Circular dependency detected between architectural components. (GatedHandler -> UnreachableHandler -> GatedHandler)
 - **[HIGH] `ATRUSS-ARCH-004` (CIRCULAR_DEPENDENCY)**: Circular dependency detected between architectural components. (SlowHandler -> StubHandler -> SlowHandler)
 - **[HIGH] `ATRUSS-ARCH-004` (CIRCULAR_DEPENDENCY)**: Circular dependency detected between architectural components. (SynchronousLogoutHandler -> UnreachableHandler -> SynchronousLogoutHandler)
-- **[MEDIUM] `ATRUSS-ARCH-005` (COMPLEXITY_THRESHOLD)**: Repository duplication_pct (91.09) exceeds policy threshold (15.0).
+- **[MEDIUM] `ATRUSS-ARCH-005` (COMPLEXITY_THRESHOLD)**: Repository duplication_pct (91.1) exceeds policy threshold (15.0).
 - **[MEDIUM] `ATRUSS-ARCH-005` (COMPLEXITY_THRESHOLD)**: Repository max_cognitive_complexity (37.0) exceeds policy threshold (25.0).
 - **[MEDIUM] `ATRUSS-ARCH-005` (COMPLEXITY_THRESHOLD)**: Repository max_cyclomatic_complexity (42.0) exceeds policy threshold (20.0).
 
 ## Supply Chain Dependencies, Vulnerabilities & Secrets
 
-- **Dependencies Parsed**: 212 | **Vulnerabilities**: 45 | **Secrets**: 10
+- **Dependencies Parsed**: 212 | **Vulnerabilities**: 46 | **Secrets**: 10
 
 ### Known Vulnerabilities (OSV)
 - **[MEDIUM] `GHSA-59j7-ghrg-fj52`** `System.IdentityModel.Tokens.Jwt` `` (fixed: `none`, REACHABLE_FROM_RUNTIME)
@@ -226,7 +226,7 @@ Showing top 60 representative components out of 108 across 2 module group(s):
 - **[HIGH] `ATRUSS-SEC-005`** at `packages/Supabase/Supabase.Tests/CustomHttpClient/SharedHttpClientStackTests.cs:20` (`private const string ServiceKey = "sb_s***REDACTED***";`)
 - **[HIGH] `ATRUSS-SEC-005`** at `packages/Supabase/Supabase.Tests/PrivateChannel/SupabaseAuthPrivateChannelTests.cs:19` (`private const string PublishableKey = "sb_p***REDACTED***";`)
 - **[HIGH] `ATRUSS-SEC-005`** at `packages/Supabase/Supabase.Tests/QueryTableByName/NamedTableChangesTests.cs:20` (`private const string ServiceKey = "sb_s***REDACTED***";`)
-- **[HIGH] `ATRUSS-SEC-005`** at `packages/Supabase/Supabase.Tests/SupabaseClientDatabaseTests.cs:23` (`private const string ServiceKey = "sb_s***REDACTED***";`)
+- **[HIGH] `ATRUSS-SEC-005`** at `packages/Supabase/Supabase.Tests/SupabaseClientDatabaseTests.cs:24` (`private const string ServiceKey = "sb_s***REDACTED***";`)
 - **[HIGH] `ATRUSS-SEC-005`** at `packages/Supabase/Supabase.Tests/TableChanges/TableChangesTests.cs:21` (`private const string ServiceKey = "sb_s***REDACTED***";`)
 - **[HIGH] `ATRUSS-SEC-005`** at `packages/Supabase/Supabase.Tests/ThirdPartyAuth/ThirdPartyAuthTests.cs:28` (`private const string PublishableKey = "sb_p***REDACTED***";`)
 
@@ -300,9 +300,9 @@ graph TD;
   classDef atlasAlert fill:#93000a,stroke:#ffb4ab,stroke-width:1.5px,color:#ffdad6
   classDef atlasMore fill:#252a31,stroke:#8d9199,stroke-dasharray:4 4,color:#c3c6cf
   pipeline_root(["supabase/supabase-csharp (5 workflows)"]):::atlasRoot
-  subgraph sg_grp_0_Scheduled___Manual["Scheduled & Manual (3 workflows · 13 jobs)"]
+  subgraph sg_grp_0_Scheduled___Manual["Scheduled & Manual (3 workflows · 14 jobs)"]
     direction TB
-    subgraph sg_wf_0_Build_and_Test["Build and Test (9 jobs)"]
+    subgraph sg_wf_0_Build_and_Test["Build and Test (10 jobs)"]
       direction TB
       wf_0_Build_and_Test(["Trigger: Build and Test"]):::atlasWorkflow
       job_0_changes["changes"]:::atlasJob

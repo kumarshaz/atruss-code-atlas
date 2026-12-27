@@ -6,7 +6,7 @@ description: Arc42 and Pipeline report for nextcloud/documentation
 # Repository Architecture Analysis: nextcloud/documentation
 
 ## Metadata
-- **SHA**: `38e9cfb55beac3551edfe178ab104b9a57550f70`
+- **SHA**: `7f23b6ade98d4eada91b4cf0630fb0bc20b53c03`
 - **Primary Ecosystem**: Python
 
 ## Quality Metrics
@@ -31,17 +31,17 @@ description: Arc42 and Pipeline report for nextcloud/documentation
 
 ## 6-Dimension Repository Scorecard
 
-- **Overall Grade**: `F` (51.55/100)
-- **Technical Debt Score**: 48.45
-- **Estimated Remediation Effort**: 72.23h
+- **Overall Grade**: `F` (51.17/100)
+- **Technical Debt Score**: 48.83
+- **Estimated Remediation Effort**: 75.33h
 
 | Dimension | Grade | Score | Weight | Details |
 | :--- | :---: | :---: | :---: | :--- |
 | Code Quality | `C` | 71.00 | 0.20 | avg_cc=2.22, max_cc=5, duplication=58.10%, dead_code=2 |
-| Dependency Health | `B` | 85.00 | 0.15 | dependencies=39, outdated=0, vulnerable=0, has_lockfile=False |
+| Dependency Health | `B` | 82.44 | 0.15 | dependencies=39, outdated=0, vulnerable=2, has_lockfile=False |
 | Maintainability | `A` | 94.00 | 0.15 | avg_cognitive=1.22, max_cognitive=4, fitness_violations=1, oversized_files=0 |
 | Pipeline Health | `F` | 0.00 | 0.15 | workflows=20, operational_antipatterns=42, parallel_branches=True |
-| Security | `F` | 0.00 | 0.20 | vulnerabilities=0, secrets=2, pipeline_security_findings=8 |
+| Security | `F` | 0.00 | 0.20 | vulnerabilities=3, secrets=2, pipeline_security_findings=8 |
 | Test Coverage | `C` | 70.00 | 0.15 | coverage=unavailable, ci_test_job=True, test_files_detected=True |
 
 ## Architecture Fitness & Workspace Boundaries
@@ -50,7 +50,12 @@ description: Arc42 and Pipeline report for nextcloud/documentation
 
 ## Supply Chain Dependencies, Vulnerabilities & Secrets
 
-- **Dependencies Parsed**: 39 | **Vulnerabilities**: 0 | **Secrets**: 2
+- **Dependencies Parsed**: 39 | **Vulnerabilities**: 3 | **Secrets**: 2
+
+### Known Vulnerabilities (OSV)
+- **[MEDIUM] `GHSA-c3cf-rq9c-2hg9`** `docutils` `0.21.2` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-rr9w-vmjp-9cg9`** `Pillow` `13.0.0` (fixed: `none`, REACHABLE_FROM_CI)
+- **[MEDIUM] `GHSA-v94f-35v7-v735`** `docutils` `0.21.2` (fixed: `none`, UNREACHABLE_DORMANT)
 
 ### Secret Findings (Redacted)
 - **[HIGH] `ATRUSS-SEC-005`** at `developer_manual/client_apis/LoginFlow/index.rst:137` (`"token":"mQUY***REDACTED***",`)

@@ -90,17 +90,17 @@ graph TD;
 
 ## 6-Dimension Repository Scorecard
 
-- **Overall Grade**: `D` (66.49/100)
-- **Technical Debt Score**: 33.51
-- **Estimated Remediation Effort**: 179.17h
+- **Overall Grade**: `D` (66.50/100)
+- **Technical Debt Score**: 33.50
+- **Estimated Remediation Effort**: 178.16h
 
 | Dimension | Grade | Score | Weight | Details |
 | :--- | :---: | :---: | :---: | :--- |
 | Code Quality | `C` | 72.00 | 0.20 | avg_cc=3.00, max_cc=17, duplication=98.95%, dead_code=0 |
-| Dependency Health | `A` | 97.27 | 0.15 | dependencies=1062, outdated=0, vulnerable=58, has_lockfile=True |
+| Dependency Health | `A` | 97.32 | 0.15 | dependencies=1062, outdated=0, vulnerable=57, has_lockfile=True |
 | Maintainability | `B` | 89.00 | 0.15 | avg_cognitive=2.24, max_cognitive=18, fitness_violations=1, oversized_files=1 |
 | Pipeline Health | `A` | 91.00 | 0.15 | workflows=4, operational_antipatterns=3, parallel_branches=False |
-| Security | `F` | 0.00 | 0.20 | vulnerabilities=145, secrets=0, pipeline_security_findings=1 |
+| Security | `F` | 0.00 | 0.20 | vulnerabilities=144, secrets=0, pipeline_security_findings=1 |
 | Test Coverage | `C` | 70.00 | 0.15 | coverage=unavailable, ci_test_job=True, test_files_detected=False |
 
 ## Architecture Fitness & Workspace Boundaries
@@ -109,7 +109,7 @@ graph TD;
 
 ## Supply Chain Dependencies, Vulnerabilities & Secrets
 
-- **Dependencies Parsed**: 1062 | **Vulnerabilities**: 145 | **Secrets**: 0
+- **Dependencies Parsed**: 1062 | **Vulnerabilities**: 144 | **Secrets**: 0
 
 ### Known Vulnerabilities (OSV)
 - **[MEDIUM] `GHSA-23c5-xmqv-rm74`** `minimatch` `3.1.2` (fixed: `none`, UNREACHABLE_DORMANT)

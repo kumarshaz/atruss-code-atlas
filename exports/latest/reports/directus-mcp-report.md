@@ -56,17 +56,17 @@ graph TD;
 
 ## 6-Dimension Repository Scorecard
 
-- **Overall Grade**: `F` (44.15/100)
-- **Technical Debt Score**: 55.85
-- **Estimated Remediation Effort**: 147.16h
+- **Overall Grade**: `F` (44.13/100)
+- **Technical Debt Score**: 55.87
+- **Estimated Remediation Effort**: 149.16h
 
 | Dimension | Grade | Score | Weight | Details |
 | :--- | :---: | :---: | :---: | :--- |
 | Code Quality | `F` | 45.52 | 0.20 | avg_cc=4.12, max_cc=32, duplication=63.48%, dead_code=0 |
-| Dependency Health | `A` | 96.62 | 0.15 | dependencies=474, outdated=0, vulnerable=32, has_lockfile=True |
+| Dependency Health | `A` | 96.52 | 0.15 | dependencies=474, outdated=0, vulnerable=33, has_lockfile=True |
 | Maintainability | `F` | 57.00 | 0.15 | avg_cognitive=4.41, max_cognitive=59, fitness_violations=3, oversized_files=0 |
 | Pipeline Health | `F` | 40.00 | 0.15 | workflows=0 |
-| Security | `F` | 0.00 | 0.20 | vulnerabilities=116, secrets=0, pipeline_security_findings=0 |
+| Security | `F` | 0.00 | 0.20 | vulnerabilities=118, secrets=0, pipeline_security_findings=0 |
 | Test Coverage | `F` | 40.00 | 0.15 | coverage=unavailable, ci_test_job=False, test_files_detected=False |
 
 ## Architecture Fitness & Workspace Boundaries
@@ -77,7 +77,7 @@ graph TD;
 
 ## Supply Chain Dependencies, Vulnerabilities & Secrets
 
-- **Dependencies Parsed**: 474 | **Vulnerabilities**: 116 | **Secrets**: 0
+- **Dependencies Parsed**: 474 | **Vulnerabilities**: 118 | **Secrets**: 0
 
 ### Known Vulnerabilities (OSV)
 - **[MEDIUM] `GHSA-23c5-xmqv-rm74`** `minimatch` `3.1.2` (fixed: `none`, UNREACHABLE_DORMANT)
@@ -109,6 +109,7 @@ graph TD;
 - **[MEDIUM] `GHSA-58qx-3vcg-4xpx`** `ws` `8.18.1` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-5p4m-2wfm-xmqj`** `js-yaml` `4.1.0` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-6688-9rhm-gjv2`** `dompurify` `3.2.5` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-67xj-gfww-g738`** `postcss-selector-parser` `6.1.2` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-68fv-2mgg-jv7q`** `source-map-js` `1.2.1` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-6g55-p6wh-862q`** `postcss` `8.5.3` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-6j4f-fj2g-mc7p`** `brace-expansion` `1.1.11` (fixed: `none`, UNREACHABLE_DORMANT)
@@ -119,7 +120,6 @@ graph TD;
 - **[MEDIUM] `GHSA-6prh-2h8m-c8cw`** `@modelcontextprotocol/sdk` `1.10.2` (fixed: `none`, REACHABLE_FROM_RUNTIME)
 - **[MEDIUM] `GHSA-6rw7-vpxm-498p`** `qs` `6.13.0` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-6rw7-vpxm-498p`** `qs` `6.14.0` (fixed: `none`, UNREACHABLE_DORMANT)
-- **[MEDIUM] `GHSA-73wf-gq98-2v4g`** `browserslist` `4.24.4` (fixed: `none`, UNREACHABLE_DORMANT)
 
 ### Inventory Sample
 - `@directus/eslint-config` `0.1.0` (npm, `package.json`)

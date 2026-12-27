@@ -1,18 +1,18 @@
 {
   "repository": "supabase/supavisor",
-  "sha": "8429150bee4ccb8b5518e45cd3a4f5a8f63b117d",
+  "sha": "a51e2e35493fe4107fcfa0befe5c3d3889d37d7a",
   "ecosystem": "Elixir",
   "metrics": {
-    "files_analyzed": 367,
-    "loc": 55611,
-    "sloc": 43348,
+    "files_analyzed": 369,
+    "loc": 55916,
+    "sloc": 43578,
     "component_count": 254,
     "avg_cyclomatic_complexity": 2.73,
     "max_cyclomatic_complexity": 16,
     "ast_engine": "tree-sitter",
     "avg_cognitive_complexity": 2.67,
     "max_cognitive_complexity": 23,
-    "duplication_pct": 3.97,
+    "duplication_pct": 3.94,
     "dead_code_count": 1,
     "dead_code_symbols": [
       {
@@ -139,7 +139,7 @@
         "confidence": 0.5
       }
     ],
-    "test_file_count": 164,
+    "test_file_count": 165,
     "framework": "Phoenix",
     "fitness_passed": true,
     "fitness_violation_count": 0
@@ -1344,7 +1344,6 @@
       "name": "Release on Dockerhub",
       "triggers": [
         "push",
-        "release",
         "workflow_dispatch"
       ],
       "jobs": {
@@ -1361,10 +1360,9 @@
               "id": "version",
               "env": {
                 "EVENT_NAME": "${{ github.event_name }}",
-                "INPUT_VERSION": "${{ inputs.version }}",
-                "RELEASE_TAG": "${{ github.event.release.tag_name }}"
+                "INPUT_VERSION": "${{ inputs.version }}"
               },
-              "run": "if [ \"$EVENT_NAME\" = \"workflow_dispatch\" ]; then\n  version=\"${INPUT_VERSION#v}\"\nelif [ \"$EVENT_NAME\" = \"release\" ]; then\n  version=\"${RELEASE_TAG#v}\"\nelse\n  version=\"${GITHUB_REF_NAME#v}\"\nfi\nif ! printf '%s' \"$version\" | grep -Eq '^[0-9]+\\.[0-9]+\\.[0-9]+(-[0-9A-Za-z.]+)?$'; then\n  echo \"::error::'$version' does not look like a release version (expected e.g. 2.9.8 or 2.9.6-rc.0)\"\n  exit 1\nfi\necho \"version=$version\" >> \"$GITHUB_OUTPUT\"\n"
+              "run": "if [ \"$EVENT_NAME\" = \"workflow_dispatch\" ]; then\n  version=\"${INPUT_VERSION#v}\"\nelse\n  version=\"${GITHUB_REF_NAME#v}\"\nfi\nif ! printf '%s' \"$version\" | grep -Eq '^[0-9]+\\.[0-9]+\\.[0-9]+(-[0-9A-Za-z.]+)?$'; then\n  echo \"::error::'$version' does not look like a release version (expected e.g. 2.9.8 or 2.9.6-rc.0)\"\n  exit 1\nfi\necho \"version=$version\" >> \"$GITHUB_OUTPUT\"\n"
             },
             {
               "uses": "actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd",
@@ -1384,9 +1382,10 @@
               "env": {
                 "INPUT_ELIXIR_VERSION": "${{ inputs.elixir_version }}",
                 "INPUT_OTP_VERSION": "${{ inputs.otp_version }}",
-                "INPUT_DEBIAN_VERSION": "${{ inputs.debian_version }}"
+                "INPUT_DEBIAN_VERSION": "${{ inputs.debian_version }}",
+                "VERSION_TO_PUBLISH": "${{ steps.version.outputs.version }}"
               },
-              "run": "elixir_default=\"\"\notp_default=\"\"\nif [ -f .tool-versions ]; then\n  elixir_default=\"$(awk '$1==\"elixir\"{print $2}' .tool-versions | sed -E 's/-otp-[0-9]+$//')\"\n  otp_default=\"$(awk '$1==\"erlang\"{print $2}' .tool-versions)\"\nfi\nelixir_version=\"${INPUT_ELIXIR_VERSION:-$elixir_default}\"\notp_version=\"${INPUT_OTP_VERSION:-$otp_default}\"\n# An explicit override deliberately builds the tag on a toolchain it\n# does not record, so disarm the Dockerfile's .tool-versions guard.\n# Harmless on tags predating that ARG: an unused build-arg is only a\n# buildx warning.\ntool_versions_check=strict\nif [ -n \"$INPUT_ELIXIR_VERSION\" ] || [ -n \"$INPUT_OTP_VERSION\" ]; then\n  tool_versions_check=off\nfi\n{\n  echo \"build_args<<BUILD_ARGS\"\n  if [ -n \"$elixir_version\" ]; then echo \"ELIXIR_VERSION=$elixir_version\"; fi\n  if [ -n \"$otp_version\" ]; then echo \"OTP_VERSION=$otp_version\"; fi\n  if [ -n \"$INPUT_DEBIAN_VERSION\" ]; then echo \"DEBIAN_VERSION=$INPUT_DEBIAN_VERSION\"; fi\n  echo \"TOOL_VERSIONS_CHECK=$tool_versions_check\"\n  echo \"BUILD_ARGS\"\n} >> \"$GITHUB_OUTPUT\"\n"
+              "run": "elixir_default=\"\"\notp_default=\"\"\nif [ -f .tool-versions ]; then\n  elixir_default=\"$(awk '$1==\"elixir\"{print $2}' .tool-versions | sed -E 's/-otp-[0-9]+$//')\"\n  otp_default=\"$(awk '$1==\"erlang\"{print $2}' .tool-versions)\"\nfi\nelixir_version=\"${INPUT_ELIXIR_VERSION:-$elixir_default}\"\notp_version=\"${INPUT_OTP_VERSION:-$otp_default}\"\n# An explicit override deliberately builds the tag on a toolchain it\n# does not record, so disarm the Dockerfile's .tool-versions guard.\n# Harmless on tags predating that ARG: an unused build-arg is only a\n# buildx warning.\ntool_versions_check=strict\nif [ -n \"$INPUT_ELIXIR_VERSION\" ] || [ -n \"$INPUT_OTP_VERSION\" ]; then\n  tool_versions_check=off\nfi\n{\n  echo \"build_args<<BUILD_ARGS\"\n  if [ -n \"$elixir_version\" ]; then echo \"ELIXIR_VERSION=$elixir_version\"; fi\n  if [ -n \"$otp_version\" ]; then echo \"OTP_VERSION=$otp_version\"; fi\n  if [ -n \"$INPUT_DEBIAN_VERSION\" ]; then echo \"DEBIAN_VERSION=$INPUT_DEBIAN_VERSION\"; fi\n  echo \"TOOL_VERSIONS_CHECK=$tool_versions_check\"\n  echo \"BUILD_ARGS\"\n} >> \"$GITHUB_OUTPUT\"\n\n# Record what the image is built on. With overrides, the Dockerfile\n# at the tag does not say, and this summary is the only place in the\n# run that does without reading the logs.\ndockerfile_default() {\n  sed -nE \"s/^ARG $1=\\\"?([^\\\"]*)\\\"?\\$/\\1/p\" Dockerfile | head -n1\n}\nrow() {\n  # name, override input, .tool-versions value\n  if [ -n \"$2\" ]; then\n    echo \"| \\`$1\\` | \\`$2\\` | **dispatch override** |\"\n  elif [ -n \"$3\" ]; then\n    echo \"| \\`$1\\` | \\`$3\\` | \\`.tool-versions\\` at the tag |\"\n  else\n    echo \"| \\`$1\\` | \\`$(dockerfile_default \"$1\")\\` | Dockerfile default at the tag |\"\n  fi\n}\n{\n  echo \"## Image build inputs for \\`v$VERSION_TO_PUBLISH\\`\"\n  echo\n  echo \"| Build-arg | Value | Source |\"\n  echo \"| --- | --- | --- |\"\n  row ELIXIR_VERSION \"$INPUT_ELIXIR_VERSION\" \"$elixir_default\"\n  row OTP_VERSION \"$INPUT_OTP_VERSION\" \"$otp_default\"\n  row DEBIAN_VERSION \"$INPUT_DEBIAN_VERSION\" \"\"\n  echo \"| \\`TOOL_VERSIONS_CHECK\\` | \\`$tool_versions_check\\` | set by this workflow |\"\n  if [ -n \"$INPUT_ELIXIR_VERSION$INPUT_OTP_VERSION$INPUT_DEBIAN_VERSION\" ]; then\n    echo\n    echo \"> [!WARNING]\"\n    echo \"> This image is built with dispatch overrides. The files at tag \\`v$VERSION_TO_PUBLISH\\` do not record them. Add the values above to the release notes.\"\n  fi\n} >> \"$GITHUB_STEP_SUMMARY\"\n"
             }
           ]
         },
@@ -1550,8 +1549,8 @@
           "message": "HIGH: Job 'build_image' performs deployment without an upstream test job in its 'needs:' chain.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/publish_docker.yml",
-          "start_line": 98,
-          "end_line": 133,
+          "start_line": 131,
+          "end_line": 166,
           "remediation": "Add a 'needs:' dependency on a test or verification job before executing deployment steps."
         },
         {
@@ -1561,8 +1560,8 @@
           "message": "HIGH: Job 'publish' performs deployment without an upstream test job in its 'needs:' chain.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/publish_docker.yml",
-          "start_line": 150,
-          "end_line": 156,
+          "start_line": 183,
+          "end_line": 189,
           "remediation": "Add a 'needs:' dependency on a test or verification job before executing deployment steps."
         },
         {
@@ -1573,7 +1572,7 @@
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/publish_docker.yml",
           "start_line": 3,
-          "end_line": 26,
+          "end_line": 24,
           "remediation": "Declare explicit least-privilege 'permissions:' (for example, contents: read) at the workflow or job level."
         },
         {
@@ -1583,8 +1582,8 @@
           "message": "Job 'settings' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/publish_docker.yml",
-          "start_line": 29,
-          "end_line": 97,
+          "start_line": 32,
+          "end_line": 130,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         },
         {
@@ -1594,8 +1593,8 @@
           "message": "Job 'merge_manifest' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/publish_docker.yml",
-          "start_line": 135,
-          "end_line": 149,
+          "start_line": 168,
+          "end_line": 182,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         }
       ],
@@ -2188,6 +2187,12 @@
       "name": "syn_handler",
       "type": "module",
       "file": "lib/supavisor/syn_handler.ex",
+      "line": 1
+    },
+    {
+      "name": "tcp_info",
+      "type": "module",
+      "file": "lib/supavisor/tcp_info.ex",
       "line": 1
     },
     {
@@ -3391,12 +3396,6 @@
       "line": 1
     },
     {
-      "name": "postgres_switching_test",
-      "type": "module",
-      "file": "test/integration/postgres_switching_test.exs",
-      "line": 1
-    },
-    {
       "name": "lib",
       "type": "module",
       "file": "native/pgparser/src/lib.rs",
@@ -3423,17 +3422,17 @@
     }
   ],
   "scorecard": {
-    "overall_score": 56.66,
+    "overall_score": 56.67,
     "overall_grade": "F",
-    "technical_debt_score": 43.34,
-    "remediation_hours": 86.88,
+    "technical_debt_score": 43.33,
+    "remediation_hours": 86.87,
     "dimensions": {
       "code_quality": {
         "name": "Code Quality",
-        "score": 90.55,
+        "score": 90.59,
         "grade": "A",
         "weight": 0.2,
-        "details": "avg_cc=2.73, max_cc=16, duplication=3.97%, dead_code=1"
+        "details": "avg_cc=2.73, max_cc=16, duplication=3.94%, dead_code=1"
       },
       "security": {
         "name": "Security",
@@ -5911,35 +5910,35 @@
   "fitness_violations": [],
   "code_to_cloud_edges": [
     {
-      "source": "260b95a8-9419-46db-9a76-0d09c2b99729",
+      "source": "a86f0e66-89f3-4ac6-ba8b-1de1f543c282",
       "source_type": "code_module",
       "target": "publish_docker.yml#build_image",
       "target_type": "ci_job",
       "relationship": "BUILT_BY"
     },
     {
-      "source": "260b95a8-9419-46db-9a76-0d09c2b99729",
+      "source": "a86f0e66-89f3-4ac6-ba8b-1de1f543c282",
       "source_type": "code_module",
       "target": "Dockerfile",
       "target_type": "container",
       "relationship": "PACKAGED_BY"
     },
     {
-      "source": "260b95a8-9419-46db-9a76-0d09c2b99729",
+      "source": "a86f0e66-89f3-4ac6-ba8b-1de1f543c282",
       "source_type": "code_module",
       "target": "docker-compose.db.yml",
       "target_type": "container",
       "relationship": "PACKAGED_BY"
     },
     {
-      "source": "260b95a8-9419-46db-9a76-0d09c2b99729",
+      "source": "a86f0e66-89f3-4ac6-ba8b-1de1f543c282",
       "source_type": "code_module",
       "target": "docker-compose.jit.yml",
       "target_type": "container",
       "relationship": "PACKAGED_BY"
     },
     {
-      "source": "260b95a8-9419-46db-9a76-0d09c2b99729",
+      "source": "a86f0e66-89f3-4ac6-ba8b-1de1f543c282",
       "source_type": "code_module",
       "target": "docker-compose.yml",
       "target_type": "container",

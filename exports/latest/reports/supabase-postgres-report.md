@@ -6,7 +6,7 @@ description: Arc42 and Pipeline report for supabase/postgres
 # Repository Architecture Analysis: supabase/postgres
 
 ## Metadata
-- **SHA**: `133d1efa1a85dca4d7e7f13621b369bb3150c76b`
+- **SHA**: `b097f868123dd2673b2de1b434cf2064ebbad5a8`
 - **Primary Ecosystem**: Go
 
 ## Quality Metrics
@@ -33,7 +33,7 @@ description: Arc42 and Pipeline report for supabase/postgres
 
 ## Context
 - **Repository**: `supabase/postgres`
-- **SHA**: `133d1efa1a85dca4d7e7f13621b369bb3150c76b`
+- **SHA**: `b097f868123dd2673b2de1b434cf2064ebbad5a8`
 - **Ecosystem**: Go
 - **Framework**: Go Service
 
@@ -130,15 +130,15 @@ graph TD;
 
 - **Overall Grade**: `F` (57.71/100)
 - **Technical Debt Score**: 42.29
-- **Estimated Remediation Effort**: 263.07h
+- **Estimated Remediation Effort**: 256.07h
 
 | Dimension | Grade | Score | Weight | Details |
 | :--- | :---: | :---: | :---: | :--- |
 | Code Quality | `A` | 100.00 | 0.20 | avg_cc=0.00, max_cc=0, duplication=0.00%, dead_code=0 |
 | Dependency Health | `B` | 81.43 | 0.15 | dependencies=70, outdated=0, vulnerable=5, has_lockfile=False |
 | Maintainability | `A` | 100.00 | 0.15 | avg_cognitive=0.00, max_cognitive=0, fitness_violations=0, oversized_files=0 |
-| Pipeline Health | `F` | 0.00 | 0.15 | workflows=23, operational_antipatterns=61, parallel_branches=True |
-| Security | `F` | 0.00 | 0.20 | vulnerabilities=10, secrets=10, pipeline_security_findings=114 |
+| Pipeline Health | `F` | 0.00 | 0.15 | workflows=21, operational_antipatterns=59, parallel_branches=True |
+| Security | `F` | 0.00 | 0.20 | vulnerabilities=10, secrets=10, pipeline_security_findings=110 |
 | Test Coverage | `C` | 70.00 | 0.15 | coverage=unavailable, ci_test_job=True, test_files_detected=True |
 
 ## Supply Chain Dependencies, Vulnerabilities & Secrets
@@ -159,7 +159,7 @@ graph TD;
 
 ### Secret Findings (Redacted)
 - **[HIGH] `ATRUSS-SEC-005`** at `.github/actions/install-nix/setup-nix.sh:34` (`extra-trusted-public-keys = nix-***REDACTED***`)
-- **[HIGH] `ATRUSS-SEC-005`** at `ansible/files/admin_api_scripts/pg_upgrade_scripts/initiate.sh:489` (`extra-trusted-public-keys = nix-***REDACTED***`)
+- **[HIGH] `ATRUSS-SEC-005`** at `ansible/files/admin_api_scripts/pg_upgrade_scripts/initiate.sh:538` (`extra-trusted-public-keys = nix-***REDACTED***`)
 - **[HIGH] `ATRUSS-SEC-005`** at `nix/packages/build-qemu-image/user-data-cloudimg:6` (`hashed_passwd: "$6$c***REDACTED***"`)
 - **[HIGH] `ATRUSS-SEC-005`** at `nix/packages/build-qemu-image/user-data-cloudimg:9` (`hashed_passwd: "$6$c***REDACTED***"`)
 - **[HIGH] `ATRUSS-SEC-005`** at `nix/tests/expected/z_15_pgjwt.out:18` (`token := 'eyJh***REDACTED***',`)
@@ -262,7 +262,7 @@ graph TD;
   classDef atlasTarget fill:#005227,stroke:#8bd99b,stroke-width:1.5px,color:#a7f6b6
   classDef atlasAlert fill:#93000a,stroke:#ffb4ab,stroke-width:1.5px,color:#ffdad6
   classDef atlasMore fill:#252a31,stroke:#8d9199,stroke-dasharray:4 4,color:#c3c6cf
-  pipeline_root(["supabase/postgres (23 workflows)"]):::atlasRoot
+  pipeline_root(["supabase/postgres (21 workflows)"]):::atlasRoot
   subgraph sg_grp_0_Release___Deploy["Release & Deploy (9 workflows · 27 jobs)"]
     direction TB
     subgraph sg_wf_4_Release_all_major_versions_on_Dockerhub["Release all major versions on Dockerhub (6 jobs)"]
@@ -303,6 +303,15 @@ graph TD;
   end
   subgraph sg_grp_1_CI___Verification["CI & Verification (5 workflows · 15 jobs)"]
     direction TB
+    subgraph sg_wf_7_Mirror_PostgREST["Mirror PostgREST (2 jobs)"]
+      direction TB
+      wf_7_Mirror_PostgREST(["Trigger: Mirror PostgREST"]):::atlasWorkflow
+      job_7_version["version"]:::atlasJob
+      job_7_mirror["mirror"]:::atlasJob
+      wf_7_Mirror_PostgREST --> job_7_version
+      job_7_version --> job_7_mirror
+    end
+    pipeline_root --> wf_7_Mirror_PostgREST
     subgraph sg_wf_10_Nix_CI_for_one_system["Nix CI for one system (8 jobs)"]
       direction TB
       wf_10_Nix_CI_for_one_system(["Trigger: Nix CI for one system"]):::atlasWorkflow
@@ -320,37 +329,28 @@ graph TD;
       wf_20_Testinfra_Integration_Tests(["Trigger: Testinfra Integration Tests"]):::atlasWorkflow
       job_20_gen_matrix["gen-matrix"]:::atlasJob
       job_20_ami["ami"]:::atlasJob
-      job_20_report_disk_usage["report-disk-usage"]:::atlasJob
       wf_20_Testinfra_Integration_Tests --> job_20_gen_matrix
       job_20_gen_matrix --> job_20_ami
-      job_20_ami --> job_20_report_disk_usage
     end
     pipeline_root --> wf_20_Testinfra_Integration_Tests
   end
   subgraph sg_grp_2_Scheduled___Manual["Scheduled & Manual (5 workflows · 12 jobs)"]
     direction TB
-    subgraph sg_wf_2_CLI_Smoke_Test["CLI Smoke Test (3 jobs)"]
-      direction TB
-      wf_2_CLI_Smoke_Test(["Trigger: CLI Smoke Test"]):::atlasWorkflow
-      job_2_check_changes["check-changes"]:::atlasJob
-      wf_2_CLI_Smoke_Test --> job_2_check_changes
-    end
+    wf_2_CLI_Smoke_Test["CLI Smoke Test (3 jobs)"]:::atlasWorkflow
     pipeline_root --> wf_2_CLI_Smoke_Test
     wf_9_CI["CI (5 jobs)"]:::atlasWorkflow
     pipeline_root --> wf_9_CI
   end
-  subgraph sg_grp_3_Security___Governance["Security & Governance (3 workflows · 4 jobs)"]
-    direction TB
-    wf_1_Cleanup_Stale_Build_Resources["Cleanup Stale Build Resources (2 jobs)"]:::atlasWorkflow
-    pipeline_root --> wf_1_Cleanup_Stale_Build_Resources
-    wf_22_Update_Flake_Lock["Update Flake Lock (1 jobs)"]:::atlasWorkflow
-    pipeline_root --> wf_22_Update_Flake_Lock
-  end
-  subgraph sg_grp_4_Automation___Other["Automation & Other (1 workflows · 1 jobs)"]
+  subgraph sg_grp_3_Automation___Other["Automation & Other (1 workflows · 1 jobs)"]
     direction TB
     wf_12_public_integration_doorbell["public-integration-doorbell (1 jobs)"]:::atlasWorkflow
     pipeline_root --> wf_12_public_integration_doorbell
   end
-  wf_more["+13 more workflows"]:::atlasMore
+  subgraph sg_grp_4_Security___Governance["Security & Governance (1 workflows · 2 jobs)"]
+    direction TB
+    wf_1_Cleanup_Stale_Build_Resources["Cleanup Stale Build Resources (2 jobs)"]:::atlasWorkflow
+    pipeline_root --> wf_1_Cleanup_Stale_Build_Resources
+  end
+  wf_more["+11 more workflows"]:::atlasMore
   pipeline_root --> wf_more
 ```

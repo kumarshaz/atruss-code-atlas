@@ -6,7 +6,7 @@ description: Arc42 and Pipeline report for nextcloud/user_oidc
 # Repository Architecture Analysis: nextcloud/user_oidc
 
 ## Metadata
-- **SHA**: `9c0b0a44621e0c937a69e6baa3513c3575345df9`
+- **SHA**: `aa39e47038f9ebe9800613c958878e60447169a6`
 - **Primary Ecosystem**: PHP
 
 ## Quality Metrics
@@ -33,7 +33,7 @@ description: Arc42 and Pipeline report for nextcloud/user_oidc
 
 ## Context
 - **Repository**: `nextcloud/user_oidc`
-- **SHA**: `9c0b0a44621e0c937a69e6baa3513c3575345df9`
+- **SHA**: `aa39e47038f9ebe9800613c958878e60447169a6`
 - **Ecosystem**: PHP
 - **Framework**: Symfony
 
@@ -162,20 +162,20 @@ Showing top 60 representative components out of 112 across 6 module group(s):
 
 - **Overall Grade**: `D` (60.37/100)
 - **Technical Debt Score**: 39.63
-- **Estimated Remediation Effort**: 63.41h
+- **Estimated Remediation Effort**: 68.41h
 
 | Dimension | Grade | Score | Weight | Details |
 | :--- | :---: | :---: | :---: | :--- |
 | Code Quality | `A` | 100.00 | 0.20 | avg_cc=0.00, max_cc=0, duplication=0.00%, dead_code=0 |
-| Dependency Health | `A` | 99.12 | 0.15 | dependencies=1247, outdated=0, vulnerable=22, has_lockfile=True |
+| Dependency Health | `A` | 99.12 | 0.15 | dependencies=1245, outdated=0, vulnerable=22, has_lockfile=True |
 | Maintainability | `A` | 100.00 | 0.15 | avg_cognitive=0.00, max_cognitive=0, fitness_violations=0, oversized_files=0 |
 | Pipeline Health | `F` | 0.00 | 0.15 | workflows=15, operational_antipatterns=29, parallel_branches=True |
-| Security | `F` | 0.00 | 0.20 | vulnerabilities=17, secrets=3, pipeline_security_findings=6 |
+| Security | `F` | 0.00 | 0.20 | vulnerabilities=22, secrets=3, pipeline_security_findings=6 |
 | Test Coverage | `C` | 70.00 | 0.15 | coverage=unavailable, ci_test_job=True, test_files_detected=True |
 
 ## Supply Chain Dependencies, Vulnerabilities & Secrets
 
-- **Dependencies Parsed**: 1247 | **Vulnerabilities**: 17 | **Secrets**: 3
+- **Dependencies Parsed**: 1245 | **Vulnerabilities**: 22 | **Secrets**: 3
 
 ### Known Vulnerabilities (OSV)
 - **[MEDIUM] `GHSA-27r3-jxmh-p828`** `body-parser` `2.3.0` (fixed: `none`, UNREACHABLE_DORMANT)
@@ -186,15 +186,20 @@ Showing top 60 representative components out of 112 across 6 module group(s):
 - **[MEDIUM] `GHSA-2wm5-q62r-hmrv`** `colord` `2.9.3` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-2x45-7fc3-mxwq`** `firebase/php-jwt` `7` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-37g9-w4hg-h9qr`** `ws` `8.21.3` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-42h4-gpjh-8xhf`** `domutils` `3.2.2` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-474x-hrwr-fgx4`** `fast-xml-parser` `4.5.7` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-477h-4r7f-fvrx`** `pbkdf2` `3.1.5` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-5pwf-qwq7-cwxj`** `domutils` `3.2.2` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-67qx-9g9r-35qr`** `domutils` `3.2.2` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-7cfw-w2rf-f3jc`** `fast-xml-parser` `4.5.7` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-848j-6mx2-7j84`** `elliptic` `6.6.1` (fixed: `none`, UNREACHABLE_DORMANT)
-- **[MEDIUM] `GHSA-c6wh-w8c3-cv3g`** `glob` `7.2.3` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-c859-jr93-m5j4`** `minimatch` `9.0.9` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-f3vc-4w2g-4762`** `domutils` `3.2.2` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-g3ch-rx76-35fx`** `vue-template-compiler` `2.7.16` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-g3ch-rx76-35fx`** `vue-template-compiler` `2.7.16` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-g3hv-75wg-m249`** `minimatch` `9.0.9` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-pvqx-4ghw-x6gp`** `domutils` `3.2.2` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-qx47-vpjg-465w`** `domutils` `3.2.2` (fixed: `none`, UNREACHABLE_DORMANT)
 
 ### Secret Findings (Redacted)
 - **[HIGH] `ATRUSS-SEC-005`** at `l10n/ja.js:13` (`"Failed to decrypt the ID4ME provider client secret" : "ID4M***REDACTED***",`)
@@ -232,7 +237,7 @@ Showing top 60 representative components out of 112 across 6 module group(s):
 - `@nextcloud/vue` `9.15.0` (npm, `package.json`)
 - `@nextcloud/webpack-vue-config` `7.1.0` (npm, `package-lock.json`)
 - `@nextcloud/webpack-vue-config` `7.1.0` (npm, `package.json`)
-- ... (+1217 more dependencies)
+- ... (+1215 more dependencies)
 
 ## Section 7: Code-to-Cloud Deployment Traceability
 

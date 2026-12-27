@@ -6,7 +6,7 @@ description: Arc42 and Pipeline report for owncloud/richdocuments
 # Repository Architecture Analysis: owncloud/richdocuments
 
 ## Metadata
-- **SHA**: `adfe34624f7c4ef65f8a64e62d191ad9b641137b`
+- **SHA**: `1fd2ff17122114d451175e0e3aa5ac2b1e92d620`
 - **Primary Ecosystem**: PHP
 
 ## Quality Metrics
@@ -33,7 +33,7 @@ description: Arc42 and Pipeline report for owncloud/richdocuments
 
 ## Context
 - **Repository**: `owncloud/richdocuments`
-- **SHA**: `adfe34624f7c4ef65f8a64e62d191ad9b641137b`
+- **SHA**: `1fd2ff17122114d451175e0e3aa5ac2b1e92d620`
 - **Ecosystem**: PHP
 - **Framework**: Symfony
 
@@ -133,47 +133,51 @@ graph TD;
 
 ## 6-Dimension Repository Scorecard
 
-- **Overall Grade**: `C` (72.19/100)
-- **Technical Debt Score**: 27.81
-- **Estimated Remediation Effort**: 33.95h
+- **Overall Grade**: `C` (72.18/100)
+- **Technical Debt Score**: 27.82
+- **Estimated Remediation Effort**: 37.95h
 
 | Dimension | Grade | Score | Weight | Details |
 | :--- | :---: | :---: | :---: | :--- |
 | Code Quality | `A` | 100.00 | 0.20 | avg_cc=0.00, max_cc=0, duplication=0.00%, dead_code=0 |
-| Dependency Health | `A` | 98.90 | 0.15 | dependencies=589, outdated=0, vulnerable=13, has_lockfile=True |
+| Dependency Health | `A` | 98.88 | 0.15 | dependencies=582, outdated=0, vulnerable=13, has_lockfile=True |
 | Maintainability | `A` | 100.00 | 0.15 | avg_cognitive=0.00, max_cognitive=0, fitness_violations=0, oversized_files=0 |
 | Pipeline Health | `C` | 79.00 | 0.15 | workflows=6, operational_antipatterns=3, parallel_branches=True |
-| Security | `F` | 0.00 | 0.20 | vulnerabilities=24, secrets=0, pipeline_security_findings=0 |
+| Security | `F` | 0.00 | 0.20 | vulnerabilities=28, secrets=0, pipeline_security_findings=0 |
 | Test Coverage | `C` | 70.00 | 0.15 | coverage=unavailable, ci_test_job=True, test_files_detected=True |
 
 ## Supply Chain Dependencies, Vulnerabilities & Secrets
 
-- **Dependencies Parsed**: 589 | **Vulnerabilities**: 24 | **Secrets**: 0
+- **Dependencies Parsed**: 582 | **Vulnerabilities**: 28 | **Secrets**: 0
 
 ### Known Vulnerabilities (OSV)
 - **[MEDIUM] `GHSA-27r3-jxmh-p828`** `body-parser` `1.20.8` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-2xp8-p559-r942`** `css-what` `6.2.2` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-37g9-w4hg-h9qr`** `ws` `8.21.3` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-42h4-gpjh-8xhf`** `domutils` `3.2.2` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-4x64-245j-54h4`** `css-what` `6.2.2` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-5pwf-qwq7-cwxj`** `domutils` `3.2.2` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-67qx-9g9r-35qr`** `domutils` `3.2.2` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-73rr-hh4g-fpgx`** `diff` `7.0.0` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-94pj-82f3-465w`** `guzzlehttp/guzzle` `7.12` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-9j36-46c5-8qff`** `css-what` `6.2.2` (fixed: `none`, UNREACHABLE_DORMANT)
-- **[MEDIUM] `GHSA-c6wh-w8c3-cv3g`** `glob` `7.2.3` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-c8pq-854x-25q2`** `engine.io` `6.6.10` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-cwxw-98qj-8qjx`** `guzzlehttp/guzzle` `7.12` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-f283-ghqc-fg79`** `guzzlehttp/guzzle` `7.12` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-f3vc-4w2g-4762`** `domutils` `3.2.2` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-f7vp-7xgx-4w4r`** `guzzlehttp/guzzle` `7.12` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-g446-98w2-8p5w`** `guzzlehttp/guzzle` `7.12` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-h95v-h523-3mw8`** `guzzlehttp/guzzle` `7.12` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-hmqg-cxww-wqhq`** `squizlabs/php_codesniffer` `3.7` (fixed: `none`, UNREACHABLE_DORMANT)
-- **[MEDIUM] `GHSA-p4f5-76q4-ffq7`** `vite` `6.4.5` (fixed: `none`, UNREACHABLE_DORMANT)
-- **[MEDIUM] `GHSA-p4f5-76q4-ffq7`** `vite` `6.4.5` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-pvqx-4ghw-x6gp`** `domutils` `3.2.2` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-qx47-vpjg-465w`** `domutils` `3.2.2` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-rfgr-cjwv-66j6`** `semver` `6.3.1` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-rfgr-cjwv-66j6`** `semver` `7.8.5` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-v5mv-p594-2x33`** `guzzlehttp/guzzle` `7.12` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-v775-f652-7rv6`** `engine.io` `6.6.10` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-vvj3-c3rp-c85p`** `phpunit/phpunit` `9.6` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-wm3w-8rrp-j577`** `guzzlehttp/guzzle` `7.12` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-wp8c-jm64-5g84`** `parse5` `7.3.0` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-wpwq-4j6v-78m3`** `guzzlehttp/guzzle` `7.12` (fixed: `none`, UNREACHABLE_DORMANT)
 
 ### Inventory Sample
@@ -202,12 +206,12 @@ graph TD;
 - `@ownclouders/tsconfig` `0.0.7` (npm, `package.json`)
 - `@ownclouders/tsconfig` `0.0.7` (npm, `pnpm-lock.yaml`)
 - `@ownclouders/web-pkg` `0.0.3` (npm, `pnpm-lock.yaml`)
-- `@types/node` `26.6.11` (npm, `package.json`)
-- `@types/node` `26.6.11` (npm, `pnpm-lock.yaml`)
+- `@types/node` `26.6.12` (npm, `package.json`)
+- `@types/node` `26.6.12` (npm, `pnpm-lock.yaml`)
 - `axios` `1.22.0` (npm, `package.json`)
 - `axios` `1.22.0` (npm, `pnpm-lock.yaml`)
 - `easygettext` `*` (npm, `package.json`)
-- ... (+559 more dependencies)
+- ... (+552 more dependencies)
 
 
 ## CI/CD Pipeline Topology

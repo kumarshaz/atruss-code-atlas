@@ -6,34 +6,34 @@ description: Arc42 and Pipeline report for supabase/supabase-js
 # Repository Architecture Analysis: supabase/supabase-js
 
 ## Metadata
-- **SHA**: `f8c16e3f1596f55ae26f922122b83b307f1ff775`
+- **SHA**: `1da566e46d0b8ce442c17ae16b88c1afbb805cfb`
 - **Primary Ecosystem**: JavaScript/TypeScript
 
 ## Quality Metrics
 - **ast_engine**: tree-sitter
-- **avg_cognitive_complexity**: 2.87
-- **avg_cyclomatic_complexity**: 3.16
+- **avg_cognitive_complexity**: 2.86
+- **avg_cyclomatic_complexity**: 3.15
 - **component_count**: 45
 - **dead_code_count**: 16
 - **dead_code_symbols**: 16 entry(ies)
-- **duplication_pct**: 84.41
+- **duplication_pct**: 84.49
 - **file_complexities**: 25 entry(ies)
-- **files_analyzed**: 370
+- **files_analyzed**: 371
 - **fitness_passed**: False
 - **fitness_violation_count**: 13
 - **framework**: Next.js
 - **import_edges**: 100 entry(ies)
-- **loc**: 103069
+- **loc**: 103456
 - **max_cognitive_complexity**: 79
 - **max_cyclomatic_complexity**: 54
-- **sloc**: 71845
-- **test_file_count**: 270
+- **sloc**: 72158
+- **test_file_count**: 272
 
 # Architecture: supabase/supabase-js
 
 ## Context
 - **Repository**: `supabase/supabase-js`
-- **SHA**: `f8c16e3f1596f55ae26f922122b83b307f1ff775`
+- **SHA**: `1da566e46d0b8ce442c17ae16b88c1afbb805cfb`
 - **Ecosystem**: JavaScript/TypeScript
 - **Framework**: Next.js
 
@@ -112,17 +112,17 @@ graph TD;
 
 ## 6-Dimension Repository Scorecard
 
-- **Overall Grade**: `F` (31.24/100)
-- **Technical Debt Score**: 68.76
-- **Estimated Remediation Effort**: 283.07h
+- **Overall Grade**: `F` (31.23/100)
+- **Technical Debt Score**: 68.77
+- **Estimated Remediation Effort**: 284.09h
 
 | Dimension | Grade | Score | Weight | Details |
 | :--- | :---: | :---: | :---: | :--- |
-| Code Quality | `F` | 29.36 | 0.20 | avg_cc=3.16, max_cc=54, duplication=84.41%, dead_code=16 |
-| Dependency Health | `A` | 99.15 | 0.15 | dependencies=1873, outdated=0, vulnerable=32, has_lockfile=True |
-| Maintainability | `F` | 0.00 | 0.15 | avg_cognitive=2.87, max_cognitive=79, fitness_violations=13, oversized_files=13 |
+| Code Quality | `F` | 29.40 | 0.20 | avg_cc=3.15, max_cc=54, duplication=84.49%, dead_code=16 |
+| Dependency Health | `A` | 99.01 | 0.15 | dependencies=1873, outdated=0, vulnerable=37, has_lockfile=True |
+| Maintainability | `F` | 0.00 | 0.15 | avg_cognitive=2.86, max_cognitive=79, fitness_violations=13, oversized_files=13 |
 | Pipeline Health | `F` | 0.00 | 0.15 | workflows=17, operational_antipatterns=41, parallel_branches=True |
-| Security | `F` | 0.00 | 0.20 | vulnerabilities=120, secrets=5, pipeline_security_findings=21 |
+| Security | `F` | 0.00 | 0.20 | vulnerabilities=121, secrets=5, pipeline_security_findings=21 |
 | Test Coverage | `C` | 70.00 | 0.15 | coverage=unavailable, ci_test_job=True, test_files_detected=True |
 
 ## Architecture Fitness & Workspace Boundaries
@@ -137,7 +137,7 @@ graph TD;
 - **[HIGH] `ATRUSS-ARCH-004` (CIRCULAR_DEPENDENCY)**: Circular dependency detected between architectural components. (GoTrueClient -> SIGN_OUT_SCOPES -> WebAuthnAbortService -> GoTrueClient)
 - **[HIGH] `ATRUSS-ARCH-004` (CIRCULAR_DEPENDENCY)**: Circular dependency detected between architectural components. (GoTrueClient -> WebAuthnAbortService -> GoTrueClient)
 - **[HIGH] `ATRUSS-ARCH-004` (CIRCULAR_DEPENDENCY)**: Circular dependency detected between architectural components. (SIGN_OUT_SCOPES -> WebAuthnAbortService -> SIGN_OUT_SCOPES)
-- **[MEDIUM] `ATRUSS-ARCH-005` (COMPLEXITY_THRESHOLD)**: Repository duplication_pct (84.41) exceeds policy threshold (15.0).
+- **[MEDIUM] `ATRUSS-ARCH-005` (COMPLEXITY_THRESHOLD)**: Repository duplication_pct (84.49) exceeds policy threshold (15.0).
 - **[MEDIUM] `ATRUSS-ARCH-005` (COMPLEXITY_THRESHOLD)**: Repository max_cognitive_complexity (79.0) exceeds policy threshold (25.0).
 - **[MEDIUM] `ATRUSS-ARCH-005` (COMPLEXITY_THRESHOLD)**: Repository max_cyclomatic_complexity (54.0) exceeds policy threshold (20.0).
 
@@ -155,7 +155,7 @@ graph TD;
 
 ## Supply Chain Dependencies, Vulnerabilities & Secrets
 
-- **Dependencies Parsed**: 1873 | **Vulnerabilities**: 120 | **Secrets**: 5
+- **Dependencies Parsed**: 1873 | **Vulnerabilities**: 121 | **Secrets**: 5
 
 ### Known Vulnerabilities (OSV)
 - **[MEDIUM] `GHSA-223j-4rm8-mrmf`** `next` `` (fixed: `none`, REACHABLE_FROM_RUNTIME)

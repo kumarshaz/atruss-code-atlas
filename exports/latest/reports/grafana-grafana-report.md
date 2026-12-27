@@ -6,7 +6,7 @@ description: Arc42 and Pipeline report for grafana/grafana
 # Repository Architecture Analysis: grafana/grafana
 
 ## Metadata
-- **SHA**: `245bff35ca89776c537c1ed55b659210c4298789`
+- **SHA**: `135da22061b1e665b8e7871186b179b2923ca87d`
 - **Primary Ecosystem**: Go
 
 ## Quality Metrics
@@ -18,22 +18,22 @@ description: Arc42 and Pipeline report for grafana/grafana
 - **dead_code_symbols**: 0 entry(ies)
 - **duplication_pct**: 0.01
 - **file_complexities**: 3 entry(ies)
-- **files_analyzed**: 7738
+- **files_analyzed**: 7770
 - **fitness_passed**: True
 - **fitness_violation_count**: 0
 - **framework**: Go Service
 - **import_edges**: 10 entry(ies)
-- **loc**: 1945032
+- **loc**: 1950676
 - **max_cognitive_complexity**: 25
 - **max_cyclomatic_complexity**: 12
-- **sloc**: 1594378
-- **test_file_count**: 6894
+- **sloc**: 1599080
+- **test_file_count**: 6923
 
 # Architecture: grafana/grafana
 
 ## Context
 - **Repository**: `grafana/grafana`
-- **SHA**: `245bff35ca89776c537c1ed55b659210c4298789`
+- **SHA**: `135da22061b1e665b8e7871186b179b2923ca87d`
 - **Ecosystem**: Go
 - **Framework**: Go Service
 
@@ -146,23 +146,23 @@ Showing top 60 representative components out of 261 across 4 module group(s):
 
 ## 6-Dimension Repository Scorecard
 
-- **Overall Grade**: `F` (56.47/100)
-- **Technical Debt Score**: 43.53
-- **Estimated Remediation Effort**: 603.38h
+- **Overall Grade**: `F` (56.66/100)
+- **Technical Debt Score**: 43.34
+- **Estimated Remediation Effort**: 597.34h
 
 | Dimension | Grade | Score | Weight | Details |
 | :--- | :---: | :---: | :---: | :--- |
 | Code Quality | `A` | 97.98 | 0.20 | avg_cc=3.50, max_cc=12, duplication=0.01%, dead_code=0 |
-| Dependency Health | `B` | 83.35 | 0.15 | dependencies=5562, outdated=0, vulnerable=184, has_lockfile=False |
+| Dependency Health | `B` | 84.58 | 0.15 | dependencies=5629, outdated=0, vulnerable=47, has_lockfile=False |
 | Maintainability | `A` | 92.50 | 0.15 | avg_cognitive=4.88, max_cognitive=25, fitness_violations=0, oversized_files=0 |
 | Pipeline Health | `F` | 0.00 | 0.15 | workflows=108, operational_antipatterns=213, parallel_branches=True |
-| Security | `F` | 0.00 | 0.20 | vulnerabilities=337, secrets=5, pipeline_security_findings=61 |
+| Security | `F` | 0.00 | 0.20 | vulnerabilities=331, secrets=5, pipeline_security_findings=61 |
 | Test Coverage | `C` | 70.00 | 0.15 | coverage=unavailable, ci_test_job=True, test_files_detected=True |
 
 ## Architecture Fitness & Workspace Boundaries
 
 ### Workspace Packages
-- **github.com/grafana/grafana** (`.`, go, go) -> internal deps: `github.com/grafana/grafana/apps/advisor, github.com/grafana/grafana/apps/alerting/alertenrichment, github.com/grafana/grafana/apps/alerting/alertrulequality, github.com/grafana/grafana/apps/alerting/notifications, github.com/grafana/grafana/apps/alerting/rules, github.com/grafana/grafana/apps/annotation, github.com/grafana/grafana/apps/collections, github.com/grafana/grafana/apps/correlations, github.com/grafana/grafana/apps/custom, github.com/grafana/grafana/apps/dashboard, github.com/grafana/grafana/apps/dashvalidator, github.com/grafana/grafana/apps/folder, github.com/grafana/grafana/apps/iam, github.com/grafana/grafana/apps/live, github.com/grafana/grafana/apps/logsdrilldown, github.com/grafana/grafana/apps/playlist, github.com/grafana/grafana/apps/plugins, github.com/grafana/grafana/apps/preferences, github.com/grafana/grafana/apps/provisioning, github.com/grafana/grafana/apps/quotas, github.com/grafana/grafana/apps/scope, github.com/grafana/grafana/apps/secret, github.com/grafana/grafana/apps/shorturl, github.com/grafana/grafana/apps/userstorage, github.com/grafana/grafana/pkg/apimachinery, github.com/grafana/grafana/pkg/apiserver, github.com/grafana/grafana/pkg/infra/features, github.com/grafana/grafana/pkg/infra/log, github.com/grafana/grafana/pkg/infra/metrics, github.com/grafana/grafana/pkg/infra/slugify, github.com/grafana/grafana/pkg/infra/tracing, github.com/grafana/grafana/pkg/legacyapi, github.com/grafana/grafana/pkg/plugins, github.com/grafana/grafana/pkg/storage/dbproxy, github.com/grafana/grafana/pkg/storage/unified/apistore, github.com/grafana/grafana/pkg/storage/unified/resource/kv, github.com/grafana/grafana/pkg/storage/unified/resourceclient, github.com/grafana/grafana/pkg/storage/unified/resourcepb, github.com/grafana/grafana/pkg/util/sqlite`
+- **github.com/grafana/grafana** (`.`, go, go) -> internal deps: `github.com/grafana/grafana/apps/advisor, github.com/grafana/grafana/apps/alerting/alertenrichment, github.com/grafana/grafana/apps/alerting/alertrulequality, github.com/grafana/grafana/apps/alerting/notifications, github.com/grafana/grafana/apps/alerting/rules, github.com/grafana/grafana/apps/annotation, github.com/grafana/grafana/apps/collections, github.com/grafana/grafana/apps/correlations, github.com/grafana/grafana/apps/custom, github.com/grafana/grafana/apps/dashboard, github.com/grafana/grafana/apps/dashvalidator, github.com/grafana/grafana/apps/folder, github.com/grafana/grafana/apps/iam, github.com/grafana/grafana/apps/live, github.com/grafana/grafana/apps/logsdrilldown, github.com/grafana/grafana/apps/playlist, github.com/grafana/grafana/apps/plugins, github.com/grafana/grafana/apps/preferences, github.com/grafana/grafana/apps/provisioning, github.com/grafana/grafana/apps/quotas, github.com/grafana/grafana/apps/scope, github.com/grafana/grafana/apps/secret, github.com/grafana/grafana/apps/shorturl, github.com/grafana/grafana/apps/userstorage, github.com/grafana/grafana/pkg/apimachinery, github.com/grafana/grafana/pkg/apiserver, github.com/grafana/grafana/pkg/infra/features, github.com/grafana/grafana/pkg/infra/log, github.com/grafana/grafana/pkg/infra/metrics, github.com/grafana/grafana/pkg/infra/slugify, github.com/grafana/grafana/pkg/infra/tracing, github.com/grafana/grafana/pkg/legacyapi, github.com/grafana/grafana/pkg/plugins, github.com/grafana/grafana/pkg/storage/dbproxy, github.com/grafana/grafana/pkg/storage/unified/apistore, github.com/grafana/grafana/pkg/storage/unified/resource/kv, github.com/grafana/grafana/pkg/storage/unified/resourceclient, github.com/grafana/grafana/pkg/storage/unified/resourcepb, github.com/grafana/grafana/pkg/util/sqlite, github.com/grafana/grafana/pkg/util/swrcache`
 - **github.com/grafana/grafana/apps/advisor** (`apps/advisor`, go, go) -> internal deps: `github.com/grafana/grafana, github.com/grafana/grafana/apps/iam, github.com/grafana/grafana/apps/provisioning, github.com/grafana/grafana/apps/secret, github.com/grafana/grafana/pkg/apimachinery, github.com/grafana/grafana/pkg/apiserver, github.com/grafana/grafana/pkg/infra/features, github.com/grafana/grafana/pkg/infra/log, github.com/grafana/grafana/pkg/infra/metrics, github.com/grafana/grafana/pkg/infra/slugify, github.com/grafana/grafana/pkg/infra/tracing, github.com/grafana/grafana/pkg/plugins, github.com/grafana/grafana/pkg/storage/unified/resourcepb, github.com/grafana/grafana/pkg/util/sqlite`
 - **github.com/grafana/grafana/apps/alerting/alertenrichment** (`apps/alerting/alertenrichment`, go, go) -> internal deps: `github.com/grafana/grafana/pkg/apimachinery`
 - **github.com/grafana/grafana/apps/alerting/alertrulequality** (`apps/alerting/alertrulequality`, go, go)
@@ -181,7 +181,7 @@ Showing top 60 representative components out of 261 across 4 module group(s):
 - **github.com/grafana/grafana/apps/playlist** (`apps/playlist`, go, go)
 - **github.com/grafana/grafana/apps/plugins** (`apps/plugins`, go, go) -> internal deps: `github.com/grafana/grafana, github.com/grafana/grafana/pkg/apimachinery, github.com/grafana/grafana/pkg/apiserver, github.com/grafana/grafana/pkg/infra/features, github.com/grafana/grafana/pkg/infra/log, github.com/grafana/grafana/pkg/infra/metrics, github.com/grafana/grafana/pkg/infra/tracing, github.com/grafana/grafana/pkg/plugins`
 - **github.com/grafana/grafana/apps/preferences** (`apps/preferences`, go, go) -> internal deps: `github.com/grafana/grafana/pkg/apimachinery`
-- **github.com/grafana/grafana/apps/provisioning** (`apps/provisioning`, go, go) -> internal deps: `github.com/grafana/grafana/apps/dashboard, github.com/grafana/grafana/apps/secret, github.com/grafana/grafana/pkg/apimachinery`
+- **github.com/grafana/grafana/apps/provisioning** (`apps/provisioning`, go, go) -> internal deps: `github.com/grafana/grafana/apps/dashboard, github.com/grafana/grafana/apps/folder, github.com/grafana/grafana/apps/secret, github.com/grafana/grafana/pkg/apimachinery`
 - **github.com/grafana/grafana/apps/quotas** (`apps/quotas`, go, go) -> internal deps: `github.com/grafana/grafana/pkg/storage/unified/resourceclient, github.com/grafana/grafana/pkg/storage/unified/resourcepb`
 - **github.com/grafana/grafana/apps/scope** (`apps/scope`, go, go) -> internal deps: `github.com/grafana/grafana/pkg/apimachinery`
 - **github.com/grafana/grafana/apps/secret** (`apps/secret`, go, go) -> internal deps: `github.com/grafana/grafana/pkg/apimachinery`
@@ -205,10 +205,11 @@ Showing top 60 representative components out of 261 across 4 module group(s):
 
 ## Supply Chain Dependencies, Vulnerabilities & Secrets
 
-- **Dependencies Parsed**: 5562 | **Vulnerabilities**: 337 | **Secrets**: 5
+- **Dependencies Parsed**: 5629 | **Vulnerabilities**: 331 | **Secrets**: 5
 
 ### Known Vulnerabilities (OSV)
 - **[MEDIUM] `GHSA-2g46-22mc-6gwp`** `node-forge` `1.4.0` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-2m3w-6mh6-8j3w`** `papaparse` `5.5.3` (fixed: `none`, REACHABLE_FROM_RUNTIME)
 - **[MEDIUM] `GHSA-2vgq-wchc-25w7`** `node-forge` `1.4.0` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-3j9m-hcv9-rpj8`** `@grafana/data` `` (fixed: `none`, REACHABLE_FROM_RUNTIME)
 - **[MEDIUM] `GHSA-3j9m-hcv9-rpj8`** `@grafana/data` `` (fixed: `none`, REACHABLE_FROM_RUNTIME)
@@ -247,7 +248,6 @@ Showing top 60 representative components out of 261 across 4 module group(s):
 - **[MEDIUM] `GHSA-525v-9gp9-w22h`** `node-forge` `1.4.0` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-55q2-fjhq-7xh7`** `dompurify` `3.4.0` (fixed: `none`, REACHABLE_FROM_RUNTIME)
 - **[MEDIUM] `GHSA-5cwg-6vw7-rj6p`** `node-forge` `1.4.0` (fixed: `none`, UNREACHABLE_DORMANT)
-- **[MEDIUM] `GHSA-5x38-2vff-x55p`** `node-forge` `1.4.0` (fixed: `none`, UNREACHABLE_DORMANT)
 
 ### Secret Findings (Redacted)
 - **[HIGH] `ATRUSS-SEC-005`** at `.github/workflows/community-release.yml:41` (`GRAFANABOT_FORUM_KEY=comm***REDACTED***`)
@@ -287,7 +287,7 @@ Showing top 60 representative components out of 261 across 4 module group(s):
 - `github.com/Masterminds/semver/v3` `3.5.0` (golang, `go.mod`)
 - `github.com/Masterminds/semver/v3` `3.5.0` (golang, `pkg/plugins/go.mod`)
 - `github.com/Masterminds/sprig/v3` `3.3.0` (golang, `go.mod`)
-- ... (+5532 more dependencies)
+- ... (+5599 more dependencies)
 
 ## Section 7: Code-to-Cloud Deployment Traceability
 

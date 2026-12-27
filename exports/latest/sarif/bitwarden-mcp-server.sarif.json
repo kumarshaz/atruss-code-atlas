@@ -166,22 +166,6 @@
               }
             },
             {
-              "id": "GHSA-c6wh-w8c3-cv3g",
-              "name": "VULNERABILITY_GHSA-c6wh-w8c3-cv3g",
-              "shortDescription": {
-                "text": "Known vulnerability GHSA-c6wh-w8c3-cv3g affecting glob."
-              },
-              "defaultConfiguration": {
-                "level": "warning"
-              },
-              "properties": {
-                "tags": [
-                  "atruss",
-                  "vulnerability"
-                ]
-              }
-            },
-            {
               "id": "GHSA-c859-jr93-m5j4",
               "name": "VULNERABILITY_GHSA-c859-jr93-m5j4",
               "shortDescription": {
@@ -214,6 +198,22 @@
               }
             },
             {
+              "id": "GHSA-fchq-xxfc-3c5m",
+              "name": "VULNERABILITY_GHSA-fchq-xxfc-3c5m",
+              "shortDescription": {
+                "text": "Known vulnerability GHSA-fchq-xxfc-3c5m affecting hono."
+              },
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "properties": {
+                "tags": [
+                  "atruss",
+                  "vulnerability"
+                ]
+              }
+            },
+            {
               "id": "GHSA-g3hv-75wg-m249",
               "name": "VULNERABILITY_GHSA-g3hv-75wg-m249",
               "shortDescription": {
@@ -234,22 +234,6 @@
               "name": "VULNERABILITY_GHSA-jm63-cq47-j5jp",
               "shortDescription": {
                 "text": "Known vulnerability GHSA-jm63-cq47-j5jp affecting @modelcontextprotocol/server."
-              },
-              "defaultConfiguration": {
-                "level": "warning"
-              },
-              "properties": {
-                "tags": [
-                  "atruss",
-                  "vulnerability"
-                ]
-              }
-            },
-            {
-              "id": "GHSA-mrhx-c7xc-m3w5",
-              "name": "VULNERABILITY_GHSA-mrhx-c7xc-m3w5",
-              "shortDescription": {
-                "text": "Known vulnerability GHSA-mrhx-c7xc-m3w5 affecting zod."
               },
               "defaultConfiguration": {
                 "level": "warning"
@@ -741,6 +725,33 @@
           }
         },
         {
+          "ruleId": "ATRUSS-PIPE-012",
+          "level": "note",
+          "message": {
+            "text": "Job 'testing-windows' omits 'timeout-minutes', risking 360-minute hung runners."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": ".github/workflows/test.yml",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 73,
+                  "endLine": 108
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "LOW",
+            "category": "pipeline",
+            "repository": "bitwarden/mcp-server",
+            "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
+          }
+        },
+        {
           "ruleId": "GHSA-6prh-2h8m-c8cw",
           "level": "warning",
           "message": {
@@ -949,32 +960,6 @@
           }
         },
         {
-          "ruleId": "GHSA-c6wh-w8c3-cv3g",
-          "level": "warning",
-          "message": {
-            "text": "[GHSA-c6wh-w8c3-cv3g] glob 10.5.0: Vulnerable package glob"
-          },
-          "locations": [
-            {
-              "physicalLocation": {
-                "artifactLocation": {
-                  "uri": "package-lock.json",
-                  "uriBaseId": "%SRCROOT%"
-                },
-                "region": {
-                  "startLine": 4878,
-                  "endLine": 4878
-                }
-              }
-            }
-          ],
-          "properties": {
-            "severity": "MEDIUM",
-            "category": "vulnerability",
-            "repository": "bitwarden/mcp-server"
-          }
-        },
-        {
           "ruleId": "GHSA-c859-jr93-m5j4",
           "level": "warning",
           "message": {
@@ -1016,6 +1001,32 @@
                 "region": {
                   "startLine": 4930,
                   "endLine": 4930
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "MEDIUM",
+            "category": "vulnerability",
+            "repository": "bitwarden/mcp-server"
+          }
+        },
+        {
+          "ruleId": "GHSA-fchq-xxfc-3c5m",
+          "level": "warning",
+          "message": {
+            "text": "[GHSA-fchq-xxfc-3c5m] hono 4.13.23: Vulnerable package hono"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "package-lock.json",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 5034,
+                  "endLine": 5034
                 }
               }
             }
@@ -1079,88 +1090,10 @@
           }
         },
         {
-          "ruleId": "GHSA-c6wh-w8c3-cv3g",
-          "level": "warning",
-          "message": {
-            "text": "[GHSA-c6wh-w8c3-cv3g] glob 7.2.3: Vulnerable package glob"
-          },
-          "locations": [
-            {
-              "physicalLocation": {
-                "artifactLocation": {
-                  "uri": "package-lock.json",
-                  "uriBaseId": "%SRCROOT%"
-                },
-                "region": {
-                  "startLine": 9189,
-                  "endLine": 9189
-                }
-              }
-            }
-          ],
-          "properties": {
-            "severity": "MEDIUM",
-            "category": "vulnerability",
-            "repository": "bitwarden/mcp-server"
-          }
-        },
-        {
-          "ruleId": "GHSA-mrhx-c7xc-m3w5",
-          "level": "warning",
-          "message": {
-            "text": "[GHSA-mrhx-c7xc-m3w5] zod 4.4.3: Vulnerable package zod"
-          },
-          "locations": [
-            {
-              "physicalLocation": {
-                "artifactLocation": {
-                  "uri": "package-lock.json",
-                  "uriBaseId": "%SRCROOT%"
-                },
-                "region": {
-                  "startLine": 10119,
-                  "endLine": 10119
-                }
-              }
-            }
-          ],
-          "properties": {
-            "severity": "MEDIUM",
-            "category": "vulnerability",
-            "repository": "bitwarden/mcp-server"
-          }
-        },
-        {
-          "ruleId": "GHSA-mrhx-c7xc-m3w5",
-          "level": "warning",
-          "message": {
-            "text": "[GHSA-mrhx-c7xc-m3w5] zod 4.4.3: Vulnerable package zod"
-          },
-          "locations": [
-            {
-              "physicalLocation": {
-                "artifactLocation": {
-                  "uri": "package.json",
-                  "uriBaseId": "%SRCROOT%"
-                },
-                "region": {
-                  "startLine": 19,
-                  "endLine": 19
-                }
-              }
-            }
-          ],
-          "properties": {
-            "severity": "MEDIUM",
-            "category": "vulnerability",
-            "repository": "bitwarden/mcp-server"
-          }
-        },
-        {
           "ruleId": "ATRUSS-ARCH-005",
           "level": "warning",
           "message": {
-            "text": "Repository duplication_pct (90.82) exceeds policy threshold (15.0)."
+            "text": "Repository duplication_pct (89.6) exceeds policy threshold (15.0)."
           },
           "locations": [
             {

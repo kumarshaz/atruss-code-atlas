@@ -29,25 +29,6 @@
               }
             },
             {
-              "id": "ATRUSS-PIPE-005",
-              "name": "SEQUENTIAL_ONLY",
-              "shortDescription": {
-                "text": "Workflow chains jobs strictly sequentially with no parallel branches."
-              },
-              "defaultConfiguration": {
-                "level": "note"
-              },
-              "properties": {
-                "tags": [
-                  "atruss",
-                  "pipeline"
-                ]
-              },
-              "help": {
-                "text": "Parallelize independent jobs such as linting, unit testing, and security scanning to reduce pipeline cycle time."
-              }
-            },
-            {
               "id": "ATRUSS-PIPE-009",
               "name": "TEMPLATE_INJECTION",
               "shortDescription": {
@@ -140,10 +121,58 @@
               }
             },
             {
+              "id": "GHSA-42h4-gpjh-8xhf",
+              "name": "VULNERABILITY_GHSA-42h4-gpjh-8xhf",
+              "shortDescription": {
+                "text": "Known vulnerability GHSA-42h4-gpjh-8xhf affecting domutils."
+              },
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "properties": {
+                "tags": [
+                  "atruss",
+                  "vulnerability"
+                ]
+              }
+            },
+            {
               "id": "GHSA-4x64-245j-54h4",
               "name": "VULNERABILITY_GHSA-4x64-245j-54h4",
               "shortDescription": {
                 "text": "Known vulnerability GHSA-4x64-245j-54h4 affecting css-what."
+              },
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "properties": {
+                "tags": [
+                  "atruss",
+                  "vulnerability"
+                ]
+              }
+            },
+            {
+              "id": "GHSA-5pwf-qwq7-cwxj",
+              "name": "VULNERABILITY_GHSA-5pwf-qwq7-cwxj",
+              "shortDescription": {
+                "text": "Known vulnerability GHSA-5pwf-qwq7-cwxj affecting domutils."
+              },
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "properties": {
+                "tags": [
+                  "atruss",
+                  "vulnerability"
+                ]
+              }
+            },
+            {
+              "id": "GHSA-67qx-9g9r-35qr",
+              "name": "VULNERABILITY_GHSA-67qx-9g9r-35qr",
+              "shortDescription": {
+                "text": "Known vulnerability GHSA-67qx-9g9r-35qr affecting domutils."
               },
               "defaultConfiguration": {
                 "level": "warning"
@@ -176,6 +205,70 @@
               "name": "VULNERABILITY_GHSA-9j36-46c5-8qff",
               "shortDescription": {
                 "text": "Known vulnerability GHSA-9j36-46c5-8qff affecting css-what."
+              },
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "properties": {
+                "tags": [
+                  "atruss",
+                  "vulnerability"
+                ]
+              }
+            },
+            {
+              "id": "GHSA-f3vc-4w2g-4762",
+              "name": "VULNERABILITY_GHSA-f3vc-4w2g-4762",
+              "shortDescription": {
+                "text": "Known vulnerability GHSA-f3vc-4w2g-4762 affecting domutils."
+              },
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "properties": {
+                "tags": [
+                  "atruss",
+                  "vulnerability"
+                ]
+              }
+            },
+            {
+              "id": "GHSA-pvqx-4ghw-x6gp",
+              "name": "VULNERABILITY_GHSA-pvqx-4ghw-x6gp",
+              "shortDescription": {
+                "text": "Known vulnerability GHSA-pvqx-4ghw-x6gp affecting domutils."
+              },
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "properties": {
+                "tags": [
+                  "atruss",
+                  "vulnerability"
+                ]
+              }
+            },
+            {
+              "id": "GHSA-qx47-vpjg-465w",
+              "name": "VULNERABILITY_GHSA-qx47-vpjg-465w",
+              "shortDescription": {
+                "text": "Known vulnerability GHSA-qx47-vpjg-465w affecting domutils."
+              },
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "properties": {
+                "tags": [
+                  "atruss",
+                  "vulnerability"
+                ]
+              }
+            },
+            {
+              "id": "GHSA-wp8c-jm64-5g84",
+              "name": "VULNERABILITY_GHSA-wp8c-jm64-5g84",
+              "shortDescription": {
+                "text": "Known vulnerability GHSA-wp8c-jm64-5g84 affecting parse5."
               },
               "defaultConfiguration": {
                 "level": "warning"
@@ -249,7 +342,7 @@
                 },
                 "region": {
                   "startLine": 12,
-                  "endLine": 67
+                  "endLine": 54
                 }
               }
             }
@@ -303,7 +396,7 @@
                 },
                 "region": {
                   "startLine": 46,
-                  "endLine": 67
+                  "endLine": 54
                 }
               }
             }
@@ -340,168 +433,6 @@
             "category": "pipeline",
             "repository": "grafana/mimir",
             "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
-          }
-        },
-        {
-          "ruleId": "ATRUSS-PIPE-005",
-          "level": "note",
-          "message": {
-            "text": "Workflow executes 3 jobs strictly sequentially with zero parallel branches."
-          },
-          "locations": [
-            {
-              "physicalLocation": {
-                "artifactLocation": {
-                  "uri": ".github/workflows/compare-helm-with-jsonnet.yml",
-                  "uriBaseId": "%SRCROOT%"
-                },
-                "region": {
-                  "startLine": 15,
-                  "endLine": 80
-                }
-              }
-            }
-          ],
-          "properties": {
-            "severity": "LOW",
-            "category": "pipeline",
-            "repository": "grafana/mimir",
-            "remediation": "Parallelize independent jobs such as linting, unit testing, and security scanning to reduce pipeline cycle time."
-          }
-        },
-        {
-          "ruleId": "ATRUSS-PIPE-012",
-          "level": "note",
-          "message": {
-            "text": "Job 'prepare' omits 'timeout-minutes', risking 360-minute hung runners."
-          },
-          "locations": [
-            {
-              "physicalLocation": {
-                "artifactLocation": {
-                  "uri": ".github/workflows/compare-helm-with-jsonnet.yml",
-                  "uriBaseId": "%SRCROOT%"
-                },
-                "region": {
-                  "startLine": 16,
-                  "endLine": 27
-                }
-              }
-            }
-          ],
-          "properties": {
-            "severity": "LOW",
-            "category": "pipeline",
-            "repository": "grafana/mimir",
-            "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
-          }
-        },
-        {
-          "ruleId": "ATRUSS-PIPE-012",
-          "level": "note",
-          "message": {
-            "text": "Job 'goversion' omits 'timeout-minutes', risking 360-minute hung runners."
-          },
-          "locations": [
-            {
-              "physicalLocation": {
-                "artifactLocation": {
-                  "uri": ".github/workflows/compare-helm-with-jsonnet.yml",
-                  "uriBaseId": "%SRCROOT%"
-                },
-                "region": {
-                  "startLine": 29,
-                  "endLine": 45
-                }
-              }
-            }
-          ],
-          "properties": {
-            "severity": "LOW",
-            "category": "pipeline",
-            "repository": "grafana/mimir",
-            "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
-          }
-        },
-        {
-          "ruleId": "ATRUSS-PIPE-012",
-          "level": "note",
-          "message": {
-            "text": "Job 'compare-manifests' omits 'timeout-minutes', risking 360-minute hung runners."
-          },
-          "locations": [
-            {
-              "physicalLocation": {
-                "artifactLocation": {
-                  "uri": ".github/workflows/compare-helm-with-jsonnet.yml",
-                  "uriBaseId": "%SRCROOT%"
-                },
-                "region": {
-                  "startLine": 47,
-                  "endLine": 80
-                }
-              }
-            }
-          ],
-          "properties": {
-            "severity": "LOW",
-            "category": "pipeline",
-            "repository": "grafana/mimir",
-            "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
-          }
-        },
-        {
-          "ruleId": "ATRUSS-PIPE-009",
-          "level": "error",
-          "message": {
-            "text": "Job 'compare-manifests' step 5 interpolates untrusted event context or writes untrusted data to $GITHUB_ENV/$GITHUB_PATH."
-          },
-          "locations": [
-            {
-              "physicalLocation": {
-                "artifactLocation": {
-                  "uri": ".github/workflows/compare-helm-with-jsonnet.yml",
-                  "uriBaseId": "%SRCROOT%"
-                },
-                "region": {
-                  "startLine": 69,
-                  "endLine": 71
-                }
-              }
-            }
-          ],
-          "properties": {
-            "severity": "CRITICAL",
-            "category": "pipeline",
-            "repository": "grafana/mimir",
-            "remediation": "Pass untrusted GitHub context values through intermediate step 'env:' variables, quote shell expansions, and avoid writing untrusted data to $GITHUB_ENV or $GITHUB_PATH."
-          }
-        },
-        {
-          "ruleId": "ATRUSS-PIPE-001",
-          "level": "error",
-          "message": {
-            "text": "CRITICAL: Job 'deploy-pr-preview' performs deployment without upstream test gates ('needs:' block is empty)."
-          },
-          "locations": [
-            {
-              "physicalLocation": {
-                "artifactLocation": {
-                  "uri": ".github/workflows/deploy-pr-preview-helm-charts.yml",
-                  "uriBaseId": "%SRCROOT%"
-                },
-                "region": {
-                  "startLine": 13,
-                  "endLine": 46
-                }
-              }
-            }
-          ],
-          "properties": {
-            "severity": "CRITICAL",
-            "category": "pipeline",
-            "repository": "grafana/mimir",
-            "remediation": "Add a 'needs:' dependency on a test or verification job before executing deployment steps."
           }
         },
         {
@@ -547,222 +478,6 @@
                 "region": {
                   "startLine": 20,
                   "endLine": 51
-                }
-              }
-            }
-          ],
-          "properties": {
-            "severity": "LOW",
-            "category": "pipeline",
-            "repository": "grafana/mimir",
-            "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
-          }
-        },
-        {
-          "ruleId": "ATRUSS-PIPE-005",
-          "level": "note",
-          "message": {
-            "text": "Workflow executes 3 jobs strictly sequentially with zero parallel branches."
-          },
-          "locations": [
-            {
-              "physicalLocation": {
-                "artifactLocation": {
-                  "uri": ".github/workflows/generate-docs-helm-tests-renovate-pr.yml",
-                  "uriBaseId": "%SRCROOT%"
-                },
-                "region": {
-                  "startLine": 17,
-                  "endLine": 130
-                }
-              }
-            }
-          ],
-          "properties": {
-            "severity": "LOW",
-            "category": "pipeline",
-            "repository": "grafana/mimir",
-            "remediation": "Parallelize independent jobs such as linting, unit testing, and security scanning to reduce pipeline cycle time."
-          }
-        },
-        {
-          "ruleId": "ATRUSS-PIPE-012",
-          "level": "note",
-          "message": {
-            "text": "Job 'prepare' omits 'timeout-minutes', risking 360-minute hung runners."
-          },
-          "locations": [
-            {
-              "physicalLocation": {
-                "artifactLocation": {
-                  "uri": ".github/workflows/generate-docs-helm-tests-renovate-pr.yml",
-                  "uriBaseId": "%SRCROOT%"
-                },
-                "region": {
-                  "startLine": 18,
-                  "endLine": 30
-                }
-              }
-            }
-          ],
-          "properties": {
-            "severity": "LOW",
-            "category": "pipeline",
-            "repository": "grafana/mimir",
-            "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
-          }
-        },
-        {
-          "ruleId": "ATRUSS-PIPE-012",
-          "level": "note",
-          "message": {
-            "text": "Job 'lint_and_update' omits 'timeout-minutes', risking 360-minute hung runners."
-          },
-          "locations": [
-            {
-              "physicalLocation": {
-                "artifactLocation": {
-                  "uri": ".github/workflows/generate-docs-helm-tests-renovate-pr.yml",
-                  "uriBaseId": "%SRCROOT%"
-                },
-                "region": {
-                  "startLine": 32,
-                  "endLine": 84
-                }
-              }
-            }
-          ],
-          "properties": {
-            "severity": "LOW",
-            "category": "pipeline",
-            "repository": "grafana/mimir",
-            "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
-          }
-        },
-        {
-          "ruleId": "ATRUSS-PIPE-012",
-          "level": "note",
-          "message": {
-            "text": "Job 'commit_changes' omits 'timeout-minutes', risking 360-minute hung runners."
-          },
-          "locations": [
-            {
-              "physicalLocation": {
-                "artifactLocation": {
-                  "uri": ".github/workflows/generate-docs-helm-tests-renovate-pr.yml",
-                  "uriBaseId": "%SRCROOT%"
-                },
-                "region": {
-                  "startLine": 86,
-                  "endLine": 130
-                }
-              }
-            }
-          ],
-          "properties": {
-            "severity": "LOW",
-            "category": "pipeline",
-            "repository": "grafana/mimir",
-            "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
-          }
-        },
-        {
-          "ruleId": "ATRUSS-PIPE-012",
-          "level": "note",
-          "message": {
-            "text": "Job 'prepare' omits 'timeout-minutes', risking 360-minute hung runners."
-          },
-          "locations": [
-            {
-              "physicalLocation": {
-                "artifactLocation": {
-                  "uri": ".github/workflows/helm-ci.yml",
-                  "uriBaseId": "%SRCROOT%"
-                },
-                "region": {
-                  "startLine": 23,
-                  "endLine": 34
-                }
-              }
-            }
-          ],
-          "properties": {
-            "severity": "LOW",
-            "category": "pipeline",
-            "repository": "grafana/mimir",
-            "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
-          }
-        },
-        {
-          "ruleId": "ATRUSS-PIPE-012",
-          "level": "note",
-          "message": {
-            "text": "Job 'conftest' omits 'timeout-minutes', risking 360-minute hung runners."
-          },
-          "locations": [
-            {
-              "physicalLocation": {
-                "artifactLocation": {
-                  "uri": ".github/workflows/helm-ci.yml",
-                  "uriBaseId": "%SRCROOT%"
-                },
-                "region": {
-                  "startLine": 36,
-                  "endLine": 57
-                }
-              }
-            }
-          ],
-          "properties": {
-            "severity": "LOW",
-            "category": "pipeline",
-            "repository": "grafana/mimir",
-            "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
-          }
-        },
-        {
-          "ruleId": "ATRUSS-PIPE-001",
-          "level": "error",
-          "message": {
-            "text": "CRITICAL: Job 'weekly-release-pr' performs deployment without upstream test gates ('needs:' block is empty)."
-          },
-          "locations": [
-            {
-              "physicalLocation": {
-                "artifactLocation": {
-                  "uri": ".github/workflows/helm-weekly-release-pr.yaml",
-                  "uriBaseId": "%SRCROOT%"
-                },
-                "region": {
-                  "startLine": 12,
-                  "endLine": 48
-                }
-              }
-            }
-          ],
-          "properties": {
-            "severity": "CRITICAL",
-            "category": "pipeline",
-            "repository": "grafana/mimir",
-            "remediation": "Add a 'needs:' dependency on a test or verification job before executing deployment steps."
-          }
-        },
-        {
-          "ruleId": "ATRUSS-PIPE-012",
-          "level": "note",
-          "message": {
-            "text": "Job 'weekly-release-pr' omits 'timeout-minutes', risking 360-minute hung runners."
-          },
-          "locations": [
-            {
-              "physicalLocation": {
-                "artifactLocation": {
-                  "uri": ".github/workflows/helm-weekly-release-pr.yaml",
-                  "uriBaseId": "%SRCROOT%"
-                },
-                "region": {
-                  "startLine": 12,
-                  "endLine": 48
                 }
               }
             }
@@ -1005,34 +720,7 @@
                 },
                 "region": {
                   "startLine": 124,
-                  "endLine": 163
-                }
-              }
-            }
-          ],
-          "properties": {
-            "severity": "LOW",
-            "category": "pipeline",
-            "repository": "grafana/mimir",
-            "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
-          }
-        },
-        {
-          "ruleId": "ATRUSS-PIPE-012",
-          "level": "note",
-          "message": {
-            "text": "Job 'lint-helm' omits 'timeout-minutes', risking 360-minute hung runners."
-          },
-          "locations": [
-            {
-              "physicalLocation": {
-                "artifactLocation": {
-                  "uri": ".github/workflows/test-build-deploy.yml",
-                  "uriBaseId": "%SRCROOT%"
-                },
-                "region": {
-                  "startLine": 164,
-                  "endLine": 184
+                  "endLine": 167
                 }
               }
             }
@@ -1058,8 +746,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 204,
-                  "endLine": 241
+                  "startLine": 186,
+                  "endLine": 223
                 }
               }
             }
@@ -1085,8 +773,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 245,
-                  "endLine": 281
+                  "startLine": 227,
+                  "endLine": 263
                 }
               }
             }
@@ -1112,8 +800,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 285,
-                  "endLine": 321
+                  "startLine": 267,
+                  "endLine": 303
                 }
               }
             }
@@ -1139,8 +827,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 323,
-                  "endLine": 383
+                  "startLine": 305,
+                  "endLine": 365
                 }
               }
             }
@@ -1166,8 +854,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 385,
-                  "endLine": 428
+                  "startLine": 367,
+                  "endLine": 410
                 }
               }
             }
@@ -1193,8 +881,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 432,
-                  "endLine": 456
+                  "startLine": 414,
+                  "endLine": 438
                 }
               }
             }
@@ -1220,8 +908,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 458,
-                  "endLine": 482
+                  "startLine": 440,
+                  "endLine": 464
                 }
               }
             }
@@ -1247,8 +935,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 484,
-                  "endLine": 508
+                  "startLine": 466,
+                  "endLine": 490
                 }
               }
             }
@@ -1274,8 +962,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 510,
-                  "endLine": 534
+                  "startLine": 492,
+                  "endLine": 516
                 }
               }
             }
@@ -1301,8 +989,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 536,
-                  "endLine": 560
+                  "startLine": 518,
+                  "endLine": 542
                 }
               }
             }
@@ -1328,8 +1016,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 562,
-                  "endLine": 597
+                  "startLine": 544,
+                  "endLine": 579
                 }
               }
             }
@@ -1355,8 +1043,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 600,
-                  "endLine": 632
+                  "startLine": 582,
+                  "endLine": 614
                 }
               }
             }
@@ -1382,8 +1070,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 638,
-                  "endLine": 649
+                  "startLine": 620,
+                  "endLine": 631
                 }
               }
             }
@@ -1409,8 +1097,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 651,
-                  "endLine": 698
+                  "startLine": 633,
+                  "endLine": 680
                 }
               }
             }
@@ -1436,8 +1124,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 699,
-                  "endLine": 770
+                  "startLine": 681,
+                  "endLine": 752
                 }
               }
             }
@@ -1463,8 +1151,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 771,
-                  "endLine": 823
+                  "startLine": 753,
+                  "endLine": 804
                 }
               }
             }
@@ -1490,8 +1178,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 825,
-                  "endLine": 868
+                  "startLine": 806,
+                  "endLine": 849
                 }
               }
             }
@@ -1517,8 +1205,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 869,
-                  "endLine": 913
+                  "startLine": 850,
+                  "endLine": 893
                 }
               }
             }
@@ -1812,6 +1500,318 @@
                 "region": {
                   "startLine": 78,
                   "endLine": 78
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "MEDIUM",
+            "category": "vulnerability",
+            "repository": "grafana/mimir"
+          }
+        },
+        {
+          "ruleId": "GHSA-42h4-gpjh-8xhf",
+          "level": "warning",
+          "message": {
+            "text": "[GHSA-42h4-gpjh-8xhf] domutils 3.2.2: Vulnerable package domutils"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "vendor/github.com/prometheus/alertmanager/template/package-lock.json",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 135,
+                  "endLine": 135
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "MEDIUM",
+            "category": "vulnerability",
+            "repository": "grafana/mimir"
+          }
+        },
+        {
+          "ruleId": "GHSA-5pwf-qwq7-cwxj",
+          "level": "warning",
+          "message": {
+            "text": "[GHSA-5pwf-qwq7-cwxj] domutils 3.2.2: Vulnerable package domutils"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "vendor/github.com/prometheus/alertmanager/template/package-lock.json",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 135,
+                  "endLine": 135
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "MEDIUM",
+            "category": "vulnerability",
+            "repository": "grafana/mimir"
+          }
+        },
+        {
+          "ruleId": "GHSA-67qx-9g9r-35qr",
+          "level": "warning",
+          "message": {
+            "text": "[GHSA-67qx-9g9r-35qr] domutils 3.2.2: Vulnerable package domutils"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "vendor/github.com/prometheus/alertmanager/template/package-lock.json",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 135,
+                  "endLine": 135
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "MEDIUM",
+            "category": "vulnerability",
+            "repository": "grafana/mimir"
+          }
+        },
+        {
+          "ruleId": "GHSA-f3vc-4w2g-4762",
+          "level": "warning",
+          "message": {
+            "text": "[GHSA-f3vc-4w2g-4762] domutils 3.2.2: Vulnerable package domutils"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "vendor/github.com/prometheus/alertmanager/template/package-lock.json",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 135,
+                  "endLine": 135
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "MEDIUM",
+            "category": "vulnerability",
+            "repository": "grafana/mimir"
+          }
+        },
+        {
+          "ruleId": "GHSA-pvqx-4ghw-x6gp",
+          "level": "warning",
+          "message": {
+            "text": "[GHSA-pvqx-4ghw-x6gp] domutils 3.2.2: Vulnerable package domutils"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "vendor/github.com/prometheus/alertmanager/template/package-lock.json",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 135,
+                  "endLine": 135
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "MEDIUM",
+            "category": "vulnerability",
+            "repository": "grafana/mimir"
+          }
+        },
+        {
+          "ruleId": "GHSA-qx47-vpjg-465w",
+          "level": "warning",
+          "message": {
+            "text": "[GHSA-qx47-vpjg-465w] domutils 3.2.2: Vulnerable package domutils"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "vendor/github.com/prometheus/alertmanager/template/package-lock.json",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 135,
+                  "endLine": 135
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "MEDIUM",
+            "category": "vulnerability",
+            "repository": "grafana/mimir"
+          }
+        },
+        {
+          "ruleId": "GHSA-wp8c-jm64-5g84",
+          "level": "warning",
+          "message": {
+            "text": "[GHSA-wp8c-jm64-5g84] parse5 7.3.0: Vulnerable package parse5"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "vendor/github.com/prometheus/alertmanager/template/package-lock.json",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 196,
+                  "endLine": 196
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "MEDIUM",
+            "category": "vulnerability",
+            "repository": "grafana/mimir"
+          }
+        },
+        {
+          "ruleId": "GHSA-42h4-gpjh-8xhf",
+          "level": "warning",
+          "message": {
+            "text": "[GHSA-42h4-gpjh-8xhf] domutils 2.8.0: Vulnerable package domutils"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "vendor/github.com/prometheus/alertmanager/template/package-lock.json",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 371,
+                  "endLine": 371
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "MEDIUM",
+            "category": "vulnerability",
+            "repository": "grafana/mimir"
+          }
+        },
+        {
+          "ruleId": "GHSA-5pwf-qwq7-cwxj",
+          "level": "warning",
+          "message": {
+            "text": "[GHSA-5pwf-qwq7-cwxj] domutils 2.8.0: Vulnerable package domutils"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "vendor/github.com/prometheus/alertmanager/template/package-lock.json",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 371,
+                  "endLine": 371
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "MEDIUM",
+            "category": "vulnerability",
+            "repository": "grafana/mimir"
+          }
+        },
+        {
+          "ruleId": "GHSA-67qx-9g9r-35qr",
+          "level": "warning",
+          "message": {
+            "text": "[GHSA-67qx-9g9r-35qr] domutils 2.8.0: Vulnerable package domutils"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "vendor/github.com/prometheus/alertmanager/template/package-lock.json",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 371,
+                  "endLine": 371
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "MEDIUM",
+            "category": "vulnerability",
+            "repository": "grafana/mimir"
+          }
+        },
+        {
+          "ruleId": "GHSA-f3vc-4w2g-4762",
+          "level": "warning",
+          "message": {
+            "text": "[GHSA-f3vc-4w2g-4762] domutils 2.8.0: Vulnerable package domutils"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "vendor/github.com/prometheus/alertmanager/template/package-lock.json",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 371,
+                  "endLine": 371
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "MEDIUM",
+            "category": "vulnerability",
+            "repository": "grafana/mimir"
+          }
+        },
+        {
+          "ruleId": "GHSA-pvqx-4ghw-x6gp",
+          "level": "warning",
+          "message": {
+            "text": "[GHSA-pvqx-4ghw-x6gp] domutils 2.8.0: Vulnerable package domutils"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "vendor/github.com/prometheus/alertmanager/template/package-lock.json",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 371,
+                  "endLine": 371
                 }
               }
             }

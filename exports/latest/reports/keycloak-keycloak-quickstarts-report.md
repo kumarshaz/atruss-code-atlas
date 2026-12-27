@@ -6,7 +6,7 @@ description: Arc42 and Pipeline report for keycloak/keycloak-quickstarts
 # Repository Architecture Analysis: keycloak/keycloak-quickstarts
 
 ## Metadata
-- **SHA**: `8d042030e88159847b1f5312d38e6e90c0008369`
+- **SHA**: `a26131eb2d8d7f54508ac919321b9c4fa7daa27b`
 - **Primary Ecosystem**: Java
 
 ## Quality Metrics
@@ -33,7 +33,7 @@ description: Arc42 and Pipeline report for keycloak/keycloak-quickstarts
 
 ## Context
 - **Repository**: `keycloak/keycloak-quickstarts`
-- **SHA**: `8d042030e88159847b1f5312d38e6e90c0008369`
+- **SHA**: `a26131eb2d8d7f54508ac919321b9c4fa7daa27b`
 - **Ecosystem**: Java
 - **Framework**: Spring Boot
 
@@ -256,8 +256,8 @@ flowchart LR
     classDef atlasJob fill:#171c22,stroke:#8d9199,stroke-width:1px,color:#dfe3eb
     classDef atlasTarget fill:#005227,stroke:#8bd99b,stroke-width:1.5px,color:#a7f6b6
     subgraph code_modules["Code Modules"]
-        mod_79baf1cd_7f4d_4446_a361_39efc7cdffe0["79baf1cd-7f4d-4446-a361-39efc7cdffe0"]:::atlasCategory
         mod_device["device"]:::atlasCategory
+        mod_e1b845cd_8ce2_4343_970e_3667b24812a4["e1b845cd-8ce2-4343-970e-3667b24812a4"]:::atlasCategory
         mod_ldap_389ds_ppolicy["ldap/389ds-ppolicy"]:::atlasCategory
         mod_ldap_openldap_ppolicy["ldap/openldap-ppolicy"]:::atlasCategory
         mod_nodejs_resource_server["nodejs/resource-server"]:::atlasCategory
@@ -284,9 +284,9 @@ flowchart LR
         job_workflow_ci_yml_tests_traefik_passthrough["workflow-ci.yml#tests-traefik-passthrough"]:::atlasJob
         job_workflow_ci_yml_tests_traefik_reencrypt["workflow-ci.yml#tests-traefik-reencrypt"]:::atlasJob
     end
-    mod_79baf1cd_7f4d_4446_a361_39efc7cdffe0 -->|PACKAGED_BY| art_ldap_389ds_ppolicy_docker_compose_yml
-    mod_79baf1cd_7f4d_4446_a361_39efc7cdffe0 -->|PACKAGED_BY| art_ldap_openldap_ppolicy_docker_compose_yml
     mod_device -->|BUILT_BY| job_workflow_ci_yml_tests_device
+    mod_e1b845cd_8ce2_4343_970e_3667b24812a4 -->|PACKAGED_BY| art_ldap_389ds_ppolicy_docker_compose_yml
+    mod_e1b845cd_8ce2_4343_970e_3667b24812a4 -->|PACKAGED_BY| art_ldap_openldap_ppolicy_docker_compose_yml
     mod_ldap_389ds_ppolicy -->|PACKAGED_BY| art_ldap_389ds_ppolicy_Dockerfile
     mod_ldap_389ds_ppolicy -->|PACKAGED_BY| art_ldap_389ds_ppolicy_docker_compose_yml
     mod_ldap_openldap_ppolicy -->|PACKAGED_BY| art_ldap_openldap_ppolicy_Dockerfile
@@ -306,9 +306,9 @@ flowchart LR
     art_proxy_traefik_reencrypt_docker_compose_yaml -->|BUILT_BY| job_workflow_ci_yml_tests_traefik_reencrypt
 ```
 
-- `79baf1cd-7f4d-4446-a361-39efc7cdffe0` (code_module) --[PACKAGED_BY]--> `ldap/389ds-ppolicy/docker-compose.yml` (container)
-- `79baf1cd-7f4d-4446-a361-39efc7cdffe0` (code_module) --[PACKAGED_BY]--> `ldap/openldap-ppolicy/docker-compose.yml` (container)
 - `device` (code_module) --[BUILT_BY]--> `workflow-ci.yml#tests-device` (ci_job)
+- `e1b845cd-8ce2-4343-970e-3667b24812a4` (code_module) --[PACKAGED_BY]--> `ldap/389ds-ppolicy/docker-compose.yml` (container)
+- `e1b845cd-8ce2-4343-970e-3667b24812a4` (code_module) --[PACKAGED_BY]--> `ldap/openldap-ppolicy/docker-compose.yml` (container)
 - `ldap/389ds-ppolicy` (code_module) --[PACKAGED_BY]--> `ldap/389ds-ppolicy/Dockerfile` (container)
 - `ldap/389ds-ppolicy` (code_module) --[PACKAGED_BY]--> `ldap/389ds-ppolicy/docker-compose.yml` (container)
 - `ldap/openldap-ppolicy` (code_module) --[PACKAGED_BY]--> `ldap/openldap-ppolicy/Dockerfile` (container)

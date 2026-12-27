@@ -6,7 +6,7 @@ description: Arc42 and Pipeline report for nextcloud/vm
 # Repository Architecture Analysis: nextcloud/vm
 
 ## Metadata
-- **SHA**: `f644074e6049e9953cc270b05df581b252260d6d`
+- **SHA**: `b925844f7624d87f63c73b6be360920990194708`
 - **Primary Ecosystem**: PHP
 
 ## Quality Metrics
@@ -33,7 +33,7 @@ description: Arc42 and Pipeline report for nextcloud/vm
 
 ## Context
 - **Repository**: `nextcloud/vm`
-- **SHA**: `f644074e6049e9953cc270b05df581b252260d6d`
+- **SHA**: `b925844f7624d87f63c73b6be360920990194708`
 - **Ecosystem**: PHP
 - **Framework**: Unknown
 
@@ -57,9 +57,9 @@ graph TD;
 
 ## 6-Dimension Repository Scorecard
 
-- **Overall Grade**: `C` (71.60/100)
-- **Technical Debt Score**: 28.40
-- **Estimated Remediation Effort**: 24.10h
+- **Overall Grade**: `C` (74.80/100)
+- **Technical Debt Score**: 25.20
+- **Estimated Remediation Effort**: 20.30h
 
 | Dimension | Grade | Score | Weight | Details |
 | :--- | :---: | :---: | :---: | :--- |
@@ -67,7 +67,7 @@ graph TD;
 | Dependency Health | `A` | 90.00 | 0.15 | dependencies=0 (no manifests parsed) |
 | Maintainability | `A` | 100.00 | 0.15 | avg_cognitive=0.00, max_cognitive=0, fitness_violations=0, oversized_files=0 |
 | Pipeline Health | `B` | 84.00 | 0.15 | workflows=6, operational_antipatterns=7, parallel_branches=True |
-| Security | `F` | 0.00 | 0.20 | vulnerabilities=0, secrets=0, pipeline_security_findings=9 |
+| Security | `F` | 16.00 | 0.20 | vulnerabilities=0, secrets=0, pipeline_security_findings=7 |
 | Test Coverage | `C` | 70.00 | 0.15 | coverage=unavailable, ci_test_job=True, test_files_detected=True |
 
 ## Section 7: Code-to-Cloud Deployment Traceability

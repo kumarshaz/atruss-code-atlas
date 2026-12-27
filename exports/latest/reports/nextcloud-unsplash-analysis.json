@@ -1,18 +1,18 @@
 {
   "repository": "nextcloud/unsplash",
-  "sha": "5825c3048b81c65197cc9acb8d25a2a43cfdf470",
+  "sha": "a1373ffc376a8867027d174d04deca5aed1c4d87",
   "ecosystem": "JavaScript/TypeScript",
   "metrics": {
-    "files_analyzed": 67,
-    "loc": 1918,
-    "sloc": 1769,
+    "files_analyzed": 68,
+    "loc": 1935,
+    "sloc": 1786,
     "component_count": 1,
-    "avg_cyclomatic_complexity": 1.33,
+    "avg_cyclomatic_complexity": 1.32,
     "max_cyclomatic_complexity": 8,
     "ast_engine": "tree-sitter",
-    "avg_cognitive_complexity": 0.67,
+    "avg_cognitive_complexity": 0.66,
     "max_cognitive_complexity": 21,
-    "duplication_pct": 84.97,
+    "duplication_pct": 85.1,
     "dead_code_count": 0,
     "dead_code_symbols": [],
     "file_complexities": [
@@ -53,6 +53,18 @@
         "cognitive": 0
       },
       {
+        "file": "l10n/ar.js",
+        "loc": 37,
+        "cyclomatic": 1,
+        "cognitive": 0
+      },
+      {
+        "file": "l10n/ca.js",
+        "loc": 37,
+        "cyclomatic": 1,
+        "cognitive": 0
+      },
+      {
         "file": "l10n/da.js",
         "loc": 37,
         "cyclomatic": 1,
@@ -71,6 +83,24 @@
         "cognitive": 0
       },
       {
+        "file": "l10n/en_GB.js",
+        "loc": 37,
+        "cyclomatic": 1,
+        "cognitive": 0
+      },
+      {
+        "file": "l10n/eu.js",
+        "loc": 37,
+        "cyclomatic": 1,
+        "cognitive": 0
+      },
+      {
+        "file": "l10n/fa.js",
+        "loc": 37,
+        "cyclomatic": 1,
+        "cognitive": 0
+      },
+      {
         "file": "l10n/fr.js",
         "loc": 37,
         "cyclomatic": 1,
@@ -84,6 +114,12 @@
       },
       {
         "file": "l10n/nl.js",
+        "loc": 37,
+        "cyclomatic": 1,
+        "cognitive": 0
+      },
+      {
+        "file": "l10n/pt_BR.js",
         "loc": 37,
         "cyclomatic": 1,
         "cognitive": 0
@@ -119,18 +155,6 @@
         "cognitive": 0
       },
       {
-        "file": "l10n/ar.js",
-        "loc": 36,
-        "cyclomatic": 1,
-        "cognitive": 0
-      },
-      {
-        "file": "l10n/ca.js",
-        "loc": 36,
-        "cyclomatic": 1,
-        "cognitive": 0
-      },
-      {
         "file": "l10n/cs.js",
         "loc": 36,
         "cyclomatic": 1,
@@ -138,30 +162,6 @@
       },
       {
         "file": "l10n/el.js",
-        "loc": 36,
-        "cyclomatic": 1,
-        "cognitive": 0
-      },
-      {
-        "file": "l10n/en_GB.js",
-        "loc": 36,
-        "cyclomatic": 1,
-        "cognitive": 0
-      },
-      {
-        "file": "l10n/es.js",
-        "loc": 36,
-        "cyclomatic": 1,
-        "cognitive": 0
-      },
-      {
-        "file": "l10n/fa.js",
-        "loc": 36,
-        "cyclomatic": 1,
-        "cognitive": 0
-      },
-      {
-        "file": "l10n/gl.js",
         "loc": 36,
         "cyclomatic": 1,
         "cognitive": 0
@@ -784,28 +784,28 @@
     "overall_score": 59.58,
     "overall_grade": "F",
     "technical_debt_score": 40.42,
-    "remediation_hours": 99.1,
+    "remediation_hours": 101.12,
     "dimensions": {
       "code_quality": {
         "name": "Code Quality",
         "score": 75.0,
         "grade": "C",
         "weight": 0.2,
-        "details": "avg_cc=1.33, max_cc=8, duplication=84.97%, dead_code=0"
+        "details": "avg_cc=1.32, max_cc=8, duplication=85.10%, dead_code=0"
       },
       "security": {
         "name": "Security",
         "score": 0.0,
         "grade": "F",
         "weight": 0.2,
-        "details": "vulnerabilities=61, secrets=0, pipeline_security_findings=1"
+        "details": "vulnerabilities=63, secrets=0, pipeline_security_findings=1"
       },
       "maintainability": {
         "name": "Maintainability",
         "score": 92.5,
         "grade": "A",
         "weight": 0.15,
-        "details": "avg_cognitive=0.67, max_cognitive=21, fitness_violations=1, oversized_files=0"
+        "details": "avg_cognitive=0.66, max_cognitive=21, fitness_violations=1, oversized_files=0"
       },
       "test_coverage": {
         "name": "Test Coverage",
@@ -1253,6 +1253,7 @@
       "is_outdated": false,
       "latest_version": null,
       "vulnerability_ids": [
+        "GHSA-26pv-57r2-4g6r",
         "GHSA-35jp-ww65-95wh",
         "GHSA-3pq3-5fj3-cg6v",
         "GHSA-42h9-826w-cgv3",
@@ -1260,6 +1261,7 @@
         "GHSA-4hqw-qxg8-jxx2",
         "GHSA-542g-h47m-68v8",
         "GHSA-654m-c8p4-x5fp",
+        "GHSA-6746-99mh-37fc",
         "GHSA-777c-7fjr-54vf",
         "GHSA-7q8q-rj6j-mhjq",
         "GHSA-898c-q2cr-xwhg",
@@ -2491,6 +2493,19 @@
       "line": 264
     },
     {
+      "id": "GHSA-26pv-57r2-4g6r",
+      "package": "axios",
+      "purl": "pkg:npm/axios@1.15.2",
+      "installed_version": "1.15.2",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "package-lock.json",
+      "line": 331
+    },
+    {
       "id": "GHSA-35jp-ww65-95wh",
       "package": "axios",
       "purl": "pkg:npm/axios@1.15.2",
@@ -2570,6 +2585,19 @@
     },
     {
       "id": "GHSA-654m-c8p4-x5fp",
+      "package": "axios",
+      "purl": "pkg:npm/axios@1.15.2",
+      "installed_version": "1.15.2",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "package-lock.json",
+      "line": 331
+    },
+    {
+      "id": "GHSA-6746-99mh-37fc",
       "package": "axios",
       "purl": "pkg:npm/axios@1.15.2",
       "installed_version": "1.15.2",
@@ -3225,7 +3253,7 @@
       "rule_id": "ATRUSS-ARCH-005",
       "type": "COMPLEXITY_THRESHOLD",
       "severity": "MEDIUM",
-      "message": "Repository duplication_pct (84.97) exceeds policy threshold (15.0).",
+      "message": "Repository duplication_pct (85.1) exceeds policy threshold (15.0).",
       "source_component": "js/settings.js",
       "target_component": "duplication_pct",
       "source_layer": "REPOSITORY",
@@ -3237,28 +3265,28 @@
   ],
   "code_to_cloud_edges": [
     {
-      "source": "6991636f-f816-489c-bb38-166f177c3190",
+      "source": "74376d66-a90a-4393-a585-49b82c5580f8",
       "source_type": "code_module",
       "target": "playwright.yml#get-branches",
       "target_type": "ci_job",
       "relationship": "BUILT_BY"
     },
     {
-      "source": "6991636f-f816-489c-bb38-166f177c3190",
+      "source": "74376d66-a90a-4393-a585-49b82c5580f8",
       "source_type": "code_module",
       "target": "playwright.yml#test",
       "target_type": "ci_job",
       "relationship": "BUILT_BY"
     },
     {
-      "source": "6991636f-f816-489c-bb38-166f177c3190",
+      "source": "74376d66-a90a-4393-a585-49b82c5580f8",
       "source_type": "code_module",
       "target": "appstore-build-publish.yml#build_and_publish",
       "target_type": "ci_job",
       "relationship": "DEPLOYED_BY"
     },
     {
-      "source": "6991636f-f816-489c-bb38-166f177c3190",
+      "source": "74376d66-a90a-4393-a585-49b82c5580f8",
       "source_type": "code_module",
       "target": "release-relay.yml#notify",
       "target_type": "ci_job",

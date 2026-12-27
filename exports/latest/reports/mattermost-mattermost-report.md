@@ -6,7 +6,7 @@ description: Arc42 and Pipeline report for mattermost/mattermost
 # Repository Architecture Analysis: mattermost/mattermost
 
 ## Metadata
-- **SHA**: `dc8079d73f0f642fffa1c03934dcc54f9700448a`
+- **SHA**: `9af3ac39243bc34db1b46cc40e199031cba0856a`
 - **Primary Ecosystem**: JavaScript/TypeScript
 
 ## Quality Metrics
@@ -16,24 +16,24 @@ description: Arc42 and Pipeline report for mattermost/mattermost
 - **component_count**: 390
 - **dead_code_count**: 89
 - **dead_code_symbols**: 50 entry(ies)
-- **duplication_pct**: 16.77
+- **duplication_pct**: 16.46
 - **file_complexities**: 25 entry(ies)
-- **files_analyzed**: 4305
+- **files_analyzed**: 4384
 - **fitness_passed**: False
 - **fitness_violation_count**: 3
 - **framework**: React (Vite)
 - **import_edges**: 100 entry(ies)
-- **loc**: 1389779
+- **loc**: 1429581
 - **max_cognitive_complexity**: 98
 - **max_cyclomatic_complexity**: 53
-- **sloc**: 1064680
-- **test_file_count**: 4152
+- **sloc**: 1096870
+- **test_file_count**: 4269
 
 # Architecture: mattermost/mattermost
 
 ## Context
 - **Repository**: `mattermost/mattermost`
-- **SHA**: `dc8079d73f0f642fffa1c03934dcc54f9700448a`
+- **SHA**: `9af3ac39243bc34db1b46cc40e199031cba0856a`
 - **Ecosystem**: JavaScript/TypeScript
 - **Framework**: React (Vite)
 
@@ -158,33 +158,35 @@ Showing top 60 representative components out of 390 across 5 module group(s):
 
 ## 6-Dimension Repository Scorecard
 
-- **Overall Grade**: `F` (36.44/100)
-- **Technical Debt Score**: 63.56
-- **Estimated Remediation Effort**: 725.49h
+- **Overall Grade**: `F` (36.45/100)
+- **Technical Debt Score**: 63.55
+- **Estimated Remediation Effort**: 794.43h
 
 | Dimension | Grade | Score | Weight | Details |
 | :--- | :---: | :---: | :---: | :--- |
-| Code Quality | `F` | 28.84 | 0.20 | avg_cc=3.29, max_cc=53, duplication=16.77%, dead_code=89 |
-| Dependency Health | `A` | 97.50 | 0.15 | dependencies=6250, outdated=0, vulnerable=313, has_lockfile=True |
+| Code Quality | `F` | 29.15 | 0.20 | avg_cc=3.29, max_cc=53, duplication=16.46%, dead_code=89 |
+| Dependency Health | `A` | 97.14 | 0.15 | dependencies=6253, outdated=0, vulnerable=358, has_lockfile=True |
 | Maintainability | `F` | 37.00 | 0.15 | avg_cognitive=3.59, max_cognitive=98, fitness_violations=3, oversized_files=14 |
-| Pipeline Health | `F` | 0.00 | 0.15 | workflows=64, operational_antipatterns=107, parallel_branches=True |
-| Security | `F` | 0.00 | 0.20 | vulnerabilities=550, secrets=8, pipeline_security_findings=11 |
+| Pipeline Health | `F` | 0.00 | 0.15 | workflows=66, operational_antipatterns=110, parallel_branches=True |
+| Security | `F` | 0.00 | 0.20 | vulnerabilities=617, secrets=8, pipeline_security_findings=11 |
 | Test Coverage | `C` | 70.00 | 0.15 | coverage=unavailable, ci_test_job=True, test_files_detected=True |
 
 ## Architecture Fitness & Workspace Boundaries
 
-- **[MEDIUM] `ATRUSS-ARCH-005` (COMPLEXITY_THRESHOLD)**: Repository duplication_pct (16.77) exceeds policy threshold (15.0).
+- **[MEDIUM] `ATRUSS-ARCH-005` (COMPLEXITY_THRESHOLD)**: Repository duplication_pct (16.46) exceeds policy threshold (15.0).
 - **[MEDIUM] `ATRUSS-ARCH-005` (COMPLEXITY_THRESHOLD)**: Repository max_cognitive_complexity (98.0) exceeds policy threshold (25.0).
 - **[MEDIUM] `ATRUSS-ARCH-005` (COMPLEXITY_THRESHOLD)**: Repository max_cyclomatic_complexity (53.0) exceeds policy threshold (20.0).
 
 ## Supply Chain Dependencies, Vulnerabilities & Secrets
 
-- **Dependencies Parsed**: 6250 | **Vulnerabilities**: 550 | **Secrets**: 8
+- **Dependencies Parsed**: 6253 | **Vulnerabilities**: 617 | **Secrets**: 8
 
 ### Known Vulnerabilities (OSV)
 - **[MEDIUM] `GHSA-238p-pmpm-9mq7`** `katex` `0.16.47` (fixed: `none`, REACHABLE_FROM_RUNTIME)
 - **[MEDIUM] `GHSA-23c5-xmqv-rm74`** `minimatch` `3.1.2` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-23c5-xmqv-rm74`** `minimatch` `5.1.6` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-26pv-57r2-4g6r`** `axios` `1.21.1` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-26pv-57r2-4g6r`** `axios` `1.21.1` (fixed: `none`, REACHABLE_FROM_RUNTIME)
 - **[MEDIUM] `GHSA-27r3-jxmh-p828`** `body-parser` `1.20.5` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-27r3-jxmh-p828`** `body-parser` `1.20.8` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-2883-xcg3-v3hh`** `js-yaml` `4.1.0` (fixed: `none`, UNREACHABLE_DORMANT)
@@ -220,8 +222,6 @@ Showing top 60 representative components out of 390 across 5 module group(s):
 - **[MEDIUM] `GHSA-37g9-w4hg-h9qr`** `ws` `7.5.10` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-37g9-w4hg-h9qr`** `ws` `7.5.13` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-37g9-w4hg-h9qr`** `ws` `8.21.3` (fixed: `none`, UNREACHABLE_DORMANT)
-- **[MEDIUM] `GHSA-37g9-w4hg-h9qr`** `ws` `8.22.0` (fixed: `none`, UNREACHABLE_DORMANT)
-- **[MEDIUM] `GHSA-37qj-frw5-hhjh`** `fast-xml-parser` `5.3.1` (fixed: `none`, UNREACHABLE_DORMANT)
 
 ### Secret Findings (Redacted)
 - **[CRITICAL] `ATRUSS-SEC-004`** at `docs/main/administration-guide/configure/authentication-configuration-settings.mdx:1293` (`-----BEGIN ... PRIVATE KEY----- [REDACTED]`)
@@ -257,14 +257,14 @@ Showing top 60 representative components out of 390 across 5 module group(s):
 - `github.com/elastic/go-elasticsearch/v8` `8.19.7` (golang, `server/go.mod`)
 - `github.com/fatih/color` `1.19.0` (golang, `server/go.mod`)
 - `github.com/francoispqt/gojay` `1.2.13` (golang, `server/public/go.mod`)
+- `github.com/fxamacker/cbor/v2` `2.9.6` (golang, `server/go.mod`)
 - `github.com/getsentry/sentry-go` `0.50.0` (golang, `server/go.mod`)
+- `github.com/go-webauthn/webauthn` `0.18.2` (golang, `server/go.mod`)
 - `github.com/goccy/go-yaml` `1.19.2` (golang, `server/go.mod`)
 - `github.com/goccy/go-yaml` `1.19.2` (golang, `server/public/go.mod`)
 - `github.com/golang-jwt/jwt/v5` `5.4.0` (golang, `server/go.mod`)
 - `github.com/golang-migrate/migrate/v4` `4.20.1` (golang, `server/go.mod`)
-- `github.com/golang/freetype` `0.0.0-20170609003504-e2365dfdc4a0` (golang, `server/go.mod`)
-- `github.com/google/renameio/v2` `2.0.2` (golang, `server/go.mod`)
-- ... (+6220 more dependencies)
+- ... (+6223 more dependencies)
 
 ## Section 7: Code-to-Cloud Deployment Traceability
 
@@ -349,6 +349,7 @@ flowchart LR
         job_e2e_tests_status_wiring_yml_test["e2e-tests-status-wiring.yml#test"]:::atlasJob
         job_e2e_tests_verified_label_yml_approve_e2e["e2e-tests-verified-label.yml#approve-e2e"]:::atlasJob
         job_i18n_ci_template_yml_buildenv["i18n-ci-template.yml#buildenv"]:::atlasJob
+        job_i18n_project_check_yml_check["i18n-project-check.yml#check"]:::atlasJob
         job_migration_automation_yml_generate["migration-automation.yml#generate"]:::atlasJob
         job_mmctl_test_template_yml_test["mmctl-test-template.yml#test"]:::atlasJob
         job_performance_benchmarks_yml_cypress_run["performance-benchmarks.yml#cypress-run"]:::atlasJob
@@ -357,6 +358,7 @@ flowchart LR
         job_server_ci_artifacts_yml_upload_artifacts["server-ci-artifacts.yml#upload-artifacts"]:::atlasJob
         job_server_ci_cache_warm_yml_warm["server-ci-cache-warm.yml#warm"]:::atlasJob
         job_server_ci_nightly_race_yml_buildenv["server-ci-nightly-race.yml#buildenv"]:::atlasJob
+        job_server_ci_report_scripts_test_yml_test["server-ci-report-scripts-test.yml#test"]:::atlasJob
         job_server_ci_weekly_yml_buildenv["server-ci-weekly.yml#buildenv"]:::atlasJob
         job_server_ci_yml_buildenv["server-ci.yml#buildenv"]:::atlasJob
         job_server_image_check_yml_check["server-image-check.yml#check"]:::atlasJob
@@ -393,6 +395,7 @@ flowchart LR
     mod__github_scripts_docs_ai -->|BUILT_BY| job_docs_writer_merged_pr_yml_draft
     mod__github_scripts_docs_ai -->|BUILT_BY| job_docs_writer_merged_pr_yml_sync
     mod__github_scripts_docs_ai -->|BUILT_BY| job_e2e_tests_status_wiring_yml_test
+    mod__github_scripts_docs_ai -->|BUILT_BY| job_server_ci_report_scripts_test_yml_test
     mod__github_scripts_docs_ai -->|DEPLOYED_BY| job_config_change_checker_yml_check_release_notes
     mod_api -->|BUILT_BY| job_api_yml_build
     mod_api -->|BUILT_BY| job_docs_editor_review_label_yml_label
@@ -496,6 +499,7 @@ flowchart LR
     mod_server_public -->|BUILT_BY| job_tag_public_module_yaml_tag_public_module
     mod_webapp -->|BUILT_BY| job_e2e_tests_ci_yml_check_changes
     mod_webapp -->|BUILT_BY| job_e2e_tests_on_merge_yml_generate_build_variables
+    mod_webapp -->|BUILT_BY| job_i18n_project_check_yml_check
     mod_webapp -->|BUILT_BY| job_performance_benchmarks_yml_cypress_run
     mod_webapp -->|BUILT_BY| job_webapp_ci_cache_warm_yml_warm
     mod_webapp -->|BUILT_BY| job_webapp_ci_yml_build
@@ -612,6 +616,7 @@ flowchart LR
 - `.github/scripts/docs-ai` (code_module) --[BUILT_BY]--> `docs-writer-merged-pr.yml#draft` (ci_job)
 - `.github/scripts/docs-ai` (code_module) --[BUILT_BY]--> `docs-writer-merged-pr.yml#sync` (ci_job)
 - `.github/scripts/docs-ai` (code_module) --[BUILT_BY]--> `e2e-tests-status-wiring.yml#test` (ci_job)
+- `.github/scripts/docs-ai` (code_module) --[BUILT_BY]--> `server-ci-report-scripts-test.yml#test` (ci_job)
 - `.github/scripts/docs-ai` (code_module) --[DEPLOYED_BY]--> `config-change-checker.yml#check-release-notes` (ci_job)
 - `api` (code_module) --[BUILT_BY]--> `api.yml#build` (ci_job)
 - `api` (code_module) --[BUILT_BY]--> `docs-editor-review-label.yml#label` (ci_job)
@@ -637,7 +642,6 @@ flowchart LR
 - `api/server` (code_module) --[PACKAGED_BY]--> `e2e-tests/playwright/lib/src/containers/assets/Dockerfile.elasticsearch` (container)
 - `api/server` (code_module) --[PACKAGED_BY]--> `e2e-tests/playwright/lib/src/containers/assets/Dockerfile.opensearch` (container)
 - `api/server` (code_module) --[PACKAGED_BY]--> `e2e-tests/playwright/lib/src/containers/assets/webhook/Dockerfile.webhook` (container)
-- `api/server` (code_module) --[PACKAGED_BY]--> `server/docker-compose.yaml` (container)
 
 
 ## CI/CD Pipeline Topology
@@ -652,8 +656,8 @@ graph TD;
   classDef atlasTarget fill:#005227,stroke:#8bd99b,stroke-width:1.5px,color:#a7f6b6
   classDef atlasAlert fill:#93000a,stroke:#ffb4ab,stroke-width:1.5px,color:#ffdad6
   classDef atlasMore fill:#252a31,stroke:#8d9199,stroke-dasharray:4 4,color:#c3c6cf
-  pipeline_root(["mattermost/mattermost (64 workflows)"]):::atlasRoot
-  subgraph sg_grp_0_CI___Verification["CI & Verification (39 workflows · 78 jobs)"]
+  pipeline_root(["mattermost/mattermost (66 workflows)"]):::atlasRoot
+  subgraph sg_grp_0_CI___Verification["CI & Verification (41 workflows · 80 jobs)"]
     direction TB
     subgraph sg_wf_26_E2E_Tests___Cypress_Template__test_system_io_dispatch_["E2E Tests - Cypress Template (test system io dispatch) (6 jobs)"]
       direction TB
@@ -667,17 +671,17 @@ graph TD;
       job_26_prep_deps --> job_26_dispatch_begin
     end
     pipeline_root --> wf_26_E2E_Tests___Cypress_Template__test_system_io_dispatch_
-    subgraph sg_wf_61_Web_App_CI["Web App CI (10 jobs)"]
+    subgraph sg_wf_63_Web_App_CI["Web App CI (10 jobs)"]
       direction TB
-      wf_61_Web_App_CI(["Trigger: Web App CI"]):::atlasWorkflow
-      job_61_check_lint["check-lint"]:::atlasJob
-      job_61_check_lockfile["check-lockfile"]:::atlasJob
-      job_61_check_i18n["check-i18n"]:::atlasJob
-      wf_61_Web_App_CI --> job_61_check_lint
-      wf_61_Web_App_CI --> job_61_check_lockfile
-      job_61_check_lint --> job_61_check_i18n
+      wf_63_Web_App_CI(["Trigger: Web App CI"]):::atlasWorkflow
+      job_63_check_lint["check-lint"]:::atlasJob
+      job_63_check_lockfile["check-lockfile"]:::atlasJob
+      job_63_check_i18n["check-i18n"]:::atlasJob
+      wf_63_Web_App_CI --> job_63_check_lint
+      wf_63_Web_App_CI --> job_63_check_lockfile
+      job_63_check_lint --> job_63_check_i18n
     end
-    pipeline_root --> wf_61_Web_App_CI
+    pipeline_root --> wf_63_Web_App_CI
   end
   subgraph sg_grp_1_Scheduled___Manual["Scheduled & Manual (17 workflows · 52 jobs)"]
     direction TB
@@ -693,17 +697,17 @@ graph TD;
       job_25_check_changes --> job_25_server_image_enterprise
     end
     pipeline_root --> wf_25_E2E_Tests__pull_request_
-    subgraph sg_wf_54_Server_CI["Server CI (18 jobs)"]
+    subgraph sg_wf_56_Server_CI["Server CI (18 jobs)"]
       direction TB
-      wf_54_Server_CI(["Trigger: Server CI"]):::atlasWorkflow
-      job_54_buildenv["buildenv"]:::atlasJob
-      job_54_check_generated["check-generated"]:::atlasJob
-      job_54_check_backport_migrations["check-backport-migrations"]:::atlasJob
-      wf_54_Server_CI --> job_54_buildenv
-      job_54_buildenv --> job_54_check_generated
-      job_54_buildenv --> job_54_check_backport_migrations
+      wf_56_Server_CI(["Trigger: Server CI"]):::atlasWorkflow
+      job_56_buildenv["buildenv"]:::atlasJob
+      job_56_check_generated["check-generated"]:::atlasJob
+      job_56_check_backport_migrations["check-backport-migrations"]:::atlasJob
+      wf_56_Server_CI --> job_56_buildenv
+      job_56_buildenv --> job_56_check_generated
+      job_56_buildenv --> job_56_check_backport_migrations
     end
-    pipeline_root --> wf_54_Server_CI
+    pipeline_root --> wf_56_Server_CI
   end
   subgraph sg_grp_2_Release___Deploy["Release & Deploy (4 workflows · 19 jobs)"]
     direction TB
@@ -728,18 +732,18 @@ graph TD;
   end
   subgraph sg_grp_3_Automation___Other["Automation & Other (2 workflows · 2 jobs)"]
     direction TB
-    wf_48_Sentry_Upload["Sentry Upload (1 jobs)"]:::atlasWorkflow
-    pipeline_root --> wf_48_Sentry_Upload
-    wf_63_Performance_Benchmarks["Performance Benchmarks (1 jobs)"]:::atlasWorkflow
-    pipeline_root --> wf_63_Performance_Benchmarks
+    wf_49_Sentry_Upload["Sentry Upload (1 jobs)"]:::atlasWorkflow
+    pipeline_root --> wf_49_Sentry_Upload
+    wf_65_Performance_Benchmarks["Performance Benchmarks (1 jobs)"]:::atlasWorkflow
+    pipeline_root --> wf_65_Performance_Benchmarks
   end
   subgraph sg_grp_4_Security___Governance["Security & Governance (2 workflows · 2 jobs)"]
     direction TB
     wf_5_CodeQL["CodeQL (1 jobs)"]:::atlasWorkflow
     pipeline_root --> wf_5_CodeQL
-    wf_47_Scorecards_supply_chain_security["Scorecards supply-chain security (1 jobs)"]:::atlasWorkflow
-    pipeline_root --> wf_47_Scorecards_supply_chain_security
+    wf_48_Scorecards_supply_chain_security["Scorecards supply-chain security (1 jobs)"]:::atlasWorkflow
+    pipeline_root --> wf_48_Scorecards_supply_chain_security
   end
-  wf_more["+54 more workflows"]:::atlasMore
+  wf_more["+56 more workflows"]:::atlasMore
   pipeline_root --> wf_more
 ```

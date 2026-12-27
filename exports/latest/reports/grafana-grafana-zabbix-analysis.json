@@ -1,18 +1,18 @@
 {
   "repository": "grafana/grafana-zabbix",
-  "sha": "6aac516e3ac25524eceaa837b4959926c78f7cc6",
+  "sha": "545248088f1d7fde12365cc63a47ab5cb43a47ae",
   "ecosystem": "Go",
   "metrics": {
-    "files_analyzed": 93,
-    "loc": 15354,
-    "sloc": 12126,
-    "component_count": 78,
+    "files_analyzed": 95,
+    "loc": 15541,
+    "sloc": 12277,
+    "component_count": 80,
     "avg_cyclomatic_complexity": 1.77,
     "max_cyclomatic_complexity": 9,
     "ast_engine": "tree-sitter",
     "avg_cognitive_complexity": 1.09,
     "max_cognitive_complexity": 8,
-    "duplication_pct": 1.49,
+    "duplication_pct": 1.47,
     "dead_code_count": 0,
     "dead_code_symbols": [],
     "file_complexities": [
@@ -354,7 +354,7 @@
         "confidence": 0.5
       }
     ],
-    "test_file_count": 93,
+    "test_file_count": 95,
     "framework": "Unknown",
     "fitness_passed": true,
     "fitness_violation_count": 0
@@ -976,7 +976,7 @@
         "ci": {
           "name": "CI",
           "if": "github.event_name == 'pull_request'",
-          "uses": "grafana/plugin-ci-workflows/.github/workflows/ci.yml@ci-cd-workflows/v12.1.1",
+          "uses": "grafana/plugin-ci-workflows/.github/workflows/ci.yml@ci-cd-workflows/v13.0.2",
           "permissions": {
             "contents": "read",
             "id-token": "write"
@@ -1710,6 +1710,18 @@
       "type": "module",
       "file": "devenv/zabbix80/docker-compose.yml",
       "line": 1
+    },
+    {
+      "name": "datasources-apm",
+      "type": "module",
+      "file": "devenv/zabbix80-apm/datasources-apm.yaml",
+      "line": 1
+    },
+    {
+      "name": "docker-compose",
+      "type": "module",
+      "file": "devenv/zabbix80-apm/docker-compose.yml",
+      "line": 1
     }
   ],
   "scorecard": {
@@ -1720,10 +1732,10 @@
     "dimensions": {
       "code_quality": {
         "name": "Code Quality",
-        "score": 97.77,
+        "score": 97.8,
         "grade": "A",
         "weight": 0.2,
-        "details": "avg_cc=1.77, max_cc=9, duplication=1.49%, dead_code=0"
+        "details": "avg_cc=1.77, max_cc=9, duplication=1.47%, dead_code=0"
       },
       "security": {
         "name": "Security",
@@ -1748,10 +1760,10 @@
       },
       "dependency_health": {
         "name": "Dependency Health",
-        "score": 98.97,
+        "score": 98.91,
         "grade": "A",
         "weight": 0.15,
-        "details": "dependencies=1510, outdated=0, vulnerable=31, has_lockfile=True"
+        "details": "dependencies=1510, outdated=0, vulnerable=33, has_lockfile=True"
       },
       "pipeline_health": {
         "name": "Pipeline Health",
@@ -1895,19 +1907,16 @@
     },
     {
       "name": "golang.org/x/net",
-      "version": "0.62.0",
+      "version": "0.64.0",
       "ecosystem": "golang",
-      "purl": "pkg:golang/golang.org/x/net@0.62.0",
+      "purl": "pkg:golang/golang.org/x/net@0.64.0",
       "manifest_file": "go.mod",
       "line": 22,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": [
-        "GO-2026-7051",
-        "GO-2026-7052"
-      ]
+      "vulnerability_ids": []
     },
     {
       "name": "golang.org/x/sync",
@@ -16142,7 +16151,9 @@
       "license": "MIT",
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "GHSA-2m3w-6mh6-8j3w"
+      ]
     },
     {
       "name": "parent-module",
@@ -16220,7 +16231,9 @@
       "license": "MIT",
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "GHSA-wp8c-jm64-5g84"
+      ]
     },
     {
       "name": "path-exists",
@@ -16571,7 +16584,9 @@
       "license": "MIT",
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "GHSA-67xj-gfww-g738"
+      ]
     },
     {
       "name": "postcss-value-parser",
@@ -19193,9 +19208,7 @@
       "license": "ISC",
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": [
-        "GHSA-c6wh-w8c3-cv3g"
-      ]
+      "vulnerability_ids": []
     },
     {
       "name": "minimatch",
@@ -21465,32 +21478,6 @@
   ],
   "vulnerabilities": [
     {
-      "id": "GO-2026-7051",
-      "package": "golang.org/x/net",
-      "purl": "pkg:golang/golang.org/x/net@0.62.0",
-      "installed_version": "0.62.0",
-      "fixed_version": null,
-      "severity": "MEDIUM",
-      "cvss_score": null,
-      "summary": "",
-      "reachability": "UNREACHABLE_DORMANT",
-      "manifest_file": "go.mod",
-      "line": 22
-    },
-    {
-      "id": "GO-2026-7052",
-      "package": "golang.org/x/net",
-      "purl": "pkg:golang/golang.org/x/net@0.62.0",
-      "installed_version": "0.62.0",
-      "fixed_version": null,
-      "severity": "MEDIUM",
-      "cvss_score": null,
-      "summary": "",
-      "reachability": "UNREACHABLE_DORMANT",
-      "manifest_file": "go.mod",
-      "line": 22
-    },
-    {
       "id": "GHSA-rfgr-cjwv-66j6",
       "package": "semver",
       "purl": "pkg:npm/semver@6.3.1",
@@ -21803,6 +21790,45 @@
       "line": 12897
     },
     {
+      "id": "GHSA-2m3w-6mh6-8j3w",
+      "package": "papaparse",
+      "purl": "pkg:npm/papaparse@5.5.3",
+      "installed_version": "5.5.3",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "package-lock.json",
+      "line": 13301
+    },
+    {
+      "id": "GHSA-wp8c-jm64-5g84",
+      "package": "parse5",
+      "purl": "pkg:npm/parse5@7.3.0",
+      "installed_version": "7.3.0",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "package-lock.json",
+      "line": 13360
+    },
+    {
+      "id": "GHSA-67xj-gfww-g738",
+      "package": "postcss-selector-parser",
+      "purl": "pkg:npm/postcss-selector-parser@7.1.7",
+      "installed_version": "7.1.7",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "package-lock.json",
+      "line": 13733
+    },
+    {
       "id": "GHSA-337j-9hxr-rhxg",
       "package": "react-router",
       "purl": "pkg:npm/react-router@6.30.6",
@@ -21879,19 +21905,6 @@
       "reachability": "UNREACHABLE_DORMANT",
       "manifest_file": "package-lock.json",
       "line": 16077
-    },
-    {
-      "id": "GHSA-c6wh-w8c3-cv3g",
-      "package": "glob",
-      "purl": "pkg:npm/glob@7.2.3",
-      "installed_version": "7.2.3",
-      "fixed_version": null,
-      "severity": "MEDIUM",
-      "cvss_score": null,
-      "summary": "",
-      "reachability": "REACHABLE_FROM_RUNTIME",
-      "manifest_file": "package-lock.json",
-      "line": 16249
     },
     {
       "id": "GHSA-7487-9gcw-9w8w",
@@ -22105,6 +22118,13 @@
     {
       "source": ".config",
       "source_type": "code_module",
+      "target": "devenv/zabbix80-apm/docker-compose.yml",
+      "target_type": "container",
+      "relationship": "PACKAGED_BY"
+    },
+    {
+      "source": ".config",
+      "source_type": "code_module",
       "target": "devenv/zabbix80/docker-compose.yml",
       "target_type": "container",
       "relationship": "PACKAGED_BY"
@@ -22117,14 +22137,14 @@
       "relationship": "PACKAGED_BY"
     },
     {
-      "source": "4d176045-20ba-42bf-9331-575599238b9f",
+      "source": "972d323d-8e05-4ad1-a5bb-d93fcfcf5b3f",
       "source_type": "code_module",
       "target": ".config/docker-compose-base.yaml",
       "target_type": "container",
       "relationship": "PACKAGED_BY"
     },
     {
-      "source": "4d176045-20ba-42bf-9331-575599238b9f",
+      "source": "972d323d-8e05-4ad1-a5bb-d93fcfcf5b3f",
       "source_type": "code_module",
       "target": "docker-compose.yml",
       "target_type": "container",
@@ -22211,6 +22231,13 @@
       "source": "devenv/zabbix50/bootstrap",
       "source_type": "code_module",
       "target": "devenv/zabbix74/docker-compose.yml",
+      "target_type": "container",
+      "relationship": "PACKAGED_BY"
+    },
+    {
+      "source": "devenv/zabbix50/bootstrap",
+      "source_type": "code_module",
+      "target": "devenv/zabbix80-apm/docker-compose.yml",
       "target_type": "container",
       "relationship": "PACKAGED_BY"
     },
@@ -22315,6 +22342,13 @@
     {
       "source": "devenv/zabbix60/bootstrap",
       "source_type": "code_module",
+      "target": "devenv/zabbix80-apm/docker-compose.yml",
+      "target_type": "container",
+      "relationship": "PACKAGED_BY"
+    },
+    {
+      "source": "devenv/zabbix60/bootstrap",
+      "source_type": "code_module",
       "target": "devenv/zabbix80/bootstrap/Dockerfile",
       "target_type": "container",
       "relationship": "PACKAGED_BY"
@@ -22407,6 +22441,13 @@
       "source": "devenv/zabbix70/bootstrap",
       "source_type": "code_module",
       "target": "devenv/zabbix74/docker-compose.yml",
+      "target_type": "container",
+      "relationship": "PACKAGED_BY"
+    },
+    {
+      "source": "devenv/zabbix70/bootstrap",
+      "source_type": "code_module",
+      "target": "devenv/zabbix80-apm/docker-compose.yml",
       "target_type": "container",
       "relationship": "PACKAGED_BY"
     },
@@ -22511,6 +22552,13 @@
     {
       "source": "devenv/zabbix72/bootstrap",
       "source_type": "code_module",
+      "target": "devenv/zabbix80-apm/docker-compose.yml",
+      "target_type": "container",
+      "relationship": "PACKAGED_BY"
+    },
+    {
+      "source": "devenv/zabbix72/bootstrap",
+      "source_type": "code_module",
       "target": "devenv/zabbix80/bootstrap/Dockerfile",
       "target_type": "container",
       "relationship": "PACKAGED_BY"
@@ -22609,6 +22657,13 @@
     {
       "source": "devenv/zabbix74/bootstrap",
       "source_type": "code_module",
+      "target": "devenv/zabbix80-apm/docker-compose.yml",
+      "target_type": "container",
+      "relationship": "PACKAGED_BY"
+    },
+    {
+      "source": "devenv/zabbix74/bootstrap",
+      "source_type": "code_module",
       "target": "devenv/zabbix80/bootstrap/Dockerfile",
       "target_type": "container",
       "relationship": "PACKAGED_BY"
@@ -22624,6 +22679,13 @@
       "source": "devenv/zabbix80",
       "source_type": "code_module",
       "target": "devenv/zabbix80/docker-compose.yml",
+      "target_type": "container",
+      "relationship": "PACKAGED_BY"
+    },
+    {
+      "source": "devenv/zabbix80-apm",
+      "source_type": "code_module",
+      "target": "devenv/zabbix80-apm/docker-compose.yml",
       "target_type": "container",
       "relationship": "PACKAGED_BY"
     },
@@ -22701,6 +22763,13 @@
       "source": "devenv/zabbix80/bootstrap",
       "source_type": "code_module",
       "target": "devenv/zabbix74/docker-compose.yml",
+      "target_type": "container",
+      "relationship": "PACKAGED_BY"
+    },
+    {
+      "source": "devenv/zabbix80/bootstrap",
+      "source_type": "code_module",
+      "target": "devenv/zabbix80-apm/docker-compose.yml",
       "target_type": "container",
       "relationship": "PACKAGED_BY"
     },

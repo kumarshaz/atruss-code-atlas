@@ -1,6 +1,6 @@
 {
   "repository": "grafana/tempo-operator",
-  "sha": "4f48fdda946536aafa86cae6b8a63d67da55cb12",
+  "sha": "4649088502e0948f2aa77cc3a85c5485ef366a98",
   "ecosystem": "Go",
   "metrics": {
     "files_analyzed": 313,
@@ -596,7 +596,7 @@
             },
             {
               "name": "Build and push operator and bundle image to local container registry",
-              "run": "kubectl wait --for=create packagemanifest/tempo-operator -n olm --timeout=5m\nLATEST_VERSION=$(kubectl get packagemanifest tempo-operator -n olm -o jsonpath='{.status.channels[?(@.name==\"alpha\")].currentCSVDesc.version}')\n\nif [ -z \"$LATEST_VERSION\" ]; then\n  echo \"::error::Could not resolve the Tempo Operator version from OLM\"\n  exit 1\nfi\n\nexport BUNDLE_IMGS=ghcr.io/grafana/tempo-operator/tempo-operator-bundle:v${LATEST_VERSION},${IMG_PREFIX}/tempo-operator-bundle:v${OPERATOR_VERSION}\nmake bundle docker-build docker-push bundle-build bundle-push catalog-build catalog-push\n",
+              "run": "kubectl wait --for=create packagemanifest/tempo-operator -n olm --timeout=5m\nLATEST_VERSION=$(kubectl get packagemanifest tempo-operator -n olm -o jsonpath='{.status.channels[?(@.name==\"alpha\")].currentCSVDesc.version}')\n\nif [ -z \"$LATEST_VERSION\" ]; then\n  echo \"::error::Could not resolve the Tempo Operator version from OLM\"\n  exit 1\nfi\n\nexport BUNDLE_IMGS=ghcr.io/grafana-community/tempo-operator/tempo-operator-bundle:v${LATEST_VERSION},${IMG_PREFIX}/tempo-operator-bundle:v${OPERATOR_VERSION}\nmake bundle docker-build docker-push bundle-build bundle-push catalog-build catalog-push\n",
               "env": {
                 "IMG_PREFIX": "localhost:5000",
                 "OPERATOR_VERSION": "100.0.0"
@@ -5330,14 +5330,14 @@
       "relationship": "DEPLOYS_TO"
     },
     {
-      "source": "64171053-3882-4538-b850-e86dbab92781",
+      "source": "63a32c11-8c4d-41ce-8900-18177e3cbd7a",
       "source_type": "code_module",
       "target": "reusable-publish-images.yaml#publish",
       "target_type": "ci_job",
       "relationship": "DEPLOYED_BY"
     },
     {
-      "source": "64171053-3882-4538-b850-e86dbab92781",
+      "source": "63a32c11-8c4d-41ce-8900-18177e3cbd7a",
       "source_type": "code_module",
       "target": "Dockerfile",
       "target_type": "container",

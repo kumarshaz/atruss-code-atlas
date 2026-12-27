@@ -2293,10 +2293,10 @@
     }
   ],
   "scorecard": {
-    "overall_score": 48.33,
+    "overall_score": 45.52,
     "overall_grade": "F",
-    "technical_debt_score": 51.67,
-    "remediation_hours": 62.94,
+    "technical_debt_score": 54.48,
+    "remediation_hours": 65.64,
     "dimensions": {
       "code_quality": {
         "name": "Code Quality",
@@ -2307,10 +2307,10 @@
       },
       "security": {
         "name": "Security",
-        "score": 46.0,
+        "score": 32.0,
         "grade": "F",
         "weight": 0.2,
-        "details": "vulnerabilities=6, secrets=0, pipeline_security_findings=1"
+        "details": "vulnerabilities=8, secrets=0, pipeline_security_findings=1"
       },
       "maintainability": {
         "name": "Maintainability",
@@ -2328,10 +2328,10 @@
       },
       "dependency_health": {
         "name": "Dependency Health",
-        "score": 99.88,
+        "score": 99.81,
         "grade": "A",
         "weight": 0.15,
-        "details": "dependencies=1285, outdated=0, vulnerable=3, has_lockfile=True"
+        "details": "dependencies=1285, outdated=0, vulnerable=5, has_lockfile=True"
       },
       "pipeline_health": {
         "name": "Pipeline Health",
@@ -15383,7 +15383,9 @@
       "license": null,
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "GHSA-2m3w-6mh6-8j3w"
+      ]
     },
     {
       "name": "parent-module",
@@ -15474,7 +15476,9 @@
       "license": null,
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "GHSA-wp8c-jm64-5g84"
+      ]
     },
     {
       "name": "path-exists",
@@ -19085,6 +19089,32 @@
       "line": 3029
     },
     {
+      "id": "GHSA-2m3w-6mh6-8j3w",
+      "package": "papaparse",
+      "purl": "pkg:npm/papaparse@5.7.0",
+      "installed_version": "5.7.0",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "pnpm-lock.yaml",
+      "line": 4408
+    },
+    {
+      "id": "GHSA-wp8c-jm64-5g84",
+      "package": "parse5",
+      "purl": "pkg:npm/parse5@7.3.0",
+      "installed_version": "7.3.0",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "pnpm-lock.yaml",
+      "line": 4432
+    },
+    {
       "id": "GHSA-337j-9hxr-rhxg",
       "package": "react-router",
       "purl": "pkg:npm/react-router@6.30.6",
@@ -19215,7 +19245,7 @@
       "relationship": "PACKAGED_BY"
     },
     {
-      "source": "d29a2380-c941-43cf-a8ca-455404529b68",
+      "source": "d0ddd05b-db3b-4475-993a-ee4ff8a7865e",
       "source_type": "code_module",
       "target": ".config/docker-compose-base.yaml",
       "target_type": "container",

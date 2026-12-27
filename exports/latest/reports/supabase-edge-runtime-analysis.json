@@ -1,18 +1,18 @@
 {
   "repository": "supabase/edge-runtime",
-  "sha": "3f1966ee823f6aa65df54668859afd386dab6ff7",
+  "sha": "d6a03c0c95ee37a319be1c2c652d7e96f7c0f16a",
   "ecosystem": "JavaScript/TypeScript",
   "metrics": {
-    "files_analyzed": 643,
-    "loc": 121509,
-    "sloc": 93628,
-    "component_count": 131,
+    "files_analyzed": 644,
+    "loc": 121592,
+    "sloc": 93691,
+    "component_count": 132,
     "avg_cyclomatic_complexity": 3.33,
     "max_cyclomatic_complexity": 117,
     "ast_engine": "tree-sitter",
     "avg_cognitive_complexity": 3.88,
     "max_cognitive_complexity": 462,
-    "duplication_pct": 54.6,
+    "duplication_pct": 54.56,
     "dead_code_count": 199,
     "dead_code_symbols": [
       {
@@ -985,6 +985,10 @@
           "if": "github.event.pull_request.draft == false",
           "name": "cargo test",
           "runs-on": "blacksmith-4vcpu-ubuntu-2404",
+          "permissions": {
+            "contents": "read",
+            "id-token": "write"
+          },
           "steps": [
             {
               "name": "Install deps",
@@ -1021,13 +1025,24 @@
               "run": "cp -r vendor/onnxruntime/linux/amd64 /tmp/onnxruntime"
             },
             {
+              "name": "Mint token for test eszip binaries",
+              "id": "eszip-token",
+              "if": "github.actor != 'dependabot[bot]' &&\n(\n  github.event_name != 'pull_request'\n  || github.event.pull_request.head.repo.full_name == github.repository\n)\n",
+              "env": {
+                "SERVER_URL": "https://6bcmt2ap3kmkyzs4wipclhtawm0wkpro.lambda-url.eu-central-1.on.aws/token",
+                "AUDIENCE": "oidc-gh.supabase.internal"
+              },
+              "run": "set -euo pipefail\noidc=$(curl -sSf -H \"Authorization: bearer $ACTIONS_ID_TOKEN_REQUEST_TOKEN\" \\\n  \"$ACTIONS_ID_TOKEN_REQUEST_URL&audience=$AUDIENCE\" | jq -r .value)\necho \"::add-mask::$oidc\"\nif ! resp=$(curl -sS --fail-with-body -X POST -H \"Authorization: Bearer $oidc\" -H \"Content-Type: application/json\" \\\n  --data '{\"app\":\"edge-runtime-ci\",\"repositories\":[\"edge-runtime-test-eszip\"]}' \"$SERVER_URL\"); then\n  # failure bodies are {\"error\": \"<reason>\"} and never contain a token\n  echo \"::error::token mint failed: $(jq -r '.error // .' <<<\"$resp\" 2>/dev/null || printf '%s' \"$resp\")\"\n  exit 1\nfi\ntoken=$(jq -er .token <<<\"$resp\")\necho \"::add-mask::$token\"\necho \"token=$token\" >> \"$GITHUB_OUTPUT\"\n"
+            },
+            {
               "name": "Prepare test eszip binaries",
               "if": "github.actor != 'dependabot[bot]' &&\n(\n  github.event_name != 'pull_request'\n  || github.event.pull_request.head.repo.full_name == github.repository\n)\n",
               "uses": "actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd",
               "with": {
                 "repository": "${{ env.ESZIP_TESTDATA_REPO }}",
                 "path": "./edge-runtime-test-eszip",
-                "token": "${{ secrets.EDGE_RUNTIME_ORG_TOKEN }}"
+                "token": "${{ steps.eszip-token.outputs.token }}",
+                "persist-credentials": false
               }
             },
             {
@@ -1101,7 +1116,7 @@
           "id": "cargo-test",
           "name": "cargo test",
           "runner": "blacksmith-4vcpu-ubuntu-2404",
-          "steps_count": 15,
+          "steps_count": 16,
           "needs": [],
           "environment": null
         }
@@ -1125,8 +1140,8 @@
           "message": "Job 'cargo-fmt' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/ci.yml",
-          "start_line": 42,
-          "end_line": 52,
+          "start_line": 43,
+          "end_line": 53,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         },
         {
@@ -1136,8 +1151,8 @@
           "message": "Job 'cargo-clippy' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/ci.yml",
-          "start_line": 54,
-          "end_line": 66,
+          "start_line": 55,
+          "end_line": 67,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         },
         {
@@ -1147,8 +1162,8 @@
           "message": "Job 'cargo-test' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/ci.yml",
-          "start_line": 68,
-          "end_line": 176,
+          "start_line": 69,
+          "end_line": 211,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         }
       ],
@@ -1704,8 +1719,8 @@
             "contents": "write"
           },
           "outputs": {
-            "published": "${{ steps.semantic.outputs.new_release_published }}",
-            "version": "${{ steps.semantic.outputs.new_release_version }}"
+            "published": "${{ steps.backport.outputs.published || steps.semantic.outputs.new_release_published }}",
+            "version": "${{ steps.backport.outputs.version || steps.semantic.outputs.new_release_version }}"
           },
           "steps": [
             {
@@ -1716,8 +1731,18 @@
               }
             },
             {
+              "name": "Backport release",
+              "id": "backport",
+              "if": "github.ref_type == 'tag'",
+              "env": {
+                "GH_TOKEN": "${{ secrets.GITHUB_TOKEN }}"
+              },
+              "run": "gh release create \"$GITHUB_REF_NAME\" --verify-tag --latest=false \\\n  --title \"$GITHUB_REF_NAME\" \\\n  --notes \"Backport release on top of ${GITHUB_REF_NAME%-patch.*}.\"\necho \"published=true\" >> \"$GITHUB_OUTPUT\"\necho \"version=${GITHUB_REF_NAME#v}\" >> \"$GITHUB_OUTPUT\"\n"
+            },
+            {
               "name": "Semantic Release",
               "id": "semantic",
+              "if": "github.ref_type != 'tag'",
               "uses": "cycjimmy/semantic-release-action@b12c8f6015dc215fe37bc154d4ad456dd3833c90",
               "with": {
                 "semantic_version": 18,
@@ -1937,7 +1962,7 @@
           "id": "release",
           "name": "release",
           "runner": "blacksmith-4vcpu-ubuntu-2404",
-          "steps_count": 2,
+          "steps_count": 3,
           "needs": [],
           "environment": null
         },
@@ -2011,8 +2036,8 @@
           "message": "CRITICAL: Job 'release' performs deployment without upstream test gates ('needs:' block is empty).",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/release.yml",
-          "start_line": 14,
-          "end_line": 36,
+          "start_line": 16,
+          "end_line": 54,
           "remediation": "Add a 'needs:' dependency on a test or verification job before executing deployment steps."
         },
         {
@@ -2022,8 +2047,8 @@
           "message": "HIGH: Job 'publish_x86' performs deployment without an upstream test job in its 'needs:' chain.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/release.yml",
-          "start_line": 38,
-          "end_line": 81,
+          "start_line": 56,
+          "end_line": 99,
           "remediation": "Add a 'needs:' dependency on a test or verification job before executing deployment steps."
         },
         {
@@ -2033,8 +2058,8 @@
           "message": "HIGH: Job 'publish_arm' performs deployment without an upstream test job in its 'needs:' chain.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/release.yml",
-          "start_line": 82,
-          "end_line": 130,
+          "start_line": 100,
+          "end_line": 148,
           "remediation": "Add a 'needs:' dependency on a test or verification job before executing deployment steps."
         },
         {
@@ -2044,8 +2069,8 @@
           "message": "HIGH: Job 'merge_manifest' performs deployment without an upstream test job in its 'needs:' chain.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/release.yml",
-          "start_line": 131,
-          "end_line": 176,
+          "start_line": 149,
+          "end_line": 194,
           "remediation": "Add a 'needs:' dependency on a test or verification job before executing deployment steps."
         },
         {
@@ -2055,8 +2080,8 @@
           "message": "HIGH: Job 'trigger_native_release' performs deployment without an upstream test job in its 'needs:' chain.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/release.yml",
-          "start_line": 177,
-          "end_line": 194,
+          "start_line": 195,
+          "end_line": 212,
           "remediation": "Add a 'needs:' dependency on a test or verification job before executing deployment steps."
         },
         {
@@ -2066,8 +2091,8 @@
           "message": "Job 'release' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/release.yml",
-          "start_line": 14,
-          "end_line": 36,
+          "start_line": 16,
+          "end_line": 54,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         },
         {
@@ -2077,8 +2102,8 @@
           "message": "Job 'publish_x86' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/release.yml",
-          "start_line": 38,
-          "end_line": 81,
+          "start_line": 56,
+          "end_line": 99,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         },
         {
@@ -2088,8 +2113,8 @@
           "message": "Job 'publish_arm' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/release.yml",
-          "start_line": 82,
-          "end_line": 130,
+          "start_line": 100,
+          "end_line": 148,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         },
         {
@@ -2099,8 +2124,8 @@
           "message": "Job 'merge_manifest' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/release.yml",
-          "start_line": 131,
-          "end_line": 176,
+          "start_line": 149,
+          "end_line": 194,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         },
         {
@@ -2110,8 +2135,8 @@
           "message": "Job 'trigger_native_release' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/release.yml",
-          "start_line": 177,
-          "end_line": 194,
+          "start_line": 195,
+          "end_line": 212,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         }
       ],
@@ -2461,6 +2486,12 @@
       "name": "lib",
       "type": "module",
       "file": "crates/base_mem_check/src/lib.rs",
+      "line": 1
+    },
+    {
+      "name": "memory_time",
+      "type": "module",
+      "file": "crates/base_mem_check/src/memory_time.rs",
       "line": 1
     },
     {
@@ -3053,24 +3084,24 @@
     }
   ],
   "scorecard": {
-    "overall_score": 35.55,
+    "overall_score": 35.57,
     "overall_grade": "F",
-    "technical_debt_score": 64.45,
-    "remediation_hours": 1440.78,
+    "technical_debt_score": 64.43,
+    "remediation_hours": 1443.77,
     "dimensions": {
       "code_quality": {
         "name": "Code Quality",
         "score": 28.68,
         "grade": "F",
         "weight": 0.2,
-        "details": "avg_cc=3.33, max_cc=117, duplication=54.60%, dead_code=199"
+        "details": "avg_cc=3.33, max_cc=117, duplication=54.56%, dead_code=199"
       },
       "security": {
         "name": "Security",
         "score": 0.0,
         "grade": "F",
         "weight": 0.2,
-        "details": "vulnerabilities=1301, secrets=5, pipeline_security_findings=0"
+        "details": "vulnerabilities=1304, secrets=5, pipeline_security_findings=0"
       },
       "maintainability": {
         "name": "Maintainability",
@@ -3088,10 +3119,10 @@
       },
       "dependency_health": {
         "name": "Dependency Health",
-        "score": 91.79,
+        "score": 91.91,
         "grade": "A",
         "weight": 0.15,
-        "details": "dependencies=1644, outdated=0, vulnerable=270, has_lockfile=True"
+        "details": "dependencies=1644, outdated=0, vulnerable=266, has_lockfile=True"
       },
       "pipeline_health": {
         "name": "Pipeline Health",
@@ -15830,6 +15861,7 @@
         "GHSA-f23p-vx2j-j53r",
         "GHSA-f577-qrjj-4474",
         "GHSA-f67f-6cw9-8mq4",
+        "GHSA-fchq-xxfc-3c5m",
         "GHSA-g6gw-c38x-mqfc",
         "GHSA-gq3j-xvxp-8hrf",
         "GHSA-gqvv-2mrq-wpjv",
@@ -15910,6 +15942,7 @@
         "GHSA-f23p-vx2j-j53r",
         "GHSA-f577-qrjj-4474",
         "GHSA-f67f-6cw9-8mq4",
+        "GHSA-fchq-xxfc-3c5m",
         "GHSA-g6gw-c38x-mqfc",
         "GHSA-gq3j-xvxp-8hrf",
         "GHSA-gqvv-2mrq-wpjv",
@@ -18645,6 +18678,7 @@
         "GHSA-f23p-vx2j-j53r",
         "GHSA-f577-qrjj-4474",
         "GHSA-f67f-6cw9-8mq4",
+        "GHSA-fchq-xxfc-3c5m",
         "GHSA-g6gw-c38x-mqfc",
         "GHSA-gq3j-xvxp-8hrf",
         "GHSA-gqvv-2mrq-wpjv",
@@ -18725,6 +18759,7 @@
         "GHSA-f23p-vx2j-j53r",
         "GHSA-f577-qrjj-4474",
         "GHSA-f67f-6cw9-8mq4",
+        "GHSA-fchq-xxfc-3c5m",
         "GHSA-g6gw-c38x-mqfc",
         "GHSA-gq3j-xvxp-8hrf",
         "GHSA-gqvv-2mrq-wpjv",
@@ -22852,9 +22887,7 @@
       "license": null,
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": [
-        "GHSA-c6wh-w8c3-cv3g"
-      ]
+      "vulnerability_ids": []
     },
     {
       "name": "glob-parent",
@@ -30313,6 +30346,19 @@
       "line": 7
     },
     {
+      "id": "GHSA-fchq-xxfc-3c5m",
+      "package": "hono",
+      "purl": "pkg:npm/hono@4.7.2",
+      "installed_version": "4.7.2",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "crates/base/test_cases/commonjs-hono-websocket/package.json",
+      "line": 7
+    },
+    {
       "id": "GHSA-g6gw-c38x-mqfc",
       "package": "hono",
       "purl": "pkg:npm/hono@4.7.2",
@@ -30977,6 +31023,19 @@
     },
     {
       "id": "GHSA-f67f-6cw9-8mq4",
+      "package": "hono",
+      "purl": "pkg:npm/hono@4.7.2",
+      "installed_version": "4.7.2",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "crates/base/test_cases/commonjs-hono/package.json",
+      "line": 6
+    },
+    {
+      "id": "GHSA-fchq-xxfc-3c5m",
       "package": "hono",
       "purl": "pkg:npm/hono@4.7.2",
       "installed_version": "4.7.2",
@@ -35149,6 +35208,19 @@
       "line": 7
     },
     {
+      "id": "GHSA-fchq-xxfc-3c5m",
+      "package": "hono",
+      "purl": "pkg:npm/hono@4.7.2",
+      "installed_version": "4.7.2",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "examples/commonjs-hono-websocket/package.json",
+      "line": 7
+    },
+    {
       "id": "GHSA-g6gw-c38x-mqfc",
       "package": "hono",
       "purl": "pkg:npm/hono@4.7.2",
@@ -35813,6 +35885,19 @@
     },
     {
       "id": "GHSA-f67f-6cw9-8mq4",
+      "package": "hono",
+      "purl": "pkg:npm/hono@4.7.2",
+      "installed_version": "4.7.2",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "examples/commonjs-hono/package.json",
+      "line": 6
+    },
+    {
+      "id": "GHSA-fchq-xxfc-3c5m",
       "package": "hono",
       "purl": "pkg:npm/hono@4.7.2",
       "installed_version": "4.7.2",
@@ -39621,19 +39706,6 @@
       "line": 939
     },
     {
-      "id": "GHSA-c6wh-w8c3-cv3g",
-      "package": "glob",
-      "purl": "pkg:npm/glob@7.2.3",
-      "installed_version": "7.2.3",
-      "fixed_version": null,
-      "severity": "MEDIUM",
-      "cvss_score": null,
-      "summary": "",
-      "reachability": "UNREACHABLE_DORMANT",
-      "manifest_file": "k6/package-lock.json",
-      "line": 1217
-    },
-    {
       "id": "GHSA-952p-6rrq-rcjv",
       "package": "micromatch",
       "purl": "pkg:npm/micromatch@4.0.5",
@@ -42985,7 +43057,7 @@
       "rule_id": "ATRUSS-ARCH-005",
       "type": "COMPLEXITY_THRESHOLD",
       "severity": "MEDIUM",
-      "message": "Repository duplication_pct (54.6) exceeds policy threshold (15.0).",
+      "message": "Repository duplication_pct (54.56) exceeds policy threshold (15.0).",
       "source_component": "ext/node/polyfills/_stream.mjs",
       "target_component": "duplication_pct",
       "source_layer": "REPOSITORY",
@@ -43030,14 +43102,14 @@
       "relationship": "PACKAGED_BY"
     },
     {
-      "source": "1f5dd095-50ed-41d5-b164-b4648da07d9f",
+      "source": "3e231a3b-8bcc-4daf-be79-803eb52aa609",
       "source_type": "code_module",
       "target": "release.yml#publish_arm",
       "target_type": "ci_job",
       "relationship": "DEPLOYED_BY"
     },
     {
-      "source": "1f5dd095-50ed-41d5-b164-b4648da07d9f",
+      "source": "3e231a3b-8bcc-4daf-be79-803eb52aa609",
       "source_type": "code_module",
       "target": "Dockerfile",
       "target_type": "container",

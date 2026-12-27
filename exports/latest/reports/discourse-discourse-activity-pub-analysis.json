@@ -1668,7 +1668,7 @@
     "overall_score": 75.25,
     "overall_grade": "C",
     "technical_debt_score": 24.75,
-    "remediation_hours": 55.19,
+    "remediation_hours": 56.19,
     "dimensions": {
       "code_quality": {
         "name": "Code Quality",
@@ -1682,7 +1682,7 @@
         "score": 0.0,
         "grade": "F",
         "weight": 0.2,
-        "details": "vulnerabilities=46, secrets=0, pipeline_security_findings=2"
+        "details": "vulnerabilities=47, secrets=0, pipeline_security_findings=2"
       },
       "maintainability": {
         "name": "Maintainability",
@@ -6400,6 +6400,7 @@
       "is_outdated": false,
       "latest_version": null,
       "vulnerability_ids": [
+        "GHSA-67xj-gfww-g738",
         "GHSA-rj75-hqrm-r3gf",
         "GHSA-w9m9-85wc-3x92"
       ]
@@ -8436,6 +8437,19 @@
       "line": 1334
     },
     {
+      "id": "GHSA-67xj-gfww-g738",
+      "package": "postcss-selector-parser",
+      "purl": "pkg:npm/postcss-selector-parser@7.1.1",
+      "installed_version": "7.1.1",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "pnpm-lock.yaml",
+      "line": 1456
+    },
+    {
       "id": "GHSA-rj75-hqrm-r3gf",
       "package": "postcss-selector-parser",
       "purl": "pkg:npm/postcss-selector-parser@7.1.1",
@@ -8583,14 +8597,14 @@
   "fitness_violations": [],
   "code_to_cloud_edges": [
     {
-      "source": "8227b02c-e698-45db-8d31-779b8ea0487d",
+      "source": "def77a79-0fed-45e4-ae4d-efa1b8d80be9",
       "source_type": "code_module",
       "target": "d-compat-branch.yml#ci",
       "target_type": "ci_job",
       "relationship": "BUILT_BY"
     },
     {
-      "source": "8227b02c-e698-45db-8d31-779b8ea0487d",
+      "source": "def77a79-0fed-45e4-ae4d-efa1b8d80be9",
       "source_type": "code_module",
       "target": "discourse-plugin.yml#ci",
       "target_type": "ci_job",

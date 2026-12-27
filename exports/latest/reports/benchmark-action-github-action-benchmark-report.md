@@ -6,7 +6,7 @@ description: Arc42 and Pipeline report for benchmark-action/github-action-benchm
 # Repository Architecture Analysis: benchmark-action/github-action-benchmark
 
 ## Metadata
-- **SHA**: `84ec6ea748925b6580796c05ce7a1c8fd0d15f3b`
+- **SHA**: `429e24ff8ffb9c41a61d7a459b3bc7f84e47ddfe`
 - **Primary Ecosystem**: JavaScript/TypeScript
 
 ## Quality Metrics
@@ -33,7 +33,7 @@ description: Arc42 and Pipeline report for benchmark-action/github-action-benchm
 
 ## Context
 - **Repository**: `benchmark-action/github-action-benchmark`
-- **SHA**: `84ec6ea748925b6580796c05ce7a1c8fd0d15f3b`
+- **SHA**: `429e24ff8ffb9c41a61d7a459b3bc7f84e47ddfe`
 - **Ecosystem**: JavaScript/TypeScript
 - **Framework**: TypeScript
 
@@ -82,17 +82,17 @@ graph TD;
 
 ## 6-Dimension Repository Scorecard
 
-- **Overall Grade**: `F` (46.16/100)
-- **Technical Debt Score**: 53.84
-- **Estimated Remediation Effort**: 159.73h
+- **Overall Grade**: `F` (46.17/100)
+- **Technical Debt Score**: 53.83
+- **Estimated Remediation Effort**: 161.72h
 
 | Dimension | Grade | Score | Weight | Details |
 | :--- | :---: | :---: | :---: | :--- |
 | Code Quality | `D` | 69.00 | 0.20 | avg_cc=1.70, max_cc=19, duplication=68.83%, dead_code=0 |
-| Dependency Health | `A` | 97.73 | 0.15 | dependencies=573, outdated=0, vulnerable=26, has_lockfile=True |
+| Dependency Health | `A` | 97.79 | 0.15 | dependencies=566, outdated=0, vulnerable=25, has_lockfile=True |
 | Maintainability | `F` | 48.00 | 0.15 | avg_cognitive=1.03, max_cognitive=44, fitness_violations=2, oversized_files=3 |
 | Pipeline Health | `F` | 0.00 | 0.15 | workflows=16, operational_antipatterns=42, parallel_branches=True |
-| Security | `F` | 0.00 | 0.20 | vulnerabilities=55, secrets=0, pipeline_security_findings=32 |
+| Security | `F` | 0.00 | 0.20 | vulnerabilities=57, secrets=0, pipeline_security_findings=32 |
 | Test Coverage | `C` | 70.00 | 0.15 | coverage=unavailable, ci_test_job=True, test_files_detected=True |
 
 ## Architecture Fitness & Workspace Boundaries
@@ -102,7 +102,7 @@ graph TD;
 
 ## Supply Chain Dependencies, Vulnerabilities & Secrets
 
-- **Dependencies Parsed**: 573 | **Vulnerabilities**: 55 | **Secrets**: 0
+- **Dependencies Parsed**: 566 | **Vulnerabilities**: 57 | **Secrets**: 0
 
 ### Known Vulnerabilities (OSV)
 - **[MEDIUM] `GHSA-22p9-wv53-3rq4`** `linkify-it` `3.0.3` (fixed: `none`, UNREACHABLE_DORMANT)
@@ -115,6 +115,7 @@ graph TD;
 - **[MEDIUM] `GHSA-2xp8-p559-r942`** `css-what` `5.1.0` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-3jxr-9vmj-r5cp`** `brace-expansion` `1.1.11` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-3xgq-45jj-v275`** `cross-spawn` `7.0.3` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-42h4-gpjh-8xhf`** `domutils` `2.8.0` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-4x5r-pxfx-6jf8`** `@babel/core` `7.23.9` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-4x64-245j-54h4`** `css-what` `5.1.0` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-52cp-r559-cp3m`** `js-yaml` `4.1.1` (fixed: `none`, UNREACHABLE_DORMANT)
@@ -123,16 +124,17 @@ graph TD;
 - **[MEDIUM] `GHSA-5p4m-2wfm-xmqj`** `js-yaml` `4.1.1` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-5p4m-2wfm-xmqj`** `js-yaml` `4.1.1` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-5p4m-2wfm-xmqj`** `js-yaml` `3.14.2` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-5pwf-qwq7-cwxj`** `domutils` `2.8.0` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-67qx-9g9r-35qr`** `domutils` `2.8.0` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-6j4f-fj2g-mc7p`** `brace-expansion` `1.1.11` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-6v5v-wf23-fmfq`** `markdown-it` `12.3.2` (fixed: `none`, REACHABLE_FROM_RUNTIME)
 - **[MEDIUM] `GHSA-6v5v-wf23-fmfq`** `markdown-it` `12.3.2` (fixed: `none`, REACHABLE_FROM_RUNTIME)
-- **[MEDIUM] `GHSA-6w46-j5rx-g56g`** `pytest` `5.2.4` (fixed: `none`, REACHABLE_FROM_RUNTIME)
 - **[MEDIUM] `GHSA-73wf-gq98-2v4g`** `browserslist` `4.22.3` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-952p-6rrq-rcjv`** `micromatch` `4.0.4` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-968p-4wvh-cqc8`** `@babel/helpers` `7.23.9` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-9j36-46c5-8qff`** `css-what` `5.1.0` (fixed: `none`, UNREACHABLE_DORMANT)
-- **[MEDIUM] `GHSA-c6wh-w8c3-cv3g`** `glob` `7.2.3` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-c83g-rgw3-j3cx`** `browserslist` `4.22.3` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-f3vc-4w2g-4762`** `domutils` `2.8.0` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-f886-m6hf-6m8v`** `brace-expansion` `1.1.11` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-g7r4-m6w7-qqqr`** `esbuild` `0.27.7` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-ghv9-86vm-4v8m`** `cross-spawn` `7.0.3` (fixed: `none`, UNREACHABLE_DORMANT)
@@ -143,28 +145,19 @@ graph TD;
 - **[MEDIUM] `GHSA-mh99-v99m-4gvg`** `brace-expansion` `1.1.11` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-mrhx-c7xc-m3w5`** `zod` `4.1.5` (fixed: `none`, REACHABLE_FROM_RUNTIME)
 - **[MEDIUM] `GHSA-mrhx-c7xc-m3w5`** `zod` `4.1.5` (fixed: `none`, REACHABLE_FROM_RUNTIME)
-- **[MEDIUM] `GHSA-q2hr-2g5m-vwhr`** `brace-expansion` `1.1.11` (fixed: `none`, UNREACHABLE_DORMANT)
-- **[MEDIUM] `GHSA-qhr7-859c-m2p7`** `brace-expansion` `1.1.11` (fixed: `none`, UNREACHABLE_DORMANT)
 
 ### Inventory Sample
-- `org.openjdk.jmh:jmh-core` `1.29` (Maven, `examples/java/pom.xml`)
-- `org.openjdk.jmh:jmh-generator-annprocess` `1.29` (Maven, `examples/java/pom.xml`)
+- `org.openjdk.jmh:jmh-core` `1.37` (Maven, `examples/java/pom.xml`)
+- `org.openjdk.jmh:jmh-generator-annprocess` `1.37` (Maven, `examples/java/pom.xml`)
 - `BenchmarkDotNet` `0.13.1` (NuGet, `examples/benchmarkdotnet/Sample.csproj`)
-- `atomicwrites` `1.3.0` (PyPI, `examples/pytest/requirements.txt`)
-- `attrs` `19.3.0` (PyPI, `examples/pytest/requirements.txt`)
-- `importlib-metadata` `0.23` (PyPI, `examples/pytest/requirements.txt`)
-- `more-itertools` `7.2.0` (PyPI, `examples/pytest/requirements.txt`)
-- `packaging` `19.2` (PyPI, `examples/pytest/requirements.txt`)
-- `pluggy` `0.13.0` (PyPI, `examples/pytest/requirements.txt`)
-- `py` `1.10.0` (PyPI, `examples/pytest/requirements.txt`)
-- `py-cpuinfo` `5.0.0` (PyPI, `examples/pytest/requirements.txt`)
-- `pyparsing` `2.4.5` (PyPI, `examples/pytest/requirements.txt`)
-- `pytest` `5.2.4` (PyPI, `examples/pytest/requirements.txt`)
-- `pytest-benchmark` `3.2.2` (PyPI, `examples/pytest/requirements.txt`)
-- `six` `1.13.0` (PyPI, `examples/pytest/requirements.txt`)
-- `wcwidth` `0.1.7` (PyPI, `examples/pytest/requirements.txt`)
-- `zipp` `3.19.1` (PyPI, `examples/pytest/requirements.txt`)
-- `criterion` `*` (cargo, `examples/criterion-rs/Cargo.toml`)
+- `iniconfig` `2.3.1` (PyPI, `examples/pytest/requirements.txt`)
+- `packaging` `26.4` (PyPI, `examples/pytest/requirements.txt`)
+- `pluggy` `1.7.0` (PyPI, `examples/pytest/requirements.txt`)
+- `py-cpuinfo2` `10.1.1` (PyPI, `examples/pytest/requirements.txt`)
+- `pygments` `2.21.0` (PyPI, `examples/pytest/requirements.txt`)
+- `pytest` `9.2.0` (PyPI, `examples/pytest/requirements.txt`)
+- `pytest-benchmark` `5.3.1` (PyPI, `examples/pytest/requirements.txt`)
+- `criterion` `0.8` (cargo, `examples/criterion-rs/Cargo.toml`)
 - `@actions/core` `1.11.1` (npm, `package-lock.json`)
 - `@actions/core` `1.11.1` (npm, `package.json`)
 - `@actions/exec` `1.1.1` (npm, `package-lock.json`)
@@ -177,7 +170,14 @@ graph TD;
 - `@types/acorn` `4.0.5` (npm, `package.json`)
 - `@types/cheerio` `0.22.16` (npm, `package-lock.json`)
 - `@types/cheerio` `0.22.16` (npm, `package.json`)
-- ... (+543 more dependencies)
+- `@types/deep-diff` `1.0.0` (npm, `package-lock.json`)
+- `@types/deep-diff` `1.0.0` (npm, `package.json`)
+- `@types/deep-equal` `1.0.1` (npm, `package-lock.json`)
+- `@types/deep-equal` `1.0.1` (npm, `package.json`)
+- `@types/jest` `29.5.11` (npm, `package-lock.json`)
+- `@types/jest` `29.5.11` (npm, `package.json`)
+- `@types/markdown-it` `12.2.3` (npm, `package-lock.json`)
+- ... (+536 more dependencies)
 
 ## Section 7: Code-to-Cloud Deployment Traceability
 

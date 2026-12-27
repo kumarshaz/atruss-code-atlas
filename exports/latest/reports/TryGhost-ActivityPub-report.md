@@ -6,7 +6,7 @@ description: Arc42 and Pipeline report for TryGhost/ActivityPub
 # Repository Architecture Analysis: TryGhost/ActivityPub
 
 ## Metadata
-- **SHA**: `81c5900bd8d29c29c629ec707b255bf0e7e8ec31`
+- **SHA**: `26e38c73ebb3c72391237c7650c32e4b22fcaba7`
 - **Primary Ecosystem**: JavaScript/TypeScript
 
 ## Quality Metrics
@@ -33,7 +33,7 @@ description: Arc42 and Pipeline report for TryGhost/ActivityPub
 
 ## Context
 - **Repository**: `TryGhost/ActivityPub`
-- **SHA**: `81c5900bd8d29c29c629ec707b255bf0e7e8ec31`
+- **SHA**: `26e38c73ebb3c72391237c7650c32e4b22fcaba7`
 - **Ecosystem**: JavaScript/TypeScript
 - **Framework**: TypeScript
 
@@ -170,23 +170,23 @@ Showing top 60 representative components out of 74 across 3 module group(s):
 - `@biomejs/biome` `2.6.10` (npm, `package.json`)
 - `@cucumber/cucumber` `13.3.0` (npm, `package.json`)
 - `@faker-js/faker` `10.6.0` (npm, `package.json`)
-- `@fedify/cli` `2.4.6` (npm, `package.json`)
-- `@fedify/fedify` `2.4.6` (npm, `package.json`)
-- `@fedify/hono` `2.4.6` (npm, `package.json`)
-- `@fedify/redis` `2.4.6` (npm, `package.json`)
-- `@fedify/vocab` `2.4.6` (npm, `jobs/reconcile-account-topics/package.json`)
-- `@fedify/vocab` `2.4.6` (npm, `package.json`)
-- `@fedify/vocab-runtime` `2.4.6` (npm, `package.json`)
-- `@fedify/webfinger` `2.4.6` (npm, `jobs/reconcile-account-topics/package.json`)
-- `@fedify/webfinger` `2.4.6` (npm, `package.json`)
-- `@google-cloud/pubsub` `6.5.0` (npm, `package.json`)
-- `@google-cloud/storage` `9.0.0` (npm, `package.json`)
-- `@hono/node-server` `2.1.12` (npm, `package.json`)
+- `@fedify/cli` `2.4.7` (npm, `package.json`)
+- `@fedify/fedify` `2.4.7` (npm, `package.json`)
+- `@fedify/hono` `2.4.7` (npm, `package.json`)
+- `@fedify/redis` `2.4.7` (npm, `package.json`)
+- `@fedify/vocab` `2.4.7` (npm, `jobs/reconcile-account-topics/package.json`)
+- `@fedify/vocab` `2.4.7` (npm, `package.json`)
+- `@fedify/vocab-runtime` `2.4.7` (npm, `package.json`)
+- `@fedify/webfinger` `2.4.7` (npm, `jobs/reconcile-account-topics/package.json`)
+- `@fedify/webfinger` `2.4.7` (npm, `package.json`)
+- `@google-cloud/pubsub` `6.5.2` (npm, `package.json`)
+- `@google-cloud/storage` `9.1.0` (npm, `package.json`)
+- `@hono/node-server` `2.1.13` (npm, `package.json`)
 - `@js-temporal/polyfill` `0.5.1` (npm, `package.json`)
 - `@logtape/logtape` `2.4.3` (npm, `package.json`)
 - `@opentelemetry/api` `1.10.0` (npm, `package.json`)
-- `@opentelemetry/core` `3.1.2` (npm, `package.json`)
-- `@sentry/node` `11.27.0` (npm, `package.json`)
+- `@opentelemetry/core` `3.2.0` (npm, `package.json`)
+- `@sentry/node` `11.28.0` (npm, `package.json`)
 - `@types/html-to-text` `9.0.4` (npm, `package.json`)
 - `@types/jsonwebtoken` `9.0.10` (npm, `package.json`)
 - `@types/node` `26.6.6` (npm, `package.json`)
@@ -196,7 +196,7 @@ Showing top 60 representative components out of 74 across 3 module group(s):
 - `concurrently` `10.1.0` (npm, `package.json`)
 - `es-toolkit` `1.54.0` (npm, `package.json`)
 - `esbuild` `0.28.2` (npm, `package.json`)
-- `google-auth-library` `11.4.0` (npm, `package.json`)
+- `google-auth-library` `11.4.1` (npm, `package.json`)
 - ... (+23 more dependencies)
 
 ## Section 7: Code-to-Cloud Deployment Traceability
@@ -209,7 +209,7 @@ flowchart LR
     classDef atlasJob fill:#171c22,stroke:#8d9199,stroke-width:1px,color:#dfe3eb
     classDef atlasTarget fill:#005227,stroke:#8bd99b,stroke-width:1.5px,color:#a7f6b6
     subgraph code_modules["Code Modules"]
-        mod_8d9e711c_cdc7_4105_9310_52fb95203f58["8d9e711c-cdc7-4105-9310-52fb95203f58"]:::atlasCategory
+        mod_b2b457ee_dc86_418c_856f_b9475dc395fe["b2b457ee-dc86-418c-856f-b9475dc395fe"]:::atlasCategory
         mod_dev_fake_gcs["dev/fake-gcs"]:::atlasCategory
         mod_dev_nginx["dev/nginx"]:::atlasCategory
         mod_jobs___template__["jobs/__template__"]:::atlasCategory
@@ -251,9 +251,9 @@ flowchart LR
     job_deploy_yml_deploy_staging_migrations -->|DEPLOYS_TO| env_gcp
     job_deploy_yml_deploy_staging_services -->|DEPLOYS_TO| env_gcp
     job_ephemeral_staging_teardown_yml_destroy_pr -->|DEPLOYS_TO| env_staging
-    mod_8d9e711c_cdc7_4105_9310_52fb95203f58 -->|BUILT_BY| job_build_yml_build_main_images
-    mod_8d9e711c_cdc7_4105_9310_52fb95203f58 -->|PACKAGED_BY| art_Dockerfile
-    mod_8d9e711c_cdc7_4105_9310_52fb95203f58 -->|PACKAGED_BY| art_docker_compose_yml
+    mod_b2b457ee_dc86_418c_856f_b9475dc395fe -->|BUILT_BY| job_build_yml_build_main_images
+    mod_b2b457ee_dc86_418c_856f_b9475dc395fe -->|PACKAGED_BY| art_Dockerfile
+    mod_b2b457ee_dc86_418c_856f_b9475dc395fe -->|PACKAGED_BY| art_docker_compose_yml
     mod_dev_fake_gcs -->|PACKAGED_BY| art_dev_fake_gcs_Dockerfile
     mod_dev_fake_gcs -->|PACKAGED_BY| art_docker_compose_yml
     mod_dev_nginx -->|PACKAGED_BY| art_dev_nginx_Dockerfile
@@ -281,9 +281,9 @@ flowchart LR
 - `deploy.yml#deploy-staging-migrations` (ci_job) --[DEPLOYS_TO]--> `gcp` (environment)
 - `deploy.yml#deploy-staging-services` (ci_job) --[DEPLOYS_TO]--> `gcp` (environment)
 - `ephemeral-staging-teardown.yml#destroy-pr` (ci_job) --[DEPLOYS_TO]--> `staging` (environment)
-- `8d9e711c-cdc7-4105-9310-52fb95203f58` (code_module) --[BUILT_BY]--> `build.yml#build-main-images` (ci_job)
-- `8d9e711c-cdc7-4105-9310-52fb95203f58` (code_module) --[PACKAGED_BY]--> `Dockerfile` (container)
-- `8d9e711c-cdc7-4105-9310-52fb95203f58` (code_module) --[PACKAGED_BY]--> `docker-compose.yml` (container)
+- `b2b457ee-dc86-418c-856f-b9475dc395fe` (code_module) --[BUILT_BY]--> `build.yml#build-main-images` (ci_job)
+- `b2b457ee-dc86-418c-856f-b9475dc395fe` (code_module) --[PACKAGED_BY]--> `Dockerfile` (container)
+- `b2b457ee-dc86-418c-856f-b9475dc395fe` (code_module) --[PACKAGED_BY]--> `docker-compose.yml` (container)
 - `dev/fake-gcs` (code_module) --[PACKAGED_BY]--> `dev/fake-gcs/Dockerfile` (container)
 - `dev/fake-gcs` (code_module) --[PACKAGED_BY]--> `docker-compose.yml` (container)
 - `dev/nginx` (code_module) --[PACKAGED_BY]--> `dev/nginx/Dockerfile` (container)

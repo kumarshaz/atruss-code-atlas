@@ -6,7 +6,7 @@ description: Arc42 and Pipeline report for mattermost/mattermost-plugin-jira
 # Repository Architecture Analysis: mattermost/mattermost-plugin-jira
 
 ## Metadata
-- **SHA**: `f828b4a1c480c4a8d2707ac37896d56d44f878cd`
+- **SHA**: `9dd66a643dca25f6efe0005cc89a86ab6203350a`
 - **Primary Ecosystem**: JavaScript/TypeScript
 
 ## Quality Metrics
@@ -33,7 +33,7 @@ description: Arc42 and Pipeline report for mattermost/mattermost-plugin-jira
 
 ## Context
 - **Repository**: `mattermost/mattermost-plugin-jira`
-- **SHA**: `f828b4a1c480c4a8d2707ac37896d56d44f878cd`
+- **SHA**: `9dd66a643dca25f6efe0005cc89a86ab6203350a`
 - **Ecosystem**: JavaScript/TypeScript
 - **Framework**: React (Vite)
 
@@ -104,17 +104,17 @@ graph TD;
 
 ## 6-Dimension Repository Scorecard
 
-- **Overall Grade**: `F` (56.55/100)
-- **Technical Debt Score**: 43.45
-- **Estimated Remediation Effort**: 86.15h
+- **Overall Grade**: `F` (56.54/100)
+- **Technical Debt Score**: 43.46
+- **Estimated Remediation Effort**: 82.15h
 
 | Dimension | Grade | Score | Weight | Details |
 | :--- | :---: | :---: | :---: | :--- |
 | Code Quality | `F` | 50.00 | 0.20 | avg_cc=2.78, max_cc=40, duplication=73.94%, dead_code=0 |
-| Dependency Health | `A` | 98.31 | 0.15 | dependencies=1298, outdated=0, vulnerable=44, has_lockfile=True |
+| Dependency Health | `A` | 98.27 | 0.15 | dependencies=1297, outdated=0, vulnerable=45, has_lockfile=True |
 | Maintainability | `F` | 42.00 | 0.15 | avg_cognitive=2.12, max_cognitive=56, fitness_violations=3, oversized_files=3 |
 | Pipeline Health | `A` | 100.00 | 0.15 | workflows=4, operational_antipatterns=1, parallel_branches=True |
-| Security | `F` | 0.00 | 0.20 | vulnerabilities=51, secrets=0, pipeline_security_findings=0 |
+| Security | `F` | 0.00 | 0.20 | vulnerabilities=47, secrets=0, pipeline_security_findings=0 |
 | Test Coverage | `C` | 70.00 | 0.15 | coverage=unavailable, ci_test_job=True, test_files_detected=True |
 
 ## Architecture Fitness & Workspace Boundaries
@@ -125,7 +125,7 @@ graph TD;
 
 ## Supply Chain Dependencies, Vulnerabilities & Secrets
 
-- **Dependencies Parsed**: 1298 | **Vulnerabilities**: 51 | **Secrets**: 0
+- **Dependencies Parsed**: 1297 | **Vulnerabilities**: 47 | **Secrets**: 0
 
 ### Known Vulnerabilities (OSV)
 - **[MEDIUM] `GHSA-2g4f-4pwh-qvx6`** `ajv` `8.17.1` (fixed: `none`, REACHABLE_FROM_RUNTIME)
@@ -146,11 +146,6 @@ graph TD;
 - **[MEDIUM] `GHSA-5pm8-86m8-9m6r`** `basic-ftp` `5.3.1` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-7pqw-9j4j-h8q3`** `extract-zip` `2.0.1` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-c475-qrg2-pj4r`** `basic-ftp` `5.3.1` (fixed: `none`, UNREACHABLE_DORMANT)
-- **[MEDIUM] `GHSA-c6wh-w8c3-cv3g`** `glob` `7.2.3` (fixed: `none`, UNREACHABLE_DORMANT)
-- **[MEDIUM] `GHSA-c6wh-w8c3-cv3g`** `glob` `10.5.0` (fixed: `none`, UNREACHABLE_DORMANT)
-- **[MEDIUM] `GHSA-c6wh-w8c3-cv3g`** `glob` `7.2.3` (fixed: `none`, UNREACHABLE_DORMANT)
-- **[MEDIUM] `GHSA-c6wh-w8c3-cv3g`** `glob` `10.5.0` (fixed: `none`, UNREACHABLE_DORMANT)
-- **[MEDIUM] `GHSA-c6wh-w8c3-cv3g`** `glob` `10.5.0` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-c859-jr93-m5j4`** `minimatch` `9.0.9` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-c859-jr93-m5j4`** `minimatch` `9.0.9` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-c859-jr93-m5j4`** `minimatch` `9.0.9` (fixed: `none`, UNREACHABLE_DORMANT)
@@ -168,6 +163,11 @@ graph TD;
 - **[MEDIUM] `GHSA-rfgr-cjwv-66j6`** `semver` `7.7.2` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-rfgr-cjwv-66j6`** `semver` `5.7.2` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-rfgr-cjwv-66j6`** `semver` `7.8.5` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-rfgr-cjwv-66j6`** `semver` `6.3.1` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-rfgr-cjwv-66j6`** `semver` `7.8.5` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-rfgr-cjwv-66j6`** `semver` `7.8.5` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-rfgr-cjwv-66j6`** `semver` `6.3.1` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-w3rx-r6r6-pgpr`** `image-size` `1.2.1` (fixed: `none`, UNREACHABLE_DORMANT)
 
 ### Inventory Sample
 - `github.com/andygrunwald/go-jira` `1.16.0` (golang, `go.mod`)
@@ -200,7 +200,7 @@ graph TD;
 - `@babel/preset-env` `7.26.0` (npm, `webapp/package-lock.json`)
 - `@babel/preset-env` `7.26.0` (npm, `webapp/package.json`)
 - `@babel/preset-react` `7.26.3` (npm, `webapp/package-lock.json`)
-- ... (+1268 more dependencies)
+- ... (+1267 more dependencies)
 
 ## Section 7: Code-to-Cloud Deployment Traceability
 
@@ -213,7 +213,7 @@ flowchart LR
     classDef atlasTarget fill:#005227,stroke:#8bd99b,stroke-width:1.5px,color:#a7f6b6
     subgraph code_modules["Code Modules"]
         mod__cursor[".cursor"]:::atlasCategory
-        mod_0416306f_6e56_4cbb_bf36_9aeb19d6baa4["0416306f-6e56-4cbb-bf36-9aeb19d6baa4"]:::atlasCategory
+        mod_435d0f09_0212_47e2_bc52_3bd926cd547a["435d0f09-0212-47e2-bc52-3bd926cd547a"]:::atlasCategory
         mod_e2e_playwright["e2e/playwright"]:::atlasCategory
     end
     subgraph build_artifacts["Build Artifacts / Containers"]
@@ -231,7 +231,7 @@ flowchart LR
         job_e2e_yml_visual["e2e.yml#visual"]:::atlasJob
     end
     mod__cursor -->|PACKAGED_BY| art__cursor_Dockerfile
-    mod_0416306f_6e56_4cbb_bf36_9aeb19d6baa4 -->|PACKAGED_BY| art_docker_compose_yml
+    mod_435d0f09_0212_47e2_bc52_3bd926cd547a -->|PACKAGED_BY| art_docker_compose_yml
     mod_e2e_playwright -->|BUILT_BY| job_e2e_upgrade_yml_upgrade
     mod_e2e_playwright -->|BUILT_BY| job_e2e_yml_contract_drift
     mod_e2e_playwright -->|BUILT_BY| job_e2e_yml_playwright
@@ -256,7 +256,7 @@ flowchart LR
 ```
 
 - `.cursor` (code_module) --[PACKAGED_BY]--> `.cursor/Dockerfile` (container)
-- `0416306f-6e56-4cbb-bf36-9aeb19d6baa4` (code_module) --[PACKAGED_BY]--> `docker-compose.yml` (container)
+- `435d0f09-0212-47e2-bc52-3bd926cd547a` (code_module) --[PACKAGED_BY]--> `docker-compose.yml` (container)
 - `e2e/playwright` (code_module) --[BUILT_BY]--> `e2e-upgrade.yml#upgrade` (ci_job)
 - `e2e/playwright` (code_module) --[BUILT_BY]--> `e2e.yml#contract-drift` (ci_job)
 - `e2e/playwright` (code_module) --[BUILT_BY]--> `e2e.yml#playwright` (ci_job)

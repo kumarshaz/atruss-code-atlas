@@ -1,11 +1,11 @@
 {
   "repository": "PostHog/posthog-go",
-  "sha": "02cb7009e8b36c7fea2f8410580f37d0d0ce356f",
+  "sha": "78a7da4e8aa3b0cf6a09e8bd3dd72c57797e6a65",
   "ecosystem": "Go",
   "metrics": {
-    "files_analyzed": 271,
-    "loc": 97570,
-    "sloc": 81203,
+    "files_analyzed": 278,
+    "loc": 100705,
+    "sloc": 83768,
     "component_count": 251,
     "avg_cyclomatic_complexity": 0.0,
     "max_cyclomatic_complexity": 0,
@@ -17,7 +17,7 @@
     "dead_code_symbols": [],
     "file_complexities": [],
     "import_edges": [],
-    "test_file_count": 154,
+    "test_file_count": 158,
     "framework": "Go Service",
     "fitness_passed": true,
     "fitness_violation_count": 0
@@ -1495,7 +1495,7 @@
             "cancel-in-progress": "${{ github.event_name == 'pull_request' }}"
           },
           "env": {
-            "HARNESS_IMAGE": "ghcr.io/posthog/sdk-test-harness:1.34.0@sha256:43f75861fbcf5bc6c3d35511caa2be2d55274054c6071ebeb943aca0bcd0633a"
+            "HARNESS_IMAGE": "ghcr.io/posthog/sdk-test-harness:1.43.2@sha256:f6370a60ad48df055c39576a24c32571ccb1ef87479a9b10ae2585076c68d809"
           },
           "steps": [
             {
@@ -2246,6 +2246,18 @@
       "line": 1
     },
     {
+      "name": "capture_ai_cap_test",
+      "type": "module",
+      "file": "capture_ai_cap_test.go",
+      "line": 1
+    },
+    {
+      "name": "capture_ai_content",
+      "type": "module",
+      "file": "capture_ai_content.go",
+      "line": 1
+    },
+    {
       "name": "capture_ai_test",
       "type": "module",
       "file": "capture_ai_test.go",
@@ -2807,6 +2819,12 @@
       "name": "flag_definition_cache_test",
       "type": "module",
       "file": "flag_definition_cache_test.go",
+      "line": 1
+    },
+    {
+      "name": "flag_definition_cache_timeout_test",
+      "type": "module",
+      "file": "flag_definition_cache_timeout_test.go",
       "line": 1
     },
     {
@@ -3626,6 +3644,18 @@
       "line": 1
     },
     {
+      "name": "fold",
+      "type": "module",
+      "file": "posthogmcpgo/fold.go",
+      "line": 1
+    },
+    {
+      "name": "fold_test",
+      "type": "module",
+      "file": "posthogmcpgo/fold_test.go",
+      "line": 1
+    },
+    {
       "name": "hooks_test",
       "type": "module",
       "file": "posthogmcpgo/hooks_test.go",
@@ -3659,36 +3689,6 @@
       "name": "rounds",
       "type": "module",
       "file": "posthogmcpgo/rounds.go",
-      "line": 1
-    },
-    {
-      "name": "rounds_test",
-      "type": "module",
-      "file": "posthogmcpgo/rounds_test.go",
-      "line": 1
-    },
-    {
-      "name": "sessions",
-      "type": "module",
-      "file": "posthogmcpgo/sessions.go",
-      "line": 1
-    },
-    {
-      "name": "sessions_test",
-      "type": "module",
-      "file": "posthogmcpgo/sessions_test.go",
-      "line": 1
-    },
-    {
-      "name": "tools",
-      "type": "module",
-      "file": "posthogmcpgo/tools.go",
-      "line": 1
-    },
-    {
-      "name": "arguments",
-      "type": "module",
-      "file": "posthogmcpsdk/arguments.go",
       "line": 1
     },
     {
@@ -3982,9 +3982,9 @@
     },
     {
       "name": "github.com/posthog/posthog-go/v2",
-      "version": "2.23.1",
+      "version": "2.24.1",
       "ecosystem": "golang",
-      "purl": "pkg:golang/github.com/posthog/posthog-go/v2@2.23.1",
+      "purl": "pkg:golang/github.com/posthog/posthog-go/v2@2.24.1",
       "manifest_file": "otel/go.mod",
       "line": 6,
       "is_direct": true,
@@ -4925,9 +4925,9 @@
     },
     {
       "name": "github.com/posthog/posthog-go/v2",
-      "version": "2.23.1",
+      "version": "2.24.1",
       "ecosystem": "golang",
-      "purl": "pkg:golang/github.com/posthog/posthog-go/v2@2.23.1",
+      "purl": "pkg:golang/github.com/posthog/posthog-go/v2@2.24.1",
       "manifest_file": "posthogmcpgo/go.mod",
       "line": 10,
       "is_direct": true,
@@ -5185,9 +5185,9 @@
     },
     {
       "name": "github.com/posthog/posthog-go/v2",
-      "version": "2.23.1",
+      "version": "2.24.1",
       "ecosystem": "golang",
-      "purl": "pkg:golang/github.com/posthog/posthog-go/v2@2.23.1",
+      "purl": "pkg:golang/github.com/posthog/posthog-go/v2@2.24.1",
       "manifest_file": "posthogmcpsdk/go.mod",
       "line": 8,
       "is_direct": true,
@@ -5642,8 +5642,8 @@
       "type": "HIGH_ENTROPY_SECRET",
       "severity": "HIGH",
       "file_source": "posthogmcpsdk/client_conversation_test.go",
-      "start_line": 332,
-      "end_line": 332,
+      "start_line": 336,
+      "end_line": 336,
       "redacted_snippet": "codexToken := \"eyJz***REDACTED***\"",
       "entropy": 4.8312,
       "message": "High-entropy credential candidate (H=4.83 > 4.5) detected."
@@ -5653,8 +5653,8 @@
       "type": "HIGH_ENTROPY_SECRET",
       "severity": "HIGH",
       "file_source": "posthogmcpsdk/client_conversation_test.go",
-      "start_line": 416,
-      "end_line": 416,
+      "start_line": 420,
+      "end_line": 420,
       "redacted_snippet": "const fullToken = \"eyJz***REDACTED***\"",
       "entropy": 5.0044,
       "message": "High-entropy credential candidate (H=5.00 > 4.5) detected."
@@ -5664,8 +5664,8 @@
       "type": "HIGH_ENTROPY_SECRET",
       "severity": "HIGH",
       "file_source": "posthogmcpsdk/client_conversation_test.go",
-      "start_line": 442,
-      "end_line": 442,
+      "start_line": 446,
+      "end_line": 446,
       "redacted_snippet": "const fullToken = \"eyJz***REDACTED***\"",
       "entropy": 5.0044,
       "message": "High-entropy credential candidate (H=5.00 > 4.5) detected."
@@ -5688,7 +5688,7 @@
       "relationship": "DEPLOYS_TO"
     },
     {
-      "source": "748d1e30-bceb-4a81-aab5-3247f80d1f1e",
+      "source": "89b1a21a-73f0-4749-a845-02d42c89349a",
       "source_type": "code_module",
       "target": "sdk-compliance.yml#compliance",
       "target_type": "ci_job",

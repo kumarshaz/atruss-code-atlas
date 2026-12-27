@@ -196,7 +196,7 @@ flowchart LR
     classDef atlasJob fill:#171c22,stroke:#8d9199,stroke-width:1px,color:#dfe3eb
     classDef atlasTarget fill:#005227,stroke:#8bd99b,stroke-width:1.5px,color:#a7f6b6
     subgraph code_modules["Code Modules"]
-        mod_f4f15563_2dab_4e39_b8e7_deff905a6ef3["f4f15563-2dab-4e39-b8e7-deff905a6ef3"]:::atlasCategory
+        mod_721e020a_100f_4b51_92d5_be96d8746392["721e020a-100f-4b51-92d5-be96d8746392"]:::atlasCategory
     end
     subgraph ci_jobs["CI/CD Jobs"]
         job_codeql_yml_analyze["codeql.yml#analyze"]:::atlasJob
@@ -212,22 +212,22 @@ flowchart LR
     end
     job_test_yml_test -->|DEPLOYS_TO| env_azure
     job_test_yml_test -->|DEPLOYS_TO| env_kubernetes
-    mod_f4f15563_2dab_4e39_b8e7_deff905a6ef3 -->|BUILT_BY| job_codeql_yml_analyze
-    mod_f4f15563_2dab_4e39_b8e7_deff905a6ef3 -->|BUILT_BY| job_scorecard_yml_analysis
-    mod_f4f15563_2dab_4e39_b8e7_deff905a6ef3 -->|BUILT_BY| job_test_yml_build
-    mod_f4f15563_2dab_4e39_b8e7_deff905a6ef3 -->|BUILT_BY| job_test_yml_generate
-    mod_f4f15563_2dab_4e39_b8e7_deff905a6ef3 -->|DEPLOYED_BY| job_release_yml_goreleaser
-    mod_f4f15563_2dab_4e39_b8e7_deff905a6ef3 -->|DEPLOYED_BY| job_test_yml_test
+    mod_721e020a_100f_4b51_92d5_be96d8746392 -->|BUILT_BY| job_codeql_yml_analyze
+    mod_721e020a_100f_4b51_92d5_be96d8746392 -->|BUILT_BY| job_scorecard_yml_analysis
+    mod_721e020a_100f_4b51_92d5_be96d8746392 -->|BUILT_BY| job_test_yml_build
+    mod_721e020a_100f_4b51_92d5_be96d8746392 -->|BUILT_BY| job_test_yml_generate
+    mod_721e020a_100f_4b51_92d5_be96d8746392 -->|DEPLOYED_BY| job_release_yml_goreleaser
+    mod_721e020a_100f_4b51_92d5_be96d8746392 -->|DEPLOYED_BY| job_test_yml_test
 ```
 
 - `test.yml#test` (ci_job) --[DEPLOYS_TO]--> `azure` (environment)
 - `test.yml#test` (ci_job) --[DEPLOYS_TO]--> `kubernetes` (environment)
-- `f4f15563-2dab-4e39-b8e7-deff905a6ef3` (code_module) --[BUILT_BY]--> `codeql.yml#analyze` (ci_job)
-- `f4f15563-2dab-4e39-b8e7-deff905a6ef3` (code_module) --[BUILT_BY]--> `scorecard.yml#analysis` (ci_job)
-- `f4f15563-2dab-4e39-b8e7-deff905a6ef3` (code_module) --[BUILT_BY]--> `test.yml#build` (ci_job)
-- `f4f15563-2dab-4e39-b8e7-deff905a6ef3` (code_module) --[BUILT_BY]--> `test.yml#generate` (ci_job)
-- `f4f15563-2dab-4e39-b8e7-deff905a6ef3` (code_module) --[DEPLOYED_BY]--> `release.yml#goreleaser` (ci_job)
-- `f4f15563-2dab-4e39-b8e7-deff905a6ef3` (code_module) --[DEPLOYED_BY]--> `test.yml#test` (ci_job)
+- `721e020a-100f-4b51-92d5-be96d8746392` (code_module) --[BUILT_BY]--> `codeql.yml#analyze` (ci_job)
+- `721e020a-100f-4b51-92d5-be96d8746392` (code_module) --[BUILT_BY]--> `scorecard.yml#analysis` (ci_job)
+- `721e020a-100f-4b51-92d5-be96d8746392` (code_module) --[BUILT_BY]--> `test.yml#build` (ci_job)
+- `721e020a-100f-4b51-92d5-be96d8746392` (code_module) --[BUILT_BY]--> `test.yml#generate` (ci_job)
+- `721e020a-100f-4b51-92d5-be96d8746392` (code_module) --[DEPLOYED_BY]--> `release.yml#goreleaser` (ci_job)
+- `721e020a-100f-4b51-92d5-be96d8746392` (code_module) --[DEPLOYED_BY]--> `test.yml#test` (ci_job)
 
 
 ## CI/CD Pipeline Topology

@@ -1,18 +1,18 @@
 {
   "repository": "grafana/ai-sdk",
-  "sha": "9606ac826f936ddb4571f6e8329300f66782c303",
+  "sha": "48b0cd0a3e48a7b93542810fe0e02eeda147a28f",
   "ecosystem": "Go",
   "metrics": {
-    "files_analyzed": 1286,
-    "loc": 291715,
-    "sloc": 262243,
+    "files_analyzed": 1291,
+    "loc": 292438,
+    "sloc": 262929,
     "component_count": 257,
-    "avg_cyclomatic_complexity": 3.48,
+    "avg_cyclomatic_complexity": 3.47,
     "max_cyclomatic_complexity": 123,
     "ast_engine": "tree-sitter",
     "avg_cognitive_complexity": 4.03,
     "max_cognitive_complexity": 459,
-    "duplication_pct": 6.36,
+    "duplication_pct": 6.35,
     "dead_code_count": 1,
     "dead_code_symbols": [
       {
@@ -675,7 +675,7 @@
         "confidence": 0.5
       }
     ],
-    "test_file_count": 2072,
+    "test_file_count": 2085,
     "framework": "Go Service",
     "fitness_passed": false,
     "fitness_violation_count": 2
@@ -3284,6 +3284,12 @@
       "line": 1
     },
     {
+      "name": "stop_sequence_test",
+      "type": "module",
+      "file": "ai-gateway/anthropic/messages/stop_sequence_test.go",
+      "line": 1
+    },
+    {
       "name": "stream",
       "type": "module",
       "file": "ai-gateway/anthropic/messages/stream.go",
@@ -4154,12 +4160,6 @@
       "line": 1
     },
     {
-      "name": "vertex",
-      "type": "module",
-      "file": "ai-gateway/pkg/internal/config/vertex.go",
-      "line": 1
-    },
-    {
       "name": "@ai-sdk/openai-chat-completions-adapter-contract",
       "type": "MODULE",
       "file": "ai-gateway/test/openai-chat-completions-adapter/package.json",
@@ -4213,21 +4213,21 @@
     "overall_score": 44.2,
     "overall_grade": "F",
     "technical_debt_score": 55.8,
-    "remediation_hours": 55.47,
+    "remediation_hours": 61.47,
     "dimensions": {
       "code_quality": {
         "name": "Code Quality",
-        "score": 61.54,
+        "score": 61.59,
         "grade": "D",
         "weight": 0.2,
-        "details": "avg_cc=3.48, max_cc=123, duplication=6.36%, dead_code=1"
+        "details": "avg_cc=3.47, max_cc=123, duplication=6.35%, dead_code=1"
       },
       "security": {
         "name": "Security",
         "score": 0.0,
         "grade": "F",
         "weight": 0.2,
-        "details": "vulnerabilities=9, secrets=3, pipeline_security_findings=0"
+        "details": "vulnerabilities=15, secrets=3, pipeline_security_findings=0"
       },
       "maintainability": {
         "name": "Maintainability",
@@ -4245,10 +4245,10 @@
       },
       "dependency_health": {
         "name": "Dependency Health",
-        "score": 99.63,
+        "score": 99.58,
         "grade": "A",
         "weight": 0.15,
-        "details": "dependencies=947, outdated=0, vulnerable=7, has_lockfile=True"
+        "details": "dependencies=947, outdated=0, vulnerable=8, has_lockfile=True"
       },
       "pipeline_health": {
         "name": "Pipeline Health",
@@ -12818,7 +12818,14 @@
       "license": "BSD-2-Clause",
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "GHSA-42h4-gpjh-8xhf",
+        "GHSA-5pwf-qwq7-cwxj",
+        "GHSA-67qx-9g9r-35qr",
+        "GHSA-f3vc-4w2g-4762",
+        "GHSA-pvqx-4ghw-x6gp",
+        "GHSA-qx47-vpjg-465w"
+      ]
     },
     {
       "name": "dot-prop",
@@ -16641,6 +16648,84 @@
       "line": 518
     },
     {
+      "id": "GHSA-42h4-gpjh-8xhf",
+      "package": "domutils",
+      "purl": "pkg:npm/domutils@3.2.2",
+      "installed_version": "3.2.2",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "release/tooling/package-lock.json",
+      "line": 655
+    },
+    {
+      "id": "GHSA-5pwf-qwq7-cwxj",
+      "package": "domutils",
+      "purl": "pkg:npm/domutils@3.2.2",
+      "installed_version": "3.2.2",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "release/tooling/package-lock.json",
+      "line": 655
+    },
+    {
+      "id": "GHSA-67qx-9g9r-35qr",
+      "package": "domutils",
+      "purl": "pkg:npm/domutils@3.2.2",
+      "installed_version": "3.2.2",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "release/tooling/package-lock.json",
+      "line": 655
+    },
+    {
+      "id": "GHSA-f3vc-4w2g-4762",
+      "package": "domutils",
+      "purl": "pkg:npm/domutils@3.2.2",
+      "installed_version": "3.2.2",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "release/tooling/package-lock.json",
+      "line": 655
+    },
+    {
+      "id": "GHSA-pvqx-4ghw-x6gp",
+      "package": "domutils",
+      "purl": "pkg:npm/domutils@3.2.2",
+      "installed_version": "3.2.2",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "release/tooling/package-lock.json",
+      "line": 655
+    },
+    {
+      "id": "GHSA-qx47-vpjg-465w",
+      "package": "domutils",
+      "purl": "pkg:npm/domutils@3.2.2",
+      "installed_version": "3.2.2",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "release/tooling/package-lock.json",
+      "line": 655
+    },
+    {
       "id": "GHSA-c859-jr93-m5j4",
       "package": "minimatch",
       "purl": "pkg:npm/minimatch@10.2.6",
@@ -16771,7 +16856,7 @@
   ],
   "code_to_cloud_edges": [
     {
-      "source": "88dd5297-673e-4acd-905c-ade7bef52b5f",
+      "source": "34e5fef3-9a07-4883-bca2-365aba6e0091",
       "source_type": "code_module",
       "target": "ai-gateway/.config/docker-compose-base.yaml",
       "target_type": "container",

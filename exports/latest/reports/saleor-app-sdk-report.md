@@ -189,7 +189,7 @@ flowchart LR
     classDef atlasJob fill:#171c22,stroke:#8d9199,stroke-width:1px,color:#dfe3eb
     classDef atlasTarget fill:#005227,stroke:#8bd99b,stroke-width:1.5px,color:#a7f6b6
     subgraph code_modules["Code Modules"]
-        mod_4ba4aded_b458_458c_88f7_d4e5f196eab9["4ba4aded-b458-458c-88f7-d4e5f196eab9"]:::atlasCategory
+        mod_565cc364_a9d8_44f6_a67e_5cff1c1df848["565cc364-a9d8-44f6-a67e-5cff1c1df848"]:::atlasCategory
     end
     subgraph ci_jobs["CI/CD Jobs"]
         job_assign_pr_yml_assign_creator["assign-pr.yml#assign_creator"]:::atlasJob
@@ -198,18 +198,18 @@ flowchart LR
         job_main_yml_test["main.yml#test"]:::atlasJob
         job_prepare_release_yml_release["prepare-release.yml#release"]:::atlasJob
     end
-    mod_4ba4aded_b458_458c_88f7_d4e5f196eab9 -->|BUILT_BY| job_assign_pr_yml_assign_creator
-    mod_4ba4aded_b458_458c_88f7_d4e5f196eab9 -->|BUILT_BY| job_main_yml_build
-    mod_4ba4aded_b458_458c_88f7_d4e5f196eab9 -->|BUILT_BY| job_main_yml_lint
-    mod_4ba4aded_b458_458c_88f7_d4e5f196eab9 -->|BUILT_BY| job_main_yml_test
-    mod_4ba4aded_b458_458c_88f7_d4e5f196eab9 -->|DEPLOYED_BY| job_prepare_release_yml_release
+    mod_565cc364_a9d8_44f6_a67e_5cff1c1df848 -->|BUILT_BY| job_assign_pr_yml_assign_creator
+    mod_565cc364_a9d8_44f6_a67e_5cff1c1df848 -->|BUILT_BY| job_main_yml_build
+    mod_565cc364_a9d8_44f6_a67e_5cff1c1df848 -->|BUILT_BY| job_main_yml_lint
+    mod_565cc364_a9d8_44f6_a67e_5cff1c1df848 -->|BUILT_BY| job_main_yml_test
+    mod_565cc364_a9d8_44f6_a67e_5cff1c1df848 -->|DEPLOYED_BY| job_prepare_release_yml_release
 ```
 
-- `4ba4aded-b458-458c-88f7-d4e5f196eab9` (code_module) --[BUILT_BY]--> `assign-pr.yml#assign_creator` (ci_job)
-- `4ba4aded-b458-458c-88f7-d4e5f196eab9` (code_module) --[BUILT_BY]--> `main.yml#build` (ci_job)
-- `4ba4aded-b458-458c-88f7-d4e5f196eab9` (code_module) --[BUILT_BY]--> `main.yml#lint` (ci_job)
-- `4ba4aded-b458-458c-88f7-d4e5f196eab9` (code_module) --[BUILT_BY]--> `main.yml#test` (ci_job)
-- `4ba4aded-b458-458c-88f7-d4e5f196eab9` (code_module) --[DEPLOYED_BY]--> `prepare-release.yml#release` (ci_job)
+- `565cc364-a9d8-44f6-a67e-5cff1c1df848` (code_module) --[BUILT_BY]--> `assign-pr.yml#assign_creator` (ci_job)
+- `565cc364-a9d8-44f6-a67e-5cff1c1df848` (code_module) --[BUILT_BY]--> `main.yml#build` (ci_job)
+- `565cc364-a9d8-44f6-a67e-5cff1c1df848` (code_module) --[BUILT_BY]--> `main.yml#lint` (ci_job)
+- `565cc364-a9d8-44f6-a67e-5cff1c1df848` (code_module) --[BUILT_BY]--> `main.yml#test` (ci_job)
+- `565cc364-a9d8-44f6-a67e-5cff1c1df848` (code_module) --[DEPLOYED_BY]--> `prepare-release.yml#release` (ci_job)
 
 
 ## CI/CD Pipeline Topology

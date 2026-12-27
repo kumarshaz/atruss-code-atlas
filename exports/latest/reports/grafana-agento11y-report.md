@@ -6,34 +6,34 @@ description: Arc42 and Pipeline report for grafana/agento11y
 # Repository Architecture Analysis: grafana/agento11y
 
 ## Metadata
-- **SHA**: `9db7edf41aa81d53f9e6dbf9c77188bd346e18fd`
+- **SHA**: `c9cce4d1b23e65fd5dee8e4c4010a28ca7d844d9`
 - **Primary Ecosystem**: Go
 
 ## Quality Metrics
 - **ast_engine**: tree-sitter
-- **avg_cognitive_complexity**: 2.89
-- **avg_cyclomatic_complexity**: 3.0
+- **avg_cognitive_complexity**: 2.93
+- **avg_cyclomatic_complexity**: 3.03
 - **component_count**: 281
 - **dead_code_count**: 14
 - **dead_code_symbols**: 14 entry(ies)
-- **duplication_pct**: 7.23
+- **duplication_pct**: 7.0
 - **file_complexities**: 25 entry(ies)
-- **files_analyzed**: 872
+- **files_analyzed**: 908
 - **fitness_passed**: False
 - **fitness_violation_count**: 2
 - **framework**: Go Service
 - **import_edges**: 100 entry(ies)
-- **loc**: 307445
+- **loc**: 318076
 - **max_cognitive_complexity**: 53
 - **max_cyclomatic_complexity**: 46
-- **sloc**: 261399
-- **test_file_count**: 720
+- **sloc**: 271256
+- **test_file_count**: 739
 
 # Architecture: grafana/agento11y
 
 ## Context
 - **Repository**: `grafana/agento11y`
-- **SHA**: `9db7edf41aa81d53f9e6dbf9c77188bd346e18fd`
+- **SHA**: `c9cce4d1b23e65fd5dee8e4c4010a28ca7d844d9`
 - **Ecosystem**: Go
 - **Framework**: Go Service
 
@@ -185,17 +185,17 @@ Showing top 60 representative components out of 281 across 6 module group(s):
 
 ## 6-Dimension Repository Scorecard
 
-- **Overall Grade**: `F` (40.38/100)
-- **Technical Debt Score**: 59.62
-- **Estimated Remediation Effort**: 724.35h
+- **Overall Grade**: `F` (40.42/100)
+- **Technical Debt Score**: 59.58
+- **Estimated Remediation Effort**: 713.29h
 
 | Dimension | Grade | Score | Weight | Details |
 | :--- | :---: | :---: | :---: | :--- |
-| Code Quality | `F` | 44.16 | 0.20 | avg_cc=3.00, max_cc=46, duplication=7.23%, dead_code=14 |
-| Dependency Health | `A` | 97.33 | 0.15 | dependencies=2793, outdated=0, vulnerable=149, has_lockfile=True |
-| Maintainability | `F` | 43.00 | 0.15 | avg_cognitive=2.89, max_cognitive=53, fitness_violations=2, oversized_files=12 |
+| Code Quality | `F` | 44.38 | 0.20 | avg_cc=3.03, max_cc=46, duplication=7.00%, dead_code=14 |
+| Dependency Health | `A` | 97.27 | 0.15 | dependencies=2802, outdated=0, vulnerable=153, has_lockfile=True |
+| Maintainability | `F` | 43.00 | 0.15 | avg_cognitive=2.93, max_cognitive=53, fitness_violations=2, oversized_files=12 |
 | Pipeline Health | `F` | 0.00 | 0.15 | workflows=13, operational_antipatterns=52, parallel_branches=True |
-| Security | `F` | 0.00 | 0.20 | vulnerabilities=403, secrets=117, pipeline_security_findings=2 |
+| Security | `F` | 0.00 | 0.20 | vulnerabilities=408, secrets=109, pipeline_security_findings=2 |
 | Test Coverage | `C` | 70.00 | 0.15 | coverage=unavailable, ci_test_job=True, test_files_detected=True |
 
 ## Architecture Fitness & Workspace Boundaries
@@ -220,7 +220,7 @@ Showing top 60 representative components out of 281 across 6 module group(s):
 
 ## Supply Chain Dependencies, Vulnerabilities & Secrets
 
-- **Dependencies Parsed**: 2793 | **Vulnerabilities**: 403 | **Secrets**: 117
+- **Dependencies Parsed**: 2802 | **Vulnerabilities**: 408 | **Secrets**: 109
 
 ### Known Vulnerabilities (OSV)
 - **[MEDIUM] `GHSA-22wc-j8c9-7gxg`** `filelock` `4.1.0` (fixed: `none`, UNREACHABLE_DORMANT)
@@ -246,6 +246,7 @@ Showing top 60 representative components out of 281 across 6 module group(s):
 - **[MEDIUM] `GHSA-3w55-933p-8pv5`** `strands-agents` `1.0.0` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-3w55-933p-8pv5`** `strands-agents` `1.36.0` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-3wwj-8j6r-q339`** `tar` `7.5.21` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-42h4-gpjh-8xhf`** `domutils` `3.2.2` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-42r5-vhpq-m858`** `mariadb` `3.4.5` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-4625-4j76-fww9`** `OpenTelemetry.Exporter.OpenTelemetryProtocol` `` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-48qf-xh34-q73r`** `mariadb` `3.4.5` (fixed: `none`, UNREACHABLE_DORMANT)
@@ -262,7 +263,6 @@ Showing top 60 representative components out of 281 across 6 module group(s):
 - **[MEDIUM] `GHSA-4xpc-pv4p-pm3w`** `litellm` `1.82.3` (fixed: `none`, REACHABLE_FROM_RUNTIME)
 - **[MEDIUM] `GHSA-53mr-6c8q-9789`** `litellm` `1.82.3` (fixed: `none`, REACHABLE_FROM_RUNTIME)
 - **[MEDIUM] `GHSA-55wc-3pg8-jfw6`** `undici` `8.10.2` (fixed: `none`, UNREACHABLE_DORMANT)
-- **[MEDIUM] `GHSA-567q-5qvw-pf92`** `filelock` `4.1.0` (fixed: `none`, UNREACHABLE_DORMANT)
 
 ### Secret Findings (Redacted)
 - **[HIGH] `ATRUSS-SEC-005`** at `dotnet/tests/Grafana.Agento11y.Tests/RedactionTests.cs:12` (`var secretToken = "glc_***REDACTED***";`)
@@ -289,15 +289,15 @@ Showing top 60 representative components out of 281 across 6 module group(s):
 - **[HIGH] `ATRUSS-SEC-005`** at `js/test/client.redaction.test.mjs:868` (`const secretToken = 'glc_***REDACTED***';`)
 - **[CRITICAL] `ATRUSS-SEC-003`** at `js/test/client.redaction.test.mjs:931` (`parts: [{ type: 'text', text: 'key sk-p***REDACTED***' }],`)
 - **[HIGH] `ATRUSS-SEC-005`** at `js/test/experiments.client.test.mjs:433` (`const secret = 'glc_***REDACTED***'; // trufflehog:ignore`)
-- **[HIGH] `ATRUSS-SEC-005`** at `plugins/agento11y/internal/agents/claudecode/hook_test.go:1859` (`const secret = "glc_***REDACTED***"`)
-- **[CRITICAL] `ATRUSS-SEC-002`** at `plugins/agento11y/internal/agents/claudecode/hook_test.go:2847` (`const secret = "ghp_***REDACTED***"`)
+- **[HIGH] `ATRUSS-SEC-005`** at `plugins/agento11y/internal/agents/claudecode/hook_test.go:1906` (`const secret = "glc_***REDACTED***"`)
+- **[CRITICAL] `ATRUSS-SEC-002`** at `plugins/agento11y/internal/agents/claudecode/hook_test.go:2894` (`const secret = "ghp_***REDACTED***"`)
 - **[HIGH] `ATRUSS-SEC-005`** at `plugins/agento11y/internal/agents/claudecode/mapper/mapper_test.go:726` (`{Type: "tool_use", ID: "tu_1", Name: "Bash", Input: json.RawMessage(`{"cmd":"deploy.sh","api_key":"kR7f***REDACTED***"}`)},`)
 - **[HIGH] `ATRUSS-SEC-005`** at `plugins/agento11y/internal/agents/claudecode/mapper/mapper_test.go:1566` (`{name: "secret", raw: json.RawMessage(`{"token":"glc_***REDACTED***","api_key":"kR7fQ2wLmZ9xTb4vNc1JhY6s"}`)},`)
 - **[HIGH] `ATRUSS-SEC-005`** at `plugins/agento11y/internal/agents/claudecode/mapper/mapper_test.go:1566` (`{name: "secret", raw: json.RawMessage(`{"token":"glc_abcdefghijklmnopqrstuvwx","api_key":"kR7f***REDACTED***"}`)},`)
 - **[HIGH] `ATRUSS-SEC-005`** at `plugins/agento11y/internal/agents/codex/fragment/fragment_test.go:159` (`const secret = "glc_***REDACTED***" // trufflehog:ignore`)
-- **[HIGH] `ATRUSS-SEC-005`** at `plugins/agento11y/internal/agents/codex/hook/handlers_test.go:89` (`secret := "glc_***REDACTED***"`)
-- **[HIGH] `ATRUSS-SEC-005`** at `plugins/agento11y/internal/agents/codex/hook/handlers_test.go:372` (`const secret = "glc_***REDACTED***"`)
-- **[HIGH] `ATRUSS-SEC-005`** at `plugins/agento11y/internal/agents/codex/hook/handlers_test.go:825` (`const secret = "glc_***REDACTED***" // trufflehog:ignore`)
+- **[HIGH] `ATRUSS-SEC-005`** at `plugins/agento11y/internal/agents/codex/hook/handlers_test.go:90` (`secret := "glc_***REDACTED***"`)
+- **[HIGH] `ATRUSS-SEC-005`** at `plugins/agento11y/internal/agents/codex/hook/handlers_test.go:373` (`const secret = "glc_***REDACTED***"`)
+- **[HIGH] `ATRUSS-SEC-005`** at `plugins/agento11y/internal/agents/codex/hook/handlers_test.go:826` (`const secret = "glc_***REDACTED***" // trufflehog:ignore`)
 - **[HIGH] `ATRUSS-SEC-005`** at `plugins/agento11y/internal/agents/codex/mapper/compaction_test.go:14` (`const fakeSecret = "glc_***REDACTED***" // trufflehog:ignore`)
 - **[HIGH] `ATRUSS-SEC-005`** at `plugins/agento11y/internal/agents/codex/mapper/mapper_test.go:41` (`const secret = "glc_***REDACTED***"`)
 - **[HIGH] `ATRUSS-SEC-005`** at `plugins/agento11y/internal/agents/codex/mapper/mapper_test.go:121` (`secret := "glc_***REDACTED***"`)
@@ -337,7 +337,7 @@ Showing top 60 representative components out of 281 across 6 module group(s):
 - `coverlet.collector` `*` (NuGet, `dotnet/tests/Grafana.Agento11y.Tests/Grafana.Agento11y.Tests.csproj`)
 - `xunit.runner.visualstudio` `*` (NuGet, `dotnet/tests/Grafana.Agento11y.Anthropic.Tests/Grafana.Agento11y.Anthropic.Tests.csproj`)
 - `xunit.runner.visualstudio` `*` (NuGet, `dotnet/tests/Grafana.Agento11y.Gemini.Tests/Grafana.Agento11y.Gemini.Tests.csproj`)
-- ... (+2763 more dependencies)
+- ... (+2772 more dependencies)
 
 ## Section 7: Code-to-Cloud Deployment Traceability
 
@@ -351,6 +351,7 @@ flowchart LR
     subgraph code_modules["Code Modules"]
         mod_dotnet["dotnet"]:::atlasCategory
         mod_dotnet_src_Grafana_Agento11y["dotnet/src/Grafana.Agento11y"]:::atlasCategory
+        mod_examples_ai_education_assistant_grading_service["examples/ai-education-assistant/grading-service"]:::atlasCategory
         mod_examples_experiments_python["examples/experiments/python"]:::atlasCategory
         mod_examples_getting_started_python["examples/getting-started/python"]:::atlasCategory
         mod_go["go"]:::atlasCategory
@@ -430,6 +431,7 @@ flowchart LR
     mod_dotnet -->|DEPLOYED_BY| job_dotnet_publish_yml_publish
     mod_dotnet -->|DEPLOYED_BY| job_dotnet_publish_yml_release_pr
     mod_dotnet_src_Grafana_Agento11y -->|BUILT_BY| job_ci_yml_dotnet
+    mod_examples_ai_education_assistant_grading_service -->|BUILT_BY| job_ci_yml_python
     mod_examples_experiments_python -->|PACKAGED_BY| art_python_frameworks_litellm_example_Dockerfile
     mod_examples_experiments_python -->|PACKAGED_BY| art_python_frameworks_litellm_example_Dockerfile_dockerignore
     mod_examples_experiments_python -->|PACKAGED_BY| art_python_frameworks_litellm_example_docker_compose_yaml
@@ -510,6 +512,7 @@ flowchart LR
 - `dotnet` (code_module) --[DEPLOYED_BY]--> `dotnet-publish.yml#publish` (ci_job)
 - `dotnet` (code_module) --[DEPLOYED_BY]--> `dotnet-publish.yml#release-pr` (ci_job)
 - `dotnet/src/Grafana.Agento11y` (code_module) --[BUILT_BY]--> `ci.yml#dotnet` (ci_job)
+- `examples/ai-education-assistant/grading-service` (code_module) --[BUILT_BY]--> `ci.yml#python` (ci_job)
 - `examples/experiments/python` (code_module) --[PACKAGED_BY]--> `python-frameworks/litellm/example/Dockerfile` (container)
 - `examples/experiments/python` (code_module) --[PACKAGED_BY]--> `python-frameworks/litellm/example/Dockerfile.dockerignore` (container)
 - `examples/experiments/python` (code_module) --[PACKAGED_BY]--> `python-frameworks/litellm/example/docker-compose.yaml` (container)
@@ -539,7 +542,6 @@ flowchart LR
 - `js` (code_module) --[DEPLOYED_BY]--> `js-sdk-publish.yml#publish` (ci_job)
 - `js` (code_module) --[DEPLOYED_BY]--> `js-sdk-publish.yml#release-pr` (ci_job)
 - `js` (code_module) --[DEPLOYED_BY]--> `release-go-sdk.yml#release` (ci_job)
-- `js` (code_module) --[DEPLOYED_BY]--> `sdk-github-releases.yml#release` (ci_job)
 
 
 ## CI/CD Pipeline Topology

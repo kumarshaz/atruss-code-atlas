@@ -64,6 +64,25 @@
               }
             },
             {
+              "id": "ATRUSS-PIPE-009",
+              "name": "TEMPLATE_INJECTION",
+              "shortDescription": {
+                "text": "Workflow run block interpolates untrusted event context or writes to GITHUB_ENV/PATH."
+              },
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "properties": {
+                "tags": [
+                  "atruss",
+                  "pipeline"
+                ]
+              },
+              "help": {
+                "text": "Pass untrusted GitHub context values through intermediate step 'env:' variables, quote shell expansions, and avoid writing untrusted data to $GITHUB_ENV or $GITHUB_PATH."
+              }
+            },
+            {
               "id": "ATRUSS-PIPE-012",
               "name": "NO_TIMEOUT",
               "shortDescription": {
@@ -439,8 +458,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 20,
-                  "endLine": 43
+                  "startLine": 26,
+                  "endLine": 49
                 }
               }
             }
@@ -466,8 +485,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 46,
-                  "endLine": 172
+                  "startLine": 52,
+                  "endLine": 249
                 }
               }
             }
@@ -493,8 +512,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 73,
-                  "endLine": 90
+                  "startLine": 150,
+                  "endLine": 167
                 }
               }
             }
@@ -504,6 +523,33 @@
             "category": "pipeline",
             "repository": "PostHog/posthog-android",
             "remediation": "Enable built-in caching on setup-* actions (e.g., cache: 'pip' or 'npm') or add an explicit actions/cache step."
+          }
+        },
+        {
+          "ruleId": "ATRUSS-PIPE-009",
+          "level": "error",
+          "message": {
+            "text": "Job 'dry-release' step 5 interpolates untrusted event context or writes untrusted data to $GITHUB_ENV/$GITHUB_PATH."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": ".github/workflows/release.yml",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 297,
+                  "endLine": 342
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "CRITICAL",
+            "category": "pipeline",
+            "repository": "PostHog/posthog-android",
+            "remediation": "Pass untrusted GitHub context values through intermediate step 'env:' variables, quote shell expansions, and avoid writing untrusted data to $GITHUB_ENV or $GITHUB_PATH."
           }
         },
         {
@@ -520,8 +566,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 207,
-                  "endLine": 460
+                  "startLine": 399,
+                  "endLine": 652
                 }
               }
             }
@@ -547,8 +593,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 461,
-                  "endLine": 499
+                  "startLine": 653,
+                  "endLine": 691
                 }
               }
             }
@@ -574,8 +620,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 501,
-                  "endLine": 518
+                  "startLine": 693,
+                  "endLine": 710
                 }
               }
             }
@@ -723,7 +769,7 @@
           "ruleId": "ATRUSS-ARCH-005",
           "level": "warning",
           "message": {
-            "text": "Repository duplication_pct (82.11) exceeds policy threshold (15.0)."
+            "text": "Repository duplication_pct (83.74) exceeds policy threshold (15.0)."
           },
           "locations": [
             {
@@ -749,7 +795,7 @@
           "ruleId": "ATRUSS-ARCH-005",
           "level": "warning",
           "message": {
-            "text": "Repository max_cognitive_complexity (1092.0) exceeds policy threshold (25.0)."
+            "text": "Repository max_cognitive_complexity (1275.0) exceeds policy threshold (25.0)."
           },
           "locations": [
             {
@@ -775,7 +821,7 @@
           "ruleId": "ATRUSS-ARCH-005",
           "level": "warning",
           "message": {
-            "text": "Repository max_cyclomatic_complexity (1129.0) exceeds policy threshold (20.0)."
+            "text": "Repository max_cyclomatic_complexity (1299.0) exceeds policy threshold (20.0)."
           },
           "locations": [
             {
@@ -1267,6 +1313,33 @@
             "severity": "MEDIUM",
             "category": "vulnerability",
             "repository": "PostHog/posthog-android"
+          }
+        },
+        {
+          "ruleId": "ATRUSS-SEC-005",
+          "level": "error",
+          "message": {
+            "text": "High-entropy credential candidate (H=4.55 > 4.5) detected. Snippet: val singleFieldTokenPayload = \"\\n+d***REDACTED***\""
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "posthog/src/test/java/com/posthog/PostHogOkHttpInterceptorTest.kt",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 4784,
+                  "endLine": 4784
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "HIGH",
+            "category": "secret",
+            "repository": "PostHog/posthog-android",
+            "remediation": "Remove hardcoded credential and use secret management."
           }
         },
         {

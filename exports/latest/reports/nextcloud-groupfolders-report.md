@@ -6,34 +6,34 @@ description: Arc42 and Pipeline report for nextcloud/groupfolders
 # Repository Architecture Analysis: nextcloud/groupfolders
 
 ## Metadata
-- **SHA**: `1bbff83cd77611104e3984caa5c7e3fa4d2b5a77`
+- **SHA**: `3835cdd8369939268f50b75119ccfd0dd8f9262c`
 - **Primary Ecosystem**: PHP
 
 ## Quality Metrics
 - **ast_engine**: tree-sitter
 - **avg_cognitive_complexity**: 0.53
 - **avg_cyclomatic_complexity**: 1.48
-- **component_count**: 240
+- **component_count**: 241
 - **dead_code_count**: 0
 - **dead_code_symbols**: 0 entry(ies)
-- **duplication_pct**: 4.31
+- **duplication_pct**: 4.3
 - **file_complexities**: 25 entry(ies)
-- **files_analyzed**: 267
+- **files_analyzed**: 268
 - **fitness_passed**: True
 - **fitness_violation_count**: 0
 - **framework**: PHP Composer
 - **import_edges**: 100 entry(ies)
-- **loc**: 36758
+- **loc**: 36865
 - **max_cognitive_complexity**: 6
 - **max_cyclomatic_complexity**: 6
-- **sloc**: 19989
-- **test_file_count**: 157
+- **sloc**: 20080
+- **test_file_count**: 158
 
 # Architecture: nextcloud/groupfolders
 
 ## Context
 - **Repository**: `nextcloud/groupfolders`
-- **SHA**: `1bbff83cd77611104e3984caa5c7e3fa4d2b5a77`
+- **SHA**: `3835cdd8369939268f50b75119ccfd0dd8f9262c`
 - **Ecosystem**: PHP
 - **Framework**: PHP Composer
 
@@ -49,17 +49,17 @@ graph TD;
   classDef atlasTarget fill:#005227,stroke:#8bd99b,stroke-width:1.5px,color:#a7f6b6
   classDef atlasAlert fill:#93000a,stroke:#ffb4ab,stroke-width:1.5px,color:#ffdad6
   classDef atlasMore fill:#252a31,stroke:#8d9199,stroke-dasharray:4 4,color:#c3c6cf
-    repo_root(["nextcloud/groupfolders (240 components)"]):::atlasRoot
-    subgraph sg_dir_0_tests["tests (127)"]
+    repo_root(["nextcloud/groupfolders (241 components)"]):::atlasRoot
+    subgraph sg_dir_0_tests["tests (128)"]
       direction TB
-      dir_0_tests["tests (127)"]:::atlasCategory
+      dir_0_tests["tests (128)"]:::atlasCategory
       sub_0_0_stubs["stubs (109)"]:::atlasWorkflow
       dir_0_tests --> sub_0_0_stubs
       sub_0_1_ACL["ACL (7)"]:::atlasWorkflow
       dir_0_tests --> sub_0_1_ACL
       sub_0_2_Listeners["Listeners (3)"]:::atlasWorkflow
       dir_0_tests --> sub_0_2_Listeners
-      sub_0_more["+7 more submodules (8)"]:::atlasMore
+      sub_0_more["+8 more submodules (9)"]:::atlasMore
       dir_0_tests --> sub_0_more
     end
     repo_root --> dir_0_tests
@@ -84,9 +84,9 @@ graph TD;
 
 ## Component Details
 
-Showing top 60 representative components out of 240 across 4 module group(s):
+Showing top 60 representative components out of 241 across 4 module group(s):
 
-- **Module `tests`** (127 components — module: 127)
+- **Module `tests`** (128 components — module: 128)
 - **Module `lib`** (109 components — module: 109)
 - **Module `(root)`** (2 components — module: 2)
 - **Module `templates`** (2 components — module: 2)
@@ -136,6 +136,7 @@ Showing top 60 representative components out of 240 across 4 module group(s):
 - **FolderManager** (`lib/Folder/FolderManager.php`): module
 - **FolderManagerTest** (`tests/Folder/FolderManagerTest.php`): module
 - **FolderStorageManager** (`lib/Mount/FolderStorageManager.php`): module
+- **FolderStorageManagerTest** (`tests/Mount/FolderStorageManagerTest.php`): module
 - **FolderWithMappingsAndCache** (`lib/Folder/FolderWithMappingsAndCache.php`): module
 - **FoldersFilter** (`lib/Service/FoldersFilter.php`): module
 - **Group** (`lib/Command/Group.php`): module
@@ -150,35 +151,38 @@ Showing top 60 representative components out of 240 across 4 module group(s):
 - **GroupVersionEntity** (`lib/Versions/GroupVersionEntity.php`): module
 - **GroupVersionsExpireDeleteFileEvent** (`lib/Event/GroupVersionsExpireDeleteFileEvent.php`): module
 - **GroupVersionsExpireDeleteVersionEvent** (`lib/Event/GroupVersionsExpireDeleteVersionEvent.php`): module
-- **GroupVersionsExpireEnterFolderEvent** (`lib/Event/GroupVersionsExpireEnterFolderEvent.php`): module
 
 ## 6-Dimension Repository Scorecard
 
 - **Overall Grade**: `F` (59.10/100)
 - **Technical Debt Score**: 40.90
-- **Estimated Remediation Effort**: 71.09h
+- **Estimated Remediation Effort**: 75.08h
 
 | Dimension | Grade | Score | Weight | Details |
 | :--- | :---: | :---: | :---: | :--- |
-| Code Quality | `A` | 93.53 | 0.20 | avg_cc=1.48, max_cc=6, duplication=4.31%, dead_code=0 |
-| Dependency Health | `A` | 99.30 | 0.15 | dependencies=1001, outdated=0, vulnerable=14, has_lockfile=True |
+| Code Quality | `A` | 93.55 | 0.20 | avg_cc=1.48, max_cc=6, duplication=4.30%, dead_code=0 |
+| Dependency Health | `A` | 99.24 | 0.15 | dependencies=992, outdated=0, vulnerable=15, has_lockfile=True |
 | Maintainability | `A` | 100.00 | 0.15 | avg_cognitive=0.53, max_cognitive=6, fitness_violations=0, oversized_files=0 |
 | Pipeline Health | `F` | 0.00 | 0.15 | workflows=24, operational_antipatterns=54, parallel_branches=True |
-| Security | `F` | 0.00 | 0.20 | vulnerabilities=7, secrets=1, pipeline_security_findings=9 |
+| Security | `F` | 0.00 | 0.20 | vulnerabilities=11, secrets=1, pipeline_security_findings=9 |
 | Test Coverage | `C` | 70.00 | 0.15 | coverage=unavailable, ci_test_job=True, test_files_detected=True |
 
 ## Supply Chain Dependencies, Vulnerabilities & Secrets
 
-- **Dependencies Parsed**: 1001 | **Vulnerabilities**: 7 | **Secrets**: 1
+- **Dependencies Parsed**: 992 | **Vulnerabilities**: 11 | **Secrets**: 1
 
 ### Known Vulnerabilities (OSV)
+- **[MEDIUM] `GHSA-42h4-gpjh-8xhf`** `domutils` `3.2.2` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-5pwf-qwq7-cwxj`** `domutils` `3.2.2` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-67qx-9g9r-35qr`** `domutils` `3.2.2` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-848j-6mx2-7j84`** `elliptic` `6.6.1` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-c859-jr93-m5j4`** `minimatch` `9.0.9` (fixed: `none`, UNREACHABLE_DORMANT)
-- **[MEDIUM] `GHSA-c859-jr93-m5j4`** `minimatch` `11.0.3` (fixed: `none`, UNREACHABLE_DORMANT)
-- **[MEDIUM] `GHSA-cf2h-pxjq-68xw`** `minimatch` `11.0.3` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-f3vc-4w2g-4762`** `domutils` `3.2.2` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-g3hv-75wg-m249`** `minimatch` `9.0.9` (fixed: `none`, UNREACHABLE_DORMANT)
-- **[MEDIUM] `GHSA-hqmv-qgp3-jx75`** `minimatch` `11.0.3` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-pvqx-4ghw-x6gp`** `domutils` `3.2.2` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-qx47-vpjg-465w`** `domutils` `3.2.2` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-rfgr-cjwv-66j6`** `semver` `7.7.4` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-vvj3-c3rp-c85p`** `phpunit/phpunit` `11.5` (fixed: `none`, UNREACHABLE_DORMANT)
 
 ### Secret Findings (Redacted)
 - **[HIGH] `ATRUSS-SEC-005`** at `.github/workflows/phpunit-sqlite-s3.yml:81` (`MINIO_ROOT_PASSWORD: bWlu***REDACTED***`)
@@ -214,7 +218,7 @@ Showing top 60 representative components out of 240 across 4 module group(s):
 - `@nextcloud/paths` `3.0.0` (npm, `package.json`)
 - `@nextcloud/paths` `3.1.0` (npm, `package-lock.json`)
 - `@nextcloud/router` `3.0.1` (npm, `package.json`)
-- ... (+971 more dependencies)
+- ... (+962 more dependencies)
 
 ## Section 7: Code-to-Cloud Deployment Traceability
 

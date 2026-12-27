@@ -6,7 +6,7 @@ description: Arc42 and Pipeline report for apache/cayenne
 # Repository Architecture Analysis: apache/cayenne
 
 ## Metadata
-- **SHA**: `d4a0cfcfc0068d45738fcdce264f21df861bf0fe`
+- **SHA**: `9678e4d506eb9aa095a1d1c3bea7143c63a8b553`
 - **Primary Ecosystem**: Java
 
 ## Quality Metrics
@@ -14,26 +14,26 @@ description: Arc42 and Pipeline report for apache/cayenne
 - **avg_cognitive_complexity**: 1.41
 - **avg_cyclomatic_complexity**: 1.91
 - **component_count**: 25
-- **dead_code_count**: 158
+- **dead_code_count**: 161
 - **dead_code_symbols**: 50 entry(ies)
-- **duplication_pct**: 93.58
+- **duplication_pct**: 93.55
 - **file_complexities**: 25 entry(ies)
-- **files_analyzed**: 3494
+- **files_analyzed**: 3477
 - **fitness_passed**: False
 - **fitness_violation_count**: 3
 - **framework**: Spring Boot
 - **import_edges**: 100 entry(ies)
-- **loc**: 420241
+- **loc**: 422178
 - **max_cognitive_complexity**: 1691
 - **max_cyclomatic_complexity**: 516
-- **sloc**: 260018
-- **test_file_count**: 2064
+- **sloc**: 261214
+- **test_file_count**: 2054
 
 # Architecture: apache/cayenne
 
 ## Context
 - **Repository**: `apache/cayenne`
-- **SHA**: `d4a0cfcfc0068d45738fcdce264f21df861bf0fe`
+- **SHA**: `9678e4d506eb9aa095a1d1c3bea7143c63a8b553`
 - **Ecosystem**: Java
 - **Framework**: Spring Boot
 
@@ -131,34 +131,35 @@ graph TD;
 
 ## 6-Dimension Repository Scorecard
 
-- **Overall Grade**: `F` (41.69/100)
-- **Technical Debt Score**: 58.31
-- **Estimated Remediation Effort**: 133.29h
+- **Overall Grade**: `F` (40.40/100)
+- **Technical Debt Score**: 59.60
+- **Estimated Remediation Effort**: 135.36h
 
 | Dimension | Grade | Score | Weight | Details |
 | :--- | :---: | :---: | :---: | :--- |
-| Code Quality | `F` | 30.00 | 0.20 | avg_cc=1.91, max_cc=516, duplication=93.58%, dead_code=158 |
-| Dependency Health | `B` | 82.95 | 0.15 | dependencies=146, outdated=0, vulnerable=6, has_lockfile=False |
-| Maintainability | `F` | 37.00 | 0.15 | avg_cognitive=1.41, max_cognitive=1691, fitness_violations=3, oversized_files=23 |
-| Pipeline Health | `F` | 40.00 | 0.15 | workflows=4, operational_antipatterns=8, parallel_branches=True |
-| Security | `F` | 6.00 | 0.20 | vulnerabilities=10, secrets=0, pipeline_security_findings=2 |
+| Code Quality | `F` | 30.00 | 0.20 | avg_cc=1.91, max_cc=516, duplication=93.55%, dead_code=161 |
+| Dependency Health | `B` | 82.32 | 0.15 | dependencies=149, outdated=0, vulnerable=8, has_lockfile=False |
+| Maintainability | `F` | 37.00 | 0.15 | avg_cognitive=1.41, max_cognitive=1691, fitness_violations=3, oversized_files=22 |
+| Pipeline Health | `F` | 40.00 | 0.15 | workflows=5, operational_antipatterns=8, parallel_branches=True |
+| Security | `F` | 0.00 | 0.20 | vulnerabilities=11, secrets=0, pipeline_security_findings=3 |
 | Test Coverage | `C` | 70.00 | 0.15 | coverage=unavailable, ci_test_job=True, test_files_detected=True |
 
 ## Architecture Fitness & Workspace Boundaries
 
-- **[MEDIUM] `ATRUSS-ARCH-005` (COMPLEXITY_THRESHOLD)**: Repository duplication_pct (93.58) exceeds policy threshold (15.0).
+- **[MEDIUM] `ATRUSS-ARCH-005` (COMPLEXITY_THRESHOLD)**: Repository duplication_pct (93.55) exceeds policy threshold (15.0).
 - **[MEDIUM] `ATRUSS-ARCH-005` (COMPLEXITY_THRESHOLD)**: Repository max_cognitive_complexity (1691.0) exceeds policy threshold (25.0).
 - **[MEDIUM] `ATRUSS-ARCH-005` (COMPLEXITY_THRESHOLD)**: Repository max_cyclomatic_complexity (516.0) exceeds policy threshold (20.0).
 
 ## Supply Chain Dependencies, Vulnerabilities & Secrets
 
-- **Dependencies Parsed**: 146 | **Vulnerabilities**: 10 | **Secrets**: 0
+- **Dependencies Parsed**: 149 | **Vulnerabilities**: 11 | **Secrets**: 0
 
 ### Known Vulnerabilities (OSV)
 - **[MEDIUM] `GHSA-2f88-5hg8-9x2x`** `org.apache.maven:maven-compat` `` (fixed: `none`, REACHABLE_FROM_RUNTIME)
 - **[MEDIUM] `GHSA-2f88-5hg8-9x2x`** `org.apache.maven:maven-core` `` (fixed: `none`, REACHABLE_FROM_RUNTIME)
 - **[MEDIUM] `GHSA-4p6w-m9wc-c9c9`** `org.apache.ant:ant` `` (fixed: `none`, REACHABLE_FROM_RUNTIME)
 - **[MEDIUM] `GHSA-5v34-g2px-j4fw`** `org.apache.ant:ant` `` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-77xx-rxvh-q682`** `org.hsqldb:hsqldb` `` (fixed: `none`, REACHABLE_FROM_RUNTIME)
 - **[MEDIUM] `GHSA-f62v-xpxf-3v68`** `org.apache.ant:ant` `` (fixed: `none`, REACHABLE_FROM_RUNTIME)
 - **[MEDIUM] `GHSA-j288-q9x7-2f5v`** `org.apache.commons:commons-lang3` `` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-j288-q9x7-2f5v`** `org.apache.commons:commons-lang3` `` (fixed: `none`, UNREACHABLE_DORMANT)
@@ -170,6 +171,8 @@ graph TD;
 - `ch.qos.logback:logback-classic` `*` (Maven, `cayenne-mcp-server/pom.xml`)
 - `com.fifesoft:rsyntaxtextarea` `*` (Maven, `cayenne-modeler/pom.xml`)
 - `com.formdev:flatlaf` `*` (Maven, `cayenne-modeler/pom.xml`)
+- `com.formdev:flatlaf-fonts-inter` `*` (Maven, `cayenne-modeler/pom.xml`)
+- `com.formdev:flatlaf-fonts-jetbrains-mono` `*` (Maven, `cayenne-modeler/pom.xml`)
 - `com.h2database:h2` `2.2.220` (Maven, `pom.xml`)
 - `com.ibm.db2:jcc` `11.5.7.0` (Maven, `pom.xml`)
 - `com.jgoodies:forms` `*` (Maven, `cayenne-modeler/pom.xml`)
@@ -195,9 +198,7 @@ graph TD;
 - `org.apache.cayenne:cayenne` `*` (Maven, `cayenne-ant/pom.xml`)
 - `org.apache.cayenne:cayenne` `*` (Maven, `cayenne-assembly/pom.xml`)
 - `org.apache.cayenne:cayenne` `*` (Maven, `cayenne-cache-invalidation/pom.xml`)
-- `org.apache.cayenne:cayenne` `*` (Maven, `cayenne-cache-invalidation/pom.xml`)
-- `org.apache.cayenne:cayenne` `*` (Maven, `cayenne-cgen/pom.xml`)
-- ... (+116 more dependencies)
+- ... (+119 more dependencies)
 
 ## Section 7: Code-to-Cloud Deployment Traceability
 
@@ -215,19 +216,22 @@ flowchart LR
     subgraph ci_jobs["CI/CD Jobs"]
         job_build_mac_yml_dmg["build-mac.yml#dmg"]:::atlasJob
         job_release_dist_yml_source["release-dist.yml#source"]:::atlasJob
-        job_verify_deploy_on_push_yml_verify["verify-deploy-on-push.yml#verify"]:::atlasJob
-        job_verify_on_pr_yml_test["verify-on-pr.yml#test"]:::atlasJob
+        job_verify_deploy_on_push_master_yml_verify["verify-deploy-on-push-master.yml#verify"]:::atlasJob
+        job_verify_on_pr_master_yml_test["verify-on-pr-master.yml#test"]:::atlasJob
+        job_verify_other_dbs_yml_verify["verify-other-dbs.yml#verify"]:::atlasJob
     end
     mod_cayenne -->|BUILT_BY| job_build_mac_yml_dmg
-    mod_cayenne -->|BUILT_BY| job_verify_deploy_on_push_yml_verify
-    mod_cayenne -->|BUILT_BY| job_verify_on_pr_yml_test
+    mod_cayenne -->|BUILT_BY| job_verify_deploy_on_push_master_yml_verify
+    mod_cayenne -->|BUILT_BY| job_verify_on_pr_master_yml_test
+    mod_cayenne -->|BUILT_BY| job_verify_other_dbs_yml_verify
     mod_cayenne -->|DEPLOYED_BY| job_release_dist_yml_source
     mod_cayenne_assembly -->|DEPLOYED_BY| job_release_dist_yml_source
 ```
 
 - `cayenne` (code_module) --[BUILT_BY]--> `build-mac.yml#dmg` (ci_job)
-- `cayenne` (code_module) --[BUILT_BY]--> `verify-deploy-on-push.yml#verify` (ci_job)
-- `cayenne` (code_module) --[BUILT_BY]--> `verify-on-pr.yml#test` (ci_job)
+- `cayenne` (code_module) --[BUILT_BY]--> `verify-deploy-on-push-master.yml#verify` (ci_job)
+- `cayenne` (code_module) --[BUILT_BY]--> `verify-on-pr-master.yml#test` (ci_job)
+- `cayenne` (code_module) --[BUILT_BY]--> `verify-other-dbs.yml#verify` (ci_job)
 - `cayenne` (code_module) --[DEPLOYED_BY]--> `release-dist.yml#source` (ci_job)
 - `cayenne-assembly` (code_module) --[DEPLOYED_BY]--> `release-dist.yml#source` (ci_job)
 
@@ -244,7 +248,7 @@ graph TD;
   classDef atlasTarget fill:#005227,stroke:#8bd99b,stroke-width:1.5px,color:#a7f6b6
   classDef atlasAlert fill:#93000a,stroke:#ffb4ab,stroke-width:1.5px,color:#ffdad6
   classDef atlasMore fill:#252a31,stroke:#8d9199,stroke-dasharray:4 4,color:#c3c6cf
-  pipeline_root(["apache/cayenne (4 workflows)"]):::atlasRoot
+  pipeline_root(["apache/cayenne (5 workflows)"]):::atlasRoot
   subgraph sg_grp_0_CI___Verification["CI & Verification (2 workflows · 2 jobs)"]
     direction TB
     subgraph sg_wf_0_build_mac["build mac (1 jobs)"]
@@ -254,13 +258,13 @@ graph TD;
       wf_0_build_mac --> job_0_dmg
     end
     pipeline_root --> wf_0_build_mac
-    subgraph sg_wf_3_verify_PR_5_0["verify PR 5.0 (1 jobs)"]
+    subgraph sg_wf_3_verify_PR_master["verify PR master (1 jobs)"]
       direction TB
-      wf_3_verify_PR_5_0(["Trigger: verify PR 5.0"]):::atlasWorkflow
+      wf_3_verify_PR_master(["Trigger: verify PR master"]):::atlasWorkflow
       job_3_test["test"]:::atlasJob
-      wf_3_verify_PR_5_0 --> job_3_test
+      wf_3_verify_PR_master --> job_3_test
     end
-    pipeline_root --> wf_3_verify_PR_5_0
+    pipeline_root --> wf_3_verify_PR_master
   end
   subgraph sg_grp_1_Release___Deploy["Release & Deploy (2 workflows · 7 jobs)"]
     direction TB
@@ -275,14 +279,24 @@ graph TD;
       job_1_source --> job_1_windows
     end
     pipeline_root --> wf_1_release_dist
-    subgraph sg_wf_2_verify_and_deploy_5_0["verify and deploy 5.0 (2 jobs)"]
+    subgraph sg_wf_2_verify_and_deploy_master["verify and deploy master (2 jobs)"]
       direction TB
-      wf_2_verify_and_deploy_5_0(["Trigger: verify and deploy 5.0"]):::atlasWorkflow
+      wf_2_verify_and_deploy_master(["Trigger: verify and deploy master"]):::atlasWorkflow
       job_2_verify["verify"]:::atlasJob
       job_2_deploy["deploy"]:::atlasJob
-      wf_2_verify_and_deploy_5_0 --> job_2_verify
+      wf_2_verify_and_deploy_master --> job_2_verify
       job_2_verify --> job_2_deploy
     end
-    pipeline_root --> wf_2_verify_and_deploy_5_0
+    pipeline_root --> wf_2_verify_and_deploy_master
+  end
+  subgraph sg_grp_2_Scheduled___Manual["Scheduled & Manual (1 workflows · 1 jobs)"]
+    direction TB
+    subgraph sg_wf_4_verify_other_databases["verify other databases (1 jobs)"]
+      direction TB
+      wf_4_verify_other_databases(["Trigger: verify other databases"]):::atlasWorkflow
+      job_4_verify["verify"]:::atlasJob
+      wf_4_verify_other_databases --> job_4_verify
+    end
+    pipeline_root --> wf_4_verify_other_databases
   end
 ```

@@ -218,6 +218,222 @@
             {
               "physicalLocation": {
                 "artifactLocation": {
+                  "uri": ".github/workflows/e2e-r8-check.lock.yml",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 89,
+                  "endLine": 493
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "LOW",
+            "category": "pipeline",
+            "repository": "home-assistant/android",
+            "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
+          }
+        },
+        {
+          "ruleId": "ATRUSS-PIPE-009",
+          "level": "error",
+          "message": {
+            "text": "Job 'agent' step 2 interpolates untrusted event context or writes untrusted data to $GITHUB_ENV/$GITHUB_PATH."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": ".github/workflows/e2e-r8-check.lock.yml",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 577,
+                  "endLine": 585
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "CRITICAL",
+            "category": "pipeline",
+            "repository": "home-assistant/android",
+            "remediation": "Pass untrusted GitHub context values through intermediate step 'env:' variables, quote shell expansions, and avoid writing untrusted data to $GITHUB_ENV or $GITHUB_PATH."
+          }
+        },
+        {
+          "ruleId": "ATRUSS-PIPE-004",
+          "level": "error",
+          "message": {
+            "text": "Potential hardcoded credential in job 'agent' step env 'GH_AW_SECRET_NAMES'. Use GitHub Secrets instead."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": ".github/workflows/e2e-r8-check.lock.yml",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 1198,
+                  "endLine": 1198
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "CRITICAL",
+            "category": "pipeline",
+            "repository": "home-assistant/android",
+            "remediation": "Remove literal secret values and reference encrypted GitHub Secrets via ${{ secrets.SECRET_NAME }} or OIDC federation."
+          }
+        },
+        {
+          "ruleId": "ATRUSS-PIPE-012",
+          "level": "note",
+          "message": {
+            "text": "Job 'conclusion' omits 'timeout-minutes', risking 360-minute hung runners."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": ".github/workflows/e2e-r8-check.lock.yml",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 1426,
+                  "endLine": 1777
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "LOW",
+            "category": "pipeline",
+            "repository": "home-assistant/android",
+            "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
+          }
+        },
+        {
+          "ruleId": "ATRUSS-PIPE-004",
+          "level": "error",
+          "message": {
+            "text": "Potential hardcoded credential in job 'detection' step env 'GH_AW_SECRET_NAMES'. Use GitHub Secrets instead."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": ".github/workflows/e2e-r8-check.lock.yml",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 2029,
+                  "endLine": 2029
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "CRITICAL",
+            "category": "pipeline",
+            "repository": "home-assistant/android",
+            "remediation": "Remove literal secret values and reference encrypted GitHub Secrets via ${{ secrets.SECRET_NAME }} or OIDC federation."
+          }
+        },
+        {
+          "ruleId": "ATRUSS-PIPE-004",
+          "level": "error",
+          "message": {
+            "text": "Potential hardcoded credential in job 'detection' step env 'GH_AW_TOKEN_USAGE_SUMMARY_TITLE'. Use GitHub Secrets instead."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": ".github/workflows/e2e-r8-check.lock.yml",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 2047,
+                  "endLine": 2047
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "CRITICAL",
+            "category": "pipeline",
+            "repository": "home-assistant/android",
+            "remediation": "Remove literal secret values and reference encrypted GitHub Secrets via ${{ secrets.SECRET_NAME }} or OIDC federation."
+          }
+        },
+        {
+          "ruleId": "ATRUSS-PIPE-004",
+          "level": "error",
+          "message": {
+            "text": "Potential hardcoded credential in job 'detection' step env 'GH_AW_SECRET_NAMES'. Use GitHub Secrets instead."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": ".github/workflows/e2e-r8-check.lock.yml",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 2065,
+                  "endLine": 2065
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "CRITICAL",
+            "category": "pipeline",
+            "repository": "home-assistant/android",
+            "remediation": "Remove literal secret values and reference encrypted GitHub Secrets via ${{ secrets.SECRET_NAME }} or OIDC federation."
+          }
+        },
+        {
+          "ruleId": "ATRUSS-PIPE-009",
+          "level": "error",
+          "message": {
+            "text": "Job 'safe_outputs' step 5 interpolates untrusted event context or writes untrusted data to $GITHUB_ENV/$GITHUB_PATH."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": ".github/workflows/e2e-r8-check.lock.yml",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 2212,
+                  "endLine": 2217
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "CRITICAL",
+            "category": "pipeline",
+            "repository": "home-assistant/android",
+            "remediation": "Pass untrusted GitHub context values through intermediate step 'env:' variables, quote shell expansions, and avoid writing untrusted data to $GITHUB_ENV or $GITHUB_PATH."
+          }
+        },
+        {
+          "ruleId": "ATRUSS-PIPE-012",
+          "level": "note",
+          "message": {
+            "text": "Job 'activation' omits 'timeout-minutes', risking 360-minute hung runners."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
                   "uri": ".github/workflows/e2e-triage.lock.yml",
                   "uriBaseId": "%SRCROOT%"
                 },
@@ -439,7 +655,7 @@
                 },
                 "region": {
                   "startLine": 26,
-                  "endLine": 333
+                  "endLine": 363
                 }
               }
             }
@@ -533,6 +749,33 @@
           }
         },
         {
+          "ruleId": "ATRUSS-PIPE-008",
+          "level": "error",
+          "message": {
+            "text": "Job 'maestro' step 4 uses unpinned action '$/.github/actions/generate-dummy-keystore'. Pin to a 40-character commit SHA."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": ".github/workflows/e2e.yml",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 66,
+                  "endLine": 66
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "HIGH",
+            "category": "pipeline",
+            "repository": "home-assistant/android",
+            "remediation": "Pin third-party actions to a full 40-character commit SHA (for example, uses: owner/action@<40-hex-sha> # v1.2.3)."
+          }
+        },
+        {
           "ruleId": "ATRUSS-PIPE-002",
           "level": "warning",
           "message": {
@@ -546,8 +789,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 70,
-                  "endLine": 70
+                  "startLine": 73,
+                  "endLine": 73
                 }
               }
             }
@@ -563,7 +806,7 @@
           "ruleId": "ATRUSS-PIPE-009",
           "level": "error",
           "message": {
-            "text": "Job 'maestro' step 5 interpolates untrusted event context or writes untrusted data to $GITHUB_ENV/$GITHUB_PATH."
+            "text": "Job 'maestro' step 6 interpolates untrusted event context or writes untrusted data to $GITHUB_ENV/$GITHUB_PATH."
           },
           "locations": [
             {
@@ -573,8 +816,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 73,
-                  "endLine": 81
+                  "startLine": 76,
+                  "endLine": 84
                 }
               }
             }
@@ -600,8 +843,35 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 338,
-                  "endLine": 350
+                  "startLine": 368,
+                  "endLine": 380
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "LOW",
+            "category": "pipeline",
+            "repository": "home-assistant/android",
+            "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
+          }
+        },
+        {
+          "ruleId": "ATRUSS-PIPE-012",
+          "level": "note",
+          "message": {
+            "text": "Job 'check-r8' omits 'timeout-minutes', risking 360-minute hung runners."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": ".github/workflows/e2e.yml",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 386,
+                  "endLine": 401
                 }
               }
             }
@@ -627,8 +897,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 354,
-                  "endLine": 373
+                  "startLine": 405,
+                  "endLine": 424
                 }
               }
             }
@@ -1141,7 +1411,7 @@
                 },
                 "region": {
                   "startLine": 14,
-                  "endLine": 281
+                  "endLine": 299
                 }
               }
             }
@@ -1195,7 +1465,7 @@
                 },
                 "region": {
                   "startLine": 46,
-                  "endLine": 212
+                  "endLine": 230
                 }
               }
             }
@@ -1221,8 +1491,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 213,
-                  "endLine": 281
+                  "startLine": 231,
+                  "endLine": 299
                 }
               }
             }
@@ -1951,7 +2221,7 @@
                 },
                 "region": {
                   "startLine": 313,
-                  "endLine": 345
+                  "endLine": 330
                 }
               }
             }
@@ -1994,6 +2264,33 @@
           "ruleId": "ATRUSS-PIPE-008",
           "level": "error",
           "message": {
+            "text": "Job 'pr_build_release' step 3 uses unpinned action '$/.github/actions/generate-dummy-keystore'. Pin to a 40-character commit SHA."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": ".github/workflows/pr.yml",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 326,
+                  "endLine": 326
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "HIGH",
+            "category": "pipeline",
+            "repository": "home-assistant/android",
+            "remediation": "Pin third-party actions to a full 40-character commit SHA (for example, uses: owner/action@<40-hex-sha> # v1.2.3)."
+          }
+        },
+        {
+          "ruleId": "ATRUSS-PIPE-008",
+          "level": "error",
+          "message": {
             "text": "Job 'pr_build_release' step 4 uses unpinned action '$/.github/actions/monitor-resources'. Pin to a 40-character commit SHA."
           },
           "locations": [
@@ -2004,8 +2301,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 338,
-                  "endLine": 338
+                  "startLine": 328,
+                  "endLine": 328
                 }
               }
             }
@@ -2031,8 +2328,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 347,
-                  "endLine": 377
+                  "startLine": 332,
+                  "endLine": 362
                 }
               }
             }
@@ -2058,8 +2355,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 356,
-                  "endLine": 356
+                  "startLine": 341,
+                  "endLine": 341
                 }
               }
             }
@@ -2085,8 +2382,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 365,
-                  "endLine": 365
+                  "startLine": 350,
+                  "endLine": 350
                 }
               }
             }
@@ -2112,8 +2409,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 373,
-                  "endLine": 373
+                  "startLine": 358,
+                  "endLine": 358
                 }
               }
             }
@@ -2139,8 +2436,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 379,
-                  "endLine": 420
+                  "startLine": 364,
+                  "endLine": 416
                 }
               }
             }
@@ -2166,8 +2463,35 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 388,
-                  "endLine": 388
+                  "startLine": 373,
+                  "endLine": 373
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "HIGH",
+            "category": "pipeline",
+            "repository": "home-assistant/android",
+            "remediation": "Pin third-party actions to a full 40-character commit SHA (for example, uses: owner/action@<40-hex-sha> # v1.2.3)."
+          }
+        },
+        {
+          "ruleId": "ATRUSS-PIPE-008",
+          "level": "error",
+          "message": {
+            "text": "Job 'build_emulator_wtf_apks' step 4 uses unpinned action '$/.github/actions/generate-dummy-keystore'. Pin to a 40-character commit SHA."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": ".github/workflows/pr.yml",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 381,
+                  "endLine": 381
                 }
               }
             }
@@ -2193,8 +2517,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 421,
-                  "endLine": 499
+                  "startLine": 417,
+                  "endLine": 495
                 }
               }
             }
@@ -2220,8 +2544,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 464,
-                  "endLine": 464
+                  "startLine": 460,
+                  "endLine": 460
                 }
               }
             }
@@ -2247,8 +2571,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 495,
-                  "endLine": 495
+                  "startLine": 491,
+                  "endLine": 491
                 }
               }
             }
@@ -2642,7 +2966,7 @@
           "ruleId": "ATRUSS-ARCH-005",
           "level": "warning",
           "message": {
-            "text": "Repository duplication_pct (85.75) exceeds policy threshold (15.0)."
+            "text": "Repository duplication_pct (85.74) exceeds policy threshold (15.0)."
           },
           "locations": [
             {

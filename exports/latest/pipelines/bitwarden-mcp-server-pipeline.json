@@ -1,8 +1,8 @@
 {
   "org": "bitwarden",
   "repository": "mcp-server",
-  "sha": "41ef3cfb933846959035b9dde87472bc4592da16",
-  "analyzed_at": "2026-12-20T13:14:05Z",
+  "sha": "f8b493627fa90cc8e05de33bb1ba73d61f5d9f0d",
+  "analyzed_at": "2026-12-27T14:11:39Z",
   "workflows": [
     {
       "id": "build.yml",
@@ -459,10 +459,17 @@
           "runner": "ubuntu-24.04",
           "steps_count": 9,
           "needs": []
+        },
+        {
+          "id": "testing-windows",
+          "name": "Run file path security tests (Windows)",
+          "runner": "windows-2025",
+          "steps_count": 5,
+          "needs": []
         }
       ],
       "dag_metrics": {
-        "node_count": 1,
+        "node_count": 2,
         "edge_count": 0,
         "is_valid_dag": true,
         "max_depth": 0
@@ -470,16 +477,20 @@
       "cross_workflow_edges": [],
       "blast_radius": {
         "betweenness_centrality": {
-          "testing": 0.0
+          "testing": 0.0,
+          "testing-windows": 0.0
         },
         "pagerank": {
-          "testing": 1.0
+          "testing": 0.5,
+          "testing-windows": 0.5
         },
         "downstream_impact": {
-          "testing": []
+          "testing": [],
+          "testing-windows": []
         },
         "critical_nodes": [
-          "testing"
+          "testing",
+          "testing-windows"
         ],
         "max_blast_radius": 0
       },
@@ -515,6 +526,17 @@
           "file_source": ".github/workflows/test.yml",
           "start_line": 14,
           "end_line": 71,
+          "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
+        },
+        {
+          "rule_id": "ATRUSS-PIPE-012",
+          "type": "NO_TIMEOUT",
+          "severity": "LOW",
+          "message": "Job 'testing-windows' omits 'timeout-minutes', risking 360-minute hung runners.",
+          "entity_type": "PIPELINE",
+          "file_source": ".github/workflows/test.yml",
+          "start_line": 73,
+          "end_line": 108,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         }
       ]

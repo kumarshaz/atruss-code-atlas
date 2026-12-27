@@ -6,7 +6,7 @@ description: Arc42 and Pipeline report for grafana/grafana-csv-datasource
 # Repository Architecture Analysis: grafana/grafana-csv-datasource
 
 ## Metadata
-- **SHA**: `66831dd98a00c0d9babcb0bfe609fdcbd290d5d3`
+- **SHA**: `fcc3d816f2d95b2f477e58003dbedd1a69a2c3e2`
 - **Primary Ecosystem**: Go
 
 ## Quality Metrics
@@ -33,7 +33,7 @@ description: Arc42 and Pipeline report for grafana/grafana-csv-datasource
 
 ## Context
 - **Repository**: `grafana/grafana-csv-datasource`
-- **SHA**: `66831dd98a00c0d9babcb0bfe609fdcbd290d5d3`
+- **SHA**: `fcc3d816f2d95b2f477e58003dbedd1a69a2c3e2`
 - **Ecosystem**: Go
 - **Framework**: Go Service
 
@@ -89,7 +89,7 @@ graph TD;
 
 - **Overall Grade**: `D` (65.87/100)
 - **Technical Debt Score**: 34.13
-- **Estimated Remediation Effort**: 39.08h
+- **Estimated Remediation Effort**: 34.08h
 
 | Dimension | Grade | Score | Weight | Details |
 | :--- | :---: | :---: | :---: | :--- |
@@ -97,12 +97,12 @@ graph TD;
 | Dependency Health | `A` | 99.35 | 0.15 | dependencies=1624, outdated=0, vulnerable=21, has_lockfile=True |
 | Maintainability | `A` | 100.00 | 0.15 | avg_cognitive=1.05, max_cognitive=9, fitness_violations=0, oversized_files=0 |
 | Pipeline Health | `F` | 57.00 | 0.15 | workflows=5, operational_antipatterns=3, parallel_branches=False |
-| Security | `F` | 0.00 | 0.20 | vulnerabilities=24, secrets=0, pipeline_security_findings=0 |
+| Security | `F` | 0.00 | 0.20 | vulnerabilities=19, secrets=0, pipeline_security_findings=0 |
 | Test Coverage | `C` | 70.00 | 0.15 | coverage=unavailable, ci_test_job=False, test_files_detected=True |
 
 ## Supply Chain Dependencies, Vulnerabilities & Secrets
 
-- **Dependencies Parsed**: 1624 | **Vulnerabilities**: 24 | **Secrets**: 0
+- **Dependencies Parsed**: 1624 | **Vulnerabilities**: 19 | **Secrets**: 0
 
 ### Known Vulnerabilities (OSV)
 - **[MEDIUM] `GHSA-337j-9hxr-rhxg`** `react-router` `6.30.6` (fixed: `none`, UNREACHABLE_DORMANT)
@@ -110,11 +110,7 @@ graph TD;
 - **[MEDIUM] `GHSA-6jcc-5g8w-32mx`** `i18next` `23.16.8` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-6jcc-5g8w-32mx`** `i18next` `19.9.2` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-7m2v-44vx-v55w`** `react-router` `6.30.6` (fixed: `none`, UNREACHABLE_DORMANT)
-- **[MEDIUM] `GHSA-c6wh-w8c3-cv3g`** `glob` `13.0.7` (fixed: `none`, REACHABLE_FROM_RUNTIME)
 - **[MEDIUM] `GHSA-c6wh-w8c3-cv3g`** `glob` `14.0.2` (fixed: `none`, REACHABLE_FROM_RUNTIME)
-- **[MEDIUM] `GHSA-c6wh-w8c3-cv3g`** `glob` `13.0.7` (fixed: `none`, REACHABLE_FROM_RUNTIME)
-- **[MEDIUM] `GHSA-c6wh-w8c3-cv3g`** `glob` `13.0.7` (fixed: `none`, REACHABLE_FROM_RUNTIME)
-- **[MEDIUM] `GHSA-c6wh-w8c3-cv3g`** `glob` `10.5.0` (fixed: `none`, REACHABLE_FROM_RUNTIME)
 - **[MEDIUM] `GHSA-c6wh-w8c3-cv3g`** `glob` `14.0.2` (fixed: `none`, REACHABLE_FROM_RUNTIME)
 - **[MEDIUM] `GHSA-c859-jr93-m5j4`** `minimatch` `10.2.6` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-c859-jr93-m5j4`** `minimatch` `9.0.9` (fixed: `none`, UNREACHABLE_DORMANT)
@@ -125,10 +121,9 @@ graph TD;
 - **[MEDIUM] `GHSA-qxr8-q827-836c`** `glob` `13.0.7` (fixed: `none`, REACHABLE_FROM_RUNTIME)
 - **[MEDIUM] `GHSA-qxr8-q827-836c`** `glob` `13.0.7` (fixed: `none`, REACHABLE_FROM_RUNTIME)
 - **[MEDIUM] `GHSA-qxr8-q827-836c`** `glob` `14.0.2` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-wp8c-jm64-5g84`** `parse5` `7.3.0` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-wrjc-x8rr-h8h6`** `react-router` `6.30.6` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-x8j4-g9rr-8j87`** `react-router` `6.30.6` (fixed: `none`, UNREACHABLE_DORMANT)
-- **[MEDIUM] `GO-2026-7051`** `golang.org/x/net` `0.62.0` (fixed: `none`, UNREACHABLE_DORMANT)
-- **[MEDIUM] `GO-2026-7052`** `golang.org/x/net` `0.62.0` (fixed: `none`, UNREACHABLE_DORMANT)
 
 ### Inventory Sample
 - `github.com/grafana/dsconfig/schema` `0.0.13` (golang, `go.mod`)
@@ -174,7 +169,7 @@ flowchart LR
     classDef atlasTarget fill:#005227,stroke:#8bd99b,stroke-width:1.5px,color:#a7f6b6
     subgraph code_modules["Code Modules"]
         mod__config[".config"]:::atlasCategory
-        mod_576610fd_0d5e_4e1e_950c_4ec152487c26["576610fd-0d5e-4e1e-950c-4ec152487c26"]:::atlasCategory
+        mod_732df687_9653_494c_b777_a23314fd3ffb["732df687-9653-494c-b777-a23314fd3ffb"]:::atlasCategory
     end
     subgraph build_artifacts["Build Artifacts / Containers"]
         art__config_Dockerfile[".config/Dockerfile"]:::atlasWorkflow
@@ -184,15 +179,15 @@ flowchart LR
     mod__config -->|PACKAGED_BY| art__config_Dockerfile
     mod__config -->|PACKAGED_BY| art__config_docker_compose_base_yaml
     mod__config -->|PACKAGED_BY| art_docker_compose_yaml
-    mod_576610fd_0d5e_4e1e_950c_4ec152487c26 -->|PACKAGED_BY| art__config_docker_compose_base_yaml
-    mod_576610fd_0d5e_4e1e_950c_4ec152487c26 -->|PACKAGED_BY| art_docker_compose_yaml
+    mod_732df687_9653_494c_b777_a23314fd3ffb -->|PACKAGED_BY| art__config_docker_compose_base_yaml
+    mod_732df687_9653_494c_b777_a23314fd3ffb -->|PACKAGED_BY| art_docker_compose_yaml
 ```
 
 - `.config` (code_module) --[PACKAGED_BY]--> `.config/Dockerfile` (container)
 - `.config` (code_module) --[PACKAGED_BY]--> `.config/docker-compose-base.yaml` (container)
 - `.config` (code_module) --[PACKAGED_BY]--> `docker-compose.yaml` (container)
-- `576610fd-0d5e-4e1e-950c-4ec152487c26` (code_module) --[PACKAGED_BY]--> `.config/docker-compose-base.yaml` (container)
-- `576610fd-0d5e-4e1e-950c-4ec152487c26` (code_module) --[PACKAGED_BY]--> `docker-compose.yaml` (container)
+- `732df687-9653-494c-b777-a23314fd3ffb` (code_module) --[PACKAGED_BY]--> `.config/docker-compose-base.yaml` (container)
+- `732df687-9653-494c-b777-a23314fd3ffb` (code_module) --[PACKAGED_BY]--> `docker-compose.yaml` (container)
 
 
 ## CI/CD Pipeline Topology

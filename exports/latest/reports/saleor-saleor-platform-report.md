@@ -81,7 +81,7 @@ flowchart LR
     classDef atlasJob fill:#171c22,stroke:#8d9199,stroke-width:1px,color:#dfe3eb
     classDef atlasTarget fill:#005227,stroke:#8bd99b,stroke-width:1.5px,color:#a7f6b6
     subgraph code_modules["Code Modules"]
-        mod_2a07dfd5_ed1d_447c_923f_a14b05ac33d6["2a07dfd5-ed1d-447c-923f-a14b05ac33d6"]:::atlasCategory
+        mod_6a5a78de_9928_4cf9_a9de_ddeb6001ccc9["6a5a78de-9928-4cf9-a9de-ddeb6001ccc9"]:::atlasCategory
     end
     subgraph build_artifacts["Build Artifacts / Containers"]
         art_docker_compose_yml["docker-compose.yml"]:::atlasWorkflow
@@ -89,12 +89,12 @@ flowchart LR
     subgraph ci_jobs["CI/CD Jobs"]
         job_test_platform_yml_verify_pull_request["test-platform.yml#verify_pull_request"]:::atlasJob
     end
-    mod_2a07dfd5_ed1d_447c_923f_a14b05ac33d6 -->|BUILT_BY| job_test_platform_yml_verify_pull_request
-    mod_2a07dfd5_ed1d_447c_923f_a14b05ac33d6 -->|PACKAGED_BY| art_docker_compose_yml
+    mod_6a5a78de_9928_4cf9_a9de_ddeb6001ccc9 -->|BUILT_BY| job_test_platform_yml_verify_pull_request
+    mod_6a5a78de_9928_4cf9_a9de_ddeb6001ccc9 -->|PACKAGED_BY| art_docker_compose_yml
 ```
 
-- `2a07dfd5-ed1d-447c-923f-a14b05ac33d6` (code_module) --[BUILT_BY]--> `test-platform.yml#verify_pull_request` (ci_job)
-- `2a07dfd5-ed1d-447c-923f-a14b05ac33d6` (code_module) --[PACKAGED_BY]--> `docker-compose.yml` (container)
+- `6a5a78de-9928-4cf9-a9de-ddeb6001ccc9` (code_module) --[BUILT_BY]--> `test-platform.yml#verify_pull_request` (ci_job)
+- `6a5a78de-9928-4cf9-a9de-ddeb6001ccc9` (code_module) --[PACKAGED_BY]--> `docker-compose.yml` (container)
 
 
 ## CI/CD Pipeline Topology

@@ -6,7 +6,7 @@ description: Arc42 and Pipeline report for argoproj/argo-workflows
 # Repository Architecture Analysis: argoproj/argo-workflows
 
 ## Metadata
-- **SHA**: `4ee94f32f0279ce125c8731d982f2d46c886bb1b`
+- **SHA**: `8f575eb7ae40d50c9bccc5d106e6c777d1c9c24d`
 - **Primary Ecosystem**: Go
 
 ## Quality Metrics
@@ -18,22 +18,22 @@ description: Arc42 and Pipeline report for argoproj/argo-workflows
 - **dead_code_symbols**: 0 entry(ies)
 - **duplication_pct**: 0.14
 - **file_complexities**: 10 entry(ies)
-- **files_analyzed**: 1346
+- **files_analyzed**: 1375
 - **fitness_passed**: False
 - **fitness_violation_count**: 2
 - **framework**: Go Service
 - **import_edges**: 73 entry(ies)
-- **loc**: 570533
+- **loc**: 581063
 - **max_cognitive_complexity**: 39
 - **max_cyclomatic_complexity**: 35
-- **sloc**: 512765
-- **test_file_count**: 983
+- **sloc**: 522071
+- **test_file_count**: 890
 
 # Architecture: argoproj/argo-workflows
 
 ## Context
 - **Repository**: `argoproj/argo-workflows`
-- **SHA**: `4ee94f32f0279ce125c8731d982f2d46c886bb1b`
+- **SHA**: `8f575eb7ae40d50c9bccc5d106e6c777d1c9c24d`
 - **Ecosystem**: Go
 - **Framework**: Go Service
 
@@ -50,10 +50,10 @@ graph TD;
   classDef atlasAlert fill:#93000a,stroke:#ffb4ab,stroke-width:1.5px,color:#ffdad6
   classDef atlasMore fill:#252a31,stroke:#8d9199,stroke-dasharray:4 4,color:#c3c6cf
     repo_root(["argoproj/argo-workflows (292 components)"]):::atlasRoot
-    subgraph sg_dir_0_cmd["cmd (140)"]
+    subgraph sg_dir_0_cmd["cmd (152)"]
       direction TB
-      dir_0_cmd["cmd (140)"]:::atlasCategory
-      sub_0_0_argo["argo (101)"]:::atlasWorkflow
+      dir_0_cmd["cmd (152)"]:::atlasCategory
+      sub_0_0_argo["argo (113)"]:::atlasWorkflow
       dir_0_cmd --> sub_0_0_argo
       sub_0_1_argoexec["argoexec (38)"]:::atlasWorkflow
       dir_0_cmd --> sub_0_1_argoexec
@@ -61,30 +61,28 @@ graph TD;
       dir_0_cmd --> sub_0_2_workflow_controller
     end
     repo_root --> dir_0_cmd
-    subgraph sg_dir_1_pkg["pkg (44)"]
+    subgraph sg_dir_1_manifests["manifests (40)"]
       direction TB
-      dir_1_pkg["pkg (44)"]:::atlasCategory
-      sub_1_0_apiclient["apiclient (27)"]:::atlasWorkflow
-      dir_1_pkg --> sub_1_0_apiclient
-      sub_1_1_apiclient_eventsource["apiclient/eventsource (4)"]:::atlasWorkflow
-      dir_1_pkg --> sub_1_1_apiclient_eventsource
-      sub_1_2_apiclient_artifact["apiclient/artifact (3)"]:::atlasWorkflow
-      dir_1_pkg --> sub_1_2_apiclient_artifact
-      sub_1_more["+4 more submodules (10)"]:::atlasMore
-      dir_1_pkg --> sub_1_more
+      dir_1_manifests["manifests (40)"]:::atlasCategory
+      sub_1_0_base["base (29)"]:::atlasWorkflow
+      dir_1_manifests --> sub_1_0_base
+      sub_1_1_cluster_install_no_crds["cluster-install-no-crds (10)"]:::atlasWorkflow
+      dir_1_manifests --> sub_1_1_cluster_install_no_crds
+      sub_1_2_cluster_install["cluster-install (1)"]:::atlasWorkflow
+      dir_1_manifests --> sub_1_2_cluster_install
     end
-    repo_root --> dir_1_pkg
-    subgraph sg_dir_2_manifests["manifests (40)"]
+    repo_root --> dir_1_manifests
+    subgraph sg_dir_2_pkg["pkg (32)"]
       direction TB
-      dir_2_manifests["manifests (40)"]:::atlasCategory
-      sub_2_0_base["base (29)"]:::atlasWorkflow
-      dir_2_manifests --> sub_2_0_base
-      sub_2_1_cluster_install_no_crds["cluster-install-no-crds (10)"]:::atlasWorkflow
-      dir_2_manifests --> sub_2_1_cluster_install_no_crds
-      sub_2_2_cluster_install["cluster-install (1)"]:::atlasWorkflow
-      dir_2_manifests --> sub_2_2_cluster_install
+      dir_2_pkg["pkg (32)"]:::atlasCategory
+      sub_2_0_apiclient["apiclient (27)"]:::atlasWorkflow
+      dir_2_pkg --> sub_2_0_apiclient
+      sub_2_1_apiclient_artifact["apiclient/artifact (3)"]:::atlasWorkflow
+      dir_2_pkg --> sub_2_1_apiclient_artifact
+      sub_2_2_apiclient_clusterworkflowtemplate["apiclient/clusterworkflowtemplate (2)"]:::atlasWorkflow
+      dir_2_pkg --> sub_2_2_apiclient_clusterworkflowtemplate
     end
-    repo_root --> dir_2_manifests
+    repo_root --> dir_2_pkg
     subgraph sg_dir_3_hack["hack (28)"]
       direction TB
       dir_3_hack["hack (28)"]:::atlasCategory
@@ -115,9 +113,9 @@ graph TD;
 
 Showing top 60 representative components out of 292 across 12 module group(s):
 
-- **Module `cmd`** (140 components — module: 140)
-- **Module `pkg`** (44 components — module: 44)
+- **Module `cmd`** (152 components — module: 152)
 - **Module `manifests`** (40 components — module: 40)
+- **Module `pkg`** (32 components — module: 32)
 - **Module `hack`** (28 components — module: 28)
 - **Module `persist`** (16 components — module: 16)
 - **Module `config`** (15 components — module: 15)
@@ -135,7 +133,6 @@ Showing top 60 representative components out of 292 across 12 module group(s):
 - **agent** (`cmd/argoexec/commands/agent.go`): module
 - **apiclient** (`pkg/apiclient/apiclient.go`): module
 - **apiclient_test** (`pkg/apiclient/apiclient_test.go`): module
-- **archived-workflows-service-client** (`pkg/apiclient/http1/archived-workflows-service-client.go`): module
 - **archived_workflow_labels** (`persist/sqldb/archived_workflow_labels.go`): module
 - **archived_workflow_labels_test** (`persist/sqldb/archived_workflow_labels_test.go`): module
 - **argo-kube-client** (`pkg/apiclient/argo-kube-client.go`): module
@@ -182,12 +179,13 @@ Showing top 60 representative components out of 292 across 12 module group(s):
 - **cli** (`hack/docs/cli.go`): module
 - **cluster-workflow-template.pb** (`pkg/apiclient/clusterworkflowtemplate/cluster-workflow-template.pb.go`): module
 - **cluster-workflow-template.pb.gw** (`pkg/apiclient/clusterworkflowtemplate/cluster-workflow-template.pb.gw.go`): module
-- **cluster-workflow-template_grpc.pb** (`pkg/apiclient/clusterworkflowtemplate/cluster-workflow-template_grpc.pb.go`): module
 - **common** (`cmd/argo/commands/common/common.go`): module
 - **common_test** (`cmd/argo/commands/common/common_test.go`): module
 - **completion** (`cmd/argo/commands/completion.go`): module
 - **components** (`hack/featuregen/components.go`): module
 - **config** (`config/config.go`): module
+- **config** (`hack/proto-export/config.go`): module
+- **config_test** (`config/config_test.go`): module
 
 ## 6-Dimension Repository Scorecard
 
@@ -198,7 +196,7 @@ Showing top 60 representative components out of 292 across 12 module group(s):
 | Dimension | Grade | Score | Weight | Details |
 | :--- | :---: | :---: | :---: | :--- |
 | Code Quality | `C` | 70.79 | 0.20 | avg_cc=4.00, max_cc=35, duplication=0.14%, dead_code=0 |
-| Dependency Health | `A` | 99.68 | 0.15 | dependencies=777, outdated=0, vulnerable=5, has_lockfile=True |
+| Dependency Health | `A` | 99.68 | 0.15 | dependencies=773, outdated=0, vulnerable=5, has_lockfile=True |
 | Maintainability | `D` | 63.00 | 0.15 | avg_cognitive=3.32, max_cognitive=39, fitness_violations=2, oversized_files=0 |
 | Pipeline Health | `F` | 4.00 | 0.15 | workflows=19, operational_antipatterns=28, parallel_branches=True |
 | Security | `F` | 0.00 | 0.20 | vulnerabilities=15, secrets=5, pipeline_security_findings=10 |
@@ -211,7 +209,7 @@ Showing top 60 representative components out of 292 across 12 module group(s):
 
 ## Supply Chain Dependencies, Vulnerabilities & Secrets
 
-- **Dependencies Parsed**: 777 | **Vulnerabilities**: 15 | **Secrets**: 5
+- **Dependencies Parsed**: 773 | **Vulnerabilities**: 15 | **Secrets**: 5
 
 ### Known Vulnerabilities (OSV)
 - **[MEDIUM] `GHSA-4p3w-j4w9-5jqw`** `moment` `2.30.1` (fixed: `none`, UNREACHABLE_DORMANT)
@@ -232,7 +230,7 @@ Showing top 60 representative components out of 292 across 12 module group(s):
 
 ### Secret Findings (Redacted)
 - **[CRITICAL] `ATRUSS-SEC-004`** at `manifests/components/sso/dex/dex-cm.yaml:62` (`-----BEGIN ... PRIVATE KEY----- [REDACTED]`)
-- **[CRITICAL] `ATRUSS-SEC-004`** at `manifests/quick-start/base/httpbin/my-httpbin-cred-secret.yaml:46` (`-----BEGIN ... PRIVATE KEY----- [REDACTED]`)
+- **[CRITICAL] `ATRUSS-SEC-004`** at `manifests/quick-start/base/httpbin/my-httpbin-cred-secret.yaml:48` (`-----BEGIN ... PRIVATE KEY----- [REDACTED]`)
 - **[HIGH] `ATRUSS-SEC-005`** at `server/auth/serviceaccount/claims_test.go:13` (`const token = "eyJh***REDACTED***"`)
 - **[HIGH] `ATRUSS-SEC-005`** at `server/auth/serviceaccount/claims_test.go:19` (`const token2 = "eyJh***REDACTED***"`)
 - **[HIGH] `ATRUSS-SEC-005`** at `test/e2e/azure/deploy-azurite.yaml:9` (`account-access-key: RWJ5***REDACTED***`)
@@ -263,12 +261,12 @@ Showing top 60 representative components out of 292 across 12 module group(s):
 - `github.com/argoproj/argo-workflows/v4` `4.1.8` (golang, `sdks/go/watch-workflow/go.mod`)
 - `github.com/argoproj/argo-workflows/v4` `4.1.8` (golang, `sdks/go/workflow-template/go.mod`)
 - `github.com/argoproj/pkg` `0.13.7-0.20250123033407-65f2d4777bfd` (golang, `go.mod`)
-- `github.com/aws/aws-sdk-go-v2/config` `1.34.2` (golang, `go.mod`)
-- `github.com/aws/aws-sdk-go-v2/credentials` `1.22.2` (golang, `go.mod`)
-- `github.com/aws/aws-sdk-go-v2/feature/rds/auth` `1.7.19` (golang, `go.mod`)
-- `github.com/aws/aws-sdk-go-v2/service/sts` `1.57.2` (golang, `go.mod`)
+- `github.com/aws/aws-sdk-go-v2/config` `1.34.3` (golang, `go.mod`)
+- `github.com/aws/aws-sdk-go-v2/credentials` `1.22.3` (golang, `go.mod`)
+- `github.com/aws/aws-sdk-go-v2/feature/rds/auth` `1.7.21` (golang, `go.mod`)
+- `github.com/aws/aws-sdk-go-v2/service/sts` `1.57.3` (golang, `go.mod`)
 - `github.com/blushft/go-diagrams` `0.0.0-20250322201119-d91ac4ca5de4` (golang, `go.mod`)
-- ... (+747 more dependencies)
+- ... (+743 more dependencies)
 
 ## Section 7: Code-to-Cloud Deployment Traceability
 
@@ -283,9 +281,9 @@ flowchart LR
         mod__devcontainer_builder[".devcontainer/builder"]:::atlasCategory
         mod__github_pr_readiness[".github/pr-readiness"]:::atlasCategory
         mod__oss_scanner[".oss-scanner"]:::atlasCategory
+        mod_02a5f660_c8b2_4acd_81d9_7b97e8076015["02a5f660-c8b2-4acd-81d9-7b97e8076015"]:::atlasCategory
         mod_dev_nix["dev/nix"]:::atlasCategory
         mod_docs["docs"]:::atlasCategory
-        mod_e40c664a_08fa_4b88_9808_cce876eafafc["e40c664a-08fa-4b88-9808-cce876eafafc"]:::atlasCategory
         mod_manifests_base_argo_server["manifests/base/argo-server"]:::atlasCategory
         mod_manifests_base_crds_full["manifests/base/crds/full"]:::atlasCategory
         mod_manifests_base_workflow_controller["manifests/base/workflow-controller"]:::atlasCategory
@@ -340,15 +338,15 @@ flowchart LR
     mod__github_pr_readiness -->|BUILT_BY| job_pr_readiness_test_yaml_test
     mod__oss_scanner -->|PACKAGED_BY| art__oss_scanner_Dockerfile
     mod__oss_scanner -->|PACKAGED_BY| art__oss_scanner_Dockerfile_dockerignore
+    mod_02a5f660_c8b2_4acd_81d9_7b97e8076015 -->|BUILT_BY| job_release_yaml_build_linux
+    mod_02a5f660_c8b2_4acd_81d9_7b97e8076015 -->|BUILT_BY| job_release_yaml_build_windows
+    mod_02a5f660_c8b2_4acd_81d9_7b97e8076015 -->|PACKAGED_BY| art_Dockerfile
+    mod_02a5f660_c8b2_4acd_81d9_7b97e8076015 -->|PACKAGED_BY| art_Dockerfile_windows
     mod_dev_nix -->|BUILT_BY| job_update_gomod2nix_yml_gomod2nix
     mod_docs -->|BUILT_BY| job_docs_yaml_docs
     mod_docs -->|BUILT_BY| job_pr_feature_yaml_feature_pr_handling
     mod_docs -->|PACKAGED_BY| art__devcontainer_builder_Dockerfile
     mod_docs -->|PACKAGED_BY| art__oss_scanner_Dockerfile_dockerignore
-    mod_e40c664a_08fa_4b88_9808_cce876eafafc -->|BUILT_BY| job_release_yaml_build_linux
-    mod_e40c664a_08fa_4b88_9808_cce876eafafc -->|BUILT_BY| job_release_yaml_build_windows
-    mod_e40c664a_08fa_4b88_9808_cce876eafafc -->|PACKAGED_BY| art_Dockerfile
-    mod_e40c664a_08fa_4b88_9808_cce876eafafc -->|PACKAGED_BY| art_Dockerfile_windows
     mod_manifests_base_argo_server -->|PACKAGED_BY| art__oss_scanner_Dockerfile
     mod_manifests_base_crds_full -->|PACKAGED_BY| art_Dockerfile
     mod_manifests_base_workflow_controller -->|PACKAGED_BY| art__oss_scanner_Dockerfile
@@ -403,15 +401,15 @@ flowchart LR
 - `.github/pr-readiness` (code_module) --[BUILT_BY]--> `pr-readiness-test.yaml#test` (ci_job)
 - `.oss-scanner` (code_module) --[PACKAGED_BY]--> `.oss-scanner/Dockerfile` (container)
 - `.oss-scanner` (code_module) --[PACKAGED_BY]--> `.oss-scanner/Dockerfile.dockerignore` (container)
+- `02a5f660-c8b2-4acd-81d9-7b97e8076015` (code_module) --[BUILT_BY]--> `release.yaml#build-linux` (ci_job)
+- `02a5f660-c8b2-4acd-81d9-7b97e8076015` (code_module) --[BUILT_BY]--> `release.yaml#build-windows` (ci_job)
+- `02a5f660-c8b2-4acd-81d9-7b97e8076015` (code_module) --[PACKAGED_BY]--> `Dockerfile` (container)
+- `02a5f660-c8b2-4acd-81d9-7b97e8076015` (code_module) --[PACKAGED_BY]--> `Dockerfile.windows` (container)
 - `dev/nix` (code_module) --[BUILT_BY]--> `update-gomod2nix.yml#gomod2nix` (ci_job)
 - `docs` (code_module) --[BUILT_BY]--> `docs.yaml#docs` (ci_job)
 - `docs` (code_module) --[BUILT_BY]--> `pr-feature.yaml#feature-pr-handling` (ci_job)
 - `docs` (code_module) --[PACKAGED_BY]--> `.devcontainer/builder/Dockerfile` (container)
 - `docs` (code_module) --[PACKAGED_BY]--> `.oss-scanner/Dockerfile.dockerignore` (container)
-- `e40c664a-08fa-4b88-9808-cce876eafafc` (code_module) --[BUILT_BY]--> `release.yaml#build-linux` (ci_job)
-- `e40c664a-08fa-4b88-9808-cce876eafafc` (code_module) --[BUILT_BY]--> `release.yaml#build-windows` (ci_job)
-- `e40c664a-08fa-4b88-9808-cce876eafafc` (code_module) --[PACKAGED_BY]--> `Dockerfile` (container)
-- `e40c664a-08fa-4b88-9808-cce876eafafc` (code_module) --[PACKAGED_BY]--> `Dockerfile.windows` (container)
 - `manifests/base/argo-server` (code_module) --[PACKAGED_BY]--> `.oss-scanner/Dockerfile` (container)
 - `manifests/base/crds/full` (code_module) --[PACKAGED_BY]--> `Dockerfile` (container)
 - `manifests/base/workflow-controller` (code_module) --[PACKAGED_BY]--> `.oss-scanner/Dockerfile` (container)

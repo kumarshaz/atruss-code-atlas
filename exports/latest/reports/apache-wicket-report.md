@@ -6,34 +6,34 @@ description: Arc42 and Pipeline report for apache/wicket
 # Repository Architecture Analysis: apache/wicket
 
 ## Metadata
-- **SHA**: `797cafa92ced67a06cee447f2349f5b462cac14a`
+- **SHA**: `1d87ac9c4e017a05c791ea6db84e3a27232b4b42`
 - **Primary Ecosystem**: Java
 
 ## Quality Metrics
 - **ast_engine**: tree-sitter
-- **avg_cognitive_complexity**: 1.85
-- **avg_cyclomatic_complexity**: 2.43
-- **component_count**: 64
+- **avg_cognitive_complexity**: 1.51
+- **avg_cyclomatic_complexity**: 2.21
+- **component_count**: 70
 - **dead_code_count**: 24
 - **dead_code_symbols**: 24 entry(ies)
-- **duplication_pct**: 88.81
+- **duplication_pct**: 88.71
 - **file_complexities**: 25 entry(ies)
-- **files_analyzed**: 3655
+- **files_analyzed**: 3722
 - **fitness_passed**: False
 - **fitness_violation_count**: 3
 - **framework**: Spring Boot
 - **import_edges**: 100 entry(ies)
-- **loc**: 494662
+- **loc**: 506276
 - **max_cognitive_complexity**: 93
 - **max_cyclomatic_complexity**: 56
-- **sloc**: 262600
-- **test_file_count**: 2879
+- **sloc**: 270105
+- **test_file_count**: 2935
 
 # Architecture: apache/wicket
 
 ## Context
 - **Repository**: `apache/wicket`
-- **SHA**: `797cafa92ced67a06cee447f2349f5b462cac14a`
+- **SHA**: `1d87ac9c4e017a05c791ea6db84e3a27232b4b42`
 - **Ecosystem**: Java
 - **Framework**: Spring Boot
 
@@ -49,26 +49,26 @@ graph TD;
   classDef atlasTarget fill:#005227,stroke:#8bd99b,stroke-width:1.5px,color:#a7f6b6
   classDef atlasAlert fill:#93000a,stroke:#ffb4ab,stroke-width:1.5px,color:#ffdad6
   classDef atlasMore fill:#252a31,stroke:#8d9199,stroke-dasharray:4 4,color:#c3c6cf
-    repo_root(["apache/wicket (64 components)"]):::atlasRoot
-    subgraph sg_dir_0_wicket_examples["wicket-examples (15)"]
+    repo_root(["apache/wicket (70 components)"]):::atlasRoot
+    subgraph sg_dir_0_wicket_examples["wicket-examples (16)"]
       direction TB
-      dir_0_wicket_examples["wicket-examples (15)"]:::atlasCategory
-      sub_0_0_src["src (14)"]:::atlasWorkflow
+      dir_0_wicket_examples["wicket-examples (16)"]:::atlasCategory
+      sub_0_0_src["src (15)"]:::atlasWorkflow
       dir_0_wicket_examples --> sub_0_0_src
       sub_0_1__module_root_["(module root) (1)"]:::atlasWorkflow
       dir_0_wicket_examples --> sub_0_1__module_root_
     end
     repo_root --> dir_0_wicket_examples
-    subgraph sg_dir_1_wicket_experimental["wicket-experimental (10)"]
+    subgraph sg_dir_1_wicket_experimental["wicket-experimental (15)"]
       direction TB
-      dir_1_wicket_experimental["wicket-experimental (10)"]:::atlasCategory
-      sub_1_0_wicket_islands["wicket-islands (6)"]:::atlasWorkflow
+      dir_1_wicket_experimental["wicket-experimental (15)"]:::atlasCategory
+      sub_1_0_wicket_islands["wicket-islands (10)"]:::atlasWorkflow
       dir_1_wicket_experimental --> sub_1_0_wicket_islands
       sub_1_1__module_root_["(module root) (1)"]:::atlasWorkflow
       dir_1_wicket_experimental --> sub_1_1__module_root_
       sub_1_2_wicket_dbsc["wicket-dbsc (1)"]:::atlasWorkflow
       dir_1_wicket_experimental --> sub_1_2_wicket_dbsc
-      sub_1_more["+2 more submodules (2)"]:::atlasMore
+      sub_1_more["+3 more submodules (3)"]:::atlasMore
       dir_1_wicket_experimental --> sub_1_more
     end
     repo_root --> dir_1_wicket_experimental
@@ -84,10 +84,10 @@ graph TD;
 
 ## Component Details
 
-Showing top 60 representative components out of 64 across 32 module group(s):
+Showing top 60 representative components out of 70 across 32 module group(s):
 
-- **Module `wicket-examples`** (15 components — UI_COMPONENT: 12, MODULE: 2, CONFIG: 1)
-- **Module `wicket-experimental`** (10 components — MODULE: 10)
+- **Module `wicket-examples`** (16 components — UI_COMPONENT: 12, MODULE: 3, CONFIG: 1)
+- **Module `wicket-experimental`** (15 components — MODULE: 15)
 - **Module `testing`** (6 components — MODULE: 5, DATA_ACCESS_LAYER: 1)
 - **Module `wicket-native-websocket`** (4 components — MODULE: 4)
 - **Module `archetypes`** (2 components — MODULE: 2)
@@ -107,7 +107,9 @@ Showing top 60 representative components out of 64 across 32 module group(s):
 - **DueDateField** (`wicket-examples/src/main/frontend/src/taskboard/DueDateField.tsx`): UI_COMPONENT (deps: BoardTheme)
 - **RichTextField** (`wicket-examples/src/main/frontend/src/taskboard/RichTextField.tsx`): UI_COMPONENT (deps: BoardTheme)
 - **${artifactId}** (`archetypes/quickstart/src/main/resources/archetype-resources/pom.xml`): MODULE
+- **@apache-wicket/angular-builder-islands** (`wicket-experimental/wicket-islands/npm/packages/angular-builder/package.json`): MODULE
 - **@apache-wicket/islands** (`wicket-experimental/wicket-islands/npm/packages/runtime/package.json`): MODULE
+- **@apache-wicket/islands-angular** (`wicket-experimental/wicket-islands/npm/packages/angular/package.json`): MODULE
 - **@apache-wicket/islands-react** (`wicket-experimental/wicket-islands/npm/packages/react/package.json`): MODULE
 - **@apache-wicket/islands-svelte** (`wicket-experimental/wicket-islands/npm/packages/svelte/package.json`): MODULE
 - **@apache-wicket/vite-plugin-islands** (`wicket-experimental/wicket-islands/npm/packages/vite-plugin/package.json`): MODULE
@@ -118,6 +120,7 @@ Showing top 60 representative components out of 64 across 32 module group(s):
 - **MAX_LABEL_LENGTH** (`wicket-examples/src/main/frontend/src/twins/shared.ts`): UI_COMPONENT
 - **PlayerEntryForm** (`wicket-examples/src/main/frontend/src/treasurehunt/PlayerEntryForm.tsx`): UI_COMPONENT
 - **SpringConfig** (`wicket-examples/src/main/java/org/apache/wicket/examples/spring/common/SpringConfig.java`): CONFIG
+- **fixture-delegate** (`wicket-experimental/wicket-islands/npm/packages/angular-builder/test/fixture/tools/delegate/package.json`): MODULE
 - **wicket** (`wicket/pom.xml`): MODULE
 - **wicket-archetype-quickstart** (`archetypes/quickstart/pom.xml`): MODULE
 - **wicket-arquillian-testing** (`testing/wicket-arquillian/pom.xml`): MODULE
@@ -136,6 +139,7 @@ Showing top 60 representative components out of 64 across 32 module group(s):
 - **wicket-devutils** (`wicket-devutils/pom.xml`): MODULE
 - **wicket-eclipse-settings** (`wicket-eclipse-settings/pom.xml`): MODULE
 - **wicket-examples** (`wicket-examples/pom.xml`): MODULE
+- **wicket-examples-angular** (`wicket-examples/src/main/angular/package.json`): MODULE
 - **wicket-examples-frontend** (`wicket-examples/src/main/frontend/package.json`): MODULE
 - **wicket-experimental** (`wicket-experimental/pom.xml`): MODULE
 - **wicket-extensions** (`wicket-extensions/pom.xml`): MODULE
@@ -143,6 +147,7 @@ Showing top 60 representative components out of 64 across 32 module group(s):
 - **wicket-guice** (`wicket-guice/pom.xml`): MODULE
 - **wicket-ioc** (`wicket-ioc/pom.xml`): MODULE
 - **wicket-islands** (`wicket-experimental/wicket-islands/pom.xml`): MODULE
+- **wicket-islands-jest-smoke** (`wicket-experimental/wicket-islands/npm/smoke/jest-angular/package.json`): MODULE
 - **wicket-islands-workspace** (`wicket-experimental/wicket-islands/npm/package.json`): MODULE
 - **wicket-jmx** (`wicket-jmx/pom.xml`): MODULE
 - **wicket-js-tests** (`testing/wicket-js-tests/pom.xml`): MODULE
@@ -154,36 +159,31 @@ Showing top 60 representative components out of 64 across 32 module group(s):
 - **wicket-native-websocket-javax** (`wicket-native-websocket/wicket-native-websocket-javax/pom.xml`): MODULE
 - **wicket-native-websocket-tester** (`wicket-native-websocket/wicket-native-websocket-tester/pom.xml`): MODULE
 - **wicket-objectsizeof-agent** (`wicket-objectsizeof-agent/pom.xml`): MODULE
-- **wicket-parent** (`pom.xml`): MODULE
-- **wicket-request** (`wicket-request/pom.xml`): MODULE
-- **wicket-resumable-upload** (`wicket-experimental/wicket-resumable-upload/pom.xml`): MODULE
-- **wicket-spring** (`wicket-spring/pom.xml`): MODULE
-- **wicket-tester** (`wicket-tester/pom.xml`): MODULE
 
 ## 6-Dimension Repository Scorecard
 
-- **Overall Grade**: `F` (51.27/100)
-- **Technical Debt Score**: 48.73
-- **Estimated Remediation Effort**: 672.94h
+- **Overall Grade**: `F` (51.52/100)
+- **Technical Debt Score**: 48.48
+- **Estimated Remediation Effort**: 1290.86h
 
 | Dimension | Grade | Score | Weight | Details |
 | :--- | :---: | :---: | :---: | :--- |
-| Code Quality | `F` | 30.00 | 0.20 | avg_cc=2.43, max_cc=56, duplication=88.81%, dead_code=24 |
-| Dependency Health | `A` | 95.81 | 0.15 | dependencies=1277, outdated=0, vulnerable=107, has_lockfile=True |
-| Maintainability | `F` | 37.00 | 0.15 | avg_cognitive=1.85, max_cognitive=93, fitness_violations=3, oversized_files=21 |
+| Code Quality | `F` | 30.00 | 0.20 | avg_cc=2.21, max_cc=56, duplication=88.71%, dead_code=24 |
+| Dependency Health | `A` | 97.46 | 0.15 | dependencies=2889, outdated=0, vulnerable=147, has_lockfile=True |
+| Maintainability | `F` | 37.00 | 0.15 | avg_cognitive=1.51, max_cognitive=93, fitness_violations=3, oversized_files=21 |
 | Pipeline Health | `A` | 99.00 | 0.15 | workflows=1, operational_antipatterns=2, parallel_branches=True |
-| Security | `F` | 0.00 | 0.20 | vulnerabilities=600, secrets=0, pipeline_security_findings=0 |
+| Security | `F` | 0.00 | 0.20 | vulnerabilities=1218, secrets=0, pipeline_security_findings=0 |
 | Test Coverage | `C` | 70.00 | 0.15 | coverage=unavailable, ci_test_job=True, test_files_detected=True |
 
 ## Architecture Fitness & Workspace Boundaries
 
-- **[MEDIUM] `ATRUSS-ARCH-005` (COMPLEXITY_THRESHOLD)**: Repository duplication_pct (88.81) exceeds policy threshold (15.0).
+- **[MEDIUM] `ATRUSS-ARCH-005` (COMPLEXITY_THRESHOLD)**: Repository duplication_pct (88.71) exceeds policy threshold (15.0).
 - **[MEDIUM] `ATRUSS-ARCH-005` (COMPLEXITY_THRESHOLD)**: Repository max_cognitive_complexity (93.0) exceeds policy threshold (25.0).
 - **[MEDIUM] `ATRUSS-ARCH-005` (COMPLEXITY_THRESHOLD)**: Repository max_cyclomatic_complexity (56.0) exceeds policy threshold (20.0).
 
 ## Supply Chain Dependencies, Vulnerabilities & Secrets
 
-- **Dependencies Parsed**: 1277 | **Vulnerabilities**: 600 | **Secrets**: 0
+- **Dependencies Parsed**: 2889 | **Vulnerabilities**: 1218 | **Secrets**: 0
 
 ### Known Vulnerabilities (OSV)
 - **[MEDIUM] `GHSA-23c5-xmqv-rm74`** `minimatch` `3.0.8` (fixed: `none`, UNREACHABLE_DORMANT)
@@ -223,9 +223,9 @@ Showing top 60 representative components out of 64 across 32 module group(s):
 - **[MEDIUM] `GHSA-26vr-8j45-3r4w`** `org.eclipse.jetty:jetty-server` `` (fixed: `none`, REACHABLE_FROM_RUNTIME)
 - **[MEDIUM] `GHSA-26vr-8j45-3r4w`** `org.eclipse.jetty:jetty-server` `` (fixed: `none`, REACHABLE_FROM_RUNTIME)
 - **[MEDIUM] `GHSA-26vr-8j45-3r4w`** `org.eclipse.jetty:jetty-server` `` (fixed: `none`, REACHABLE_FROM_RUNTIME)
-- **[MEDIUM] `GHSA-2rmj-mq67-h97g`** `org.springframework:spring-web` `` (fixed: `none`, REACHABLE_FROM_RUNTIME)
-- **[MEDIUM] `GHSA-2rmj-mq67-h97g`** `org.springframework:spring-web` `` (fixed: `none`, REACHABLE_FROM_RUNTIME)
-- **[MEDIUM] `GHSA-2wrp-6fg6-hmc5`** `org.springframework:spring-web` `` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-298h-94gv-3jfv`** `org.apache.wicket:wicket-core` `` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-298h-94gv-3jfv`** `org.apache.wicket:wicket-core` `` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-298h-94gv-3jfv`** `org.apache.wicket:wicket-core` `` (fixed: `none`, REACHABLE_FROM_RUNTIME)
 
 ### Inventory Sample
 - `com.github.axet:kaptcha` `0.0.9` (Maven, `wicket-examples/pom.xml`)
@@ -258,7 +258,7 @@ Showing top 60 representative components out of 64 across 32 module group(s):
 - `jakarta.servlet:jakarta.servlet-api` `6.1.0` (Maven, `pom.xml`)
 - `jakarta.validation:jakarta.validation-api` `*` (Maven, `wicket-bean-validation/pom.xml`)
 - `jakarta.validation:jakarta.validation-api` `*` (Maven, `wicket-examples/pom.xml`)
-- ... (+1247 more dependencies)
+- ... (+2859 more dependencies)
 
 ## Section 7: Code-to-Cloud Deployment Traceability
 

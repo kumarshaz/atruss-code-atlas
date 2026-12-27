@@ -124,10 +124,10 @@
               }
             },
             {
-              "id": "GHSA-848j-6mx2-7j84",
-              "name": "VULNERABILITY_GHSA-848j-6mx2-7j84",
+              "id": "GHSA-42h4-gpjh-8xhf",
+              "name": "VULNERABILITY_GHSA-42h4-gpjh-8xhf",
               "shortDescription": {
-                "text": "Known vulnerability GHSA-848j-6mx2-7j84 affecting elliptic."
+                "text": "Known vulnerability GHSA-42h4-gpjh-8xhf affecting domutils."
               },
               "defaultConfiguration": {
                 "level": "warning"
@@ -140,10 +140,42 @@
               }
             },
             {
-              "id": "GHSA-c6wh-w8c3-cv3g",
-              "name": "VULNERABILITY_GHSA-c6wh-w8c3-cv3g",
+              "id": "GHSA-5pwf-qwq7-cwxj",
+              "name": "VULNERABILITY_GHSA-5pwf-qwq7-cwxj",
               "shortDescription": {
-                "text": "Known vulnerability GHSA-c6wh-w8c3-cv3g affecting glob."
+                "text": "Known vulnerability GHSA-5pwf-qwq7-cwxj affecting domutils."
+              },
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "properties": {
+                "tags": [
+                  "atruss",
+                  "vulnerability"
+                ]
+              }
+            },
+            {
+              "id": "GHSA-67qx-9g9r-35qr",
+              "name": "VULNERABILITY_GHSA-67qx-9g9r-35qr",
+              "shortDescription": {
+                "text": "Known vulnerability GHSA-67qx-9g9r-35qr affecting domutils."
+              },
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "properties": {
+                "tags": [
+                  "atruss",
+                  "vulnerability"
+                ]
+              }
+            },
+            {
+              "id": "GHSA-848j-6mx2-7j84",
+              "name": "VULNERABILITY_GHSA-848j-6mx2-7j84",
+              "shortDescription": {
+                "text": "Known vulnerability GHSA-848j-6mx2-7j84 affecting elliptic."
               },
               "defaultConfiguration": {
                 "level": "warning"
@@ -172,10 +204,10 @@
               }
             },
             {
-              "id": "GHSA-cf2h-pxjq-68xw",
-              "name": "VULNERABILITY_GHSA-cf2h-pxjq-68xw",
+              "id": "GHSA-f3vc-4w2g-4762",
+              "name": "VULNERABILITY_GHSA-f3vc-4w2g-4762",
               "shortDescription": {
-                "text": "Known vulnerability GHSA-cf2h-pxjq-68xw affecting minimatch."
+                "text": "Known vulnerability GHSA-f3vc-4w2g-4762 affecting domutils."
               },
               "defaultConfiguration": {
                 "level": "warning"
@@ -204,10 +236,26 @@
               }
             },
             {
-              "id": "GHSA-hqmv-qgp3-jx75",
-              "name": "VULNERABILITY_GHSA-hqmv-qgp3-jx75",
+              "id": "GHSA-pvqx-4ghw-x6gp",
+              "name": "VULNERABILITY_GHSA-pvqx-4ghw-x6gp",
               "shortDescription": {
-                "text": "Known vulnerability GHSA-hqmv-qgp3-jx75 affecting minimatch."
+                "text": "Known vulnerability GHSA-pvqx-4ghw-x6gp affecting domutils."
+              },
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "properties": {
+                "tags": [
+                  "atruss",
+                  "vulnerability"
+                ]
+              }
+            },
+            {
+              "id": "GHSA-qx47-vpjg-465w",
+              "name": "VULNERABILITY_GHSA-qx47-vpjg-465w",
+              "shortDescription": {
+                "text": "Known vulnerability GHSA-qx47-vpjg-465w affecting domutils."
               },
               "defaultConfiguration": {
                 "level": "warning"
@@ -336,141 +384,6 @@
                 "region": {
                   "startLine": 23,
                   "endLine": 36
-                }
-              }
-            }
-          ],
-          "properties": {
-            "severity": "LOW",
-            "category": "pipeline",
-            "repository": "nextcloud/notifications",
-            "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
-          }
-        },
-        {
-          "ruleId": "ATRUSS-PIPE-012",
-          "level": "note",
-          "message": {
-            "text": "Job 'init' omits 'timeout-minutes', risking 360-minute hung runners."
-          },
-          "locations": [
-            {
-              "physicalLocation": {
-                "artifactLocation": {
-                  "uri": ".github/workflows/command-compile.yml",
-                  "uriBaseId": "%SRCROOT%"
-                },
-                "region": {
-                  "startLine": 18,
-                  "endLine": 88
-                }
-              }
-            }
-          ],
-          "properties": {
-            "severity": "LOW",
-            "category": "pipeline",
-            "repository": "nextcloud/notifications",
-            "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
-          }
-        },
-        {
-          "ruleId": "ATRUSS-PIPE-012",
-          "level": "note",
-          "message": {
-            "text": "Job 'build' omits 'timeout-minutes', risking 360-minute hung runners."
-          },
-          "locations": [
-            {
-              "physicalLocation": {
-                "artifactLocation": {
-                  "uri": ".github/workflows/command-compile.yml",
-                  "uriBaseId": "%SRCROOT%"
-                },
-                "region": {
-                  "startLine": 91,
-                  "endLine": 193
-                }
-              }
-            }
-          ],
-          "properties": {
-            "severity": "LOW",
-            "category": "pipeline",
-            "repository": "nextcloud/notifications",
-            "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
-          }
-        },
-        {
-          "ruleId": "ATRUSS-PIPE-002",
-          "level": "warning",
-          "message": {
-            "text": "MEDIUM: Workflow installs dependencies without 'actions/cache' or setup action caching."
-          },
-          "locations": [
-            {
-              "physicalLocation": {
-                "artifactLocation": {
-                  "uri": ".github/workflows/command-compile.yml",
-                  "uriBaseId": "%SRCROOT%"
-                },
-                "region": {
-                  "startLine": 176,
-                  "endLine": 179
-                }
-              }
-            }
-          ],
-          "properties": {
-            "severity": "MEDIUM",
-            "category": "pipeline",
-            "repository": "nextcloud/notifications",
-            "remediation": "Enable built-in caching on setup-* actions (e.g., cache: 'pip' or 'npm') or add an explicit actions/cache step."
-          }
-        },
-        {
-          "ruleId": "ATRUSS-PIPE-012",
-          "level": "note",
-          "message": {
-            "text": "Job 'push' omits 'timeout-minutes', risking 360-minute hung runners."
-          },
-          "locations": [
-            {
-              "physicalLocation": {
-                "artifactLocation": {
-                  "uri": ".github/workflows/command-compile.yml",
-                  "uriBaseId": "%SRCROOT%"
-                },
-                "region": {
-                  "startLine": 196,
-                  "endLine": 335
-                }
-              }
-            }
-          ],
-          "properties": {
-            "severity": "LOW",
-            "category": "pipeline",
-            "repository": "nextcloud/notifications",
-            "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
-          }
-        },
-        {
-          "ruleId": "ATRUSS-PIPE-012",
-          "level": "note",
-          "message": {
-            "text": "Job 'failure' omits 'timeout-minutes', risking 360-minute hung runners."
-          },
-          "locations": [
-            {
-              "physicalLocation": {
-                "artifactLocation": {
-                  "uri": ".github/workflows/command-compile.yml",
-                  "uriBaseId": "%SRCROOT%"
-                },
-                "region": {
-                  "startLine": 336,
-                  "endLine": 348
                 }
               }
             }
@@ -918,6 +831,33 @@
           "ruleId": "ATRUSS-PIPE-012",
           "level": "note",
           "message": {
+            "text": "Job 'changed_files' omits 'timeout-minutes', risking 360-minute hung runners."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": ".github/workflows/node-dist-unchanged.yml",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 18,
+                  "endLine": 35
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "LOW",
+            "category": "pipeline",
+            "repository": "nextcloud/notifications",
+            "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
+          }
+        },
+        {
+          "ruleId": "ATRUSS-PIPE-012",
+          "level": "note",
+          "message": {
             "text": "Job 'build' omits 'timeout-minutes', risking 360-minute hung runners."
           },
           "locations": [
@@ -929,7 +869,7 @@
                 },
                 "region": {
                   "startLine": 22,
-                  "endLine": 133
+                  "endLine": 134
                 }
               }
             }
@@ -955,8 +895,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 98,
-                  "endLine": 101
+                  "startLine": 99,
+                  "endLine": 102
                 }
               }
             }
@@ -1010,7 +950,7 @@
                 },
                 "region": {
                   "startLine": 47,
-                  "endLine": 96
+                  "endLine": 98
                 }
               }
             }
@@ -1063,8 +1003,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 97,
-                  "endLine": 110
+                  "startLine": 99,
+                  "endLine": 112
                 }
               }
             }
@@ -1873,8 +1813,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 1292,
-                  "endLine": 1292
+                  "startLine": 1366,
+                  "endLine": 1366
                 }
               }
             }
@@ -1899,8 +1839,164 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 2605,
-                  "endLine": 2605
+                  "startLine": 2679,
+                  "endLine": 2679
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "MEDIUM",
+            "category": "vulnerability",
+            "repository": "nextcloud/notifications"
+          }
+        },
+        {
+          "ruleId": "GHSA-42h4-gpjh-8xhf",
+          "level": "warning",
+          "message": {
+            "text": "[GHSA-42h4-gpjh-8xhf] domutils 3.2.2: Vulnerable package domutils"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "package-lock.json",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 5168,
+                  "endLine": 5168
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "MEDIUM",
+            "category": "vulnerability",
+            "repository": "nextcloud/notifications"
+          }
+        },
+        {
+          "ruleId": "GHSA-5pwf-qwq7-cwxj",
+          "level": "warning",
+          "message": {
+            "text": "[GHSA-5pwf-qwq7-cwxj] domutils 3.2.2: Vulnerable package domutils"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "package-lock.json",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 5168,
+                  "endLine": 5168
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "MEDIUM",
+            "category": "vulnerability",
+            "repository": "nextcloud/notifications"
+          }
+        },
+        {
+          "ruleId": "GHSA-67qx-9g9r-35qr",
+          "level": "warning",
+          "message": {
+            "text": "[GHSA-67qx-9g9r-35qr] domutils 3.2.2: Vulnerable package domutils"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "package-lock.json",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 5168,
+                  "endLine": 5168
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "MEDIUM",
+            "category": "vulnerability",
+            "repository": "nextcloud/notifications"
+          }
+        },
+        {
+          "ruleId": "GHSA-f3vc-4w2g-4762",
+          "level": "warning",
+          "message": {
+            "text": "[GHSA-f3vc-4w2g-4762] domutils 3.2.2: Vulnerable package domutils"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "package-lock.json",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 5168,
+                  "endLine": 5168
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "MEDIUM",
+            "category": "vulnerability",
+            "repository": "nextcloud/notifications"
+          }
+        },
+        {
+          "ruleId": "GHSA-pvqx-4ghw-x6gp",
+          "level": "warning",
+          "message": {
+            "text": "[GHSA-pvqx-4ghw-x6gp] domutils 3.2.2: Vulnerable package domutils"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "package-lock.json",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 5168,
+                  "endLine": 5168
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "MEDIUM",
+            "category": "vulnerability",
+            "repository": "nextcloud/notifications"
+          }
+        },
+        {
+          "ruleId": "GHSA-qx47-vpjg-465w",
+          "level": "warning",
+          "message": {
+            "text": "[GHSA-qx47-vpjg-465w] domutils 3.2.2: Vulnerable package domutils"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "package-lock.json",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 5168,
+                  "endLine": 5168
                 }
               }
             }
@@ -1925,34 +2021,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 5148,
-                  "endLine": 5148
-                }
-              }
-            }
-          ],
-          "properties": {
-            "severity": "MEDIUM",
-            "category": "vulnerability",
-            "repository": "nextcloud/notifications"
-          }
-        },
-        {
-          "ruleId": "GHSA-c6wh-w8c3-cv3g",
-          "level": "warning",
-          "message": {
-            "text": "[GHSA-c6wh-w8c3-cv3g] glob 7.2.3: Vulnerable package glob"
-          },
-          "locations": [
-            {
-              "physicalLocation": {
-                "artifactLocation": {
-                  "uri": "package-lock.json",
-                  "uriBaseId": "%SRCROOT%"
-                },
-                "region": {
-                  "startLine": 6245,
-                  "endLine": 6245
+                  "startLine": 5205,
+                  "endLine": 5205
                 }
               }
             }
@@ -1977,8 +2047,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 8217,
-                  "endLine": 8217
+                  "startLine": 8228,
+                  "endLine": 8228
                 }
               }
             }
@@ -2003,86 +2073,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 8217,
-                  "endLine": 8217
-                }
-              }
-            }
-          ],
-          "properties": {
-            "severity": "MEDIUM",
-            "category": "vulnerability",
-            "repository": "nextcloud/notifications"
-          }
-        },
-        {
-          "ruleId": "GHSA-c859-jr93-m5j4",
-          "level": "warning",
-          "message": {
-            "text": "[GHSA-c859-jr93-m5j4] minimatch 11.0.3: Vulnerable package minimatch"
-          },
-          "locations": [
-            {
-              "physicalLocation": {
-                "artifactLocation": {
-                  "uri": "package-lock.json",
-                  "uriBaseId": "%SRCROOT%"
-                },
-                "region": {
-                  "startLine": 12332,
-                  "endLine": 12332
-                }
-              }
-            }
-          ],
-          "properties": {
-            "severity": "MEDIUM",
-            "category": "vulnerability",
-            "repository": "nextcloud/notifications"
-          }
-        },
-        {
-          "ruleId": "GHSA-cf2h-pxjq-68xw",
-          "level": "warning",
-          "message": {
-            "text": "[GHSA-cf2h-pxjq-68xw] minimatch 11.0.3: Vulnerable package minimatch"
-          },
-          "locations": [
-            {
-              "physicalLocation": {
-                "artifactLocation": {
-                  "uri": "package-lock.json",
-                  "uriBaseId": "%SRCROOT%"
-                },
-                "region": {
-                  "startLine": 12332,
-                  "endLine": 12332
-                }
-              }
-            }
-          ],
-          "properties": {
-            "severity": "MEDIUM",
-            "category": "vulnerability",
-            "repository": "nextcloud/notifications"
-          }
-        },
-        {
-          "ruleId": "GHSA-hqmv-qgp3-jx75",
-          "level": "warning",
-          "message": {
-            "text": "[GHSA-hqmv-qgp3-jx75] minimatch 11.0.3: Vulnerable package minimatch"
-          },
-          "locations": [
-            {
-              "physicalLocation": {
-                "artifactLocation": {
-                  "uri": "package-lock.json",
-                  "uriBaseId": "%SRCROOT%"
-                },
-                "region": {
-                  "startLine": 12332,
-                  "endLine": 12332
+                  "startLine": 8228,
+                  "endLine": 8228
                 }
               }
             }

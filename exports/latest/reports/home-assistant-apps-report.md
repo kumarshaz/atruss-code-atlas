@@ -6,7 +6,7 @@ description: Arc42 and Pipeline report for home-assistant/apps
 # Repository Architecture Analysis: home-assistant/apps
 
 ## Metadata
-- **SHA**: `2e193e8c93292a5263fcab8f35ddbbfbc909feaa`
+- **SHA**: `5944f00dc0d890f2574f689c2e3d1f96b2ce436d`
 - **Primary Ecosystem**: Container / Helm / IaC
 
 ## Quality Metrics
@@ -32,7 +32,7 @@ description: Arc42 and Pipeline report for home-assistant/apps
 
 ## Context
 - **Repository**: `home-assistant/apps`
-- **SHA**: `2e193e8c93292a5263fcab8f35ddbbfbc909feaa`
+- **SHA**: `5944f00dc0d890f2574f689c2e3d1f96b2ce436d`
 - **Ecosystem**: Container / Helm / IaC
 - **Framework**: Container
 

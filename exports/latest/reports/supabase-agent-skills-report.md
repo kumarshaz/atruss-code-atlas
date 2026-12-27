@@ -163,18 +163,18 @@ flowchart LR
     classDef atlasJob fill:#171c22,stroke:#8d9199,stroke-width:1px,color:#dfe3eb
     classDef atlasTarget fill:#005227,stroke:#8bd99b,stroke-width:1.5px,color:#a7f6b6
     subgraph code_modules["Code Modules"]
-        mod_c07d2d68_e5e9_4eb5_9131_be341765848d["c07d2d68-e5e9-4eb5-9131-be341765848d"]:::atlasCategory
+        mod_73d058d4_8016_4749_9569_526226e62ee1["73d058d4-8016-4749-9569-526226e62ee1"]:::atlasCategory
     end
     subgraph ci_jobs["CI/CD Jobs"]
         job_ci_yml_test["ci.yml#test"]:::atlasJob
         job_release_yml_release["release.yml#release"]:::atlasJob
     end
-    mod_c07d2d68_e5e9_4eb5_9131_be341765848d -->|BUILT_BY| job_ci_yml_test
-    mod_c07d2d68_e5e9_4eb5_9131_be341765848d -->|DEPLOYED_BY| job_release_yml_release
+    mod_73d058d4_8016_4749_9569_526226e62ee1 -->|BUILT_BY| job_ci_yml_test
+    mod_73d058d4_8016_4749_9569_526226e62ee1 -->|DEPLOYED_BY| job_release_yml_release
 ```
 
-- `c07d2d68-e5e9-4eb5-9131-be341765848d` (code_module) --[BUILT_BY]--> `ci.yml#test` (ci_job)
-- `c07d2d68-e5e9-4eb5-9131-be341765848d` (code_module) --[DEPLOYED_BY]--> `release.yml#release` (ci_job)
+- `73d058d4-8016-4749-9569-526226e62ee1` (code_module) --[BUILT_BY]--> `ci.yml#test` (ci_job)
+- `73d058d4-8016-4749-9569-526226e62ee1` (code_module) --[DEPLOYED_BY]--> `release.yml#release` (ci_job)
 
 
 ## CI/CD Pipeline Topology

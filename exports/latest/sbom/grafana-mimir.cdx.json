@@ -2,7 +2,7 @@
   "$schema": "http://cyclonedx.org/schema/bom-1.6.schema.json",
   "bomFormat": "CycloneDX",
   "specVersion": "1.6",
-  "serialNumber": "urn:uuid:50804d7a-20df-45b0-bdfb-0a0128d04724",
+  "serialNumber": "urn:uuid:686db3cc-bc1d-4fe1-9c65-b0899dbe281e",
   "version": 1,
   "metadata": {
     "tools": {
@@ -16,9 +16,9 @@
     },
     "component": {
       "type": "application",
-      "bom-ref": "pkg:github/grafana/mimir@f67104feef41bef2f11e70c29001706cd9fd77a6",
+      "bom-ref": "pkg:github/grafana/mimir@d129ab149bea349b0178581b22ab5778d5982d29",
       "name": "grafana/mimir",
-      "version": "f67104feef41bef2f11e70c29001706cd9fd77a6"
+      "version": "d129ab149bea349b0178581b22ab5778d5982d29"
     }
   },
   "components": [
@@ -3720,28 +3720,6 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:golang/github.com/go-errors/errors@1.5.1",
-      "name": "github.com/go-errors/errors",
-      "version": "1.5.1",
-      "purl": "pkg:golang/github.com/go-errors/errors@1.5.1",
-      "scope": "optional",
-      "properties": [
-        {
-          "name": "atruss:ecosystem",
-          "value": "golang"
-        },
-        {
-          "name": "atruss:is_direct",
-          "value": "false"
-        },
-        {
-          "name": "atruss:manifest_files",
-          "value": "go.mod"
-        }
-      ]
-    },
-    {
-      "type": "library",
       "bom-ref": "pkg:golang/github.com/go-ini/ini@1.67.3",
       "name": "github.com/go-ini/ini",
       "version": "1.67.3",
@@ -5128,10 +5106,10 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:golang/github.com/grafana/dskit@0.0.0-20261217183522-f780a91cefb7",
+      "bom-ref": "pkg:golang/github.com/grafana/dskit@0.0.0-20261218160156-6ffefcbd70ea",
       "name": "github.com/grafana/dskit",
-      "version": "0.0.0-20261217183522-f780a91cefb7",
-      "purl": "pkg:golang/github.com/grafana/dskit@0.0.0-20261217183522-f780a91cefb7",
+      "version": "0.0.0-20261218160156-6ffefcbd70ea",
+      "purl": "pkg:golang/github.com/grafana/dskit@0.0.0-20261218160156-6ffefcbd70ea",
       "scope": "required",
       "properties": [
         {
@@ -6244,7 +6222,7 @@
         },
         {
           "name": "atruss:manifest_files",
-          "value": "go.mod,mimir-build-image/go.mod"
+          "value": "mimir-build-image/go.mod"
         }
       ]
     },
@@ -6492,10 +6470,10 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:golang/github.com/jsonnet-bundler/jsonnet-bundler@0.6.0",
+      "bom-ref": "pkg:golang/github.com/jsonnet-bundler/jsonnet-bundler@0.6.1",
       "name": "github.com/jsonnet-bundler/jsonnet-bundler",
-      "version": "0.6.0",
-      "purl": "pkg:golang/github.com/jsonnet-bundler/jsonnet-bundler@0.6.0",
+      "version": "0.6.1",
+      "purl": "pkg:golang/github.com/jsonnet-bundler/jsonnet-bundler@0.6.1",
       "scope": "optional",
       "properties": [
         {
@@ -6892,6 +6870,28 @@
       "name": "github.com/lestrrat-go/option/v2",
       "version": "2.0.0",
       "purl": "pkg:golang/github.com/lestrrat-go/option/v2@2.0.0",
+      "scope": "optional",
+      "properties": [
+        {
+          "name": "atruss:ecosystem",
+          "value": "golang"
+        },
+        {
+          "name": "atruss:is_direct",
+          "value": "false"
+        },
+        {
+          "name": "atruss:manifest_files",
+          "value": "mimir-build-image/go.mod"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:golang/github.com/lib/pq@1.10.9",
+      "name": "github.com/lib/pq",
+      "version": "1.10.9",
+      "purl": "pkg:golang/github.com/lib/pq@1.10.9",
       "scope": "optional",
       "properties": [
         {
@@ -7548,28 +7548,6 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:golang/github.com/monochromegane/go-gitignore@0.0.0-20200626010858-205db1a8cc00",
-      "name": "github.com/monochromegane/go-gitignore",
-      "version": "0.0.0-20200626010858-205db1a8cc00",
-      "purl": "pkg:golang/github.com/monochromegane/go-gitignore@0.0.0-20200626010858-205db1a8cc00",
-      "scope": "optional",
-      "properties": [
-        {
-          "name": "atruss:ecosystem",
-          "value": "golang"
-        },
-        {
-          "name": "atruss:is_direct",
-          "value": "false"
-        },
-        {
-          "name": "atruss:manifest_files",
-          "value": "go.mod"
-        }
-      ]
-    },
-    {
-      "type": "library",
       "bom-ref": "pkg:golang/github.com/muhammadmuzzammil1998/jsonc@1.0.0",
       "name": "github.com/muhammadmuzzammil1998/jsonc",
       "version": "1.0.0",
@@ -7653,28 +7631,6 @@
         {
           "name": "atruss:manifest_files",
           "value": "go.mod"
-        }
-      ]
-    },
-    {
-      "type": "library",
-      "bom-ref": "pkg:golang/github.com/norwoodj/helm-docs@1.14.2",
-      "name": "github.com/norwoodj/helm-docs",
-      "version": "1.14.2",
-      "purl": "pkg:golang/github.com/norwoodj/helm-docs@1.14.2",
-      "scope": "optional",
-      "properties": [
-        {
-          "name": "atruss:ecosystem",
-          "value": "golang"
-        },
-        {
-          "name": "atruss:is_direct",
-          "value": "false"
-        },
-        {
-          "name": "atruss:manifest_files",
-          "value": "mimir-build-image/go.mod"
         }
       ]
     },
@@ -9434,7 +9390,7 @@
         },
         {
           "name": "atruss:manifest_files",
-          "value": "go.mod,mimir-build-image/go.mod"
+          "value": "mimir-build-image/go.mod"
         }
       ]
     },
@@ -9880,10 +9836,10 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:golang/github.com/twmb/franz-go/pkg/kmsg@1.15.0",
+      "bom-ref": "pkg:golang/github.com/twmb/franz-go/pkg/kmsg@1.15.3",
       "name": "github.com/twmb/franz-go/pkg/kmsg",
-      "version": "1.15.0",
-      "purl": "pkg:golang/github.com/twmb/franz-go/pkg/kmsg@1.15.0",
+      "version": "1.15.3",
+      "purl": "pkg:golang/github.com/twmb/franz-go/pkg/kmsg@1.15.3",
       "scope": "required",
       "properties": [
         {
@@ -9968,10 +9924,10 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:golang/github.com/twmb/franz-go@1.22.2",
+      "bom-ref": "pkg:golang/github.com/twmb/franz-go@1.22.4",
       "name": "github.com/twmb/franz-go",
-      "version": "1.22.2",
-      "purl": "pkg:golang/github.com/twmb/franz-go@1.22.2",
+      "version": "1.22.4",
+      "purl": "pkg:golang/github.com/twmb/franz-go@1.22.4",
       "scope": "required",
       "properties": [
         {
@@ -10430,10 +10386,10 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:golang/go.etcd.io/bbolt@1.5.0",
+      "bom-ref": "pkg:golang/go.etcd.io/bbolt@1.5.1",
       "name": "go.etcd.io/bbolt",
-      "version": "1.5.0",
-      "purl": "pkg:golang/go.etcd.io/bbolt@1.5.0",
+      "version": "1.5.1",
+      "purl": "pkg:golang/go.etcd.io/bbolt@1.5.1",
       "scope": "required",
       "properties": [
         {
@@ -13202,28 +13158,6 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:golang/helm.sh/helm/v3@3.20.2",
-      "name": "helm.sh/helm/v3",
-      "version": "3.20.2",
-      "purl": "pkg:golang/helm.sh/helm/v3@3.20.2",
-      "scope": "optional",
-      "properties": [
-        {
-          "name": "atruss:ecosystem",
-          "value": "golang"
-        },
-        {
-          "name": "atruss:is_direct",
-          "value": "false"
-        },
-        {
-          "name": "atruss:manifest_files",
-          "value": "mimir-build-image/go.mod"
-        }
-      ]
-    },
-    {
-      "type": "library",
       "bom-ref": "pkg:golang/k8s.io/apimachinery@0.35.3",
       "name": "k8s.io/apimachinery",
       "version": "0.35.3",
@@ -13532,28 +13466,6 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:golang/sigs.k8s.io/kustomize/kyaml@0.21.3",
-      "name": "sigs.k8s.io/kustomize/kyaml",
-      "version": "0.21.3",
-      "purl": "pkg:golang/sigs.k8s.io/kustomize/kyaml@0.21.3",
-      "scope": "required",
-      "properties": [
-        {
-          "name": "atruss:ecosystem",
-          "value": "golang"
-        },
-        {
-          "name": "atruss:is_direct",
-          "value": "true"
-        },
-        {
-          "name": "atruss:manifest_files",
-          "value": "go.mod"
-        }
-      ]
-    },
-    {
-      "type": "library",
       "bom-ref": "pkg:golang/sigs.k8s.io/randfill@1.0.0",
       "name": "sigs.k8s.io/randfill",
       "version": "1.0.0",
@@ -13614,7 +13526,7 @@
         },
         {
           "name": "atruss:manifest_files",
-          "value": "go.mod,mimir-build-image/go.mod"
+          "value": "mimir-build-image/go.mod"
         }
       ]
     },
@@ -14629,7 +14541,7 @@
   ],
   "dependencies": [
     {
-      "ref": "pkg:github/grafana/mimir@f67104feef41bef2f11e70c29001706cd9fd77a6",
+      "ref": "pkg:github/grafana/mimir@d129ab149bea349b0178581b22ab5778d5982d29",
       "dependsOn": [
         "pkg:golang/cloud.google.com/go/storage@1.62.3",
         "pkg:golang/github.com/Azure/azure-sdk-for-go/sdk/storage/azblob@1.8.4",
@@ -14662,7 +14574,7 @@
         "pkg:golang/github.com/google/gopacket@1.1.19",
         "pkg:golang/github.com/google/uuid@1.6.0",
         "pkg:golang/github.com/gorilla/mux@1.8.1",
-        "pkg:golang/github.com/grafana/dskit@0.0.0-20261217183522-f780a91cefb7",
+        "pkg:golang/github.com/grafana/dskit@0.0.0-20261218160156-6ffefcbd70ea",
         "pkg:golang/github.com/grafana/e2e@0.1.2-0.20261026011823-81b51f5a0481",
         "pkg:golang/github.com/grafana/gomemcache@0.0.0-20261209153048-c4870ffb8c19",
         "pkg:golang/github.com/grafana/regexp@0.0.0-20261125153703-2a302228d4e4",
@@ -14701,13 +14613,13 @@
         "pkg:golang/github.com/tjhop/slog-gokit@0.2.3",
         "pkg:golang/github.com/twmb/franz-go/pkg/kadm@1.18.1-0.20260529212035-11b03a277c72",
         "pkg:golang/github.com/twmb/franz-go/pkg/kfake@0.0.0-20260820024614-9b174ed31afe",
-        "pkg:golang/github.com/twmb/franz-go/pkg/kmsg@1.15.0",
+        "pkg:golang/github.com/twmb/franz-go/pkg/kmsg@1.15.3",
         "pkg:golang/github.com/twmb/franz-go/plugin/kotel@1.6.0",
         "pkg:golang/github.com/twmb/franz-go/plugin/kprom@1.5.0",
-        "pkg:golang/github.com/twmb/franz-go@1.22.2",
+        "pkg:golang/github.com/twmb/franz-go@1.22.4",
         "pkg:golang/github.com/tylertreat/BoomFilters@0.0.0-20251117164519-53813c36cc1b",
         "pkg:golang/github.com/xlab/treeprint@1.2.0",
-        "pkg:golang/go.etcd.io/bbolt@1.5.0",
+        "pkg:golang/go.etcd.io/bbolt@1.5.1",
         "pkg:golang/go.opentelemetry.io/collector/pdata@1.72.0",
         "pkg:golang/go.opentelemetry.io/contrib/instrumentation/google.golang.org/grpc/otelgrpc@0.73.0",
         "pkg:golang/go.opentelemetry.io/contrib/instrumentation/net/http/otelhttp@0.73.0",
@@ -14730,7 +14642,6 @@
         "pkg:golang/google.golang.org/genproto/googleapis/rpc@0.0.0-20261202194610-22e8acf14972",
         "pkg:golang/google.golang.org/grpc@1.85.0",
         "pkg:golang/google.golang.org/protobuf@1.36.12",
-        "pkg:golang/sigs.k8s.io/kustomize/kyaml@0.21.3",
         "pkg:npm/juice@10.0.1",
         "pkg:pypi/codespell@2.4.3"
       ]
@@ -15408,10 +15319,6 @@
       "dependsOn": []
     },
     {
-      "ref": "pkg:golang/github.com/go-errors/errors@1.5.1",
-      "dependsOn": []
-    },
-    {
       "ref": "pkg:golang/github.com/go-ini/ini@1.67.3",
       "dependsOn": []
     },
@@ -15664,7 +15571,7 @@
       "dependsOn": []
     },
     {
-      "ref": "pkg:golang/github.com/grafana/dskit@0.0.0-20261217183522-f780a91cefb7",
+      "ref": "pkg:golang/github.com/grafana/dskit@0.0.0-20261218160156-6ffefcbd70ea",
       "dependsOn": []
     },
     {
@@ -15912,7 +15819,7 @@
       "dependsOn": []
     },
     {
-      "ref": "pkg:golang/github.com/jsonnet-bundler/jsonnet-bundler@0.6.0",
+      "ref": "pkg:golang/github.com/jsonnet-bundler/jsonnet-bundler@0.6.1",
       "dependsOn": []
     },
     {
@@ -15985,6 +15892,10 @@
     },
     {
       "ref": "pkg:golang/github.com/lestrrat-go/option/v2@2.0.0",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:golang/github.com/lib/pq@1.10.9",
       "dependsOn": []
     },
     {
@@ -16104,10 +16015,6 @@
       "dependsOn": []
     },
     {
-      "ref": "pkg:golang/github.com/monochromegane/go-gitignore@0.0.0-20200626010858-205db1a8cc00",
-      "dependsOn": []
-    },
-    {
       "ref": "pkg:golang/github.com/muhammadmuzzammil1998/jsonc@1.0.0",
       "dependsOn": []
     },
@@ -16121,10 +16028,6 @@
     },
     {
       "ref": "pkg:golang/github.com/ncw/swift@1.0.53",
-      "dependsOn": []
-    },
-    {
-      "ref": "pkg:golang/github.com/norwoodj/helm-docs@1.14.2",
       "dependsOn": []
     },
     {
@@ -16528,7 +16431,7 @@
       "dependsOn": []
     },
     {
-      "ref": "pkg:golang/github.com/twmb/franz-go/pkg/kmsg@1.15.0",
+      "ref": "pkg:golang/github.com/twmb/franz-go/pkg/kmsg@1.15.3",
       "dependsOn": []
     },
     {
@@ -16544,7 +16447,7 @@
       "dependsOn": []
     },
     {
-      "ref": "pkg:golang/github.com/twmb/franz-go@1.22.2",
+      "ref": "pkg:golang/github.com/twmb/franz-go@1.22.4",
       "dependsOn": []
     },
     {
@@ -16628,7 +16531,7 @@
       "dependsOn": []
     },
     {
-      "ref": "pkg:golang/go.etcd.io/bbolt@1.5.0",
+      "ref": "pkg:golang/go.etcd.io/bbolt@1.5.1",
       "dependsOn": []
     },
     {
@@ -17132,10 +17035,6 @@
       "dependsOn": []
     },
     {
-      "ref": "pkg:golang/helm.sh/helm/v3@3.20.2",
-      "dependsOn": []
-    },
-    {
       "ref": "pkg:golang/k8s.io/apimachinery@0.35.3",
       "dependsOn": []
     },
@@ -17189,10 +17088,6 @@
     },
     {
       "ref": "pkg:golang/sigs.k8s.io/json@0.0.0-20250730193827-2d320260d730",
-      "dependsOn": []
-    },
-    {
-      "ref": "pkg:golang/sigs.k8s.io/kustomize/kyaml@0.21.3",
       "dependsOn": []
     },
     {
@@ -17383,6 +17278,72 @@
       ]
     },
     {
+      "id": "GHSA-42h4-gpjh-8xhf",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/GHSA-42h4-gpjh-8xhf"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:npm/domutils@2.8.0",
+          "versions": [
+            {
+              "version": "2.8.0",
+              "status": "affected"
+            }
+          ]
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "UNREACHABLE_DORMANT"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "vendor/github.com/prometheus/alertmanager/template/package-lock.json"
+        }
+      ]
+    },
+    {
+      "id": "GHSA-42h4-gpjh-8xhf",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/GHSA-42h4-gpjh-8xhf"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:npm/domutils@3.2.2",
+          "versions": [
+            {
+              "version": "3.2.2",
+              "status": "affected"
+            }
+          ]
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "UNREACHABLE_DORMANT"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "vendor/github.com/prometheus/alertmanager/template/package-lock.json"
+        }
+      ]
+    },
+    {
       "id": "GHSA-4x64-245j-54h4",
       "source": {
         "name": "OSV",
@@ -17399,6 +17360,138 @@
           "versions": [
             {
               "version": "6.2.2",
+              "status": "affected"
+            }
+          ]
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "UNREACHABLE_DORMANT"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "vendor/github.com/prometheus/alertmanager/template/package-lock.json"
+        }
+      ]
+    },
+    {
+      "id": "GHSA-5pwf-qwq7-cwxj",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/GHSA-5pwf-qwq7-cwxj"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:npm/domutils@2.8.0",
+          "versions": [
+            {
+              "version": "2.8.0",
+              "status": "affected"
+            }
+          ]
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "UNREACHABLE_DORMANT"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "vendor/github.com/prometheus/alertmanager/template/package-lock.json"
+        }
+      ]
+    },
+    {
+      "id": "GHSA-5pwf-qwq7-cwxj",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/GHSA-5pwf-qwq7-cwxj"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:npm/domutils@3.2.2",
+          "versions": [
+            {
+              "version": "3.2.2",
+              "status": "affected"
+            }
+          ]
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "UNREACHABLE_DORMANT"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "vendor/github.com/prometheus/alertmanager/template/package-lock.json"
+        }
+      ]
+    },
+    {
+      "id": "GHSA-67qx-9g9r-35qr",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/GHSA-67qx-9g9r-35qr"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:npm/domutils@2.8.0",
+          "versions": [
+            {
+              "version": "2.8.0",
+              "status": "affected"
+            }
+          ]
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "UNREACHABLE_DORMANT"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "vendor/github.com/prometheus/alertmanager/template/package-lock.json"
+        }
+      ]
+    },
+    {
+      "id": "GHSA-67qx-9g9r-35qr",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/GHSA-67qx-9g9r-35qr"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:npm/domutils@3.2.2",
+          "versions": [
+            {
+              "version": "3.2.2",
               "status": "affected"
             }
           ]
@@ -17465,6 +17558,204 @@
           "versions": [
             {
               "version": "6.2.2",
+              "status": "affected"
+            }
+          ]
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "UNREACHABLE_DORMANT"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "vendor/github.com/prometheus/alertmanager/template/package-lock.json"
+        }
+      ]
+    },
+    {
+      "id": "GHSA-f3vc-4w2g-4762",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/GHSA-f3vc-4w2g-4762"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:npm/domutils@2.8.0",
+          "versions": [
+            {
+              "version": "2.8.0",
+              "status": "affected"
+            }
+          ]
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "UNREACHABLE_DORMANT"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "vendor/github.com/prometheus/alertmanager/template/package-lock.json"
+        }
+      ]
+    },
+    {
+      "id": "GHSA-f3vc-4w2g-4762",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/GHSA-f3vc-4w2g-4762"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:npm/domutils@3.2.2",
+          "versions": [
+            {
+              "version": "3.2.2",
+              "status": "affected"
+            }
+          ]
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "UNREACHABLE_DORMANT"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "vendor/github.com/prometheus/alertmanager/template/package-lock.json"
+        }
+      ]
+    },
+    {
+      "id": "GHSA-pvqx-4ghw-x6gp",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/GHSA-pvqx-4ghw-x6gp"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:npm/domutils@2.8.0",
+          "versions": [
+            {
+              "version": "2.8.0",
+              "status": "affected"
+            }
+          ]
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "UNREACHABLE_DORMANT"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "vendor/github.com/prometheus/alertmanager/template/package-lock.json"
+        }
+      ]
+    },
+    {
+      "id": "GHSA-pvqx-4ghw-x6gp",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/GHSA-pvqx-4ghw-x6gp"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:npm/domutils@3.2.2",
+          "versions": [
+            {
+              "version": "3.2.2",
+              "status": "affected"
+            }
+          ]
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "UNREACHABLE_DORMANT"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "vendor/github.com/prometheus/alertmanager/template/package-lock.json"
+        }
+      ]
+    },
+    {
+      "id": "GHSA-qx47-vpjg-465w",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/GHSA-qx47-vpjg-465w"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:npm/domutils@3.2.2",
+          "versions": [
+            {
+              "version": "3.2.2",
+              "status": "affected"
+            }
+          ]
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "UNREACHABLE_DORMANT"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "vendor/github.com/prometheus/alertmanager/template/package-lock.json"
+        }
+      ]
+    },
+    {
+      "id": "GHSA-wp8c-jm64-5g84",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/GHSA-wp8c-jm64-5g84"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:npm/parse5@7.3.0",
+          "versions": [
+            {
+              "version": "7.3.0",
               "status": "affected"
             }
           ]

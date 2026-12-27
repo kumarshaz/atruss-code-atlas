@@ -1,18 +1,18 @@
 {
   "repository": "getsentry/skills",
-  "sha": "c6bfe453920f579a497019f3b03e8adbf182c32d",
+  "sha": "6bc9c0e69772c3511c424a063e78f396566927dd",
   "ecosystem": "Python",
   "metrics": {
-    "files_analyzed": 10,
-    "loc": 2822,
-    "sloc": 2218,
+    "files_analyzed": 11,
+    "loc": 3921,
+    "sloc": 3126,
     "component_count": 0,
-    "avg_cyclomatic_complexity": 5.5,
-    "max_cyclomatic_complexity": 29,
+    "avg_cyclomatic_complexity": 5.78,
+    "max_cyclomatic_complexity": 43,
     "ast_engine": "tree-sitter",
-    "avg_cognitive_complexity": 6.03,
-    "max_cognitive_complexity": 55,
-    "duplication_pct": 57.21,
+    "avg_cognitive_complexity": 9.66,
+    "max_cognitive_complexity": 506,
+    "duplication_pct": 45.86,
     "dead_code_count": 2,
     "dead_code_symbols": [
       {
@@ -27,6 +27,12 @@
       }
     ],
     "file_complexities": [
+      {
+        "file": "skills/seer-pointer/scripts/seer_point.py",
+        "loc": 1099,
+        "cyclomatic": 223,
+        "cognitive": 557
+      },
       {
         "file": "skills/security-model/scripts/resolve_security_model.py",
         "loc": 404,
@@ -525,69 +531,69 @@
         "confidence": 0.5
       },
       {
-        "source_file": "skills/skill-scanner/scripts/scan_skill.py",
-        "target_symbol": "Any",
+        "source_file": "skills/seer-pointer/scripts/seer_point.py",
+        "target_symbol": "Image",
         "confidence": 0.5
       },
       {
-        "source_file": "skills/skill-scanner/scripts/scan_skill.py",
-        "target_symbol": "Path",
+        "source_file": "skills/seer-pointer/scripts/seer_point.py",
+        "target_symbol": "ImageFilter",
         "confidence": 0.5
       },
       {
-        "source_file": "skills/skill-scanner/scripts/scan_skill.py",
-        "target_symbol": "base64",
+        "source_file": "skills/seer-pointer/scripts/seer_point.py",
+        "target_symbol": "argparse",
         "confidence": 0.5
       },
       {
-        "source_file": "skills/skill-scanner/scripts/scan_skill.py",
-        "target_symbol": "fnmatch",
-        "confidence": 0.5
-      },
-      {
-        "source_file": "skills/skill-scanner/scripts/scan_skill.py",
-        "target_symbol": "is_dir",
+        "source_file": "skills/seer-pointer/scripts/seer_point.py",
+        "target_symbol": "clip",
         "confidence": 0.8
       },
       {
-        "source_file": "skills/skill-scanner/scripts/scan_skill.py",
+        "source_file": "skills/seer-pointer/scripts/seer_point.py",
+        "target_symbol": "itertools",
+        "confidence": 0.5
+      },
+      {
+        "source_file": "skills/seer-pointer/scripts/seer_point.py",
         "target_symbol": "json",
         "confidence": 0.5
       },
       {
-        "source_file": "skills/skill-scanner/scripts/scan_skill.py",
+        "source_file": "skills/seer-pointer/scripts/seer_point.py",
         "target_symbol": "list",
         "confidence": 0.8
       },
       {
-        "source_file": "skills/skill-scanner/scripts/scan_skill.py",
+        "source_file": "skills/seer-pointer/scripts/seer_point.py",
         "target_symbol": "main",
         "confidence": 0.8
       },
       {
-        "source_file": "skills/skill-scanner/scripts/scan_skill.py",
-        "target_symbol": "re",
+        "source_file": "skills/seer-pointer/scripts/seer_point.py",
+        "target_symbol": "math",
         "confidence": 0.5
       },
       {
-        "source_file": "skills/skill-scanner/scripts/scan_skill.py",
-        "target_symbol": "resolve",
+        "source_file": "skills/seer-pointer/scripts/seer_point.py",
+        "target_symbol": "numpy",
+        "confidence": 0.5
+      },
+      {
+        "source_file": "skills/seer-pointer/scripts/seer_point.py",
+        "target_symbol": "os",
+        "confidence": 0.5
+      },
+      {
+        "source_file": "skills/seer-pointer/scripts/seer_point.py",
+        "target_symbol": "parse_args",
         "confidence": 0.8
       },
       {
-        "source_file": "skills/skill-scanner/scripts/scan_skill.py",
-        "target_symbol": "struct",
-        "confidence": 0.5
-      },
-      {
-        "source_file": "skills/skill-scanner/scripts/scan_skill.py",
-        "target_symbol": "sys",
-        "confidence": 0.5
-      },
-      {
-        "source_file": "skills/skill-scanner/scripts/scan_skill.py",
-        "target_symbol": "yaml",
-        "confidence": 0.5
+        "source_file": "skills/seer-pointer/scripts/seer_point.py",
+        "target_symbol": "run",
+        "confidence": 0.8
       }
     ],
     "framework": "Unknown",
@@ -597,17 +603,17 @@
   "pipelines": [],
   "architecture_components": [],
   "scorecard": {
-    "overall_score": 60.84,
-    "overall_grade": "D",
-    "technical_debt_score": 39.16,
-    "remediation_hours": 27.73,
+    "overall_score": 57.43,
+    "overall_grade": "F",
+    "technical_debt_score": 42.57,
+    "remediation_hours": 27.81,
     "dimensions": {
       "code_quality": {
         "name": "Code Quality",
-        "score": 40.0,
+        "score": 34.88,
         "grade": "F",
         "weight": 0.2,
-        "details": "avg_cc=5.50, max_cc=29, duplication=57.21%, dead_code=2"
+        "details": "avg_cc=5.78, max_cc=43, duplication=45.86%, dead_code=2"
       },
       "security": {
         "name": "Security",
@@ -618,10 +624,10 @@
       },
       "maintainability": {
         "name": "Maintainability",
-        "score": 48.91,
+        "score": 33.02,
         "grade": "F",
         "weight": 0.15,
-        "details": "avg_cognitive=6.03, max_cognitive=55, fitness_violations=3, oversized_files=1"
+        "details": "avg_cognitive=9.66, max_cognitive=506, fitness_violations=3, oversized_files=2"
       },
       "test_coverage": {
         "name": "Test Coverage",
@@ -654,12 +660,12 @@
       "rule_id": "ATRUSS-ARCH-005",
       "type": "COMPLEXITY_THRESHOLD",
       "severity": "MEDIUM",
-      "message": "Repository duplication_pct (57.21) exceeds policy threshold (15.0).",
-      "source_component": "skills/security-model/scripts/resolve_security_model.py",
+      "message": "Repository duplication_pct (45.86) exceeds policy threshold (15.0).",
+      "source_component": "skills/seer-pointer/scripts/seer_point.py",
       "target_component": "duplication_pct",
       "source_layer": "REPOSITORY",
       "target_layer": "THRESHOLD",
-      "file_source": "skills/security-model/scripts/resolve_security_model.py",
+      "file_source": "skills/seer-pointer/scripts/seer_point.py",
       "start_line": 1,
       "end_line": 1
     },
@@ -667,12 +673,12 @@
       "rule_id": "ATRUSS-ARCH-005",
       "type": "COMPLEXITY_THRESHOLD",
       "severity": "MEDIUM",
-      "message": "Repository max_cognitive_complexity (55.0) exceeds policy threshold (25.0).",
-      "source_component": "skills/security-model/scripts/resolve_security_model.py",
+      "message": "Repository max_cognitive_complexity (506.0) exceeds policy threshold (25.0).",
+      "source_component": "skills/seer-pointer/scripts/seer_point.py",
       "target_component": "max_cognitive_complexity",
       "source_layer": "REPOSITORY",
       "target_layer": "THRESHOLD",
-      "file_source": "skills/security-model/scripts/resolve_security_model.py",
+      "file_source": "skills/seer-pointer/scripts/seer_point.py",
       "start_line": 1,
       "end_line": 1
     },
@@ -680,12 +686,12 @@
       "rule_id": "ATRUSS-ARCH-005",
       "type": "COMPLEXITY_THRESHOLD",
       "severity": "MEDIUM",
-      "message": "Repository max_cyclomatic_complexity (29.0) exceeds policy threshold (20.0).",
-      "source_component": "skills/security-model/scripts/resolve_security_model.py",
+      "message": "Repository max_cyclomatic_complexity (43.0) exceeds policy threshold (20.0).",
+      "source_component": "skills/seer-pointer/scripts/seer_point.py",
       "target_component": "max_cyclomatic_complexity",
       "source_layer": "REPOSITORY",
       "target_layer": "THRESHOLD",
-      "file_source": "skills/security-model/scripts/resolve_security_model.py",
+      "file_source": "skills/seer-pointer/scripts/seer_point.py",
       "start_line": 1,
       "end_line": 1
     }

@@ -1,8 +1,8 @@
 {
   "org": "keycloak",
   "repository": "terraform-provider-keycloak",
-  "sha": "161840648f47e4b48df260cb154113372cbde7bf",
-  "analyzed_at": "2026-12-20T13:14:04Z",
+  "sha": "a1d3538af35d8aea2905c9b04b8b2058be55dff1",
+  "analyzed_at": "2026-12-27T14:11:39Z",
   "workflows": [
     {
       "id": "codeql-analysis.yml",
@@ -325,7 +325,7 @@
         },
         {
           "id": "acceptance",
-          "name": "acceptance",
+          "name": "acceptance (${{ matrix.config.keycloak-version }}, ${{ matrix.config.fgap-version || 'default' }}, shard ${{ matrix.shard }})",
           "runner": "ubuntu-24.04",
           "steps_count": 15,
           "needs": [
@@ -369,8 +369,8 @@
           "message": "Potential hardcoded credential in job 'acceptance' step env 'KEYCLOAK_CLIENT_SECRET'. Use GitHub Secrets instead.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/test.yml",
-          "start_line": 197,
-          "end_line": 197,
+          "start_line": 225,
+          "end_line": 225,
           "remediation": "Remove literal secret values and reference encrypted GitHub Secrets via ${{ secrets.SECRET_NAME }} or OIDC federation."
         },
         {
@@ -380,8 +380,8 @@
           "message": "Potential hardcoded credential in job 'acceptance' step env 'KEYCLOAK_CLIENT_SECRET'. Use GitHub Secrets instead.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/test.yml",
-          "start_line": 215,
-          "end_line": 215,
+          "start_line": 243,
+          "end_line": 243,
           "remediation": "Remove literal secret values and reference encrypted GitHub Secrets via ${{ secrets.SECRET_NAME }} or OIDC federation."
         },
         {
@@ -414,7 +414,7 @@
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/test.yml",
           "start_line": 40,
-          "end_line": 254,
+          "end_line": 282,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         }
       ]

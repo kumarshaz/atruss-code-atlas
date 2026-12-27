@@ -144,33 +144,6 @@
       },
       "results": [
         {
-          "ruleId": "ATRUSS-PIPE-012",
-          "level": "note",
-          "message": {
-            "text": "Job 'add-os-label' omits 'timeout-minutes', risking 360-minute hung runners."
-          },
-          "locations": [
-            {
-              "physicalLocation": {
-                "artifactLocation": {
-                  "uri": ".github/workflows/bug-report-labeler.yml",
-                  "uriBaseId": "%SRCROOT%"
-                },
-                "region": {
-                  "startLine": 10,
-                  "endLine": 43
-                }
-              }
-            }
-          ],
-          "properties": {
-            "severity": "LOW",
-            "category": "pipeline",
-            "repository": "nextcloud/desktop",
-            "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
-          }
-        },
-        {
           "ruleId": "ATRUSS-PIPE-011",
           "level": "error",
           "message": {
@@ -279,6 +252,60 @@
           }
         },
         {
+          "ruleId": "ATRUSS-PIPE-012",
+          "level": "note",
+          "message": {
+            "text": "Job 'add-os-label' omits 'timeout-minutes', risking 360-minute hung runners."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": ".github/workflows/label-issues.yml",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 10,
+                  "endLine": 43
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "LOW",
+            "category": "pipeline",
+            "repository": "nextcloud/desktop",
+            "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
+          }
+        },
+        {
+          "ruleId": "ATRUSS-PIPE-012",
+          "level": "note",
+          "message": {
+            "text": "Job 'label' omits 'timeout-minutes', risking 360-minute hung runners."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": ".github/workflows/label-pull-requests.yml",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 13,
+                  "endLine": 22
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "LOW",
+            "category": "pipeline",
+            "repository": "nextcloud/desktop",
+            "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
+          }
+        },
+        {
           "ruleId": "ATRUSS-PIPE-011",
           "level": "error",
           "message": {
@@ -374,7 +401,7 @@
                 },
                 "region": {
                   "startLine": 13,
-                  "endLine": 40
+                  "endLine": 52
                 }
               }
             }
@@ -455,7 +482,7 @@
                 },
                 "region": {
                   "startLine": 13,
-                  "endLine": 46
+                  "endLine": 49
                 }
               }
             }
@@ -563,7 +590,7 @@
                 },
                 "region": {
                   "startLine": 13,
-                  "endLine": 28
+                  "endLine": 31
                 }
               }
             }
@@ -671,7 +698,7 @@
                 },
                 "region": {
                   "startLine": 6,
-                  "endLine": 23
+                  "endLine": 26
                 }
               }
             }
@@ -697,8 +724,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 31,
-                  "endLine": 31
+                  "startLine": 34,
+                  "endLine": 34
                 }
               }
             }
@@ -735,6 +762,33 @@
             "category": "pipeline",
             "repository": "nextcloud/desktop",
             "remediation": "Declare explicit least-privilege 'permissions:' (for example, contents: read) at the workflow or job level."
+          }
+        },
+        {
+          "ruleId": "ATRUSS-PIPE-013",
+          "level": "warning",
+          "message": {
+            "text": "Job 'setup_craft' runs actions/checkout without 'persist-credentials: false' and uploads build artifacts."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": ".github/workflows/macos-craft-ci.yml",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 32,
+                  "endLine": 32
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "MEDIUM",
+            "category": "pipeline",
+            "repository": "nextcloud/desktop",
+            "remediation": "Set 'with: persist-credentials: false' on actions/checkout steps in jobs that upload artifacts."
           }
         },
         {
@@ -1211,7 +1265,7 @@
                 },
                 "region": {
                   "startLine": 13,
-                  "endLine": 150
+                  "endLine": 141
                 }
               }
             }
@@ -1368,7 +1422,7 @@
             {
               "physicalLocation": {
                 "artifactLocation": {
-                  "uri": "translations/client_pl.ts",
+                  "uri": "translations/client_da.ts",
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
@@ -1388,13 +1442,13 @@
           "ruleId": "ATRUSS-ARCH-005",
           "level": "warning",
           "message": {
-            "text": "Repository max_cognitive_complexity (154.0) exceeds policy threshold (25.0)."
+            "text": "Repository max_cognitive_complexity (103.0) exceeds policy threshold (25.0)."
           },
           "locations": [
             {
               "physicalLocation": {
                 "artifactLocation": {
-                  "uri": "translations/client_pl.ts",
+                  "uri": "translations/client_da.ts",
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
@@ -1414,13 +1468,13 @@
           "ruleId": "ATRUSS-ARCH-005",
           "level": "warning",
           "message": {
-            "text": "Repository max_cyclomatic_complexity (31.0) exceeds policy threshold (20.0)."
+            "text": "Repository max_cyclomatic_complexity (27.0) exceeds policy threshold (20.0)."
           },
           "locations": [
             {
               "physicalLocation": {
                 "artifactLocation": {
-                  "uri": "translations/client_pl.ts",
+                  "uri": "translations/client_da.ts",
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {

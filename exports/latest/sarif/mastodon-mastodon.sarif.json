@@ -45,6 +45,25 @@
               }
             },
             {
+              "id": "ATRUSS-PIPE-004",
+              "name": "HARDCODED_SECRET",
+              "shortDescription": {
+                "text": "Potential hardcoded credential detected in workflow definition."
+              },
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "properties": {
+                "tags": [
+                  "atruss",
+                  "pipeline"
+                ]
+              },
+              "help": {
+                "text": "Remove literal secret values and reference encrypted GitHub Secrets via ${{ secrets.SECRET_NAME }} or OIDC federation."
+              }
+            },
+            {
               "id": "ATRUSS-PIPE-009",
               "name": "TEMPLATE_INJECTION",
               "shortDescription": {
@@ -2050,6 +2069,33 @@
             "category": "pipeline",
             "repository": "mastodon/mastodon",
             "remediation": "Declare explicit least-privilege 'permissions:' (for example, contents: read) at the workflow or job level."
+          }
+        },
+        {
+          "ruleId": "ATRUSS-PIPE-004",
+          "level": "error",
+          "message": {
+            "text": "Potential hardcoded credential in workflow env 'SECRET_KEY_BASE'. Use GitHub Secrets instead."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": ".github/workflows/check-i18n.yml",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 13,
+                  "endLine": 13
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "CRITICAL",
+            "category": "pipeline",
+            "repository": "mastodon/mastodon",
+            "remediation": "Remove literal secret values and reference encrypted GitHub Secrets via ${{ secrets.SECRET_NAME }} or OIDC federation."
           }
         },
         {
@@ -4861,8 +4907,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 412,
-                  "endLine": 412
+                  "startLine": 403,
+                  "endLine": 403
                 }
               }
             }

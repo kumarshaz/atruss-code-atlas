@@ -6,34 +6,34 @@ description: Arc42 and Pipeline report for nextcloud/twofactor_totp
 # Repository Architecture Analysis: nextcloud/twofactor_totp
 
 ## Metadata
-- **SHA**: `9e74de2a5a6307f2806deca3430f0be5d9f26c02`
+- **SHA**: `ed7618e88ed3a5d24841bf591e1efe622d552848`
 - **Primary Ecosystem**: JavaScript/TypeScript
 
 ## Quality Metrics
 - **ast_engine**: tree-sitter
-- **avg_cognitive_complexity**: 8.96
-- **avg_cyclomatic_complexity**: 6.12
+- **avg_cognitive_complexity**: 9.05
+- **avg_cyclomatic_complexity**: 6.2
 - **component_count**: 1
 - **dead_code_count**: 146
 - **dead_code_symbols**: 50 entry(ies)
-- **duplication_pct**: 87.44
+- **duplication_pct**: 87.64
 - **file_complexities**: 25 entry(ies)
-- **files_analyzed**: 113
+- **files_analyzed**: 117
 - **fitness_passed**: False
 - **fitness_violation_count**: 3
 - **framework**: Unknown
 - **import_edges**: 100 entry(ies)
-- **loc**: 3103
+- **loc**: 3157
 - **max_cognitive_complexity**: 812
 - **max_cyclomatic_complexity**: 421
-- **sloc**: 2643
+- **sloc**: 2697
 - **test_file_count**: 23
 
 # Architecture: nextcloud/twofactor_totp
 
 ## Context
 - **Repository**: `nextcloud/twofactor_totp`
-- **SHA**: `9e74de2a5a6307f2806deca3430f0be5d9f26c02`
+- **SHA**: `ed7618e88ed3a5d24841bf591e1efe622d552848`
 - **Ecosystem**: JavaScript/TypeScript
 - **Framework**: Unknown
 
@@ -57,44 +57,47 @@ graph TD;
 
 ## 6-Dimension Repository Scorecard
 
-- **Overall Grade**: `F` (35.72/100)
-- **Technical Debt Score**: 64.28
-- **Estimated Remediation Effort**: 117.06h
+- **Overall Grade**: `F` (35.61/100)
+- **Technical Debt Score**: 64.39
+- **Estimated Remediation Effort**: 120.13h
 
 | Dimension | Grade | Score | Weight | Details |
 | :--- | :---: | :---: | :---: | :--- |
-| Code Quality | `F` | 17.52 | 0.20 | avg_cc=6.12, max_cc=421, duplication=87.44%, dead_code=146 |
-| Dependency Health | `A` | 99.63 | 0.15 | dependencies=1342, outdated=0, vulnerable=10, has_lockfile=True |
-| Maintainability | `F` | 45.12 | 0.15 | avg_cognitive=8.96, max_cognitive=812, fitness_violations=3, oversized_files=0 |
+| Code Quality | `F` | 17.20 | 0.20 | avg_cc=6.20, max_cc=421, duplication=87.64%, dead_code=146 |
+| Dependency Health | `A` | 99.59 | 0.15 | dependencies=1340, outdated=0, vulnerable=11, has_lockfile=True |
+| Maintainability | `F` | 44.85 | 0.15 | avg_cognitive=9.05, max_cognitive=812, fitness_violations=3, oversized_files=0 |
 | Pipeline Health | `F` | 0.00 | 0.15 | workflows=19, operational_antipatterns=42, parallel_branches=True |
-| Security | `F` | 0.00 | 0.20 | vulnerabilities=15, secrets=0, pipeline_security_findings=1 |
+| Security | `F` | 0.00 | 0.20 | vulnerabilities=18, secrets=0, pipeline_security_findings=1 |
 | Test Coverage | `C` | 70.00 | 0.15 | coverage=unavailable, ci_test_job=True, test_files_detected=True |
 
 ## Architecture Fitness & Workspace Boundaries
 
-- **[MEDIUM] `ATRUSS-ARCH-005` (COMPLEXITY_THRESHOLD)**: Repository duplication_pct (87.44) exceeds policy threshold (15.0).
+- **[MEDIUM] `ATRUSS-ARCH-005` (COMPLEXITY_THRESHOLD)**: Repository duplication_pct (87.64) exceeds policy threshold (15.0).
 - **[MEDIUM] `ATRUSS-ARCH-005` (COMPLEXITY_THRESHOLD)**: Repository max_cognitive_complexity (812.0) exceeds policy threshold (25.0).
 - **[MEDIUM] `ATRUSS-ARCH-005` (COMPLEXITY_THRESHOLD)**: Repository max_cyclomatic_complexity (421.0) exceeds policy threshold (20.0).
 
 ## Supply Chain Dependencies, Vulnerabilities & Secrets
 
-- **Dependencies Parsed**: 1342 | **Vulnerabilities**: 15 | **Secrets**: 0
+- **Dependencies Parsed**: 1340 | **Vulnerabilities**: 18 | **Secrets**: 0
 
 ### Known Vulnerabilities (OSV)
+- **[MEDIUM] `GHSA-42h4-gpjh-8xhf`** `domutils` `3.2.2` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-474x-hrwr-fgx4`** `fast-xml-parser` `4.5.7` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-5pwf-qwq7-cwxj`** `domutils` `3.2.2` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-67qx-9g9r-35qr`** `domutils` `3.2.2` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-7cfw-w2rf-f3jc`** `fast-xml-parser` `4.5.7` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-848j-6mx2-7j84`** `elliptic` `6.6.1` (fixed: `none`, UNREACHABLE_DORMANT)
-- **[MEDIUM] `GHSA-c6wh-w8c3-cv3g`** `glob` `7.2.3` (fixed: `none`, UNREACHABLE_DORMANT)
-- **[MEDIUM] `GHSA-c6wh-w8c3-cv3g`** `glob` `13.0.7` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-c859-jr93-m5j4`** `minimatch` `9.0.9` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-c859-jr93-m5j4`** `minimatch` `10.2.6` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-c859-jr93-m5j4`** `minimatch` `10.2.6` (fixed: `none`, UNREACHABLE_DORMANT)
-- **[MEDIUM] `GHSA-c859-jr93-m5j4`** `minimatch` `11.0.3` (fixed: `none`, UNREACHABLE_DORMANT)
-- **[MEDIUM] `GHSA-cf2h-pxjq-68xw`** `minimatch` `11.0.3` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-c859-jr93-m5j4`** `minimatch` `9.0.9` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-f3vc-4w2g-4762`** `domutils` `3.2.2` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-g3hv-75wg-m249`** `minimatch` `9.0.9` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-g3hv-75wg-m249`** `minimatch` `10.2.6` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-g3hv-75wg-m249`** `minimatch` `10.2.6` (fixed: `none`, UNREACHABLE_DORMANT)
-- **[MEDIUM] `GHSA-hqmv-qgp3-jx75`** `minimatch` `11.0.3` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-g3hv-75wg-m249`** `minimatch` `9.0.9` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-pvqx-4ghw-x6gp`** `domutils` `3.2.2` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-qx47-vpjg-465w`** `domutils` `3.2.2` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-qxr8-q827-836c`** `glob` `13.0.7` (fixed: `none`, UNREACHABLE_DORMANT)
 
 ### Inventory Sample
@@ -128,7 +131,7 @@ graph TD;
 - `@nextcloud/stylelint-config` `3.2.2` (npm, `package.json`)
 - `@nextcloud/vue` `9.15.0` (npm, `package-lock.json`)
 - `@nextcloud/vue` `9.15.0` (npm, `package.json`)
-- ... (+1312 more dependencies)
+- ... (+1310 more dependencies)
 
 
 ## CI/CD Pipeline Topology

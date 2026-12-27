@@ -1,6 +1,6 @@
 {
   "repository": "RocketChat/Docker.Official.Image",
-  "sha": "bc5c1f8e69295c78e7079164102035e50d0a34f8",
+  "sha": "e45aa100e1a66329c44de15f3061f0f6255e2d4a",
   "ecosystem": "Container / Helm / IaC",
   "metrics": {
     "files_analyzed": 5,
@@ -543,6 +543,13 @@
   "fitness_violations": [],
   "code_to_cloud_edges": [
     {
+      "source": "40288ffd-d081-44f8-8ef7-d1e341c78ea5",
+      "source_type": "code_module",
+      "target": "build-test.yml#build",
+      "target_type": "ci_job",
+      "relationship": "BUILT_BY"
+    },
+    {
       "source": "8.5",
       "source_type": "code_module",
       "target": "8.5/Dockerfile",
@@ -590,13 +597,6 @@
       "target": "9.1/Dockerfile",
       "target_type": "container",
       "relationship": "PACKAGED_BY"
-    },
-    {
-      "source": "9c330941-f9f7-4ccb-a8ed-70ae3309d966",
-      "source_type": "code_module",
-      "target": "build-test.yml#build",
-      "target_type": "ci_job",
-      "relationship": "BUILT_BY"
     },
     {
       "source": "templates/node14",

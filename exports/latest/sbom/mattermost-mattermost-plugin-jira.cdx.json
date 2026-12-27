@@ -2,7 +2,7 @@
   "$schema": "http://cyclonedx.org/schema/bom-1.6.schema.json",
   "bomFormat": "CycloneDX",
   "specVersion": "1.6",
-  "serialNumber": "urn:uuid:e9cabf3c-78fa-454c-9f86-119fbdba56e8",
+  "serialNumber": "urn:uuid:46f867b4-1a8e-4d39-aa55-79f71115b29b",
   "version": 1,
   "metadata": {
     "tools": {
@@ -16,9 +16,9 @@
     },
     "component": {
       "type": "application",
-      "bom-ref": "pkg:github/mattermost/mattermost-plugin-jira@f828b4a1c480c4a8d2707ac37896d56d44f878cd",
+      "bom-ref": "pkg:github/mattermost/mattermost-plugin-jira@9dd66a643dca25f6efe0005cc89a86ab6203350a",
       "name": "mattermost/mattermost-plugin-jira",
-      "version": "f828b4a1c480c4a8d2707ac37896d56d44f878cd"
+      "version": "9dd66a643dca25f6efe0005cc89a86ab6203350a"
     }
   },
   "components": [
@@ -13751,35 +13751,6 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:npm/cssesc@3.0.0",
-      "name": "cssesc",
-      "version": "3.0.0",
-      "purl": "pkg:npm/cssesc@3.0.0",
-      "scope": "optional",
-      "licenses": [
-        {
-          "license": {
-            "id": "MIT"
-          }
-        }
-      ],
-      "properties": [
-        {
-          "name": "atruss:ecosystem",
-          "value": "npm"
-        },
-        {
-          "name": "atruss:is_direct",
-          "value": "false"
-        },
-        {
-          "name": "atruss:manifest_files",
-          "value": "webapp/package-lock.json"
-        }
-      ]
-    },
-    {
-      "type": "library",
       "bom-ref": "pkg:npm/cssfontparser@1.2.1",
       "name": "cssfontparser",
       "version": "1.2.1",
@@ -24677,10 +24648,10 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:npm/postcss-selector-parser@7.1.6",
+      "bom-ref": "pkg:npm/postcss-selector-parser@7.2.1",
       "name": "postcss-selector-parser",
-      "version": "7.1.6",
-      "purl": "pkg:npm/postcss-selector-parser@7.1.6",
+      "version": "7.2.1",
+      "purl": "pkg:npm/postcss-selector-parser@7.2.1",
       "scope": "optional",
       "licenses": [
         {
@@ -30884,7 +30855,7 @@
   ],
   "dependencies": [
     {
-      "ref": "pkg:github/mattermost/mattermost-plugin-jira@f828b4a1c480c4a8d2707ac37896d56d44f878cd",
+      "ref": "pkg:github/mattermost/mattermost-plugin-jira@9dd66a643dca25f6efe0005cc89a86ab6203350a",
       "dependsOn": [
         "pkg:golang/github.com/andygrunwald/go-jira@1.16.0",
         "pkg:golang/github.com/blang/semver/v4@4.0.0",
@@ -32937,10 +32908,6 @@
       "dependsOn": []
     },
     {
-      "ref": "pkg:npm/cssesc@3.0.0",
-      "dependsOn": []
-    },
-    {
       "ref": "pkg:npm/cssfontparser@1.2.1",
       "dependsOn": []
     },
@@ -34445,7 +34412,7 @@
       "dependsOn": []
     },
     {
-      "ref": "pkg:npm/postcss-selector-parser@7.1.6",
+      "ref": "pkg:npm/postcss-selector-parser@7.2.1",
       "dependsOn": []
     },
     {
@@ -35699,72 +35666,6 @@
       ]
     },
     {
-      "id": "GHSA-c6wh-w8c3-cv3g",
-      "source": {
-        "name": "OSV",
-        "url": "https://osv.dev/vulnerability/GHSA-c6wh-w8c3-cv3g"
-      },
-      "ratings": [
-        {
-          "severity": "medium"
-        }
-      ],
-      "affects": [
-        {
-          "ref": "pkg:npm/glob@10.5.0",
-          "versions": [
-            {
-              "version": "10.5.0",
-              "status": "affected"
-            }
-          ]
-        }
-      ],
-      "properties": [
-        {
-          "name": "atruss:reachability",
-          "value": "UNREACHABLE_DORMANT"
-        },
-        {
-          "name": "atruss:manifest_file",
-          "value": "webapp/package-lock.json"
-        }
-      ]
-    },
-    {
-      "id": "GHSA-c6wh-w8c3-cv3g",
-      "source": {
-        "name": "OSV",
-        "url": "https://osv.dev/vulnerability/GHSA-c6wh-w8c3-cv3g"
-      },
-      "ratings": [
-        {
-          "severity": "medium"
-        }
-      ],
-      "affects": [
-        {
-          "ref": "pkg:npm/glob@7.2.3",
-          "versions": [
-            {
-              "version": "7.2.3",
-              "status": "affected"
-            }
-          ]
-        }
-      ],
-      "properties": [
-        {
-          "name": "atruss:reachability",
-          "value": "UNREACHABLE_DORMANT"
-        },
-        {
-          "name": "atruss:manifest_file",
-          "value": "e2e/playwright/package-lock.json"
-        }
-      ]
-    },
-    {
       "id": "GHSA-c859-jr93-m5j4",
       "source": {
         "name": "OSV",
@@ -36177,6 +36078,39 @@
           "versions": [
             {
               "version": "8.3.2",
+              "status": "affected"
+            }
+          ]
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "UNREACHABLE_DORMANT"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "webapp/package-lock.json"
+        }
+      ]
+    },
+    {
+      "id": "GHSA-wp8c-jm64-5g84",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/GHSA-wp8c-jm64-5g84"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:npm/parse5@7.3.0",
+          "versions": [
+            {
+              "version": "7.3.0",
               "status": "affected"
             }
           ]

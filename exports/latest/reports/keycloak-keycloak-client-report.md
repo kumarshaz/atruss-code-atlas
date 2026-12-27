@@ -103,7 +103,7 @@ graph TD;
 
 - **Overall Grade**: `F` (36.03/100)
 - **Technical Debt Score**: 63.97
-- **Estimated Remediation Effort**: 429.80h
+- **Estimated Remediation Effort**: 432.80h
 
 | Dimension | Grade | Score | Weight | Details |
 | :--- | :---: | :---: | :---: | :--- |
@@ -111,7 +111,7 @@ graph TD;
 | Dependency Health | `D` | 64.17 | 0.15 | dependencies=60, outdated=0, vulnerable=25, has_lockfile=False |
 | Maintainability | `F` | 37.00 | 0.15 | avg_cognitive=0.72, max_cognitive=82, fitness_violations=3, oversized_files=13 |
 | Pipeline Health | `F` | 29.00 | 0.15 | workflows=7, operational_antipatterns=10, parallel_branches=True |
-| Security | `F` | 0.00 | 0.20 | vulnerabilities=339, secrets=2, pipeline_security_findings=9 |
+| Security | `F` | 0.00 | 0.20 | vulnerabilities=342, secrets=2, pipeline_security_findings=9 |
 | Test Coverage | `C` | 70.00 | 0.15 | coverage=unavailable, ci_test_job=True, test_files_detected=True |
 
 ## Architecture Fitness & Workspace Boundaries
@@ -122,7 +122,7 @@ graph TD;
 
 ## Supply Chain Dependencies, Vulnerabilities & Secrets
 
-- **Dependencies Parsed**: 60 | **Vulnerabilities**: 339 | **Secrets**: 2
+- **Dependencies Parsed**: 60 | **Vulnerabilities**: 342 | **Secrets**: 2
 
 ### Known Vulnerabilities (OSV)
 - **[MEDIUM] `GHSA-27j2-h3m2-8237`** `org.freemarker:freemarker` `` (fixed: `none`, REACHABLE_FROM_RUNTIME)
@@ -130,6 +130,7 @@ graph TD;
 - **[MEDIUM] `GHSA-27xj-rqx5-2255`** `com.fasterxml.jackson.core:jackson-databind` `` (fixed: `none`, REACHABLE_FROM_RUNTIME)
 - **[MEDIUM] `GHSA-288c-cq4h-88gq`** `com.fasterxml.jackson.core:jackson-databind` `` (fixed: `none`, REACHABLE_FROM_RUNTIME)
 - **[MEDIUM] `GHSA-288c-cq4h-88gq`** `com.fasterxml.jackson.core:jackson-databind` `` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-28vh-mg6p-gxg7`** `io.undertow:undertow-core` `` (fixed: `none`, REACHABLE_FROM_RUNTIME)
 - **[MEDIUM] `GHSA-2c6g-pfx3-w7h8`** `org.jboss.resteasy:resteasy-multipart-provider` `` (fixed: `none`, REACHABLE_FROM_RUNTIME)
 - **[MEDIUM] `GHSA-2c6g-pfx3-w7h8`** `org.jboss.resteasy:resteasy-multipart-provider` `` (fixed: `none`, REACHABLE_FROM_RUNTIME)
 - **[MEDIUM] `GHSA-2f88-5hg8-9x2x`** `org.apache.maven:maven-core` `` (fixed: `none`, REACHABLE_FROM_RUNTIME)
@@ -164,7 +165,6 @@ graph TD;
 - **[MEDIUM] `GHSA-5565-3c98-g6jc`** `org.wildfly.security:wildfly-elytron-http-oidc` `` (fixed: `none`, REACHABLE_FROM_RUNTIME)
 - **[MEDIUM] `GHSA-57j2-w4cx-62h2`** `com.fasterxml.jackson.core:jackson-databind` `` (fixed: `none`, REACHABLE_FROM_RUNTIME)
 - **[MEDIUM] `GHSA-57j2-w4cx-62h2`** `com.fasterxml.jackson.core:jackson-databind` `` (fixed: `none`, REACHABLE_FROM_RUNTIME)
-- **[MEDIUM] `GHSA-58pp-9c76-5625`** `com.fasterxml.jackson.core:jackson-databind` `` (fixed: `none`, REACHABLE_FROM_RUNTIME)
 
 ### Secret Findings (Redacted)
 - **[CRITICAL] `ATRUSS-SEC-004`** at `client-common-synced/src/main/java/org/keycloak/common/util/PemUtils.java:41` (`-----BEGIN ... PRIVATE KEY----- [REDACTED]`)

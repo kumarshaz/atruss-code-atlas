@@ -1,8 +1,8 @@
 {
   "org": "getsentry",
   "repository": "sentry-javascript",
-  "sha": "c1af3050631e281728b4aadec5501c6d8579be69",
-  "analyzed_at": "2026-12-20T13:14:02Z",
+  "sha": "1d22b6e37eb7d705d766438ad0a656762f1211dc",
+  "analyzed_at": "2026-12-27T14:11:37Z",
   "workflows": [
     {
       "id": "assign-junior-prs.yml",
@@ -233,7 +233,7 @@
           "id": "job_size_check",
           "name": "Size Check",
           "runner": "ubuntu-24.04-arm",
-          "steps_count": 5,
+          "steps_count": 7,
           "needs": [
             "job_plan_ci"
           ]
@@ -422,7 +422,7 @@
         },
         {
           "id": "job_bun_integration_tests",
-          "name": "Bun (${{ matrix.bun }}) Integration Tests (${{ matrix.shard }}/8)",
+          "name": "Bun (${{ matrix.bun }})${{ matrix.project == 'node-suites-bun-run' && ' Runtime' || '' }} Integration Tests (${{ matrix.shard }}/8)",
           "runner": "ubuntu-24.04-arm",
           "steps_count": 4,
           "needs": [
@@ -783,8 +783,8 @@
           "message": "Job 'job_bun_unit_tests' step 2 uses unpinned action 'oven-sh/setup-bun@v2'. Pin to a 40-character commit SHA.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/build.yml",
-          "start_line": 495,
-          "end_line": 495,
+          "start_line": 509,
+          "end_line": 509,
           "remediation": "Pin third-party actions to a full 40-character commit SHA (for example, uses: owner/action@<40-hex-sha> # v1.2.3)."
         },
         {
@@ -794,8 +794,8 @@
           "message": "Job 'job_deno_unit_tests' step 2 uses unpinned action 'denoland/setup-deno@v2.0.5'. Pin to a 40-character commit SHA.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/build.yml",
-          "start_line": 520,
-          "end_line": 520,
+          "start_line": 534,
+          "end_line": 534,
           "remediation": "Pin third-party actions to a full 40-character commit SHA (for example, uses: owner/action@<40-hex-sha> # v1.2.3)."
         },
         {
@@ -805,8 +805,8 @@
           "message": "Job 'job_bun_integration_tests' step 2 uses unpinned action 'oven-sh/setup-bun@v2'. Pin to a 40-character commit SHA.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/build.yml",
-          "start_line": 1130,
-          "end_line": 1130,
+          "start_line": 1151,
+          "end_line": 1151,
           "remediation": "Pin third-party actions to a full 40-character commit SHA (for example, uses: owner/action@<40-hex-sha> # v1.2.3)."
         },
         {
@@ -816,8 +816,8 @@
           "message": "Job 'job_deno_integration_tests' step 2 uses unpinned action 'denoland/setup-deno@v2.0.5'. Pin to a 40-character commit SHA.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/build.yml",
-          "start_line": 1160,
-          "end_line": 1160,
+          "start_line": 1181,
+          "end_line": 1181,
           "remediation": "Pin third-party actions to a full 40-character commit SHA (for example, uses: owner/action@<40-hex-sha> # v1.2.3)."
         },
         {
@@ -827,8 +827,8 @@
           "message": "Job 'job_browser_unit_tests' step 6 interpolates untrusted event context or writes untrusted data to $GITHUB_ENV/$GITHUB_PATH.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/build.yml",
-          "start_line": 438,
-          "end_line": 438,
+          "start_line": 452,
+          "end_line": 452,
           "remediation": "Pass untrusted GitHub context values through intermediate step 'env:' variables, quote shell expansions, and avoid writing untrusted data to $GITHUB_ENV or $GITHUB_PATH."
         },
         {
@@ -838,8 +838,8 @@
           "message": "Job 'job_bundler_tests' step 5 interpolates untrusted event context or writes untrusted data to $GITHUB_ENV/$GITHUB_PATH.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/build.yml",
-          "start_line": 467,
-          "end_line": 469,
+          "start_line": 481,
+          "end_line": 483,
           "remediation": "Pass untrusted GitHub context values through intermediate step 'env:' variables, quote shell expansions, and avoid writing untrusted data to $GITHUB_ENV or $GITHUB_PATH."
         },
         {
@@ -849,8 +849,8 @@
           "message": "Job 'job_node_unit_tests' step 8 interpolates untrusted event context or writes untrusted data to $GITHUB_ENV/$GITHUB_PATH.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/build.yml",
-          "start_line": 574,
-          "end_line": 574,
+          "start_line": 588,
+          "end_line": 588,
           "remediation": "Pass untrusted GitHub context values through intermediate step 'env:' variables, quote shell expansions, and avoid writing untrusted data to $GITHUB_ENV or $GITHUB_PATH."
         },
         {
@@ -860,8 +860,8 @@
           "message": "Job 'job_optional_node_unit_tests' step 8 interpolates untrusted event context or writes untrusted data to $GITHUB_ENV/$GITHUB_PATH.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/build.yml",
-          "start_line": 574,
-          "end_line": 574,
+          "start_line": 588,
+          "end_line": 588,
           "remediation": "Pass untrusted GitHub context values through intermediate step 'env:' variables, quote shell expansions, and avoid writing untrusted data to $GITHUB_ENV or $GITHUB_PATH."
         },
         {
@@ -872,7 +872,7 @@
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/build.yml",
           "start_line": 70,
-          "end_line": 167,
+          "end_line": 172,
           "remediation": "Declare explicit least-privilege 'permissions:' (for example, contents: read) at the workflow or job level."
         },
         {
@@ -882,8 +882,8 @@
           "message": "Job 'job_build_layer' omits least-privilege 'permissions:' or sets write-all.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/build.yml",
-          "start_line": 169,
-          "end_line": 205,
+          "start_line": 174,
+          "end_line": 210,
           "remediation": "Declare explicit least-privilege 'permissions:' (for example, contents: read) at the workflow or job level."
         },
         {
@@ -893,8 +893,8 @@
           "message": "Job 'job_size_check' omits least-privilege 'permissions:' or sets write-all.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/build.yml",
-          "start_line": 222,
-          "end_line": 260,
+          "start_line": 227,
+          "end_line": 274,
           "remediation": "Declare explicit least-privilege 'permissions:' (for example, contents: read) at the workflow or job level."
         },
         {
@@ -904,8 +904,8 @@
           "message": "Job 'job_lint' omits least-privilege 'permissions:' or sets write-all.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/build.yml",
-          "start_line": 262,
-          "end_line": 300,
+          "start_line": 276,
+          "end_line": 314,
           "remediation": "Declare explicit least-privilege 'permissions:' (for example, contents: read) at the workflow or job level."
         },
         {
@@ -915,8 +915,8 @@
           "message": "Job 'job_check_lockfile' omits least-privilege 'permissions:' or sets write-all.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/build.yml",
-          "start_line": 302,
-          "end_line": 338,
+          "start_line": 316,
+          "end_line": 352,
           "remediation": "Declare explicit least-privilege 'permissions:' (for example, contents: read) at the workflow or job level."
         },
         {
@@ -926,8 +926,8 @@
           "message": "Job 'job_check_format' omits least-privilege 'permissions:' or sets write-all.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/build.yml",
-          "start_line": 339,
-          "end_line": 357,
+          "start_line": 353,
+          "end_line": 371,
           "remediation": "Declare explicit least-privilege 'permissions:' (for example, contents: read) at the workflow or job level."
         },
         {
@@ -937,8 +937,8 @@
           "message": "Job 'job_artifacts' omits least-privilege 'permissions:' or sets write-all.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/build.yml",
-          "start_line": 359,
-          "end_line": 409,
+          "start_line": 373,
+          "end_line": 423,
           "remediation": "Declare explicit least-privilege 'permissions:' (for example, contents: read) at the workflow or job level."
         },
         {
@@ -948,8 +948,8 @@
           "message": "Job 'job_browser_unit_tests' omits least-privilege 'permissions:' or sets write-all.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/build.yml",
-          "start_line": 410,
-          "end_line": 443,
+          "start_line": 424,
+          "end_line": 457,
           "remediation": "Declare explicit least-privilege 'permissions:' (for example, contents: read) at the workflow or job level."
         },
         {
@@ -959,8 +959,8 @@
           "message": "Job 'job_bundler_tests' omits least-privilege 'permissions:' or sets write-all.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/build.yml",
-          "start_line": 445,
-          "end_line": 474,
+          "start_line": 459,
+          "end_line": 488,
           "remediation": "Declare explicit least-privilege 'permissions:' (for example, contents: read) at the workflow or job level."
         },
         {
@@ -970,8 +970,8 @@
           "message": "Job 'job_bun_unit_tests' omits least-privilege 'permissions:' or sets write-all.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/build.yml",
-          "start_line": 476,
-          "end_line": 505,
+          "start_line": 490,
+          "end_line": 519,
           "remediation": "Declare explicit least-privilege 'permissions:' (for example, contents: read) at the workflow or job level."
         },
         {
@@ -981,8 +981,8 @@
           "message": "Job 'job_deno_unit_tests' omits least-privilege 'permissions:' or sets write-all.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/build.yml",
-          "start_line": 506,
-          "end_line": 529,
+          "start_line": 520,
+          "end_line": 543,
           "remediation": "Declare explicit least-privilege 'permissions:' (for example, contents: read) at the workflow or job level."
         },
         {
@@ -992,8 +992,8 @@
           "message": "Job 'job_node_unit_tests' omits least-privilege 'permissions:' or sets write-all.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/build.yml",
-          "start_line": 531,
-          "end_line": 585,
+          "start_line": 545,
+          "end_line": 599,
           "remediation": "Declare explicit least-privilege 'permissions:' (for example, contents: read) at the workflow or job level."
         },
         {
@@ -1003,8 +1003,8 @@
           "message": "Job 'job_optional_node_unit_tests' omits least-privilege 'permissions:' or sets write-all.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/build.yml",
-          "start_line": 587,
-          "end_line": 600,
+          "start_line": 601,
+          "end_line": 614,
           "remediation": "Declare explicit least-privilege 'permissions:' (for example, contents: read) at the workflow or job level."
         },
         {
@@ -1014,8 +1014,8 @@
           "message": "Job 'job_browser_playwright_tests' omits least-privilege 'permissions:' or sets write-all.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/build.yml",
-          "start_line": 602,
-          "end_line": 812,
+          "start_line": 616,
+          "end_line": 828,
           "remediation": "Declare explicit least-privilege 'permissions:' (for example, contents: read) at the workflow or job level."
         },
         {
@@ -1025,8 +1025,8 @@
           "message": "Job 'job_browser_loader_tests' omits least-privilege 'permissions:' or sets write-all.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/build.yml",
-          "start_line": 814,
-          "end_line": 881,
+          "start_line": 830,
+          "end_line": 896,
           "remediation": "Declare explicit least-privilege 'permissions:' (for example, contents: read) at the workflow or job level."
         },
         {
@@ -1036,8 +1036,8 @@
           "message": "Job 'job_browser_min_version_tests' omits least-privilege 'permissions:' or sets write-all.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/build.yml",
-          "start_line": 884,
-          "end_line": 909,
+          "start_line": 899,
+          "end_line": 924,
           "remediation": "Declare explicit least-privilege 'permissions:' (for example, contents: read) at the workflow or job level."
         },
         {
@@ -1047,8 +1047,8 @@
           "message": "Job 'job_node_integration_tests' omits least-privilege 'permissions:' or sets write-all.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/build.yml",
-          "start_line": 911,
-          "end_line": 960,
+          "start_line": 926,
+          "end_line": 975,
           "remediation": "Declare explicit least-privilege 'permissions:' (for example, contents: read) at the workflow or job level."
         },
         {
@@ -1058,8 +1058,8 @@
           "message": "Job 'job_optional_node_integration_tests' omits least-privilege 'permissions:' or sets write-all.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/build.yml",
-          "start_line": 962,
-          "end_line": 978,
+          "start_line": 977,
+          "end_line": 993,
           "remediation": "Declare explicit least-privilege 'permissions:' (for example, contents: read) at the workflow or job level."
         },
         {
@@ -1069,8 +1069,8 @@
           "message": "Job 'job_sql_server_integration_tests' omits least-privilege 'permissions:' or sets write-all.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/build.yml",
-          "start_line": 980,
-          "end_line": 1004,
+          "start_line": 995,
+          "end_line": 1019,
           "remediation": "Declare explicit least-privilege 'permissions:' (for example, contents: read) at the workflow or job level."
         },
         {
@@ -1080,8 +1080,8 @@
           "message": "Job 'job_cloudflare_integration_tests' omits least-privilege 'permissions:' or sets write-all.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/build.yml",
-          "start_line": 1007,
-          "end_line": 1044,
+          "start_line": 1022,
+          "end_line": 1059,
           "remediation": "Declare explicit least-privilege 'permissions:' (for example, contents: read) at the workflow or job level."
         },
         {
@@ -1091,8 +1091,8 @@
           "message": "Job 'job_optional_cloudflare_integration_tests' omits least-privilege 'permissions:' or sets write-all.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/build.yml",
-          "start_line": 1048,
-          "end_line": 1062,
+          "start_line": 1063,
+          "end_line": 1077,
           "remediation": "Declare explicit least-privilege 'permissions:' (for example, contents: read) at the workflow or job level."
         },
         {
@@ -1102,8 +1102,8 @@
           "message": "Job 'job_bundler_plugin_integration_tests' omits least-privilege 'permissions:' or sets write-all.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/build.yml",
-          "start_line": 1064,
-          "end_line": 1092,
+          "start_line": 1079,
+          "end_line": 1107,
           "remediation": "Declare explicit least-privilege 'permissions:' (for example, contents: read) at the workflow or job level."
         },
         {
@@ -1113,8 +1113,8 @@
           "message": "Job 'job_optional_bundler_plugin_integration_tests' omits least-privilege 'permissions:' or sets write-all.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/build.yml",
-          "start_line": 1094,
-          "end_line": 1108,
+          "start_line": 1109,
+          "end_line": 1123,
           "remediation": "Declare explicit least-privilege 'permissions:' (for example, contents: read) at the workflow or job level."
         },
         {
@@ -1124,8 +1124,8 @@
           "message": "Job 'job_bun_integration_tests' omits least-privilege 'permissions:' or sets write-all.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/build.yml",
-          "start_line": 1110,
-          "end_line": 1140,
+          "start_line": 1125,
+          "end_line": 1161,
           "remediation": "Declare explicit least-privilege 'permissions:' (for example, contents: read) at the workflow or job level."
         },
         {
@@ -1135,8 +1135,8 @@
           "message": "Job 'job_deno_integration_tests' omits least-privilege 'permissions:' or sets write-all.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/build.yml",
-          "start_line": 1142,
-          "end_line": 1177,
+          "start_line": 1163,
+          "end_line": 1198,
           "remediation": "Declare explicit least-privilege 'permissions:' (for example, contents: read) at the workflow or job level."
         },
         {
@@ -1146,8 +1146,8 @@
           "message": "Job 'job_e2e_tests_1' omits least-privilege 'permissions:' or sets write-all.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/build.yml",
-          "start_line": 1181,
-          "end_line": 1288,
+          "start_line": 1202,
+          "end_line": 1315,
           "remediation": "Declare explicit least-privilege 'permissions:' (for example, contents: read) at the workflow or job level."
         },
         {
@@ -1157,8 +1157,8 @@
           "message": "Job 'job_e2e_tests_2' omits least-privilege 'permissions:' or sets write-all.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/build.yml",
-          "start_line": 1290,
-          "end_line": 1302,
+          "start_line": 1317,
+          "end_line": 1329,
           "remediation": "Declare explicit least-privilege 'permissions:' (for example, contents: read) at the workflow or job level."
         },
         {
@@ -1168,8 +1168,8 @@
           "message": "Job 'job_e2e_aws_layer_tests' omits least-privilege 'permissions:' or sets write-all.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/build.yml",
-          "start_line": 1304,
-          "end_line": 1316,
+          "start_line": 1331,
+          "end_line": 1343,
           "remediation": "Declare explicit least-privilege 'permissions:' (for example, contents: read) at the workflow or job level."
         },
         {
@@ -1179,8 +1179,8 @@
           "message": "Job 'job_check_branches' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/build.yml",
-          "start_line": 207,
-          "end_line": 221,
+          "start_line": 212,
+          "end_line": 226,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         },
         {
@@ -1190,8 +1190,8 @@
           "message": "Job 'job_artifacts' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/build.yml",
-          "start_line": 359,
-          "end_line": 409,
+          "start_line": 373,
+          "end_line": 423,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         },
         {
@@ -1201,8 +1201,8 @@
           "message": "Job 'job_required_jobs_passed' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/build.yml",
-          "start_line": 1409,
-          "end_line": 1448,
+          "start_line": 1436,
+          "end_line": 1475,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         },
         {
@@ -1223,8 +1223,8 @@
           "message": "Job 'job_build_layer' runs actions/checkout without 'persist-credentials: false' and uploads build artifacts.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/build.yml",
-          "start_line": 177,
-          "end_line": 177,
+          "start_line": 182,
+          "end_line": 182,
           "remediation": "Set 'with: persist-credentials: false' on actions/checkout steps in jobs that upload artifacts."
         },
         {
@@ -1234,8 +1234,8 @@
           "message": "Job 'job_artifacts' runs actions/checkout without 'persist-credentials: false' and uploads build artifacts.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/build.yml",
-          "start_line": 367,
-          "end_line": 367,
+          "start_line": 381,
+          "end_line": 381,
           "remediation": "Set 'with: persist-credentials: false' on actions/checkout steps in jobs that upload artifacts."
         },
         {
@@ -1245,8 +1245,8 @@
           "message": "Job 'job_browser_playwright_tests' runs actions/checkout without 'persist-credentials: false' and uploads build artifacts.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/build.yml",
-          "start_line": 764,
-          "end_line": 764,
+          "start_line": 778,
+          "end_line": 778,
           "remediation": "Set 'with: persist-credentials: false' on actions/checkout steps in jobs that upload artifacts."
         },
         {
@@ -1256,8 +1256,8 @@
           "message": "Job 'job_browser_loader_tests' runs actions/checkout without 'persist-credentials: false' and uploads build artifacts.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/build.yml",
-          "start_line": 836,
-          "end_line": 836,
+          "start_line": 852,
+          "end_line": 852,
           "remediation": "Set 'with: persist-credentials: false' on actions/checkout steps in jobs that upload artifacts."
         },
         {
@@ -1267,8 +1267,8 @@
           "message": "Job 'job_e2e_tests_1' runs actions/checkout without 'persist-credentials: false' and uploads build artifacts.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/build.yml",
-          "start_line": 1212,
-          "end_line": 1212,
+          "start_line": 1233,
+          "end_line": 1233,
           "remediation": "Set 'with: persist-credentials: false' on actions/checkout steps in jobs that upload artifacts."
         },
         {
@@ -1278,8 +1278,8 @@
           "message": "Job 'job_e2e_tests_2' runs actions/checkout without 'persist-credentials: false' and uploads build artifacts.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/build.yml",
-          "start_line": 1212,
-          "end_line": 1212,
+          "start_line": 1233,
+          "end_line": 1233,
           "remediation": "Set 'with: persist-credentials: false' on actions/checkout steps in jobs that upload artifacts."
         },
         {
@@ -1289,8 +1289,8 @@
           "message": "Job 'job_e2e_aws_layer_tests' runs actions/checkout without 'persist-credentials: false' and uploads build artifacts.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/build.yml",
-          "start_line": 1212,
-          "end_line": 1212,
+          "start_line": 1233,
+          "end_line": 1233,
           "remediation": "Set 'with: persist-credentials: false' on actions/checkout steps in jobs that upload artifacts."
         },
         {
@@ -1300,8 +1300,8 @@
           "message": "Job 'job_e2e_tests_with_secrets' runs actions/checkout without 'persist-credentials: false' and uploads build artifacts.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/build.yml",
-          "start_line": 1212,
-          "end_line": 1212,
+          "start_line": 1233,
+          "end_line": 1233,
           "remediation": "Set 'with: persist-credentials: false' on actions/checkout steps in jobs that upload artifacts."
         },
         {
@@ -1311,8 +1311,8 @@
           "message": "Job 'job_optional_e2e_tests_without_secrets' runs actions/checkout without 'persist-credentials: false' and uploads build artifacts.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/build.yml",
-          "start_line": 1212,
-          "end_line": 1212,
+          "start_line": 1233,
+          "end_line": 1233,
           "remediation": "Set 'with: persist-credentials: false' on actions/checkout steps in jobs that upload artifacts."
         }
       ]
@@ -1490,8 +1490,8 @@
           "message": "Job 'plan_ci' step 9 interpolates untrusted event context or writes untrusted data to $GITHUB_ENV/$GITHUB_PATH.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/ci-planning.yml",
-          "start_line": 175,
-          "end_line": 177,
+          "start_line": 179,
+          "end_line": 181,
           "remediation": "Pass untrusted GitHub context values through intermediate step 'env:' variables, quote shell expansions, and avoid writing untrusted data to $GITHUB_ENV or $GITHUB_PATH."
         },
         {
@@ -1501,8 +1501,8 @@
           "message": "Job 'plan_ci' step 10 interpolates untrusted event context or writes untrusted data to $GITHUB_ENV/$GITHUB_PATH.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/ci-planning.yml",
-          "start_line": 183,
-          "end_line": 185,
+          "start_line": 189,
+          "end_line": 191,
           "remediation": "Pass untrusted GitHub context values through intermediate step 'env:' variables, quote shell expansions, and avoid writing untrusted data to $GITHUB_ENV or $GITHUB_PATH."
         },
         {
@@ -1513,7 +1513,7 @@
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/ci-planning.yml",
           "start_line": 90,
-          "end_line": 244,
+          "end_line": 250,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         }
       ]
@@ -1934,8 +1934,8 @@
           "message": "HIGH: Job 'fix-runtime' performs deployment without an upstream test job in its 'needs:' chain.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/dependabot-auto-triage.yml",
-          "start_line": 131,
-          "end_line": 221,
+          "start_line": 129,
+          "end_line": 217,
           "remediation": "Add a 'needs:' dependency on a test or verification job before executing deployment steps."
         },
         {
@@ -1945,8 +1945,8 @@
           "message": "HIGH: Job 'fix-dev' performs deployment without an upstream test job in its 'needs:' chain.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/dependabot-auto-triage.yml",
-          "start_line": 222,
-          "end_line": 307,
+          "start_line": 218,
+          "end_line": 301,
           "remediation": "Add a 'needs:' dependency on a test or verification job before executing deployment steps."
         },
         {
@@ -1956,8 +1956,8 @@
           "message": "Workflow has build and deploy stages without artifact handoff (upload-artifact / container push).",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/dependabot-auto-triage.yml",
-          "start_line": 131,
-          "end_line": 221,
+          "start_line": 129,
+          "end_line": 217,
           "remediation": "Publish immutable build outputs with actions/upload-artifact or push signed container images before deploying."
         }
       ]
@@ -2296,8 +2296,8 @@
           "message": "Job 'add_labels' step 3 uses unpinned action 'actions-ecosystem/action-add-labels@v1'. Pin to a 40-character commit SHA.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/issue-package-label.yml",
-          "start_line": 149,
-          "end_line": 149,
+          "start_line": 156,
+          "end_line": 156,
           "remediation": "Pin third-party actions to a full 40-character commit SHA (for example, uses: owner/action@<40-hex-sha> # v1.2.3)."
         },
         {
@@ -2307,8 +2307,8 @@
           "message": "Job 'add_labels' step 4 uses unpinned action 'kanga333/variable-mapper@v0.3.0'. Pin to a 40-character commit SHA.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/issue-package-label.yml",
-          "start_line": 155,
-          "end_line": 155,
+          "start_line": 162,
+          "end_line": 162,
           "remediation": "Pin third-party actions to a full 40-character commit SHA (for example, uses: owner/action@<40-hex-sha> # v1.2.3)."
         },
         {
@@ -2318,8 +2318,8 @@
           "message": "Job 'add_labels' step 5 uses unpinned action 'actions-ecosystem/action-add-labels@v1'. Pin to a 40-character commit SHA.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/issue-package-label.yml",
-          "start_line": 175,
-          "end_line": 175,
+          "start_line": 182,
+          "end_line": 182,
           "remediation": "Pin third-party actions to a full 40-character commit SHA (for example, uses: owner/action@<40-hex-sha> # v1.2.3)."
         },
         {
@@ -2341,7 +2341,7 @@
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/issue-package-label.yml",
           "start_line": 8,
-          "end_line": 177,
+          "end_line": 184,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         }
       ]
@@ -2459,8 +2459,8 @@
           "message": "MEDIUM: Workflow installs dependencies without 'actions/cache' or setup action caching.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/optional-e2e.yml",
-          "start_line": 149,
-          "end_line": 149,
+          "start_line": 154,
+          "end_line": 154,
           "remediation": "Enable built-in caching on setup-* actions (e.g., cache: 'pip' or 'npm') or add an explicit actions/cache step."
         }
       ]

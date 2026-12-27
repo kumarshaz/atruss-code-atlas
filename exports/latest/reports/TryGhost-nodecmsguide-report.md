@@ -6,7 +6,7 @@ description: Arc42 and Pipeline report for TryGhost/nodecmsguide
 # Repository Architecture Analysis: TryGhost/nodecmsguide
 
 ## Metadata
-- **SHA**: `c68a0be6be2e12b0f563c79056e2b6338d4905d5`
+- **SHA**: `40b3b99479c312d587e39a25d55440d0721aec1b`
 - **Primary Ecosystem**: JavaScript/TypeScript
 
 ## Quality Metrics
@@ -33,7 +33,7 @@ description: Arc42 and Pipeline report for TryGhost/nodecmsguide
 
 ## Context
 - **Repository**: `TryGhost/nodecmsguide`
-- **SHA**: `c68a0be6be2e12b0f563c79056e2b6338d4905d5`
+- **SHA**: `40b3b99479c312d587e39a25d55440d0721aec1b`
 - **Ecosystem**: JavaScript/TypeScript
 - **Framework**: Astro
 
@@ -91,7 +91,7 @@ graph TD;
 
 ### Inventory Sample
 - `@astrojs/check` `0.9.12` (npm, `tools/typecheck/package.json`)
-- `@astrojs/react` `7.1.10` (npm, `package.json`)
+- `@astrojs/react` `7.1.11` (npm, `package.json`)
 - `@octokit/rest` `22.0.1` (npm, `package.json`)
 - `@playwright/test` `1.65.2` (npm, `package.json`)
 - `@types/fs-extra` `11.0.4` (npm, `package.json`)
@@ -100,8 +100,8 @@ graph TD;
 - `@types/react` `19.3.4` (npm, `package.json`)
 - `@types/react-dom` `19.3.0` (npm, `package.json`)
 - `@vitest/coverage-v8` `5.1.2` (npm, `package.json`)
-- `astro` `7.5.2` (npm, `package.json`)
-- `astro` `7.5.2` (npm, `tools/typecheck/package.json`)
+- `astro` `7.5.3` (npm, `package.json`)
+- `astro` `7.5.3` (npm, `tools/typecheck/package.json`)
 - `date-fns` `4.4.0` (npm, `package.json`)
 - `dotenv` `18.0.10` (npm, `package.json`)
 - `fs-extra` `11.4.1` (npm, `package.json`)
@@ -113,7 +113,7 @@ graph TD;
 - `react-share` `6.1.0` (npm, `package.json`)
 - `slug` `12.0.1` (npm, `package.json`)
 - `typescript` `6.0.3` (npm, `tools/typecheck/package.json`)
-- `typescript` `7.0.2` (npm, `package.json`)
+- `typescript` `7.1.2` (npm, `package.json`)
 - `vitest` `5.1.2` (npm, `package.json`)
 
 

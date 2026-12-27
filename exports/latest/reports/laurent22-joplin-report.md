@@ -6,34 +6,34 @@ description: Arc42 and Pipeline report for laurent22/joplin
 # Repository Architecture Analysis: laurent22/joplin
 
 ## Metadata
-- **SHA**: `1f9aa555ea557f9ea53a850bbbc664974923d5dd`
+- **SHA**: `b976a52a673b1a5820c663558ae8cb6364fefc32`
 - **Primary Ecosystem**: JavaScript/TypeScript
 
 ## Quality Metrics
 - **ast_engine**: tree-sitter
-- **avg_cognitive_complexity**: 2.52
+- **avg_cognitive_complexity**: 2.53
 - **avg_cyclomatic_complexity**: 2.49
 - **component_count**: 476
 - **dead_code_count**: 74
 - **dead_code_symbols**: 50 entry(ies)
-- **duplication_pct**: 82.22
+- **duplication_pct**: 82.14
 - **file_complexities**: 25 entry(ies)
-- **files_analyzed**: 4087
+- **files_analyzed**: 4096
 - **fitness_passed**: False
 - **fitness_violation_count**: 247
 - **framework**: React (Vite)
 - **import_edges**: 100 entry(ies)
-- **loc**: 513595
+- **loc**: 515443
 - **max_cognitive_complexity**: 400
-- **max_cyclomatic_complexity**: 118
-- **sloc**: 369451
-- **test_file_count**: 2294
+- **max_cyclomatic_complexity**: 126
+- **sloc**: 371032
+- **test_file_count**: 2301
 
 # Architecture: laurent22/joplin
 
 ## Context
 - **Repository**: `laurent22/joplin`
-- **SHA**: `1f9aa555ea557f9ea53a850bbbc664974923d5dd`
+- **SHA**: `b976a52a673b1a5820c663558ae8cb6364fefc32`
 - **Ecosystem**: JavaScript/TypeScript
 - **Framework**: React (Vite)
 
@@ -146,17 +146,17 @@ Showing top 60 representative components out of 476 across 4 module group(s):
 
 ## 6-Dimension Repository Scorecard
 
-- **Overall Grade**: `F` (30.69/100)
-- **Technical Debt Score**: 69.31
-- **Estimated Remediation Effort**: 5584.77h
+- **Overall Grade**: `F` (30.68/100)
+- **Technical Debt Score**: 69.32
+- **Estimated Remediation Effort**: 5538.26h
 
 | Dimension | Grade | Score | Weight | Details |
 | :--- | :---: | :---: | :---: | :--- |
-| Code Quality | `F` | 30.00 | 0.20 | avg_cc=2.49, max_cc=118, duplication=82.22%, dead_code=74 |
-| Dependency Health | `A` | 94.60 | 0.15 | dependencies=16172, outdated=0, vulnerable=1746, has_lockfile=True |
-| Maintainability | `F` | 0.00 | 0.15 | avg_cognitive=2.52, max_cognitive=400, fitness_violations=247, oversized_files=15 |
-| Pipeline Health | `F` | 0.00 | 0.15 | workflows=13, operational_antipatterns=21, parallel_branches=True |
-| Security | `F` | 0.00 | 0.20 | vulnerabilities=4861, secrets=0, pipeline_security_findings=13 |
+| Code Quality | `F` | 30.00 | 0.20 | avg_cc=2.49, max_cc=126, duplication=82.14%, dead_code=74 |
+| Dependency Health | `A` | 94.56 | 0.15 | dependencies=16173, outdated=0, vulnerable=1761, has_lockfile=True |
+| Maintainability | `F` | 0.00 | 0.15 | avg_cognitive=2.53, max_cognitive=400, fitness_violations=247, oversized_files=15 |
+| Pipeline Health | `F` | 0.00 | 0.15 | workflows=13, operational_antipatterns=20, parallel_branches=True |
+| Security | `F` | 0.00 | 0.20 | vulnerabilities=4815, secrets=0, pipeline_security_findings=13 |
 | Test Coverage | `C` | 70.00 | 0.15 | coverage=unavailable, ci_test_job=True, test_files_detected=True |
 
 ## Architecture Fitness & Workspace Boundaries
@@ -218,7 +218,7 @@ Showing top 60 representative components out of 476 across 4 module group(s):
 - **generator-joplin** (`packages/generator-joplin`, react_ts_js, yarn) -> internal deps: `@joplin/lib, @joplin/tools`
 - **@joplin/htmlpack** (`packages/htmlpack`, react_ts_js, yarn) -> internal deps: `@joplin/fork-htmlparser2`
 - **@joplin/lib** (`packages/lib`, react_ts_js, yarn) -> internal deps: `@joplin/fork-htmlparser2, @joplin/fork-sax, @joplin/fork-uslug, @joplin/htmlpack, @joplin/onenote-converter, @joplin/renderer, @joplin/turndown, @joplin/turndown-plugin-gfm, @joplin/utils`
-- **@joplin/onenote-converter** (`packages/onenote-converter`, react_ts_js, yarn)
+- **@joplin/onenote-converter** (`packages/onenote-converter`, react_ts_js, yarn) -> internal deps: `@joplin/utils`
 - **@joplin/pdf-viewer** (`packages/pdf-viewer`, react_ts_js, yarn) -> internal deps: `@joplin/lib`
 - **@joplin/plugin-repo-cli** (`packages/plugin-repo-cli`, react_ts_js, yarn) -> internal deps: `@joplin/lib, @joplin/tools, @joplin/utils`
 - **@joplin/plugins** (`packages/plugins`, react_ts_js, yarn)
@@ -235,7 +235,7 @@ Showing top 60 representative components out of 476 across 4 module group(s):
 
 ## Supply Chain Dependencies, Vulnerabilities & Secrets
 
-- **Dependencies Parsed**: 16172 | **Vulnerabilities**: 4861 | **Secrets**: 0
+- **Dependencies Parsed**: 16173 | **Vulnerabilities**: 4815 | **Secrets**: 0
 
 ### Known Vulnerabilities (OSV)
 - **[MEDIUM] `GHSA-22p9-wv53-3rq4`** `linkify-it` `4.0.1` (fixed: `none`, REACHABLE_FROM_RUNTIME)
@@ -310,7 +310,7 @@ Showing top 60 representative components out of 476 across 4 module group(s):
 - `encoding_rs` `0.8.31` (cargo, `packages/onenote-converter/parser/Cargo.toml`)
 - `encoding_rs` `0.8.31` (cargo, `packages/onenote-converter/renderer/Cargo.toml`)
 - `enum-primitive-derive` `0.2.2` (cargo, `packages/onenote-converter/parser/Cargo.toml`)
-- ... (+16142 more dependencies)
+- ... (+16143 more dependencies)
 
 ## Section 7: Code-to-Cloud Deployment Traceability
 
@@ -323,8 +323,8 @@ flowchart LR
     classDef atlasTarget fill:#005227,stroke:#8bd99b,stroke-width:1.5px,color:#a7f6b6
     subgraph code_modules["Code Modules"]
         mod__oss_scanner[".oss-scanner"]:::atlasCategory
+        mod_4c79da4c_6677_42c3_8ce5_55a049a8f5c0["4c79da4c-6677-42c3-8ce5-55a049a8f5c0"]:::atlasCategory
         mod_Assets_TinyMCE_JoplinLists_src_main_ts["Assets/TinyMCE/JoplinLists/src/main/ts"]:::atlasCategory
-        mod_e03efe9e_56f0_4f86_b96d_d4641e5312ea["e03efe9e-56f0-4f86-b96d-d4641e5312ea"]:::atlasCategory
         mod_packages_app_cli["packages/app-cli"]:::atlasCategory
         mod_packages_app_desktop["packages/app-desktop"]:::atlasCategory
         mod_packages_app_mobile["packages/app-mobile"]:::atlasCategory
@@ -368,6 +368,13 @@ flowchart LR
     end
     mod__oss_scanner -->|PACKAGED_BY| art__oss_scanner_Dockerfile
     mod__oss_scanner -->|PACKAGED_BY| art__oss_scanner_Dockerfile_dockerignore
+    mod_4c79da4c_6677_42c3_8ce5_55a049a8f5c0 -->|PACKAGED_BY| art_Dockerfile_server
+    mod_4c79da4c_6677_42c3_8ce5_55a049a8f5c0 -->|PACKAGED_BY| art_Dockerfile_transcribe
+    mod_4c79da4c_6677_42c3_8ce5_55a049a8f5c0 -->|PACKAGED_BY| art_Dockerfile_transcribe_gpu
+    mod_4c79da4c_6677_42c3_8ce5_55a049a8f5c0 -->|PACKAGED_BY| art_docker_compose_db_dev_yml
+    mod_4c79da4c_6677_42c3_8ce5_55a049a8f5c0 -->|PACKAGED_BY| art_docker_compose_server_dev_yml
+    mod_4c79da4c_6677_42c3_8ce5_55a049a8f5c0 -->|PACKAGED_BY| art_docker_compose_server_yml
+    mod_4c79da4c_6677_42c3_8ce5_55a049a8f5c0 -->|PACKAGED_BY| art_docker_compose_transcribe_yml
     mod_Assets_TinyMCE_JoplinLists_src_main_ts -->|PACKAGED_BY| art__oss_scanner_Dockerfile
     mod_Assets_TinyMCE_JoplinLists_src_main_ts -->|PACKAGED_BY| art_Dockerfile_server
     mod_Assets_TinyMCE_JoplinLists_src_main_ts -->|PACKAGED_BY| art_Dockerfile_transcribe
@@ -376,13 +383,6 @@ flowchart LR
     mod_Assets_TinyMCE_JoplinLists_src_main_ts -->|PACKAGED_BY| art_docker_compose_server_dev_yml
     mod_Assets_TinyMCE_JoplinLists_src_main_ts -->|PACKAGED_BY| art_docker_compose_server_yml
     mod_Assets_TinyMCE_JoplinLists_src_main_ts -->|PACKAGED_BY| art_docker_compose_transcribe_yml
-    mod_e03efe9e_56f0_4f86_b96d_d4641e5312ea -->|PACKAGED_BY| art_Dockerfile_server
-    mod_e03efe9e_56f0_4f86_b96d_d4641e5312ea -->|PACKAGED_BY| art_Dockerfile_transcribe
-    mod_e03efe9e_56f0_4f86_b96d_d4641e5312ea -->|PACKAGED_BY| art_Dockerfile_transcribe_gpu
-    mod_e03efe9e_56f0_4f86_b96d_d4641e5312ea -->|PACKAGED_BY| art_docker_compose_db_dev_yml
-    mod_e03efe9e_56f0_4f86_b96d_d4641e5312ea -->|PACKAGED_BY| art_docker_compose_server_dev_yml
-    mod_e03efe9e_56f0_4f86_b96d_d4641e5312ea -->|PACKAGED_BY| art_docker_compose_server_yml
-    mod_e03efe9e_56f0_4f86_b96d_d4641e5312ea -->|PACKAGED_BY| art_docker_compose_transcribe_yml
     mod_packages_app_cli -->|PACKAGED_BY| art__oss_scanner_Dockerfile
     mod_packages_app_cli -->|PACKAGED_BY| art_Dockerfile_server
     mod_packages_app_cli -->|PACKAGED_BY| art_Dockerfile_transcribe_gpu
@@ -442,6 +442,13 @@ flowchart LR
 
 - `.oss-scanner` (code_module) --[PACKAGED_BY]--> `.oss-scanner/Dockerfile` (container)
 - `.oss-scanner` (code_module) --[PACKAGED_BY]--> `.oss-scanner/Dockerfile.dockerignore` (container)
+- `4c79da4c-6677-42c3-8ce5-55a049a8f5c0` (code_module) --[PACKAGED_BY]--> `Dockerfile.server` (container)
+- `4c79da4c-6677-42c3-8ce5-55a049a8f5c0` (code_module) --[PACKAGED_BY]--> `Dockerfile.transcribe` (container)
+- `4c79da4c-6677-42c3-8ce5-55a049a8f5c0` (code_module) --[PACKAGED_BY]--> `Dockerfile.transcribe.gpu` (container)
+- `4c79da4c-6677-42c3-8ce5-55a049a8f5c0` (code_module) --[PACKAGED_BY]--> `docker-compose.db-dev.yml` (container)
+- `4c79da4c-6677-42c3-8ce5-55a049a8f5c0` (code_module) --[PACKAGED_BY]--> `docker-compose.server-dev.yml` (container)
+- `4c79da4c-6677-42c3-8ce5-55a049a8f5c0` (code_module) --[PACKAGED_BY]--> `docker-compose.server.yml` (container)
+- `4c79da4c-6677-42c3-8ce5-55a049a8f5c0` (code_module) --[PACKAGED_BY]--> `docker-compose.transcribe.yml` (container)
 - `Assets/TinyMCE/JoplinLists/src/main/ts` (code_module) --[PACKAGED_BY]--> `.oss-scanner/Dockerfile` (container)
 - `Assets/TinyMCE/JoplinLists/src/main/ts` (code_module) --[PACKAGED_BY]--> `Dockerfile.server` (container)
 - `Assets/TinyMCE/JoplinLists/src/main/ts` (code_module) --[PACKAGED_BY]--> `Dockerfile.transcribe` (container)
@@ -450,13 +457,6 @@ flowchart LR
 - `Assets/TinyMCE/JoplinLists/src/main/ts` (code_module) --[PACKAGED_BY]--> `docker-compose.server-dev.yml` (container)
 - `Assets/TinyMCE/JoplinLists/src/main/ts` (code_module) --[PACKAGED_BY]--> `docker-compose.server.yml` (container)
 - `Assets/TinyMCE/JoplinLists/src/main/ts` (code_module) --[PACKAGED_BY]--> `docker-compose.transcribe.yml` (container)
-- `e03efe9e-56f0-4f86-b96d-d4641e5312ea` (code_module) --[PACKAGED_BY]--> `Dockerfile.server` (container)
-- `e03efe9e-56f0-4f86-b96d-d4641e5312ea` (code_module) --[PACKAGED_BY]--> `Dockerfile.transcribe` (container)
-- `e03efe9e-56f0-4f86-b96d-d4641e5312ea` (code_module) --[PACKAGED_BY]--> `Dockerfile.transcribe.gpu` (container)
-- `e03efe9e-56f0-4f86-b96d-d4641e5312ea` (code_module) --[PACKAGED_BY]--> `docker-compose.db-dev.yml` (container)
-- `e03efe9e-56f0-4f86-b96d-d4641e5312ea` (code_module) --[PACKAGED_BY]--> `docker-compose.server-dev.yml` (container)
-- `e03efe9e-56f0-4f86-b96d-d4641e5312ea` (code_module) --[PACKAGED_BY]--> `docker-compose.server.yml` (container)
-- `e03efe9e-56f0-4f86-b96d-d4641e5312ea` (code_module) --[PACKAGED_BY]--> `docker-compose.transcribe.yml` (container)
 - `packages/app-cli` (code_module) --[PACKAGED_BY]--> `.oss-scanner/Dockerfile` (container)
 - `packages/app-cli` (code_module) --[PACKAGED_BY]--> `Dockerfile.server` (container)
 - `packages/app-cli` (code_module) --[PACKAGED_BY]--> `Dockerfile.transcribe.gpu` (container)

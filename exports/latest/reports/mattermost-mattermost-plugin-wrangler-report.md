@@ -6,7 +6,7 @@ description: Arc42 and Pipeline report for mattermost/mattermost-plugin-wrangler
 # Repository Architecture Analysis: mattermost/mattermost-plugin-wrangler
 
 ## Metadata
-- **SHA**: `e5b805a7aa6f26e783d05abd3fea7bfc4ed21872`
+- **SHA**: `eb6bef0bda729e47afbf1608d637244f9d336078`
 - **Primary Ecosystem**: JavaScript/TypeScript
 
 ## Quality Metrics
@@ -33,7 +33,7 @@ description: Arc42 and Pipeline report for mattermost/mattermost-plugin-wrangler
 
 ## Context
 - **Repository**: `mattermost/mattermost-plugin-wrangler`
-- **SHA**: `e5b805a7aa6f26e783d05abd3fea7bfc4ed21872`
+- **SHA**: `eb6bef0bda729e47afbf1608d637244f9d336078`
 - **Ecosystem**: JavaScript/TypeScript
 - **Framework**: React (Vite)
 
@@ -61,17 +61,17 @@ graph TD;
 
 ## 6-Dimension Repository Scorecard
 
-- **Overall Grade**: `D` (69.15/100)
-- **Technical Debt Score**: 30.85
-- **Estimated Remediation Effort**: 399.61h
+- **Overall Grade**: `D` (69.22/100)
+- **Technical Debt Score**: 30.78
+- **Estimated Remediation Effort**: 137.59h
 
 | Dimension | Grade | Score | Weight | Details |
 | :--- | :---: | :---: | :---: | :--- |
 | Code Quality | `C` | 75.00 | 0.20 | avg_cc=1.74, max_cc=9, duplication=72.00%, dead_code=0 |
-| Dependency Health | `A` | 97.03 | 0.15 | dependencies=1076, outdated=0, vulnerable=64, has_lockfile=True |
+| Dependency Health | `A` | 97.44 | 0.15 | dependencies=1073, outdated=0, vulnerable=55, has_lockfile=True |
 | Maintainability | `A` | 94.00 | 0.15 | avg_cognitive=0.88, max_cognitive=11, fitness_violations=1, oversized_files=0 |
 | Pipeline Health | `A` | 100.00 | 0.15 | workflows=3, operational_antipatterns=1, parallel_branches=True |
-| Security | `F` | 0.00 | 0.20 | vulnerabilities=374, secrets=0, pipeline_security_findings=1 |
+| Security | `F` | 0.00 | 0.20 | vulnerabilities=112, secrets=0, pipeline_security_findings=1 |
 | Test Coverage | `C` | 70.00 | 0.15 | coverage=unavailable, ci_test_job=False, test_files_detected=True |
 
 ## Architecture Fitness & Workspace Boundaries
@@ -80,56 +80,56 @@ graph TD;
 
 ## Supply Chain Dependencies, Vulnerabilities & Secrets
 
-- **Dependencies Parsed**: 1076 | **Vulnerabilities**: 374 | **Secrets**: 0
+- **Dependencies Parsed**: 1073 | **Vulnerabilities**: 112 | **Secrets**: 0
 
 ### Known Vulnerabilities (OSV)
 - **[MEDIUM] `GHSA-23c5-xmqv-rm74`** `minimatch` `9.0.3` (fixed: `none`, UNREACHABLE_DORMANT)
-- **[MEDIUM] `GHSA-259r-337f-4rfw`** `github.com/klauspost/compress` `1.18.0` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-25h7-pfq9-p65f`** `flatted` `3.3.4` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-2883-xcg3-v3hh`** `js-yaml` `4.1.1` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-2883-xcg3-v3hh`** `js-yaml` `4.1.1` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-2883-xcg3-v3hh`** `js-yaml` `3.14.2` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-28wg-ghj8-5hjv`** `nanoid` `3.3.11` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-2v37-7h3g-55p8`** `nanoid` `3.3.11` (fixed: `none`, UNREACHABLE_DORMANT)
-- **[MEDIUM] `GHSA-2v3w-6g35-5f9v`** `github.com/mattermost/mattermost/server/v8` `8.0.0-20251014075701-833e0125320d` (fixed: `none`, UNREACHABLE_DORMANT)
-- **[MEDIUM] `GHSA-2v4p-qf9q-27wj`** `google.golang.org/grpc` `1.76.0` (fixed: `none`, UNREACHABLE_DORMANT)
-- **[MEDIUM] `GHSA-32h7-7j94-8fc2`** `github.com/mattermost/mattermost/server/v8` `8.0.0-20251014075701-833e0125320d` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-333x-w4r6-6crp`** `fast-uri` `3.1.0` (fixed: `none`, UNREACHABLE_DORMANT)
-- **[MEDIUM] `GHSA-3487-3j7c-7gwj`** `github.com/mattermost/mattermost/server/v8` `8.0.0-20251014075701-833e0125320d` (fixed: `none`, UNREACHABLE_DORMANT)
-- **[MEDIUM] `GHSA-34g8-9fpp-46ch`** `github.com/mattermost/mattermost/server/v8` `8.0.0-20251014075701-833e0125320d` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-37g9-w4hg-h9qr`** `ws` `8.22.0` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-37g9-w4hg-h9qr`** `ws` `8.19.0` (fixed: `none`, UNREACHABLE_DORMANT)
-- **[MEDIUM] `GHSA-3c9r-7f29-qp32`** `github.com/mattermost/mattermost/server/v8` `8.0.0-20251014075701-833e0125320d` (fixed: `none`, UNREACHABLE_DORMANT)
-- **[MEDIUM] `GHSA-3g35-v53r-gpxc`** `github.com/mattermost/mattermost/server/v8` `8.0.0-20251014075701-833e0125320d` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-3jxr-9vmj-r5cp`** `brace-expansion` `2.0.2` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-3jxr-9vmj-r5cp`** `brace-expansion` `1.1.12` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-3ppc-4f35-3m26`** `minimatch` `9.0.3` (fixed: `none`, UNREACHABLE_DORMANT)
-- **[MEDIUM] `GHSA-3rhr-jr63-hwq5`** `github.com/mattermost/mattermost/server/v8` `8.0.0-20251014075701-833e0125320d` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-3v7f-55p6-f55p`** `picomatch` `2.3.1` (fixed: `none`, UNREACHABLE_DORMANT)
-- **[MEDIUM] `GHSA-3vmp-whvv-5v9v`** `github.com/mattermost/mattermost/server/v8` `8.0.0-20251014075701-833e0125320d` (fixed: `none`, UNREACHABLE_DORMANT)
-- **[MEDIUM] `GHSA-3x39-62h4-f8j6`** `github.com/mattermost/mattermost/server/v8` `8.0.0-20251014075701-833e0125320d` (fixed: `none`, UNREACHABLE_DORMANT)
-- **[MEDIUM] `GHSA-44mv-jq72-gj49`** `github.com/mattermost/mattermost/server/v8` `8.0.0-20251014075701-833e0125320d` (fixed: `none`, UNREACHABLE_DORMANT)
-- **[MEDIUM] `GHSA-45gg-vh54-h5m9`** `golang.org/x/crypto` `0.43.0` (fixed: `none`, UNREACHABLE_DORMANT)
-- **[MEDIUM] `GHSA-479m-364c-43vc`** `github.com/russellhaering/goxmldsig` `1.5.0` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-4c8g-83qw-93j6`** `fast-uri` `3.1.0` (fixed: `none`, UNREACHABLE_DORMANT)
-- **[MEDIUM] `GHSA-4g87-9x45-cx2h`** `github.com/mattermost/mattermost/server/v8` `8.0.0-20251014075701-833e0125320d` (fixed: `none`, UNREACHABLE_DORMANT)
-- **[MEDIUM] `GHSA-4ghx-8jw8-p76q`** `github.com/mattermost/mattermost/server/v8` `8.0.0-20251014075701-833e0125320d` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-4p3w-j4w9-5jqw`** `moment` `2.30.1` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-4x5r-pxfx-6jf8`** `@babel/core` `7.26.0` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-4x5r-pxfx-6jf8`** `@babel/core` `7.26.0` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-52cp-r559-cp3m`** `js-yaml` `4.1.1` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-52cp-r559-cp3m`** `js-yaml` `4.1.1` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-52cp-r559-cp3m`** `js-yaml` `3.14.2` (fixed: `none`, UNREACHABLE_DORMANT)
-- **[MEDIUM] `GHSA-57cc-2pf4-mhmx`** `github.com/mattermost/mattermost/server/v8` `8.0.0-20251014075701-833e0125320d` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-58qx-3vcg-4xpx`** `ws` `8.19.0` (fixed: `none`, UNREACHABLE_DORMANT)
-- **[MEDIUM] `GHSA-5cgq-3rg8-m6cv`** `golang.org/x/crypto` `0.43.0` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-5p2g-fcmc-qvqq`** `image-size` `1.2.1` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-5p4m-2wfm-xmqj`** `js-yaml` `4.1.1` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-5p4m-2wfm-xmqj`** `js-yaml` `4.1.1` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-5p4m-2wfm-xmqj`** `js-yaml` `3.14.2` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-5pm8-86m8-9m6r`** `basic-ftp` `5.3.1` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-67xj-gfww-g738`** `postcss-selector-parser` `7.1.1` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-68fv-2mgg-jv7q`** `source-map-js` `1.2.1` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-6g55-p6wh-862q`** `postcss` `8.5.8` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-6j4f-fj2g-mc7p`** `brace-expansion` `2.0.2` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-6j4f-fj2g-mc7p`** `brace-expansion` `1.1.12` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-6jpm-p5cq-9q44`** `terser` `5.46.0` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-73wf-gq98-2v4g`** `browserslist` `4.28.1` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-7p8r-x3mc-p8w7`** `fast-uri` `3.1.0` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-7pqw-9j4j-h8q3`** `extract-zip` `2.0.1` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-7r86-cg39-jmmj`** `minimatch` `9.0.3` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-7vpp-9cxj-q8gv`** `github.com/mholt/archiver/v3` `3.5.1` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-96hv-2xvq-fx4p`** `ws` `8.19.0` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-c2c7-rcm5-vvqj`** `picomatch` `2.3.1` (fixed: `none`, UNREACHABLE_DORMANT)
 
 ### Inventory Sample
-- `github.com/mattermost/mattermost/server/public` `0.2.1` (golang, `go.mod`)
+- `github.com/mattermost/mattermost/server/public` `0.6.1` (golang, `go.mod`)
 - `github.com/mholt/archiver/v3` `3.5.1` (golang, `go.mod`)
 - `github.com/pkg/errors` `0.9.1` (golang, `go.mod`)
 - `github.com/spf13/pflag` `1.0.10` (golang, `go.mod`)
-- `github.com/stretchr/testify` `1.11.1` (golang, `go.mod`)
+- `github.com/stretchr/testify` `1.12.1` (golang, `go.mod`)
 - `@babel/core` `7.26.0` (npm, `webapp/package-lock.json`)
 - `@babel/core` `7.26.0` (npm, `webapp/package.json`)
 - `@babel/eslint-parser` `7.25.9` (npm, `webapp/package-lock.json`)
@@ -155,7 +155,7 @@ graph TD;
 - `@fortawesome/free-solid-svg-icons` `6.6.0` (npm, `webapp/package-lock.json`)
 - `@fortawesome/free-solid-svg-icons` `6.6.0` (npm, `webapp/package.json`)
 - `@fortawesome/react-fontawesome` `0.2.2` (npm, `webapp/package-lock.json`)
-- ... (+1046 more dependencies)
+- ... (+1043 more dependencies)
 
 ## Section 7: Code-to-Cloud Deployment Traceability
 

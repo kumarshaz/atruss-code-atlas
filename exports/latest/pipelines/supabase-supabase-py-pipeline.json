@@ -1,8 +1,8 @@
 {
   "org": "supabase",
   "repository": "supabase-py",
-  "sha": "0e7d8bd9dcf4d8043459dcd860d60a04f3ffebbd",
-  "analyzed_at": "2026-12-20T13:14:02Z",
+  "sha": "9a40c2feab544c59a9b260846e08195f6160acdc",
+  "analyzed_at": "2026-12-27T14:11:38Z",
   "workflows": [
     {
       "id": "ci.yml",
@@ -403,6 +403,58 @@
           "file_source": ".github/workflows/conventional-commits.yml",
           "start_line": 15,
           "end_line": 27,
+          "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
+        }
+      ]
+    },
+    {
+      "id": "no-ai-attribution.yml",
+      "path": ".github/workflows/no-ai-attribution.yml",
+      "name": "No AI Attribution",
+      "triggers": [
+        "pull_request"
+      ],
+      "jobs": [
+        {
+          "id": "main",
+          "name": "Check for AI attribution",
+          "runner": "ubuntu-latest",
+          "steps_count": 1,
+          "needs": []
+        }
+      ],
+      "dag_metrics": {
+        "node_count": 1,
+        "edge_count": 0,
+        "is_valid_dag": true,
+        "max_depth": 0
+      },
+      "cross_workflow_edges": [],
+      "blast_radius": {
+        "betweenness_centrality": {
+          "main": 0.0
+        },
+        "pagerank": {
+          "main": 1.0
+        },
+        "downstream_impact": {
+          "main": []
+        },
+        "critical_nodes": [
+          "main"
+        ],
+        "max_blast_radius": 0
+      },
+      "anti_patterns": [
+        {
+          "rule_id": "ATRUSS-PIPE-012",
+          "type": "NO_TIMEOUT",
+          "severity": "LOW",
+          "message": "Job 'main' omits 'timeout-minutes', risking 360-minute hung runners.",
+          "entity_type": "PIPELINE",
+          "file_source": ".github/workflows/no-ai-attribution.yml",
+          "start_line": 17,
+          "end_line": 21,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         }
       ]

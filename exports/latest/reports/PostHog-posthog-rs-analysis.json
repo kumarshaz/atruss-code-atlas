@@ -1,11 +1,11 @@
 {
   "repository": "PostHog/posthog-rs",
-  "sha": "c97b8c592baec45ee930957c26ac1ad69292ed29",
+  "sha": "b79ff029bf27ca8faf50b576961ff6b5d314cd07",
   "ecosystem": "Rust",
   "metrics": {
-    "files_analyzed": 257,
-    "loc": 120050,
-    "sloc": 96449,
+    "files_analyzed": 259,
+    "loc": 122960,
+    "sloc": 98912,
     "component_count": 250,
     "avg_cyclomatic_complexity": 0.0,
     "max_cyclomatic_complexity": 0,
@@ -17,7 +17,7 @@
     "dead_code_symbols": [],
     "file_complexities": [],
     "import_edges": [],
-    "test_file_count": 78,
+    "test_file_count": 79,
     "framework": "Axum / Actix / Rocket",
     "fitness_passed": true,
     "fitness_violation_count": 0
@@ -975,14 +975,14 @@
               }
             },
             {
-              "name": "Check the tag points to the release commit",
-              "if": "inputs.release",
+              "name": "Check the checked-out commit",
               "env": {
+                "RELEASE": "${{ inputs.release }}",
                 "RELEASE_COMMIT": "${{ inputs.release-commit }}",
                 "VERSION": "${{ inputs.version }}"
               },
               "working-directory": ".",
-              "run": "actual=$(git rev-parse HEAD)\nif [ -z \"$RELEASE_COMMIT\" ] || [ \"$actual\" != \"$RELEASE_COMMIT\" ]; then\n  echo \"::error::Tag posthog-rs-ffi-v$VERSION points to $actual, not the release commit $RELEASE_COMMIT\"\n  exit 1\nfi\n"
+              "run": "# The container runs as root while the workspace is owned by the host\n# runner user, and actions/checkout only adds safe.directory to a\n# temporary HOME. Pass safe.directory explicitly so git succeeds on\n# both PR dry-runs and release builds.\nactual=$(git -c safe.directory=\"$PWD\" rev-parse HEAD)\nif [ \"$RELEASE\" = \"true\" ]; then\n  if [ -z \"$RELEASE_COMMIT\" ] || [ \"$actual\" != \"$RELEASE_COMMIT\" ]; then\n    echo \"::error::Tag posthog-rs-ffi-v$VERSION points to $actual, not the release commit $RELEASE_COMMIT\"\n    exit 1\n  fi\nfi\n"
             },
             {
               "name": "Check the posthog-rs-ffi version",
@@ -1254,8 +1254,8 @@
           "message": "Job 'build-linux' step 5 interpolates untrusted event context or writes untrusted data to $GITHUB_ENV/$GITHUB_PATH.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/ffi-build.yml",
-          "start_line": 96,
-          "end_line": 112,
+          "start_line": 102,
+          "end_line": 118,
           "remediation": "Pass untrusted GitHub context values through intermediate step 'env:' variables, quote shell expansions, and avoid writing untrusted data to $GITHUB_ENV or $GITHUB_PATH."
         },
         {
@@ -1266,7 +1266,7 @@
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/ffi-build.yml",
           "start_line": 29,
-          "end_line": 236,
+          "end_line": 242,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         },
         {
@@ -1276,8 +1276,8 @@
           "message": "Job 'build' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/ffi-build.yml",
-          "start_line": 238,
-          "end_line": 487,
+          "start_line": 244,
+          "end_line": 493,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         }
       ],
@@ -2353,7 +2353,7 @@
             },
             {
               "name": "Pull test harness",
-              "run": "docker pull ghcr.io/posthog/sdk-test-harness:1.34.0@sha256:43f75861fbcf5bc6c3d35511caa2be2d55274054c6071ebeb943aca0bcd0633a"
+              "run": "docker pull ghcr.io/posthog/sdk-test-harness:1.43.2@sha256:f6370a60ad48df055c39576a24c32571ccb1ef87479a9b10ae2585076c68d809"
             },
             {
               "name": "Build SDK adapter",
@@ -2378,7 +2378,7 @@
             },
             {
               "name": "Run compliance suite",
-              "run": "mkdir -p report\ndocker run --rm \\\n  --name test-harness \\\n  --network test-network \\\n  -v \"${GITHUB_WORKSPACE}/report:/report\" \\\n  ghcr.io/posthog/sdk-test-harness:1.34.0@sha256:43f75861fbcf5bc6c3d35511caa2be2d55274054c6071ebeb943aca0bcd0633a \\\n  run \\\n  --adapter-url http://sdk-adapter:8080 \\\n  --mock-url http://test-harness:8081 \\\n  --output text \\\n  --report /report/sdk-compliance-report.md \\\n  --sdk-type server \\\n  --concurrency 10\n"
+              "run": "mkdir -p report\ndocker run --rm \\\n  --name test-harness \\\n  --network test-network \\\n  -v \"${GITHUB_WORKSPACE}/report:/report\" \\\n  ghcr.io/posthog/sdk-test-harness:1.43.2@sha256:f6370a60ad48df055c39576a24c32571ccb1ef87479a9b10ae2585076c68d809 \\\n  run \\\n  --adapter-url http://sdk-adapter:8080 \\\n  --mock-url http://test-harness:8081 \\\n  --output text \\\n  --report /report/sdk-compliance-report.md \\\n  --sdk-type server \\\n  --concurrency 10\n"
             },
             {
               "name": "Upload compliance report",
@@ -2791,6 +2791,12 @@
       "name": "tower",
       "type": "module",
       "file": "src/tower.rs",
+      "line": 1
+    },
+    {
+      "name": "ai_cap",
+      "type": "module",
+      "file": "src/client/ai_cap.rs",
       "line": 1
     },
     {
@@ -3736,6 +3742,12 @@
       "line": 1
     },
     {
+      "name": "test_capture_ai_cap",
+      "type": "module",
+      "file": "tests/test_capture_ai_cap.rs",
+      "line": 1
+    },
+    {
       "name": "test_capture_ai_global",
       "type": "module",
       "file": "tests/test_capture_ai_global.rs",
@@ -4045,18 +4057,6 @@
       "name": "test_tls_no_provider",
       "type": "module",
       "file": "tests/test_tls_no_provider.rs",
-      "line": 1
-    },
-    {
-      "name": "test_tower",
-      "type": "module",
-      "file": "tests/test_tower.rs",
-      "line": 1
-    },
-    {
-      "name": "test_transport",
-      "type": "module",
-      "file": "tests/test_transport.rs",
       "line": 1
     }
   ],
@@ -7965,9 +7965,9 @@
     },
     {
       "name": "posthog",
-      "version": "1.22.0",
+      "version": "1.23.1",
       "ecosystem": "cargo",
-      "purl": "pkg:cargo/posthog@1.22.0",
+      "purl": "pkg:cargo/posthog@1.23.1",
       "manifest_file": "Cargo.lock",
       "line": 297,
       "is_direct": false,
@@ -7978,9 +7978,9 @@
     },
     {
       "name": "posthog-rs",
-      "version": "1.22.0",
+      "version": "1.23.1",
       "ecosystem": "cargo",
-      "purl": "pkg:cargo/posthog-rs@1.22.0",
+      "purl": "pkg:cargo/posthog-rs@1.23.1",
       "manifest_file": "Cargo.lock",
       "line": 298,
       "is_direct": false,
@@ -7991,9 +7991,9 @@
     },
     {
       "name": "posthog-rs-ffi",
-      "version": "0.4.0",
+      "version": "0.5.1",
       "ecosystem": "cargo",
-      "purl": "pkg:cargo/posthog-rs-ffi@0.4.0",
+      "purl": "pkg:cargo/posthog-rs-ffi@0.5.1",
       "manifest_file": "Cargo.lock",
       "line": 299,
       "is_direct": false,
@@ -11341,9 +11341,9 @@
     },
     {
       "name": "posthog",
-      "version": "1.22.0",
+      "version": "1.23.1",
       "ecosystem": "cargo",
-      "purl": "pkg:cargo/posthog@1.22.0",
+      "purl": "pkg:cargo/posthog@1.23.1",
       "manifest_file": "crates/posthog-rs-ffi/Cargo.toml",
       "line": 19,
       "is_direct": true,
@@ -11462,9 +11462,9 @@
     },
     {
       "name": "posthog",
-      "version": "1.22.0",
+      "version": "1.23.1",
       "ecosystem": "cargo",
-      "purl": "pkg:cargo/posthog@1.22.0",
+      "purl": "pkg:cargo/posthog@1.23.1",
       "manifest_file": "crates/posthog-rs/Cargo.toml",
       "line": 13,
       "is_direct": true,

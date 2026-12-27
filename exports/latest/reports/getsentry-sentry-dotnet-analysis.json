@@ -1,19 +1,19 @@
 {
   "repository": "getsentry/sentry-dotnet",
-  "sha": "16523e0dee5c2c5b30415ed868a7d6d494c26d87",
+  "sha": "860dd80cf7b48a52369b974b3862517fa73509ce",
   "ecosystem": ".NET",
   "metrics": {
-    "files_analyzed": 1430,
-    "loc": 168345,
-    "sloc": 122991,
+    "files_analyzed": 1432,
+    "loc": 168721,
+    "sloc": 123252,
     "component_count": 157,
     "avg_cyclomatic_complexity": 1.62,
     "max_cyclomatic_complexity": 54,
     "ast_engine": "tree-sitter",
     "avg_cognitive_complexity": 0.66,
     "max_cognitive_complexity": 37,
-    "duplication_pct": 88.75,
-    "dead_code_count": 523,
+    "duplication_pct": 88.77,
+    "dead_code_count": 524,
     "dead_code_symbols": [
       {
         "name": "Constants",
@@ -275,7 +275,7 @@
       },
       {
         "file": "src/Sentry/Internal/Hub.cs",
-        "loc": 969,
+        "loc": 971,
         "cyclomatic": 120,
         "cognitive": 113
       },
@@ -311,14 +311,14 @@
       },
       {
         "file": "test/Sentry.Tests/HubTests.cs",
-        "loc": 3178,
+        "loc": 3233,
         "cyclomatic": 56,
         "cognitive": 77
       },
       {
         "file": "src/Sentry/Internal/Http/CachingTransport.cs",
-        "loc": 612,
-        "cyclomatic": 49,
+        "loc": 616,
+        "cyclomatic": 50,
         "cognitive": 76
       },
       {
@@ -395,7 +395,7 @@
       },
       {
         "file": "src/Sentry/Platforms/Android/SentrySdk.cs",
-        "loc": 342,
+        "loc": 343,
         "cyclomatic": 28,
         "cognitive": 42
       },
@@ -920,7 +920,7 @@
         "confidence": 0.8
       }
     ],
-    "test_file_count": 860,
+    "test_file_count": 861,
     "framework": "ASP.NET Core",
     "fitness_passed": false,
     "fitness_violation_count": 5
@@ -2315,7 +2315,7 @@
       "jobs": {
         "changelog-preview": {
           "if": false,
-          "uses": "getsentry/craft/.github/workflows/changelog-preview.yml@354e856e32aa8e93553639cd4cc532cdaa03a6cb",
+          "uses": "getsentry/craft/.github/workflows/changelog-preview.yml@ba9fb340eadd3a14fb05f73167fef9d35e28ca66",
           "secrets": "inherit"
         }
       },
@@ -3803,7 +3803,7 @@
           },
           "steps": [
             {
-              "uses": "getsentry/github-workflows/pr-classifiers@aae3bd4586568210ede565eaee2a9b3618ea3efd",
+              "uses": "getsentry/github-workflows/pr-classifiers@07c1f85c2d37945ef3143ce9fbd4c31ec14fdb01",
               "with": {
                 "app-client-id": "${{ vars.CLASSIFIERS_APP_CLIENT_ID }}",
                 "app-private-key": "${{ secrets.CLASSIFIERS_APP_KEY }}",
@@ -3864,7 +3864,7 @@
             {
               "name": "Get auth token",
               "id": "token",
-              "uses": "actions/create-github-app-token@f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc",
+              "uses": "actions/create-github-app-token@acaece7d8da19e4b5d04e168913c70a76932682e",
               "with": {
                 "client-id": "${{ vars.SENTRY_RELEASE_BOT_CLIENT_ID }}",
                 "private-key": "${{ secrets.SENTRY_RELEASE_BOT_PRIVATE_KEY }}"
@@ -6067,21 +6067,21 @@
     "overall_score": 30.87,
     "overall_grade": "F",
     "technical_debt_score": 69.13,
-    "remediation_hours": 270.28,
+    "remediation_hours": 294.54,
     "dimensions": {
       "code_quality": {
         "name": "Code Quality",
         "score": 30.0,
         "grade": "F",
         "weight": 0.2,
-        "details": "avg_cc=1.62, max_cc=54, duplication=88.75%, dead_code=523"
+        "details": "avg_cc=1.62, max_cc=54, duplication=88.77%, dead_code=524"
       },
       "security": {
         "name": "Security",
         "score": 0.0,
         "grade": "F",
         "weight": 0.2,
-        "details": "vulnerabilities=3, secrets=6, pipeline_security_findings=27"
+        "details": "vulnerabilities=27, secrets=6, pipeline_security_findings=27"
       },
       "maintainability": {
         "name": "Maintainability",
@@ -7816,7 +7816,15 @@
       "is_outdated": false,
       "latest_version": null,
       "vulnerability_ids": [
-        "GHSA-4f7c-pmjv-c25w"
+        "GHSA-4f7c-pmjv-c25w",
+        "GHSA-834f-w75c-wxm6",
+        "GHSA-g956-ph29-3vq5",
+        "GHSA-j8mm-w573-8v6c",
+        "GHSA-jqh7-qm7m-vcgg",
+        "GHSA-qwr2-h49j-j5m8",
+        "GHSA-r5vq-477m-wcfc",
+        "GHSA-r886-mf8r-26c7",
+        "GHSA-wf3f-44xg-jxj3"
       ]
     },
     {
@@ -9016,7 +9024,15 @@
       "is_outdated": false,
       "latest_version": null,
       "vulnerability_ids": [
-        "GHSA-4f7c-pmjv-c25w"
+        "GHSA-4f7c-pmjv-c25w",
+        "GHSA-834f-w75c-wxm6",
+        "GHSA-g956-ph29-3vq5",
+        "GHSA-j8mm-w573-8v6c",
+        "GHSA-jqh7-qm7m-vcgg",
+        "GHSA-qwr2-h49j-j5m8",
+        "GHSA-r5vq-477m-wcfc",
+        "GHSA-r886-mf8r-26c7",
+        "GHSA-wf3f-44xg-jxj3"
       ]
     },
     {
@@ -9030,7 +9046,16 @@
       "license": null,
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "GHSA-834f-w75c-wxm6",
+        "GHSA-g956-ph29-3vq5",
+        "GHSA-j8mm-w573-8v6c",
+        "GHSA-jqh7-qm7m-vcgg",
+        "GHSA-qwr2-h49j-j5m8",
+        "GHSA-r5vq-477m-wcfc",
+        "GHSA-r886-mf8r-26c7",
+        "GHSA-wf3f-44xg-jxj3"
+      ]
     },
     {
       "name": "Microsoft.Maui.Controls",
@@ -9324,7 +9349,7 @@
       "ecosystem": "NuGet",
       "purl": "pkg:nuget/Microsoft.Extensions.Configuration@8.0.0",
       "manifest_file": "test/Sentry.Testing/Sentry.Testing.csproj",
-      "line": 31,
+      "line": 30,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -9348,6 +9373,110 @@
   "vulnerabilities": [
     {
       "id": "GHSA-4f7c-pmjv-c25w",
+      "package": "log4net",
+      "purl": "pkg:nuget/log4net@2.0.12",
+      "installed_version": "2.0.12",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "src/Sentry.Log4Net/Sentry.Log4Net.csproj",
+      "line": 15
+    },
+    {
+      "id": "GHSA-834f-w75c-wxm6",
+      "package": "log4net",
+      "purl": "pkg:nuget/log4net@2.0.12",
+      "installed_version": "2.0.12",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "src/Sentry.Log4Net/Sentry.Log4Net.csproj",
+      "line": 15
+    },
+    {
+      "id": "GHSA-g956-ph29-3vq5",
+      "package": "log4net",
+      "purl": "pkg:nuget/log4net@2.0.12",
+      "installed_version": "2.0.12",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "src/Sentry.Log4Net/Sentry.Log4Net.csproj",
+      "line": 15
+    },
+    {
+      "id": "GHSA-j8mm-w573-8v6c",
+      "package": "log4net",
+      "purl": "pkg:nuget/log4net@2.0.12",
+      "installed_version": "2.0.12",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "src/Sentry.Log4Net/Sentry.Log4Net.csproj",
+      "line": 15
+    },
+    {
+      "id": "GHSA-jqh7-qm7m-vcgg",
+      "package": "log4net",
+      "purl": "pkg:nuget/log4net@2.0.12",
+      "installed_version": "2.0.12",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "src/Sentry.Log4Net/Sentry.Log4Net.csproj",
+      "line": 15
+    },
+    {
+      "id": "GHSA-qwr2-h49j-j5m8",
+      "package": "log4net",
+      "purl": "pkg:nuget/log4net@2.0.12",
+      "installed_version": "2.0.12",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "src/Sentry.Log4Net/Sentry.Log4Net.csproj",
+      "line": 15
+    },
+    {
+      "id": "GHSA-r5vq-477m-wcfc",
+      "package": "log4net",
+      "purl": "pkg:nuget/log4net@2.0.12",
+      "installed_version": "2.0.12",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "src/Sentry.Log4Net/Sentry.Log4Net.csproj",
+      "line": 15
+    },
+    {
+      "id": "GHSA-r886-mf8r-26c7",
+      "package": "log4net",
+      "purl": "pkg:nuget/log4net@2.0.12",
+      "installed_version": "2.0.12",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "src/Sentry.Log4Net/Sentry.Log4Net.csproj",
+      "line": 15
+    },
+    {
+      "id": "GHSA-wf3f-44xg-jxj3",
       "package": "log4net",
       "purl": "pkg:nuget/log4net@2.0.12",
       "installed_version": "2.0.12",
@@ -9384,6 +9513,214 @@
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "test/Sentry.Log4Net.Tests/Sentry.Log4Net.Tests.csproj",
       "line": 10
+    },
+    {
+      "id": "GHSA-834f-w75c-wxm6",
+      "package": "log4net",
+      "purl": "pkg:nuget/log4net@2.0.15",
+      "installed_version": "2.0.15",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "test/Sentry.Log4Net.Tests/Sentry.Log4Net.Tests.csproj",
+      "line": 10
+    },
+    {
+      "id": "GHSA-g956-ph29-3vq5",
+      "package": "log4net",
+      "purl": "pkg:nuget/log4net@2.0.15",
+      "installed_version": "2.0.15",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "test/Sentry.Log4Net.Tests/Sentry.Log4Net.Tests.csproj",
+      "line": 10
+    },
+    {
+      "id": "GHSA-j8mm-w573-8v6c",
+      "package": "log4net",
+      "purl": "pkg:nuget/log4net@2.0.15",
+      "installed_version": "2.0.15",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "test/Sentry.Log4Net.Tests/Sentry.Log4Net.Tests.csproj",
+      "line": 10
+    },
+    {
+      "id": "GHSA-jqh7-qm7m-vcgg",
+      "package": "log4net",
+      "purl": "pkg:nuget/log4net@2.0.15",
+      "installed_version": "2.0.15",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "test/Sentry.Log4Net.Tests/Sentry.Log4Net.Tests.csproj",
+      "line": 10
+    },
+    {
+      "id": "GHSA-qwr2-h49j-j5m8",
+      "package": "log4net",
+      "purl": "pkg:nuget/log4net@2.0.15",
+      "installed_version": "2.0.15",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "test/Sentry.Log4Net.Tests/Sentry.Log4Net.Tests.csproj",
+      "line": 10
+    },
+    {
+      "id": "GHSA-r5vq-477m-wcfc",
+      "package": "log4net",
+      "purl": "pkg:nuget/log4net@2.0.15",
+      "installed_version": "2.0.15",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "test/Sentry.Log4Net.Tests/Sentry.Log4Net.Tests.csproj",
+      "line": 10
+    },
+    {
+      "id": "GHSA-r886-mf8r-26c7",
+      "package": "log4net",
+      "purl": "pkg:nuget/log4net@2.0.15",
+      "installed_version": "2.0.15",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "test/Sentry.Log4Net.Tests/Sentry.Log4Net.Tests.csproj",
+      "line": 10
+    },
+    {
+      "id": "GHSA-wf3f-44xg-jxj3",
+      "package": "log4net",
+      "purl": "pkg:nuget/log4net@2.0.15",
+      "installed_version": "2.0.15",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "test/Sentry.Log4Net.Tests/Sentry.Log4Net.Tests.csproj",
+      "line": 10
+    },
+    {
+      "id": "GHSA-834f-w75c-wxm6",
+      "package": "log4net",
+      "purl": "pkg:nuget/log4net@3.4.0",
+      "installed_version": "3.4.0",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "test/Sentry.Log4Net.V3.Tests/Sentry.Log4Net.V3.Tests.csproj",
+      "line": 19
+    },
+    {
+      "id": "GHSA-g956-ph29-3vq5",
+      "package": "log4net",
+      "purl": "pkg:nuget/log4net@3.4.0",
+      "installed_version": "3.4.0",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "test/Sentry.Log4Net.V3.Tests/Sentry.Log4Net.V3.Tests.csproj",
+      "line": 19
+    },
+    {
+      "id": "GHSA-j8mm-w573-8v6c",
+      "package": "log4net",
+      "purl": "pkg:nuget/log4net@3.4.0",
+      "installed_version": "3.4.0",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "test/Sentry.Log4Net.V3.Tests/Sentry.Log4Net.V3.Tests.csproj",
+      "line": 19
+    },
+    {
+      "id": "GHSA-jqh7-qm7m-vcgg",
+      "package": "log4net",
+      "purl": "pkg:nuget/log4net@3.4.0",
+      "installed_version": "3.4.0",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "test/Sentry.Log4Net.V3.Tests/Sentry.Log4Net.V3.Tests.csproj",
+      "line": 19
+    },
+    {
+      "id": "GHSA-qwr2-h49j-j5m8",
+      "package": "log4net",
+      "purl": "pkg:nuget/log4net@3.4.0",
+      "installed_version": "3.4.0",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "test/Sentry.Log4Net.V3.Tests/Sentry.Log4Net.V3.Tests.csproj",
+      "line": 19
+    },
+    {
+      "id": "GHSA-r5vq-477m-wcfc",
+      "package": "log4net",
+      "purl": "pkg:nuget/log4net@3.4.0",
+      "installed_version": "3.4.0",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "test/Sentry.Log4Net.V3.Tests/Sentry.Log4Net.V3.Tests.csproj",
+      "line": 19
+    },
+    {
+      "id": "GHSA-r886-mf8r-26c7",
+      "package": "log4net",
+      "purl": "pkg:nuget/log4net@3.4.0",
+      "installed_version": "3.4.0",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "test/Sentry.Log4Net.V3.Tests/Sentry.Log4Net.V3.Tests.csproj",
+      "line": 19
+    },
+    {
+      "id": "GHSA-wf3f-44xg-jxj3",
+      "package": "log4net",
+      "purl": "pkg:nuget/log4net@3.4.0",
+      "installed_version": "3.4.0",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "test/Sentry.Log4Net.V3.Tests/Sentry.Log4Net.V3.Tests.csproj",
+      "line": 19
     }
   ],
   "secrets": [
@@ -9485,7 +9822,7 @@
       "rule_id": "ATRUSS-ARCH-005",
       "type": "COMPLEXITY_THRESHOLD",
       "severity": "MEDIUM",
-      "message": "Repository duplication_pct (88.75) exceeds policy threshold (15.0).",
+      "message": "Repository duplication_pct (88.77) exceeds policy threshold (15.0).",
       "source_component": "src/Sentry/Internal/Extensions/JsonExtensions.cs",
       "target_component": "duplication_pct",
       "source_layer": "REPOSITORY",

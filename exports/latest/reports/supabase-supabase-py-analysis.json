@@ -1,18 +1,18 @@
 {
   "repository": "supabase/supabase-py",
-  "sha": "0e7d8bd9dcf4d8043459dcd860d60a04f3ffebbd",
+  "sha": "9a40c2feab544c59a9b260846e08195f6160acdc",
   "ecosystem": "Python",
   "metrics": {
-    "files_analyzed": 408,
-    "loc": 107325,
-    "sloc": 87667,
-    "component_count": 275,
+    "files_analyzed": 411,
+    "loc": 108753,
+    "sloc": 88818,
+    "component_count": 276,
     "avg_cyclomatic_complexity": 1.5,
     "max_cyclomatic_complexity": 26,
     "ast_engine": "tree-sitter",
     "avg_cognitive_complexity": 0.6,
     "max_cognitive_complexity": 53,
-    "duplication_pct": 87.89,
+    "duplication_pct": 88.02,
     "dead_code_count": 19,
     "dead_code_symbols": [
       {
@@ -23,7 +23,7 @@
       {
         "name": "_realtime_filter",
         "file": "src/postgrest/src/postgrest/filter.py",
-        "line": 1167
+        "line": 1171
       },
       {
         "name": "_projected_table",
@@ -38,17 +38,17 @@
       {
         "name": "_receive",
         "file": "src/realtime/src/realtime/channel.py",
-        "line": 484
+        "line": 497
       },
       {
         "name": "_on_connection_lost",
         "file": "src/realtime/src/realtime/channel.py",
-        "line": 594
+        "line": 608
       },
       {
         "name": "_on_client_stopped",
         "file": "src/realtime/src/realtime/channel.py",
-        "line": 602
+        "line": 616
       },
       {
         "name": "_close_if_unused",
@@ -103,20 +103,26 @@
       {
         "name": "_metadata",
         "file": "src/realtime/src/realtime/types.py",
-        "line": 267
+        "line": 265
       },
       {
         "name": "_query",
         "file": "src/realtime/src/realtime/types.py",
-        "line": 270
+        "line": 268
       }
     ],
     "file_complexities": [
       {
         "file": "src/typegen/src/supabase_typegen/_generator.py",
-        "loc": 1929,
-        "cyclomatic": 270,
-        "cognitive": 308
+        "loc": 1954,
+        "cyclomatic": 274,
+        "cognitive": 312
+      },
+      {
+        "file": "src/realtime/src/realtime/channel.py",
+        "loc": 1775,
+        "cyclomatic": 205,
+        "cognitive": 271
       },
       {
         "file": "src/auth/src/supabase_auth/client.py",
@@ -125,28 +131,22 @@
         "cognitive": 253
       },
       {
-        "file": "src/realtime/src/realtime/channel.py",
-        "loc": 1697,
-        "cyclomatic": 185,
-        "cognitive": 248
+        "file": "src/postgrest/src/postgrest/request_builder.py",
+        "loc": 2317,
+        "cyclomatic": 147,
+        "cognitive": 152
       },
       {
-        "file": "src/postgrest/src/postgrest/request_builder.py",
-        "loc": 2309,
-        "cyclomatic": 146,
-        "cognitive": 151
+        "file": "src/storage/src/storage3/resumable.py",
+        "loc": 744,
+        "cyclomatic": 108,
+        "cognitive": 147
       },
       {
         "file": "src/realtime/src/realtime/client.py",
         "loc": 887,
         "cyclomatic": 120,
         "cognitive": 143
-      },
-      {
-        "file": "src/storage/src/storage3/resumable.py",
-        "loc": 736,
-        "cyclomatic": 103,
-        "cognitive": 142
       },
       {
         "file": "src/utils/src/supabase_utils/http/io.py",
@@ -168,7 +168,7 @@
       },
       {
         "file": "src/auth/src/supabase_auth/session.py",
-        "loc": 728,
+        "loc": 729,
         "cyclomatic": 75,
         "cognitive": 77
       },
@@ -192,9 +192,9 @@
       },
       {
         "file": "src/storage/src/storage3/file_api.py",
-        "loc": 1368,
-        "cyclomatic": 62,
-        "cognitive": 66
+        "loc": 1381,
+        "cyclomatic": 64,
+        "cognitive": 68
       },
       {
         "file": "src/auth/src/supabase_auth/helpers.py",
@@ -204,9 +204,9 @@
       },
       {
         "file": "src/supabase/src/supabase/client.py",
-        "loc": 1466,
-        "cyclomatic": 67,
-        "cognitive": 62
+        "loc": 1447,
+        "cyclomatic": 66,
+        "cognitive": 63
       },
       {
         "file": "src/storage/src/storage3/download.py",
@@ -222,8 +222,14 @@
       },
       {
         "file": "src/postgrest/src/postgrest/filter.py",
-        "loc": 1384,
+        "loc": 1389,
         "cyclomatic": 74,
+        "cognitive": 50
+      },
+      {
+        "file": "src/postgrest/src/postgrest/utils.py",
+        "loc": 372,
+        "cyclomatic": 55,
         "cognitive": 50
       },
       {
@@ -239,14 +245,8 @@
         "cognitive": 42
       },
       {
-        "file": "src/postgrest/src/postgrest/utils.py",
-        "loc": 328,
-        "cyclomatic": 47,
-        "cognitive": 41
-      },
-      {
         "file": "src/storage/tests/test_resumable.py",
-        "loc": 928,
+        "loc": 954,
         "cyclomatic": 31,
         "cognitive": 41
       },
@@ -765,7 +765,7 @@
         "confidence": 1.0
       }
     ],
-    "test_file_count": 289,
+    "test_file_count": 291,
     "framework": "FastAPI",
     "fitness_passed": false,
     "fitness_violation_count": 63
@@ -1181,7 +1181,7 @@
               }
             },
             {
-              "uses": "googleapis/release-please-action@668c1de704f17c706ec89857d41bc761a4835d9a",
+              "uses": "googleapis/release-please-action@551209b7dd10cb61b2fbcdce28aa097d1e689759",
               "id": "release",
               "with": {
                 "token": "${{ steps.app-token.outputs.token }}",
@@ -1721,6 +1721,73 @@
       }
     },
     {
+      "id": "no-ai-attribution.yml",
+      "path": ".github/workflows/no-ai-attribution.yml",
+      "name": "No AI Attribution",
+      "triggers": [
+        "pull_request"
+      ],
+      "jobs": {
+        "main": {
+          "name": "Check for AI attribution",
+          "runs-on": "ubuntu-latest",
+          "steps": [
+            {
+              "uses": "bluefireteam/no-ai-attribution-action@d78eff8bf370f93e5cf8bff8c83996dfada16317"
+            }
+          ]
+        }
+      },
+      "job_nodes": [
+        {
+          "id": "main",
+          "name": "Check for AI attribution",
+          "runner": "ubuntu-latest",
+          "steps_count": 1,
+          "needs": [],
+          "environment": null
+        }
+      ],
+      "dag_metrics": {
+        "node_count": 1,
+        "edge_count": 0,
+        "is_valid_dag": true,
+        "max_depth": 0
+      },
+      "findings": [
+        "[LOW] NO_TIMEOUT: Job 'main' omits 'timeout-minutes', risking 360-minute hung runners."
+      ],
+      "anti_patterns": [
+        {
+          "rule_id": "ATRUSS-PIPE-012",
+          "type": "NO_TIMEOUT",
+          "severity": "LOW",
+          "message": "Job 'main' omits 'timeout-minutes', risking 360-minute hung runners.",
+          "entity_type": "PIPELINE",
+          "file_source": ".github/workflows/no-ai-attribution.yml",
+          "start_line": 17,
+          "end_line": 21,
+          "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
+        }
+      ],
+      "cross_workflow_edges": [],
+      "blast_radius": {
+        "betweenness_centrality": {
+          "main": 0.0
+        },
+        "pagerank": {
+          "main": 1.0
+        },
+        "downstream_impact": {
+          "main": []
+        },
+        "critical_nodes": [
+          "main"
+        ],
+        "max_blast_radius": 0
+      }
+    },
+    {
       "id": "reject-external-main-prs.yml",
       "path": ".github/workflows/reject-external-main-prs.yml",
       "name": "Reject External PRs to main",
@@ -1879,7 +1946,7 @@
             "contents": "write",
             "pull-requests": "write"
           },
-          "uses": "supabase/sdk/.github/workflows/sync-sdk-compliance.yml@263260ca8193428d7711df2b40feb7a7942270f5",
+          "uses": "supabase/sdk/.github/workflows/sync-sdk-compliance.yml@7a6f2fabf08cbb4a1e80174521d01985a92d01fd",
           "secrets": {
             "client-id": "${{ secrets.GH_APP_ID }}",
             "private-key": "${{ secrets.GH_APP_PRIVATE_KEY }}"
@@ -1938,7 +2005,7 @@
       ],
       "jobs": {
         "validate": {
-          "uses": "supabase/sdk/.github/workflows/validate-sdk-compliance-python.yml@263260ca8193428d7711df2b40feb7a7942270f5"
+          "uses": "supabase/sdk/.github/workflows/validate-sdk-compliance-python.yml@7a6f2fabf08cbb4a1e80174521d01985a92d01fd"
         }
       },
       "job_nodes": [
@@ -2828,6 +2895,13 @@
       "name": "StrictItemRow",
       "type": "DATA_ACCESS_LAYER",
       "file": "src/postgrest/tests/test_derived_expression.py",
+      "ecosystem": "python",
+      "dependencies": []
+    },
+    {
+      "name": "EventsRow",
+      "type": "DATA_ACCESS_LAYER",
+      "file": "src/postgrest/tests/test_infinity.py",
       "ecosystem": "python",
       "dependencies": []
     },
@@ -4255,24 +4329,24 @@
     }
   ],
   "scorecard": {
-    "overall_score": 42.3,
+    "overall_score": 41.82,
     "overall_grade": "F",
-    "technical_debt_score": 57.7,
-    "remediation_hours": 241.25,
+    "technical_debt_score": 58.18,
+    "remediation_hours": 242.9,
     "dimensions": {
       "code_quality": {
         "name": "Code Quality",
         "score": 38.5,
         "grade": "F",
         "weight": 0.2,
-        "details": "avg_cc=1.50, max_cc=26, duplication=87.89%, dead_code=19"
+        "details": "avg_cc=1.50, max_cc=26, duplication=88.02%, dead_code=19"
       },
       "security": {
         "name": "Security",
         "score": 0.0,
         "grade": "F",
         "weight": 0.2,
-        "details": "vulnerabilities=6, secrets=8, pipeline_security_findings=0"
+        "details": "vulnerabilities=7, secrets=8, pipeline_security_findings=0"
       },
       "maintainability": {
         "name": "Maintainability",
@@ -4290,17 +4364,17 @@
       },
       "dependency_health": {
         "name": "Dependency Health",
-        "score": 97.7,
+        "score": 97.49,
         "grade": "A",
         "weight": 0.15,
-        "details": "dependencies=239, outdated=0, vulnerable=11, has_lockfile=True"
+        "details": "dependencies=239, outdated=0, vulnerable=12, has_lockfile=True"
       },
       "pipeline_health": {
         "name": "Pipeline Health",
-        "score": 63.0,
+        "score": 60.0,
         "grade": "D",
         "weight": 0.15,
-        "details": "workflows=7, operational_antipatterns=13, parallel_branches=True"
+        "details": "workflows=8, operational_antipatterns=14, parallel_branches=True"
       }
     }
   },
@@ -4437,9 +4511,9 @@
     },
     {
       "name": "oxfmt",
-      "version": "0.82.0",
+      "version": "0.83.0",
       "ecosystem": "npm",
-      "purl": "pkg:npm/oxfmt@0.82.0",
+      "purl": "pkg:npm/oxfmt@0.83.0",
       "manifest_file": "package.json",
       "line": 11,
       "is_direct": true,
@@ -4505,9 +4579,9 @@
     },
     {
       "name": "supabase_utils",
-      "version": "3.0.0-a6",
+      "version": "3.0.0-a7",
       "ecosystem": "PyPI",
-      "purl": "pkg:pypi/supabase-utils@3.0.0-a6",
+      "purl": "pkg:pypi/supabase-utils@3.0.0-a7",
       "manifest_file": "src/auth/pyproject.toml",
       "line": 26,
       "is_direct": true,
@@ -4700,9 +4774,9 @@
     },
     {
       "name": "supabase-utils",
-      "version": "3.0.0-a6",
+      "version": "3.0.0-a7",
       "ecosystem": "PyPI",
-      "purl": "pkg:pypi/supabase-utils@3.0.0-a6",
+      "purl": "pkg:pypi/supabase-utils@3.0.0-a7",
       "manifest_file": "src/functions/pyproject.toml",
       "line": 26,
       "is_direct": true,
@@ -4869,9 +4943,9 @@
     },
     {
       "name": "supabase_utils",
-      "version": "3.0.0-a6",
+      "version": "3.0.0-a7",
       "ecosystem": "PyPI",
-      "purl": "pkg:pypi/supabase-utils@3.0.0-a6",
+      "purl": "pkg:pypi/supabase-utils@3.0.0-a7",
       "manifest_file": "src/postgrest/pyproject.toml",
       "line": 30,
       "is_direct": true,
@@ -5093,9 +5167,9 @@
     },
     {
       "name": "postgrest",
-      "version": "3.0.0-a6",
+      "version": "3.0.0-a7",
       "ecosystem": "PyPI",
-      "purl": "pkg:pypi/postgrest@3.0.0-a6",
+      "purl": "pkg:pypi/postgrest@3.0.0-a7",
       "manifest_file": "src/realtime/pyproject.toml",
       "line": 25,
       "is_direct": true,
@@ -5106,9 +5180,9 @@
     },
     {
       "name": "supabase_utils",
-      "version": "3.0.0-a6",
+      "version": "3.0.0-a7",
       "ecosystem": "PyPI",
-      "purl": "pkg:pypi/supabase-utils@3.0.0-a6",
+      "purl": "pkg:pypi/supabase-utils@3.0.0-a7",
       "manifest_file": "src/realtime/pyproject.toml",
       "line": 26,
       "is_direct": true,
@@ -5327,9 +5401,9 @@
     },
     {
       "name": "supabase_utils",
-      "version": "3.0.0-a6",
+      "version": "3.0.0-a7",
       "ecosystem": "PyPI",
-      "purl": "pkg:pypi/supabase-utils@3.0.0-a6",
+      "purl": "pkg:pypi/supabase-utils@3.0.0-a7",
       "manifest_file": "src/storage/pyproject.toml",
       "line": 31,
       "is_direct": true,
@@ -5457,9 +5531,9 @@
     },
     {
       "name": "realtime",
-      "version": "3.0.0-a6",
+      "version": "3.0.0-a7",
       "ecosystem": "PyPI",
-      "purl": "pkg:pypi/realtime@3.0.0-a6",
+      "purl": "pkg:pypi/realtime@3.0.0-a7",
       "manifest_file": "src/supabase/pyproject.toml",
       "line": 29,
       "is_direct": true,
@@ -5470,9 +5544,9 @@
     },
     {
       "name": "supabase_functions",
-      "version": "3.0.0-a6",
+      "version": "3.0.0-a7",
       "ecosystem": "PyPI",
-      "purl": "pkg:pypi/supabase-functions@3.0.0-a6",
+      "purl": "pkg:pypi/supabase-functions@3.0.0-a7",
       "manifest_file": "src/supabase/pyproject.toml",
       "line": 30,
       "is_direct": true,
@@ -5483,9 +5557,9 @@
     },
     {
       "name": "storage3",
-      "version": "3.0.0-a6",
+      "version": "3.0.0-a7",
       "ecosystem": "PyPI",
-      "purl": "pkg:pypi/storage3@3.0.0-a6",
+      "purl": "pkg:pypi/storage3@3.0.0-a7",
       "manifest_file": "src/supabase/pyproject.toml",
       "line": 31,
       "is_direct": true,
@@ -5496,9 +5570,9 @@
     },
     {
       "name": "supabase_auth",
-      "version": "3.0.0-a6",
+      "version": "3.0.0-a7",
       "ecosystem": "PyPI",
-      "purl": "pkg:pypi/supabase-auth@3.0.0-a6",
+      "purl": "pkg:pypi/supabase-auth@3.0.0-a7",
       "manifest_file": "src/supabase/pyproject.toml",
       "line": 32,
       "is_direct": true,
@@ -5509,9 +5583,9 @@
     },
     {
       "name": "supabase_utils",
-      "version": "3.0.0-a6",
+      "version": "3.0.0-a7",
       "ecosystem": "PyPI",
-      "purl": "pkg:pypi/supabase-utils@3.0.0-a6",
+      "purl": "pkg:pypi/supabase-utils@3.0.0-a7",
       "manifest_file": "src/supabase/pyproject.toml",
       "line": 33,
       "is_direct": true,
@@ -5522,9 +5596,9 @@
     },
     {
       "name": "postgrest",
-      "version": "3.0.0-a6",
+      "version": "3.0.0-a7",
       "ecosystem": "PyPI",
-      "purl": "pkg:pypi/postgrest@3.0.0-a6",
+      "purl": "pkg:pypi/postgrest@3.0.0-a7",
       "manifest_file": "src/supabase/pyproject.toml",
       "line": 34,
       "is_direct": true,
@@ -5720,9 +5794,9 @@
     },
     {
       "name": "supabase",
-      "version": "3.0.0-a6",
+      "version": "3.0.0-a7",
       "ecosystem": "PyPI",
-      "purl": "pkg:pypi/supabase@3.0.0-a6",
+      "purl": "pkg:pypi/supabase@3.0.0-a7",
       "manifest_file": "src/typegen/pyproject.toml",
       "line": 22,
       "is_direct": true,
@@ -5759,9 +5833,9 @@
     },
     {
       "name": "postgrest",
-      "version": "3.0.0-a6",
+      "version": "3.0.0-a7",
       "ecosystem": "PyPI",
-      "purl": "pkg:pypi/postgrest@3.0.0-a6",
+      "purl": "pkg:pypi/postgrest@3.0.0-a7",
       "manifest_file": "src/typegen/pyproject.toml",
       "line": 34,
       "is_direct": true,
@@ -5772,9 +5846,9 @@
     },
     {
       "name": "supabase_utils",
-      "version": "3.0.0-a6",
+      "version": "3.0.0-a7",
       "ecosystem": "PyPI",
-      "purl": "pkg:pypi/supabase-utils@3.0.0-a6",
+      "purl": "pkg:pypi/supabase-utils@3.0.0-a7",
       "manifest_file": "src/typegen/pyproject.toml",
       "line": 35,
       "is_direct": true,
@@ -6656,9 +6730,9 @@
     },
     {
       "name": "postgrest",
-      "version": "3.0.0-a6",
+      "version": "3.0.0-a7",
       "ecosystem": "PyPI",
-      "purl": "pkg:pypi/postgrest@3.0.0-a6",
+      "purl": "pkg:pypi/postgrest@3.0.0-a7",
       "manifest_file": "uv.lock",
       "line": 1485,
       "is_direct": false,
@@ -7020,9 +7094,9 @@
     },
     {
       "name": "realtime",
-      "version": "3.0.0-a6",
+      "version": "3.0.0-a7",
       "ecosystem": "PyPI",
-      "purl": "pkg:pypi/realtime@3.0.0-a6",
+      "purl": "pkg:pypi/realtime@3.0.0-a7",
       "manifest_file": "uv.lock",
       "line": 2257,
       "is_direct": false,
@@ -7111,9 +7185,9 @@
     },
     {
       "name": "storage3",
-      "version": "3.0.0-a6",
+      "version": "3.0.0-a7",
       "ecosystem": "PyPI",
-      "purl": "pkg:pypi/storage3@3.0.0-a6",
+      "purl": "pkg:pypi/storage3@3.0.0-a7",
       "manifest_file": "uv.lock",
       "line": 2425,
       "is_direct": false,
@@ -7137,9 +7211,9 @@
     },
     {
       "name": "supabase",
-      "version": "3.0.0-a6",
+      "version": "3.0.0-a7",
       "ecosystem": "PyPI",
-      "purl": "pkg:pypi/supabase@3.0.0-a6",
+      "purl": "pkg:pypi/supabase@3.0.0-a7",
       "manifest_file": "uv.lock",
       "line": 2529,
       "is_direct": false,
@@ -7150,9 +7224,9 @@
     },
     {
       "name": "supabase-auth",
-      "version": "3.0.0-a6",
+      "version": "3.0.0-a7",
       "ecosystem": "PyPI",
-      "purl": "pkg:pypi/supabase-auth@3.0.0-a6",
+      "purl": "pkg:pypi/supabase-auth@3.0.0-a7",
       "manifest_file": "uv.lock",
       "line": 2631,
       "is_direct": false,
@@ -7163,9 +7237,9 @@
     },
     {
       "name": "supabase-functions",
-      "version": "3.0.0-a6",
+      "version": "3.0.0-a7",
       "ecosystem": "PyPI",
-      "purl": "pkg:pypi/supabase-functions@3.0.0-a6",
+      "purl": "pkg:pypi/supabase-functions@3.0.0-a7",
       "manifest_file": "uv.lock",
       "line": 2720,
       "is_direct": false,
@@ -7176,9 +7250,9 @@
     },
     {
       "name": "supabase-typegen",
-      "version": "3.0.0-a6",
+      "version": "3.0.0-a7",
       "ecosystem": "PyPI",
-      "purl": "pkg:pypi/supabase-typegen@3.0.0-a6",
+      "purl": "pkg:pypi/supabase-typegen@3.0.0-a7",
       "manifest_file": "uv.lock",
       "line": 2793,
       "is_direct": false,
@@ -7189,9 +7263,9 @@
     },
     {
       "name": "supabase-utils",
-      "version": "3.0.0-a6",
+      "version": "3.0.0-a7",
       "ecosystem": "PyPI",
-      "purl": "pkg:pypi/supabase-utils@3.0.0-a6",
+      "purl": "pkg:pypi/supabase-utils@3.0.0-a7",
       "manifest_file": "uv.lock",
       "line": 2864,
       "is_direct": false,
@@ -7289,7 +7363,9 @@
       "license": null,
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "GHSA-8g3h-c45c-7pg3"
+      ]
     },
     {
       "name": "unasync",
@@ -7500,6 +7576,19 @@
       "reachability": "UNREACHABLE_DORMANT",
       "manifest_file": "src/supabase/pyproject.toml",
       "line": 47
+    },
+    {
+      "id": "GHSA-8g3h-c45c-7pg3",
+      "package": "ujson",
+      "purl": "pkg:pypi/ujson@5.13.0",
+      "installed_version": "5.13.0",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "uv.lock",
+      "line": 3017
     }
   ],
   "secrets": [
@@ -8377,7 +8466,7 @@
       "rule_id": "ATRUSS-ARCH-005",
       "type": "COMPLEXITY_THRESHOLD",
       "severity": "MEDIUM",
-      "message": "Repository duplication_pct (87.89) exceeds policy threshold (15.0).",
+      "message": "Repository duplication_pct (88.02) exceeds policy threshold (15.0).",
       "source_component": "src/typegen/src/supabase_typegen/_generator.py",
       "target_component": "duplication_pct",
       "source_layer": "REPOSITORY",

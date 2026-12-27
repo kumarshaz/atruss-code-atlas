@@ -6,7 +6,7 @@ description: Arc42 and Pipeline report for argoproj/argoproj-deployments
 # Repository Architecture Analysis: argoproj/argoproj-deployments
 
 ## Metadata
-- **SHA**: `05c35bc493a5a22a5ad78d2f125f583d8710c179`
+- **SHA**: `65b96bf7ebc88a61de02fa68683516c39cf3a07e`
 - **Primary Ecosystem**: Container / Helm / IaC
 
 ## Quality Metrics
@@ -32,7 +32,7 @@ description: Arc42 and Pipeline report for argoproj/argoproj-deployments
 
 ## Context
 - **Repository**: `argoproj/argoproj-deployments`
-- **SHA**: `05c35bc493a5a22a5ad78d2f125f583d8710c179`
+- **SHA**: `65b96bf7ebc88a61de02fa68683516c39cf3a07e`
 - **Ecosystem**: Container / Helm / IaC
 - **Framework**: Helm Chart
 
@@ -191,6 +191,7 @@ flowchart LR
     classDef atlasJob fill:#171c22,stroke:#8d9199,stroke-width:1px,color:#dfe3eb
     classDef atlasTarget fill:#005227,stroke:#8bd99b,stroke-width:1.5px,color:#a7f6b6
     subgraph code_modules["Code Modules"]
+        mod_argo_workflows["argo-workflows"]:::atlasCategory
         mod_argoproj["argoproj"]:::atlasCategory
         mod_external_dns["external-dns"]:::atlasCategory
     end
@@ -207,6 +208,7 @@ flowchart LR
         art_infrastructure_terraform_gcp_user_access_providers_tf["infrastructure/terraform/gcp/user-access/providers.tf"]:::atlasWorkflow
         art_infrastructure_terraform_gcp_user_access_terraform_tf["infrastructure/terraform/gcp/user-access/terraform.tf"]:::atlasWorkflow
     end
+    mod_argo_workflows -->|PACKAGED_BY| art_infrastructure_terraform_gcp_network_main_tf
     mod_argoproj -->|PACKAGED_BY| art_infrastructure_terraform_gcp_gke_providers_tf
     mod_argoproj -->|PACKAGED_BY| art_infrastructure_terraform_gcp_gke_terraform_tf
     mod_argoproj -->|PACKAGED_BY| art_infrastructure_terraform_gcp_network_main_tf
@@ -221,6 +223,7 @@ flowchart LR
     mod_external_dns -->|PACKAGED_BY| art_infrastructure_terraform_gcp_network_main_tf
 ```
 
+- `argo-workflows` (code_module) --[PACKAGED_BY]--> `infrastructure/terraform/gcp/network/main.tf` (iac)
 - `argoproj` (code_module) --[PACKAGED_BY]--> `infrastructure/terraform/gcp/gke/providers.tf` (iac)
 - `argoproj` (code_module) --[PACKAGED_BY]--> `infrastructure/terraform/gcp/gke/terraform.tf` (iac)
 - `argoproj` (code_module) --[PACKAGED_BY]--> `infrastructure/terraform/gcp/network/main.tf` (iac)

@@ -1,18 +1,18 @@
 {
   "repository": "getsentry/sentry-java",
-  "sha": "3b397e1550a2036c05d1b4ffd22562d8d154b130",
+  "sha": "819f6bb5a309808ef2af794f5edb670863cb735b",
   "ecosystem": "Java",
   "metrics": {
     "files_analyzed": 2469,
-    "loc": 404125,
-    "sloc": 319050,
+    "loc": 404373,
+    "sloc": 319233,
     "component_count": 344,
     "avg_cyclomatic_complexity": 3.08,
     "max_cyclomatic_complexity": 256,
     "ast_engine": "tree-sitter",
     "avg_cognitive_complexity": 1.82,
     "max_cognitive_complexity": 174,
-    "duplication_pct": 90.49,
+    "duplication_pct": 90.5,
     "dead_code_count": 78,
     "dead_code_symbols": [
       {
@@ -118,12 +118,12 @@
       {
         "name": "LifecycleWatcher",
         "file": "sentry-android-core/src/main/java/io/sentry/android/core/LifecycleWatcher.java",
-        "line": 17
+        "line": 18
       },
       {
         "name": "getEndSessionFuture",
         "file": "sentry-android-core/src/main/java/io/sentry/android/core/LifecycleWatcher.java",
-        "line": 160
+        "line": 162
       },
       {
         "name": "MainLooperHandler",
@@ -281,9 +281,9 @@
       },
       {
         "file": "sentry/src/main/java/io/sentry/Scopes.java",
-        "loc": 1316,
-        "cyclomatic": 118,
-        "cognitive": 219
+        "loc": 1310,
+        "cyclomatic": 117,
+        "cognitive": 217
       },
       {
         "file": "sentry-android-core/src/main/java/io/sentry/android/core/ActivityLifecycleIntegration.java",
@@ -293,7 +293,7 @@
       },
       {
         "file": "sentry/src/main/java/io/sentry/SentryOptions.java",
-        "loc": 4331,
+        "loc": 4329,
         "cyclomatic": 162,
         "cognitive": 199
       },
@@ -335,15 +335,15 @@
       },
       {
         "file": "sentry/src/main/java/io/sentry/SentryTracer.java",
-        "loc": 1151,
+        "loc": 1148,
         "cyclomatic": 90,
         "cognitive": 130
       },
       {
         "file": "sentry/src/main/java/io/sentry/Scope.java",
-        "loc": 1354,
-        "cyclomatic": 91,
-        "cognitive": 125
+        "loc": 1365,
+        "cyclomatic": 93,
+        "cognitive": 128
       },
       {
         "file": "build-logic/src/main/kotlin/io/sentry/gradle/MergeSpringMetadataAction.kt",
@@ -359,9 +359,9 @@
       },
       {
         "file": "sentry/src/main/java/io/sentry/Sentry.java",
-        "loc": 1556,
-        "cyclomatic": 73,
-        "cognitive": 113
+        "loc": 1550,
+        "cyclomatic": 72,
+        "cognitive": 111
       },
       {
         "file": "sentry/src/main/java/io/sentry/OutboxSender.java",
@@ -377,7 +377,7 @@
       },
       {
         "file": "sentry-android-ndk-outproc/src/main/java/io/sentry/android/ndk/outproc/SentryNdkCrashService.java",
-        "loc": 876,
+        "loc": 877,
         "cyclomatic": 87,
         "cognitive": 107
       },
@@ -1753,7 +1753,7 @@
             },
             {
               "name": "Initialize CodeQL",
-              "uses": "github/codeql-action/init@819595899d1cfe1cc8699600736abce75d59edb3",
+              "uses": "github/codeql-action/init@536ab0cf61cdc964bbc218ac93b5274e7c297b2c",
               "with": {
                 "languages": "java"
               }
@@ -1764,7 +1764,7 @@
             },
             {
               "name": "Perform CodeQL Analysis",
-              "uses": "github/codeql-action/analyze@819595899d1cfe1cc8699600736abce75d59edb3"
+              "uses": "github/codeql-action/analyze@536ab0cf61cdc964bbc218ac93b5274e7c297b2c"
             }
           ]
         }
@@ -2931,52 +2931,12 @@
           },
           "steps": [
             {
-              "name": "Get a token for the classifiers repository",
-              "id": "app",
-              "uses": "actions/create-github-app-token@f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc",
+              "uses": "getsentry/github-workflows/pr-classifiers@81aaeda66dce00e85113047badc5581f5a8f5540",
               "with": {
-                "client-id": "${{ vars.CLASSIFIERS_APP_CLIENT_ID }}",
-                "private-key": "${{ secrets.CLASSIFIERS_APP_KEY }}",
-                "repositories": "classifiers",
-                "permission-contents": "read"
-              }
-            },
-            {
-              "name": "Fetch the classifiers",
-              "uses": "actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
-              "with": {
-                "repository": "getsentry/classifiers",
-                "ref": "e9cc499bbf218d6166d201a895f7bed206a92c60",
-                "token": "${{ steps.app.outputs.token }}",
-                "path": ".classifiers",
-                "persist-credentials": false
-              }
-            },
-            {
-              "name": "Classify the pull request",
-              "id": "classify",
-              "uses": "./.classifiers/actions/pr",
-              "env": {
-                "AI_GATEWAY_API_KEY": "${{ secrets.AI_GATEWAY_API_KEY }}"
-              },
-              "with": {
-                "repo": "${{ github.repository }}",
-                "pr-number": "${{ github.event.pull_request.number }}",
-                "expected-head-sha": "${{ github.event.pull_request.head.sha }}",
-                "result-path": "pr-classifiers-result.json",
-                "publish-label": true,
+                "app-client-id": "${{ vars.CLASSIFIERS_APP_CLIENT_ID }}",
+                "app-private-key": "${{ secrets.CLASSIFIERS_APP_KEY }}",
+                "ai-gateway-api-key": "${{ secrets.AI_GATEWAY_API_KEY }}",
                 "publish-comment": true
-              }
-            },
-            {
-              "name": "Upload the result",
-              "if": "always()",
-              "uses": "actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9",
-              "with": {
-                "name": "pr-classifiers-${{ github.event.pull_request.number }}",
-                "path": "pr-classifiers-result.json",
-                "if-no-files-found": "warn",
-                "retention-days": 30
               }
             }
           ]
@@ -2987,7 +2947,7 @@
           "id": "classify",
           "name": "PR classifiers",
           "runner": "ubuntu-latest",
-          "steps_count": 4,
+          "steps_count": 1,
           "needs": [],
           "environment": null
         }
@@ -3268,7 +3228,7 @@
             {
               "name": "Get auth token",
               "id": "token",
-              "uses": "actions/create-github-app-token@f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc",
+              "uses": "actions/create-github-app-token@acaece7d8da19e4b5d04e168913c70a76932682e",
               "with": {
                 "app-id": "${{ vars.SENTRY_RELEASE_BOT_CLIENT_ID }}",
                 "private-key": "${{ secrets.SENTRY_RELEASE_BOT_PRIVATE_KEY }}"
@@ -3283,7 +3243,7 @@
             },
             {
               "name": "Prepare release",
-              "uses": "getsentry/craft@354e856e32aa8e93553639cd4cc532cdaa03a6cb",
+              "uses": "getsentry/craft@ba9fb340eadd3a14fb05f73167fef9d35e28ca66",
               "env": {
                 "GITHUB_TOKEN": "${{ steps.token.outputs.token }}"
               },
@@ -4020,7 +3980,7 @@
               "name": "Get Warden app token",
               "id": "app-token",
               "if": "${{ always() && steps.warden-analyze.outputs.findings-file != '' }}",
-              "uses": "actions/create-github-app-token@f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc",
+              "uses": "actions/create-github-app-token@acaece7d8da19e4b5d04e168913c70a76932682e",
               "with": {
                 "app-id": "${{ secrets.WARDEN_APP_ID }}",
                 "private-key": "${{ secrets.WARDEN_PRIVATE_KEY }}",
@@ -6875,21 +6835,21 @@
     "overall_score": 28.68,
     "overall_grade": "F",
     "technical_debt_score": 71.32,
-    "remediation_hours": 403.43,
+    "remediation_hours": 412.43,
     "dimensions": {
       "code_quality": {
         "name": "Code Quality",
         "score": 29.68,
         "grade": "F",
         "weight": 0.2,
-        "details": "avg_cc=3.08, max_cc=256, duplication=90.49%, dead_code=78"
+        "details": "avg_cc=3.08, max_cc=256, duplication=90.50%, dead_code=78"
       },
       "security": {
         "name": "Security",
         "score": 0.0,
         "grade": "F",
         "weight": 0.2,
-        "details": "vulnerabilities=120, secrets=0, pipeline_security_findings=28"
+        "details": "vulnerabilities=129, secrets=0, pipeline_security_findings=28"
       },
       "maintainability": {
         "name": "Maintainability",
@@ -7551,6 +7511,7 @@
         "GHSA-8wx2-9q48-vm9r",
         "GHSA-957g-f97v-vppc",
         "GHSA-cjpg-rgq5-fr37",
+        "GHSA-cqhh-73qg-8434",
         "GHSA-cx7f-g6mp-7hqm",
         "GHSA-f93f-g33r-8pcp",
         "GHSA-ff7p-jqjm-v66h",
@@ -7597,7 +7558,9 @@
         "GHSA-c4q5-6c82-3qpw",
         "GHSA-gq28-h5vg-8prx",
         "GHSA-hh32-7344-cg2f",
+        "GHSA-jvvm-h938-83p5",
         "GHSA-mf92-479x-3373",
+        "GHSA-vj7f-9q44-g5xv",
         "GHSA-x2r2-rvhq-2mqv"
       ]
     },
@@ -9088,6 +9051,7 @@
         "GHSA-8wx2-9q48-vm9r",
         "GHSA-957g-f97v-vppc",
         "GHSA-cjpg-rgq5-fr37",
+        "GHSA-cqhh-73qg-8434",
         "GHSA-cx7f-g6mp-7hqm",
         "GHSA-f93f-g33r-8pcp",
         "GHSA-ff7p-jqjm-v66h",
@@ -9134,7 +9098,9 @@
         "GHSA-c4q5-6c82-3qpw",
         "GHSA-gq28-h5vg-8prx",
         "GHSA-hh32-7344-cg2f",
+        "GHSA-jvvm-h938-83p5",
         "GHSA-mf92-479x-3373",
+        "GHSA-vj7f-9q44-g5xv",
         "GHSA-x2r2-rvhq-2mqv"
       ]
     },
@@ -9221,6 +9187,7 @@
         "GHSA-8wx2-9q48-vm9r",
         "GHSA-957g-f97v-vppc",
         "GHSA-cjpg-rgq5-fr37",
+        "GHSA-cqhh-73qg-8434",
         "GHSA-cx7f-g6mp-7hqm",
         "GHSA-f93f-g33r-8pcp",
         "GHSA-ff7p-jqjm-v66h",
@@ -9267,7 +9234,9 @@
         "GHSA-c4q5-6c82-3qpw",
         "GHSA-gq28-h5vg-8prx",
         "GHSA-hh32-7344-cg2f",
+        "GHSA-jvvm-h938-83p5",
         "GHSA-mf92-479x-3373",
+        "GHSA-vj7f-9q44-g5xv",
         "GHSA-x2r2-rvhq-2mqv"
       ]
     },
@@ -9566,6 +9535,19 @@
       "line": 36
     },
     {
+      "id": "GHSA-cqhh-73qg-8434",
+      "package": "org.springframework:spring-webmvc",
+      "purl": "pkg:maven/org.springframework/spring-webmvc",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "sentry-samples/sentry-samples-spring-7/build.gradle.kts",
+      "line": 36
+    },
+    {
       "id": "GHSA-cx7f-g6mp-7hqm",
       "package": "org.springframework:spring-webmvc",
       "purl": "pkg:maven/org.springframework/spring-webmvc",
@@ -9813,7 +9795,33 @@
       "line": 39
     },
     {
+      "id": "GHSA-jvvm-h938-83p5",
+      "package": "org.springframework.security:spring-security-web",
+      "purl": "pkg:maven/org.springframework.security/spring-security-web",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "sentry-samples/sentry-samples-spring-7/build.gradle.kts",
+      "line": 39
+    },
+    {
       "id": "GHSA-mf92-479x-3373",
+      "package": "org.springframework.security:spring-security-web",
+      "purl": "pkg:maven/org.springframework.security/spring-security-web",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "sentry-samples/sentry-samples-spring-7/build.gradle.kts",
+      "line": 39
+    },
+    {
+      "id": "GHSA-vj7f-9q44-g5xv",
       "package": "org.springframework.security:spring-security-web",
       "purl": "pkg:maven/org.springframework.security/spring-security-web",
       "installed_version": "",
@@ -10073,6 +10081,19 @@
       "line": 34
     },
     {
+      "id": "GHSA-cqhh-73qg-8434",
+      "package": "org.springframework:spring-webmvc",
+      "purl": "pkg:maven/org.springframework/spring-webmvc",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "sentry-samples/sentry-samples-spring-jakarta/build.gradle.kts",
+      "line": 34
+    },
+    {
       "id": "GHSA-cx7f-g6mp-7hqm",
       "package": "org.springframework:spring-webmvc",
       "purl": "pkg:maven/org.springframework/spring-webmvc",
@@ -10320,7 +10341,33 @@
       "line": 37
     },
     {
+      "id": "GHSA-jvvm-h938-83p5",
+      "package": "org.springframework.security:spring-security-web",
+      "purl": "pkg:maven/org.springframework.security/spring-security-web",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "sentry-samples/sentry-samples-spring-jakarta/build.gradle.kts",
+      "line": 37
+    },
+    {
       "id": "GHSA-mf92-479x-3373",
+      "package": "org.springframework.security:spring-security-web",
+      "purl": "pkg:maven/org.springframework.security/spring-security-web",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "sentry-samples/sentry-samples-spring-jakarta/build.gradle.kts",
+      "line": 37
+    },
+    {
+      "id": "GHSA-vj7f-9q44-g5xv",
       "package": "org.springframework.security:spring-security-web",
       "purl": "pkg:maven/org.springframework.security/spring-security-web",
       "installed_version": "",
@@ -10580,6 +10627,19 @@
       "line": 45
     },
     {
+      "id": "GHSA-cqhh-73qg-8434",
+      "package": "org.springframework:spring-webmvc",
+      "purl": "pkg:maven/org.springframework/spring-webmvc",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "sentry-samples/sentry-samples-spring/build.gradle.kts",
+      "line": 45
+    },
+    {
       "id": "GHSA-cx7f-g6mp-7hqm",
       "package": "org.springframework:spring-webmvc",
       "purl": "pkg:maven/org.springframework/spring-webmvc",
@@ -10827,7 +10887,33 @@
       "line": 48
     },
     {
+      "id": "GHSA-jvvm-h938-83p5",
+      "package": "org.springframework.security:spring-security-web",
+      "purl": "pkg:maven/org.springframework.security/spring-security-web",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "sentry-samples/sentry-samples-spring/build.gradle.kts",
+      "line": 48
+    },
+    {
       "id": "GHSA-mf92-479x-3373",
+      "package": "org.springframework.security:spring-security-web",
+      "purl": "pkg:maven/org.springframework.security/spring-security-web",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "sentry-samples/sentry-samples-spring/build.gradle.kts",
+      "line": 48
+    },
+    {
+      "id": "GHSA-vj7f-9q44-g5xv",
       "package": "org.springframework.security:spring-security-web",
       "purl": "pkg:maven/org.springframework.security/spring-security-web",
       "installed_version": "",
@@ -11574,7 +11660,7 @@
       "rule_id": "ATRUSS-ARCH-005",
       "type": "COMPLEXITY_THRESHOLD",
       "severity": "MEDIUM",
-      "message": "Repository duplication_pct (90.49) exceeds policy threshold (15.0).",
+      "message": "Repository duplication_pct (90.5) exceeds policy threshold (15.0).",
       "source_component": "sentry/src/main/java/io/sentry/SentryClient.java",
       "target_component": "duplication_pct",
       "source_layer": "REPOSITORY",

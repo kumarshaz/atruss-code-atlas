@@ -6,7 +6,7 @@ description: Arc42 and Pipeline report for TryGhost/Starter
 # Repository Architecture Analysis: TryGhost/Starter
 
 ## Metadata
-- **SHA**: `2305cbb110a9c4d4219aa09bb4fbdb79728a606b`
+- **SHA**: `8769133d8fc8fd95f9ff1c4a5191af29ca1d6e5a`
 - **Primary Ecosystem**: JavaScript/TypeScript
 
 ## Quality Metrics
@@ -32,7 +32,7 @@ description: Arc42 and Pipeline report for TryGhost/Starter
 
 ## Context
 - **Repository**: `TryGhost/Starter`
-- **SHA**: `2305cbb110a9c4d4219aa09bb4fbdb79728a606b`
+- **SHA**: `8769133d8fc8fd95f9ff1c4a5191af29ca1d6e5a`
 - **Ecosystem**: JavaScript/TypeScript
 - **Framework**: Unknown
 
@@ -78,7 +78,7 @@ graph TD;
 - **Dependencies Parsed**: 14 | **Vulnerabilities**: 0 | **Secrets**: 0
 
 ### Inventory Sample
-- `@babel/core` `8.1.8` (npm, `package.json`)
+- `@babel/core` `8.1.9` (npm, `package.json`)
 - `@babel/preset-env` `8.1.5` (npm, `package.json`)
 - `@rollup/plugin-babel` `7.2.1` (npm, `package.json`)
 - `@rollup/plugin-commonjs` `29.1.2` (npm, `package.json`)
@@ -89,7 +89,7 @@ graph TD;
 - `postcss` `8.5.35` (npm, `package.json`)
 - `postcss-import` `17.0.1` (npm, `package.json`)
 - `postcss-preset-env` `11.6.3` (npm, `package.json`)
-- `rollup` `5.0.1` (npm, `package.json`)
+- `rollup` `5.2.1` (npm, `package.json`)
 - `rollup-plugin-livereload` `2.0.5` (npm, `package.json`)
 - `rollup-plugin-postcss` `4.0.2` (npm, `package.json`)
 
@@ -103,7 +103,7 @@ flowchart LR
     classDef atlasJob fill:#171c22,stroke:#8d9199,stroke-width:1px,color:#dfe3eb
     classDef atlasTarget fill:#005227,stroke:#8bd99b,stroke-width:1.5px,color:#a7f6b6
     subgraph code_modules["Code Modules"]
-        mod_6884cb24_73e2_4de3_9eae_d11b02b55506["6884cb24-73e2-4de3-9eae-d11b02b55506"]:::atlasCategory
+        mod_29d00ba9_b02e_4a85_8e24_086761ca1363["29d00ba9-b02e-4a85-8e24-086761ca1363"]:::atlasCategory
     end
     subgraph ci_jobs["CI/CD Jobs"]
         job_deploy_theme_yml_deploy["deploy-theme.yml#deploy"]:::atlasJob
@@ -111,16 +111,16 @@ flowchart LR
         job_test_yml_required_checks_pass["test.yml#required-checks-pass"]:::atlasJob
         job_test_yml_test["test.yml#test"]:::atlasJob
     end
-    mod_6884cb24_73e2_4de3_9eae_d11b02b55506 -->|BUILT_BY| job_deploy_theme_yml_test
-    mod_6884cb24_73e2_4de3_9eae_d11b02b55506 -->|BUILT_BY| job_test_yml_required_checks_pass
-    mod_6884cb24_73e2_4de3_9eae_d11b02b55506 -->|BUILT_BY| job_test_yml_test
-    mod_6884cb24_73e2_4de3_9eae_d11b02b55506 -->|DEPLOYED_BY| job_deploy_theme_yml_deploy
+    mod_29d00ba9_b02e_4a85_8e24_086761ca1363 -->|BUILT_BY| job_deploy_theme_yml_test
+    mod_29d00ba9_b02e_4a85_8e24_086761ca1363 -->|BUILT_BY| job_test_yml_required_checks_pass
+    mod_29d00ba9_b02e_4a85_8e24_086761ca1363 -->|BUILT_BY| job_test_yml_test
+    mod_29d00ba9_b02e_4a85_8e24_086761ca1363 -->|DEPLOYED_BY| job_deploy_theme_yml_deploy
 ```
 
-- `6884cb24-73e2-4de3-9eae-d11b02b55506` (code_module) --[BUILT_BY]--> `deploy-theme.yml#test` (ci_job)
-- `6884cb24-73e2-4de3-9eae-d11b02b55506` (code_module) --[BUILT_BY]--> `test.yml#required-checks-pass` (ci_job)
-- `6884cb24-73e2-4de3-9eae-d11b02b55506` (code_module) --[BUILT_BY]--> `test.yml#test` (ci_job)
-- `6884cb24-73e2-4de3-9eae-d11b02b55506` (code_module) --[DEPLOYED_BY]--> `deploy-theme.yml#deploy` (ci_job)
+- `29d00ba9-b02e-4a85-8e24-086761ca1363` (code_module) --[BUILT_BY]--> `deploy-theme.yml#test` (ci_job)
+- `29d00ba9-b02e-4a85-8e24-086761ca1363` (code_module) --[BUILT_BY]--> `test.yml#required-checks-pass` (ci_job)
+- `29d00ba9-b02e-4a85-8e24-086761ca1363` (code_module) --[BUILT_BY]--> `test.yml#test` (ci_job)
+- `29d00ba9-b02e-4a85-8e24-086761ca1363` (code_module) --[DEPLOYED_BY]--> `deploy-theme.yml#deploy` (ci_job)
 
 
 ## CI/CD Pipeline Topology

@@ -2,7 +2,7 @@
   "$schema": "http://cyclonedx.org/schema/bom-1.6.schema.json",
   "bomFormat": "CycloneDX",
   "specVersion": "1.6",
-  "serialNumber": "urn:uuid:ab05c194-dbca-4c12-bffe-dce03aa17a81",
+  "serialNumber": "urn:uuid:751f61a2-7364-4eae-a5e5-6ebaf3ed488e",
   "version": 1,
   "metadata": {
     "tools": {
@@ -16,9 +16,9 @@
     },
     "component": {
       "type": "application",
-      "bom-ref": "pkg:github/nextcloud/documentation@38e9cfb55beac3551edfe178ab104b9a57550f70",
+      "bom-ref": "pkg:github/nextcloud/documentation@7f23b6ade98d4eada91b4cf0630fb0bc20b53c03",
       "name": "nextcloud/documentation",
-      "version": "38e9cfb55beac3551edfe178ab104b9a57550f70"
+      "version": "7f23b6ade98d4eada91b4cf0630fb0bc20b53c03"
     }
   },
   "components": [
@@ -883,7 +883,7 @@
   ],
   "dependencies": [
     {
-      "ref": "pkg:github/nextcloud/documentation@38e9cfb55beac3551edfe178ab104b9a57550f70",
+      "ref": "pkg:github/nextcloud/documentation@7f23b6ade98d4eada91b4cf0630fb0bc20b53c03",
       "dependsOn": [
         "pkg:pypi/alabaster@1.0.0",
         "pkg:pypi/babel@2.19.0",
@@ -1083,5 +1083,105 @@
       "dependsOn": []
     }
   ],
-  "vulnerabilities": []
+  "vulnerabilities": [
+    {
+      "id": "GHSA-c3cf-rq9c-2hg9",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/GHSA-c3cf-rq9c-2hg9"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:pypi/docutils@0.21.2",
+          "versions": [
+            {
+              "version": "0.21.2",
+              "status": "affected"
+            }
+          ]
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "UNREACHABLE_DORMANT"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "requirements.txt"
+        }
+      ]
+    },
+    {
+      "id": "GHSA-rr9w-vmjp-9cg9",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/GHSA-rr9w-vmjp-9cg9"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:pypi/pillow@13.0.0",
+          "versions": [
+            {
+              "version": "13.0.0",
+              "status": "affected"
+            }
+          ]
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "REACHABLE_FROM_CI"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "requirements.txt"
+        }
+      ]
+    },
+    {
+      "id": "GHSA-v94f-35v7-v735",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/GHSA-v94f-35v7-v735"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:pypi/docutils@0.21.2",
+          "versions": [
+            {
+              "version": "0.21.2",
+              "status": "affected"
+            }
+          ]
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "UNREACHABLE_DORMANT"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "requirements.txt"
+        }
+      ]
+    }
+  ]
 }

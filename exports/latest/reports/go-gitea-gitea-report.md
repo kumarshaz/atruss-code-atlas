@@ -6,7 +6,7 @@ description: Arc42 and Pipeline report for go-gitea/gitea
 # Repository Architecture Analysis: go-gitea/gitea
 
 ## Metadata
-- **SHA**: `b32c60f139786dfe50d498f78ea94719f5ede9e1`
+- **SHA**: `ae0081bfc1c23cfb7e16c1bbfafd3c6bddedfa76`
 - **Primary Ecosystem**: Go
 
 ## Quality Metrics
@@ -18,22 +18,22 @@ description: Arc42 and Pipeline report for go-gitea/gitea
 - **dead_code_symbols**: 0 entry(ies)
 - **duplication_pct**: 0.0
 - **file_complexities**: 0 entry(ies)
-- **files_analyzed**: 3272
+- **files_analyzed**: 3329
 - **fitness_passed**: True
 - **fitness_violation_count**: 0
 - **framework**: Go Service
 - **import_edges**: 0 entry(ies)
-- **loc**: 521648
+- **loc**: 531242
 - **max_cognitive_complexity**: 0
 - **max_cyclomatic_complexity**: 0
-- **sloc**: 405284
-- **test_file_count**: 2029
+- **sloc**: 413634
+- **test_file_count**: 2041
 
 # Architecture: go-gitea/gitea
 
 ## Context
 - **Repository**: `go-gitea/gitea`
-- **SHA**: `b32c60f139786dfe50d498f78ea94719f5ede9e1`
+- **SHA**: `ae0081bfc1c23cfb7e16c1bbfafd3c6bddedfa76`
 - **Ecosystem**: Go
 - **Framework**: Go Service
 
@@ -154,7 +154,7 @@ Showing top 60 representative components out of 250 across 3 module group(s):
 | Dimension | Grade | Score | Weight | Details |
 | :--- | :---: | :---: | :---: | :--- |
 | Code Quality | `A` | 100.00 | 0.20 | avg_cc=0.00, max_cc=0, duplication=0.00%, dead_code=0 |
-| Dependency Health | `A` | 100.00 | 0.15 | dependencies=336, outdated=0, vulnerable=0, has_lockfile=True |
+| Dependency Health | `A` | 100.00 | 0.15 | dependencies=335, outdated=0, vulnerable=0, has_lockfile=True |
 | Maintainability | `A` | 100.00 | 0.15 | avg_cognitive=0.00, max_cognitive=0, fitness_violations=0, oversized_files=0 |
 | Pipeline Health | `F` | 0.00 | 0.15 | workflows=18, operational_antipatterns=33, parallel_branches=True |
 | Security | `F` | 0.00 | 0.20 | vulnerabilities=0, secrets=10, pipeline_security_findings=0 |
@@ -162,31 +162,32 @@ Showing top 60 representative components out of 250 across 3 module group(s):
 
 ## Supply Chain Dependencies, Vulnerabilities & Secrets
 
-- **Dependencies Parsed**: 336 | **Vulnerabilities**: 0 | **Secrets**: 10
+- **Dependencies Parsed**: 335 | **Vulnerabilities**: 0 | **Secrets**: 10
 
 ### Secret Findings (Redacted)
 - **[CRITICAL] `ATRUSS-SEC-004`** at `models/asymkey/ssh_key_test.go:129` (`-----BEGIN ... PRIVATE KEY----- [REDACTED]`)
 - **[CRITICAL] `ATRUSS-SEC-004`** at `models/asymkey/ssh_key_test.go:171` (`-----BEGIN ... PRIVATE KEY----- [REDACTED]`)
 - **[CRITICAL] `ATRUSS-SEC-004`** at `models/asymkey/ssh_key_test.go:214` (`-----BEGIN ... PRIVATE KEY----- [REDACTED]`)
 - **[HIGH] `ATRUSS-SEC-005`** at `models/fixtures/action_runner_token.yml:3` (`token: xeiW***REDACTED***`)
-- **[HIGH] `ATRUSS-SEC-005`** at `models/fixtures/action_runner_token.yml:12` (`token: vohJ***REDACTED***`)
-- **[HIGH] `ATRUSS-SEC-005`** at `models/fixtures/action_runner_token.yml:21` (`token: gjIt***REDACTED***`)
-- **[HIGH] `ATRUSS-SEC-005`** at `models/fixtures/action_runner_token.yml:30` (`token: NOjL***REDACTED***`)
+- **[HIGH] `ATRUSS-SEC-005`** at `models/fixtures/action_runner_token.yml:13` (`token: vohJ***REDACTED***`)
+- **[HIGH] `ATRUSS-SEC-005`** at `models/fixtures/action_runner_token.yml:23` (`token: gjIt***REDACTED***`)
+- **[HIGH] `ATRUSS-SEC-005`** at `models/fixtures/action_runner_token.yml:33` (`token: NOjL***REDACTED***`)
 - **[HIGH] `ATRUSS-SEC-005`** at `models/fixtures/oauth2_application.yml:6` (`client_secret: "$2a$***REDACTED***" # bcrypt of "4MK8Na6R55smdCY0WuCCumZ6hjRPnGY5saWVRHHjJiA=`)
 - **[HIGH] `ATRUSS-SEC-005`** at `models/fixtures/oauth2_application.yml:16` (`client_secret: "$2a$***REDACTED***" # bcrypt of "4MK8Na6R55smdCY0WuCCumZ6hjRPnGY5saWVRHHjJiA=`)
 - **[HIGH] `ATRUSS-SEC-005`** at `models/fixtures/two_factor.yml:4` (`secret: KlDp***REDACTED***`)
 
 ### Inventory Sample
-- `djlint` `1.54.8` (PyPI, `pyproject.toml`)
-- `djlint` `1.54.8` (PyPI, `uv.lock`)
+- `djlint` `1.54.9` (PyPI, `pyproject.toml`)
+- `djlint` `1.54.9` (PyPI, `uv.lock`)
 - `yamllint` `1.38.0` (PyPI, `pyproject.toml`)
 - `yamllint` `1.38.0` (PyPI, `uv.lock`)
 - `zizmor` `1.33.1` (PyPI, `pyproject.toml`)
 - `zizmor` `1.33.1` (PyPI, `uv.lock`)
 - `connectrpc.com/connect/v2` `2.2.0` (golang, `go.mod`)
+- `gitea.com/gitea/go-org/v2` `2.0.0` (golang, `go.mod`)
 - `gitea.com/lunny/dingtalk_webhook` `0.0.0-20171025031554-e3534c89ef96` (golang, `go.mod`)
 - `gitea.com/lunny/levelqueue` `0.5.1` (golang, `go.mod`)
-- `gitea.dev/actionslib` `1.7.2` (golang, `go.mod`)
+- `gitea.dev/actionslib` `1.8.0` (golang, `go.mod`)
 - `gitea.dev/sdk` `1.5.2` (golang, `go.mod`)
 - `github.com/42wim/httpsig` `1.3.0` (golang, `go.mod`)
 - `github.com/42wim/sshsig` `0.0.0-20260317195500-b9f38cf0d432` (golang, `go.mod`)
@@ -195,7 +196,7 @@ Showing top 60 representative components out of 250 across 3 module group(s):
 - `github.com/ProtonMail/go-crypto` `1.5.2` (golang, `go.mod`)
 - `github.com/PuerkitoBio/goquery` `1.14.0` (golang, `go.mod`)
 - `github.com/SaveTheRbtz/zstd-seekable-format-go/pkg` `0.10.0` (golang, `go.mod`)
-- `github.com/alecthomas/chroma/v3` `3.1.0` (golang, `go.mod`)
+- `github.com/alecthomas/chroma/v3` `3.1.1` (golang, `go.mod`)
 - `github.com/blevesearch/bleve/v2` `2.6.4` (golang, `go.mod`)
 - `github.com/bohde/codel` `0.2.0` (golang, `go.mod`)
 - `github.com/bradfitz/gomemcache` `0.0.0-20260422231931-4d751bb6e37c` (golang, `go.mod`)
@@ -206,8 +207,7 @@ Showing top 60 representative components out of 250 across 3 module group(s):
 - `github.com/dlclark/regexp2/v2` `2.14.0` (golang, `go.mod`)
 - `github.com/dsnet/compress` `0.0.2-0.20230904184137-39efe44ab707` (golang, `go.mod`)
 - `github.com/dustin/go-humanize` `1.1.0` (golang, `go.mod`)
-- `github.com/editorconfig/editorconfig-core-go/v2` `2.6.5` (golang, `go.mod`)
-- ... (+306 more dependencies)
+- ... (+305 more dependencies)
 
 ## Section 7: Code-to-Cloud Deployment Traceability
 
@@ -219,7 +219,7 @@ flowchart LR
     classDef atlasJob fill:#171c22,stroke:#8d9199,stroke-width:1px,color:#dfe3eb
     classDef atlasTarget fill:#005227,stroke:#8bd99b,stroke-width:1.5px,color:#a7f6b6
     subgraph code_modules["Code Modules"]
-        mod_be36bef7_2fd9_4e72_bbf0_cd3aa97167a2["be36bef7-2fd9-4e72-bbf0-cd3aa97167a2"]:::atlasCategory
+        mod_44f1b96c_fdf7_45e8_b301_b8e6266f1b1a["44f1b96c-fdf7-45e8-b301-b8e6266f1b1a"]:::atlasCategory
     end
     subgraph build_artifacts["Build Artifacts / Containers"]
         art_Dockerfile["Dockerfile"]:::atlasWorkflow
@@ -254,7 +254,9 @@ flowchart LR
         job_pull_db_tests_yml_test_pgsql_shard_2["pull-db-tests.yml#test-pgsql-shard-2"]:::atlasJob
         job_pull_db_tests_yml_test_sqlite["pull-db-tests.yml#test-sqlite"]:::atlasJob
         job_pull_db_tests_yml_test_unit["pull-db-tests.yml#test-unit"]:::atlasJob
-        job_pull_db_tests_yml_test_windows_sqlite["pull-db-tests.yml#test-windows-sqlite"]:::atlasJob
+        job_pull_db_tests_yml_test_windows_sqlite_shard_1["pull-db-tests.yml#test-windows-sqlite-shard-1"]:::atlasJob
+        job_pull_db_tests_yml_test_windows_sqlite_shard_2["pull-db-tests.yml#test-windows-sqlite-shard-2"]:::atlasJob
+        job_pull_db_tests_yml_test_windows_sqlite_shard_3["pull-db-tests.yml#test-windows-sqlite-shard-3"]:::atlasJob
         job_pull_db_tests_yml_test_windows_unit["pull-db-tests.yml#test-windows-unit"]:::atlasJob
         job_pull_docker_dryrun_yml_container["pull-docker-dryrun.yml#container"]:::atlasJob
         job_pull_docker_dryrun_yml_files_changed["pull-docker-dryrun.yml#files-changed"]:::atlasJob
@@ -277,51 +279,53 @@ flowchart LR
     job_release_create_tag_yml_tag -->|DEPLOYS_TO| env_release_signing
     job_release_nightly_yml_nightly_binary -->|DEPLOYS_TO| env_aws
     job_release_tag_version_yml_binary -->|DEPLOYS_TO| env_aws
-    mod_be36bef7_2fd9_4e72_bbf0_cd3aa97167a2 -->|BUILT_BY| job_cache_prune_yml_prune
-    mod_be36bef7_2fd9_4e72_bbf0_cd3aa97167a2 -->|BUILT_BY| job_cache_seeder_yml_frontend
-    mod_be36bef7_2fd9_4e72_bbf0_cd3aa97167a2 -->|BUILT_BY| job_cache_seeder_yml_gobuild
-    mod_be36bef7_2fd9_4e72_bbf0_cd3aa97167a2 -->|BUILT_BY| job_cache_seeder_yml_gobuild_windows
-    mod_be36bef7_2fd9_4e72_bbf0_cd3aa97167a2 -->|BUILT_BY| job_cache_seeder_yml_lint
-    mod_be36bef7_2fd9_4e72_bbf0_cd3aa97167a2 -->|BUILT_BY| job_cache_seeder_yml_prune
-    mod_be36bef7_2fd9_4e72_bbf0_cd3aa97167a2 -->|BUILT_BY| job_cache_seeder_yml_python
-    mod_be36bef7_2fd9_4e72_bbf0_cd3aa97167a2 -->|BUILT_BY| job_cron_licenses_yml_cron_licenses
-    mod_be36bef7_2fd9_4e72_bbf0_cd3aa97167a2 -->|BUILT_BY| job_cron_renovate_yml_cron_renovate
-    mod_be36bef7_2fd9_4e72_bbf0_cd3aa97167a2 -->|BUILT_BY| job_cron_translations_yml_crowdin_pull
-    mod_be36bef7_2fd9_4e72_bbf0_cd3aa97167a2 -->|BUILT_BY| job_files_changed_yml_detect
-    mod_be36bef7_2fd9_4e72_bbf0_cd3aa97167a2 -->|BUILT_BY| job_giteabot_backport_yml_giteabot
-    mod_be36bef7_2fd9_4e72_bbf0_cd3aa97167a2 -->|BUILT_BY| job_giteabot_review_yml_relay
-    mod_be36bef7_2fd9_4e72_bbf0_cd3aa97167a2 -->|BUILT_BY| job_giteabot_yml_giteabot
-    mod_be36bef7_2fd9_4e72_bbf0_cd3aa97167a2 -->|BUILT_BY| job_merge_group_yml_lgtm
-    mod_be36bef7_2fd9_4e72_bbf0_cd3aa97167a2 -->|BUILT_BY| job_pull_compliance_yml_backend
-    mod_be36bef7_2fd9_4e72_bbf0_cd3aa97167a2 -->|BUILT_BY| job_pull_compliance_yml_checks_backend
-    mod_be36bef7_2fd9_4e72_bbf0_cd3aa97167a2 -->|BUILT_BY| job_pull_compliance_yml_files_changed
-    mod_be36bef7_2fd9_4e72_bbf0_cd3aa97167a2 -->|BUILT_BY| job_pull_compliance_yml_frontend
-    mod_be36bef7_2fd9_4e72_bbf0_cd3aa97167a2 -->|BUILT_BY| job_pull_compliance_yml_lint_backend
-    mod_be36bef7_2fd9_4e72_bbf0_cd3aa97167a2 -->|BUILT_BY| job_pull_compliance_yml_lint_on_demand
-    mod_be36bef7_2fd9_4e72_bbf0_cd3aa97167a2 -->|BUILT_BY| job_pull_db_tests_yml_files_changed
-    mod_be36bef7_2fd9_4e72_bbf0_cd3aa97167a2 -->|BUILT_BY| job_pull_db_tests_yml_test_mssql
-    mod_be36bef7_2fd9_4e72_bbf0_cd3aa97167a2 -->|BUILT_BY| job_pull_db_tests_yml_test_mysql
-    mod_be36bef7_2fd9_4e72_bbf0_cd3aa97167a2 -->|BUILT_BY| job_pull_db_tests_yml_test_pgsql_shard_1
-    mod_be36bef7_2fd9_4e72_bbf0_cd3aa97167a2 -->|BUILT_BY| job_pull_db_tests_yml_test_pgsql_shard_2
-    mod_be36bef7_2fd9_4e72_bbf0_cd3aa97167a2 -->|BUILT_BY| job_pull_db_tests_yml_test_sqlite
-    mod_be36bef7_2fd9_4e72_bbf0_cd3aa97167a2 -->|BUILT_BY| job_pull_db_tests_yml_test_unit
-    mod_be36bef7_2fd9_4e72_bbf0_cd3aa97167a2 -->|BUILT_BY| job_pull_db_tests_yml_test_windows_sqlite
-    mod_be36bef7_2fd9_4e72_bbf0_cd3aa97167a2 -->|BUILT_BY| job_pull_db_tests_yml_test_windows_unit
-    mod_be36bef7_2fd9_4e72_bbf0_cd3aa97167a2 -->|BUILT_BY| job_pull_docker_dryrun_yml_container
-    mod_be36bef7_2fd9_4e72_bbf0_cd3aa97167a2 -->|BUILT_BY| job_pull_docker_dryrun_yml_files_changed
-    mod_be36bef7_2fd9_4e72_bbf0_cd3aa97167a2 -->|BUILT_BY| job_pull_e2e_tests_yml_files_changed
-    mod_be36bef7_2fd9_4e72_bbf0_cd3aa97167a2 -->|BUILT_BY| job_pull_e2e_tests_yml_test_e2e
-    mod_be36bef7_2fd9_4e72_bbf0_cd3aa97167a2 -->|BUILT_BY| job_pull_labeler_yml_labeler
-    mod_be36bef7_2fd9_4e72_bbf0_cd3aa97167a2 -->|BUILT_BY| job_pull_labeler_yml_pr_title
-    mod_be36bef7_2fd9_4e72_bbf0_cd3aa97167a2 -->|BUILT_BY| job_release_nightly_yml_branches
-    mod_be36bef7_2fd9_4e72_bbf0_cd3aa97167a2 -->|BUILT_BY| job_release_nightly_yml_nightly_container
-    mod_be36bef7_2fd9_4e72_bbf0_cd3aa97167a2 -->|BUILT_BY| job_release_nightly_yml_nightly_snap
-    mod_be36bef7_2fd9_4e72_bbf0_cd3aa97167a2 -->|BUILT_BY| job_release_tag_version_yml_container
-    mod_be36bef7_2fd9_4e72_bbf0_cd3aa97167a2 -->|DEPLOYED_BY| job_release_create_tag_yml_tag
-    mod_be36bef7_2fd9_4e72_bbf0_cd3aa97167a2 -->|DEPLOYED_BY| job_release_nightly_yml_nightly_binary
-    mod_be36bef7_2fd9_4e72_bbf0_cd3aa97167a2 -->|DEPLOYED_BY| job_release_tag_version_yml_binary
-    mod_be36bef7_2fd9_4e72_bbf0_cd3aa97167a2 -->|PACKAGED_BY| art_Dockerfile
-    mod_be36bef7_2fd9_4e72_bbf0_cd3aa97167a2 -->|PACKAGED_BY| art_Dockerfile_rootless
+    mod_44f1b96c_fdf7_45e8_b301_b8e6266f1b1a -->|BUILT_BY| job_cache_prune_yml_prune
+    mod_44f1b96c_fdf7_45e8_b301_b8e6266f1b1a -->|BUILT_BY| job_cache_seeder_yml_frontend
+    mod_44f1b96c_fdf7_45e8_b301_b8e6266f1b1a -->|BUILT_BY| job_cache_seeder_yml_gobuild
+    mod_44f1b96c_fdf7_45e8_b301_b8e6266f1b1a -->|BUILT_BY| job_cache_seeder_yml_gobuild_windows
+    mod_44f1b96c_fdf7_45e8_b301_b8e6266f1b1a -->|BUILT_BY| job_cache_seeder_yml_lint
+    mod_44f1b96c_fdf7_45e8_b301_b8e6266f1b1a -->|BUILT_BY| job_cache_seeder_yml_prune
+    mod_44f1b96c_fdf7_45e8_b301_b8e6266f1b1a -->|BUILT_BY| job_cache_seeder_yml_python
+    mod_44f1b96c_fdf7_45e8_b301_b8e6266f1b1a -->|BUILT_BY| job_cron_licenses_yml_cron_licenses
+    mod_44f1b96c_fdf7_45e8_b301_b8e6266f1b1a -->|BUILT_BY| job_cron_renovate_yml_cron_renovate
+    mod_44f1b96c_fdf7_45e8_b301_b8e6266f1b1a -->|BUILT_BY| job_cron_translations_yml_crowdin_pull
+    mod_44f1b96c_fdf7_45e8_b301_b8e6266f1b1a -->|BUILT_BY| job_files_changed_yml_detect
+    mod_44f1b96c_fdf7_45e8_b301_b8e6266f1b1a -->|BUILT_BY| job_giteabot_backport_yml_giteabot
+    mod_44f1b96c_fdf7_45e8_b301_b8e6266f1b1a -->|BUILT_BY| job_giteabot_review_yml_relay
+    mod_44f1b96c_fdf7_45e8_b301_b8e6266f1b1a -->|BUILT_BY| job_giteabot_yml_giteabot
+    mod_44f1b96c_fdf7_45e8_b301_b8e6266f1b1a -->|BUILT_BY| job_merge_group_yml_lgtm
+    mod_44f1b96c_fdf7_45e8_b301_b8e6266f1b1a -->|BUILT_BY| job_pull_compliance_yml_backend
+    mod_44f1b96c_fdf7_45e8_b301_b8e6266f1b1a -->|BUILT_BY| job_pull_compliance_yml_checks_backend
+    mod_44f1b96c_fdf7_45e8_b301_b8e6266f1b1a -->|BUILT_BY| job_pull_compliance_yml_files_changed
+    mod_44f1b96c_fdf7_45e8_b301_b8e6266f1b1a -->|BUILT_BY| job_pull_compliance_yml_frontend
+    mod_44f1b96c_fdf7_45e8_b301_b8e6266f1b1a -->|BUILT_BY| job_pull_compliance_yml_lint_backend
+    mod_44f1b96c_fdf7_45e8_b301_b8e6266f1b1a -->|BUILT_BY| job_pull_compliance_yml_lint_on_demand
+    mod_44f1b96c_fdf7_45e8_b301_b8e6266f1b1a -->|BUILT_BY| job_pull_db_tests_yml_files_changed
+    mod_44f1b96c_fdf7_45e8_b301_b8e6266f1b1a -->|BUILT_BY| job_pull_db_tests_yml_test_mssql
+    mod_44f1b96c_fdf7_45e8_b301_b8e6266f1b1a -->|BUILT_BY| job_pull_db_tests_yml_test_mysql
+    mod_44f1b96c_fdf7_45e8_b301_b8e6266f1b1a -->|BUILT_BY| job_pull_db_tests_yml_test_pgsql_shard_1
+    mod_44f1b96c_fdf7_45e8_b301_b8e6266f1b1a -->|BUILT_BY| job_pull_db_tests_yml_test_pgsql_shard_2
+    mod_44f1b96c_fdf7_45e8_b301_b8e6266f1b1a -->|BUILT_BY| job_pull_db_tests_yml_test_sqlite
+    mod_44f1b96c_fdf7_45e8_b301_b8e6266f1b1a -->|BUILT_BY| job_pull_db_tests_yml_test_unit
+    mod_44f1b96c_fdf7_45e8_b301_b8e6266f1b1a -->|BUILT_BY| job_pull_db_tests_yml_test_windows_sqlite_shard_1
+    mod_44f1b96c_fdf7_45e8_b301_b8e6266f1b1a -->|BUILT_BY| job_pull_db_tests_yml_test_windows_sqlite_shard_2
+    mod_44f1b96c_fdf7_45e8_b301_b8e6266f1b1a -->|BUILT_BY| job_pull_db_tests_yml_test_windows_sqlite_shard_3
+    mod_44f1b96c_fdf7_45e8_b301_b8e6266f1b1a -->|BUILT_BY| job_pull_db_tests_yml_test_windows_unit
+    mod_44f1b96c_fdf7_45e8_b301_b8e6266f1b1a -->|BUILT_BY| job_pull_docker_dryrun_yml_container
+    mod_44f1b96c_fdf7_45e8_b301_b8e6266f1b1a -->|BUILT_BY| job_pull_docker_dryrun_yml_files_changed
+    mod_44f1b96c_fdf7_45e8_b301_b8e6266f1b1a -->|BUILT_BY| job_pull_e2e_tests_yml_files_changed
+    mod_44f1b96c_fdf7_45e8_b301_b8e6266f1b1a -->|BUILT_BY| job_pull_e2e_tests_yml_test_e2e
+    mod_44f1b96c_fdf7_45e8_b301_b8e6266f1b1a -->|BUILT_BY| job_pull_labeler_yml_labeler
+    mod_44f1b96c_fdf7_45e8_b301_b8e6266f1b1a -->|BUILT_BY| job_pull_labeler_yml_pr_title
+    mod_44f1b96c_fdf7_45e8_b301_b8e6266f1b1a -->|BUILT_BY| job_release_nightly_yml_branches
+    mod_44f1b96c_fdf7_45e8_b301_b8e6266f1b1a -->|BUILT_BY| job_release_nightly_yml_nightly_container
+    mod_44f1b96c_fdf7_45e8_b301_b8e6266f1b1a -->|BUILT_BY| job_release_nightly_yml_nightly_snap
+    mod_44f1b96c_fdf7_45e8_b301_b8e6266f1b1a -->|BUILT_BY| job_release_tag_version_yml_container
+    mod_44f1b96c_fdf7_45e8_b301_b8e6266f1b1a -->|DEPLOYED_BY| job_release_create_tag_yml_tag
+    mod_44f1b96c_fdf7_45e8_b301_b8e6266f1b1a -->|DEPLOYED_BY| job_release_nightly_yml_nightly_binary
+    mod_44f1b96c_fdf7_45e8_b301_b8e6266f1b1a -->|DEPLOYED_BY| job_release_tag_version_yml_binary
+    mod_44f1b96c_fdf7_45e8_b301_b8e6266f1b1a -->|PACKAGED_BY| art_Dockerfile
+    mod_44f1b96c_fdf7_45e8_b301_b8e6266f1b1a -->|PACKAGED_BY| art_Dockerfile_rootless
     art_Dockerfile -->|BUILT_BY| job_pull_docker_dryrun_yml_container
     art_Dockerfile -->|BUILT_BY| job_release_nightly_yml_nightly_container
     art_Dockerfile -->|BUILT_BY| job_release_tag_version_yml_container
@@ -339,43 +343,43 @@ flowchart LR
 - `release-create-tag.yml#tag` (ci_job) --[DEPLOYS_TO]--> `release-signing` (environment)
 - `release-nightly.yml#nightly-binary` (ci_job) --[DEPLOYS_TO]--> `aws` (environment)
 - `release-tag-version.yml#binary` (ci_job) --[DEPLOYS_TO]--> `aws` (environment)
-- `be36bef7-2fd9-4e72-bbf0-cd3aa97167a2` (code_module) --[BUILT_BY]--> `cache-prune.yml#prune` (ci_job)
-- `be36bef7-2fd9-4e72-bbf0-cd3aa97167a2` (code_module) --[BUILT_BY]--> `cache-seeder.yml#frontend` (ci_job)
-- `be36bef7-2fd9-4e72-bbf0-cd3aa97167a2` (code_module) --[BUILT_BY]--> `cache-seeder.yml#gobuild` (ci_job)
-- `be36bef7-2fd9-4e72-bbf0-cd3aa97167a2` (code_module) --[BUILT_BY]--> `cache-seeder.yml#gobuild-windows` (ci_job)
-- `be36bef7-2fd9-4e72-bbf0-cd3aa97167a2` (code_module) --[BUILT_BY]--> `cache-seeder.yml#lint` (ci_job)
-- `be36bef7-2fd9-4e72-bbf0-cd3aa97167a2` (code_module) --[BUILT_BY]--> `cache-seeder.yml#prune` (ci_job)
-- `be36bef7-2fd9-4e72-bbf0-cd3aa97167a2` (code_module) --[BUILT_BY]--> `cache-seeder.yml#python` (ci_job)
-- `be36bef7-2fd9-4e72-bbf0-cd3aa97167a2` (code_module) --[BUILT_BY]--> `cron-licenses.yml#cron-licenses` (ci_job)
-- `be36bef7-2fd9-4e72-bbf0-cd3aa97167a2` (code_module) --[BUILT_BY]--> `cron-renovate.yml#cron-renovate` (ci_job)
-- `be36bef7-2fd9-4e72-bbf0-cd3aa97167a2` (code_module) --[BUILT_BY]--> `cron-translations.yml#crowdin-pull` (ci_job)
-- `be36bef7-2fd9-4e72-bbf0-cd3aa97167a2` (code_module) --[BUILT_BY]--> `files-changed.yml#detect` (ci_job)
-- `be36bef7-2fd9-4e72-bbf0-cd3aa97167a2` (code_module) --[BUILT_BY]--> `giteabot-backport.yml#giteabot` (ci_job)
-- `be36bef7-2fd9-4e72-bbf0-cd3aa97167a2` (code_module) --[BUILT_BY]--> `giteabot-review.yml#relay` (ci_job)
-- `be36bef7-2fd9-4e72-bbf0-cd3aa97167a2` (code_module) --[BUILT_BY]--> `giteabot.yml#giteabot` (ci_job)
-- `be36bef7-2fd9-4e72-bbf0-cd3aa97167a2` (code_module) --[BUILT_BY]--> `merge-group.yml#lgtm` (ci_job)
-- `be36bef7-2fd9-4e72-bbf0-cd3aa97167a2` (code_module) --[BUILT_BY]--> `pull-compliance.yml#backend` (ci_job)
-- `be36bef7-2fd9-4e72-bbf0-cd3aa97167a2` (code_module) --[BUILT_BY]--> `pull-compliance.yml#checks-backend` (ci_job)
-- `be36bef7-2fd9-4e72-bbf0-cd3aa97167a2` (code_module) --[BUILT_BY]--> `pull-compliance.yml#files-changed` (ci_job)
-- `be36bef7-2fd9-4e72-bbf0-cd3aa97167a2` (code_module) --[BUILT_BY]--> `pull-compliance.yml#frontend` (ci_job)
-- `be36bef7-2fd9-4e72-bbf0-cd3aa97167a2` (code_module) --[BUILT_BY]--> `pull-compliance.yml#lint-backend` (ci_job)
-- `be36bef7-2fd9-4e72-bbf0-cd3aa97167a2` (code_module) --[BUILT_BY]--> `pull-compliance.yml#lint-on-demand` (ci_job)
-- `be36bef7-2fd9-4e72-bbf0-cd3aa97167a2` (code_module) --[BUILT_BY]--> `pull-db-tests.yml#files-changed` (ci_job)
-- `be36bef7-2fd9-4e72-bbf0-cd3aa97167a2` (code_module) --[BUILT_BY]--> `pull-db-tests.yml#test-mssql` (ci_job)
-- `be36bef7-2fd9-4e72-bbf0-cd3aa97167a2` (code_module) --[BUILT_BY]--> `pull-db-tests.yml#test-mysql` (ci_job)
-- `be36bef7-2fd9-4e72-bbf0-cd3aa97167a2` (code_module) --[BUILT_BY]--> `pull-db-tests.yml#test-pgsql-shard-1` (ci_job)
-- `be36bef7-2fd9-4e72-bbf0-cd3aa97167a2` (code_module) --[BUILT_BY]--> `pull-db-tests.yml#test-pgsql-shard-2` (ci_job)
-- `be36bef7-2fd9-4e72-bbf0-cd3aa97167a2` (code_module) --[BUILT_BY]--> `pull-db-tests.yml#test-sqlite` (ci_job)
-- `be36bef7-2fd9-4e72-bbf0-cd3aa97167a2` (code_module) --[BUILT_BY]--> `pull-db-tests.yml#test-unit` (ci_job)
-- `be36bef7-2fd9-4e72-bbf0-cd3aa97167a2` (code_module) --[BUILT_BY]--> `pull-db-tests.yml#test-windows-sqlite` (ci_job)
-- `be36bef7-2fd9-4e72-bbf0-cd3aa97167a2` (code_module) --[BUILT_BY]--> `pull-db-tests.yml#test-windows-unit` (ci_job)
-- `be36bef7-2fd9-4e72-bbf0-cd3aa97167a2` (code_module) --[BUILT_BY]--> `pull-docker-dryrun.yml#container` (ci_job)
-- `be36bef7-2fd9-4e72-bbf0-cd3aa97167a2` (code_module) --[BUILT_BY]--> `pull-docker-dryrun.yml#files-changed` (ci_job)
-- `be36bef7-2fd9-4e72-bbf0-cd3aa97167a2` (code_module) --[BUILT_BY]--> `pull-e2e-tests.yml#files-changed` (ci_job)
-- `be36bef7-2fd9-4e72-bbf0-cd3aa97167a2` (code_module) --[BUILT_BY]--> `pull-e2e-tests.yml#test-e2e` (ci_job)
-- `be36bef7-2fd9-4e72-bbf0-cd3aa97167a2` (code_module) --[BUILT_BY]--> `pull-labeler.yml#labeler` (ci_job)
-- `be36bef7-2fd9-4e72-bbf0-cd3aa97167a2` (code_module) --[BUILT_BY]--> `pull-labeler.yml#pr-title` (ci_job)
-- `be36bef7-2fd9-4e72-bbf0-cd3aa97167a2` (code_module) --[BUILT_BY]--> `release-nightly.yml#branches` (ci_job)
+- `44f1b96c-fdf7-45e8-b301-b8e6266f1b1a` (code_module) --[BUILT_BY]--> `cache-prune.yml#prune` (ci_job)
+- `44f1b96c-fdf7-45e8-b301-b8e6266f1b1a` (code_module) --[BUILT_BY]--> `cache-seeder.yml#frontend` (ci_job)
+- `44f1b96c-fdf7-45e8-b301-b8e6266f1b1a` (code_module) --[BUILT_BY]--> `cache-seeder.yml#gobuild` (ci_job)
+- `44f1b96c-fdf7-45e8-b301-b8e6266f1b1a` (code_module) --[BUILT_BY]--> `cache-seeder.yml#gobuild-windows` (ci_job)
+- `44f1b96c-fdf7-45e8-b301-b8e6266f1b1a` (code_module) --[BUILT_BY]--> `cache-seeder.yml#lint` (ci_job)
+- `44f1b96c-fdf7-45e8-b301-b8e6266f1b1a` (code_module) --[BUILT_BY]--> `cache-seeder.yml#prune` (ci_job)
+- `44f1b96c-fdf7-45e8-b301-b8e6266f1b1a` (code_module) --[BUILT_BY]--> `cache-seeder.yml#python` (ci_job)
+- `44f1b96c-fdf7-45e8-b301-b8e6266f1b1a` (code_module) --[BUILT_BY]--> `cron-licenses.yml#cron-licenses` (ci_job)
+- `44f1b96c-fdf7-45e8-b301-b8e6266f1b1a` (code_module) --[BUILT_BY]--> `cron-renovate.yml#cron-renovate` (ci_job)
+- `44f1b96c-fdf7-45e8-b301-b8e6266f1b1a` (code_module) --[BUILT_BY]--> `cron-translations.yml#crowdin-pull` (ci_job)
+- `44f1b96c-fdf7-45e8-b301-b8e6266f1b1a` (code_module) --[BUILT_BY]--> `files-changed.yml#detect` (ci_job)
+- `44f1b96c-fdf7-45e8-b301-b8e6266f1b1a` (code_module) --[BUILT_BY]--> `giteabot-backport.yml#giteabot` (ci_job)
+- `44f1b96c-fdf7-45e8-b301-b8e6266f1b1a` (code_module) --[BUILT_BY]--> `giteabot-review.yml#relay` (ci_job)
+- `44f1b96c-fdf7-45e8-b301-b8e6266f1b1a` (code_module) --[BUILT_BY]--> `giteabot.yml#giteabot` (ci_job)
+- `44f1b96c-fdf7-45e8-b301-b8e6266f1b1a` (code_module) --[BUILT_BY]--> `merge-group.yml#lgtm` (ci_job)
+- `44f1b96c-fdf7-45e8-b301-b8e6266f1b1a` (code_module) --[BUILT_BY]--> `pull-compliance.yml#backend` (ci_job)
+- `44f1b96c-fdf7-45e8-b301-b8e6266f1b1a` (code_module) --[BUILT_BY]--> `pull-compliance.yml#checks-backend` (ci_job)
+- `44f1b96c-fdf7-45e8-b301-b8e6266f1b1a` (code_module) --[BUILT_BY]--> `pull-compliance.yml#files-changed` (ci_job)
+- `44f1b96c-fdf7-45e8-b301-b8e6266f1b1a` (code_module) --[BUILT_BY]--> `pull-compliance.yml#frontend` (ci_job)
+- `44f1b96c-fdf7-45e8-b301-b8e6266f1b1a` (code_module) --[BUILT_BY]--> `pull-compliance.yml#lint-backend` (ci_job)
+- `44f1b96c-fdf7-45e8-b301-b8e6266f1b1a` (code_module) --[BUILT_BY]--> `pull-compliance.yml#lint-on-demand` (ci_job)
+- `44f1b96c-fdf7-45e8-b301-b8e6266f1b1a` (code_module) --[BUILT_BY]--> `pull-db-tests.yml#files-changed` (ci_job)
+- `44f1b96c-fdf7-45e8-b301-b8e6266f1b1a` (code_module) --[BUILT_BY]--> `pull-db-tests.yml#test-mssql` (ci_job)
+- `44f1b96c-fdf7-45e8-b301-b8e6266f1b1a` (code_module) --[BUILT_BY]--> `pull-db-tests.yml#test-mysql` (ci_job)
+- `44f1b96c-fdf7-45e8-b301-b8e6266f1b1a` (code_module) --[BUILT_BY]--> `pull-db-tests.yml#test-pgsql-shard-1` (ci_job)
+- `44f1b96c-fdf7-45e8-b301-b8e6266f1b1a` (code_module) --[BUILT_BY]--> `pull-db-tests.yml#test-pgsql-shard-2` (ci_job)
+- `44f1b96c-fdf7-45e8-b301-b8e6266f1b1a` (code_module) --[BUILT_BY]--> `pull-db-tests.yml#test-sqlite` (ci_job)
+- `44f1b96c-fdf7-45e8-b301-b8e6266f1b1a` (code_module) --[BUILT_BY]--> `pull-db-tests.yml#test-unit` (ci_job)
+- `44f1b96c-fdf7-45e8-b301-b8e6266f1b1a` (code_module) --[BUILT_BY]--> `pull-db-tests.yml#test-windows-sqlite-shard-1` (ci_job)
+- `44f1b96c-fdf7-45e8-b301-b8e6266f1b1a` (code_module) --[BUILT_BY]--> `pull-db-tests.yml#test-windows-sqlite-shard-2` (ci_job)
+- `44f1b96c-fdf7-45e8-b301-b8e6266f1b1a` (code_module) --[BUILT_BY]--> `pull-db-tests.yml#test-windows-sqlite-shard-3` (ci_job)
+- `44f1b96c-fdf7-45e8-b301-b8e6266f1b1a` (code_module) --[BUILT_BY]--> `pull-db-tests.yml#test-windows-unit` (ci_job)
+- `44f1b96c-fdf7-45e8-b301-b8e6266f1b1a` (code_module) --[BUILT_BY]--> `pull-docker-dryrun.yml#container` (ci_job)
+- `44f1b96c-fdf7-45e8-b301-b8e6266f1b1a` (code_module) --[BUILT_BY]--> `pull-docker-dryrun.yml#files-changed` (ci_job)
+- `44f1b96c-fdf7-45e8-b301-b8e6266f1b1a` (code_module) --[BUILT_BY]--> `pull-e2e-tests.yml#files-changed` (ci_job)
+- `44f1b96c-fdf7-45e8-b301-b8e6266f1b1a` (code_module) --[BUILT_BY]--> `pull-e2e-tests.yml#test-e2e` (ci_job)
+- `44f1b96c-fdf7-45e8-b301-b8e6266f1b1a` (code_module) --[BUILT_BY]--> `pull-labeler.yml#labeler` (ci_job)
 
 
 ## CI/CD Pipeline Topology
@@ -419,7 +423,7 @@ graph TD;
     end
     pipeline_root --> wf_2_cron_licenses
   end
-  subgraph sg_grp_1_CI___Verification["CI & Verification (6 workflows · 22 jobs)"]
+  subgraph sg_grp_1_CI___Verification["CI & Verification (6 workflows · 24 jobs)"]
     direction TB
     subgraph sg_wf_10_compliance["compliance (6 jobs)"]
       direction TB
@@ -432,7 +436,7 @@ graph TD;
       job_10_files_changed --> job_10_lint_on_demand
     end
     pipeline_root --> wf_10_compliance
-    subgraph sg_wf_11_db_tests["db-tests (9 jobs)"]
+    subgraph sg_wf_11_db_tests["db-tests (11 jobs)"]
       direction TB
       wf_11_db_tests(["Trigger: db-tests"]):::atlasWorkflow
       job_11_files_changed["files-changed"]:::atlasJob

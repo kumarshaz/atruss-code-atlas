@@ -6,34 +6,34 @@ description: Arc42 and Pipeline report for nextcloud/unsplash
 # Repository Architecture Analysis: nextcloud/unsplash
 
 ## Metadata
-- **SHA**: `5825c3048b81c65197cc9acb8d25a2a43cfdf470`
+- **SHA**: `a1373ffc376a8867027d174d04deca5aed1c4d87`
 - **Primary Ecosystem**: JavaScript/TypeScript
 
 ## Quality Metrics
 - **ast_engine**: tree-sitter
-- **avg_cognitive_complexity**: 0.67
-- **avg_cyclomatic_complexity**: 1.33
+- **avg_cognitive_complexity**: 0.66
+- **avg_cyclomatic_complexity**: 1.32
 - **component_count**: 1
 - **dead_code_count**: 0
 - **dead_code_symbols**: 0 entry(ies)
-- **duplication_pct**: 84.97
+- **duplication_pct**: 85.1
 - **file_complexities**: 25 entry(ies)
-- **files_analyzed**: 67
+- **files_analyzed**: 68
 - **fitness_passed**: False
 - **fitness_violation_count**: 1
 - **framework**: Unknown
 - **import_edges**: 11 entry(ies)
-- **loc**: 1918
+- **loc**: 1935
 - **max_cognitive_complexity**: 21
 - **max_cyclomatic_complexity**: 8
-- **sloc**: 1769
+- **sloc**: 1786
 - **test_file_count**: 1
 
 # Architecture: nextcloud/unsplash
 
 ## Context
 - **Repository**: `nextcloud/unsplash`
-- **SHA**: `5825c3048b81c65197cc9acb8d25a2a43cfdf470`
+- **SHA**: `a1373ffc376a8867027d174d04deca5aed1c4d87`
 - **Ecosystem**: JavaScript/TypeScript
 - **Framework**: Unknown
 
@@ -59,26 +59,27 @@ graph TD;
 
 - **Overall Grade**: `F` (59.58/100)
 - **Technical Debt Score**: 40.42
-- **Estimated Remediation Effort**: 99.10h
+- **Estimated Remediation Effort**: 101.12h
 
 | Dimension | Grade | Score | Weight | Details |
 | :--- | :---: | :---: | :---: | :--- |
-| Code Quality | `C` | 75.00 | 0.20 | avg_cc=1.33, max_cc=8, duplication=84.97%, dead_code=0 |
+| Code Quality | `C` | 75.00 | 0.20 | avg_cc=1.32, max_cc=8, duplication=85.10%, dead_code=0 |
 | Dependency Health | `A` | 95.73 | 0.15 | dependencies=117, outdated=0, vulnerable=10, has_lockfile=True |
-| Maintainability | `A` | 92.50 | 0.15 | avg_cognitive=0.67, max_cognitive=21, fitness_violations=1, oversized_files=0 |
+| Maintainability | `A` | 92.50 | 0.15 | avg_cognitive=0.66, max_cognitive=21, fitness_violations=1, oversized_files=0 |
 | Pipeline Health | `F` | 39.00 | 0.15 | workflows=3, operational_antipatterns=7, parallel_branches=False |
-| Security | `F` | 0.00 | 0.20 | vulnerabilities=61, secrets=0, pipeline_security_findings=1 |
+| Security | `F` | 0.00 | 0.20 | vulnerabilities=63, secrets=0, pipeline_security_findings=1 |
 | Test Coverage | `C` | 70.00 | 0.15 | coverage=unavailable, ci_test_job=True, test_files_detected=True |
 
 ## Architecture Fitness & Workspace Boundaries
 
-- **[MEDIUM] `ATRUSS-ARCH-005` (COMPLEXITY_THRESHOLD)**: Repository duplication_pct (84.97) exceeds policy threshold (15.0).
+- **[MEDIUM] `ATRUSS-ARCH-005` (COMPLEXITY_THRESHOLD)**: Repository duplication_pct (85.1) exceeds policy threshold (15.0).
 
 ## Supply Chain Dependencies, Vulnerabilities & Secrets
 
-- **Dependencies Parsed**: 117 | **Vulnerabilities**: 61 | **Secrets**: 0
+- **Dependencies Parsed**: 117 | **Vulnerabilities**: 63 | **Secrets**: 0
 
 ### Known Vulnerabilities (OSV)
+- **[MEDIUM] `GHSA-26pv-57r2-4g6r`** `axios` `1.15.2` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-2pr8-phx7-x9h3`** `protobufjs` `7.5.5` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-35jp-ww65-95wh`** `axios` `1.15.2` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-3pq3-5fj3-cg6v`** `axios` `1.15.2` (fixed: `none`, UNREACHABLE_DORMANT)
@@ -93,6 +94,7 @@ graph TD;
 - **[MEDIUM] `GHSA-5wm8-gmm8-39j9`** `fast-xml-builder` `1.1.5` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-654m-c8p4-x5fp`** `axios` `1.15.2` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-66ff-xgx4-vchm`** `protobufjs` `7.5.5` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-6746-99mh-37fc`** `axios` `1.15.2` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-685m-2w69-288q`** `protobufjs` `7.5.5` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-6h2x-m376-mqjq`** `joi` `18.1.2` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-6w3j-5fw6-r9vr`** `joi` `18.1.2` (fixed: `none`, UNREACHABLE_DORMANT)
@@ -117,8 +119,6 @@ graph TD;
 - **[MEDIUM] `GHSA-j3f2-48v5-ccww`** `protobufjs` `7.5.5` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-j5f8-grm9-p9fc`** `axios` `1.15.2` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-j8rh-479h-cp32`** `axios` `1.15.2` (fixed: `none`, UNREACHABLE_DORMANT)
-- **[MEDIUM] `GHSA-jggg-4jg4-v7c6`** `protobufjs` `7.5.5` (fixed: `none`, UNREACHABLE_DORMANT)
-- **[MEDIUM] `GHSA-jqh4-m9w3-8hp9`** `axios` `1.15.2` (fixed: `none`, UNREACHABLE_DORMANT)
 
 ### Inventory Sample
 - `@nextcloud/e2e-test-server` `0.4.0` (npm, `package-lock.json`)
@@ -163,7 +163,7 @@ flowchart LR
     classDef atlasJob fill:#171c22,stroke:#8d9199,stroke-width:1px,color:#dfe3eb
     classDef atlasTarget fill:#005227,stroke:#8bd99b,stroke-width:1.5px,color:#a7f6b6
     subgraph code_modules["Code Modules"]
-        mod_6991636f_f816_489c_bb38_166f177c3190["6991636f-f816-489c-bb38-166f177c3190"]:::atlasCategory
+        mod_74376d66_a90a_4393_a585_49b82c5580f8["74376d66-a90a-4393-a585-49b82c5580f8"]:::atlasCategory
     end
     subgraph ci_jobs["CI/CD Jobs"]
         job_appstore_build_publish_yml_build_and_publish["appstore-build-publish.yml#build_and_publish"]:::atlasJob
@@ -171,16 +171,16 @@ flowchart LR
         job_playwright_yml_test["playwright.yml#test"]:::atlasJob
         job_release_relay_yml_notify["release-relay.yml#notify"]:::atlasJob
     end
-    mod_6991636f_f816_489c_bb38_166f177c3190 -->|BUILT_BY| job_playwright_yml_get_branches
-    mod_6991636f_f816_489c_bb38_166f177c3190 -->|BUILT_BY| job_playwright_yml_test
-    mod_6991636f_f816_489c_bb38_166f177c3190 -->|DEPLOYED_BY| job_appstore_build_publish_yml_build_and_publish
-    mod_6991636f_f816_489c_bb38_166f177c3190 -->|DEPLOYED_BY| job_release_relay_yml_notify
+    mod_74376d66_a90a_4393_a585_49b82c5580f8 -->|BUILT_BY| job_playwright_yml_get_branches
+    mod_74376d66_a90a_4393_a585_49b82c5580f8 -->|BUILT_BY| job_playwright_yml_test
+    mod_74376d66_a90a_4393_a585_49b82c5580f8 -->|DEPLOYED_BY| job_appstore_build_publish_yml_build_and_publish
+    mod_74376d66_a90a_4393_a585_49b82c5580f8 -->|DEPLOYED_BY| job_release_relay_yml_notify
 ```
 
-- `6991636f-f816-489c-bb38-166f177c3190` (code_module) --[BUILT_BY]--> `playwright.yml#get-branches` (ci_job)
-- `6991636f-f816-489c-bb38-166f177c3190` (code_module) --[BUILT_BY]--> `playwright.yml#test` (ci_job)
-- `6991636f-f816-489c-bb38-166f177c3190` (code_module) --[DEPLOYED_BY]--> `appstore-build-publish.yml#build_and_publish` (ci_job)
-- `6991636f-f816-489c-bb38-166f177c3190` (code_module) --[DEPLOYED_BY]--> `release-relay.yml#notify` (ci_job)
+- `74376d66-a90a-4393-a585-49b82c5580f8` (code_module) --[BUILT_BY]--> `playwright.yml#get-branches` (ci_job)
+- `74376d66-a90a-4393-a585-49b82c5580f8` (code_module) --[BUILT_BY]--> `playwright.yml#test` (ci_job)
+- `74376d66-a90a-4393-a585-49b82c5580f8` (code_module) --[DEPLOYED_BY]--> `appstore-build-publish.yml#build_and_publish` (ci_job)
+- `74376d66-a90a-4393-a585-49b82c5580f8` (code_module) --[DEPLOYED_BY]--> `release-relay.yml#notify` (ci_job)
 
 
 ## CI/CD Pipeline Topology

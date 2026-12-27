@@ -6,34 +6,34 @@ description: Arc42 and Pipeline report for zulip/docker-zulip
 # Repository Architecture Analysis: zulip/docker-zulip
 
 ## Metadata
-- **SHA**: `c6f3587e674ad6cc463e2563612ae8c774cfeb36`
+- **SHA**: `c5bb6665d881461d9871e86aeced5bdbd9b949f4`
 - **Primary Ecosystem**: JavaScript/TypeScript
 
 ## Quality Metrics
 - **ast_engine**: tree-sitter
-- **avg_cognitive_complexity**: 0.5
-- **avg_cyclomatic_complexity**: 1.5
-- **component_count**: 19
-- **dead_code_count**: 1
-- **dead_code_symbols**: 1 entry(ies)
-- **duplication_pct**: 8.76
-- **file_complexities**: 1 entry(ies)
-- **files_analyzed**: 19
+- **avg_cognitive_complexity**: 0.0
+- **avg_cyclomatic_complexity**: 0.0
+- **component_count**: 21
+- **dead_code_count**: 0
+- **dead_code_symbols**: 0 entry(ies)
+- **duplication_pct**: 0.0
+- **file_complexities**: 0 entry(ies)
+- **files_analyzed**: 20
 - **fitness_passed**: True
 - **fitness_violation_count**: 0
 - **framework**: Unknown
-- **import_edges**: 2 entry(ies)
-- **loc**: 291
-- **max_cognitive_complexity**: 1
-- **max_cyclomatic_complexity**: 2
-- **sloc**: 234
+- **import_edges**: 0 entry(ies)
+- **loc**: 196
+- **max_cognitive_complexity**: 0
+- **max_cyclomatic_complexity**: 0
+- **sloc**: 180
 - **test_file_count**: 8
 
 # Architecture: zulip/docker-zulip
 
 ## Context
 - **Repository**: `zulip/docker-zulip`
-- **SHA**: `c6f3587e674ad6cc463e2563612ae8c774cfeb36`
+- **SHA**: `c5bb6665d881461d9871e86aeced5bdbd9b949f4`
 - **Ecosystem**: JavaScript/TypeScript
 - **Framework**: Unknown
 
@@ -49,9 +49,10 @@ graph TD;
   classDef atlasTarget fill:#005227,stroke:#8bd99b,stroke-width:1.5px,color:#a7f6b6
   classDef atlasAlert fill:#93000a,stroke:#ffb4ab,stroke-width:1.5px,color:#ffdad6
   classDef atlasMore fill:#252a31,stroke:#8d9199,stroke-dasharray:4 4,color:#c3c6cf
-    n_50585743_ccc3_47be_9911_7064eacdc521["50585743-ccc3-47be-9911-7064eacdc521 : MODULE"]:::atlasJob
+    d2186123_c4d1_419f_8ff5_9dca1f194594["d2186123-c4d1-419f-8ff5-9dca1f194594 : MODULE"]:::atlasJob
     compose["compose : module"]:::atlasJob
     self_signed["self-signed : module"]:::atlasJob
+    allow_empty_database["allow-empty-database : module"]:::atlasJob
     with_loadbalancer_ips["with-loadbalancer-ips : module"]:::atlasJob
     link_settings["link-settings : module"]:::atlasJob
     new_hostname["new-hostname : module"]:::atlasJob
@@ -60,12 +61,13 @@ graph TD;
     multiprocess["multiprocess : module"]:::atlasJob
     multithreaded["multithreaded : module"]:::atlasJob
     repo_root(["zulip/docker-zulip"]):::atlasRoot
+    repo_root --> allow_empty_database
     repo_root --> compose
+    repo_root --> d2186123_c4d1_419f_8ff5_9dca1f194594
     repo_root --> link_settings
     repo_root --> low_memory
     repo_root --> multiprocess
     repo_root --> multithreaded
-    repo_root --> n_50585743_ccc3_47be_9911_7064eacdc521
     repo_root --> new_hostname
     repo_root --> no_envs
     repo_root --> self_signed
@@ -73,13 +75,15 @@ graph TD;
 ```
 
 ## Component Details
-- **50585743-ccc3-47be-9911-7064eacdc521** (`package.json`): MODULE
+- **d2186123-c4d1-419f-8ff5-9dca1f194594** (`package.json`): MODULE
 - **compose** (`ci/backup-restore/compose.yaml`): module
 - **compose** (`ci/backup-restore-volume/compose.yaml`): module
 - **compose** (`ci/basic/compose.yaml`): module
 - **compose** (`ci/certbot/compose.yaml`): module
 - **self-signed** (`ci/certbot/self-signed.yaml`): module
 - **compose** (`ci/config/compose.yaml`): module
+- **allow-empty-database** (`ci/empty-database/allow-empty-database.yaml`): module
+- **compose** (`ci/empty-database/compose.yaml`): module
 - **compose** (`ci/http-only/compose.yaml`): module
 - **with-loadbalancer-ips** (`ci/http-only/with-loadbalancer-ips.yaml`): module
 - **compose** (`ci/legacy-env/compose.yaml`): module
@@ -95,22 +99,22 @@ graph TD;
 
 ## 6-Dimension Repository Scorecard
 
-- **Overall Grade**: `F` (56.33/100)
-- **Technical Debt Score**: 43.67
-- **Estimated Remediation Effort**: 70.42h
+- **Overall Grade**: `F` (59.20/100)
+- **Technical Debt Score**: 40.80
+- **Estimated Remediation Effort**: 69.70h
 
 | Dimension | Grade | Score | Weight | Details |
 | :--- | :---: | :---: | :---: | :--- |
-| Code Quality | `B` | 84.86 | 0.20 | avg_cc=1.50, max_cc=2, duplication=8.76%, dead_code=1 |
-| Dependency Health | `A` | 92.39 | 0.15 | dependencies=46, outdated=0, vulnerable=7, has_lockfile=True |
-| Maintainability | `A` | 100.00 | 0.15 | avg_cognitive=0.50, max_cognitive=1, fitness_violations=0, oversized_files=0 |
+| Code Quality | `A` | 100.00 | 0.20 | avg_cc=0.00, max_cc=0, duplication=0.00%, dead_code=0 |
+| Dependency Health | `A` | 91.30 | 0.15 | dependencies=46, outdated=0, vulnerable=8, has_lockfile=True |
+| Maintainability | `A` | 100.00 | 0.15 | avg_cognitive=0.00, max_cognitive=0, fitness_violations=0, oversized_files=0 |
 | Pipeline Health | `F` | 0.00 | 0.15 | workflows=8, operational_antipatterns=24, parallel_branches=True |
-| Security | `F` | 0.00 | 0.20 | vulnerabilities=32, secrets=0, pipeline_security_findings=3 |
+| Security | `F` | 0.00 | 0.20 | vulnerabilities=34, secrets=0, pipeline_security_findings=3 |
 | Test Coverage | `C` | 70.00 | 0.15 | coverage=unavailable, ci_test_job=True, test_files_detected=True |
 
 ## Supply Chain Dependencies, Vulnerabilities & Secrets
 
-- **Dependencies Parsed**: 46 | **Vulnerabilities**: 32 | **Secrets**: 0
+- **Dependencies Parsed**: 46 | **Vulnerabilities**: 34 | **Secrets**: 0
 
 ### Known Vulnerabilities (OSV)
 - **[MEDIUM] `GHSA-5239-wwwm-4pmq`** `pygments` `2.19.2` (fixed: `none`, UNREACHABLE_DORMANT)
@@ -121,11 +125,13 @@ graph TD;
 - **[MEDIUM] `GHSA-82w8-qh3p-5jfq`** `starlette` `0.52.1` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-86qp-5c8j-p5mr`** `starlette` `0.52.1` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-8988-9cw3-xx77`** `urllib3` `2.6.3` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-c3cf-rq9c-2hg9`** `docutils` `0.22.4` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-gc5v-m9x4-r6x2`** `requests` `2.32.5` (fixed: `none`, REACHABLE_FROM_CI)
 - **[MEDIUM] `GHSA-gh4c-6fx4-qh6g`** `urllib3` `2.6.3` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-jp82-jpqv-5vv3`** `starlette` `0.52.1` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-mf9v-mfxr-j63j`** `urllib3` `2.6.3` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-qccp-gfcp-xxvc`** `urllib3` `2.6.3` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-v94f-35v7-v735`** `docutils` `0.22.4` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-vxq7-64xx-v4gw`** `urllib3` `2.6.3` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-wqp7-x3pw-xc5r`** `starlette` `0.52.1` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-x746-7m8f-x49c`** `starlette` `0.52.1` (fixed: `none`, UNREACHABLE_DORMANT)
@@ -189,11 +195,11 @@ flowchart LR
     classDef atlasJob fill:#171c22,stroke:#8d9199,stroke-width:1px,color:#dfe3eb
     classDef atlasTarget fill:#005227,stroke:#8bd99b,stroke-width:1.5px,color:#a7f6b6
     subgraph code_modules["Code Modules"]
-        mod_50585743_ccc3_47be_9911_7064eacdc521["50585743-ccc3-47be-9911-7064eacdc521"]:::atlasCategory
         mod_ci_certbot["ci/certbot"]:::atlasCategory
         mod_ci_config["ci/config"]:::atlasCategory
         mod_ci_memory["ci/memory"]:::atlasCategory
         mod_ci_settings["ci/settings"]:::atlasCategory
+        mod_d2186123_c4d1_419f_8ff5_9dca1f194594["d2186123-c4d1-419f-8ff5-9dca1f194594"]:::atlasCategory
         mod_docs["docs"]:::atlasCategory
         mod_helm_zulip["helm/zulip"]:::atlasCategory
         mod_postgresql["postgresql"]:::atlasCategory
@@ -254,9 +260,6 @@ flowchart LR
     job_dockerfile_yaml_helm_test -->|DEPLOYS_TO| env_azure
     job_dockerfile_yaml_helm_test -->|DEPLOYS_TO| env_kubernetes
     job_helm_push_yaml_push -->|DEPLOYS_TO| env_kubernetes
-    mod_50585743_ccc3_47be_9911_7064eacdc521 -->|BUILT_BY| job_dockerfile_build_yaml_build
-    mod_50585743_ccc3_47be_9911_7064eacdc521 -->|BUILT_BY| job_dockerfile_yaml_build
-    mod_50585743_ccc3_47be_9911_7064eacdc521 -->|PACKAGED_BY| art_Dockerfile
     mod_ci_certbot -->|PACKAGED_BY| art_Dockerfile
     mod_ci_config -->|PACKAGED_BY| art__github_workflows_dockerfile_yaml
     mod_ci_config -->|PACKAGED_BY| art_postgresql_Dockerfile
@@ -274,6 +277,9 @@ flowchart LR
     mod_ci_settings -->|PACKAGED_BY| art_Dockerfile
     mod_ci_settings -->|PACKAGED_BY| art_helm_zulip_tests_serviceaccount_test_yaml
     mod_ci_settings -->|PACKAGED_BY| art_helm_zulip_values_yaml
+    mod_d2186123_c4d1_419f_8ff5_9dca1f194594 -->|BUILT_BY| job_dockerfile_build_yaml_build
+    mod_d2186123_c4d1_419f_8ff5_9dca1f194594 -->|BUILT_BY| job_dockerfile_yaml_build
+    mod_d2186123_c4d1_419f_8ff5_9dca1f194594 -->|PACKAGED_BY| art_Dockerfile
     mod_docs -->|PACKAGED_BY| art__github_workflows_dockerfile_yaml
     mod_docs -->|PACKAGED_BY| art_Dockerfile
     mod_docs -->|PACKAGED_BY| art_helm_zulip_values_yaml
@@ -342,7 +348,6 @@ flowchart LR
     art_Dockerfile -->|BUILT_BY| job_dockerfile_build_yaml_build
     art_Dockerfile -->|BUILT_BY| job_dockerfile_yaml_build
     art_Dockerfile -->|BUILT_BY| job_postgresql_build_yaml_build
-    art_Dockerfile -->|PACKAGED_BY| art_helm_zulip_values_yaml
     art_postgresql_Dockerfile -->|BUILT_BY| job_dockerfile_yaml_lint
     art_postgresql_Dockerfile -->|BUILT_BY| job_postgresql_build_yaml_build
     art_postgresql_Dockerfile -->|PACKAGED_BY| art_helm_zulip_Chart_yaml
@@ -408,9 +413,6 @@ flowchart LR
 - `dockerfile.yaml#helm-test` (ci_job) --[DEPLOYS_TO]--> `azure` (environment)
 - `dockerfile.yaml#helm-test` (ci_job) --[DEPLOYS_TO]--> `kubernetes` (environment)
 - `helm-push.yaml#push` (ci_job) --[DEPLOYS_TO]--> `kubernetes` (environment)
-- `50585743-ccc3-47be-9911-7064eacdc521` (code_module) --[BUILT_BY]--> `dockerfile-build.yaml#build` (ci_job)
-- `50585743-ccc3-47be-9911-7064eacdc521` (code_module) --[BUILT_BY]--> `dockerfile.yaml#build` (ci_job)
-- `50585743-ccc3-47be-9911-7064eacdc521` (code_module) --[PACKAGED_BY]--> `Dockerfile` (container)
 - `ci/certbot` (code_module) --[PACKAGED_BY]--> `Dockerfile` (container)
 - `ci/config` (code_module) --[PACKAGED_BY]--> `.github/workflows/dockerfile.yaml` (container)
 - `ci/config` (code_module) --[PACKAGED_BY]--> `postgresql/Dockerfile` (container)
@@ -428,6 +430,9 @@ flowchart LR
 - `ci/settings` (code_module) --[PACKAGED_BY]--> `Dockerfile` (container)
 - `ci/settings` (code_module) --[PACKAGED_BY]--> `helm/zulip/tests/serviceaccount_test.yaml` (iac)
 - `ci/settings` (code_module) --[PACKAGED_BY]--> `helm/zulip/values.yaml` (iac)
+- `d2186123-c4d1-419f-8ff5-9dca1f194594` (code_module) --[BUILT_BY]--> `dockerfile-build.yaml#build` (ci_job)
+- `d2186123-c4d1-419f-8ff5-9dca1f194594` (code_module) --[BUILT_BY]--> `dockerfile.yaml#build` (ci_job)
+- `d2186123-c4d1-419f-8ff5-9dca1f194594` (code_module) --[PACKAGED_BY]--> `Dockerfile` (container)
 - `docs` (code_module) --[PACKAGED_BY]--> `.github/workflows/dockerfile.yaml` (container)
 - `docs` (code_module) --[PACKAGED_BY]--> `Dockerfile` (container)
 - `docs` (code_module) --[PACKAGED_BY]--> `helm/zulip/values.yaml` (iac)

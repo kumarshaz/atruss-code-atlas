@@ -1,6 +1,6 @@
 {
   "repository": "bitwarden/ai-plugins",
-  "sha": "ce0bf7be2a6e9a324e6c61fe5b5dd59ed074b31a",
+  "sha": "b9570d33a67c20bf0818a218844acc81bc09bad9",
   "ecosystem": "JavaScript/TypeScript",
   "metrics": {
     "files_analyzed": 57,
@@ -1514,10 +1514,10 @@
     }
   ],
   "scorecard": {
-    "overall_score": 53.36,
+    "overall_score": 53.13,
     "overall_grade": "F",
-    "technical_debt_score": 46.64,
-    "remediation_hours": 54.66,
+    "technical_debt_score": 46.87,
+    "remediation_hours": 55.72,
     "dimensions": {
       "code_quality": {
         "name": "Code Quality",
@@ -1531,7 +1531,7 @@
         "score": 0.0,
         "grade": "F",
         "weight": 0.2,
-        "details": "vulnerabilities=4, secrets=3, pipeline_security_findings=3"
+        "details": "vulnerabilities=5, secrets=3, pipeline_security_findings=3"
       },
       "maintainability": {
         "name": "Maintainability",
@@ -1549,10 +1549,10 @@
       },
       "dependency_health": {
         "name": "Dependency Health",
-        "score": 96.97,
+        "score": 95.45,
         "grade": "A",
         "weight": 0.15,
-        "details": "dependencies=33, outdated=0, vulnerable=2, has_lockfile=True"
+        "details": "dependencies=33, outdated=0, vulnerable=3, has_lockfile=True"
       },
       "pipeline_health": {
         "name": "Pipeline Health",
@@ -1666,7 +1666,10 @@
       "license": null,
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "GHSA-26pv-57r2-4g6r",
+        "GHSA-6746-99mh-37fc"
+      ]
     },
     {
       "name": "marked",
@@ -1849,7 +1852,6 @@
       "is_outdated": false,
       "latest_version": null,
       "vulnerability_ids": [
-        "GHSA-c6wh-w8c3-cv3g",
         "GHSA-qxr8-q827-836c"
       ]
     },
@@ -2002,17 +2004,30 @@
   ],
   "vulnerabilities": [
     {
-      "id": "GHSA-c6wh-w8c3-cv3g",
-      "package": "glob",
-      "purl": "pkg:npm/glob@13.0.7",
-      "installed_version": "13.0.7",
+      "id": "GHSA-26pv-57r2-4g6r",
+      "package": "axios",
+      "purl": "pkg:npm/axios@1.20.0",
+      "installed_version": "1.20.0",
       "fixed_version": null,
       "severity": "MEDIUM",
       "cvss_score": null,
       "summary": "",
-      "reachability": "UNREACHABLE_DORMANT",
-      "manifest_file": "plugins/bitwarden-security-engineer/skills/auditing-external-claude-plugins/scripts/package-lock.json",
-      "line": 92
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "plugins/bitwarden-atlassian-tools/mcp/bitwarden-atlassian-mcp-server/package.json",
+      "line": 30
+    },
+    {
+      "id": "GHSA-6746-99mh-37fc",
+      "package": "axios",
+      "purl": "pkg:npm/axios@1.20.0",
+      "installed_version": "1.20.0",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "plugins/bitwarden-atlassian-tools/mcp/bitwarden-atlassian-mcp-server/package.json",
+      "line": 30
     },
     {
       "id": "GHSA-qxr8-q827-836c",

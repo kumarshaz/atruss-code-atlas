@@ -6,34 +6,34 @@ description: Arc42 and Pipeline report for PostHog/hoglake
 # Repository Architecture Analysis: PostHog/hoglake
 
 ## Metadata
-- **SHA**: `c19e2cc4e828582cf6420e91963bb28c225d2ed9`
+- **SHA**: `8b68d55310c66608ab1714a02f8adea7c6852024`
 - **Primary Ecosystem**: Java
 
 ## Quality Metrics
 - **ast_engine**: tree-sitter
-- **avg_cognitive_complexity**: 6.35
-- **avg_cyclomatic_complexity**: 7.8
+- **avg_cognitive_complexity**: 6.34
+- **avg_cyclomatic_complexity**: 7.79
 - **component_count**: 63
 - **dead_code_count**: 1
 - **dead_code_symbols**: 1 entry(ies)
-- **duplication_pct**: 81.2
+- **duplication_pct**: 81.18
 - **file_complexities**: 25 entry(ies)
-- **files_analyzed**: 1087
+- **files_analyzed**: 1093
 - **fitness_passed**: False
 - **fitness_violation_count**: 3
 - **framework**: Unknown
 - **import_edges**: 100 entry(ies)
-- **loc**: 436031
+- **loc**: 437349
 - **max_cognitive_complexity**: 610
 - **max_cyclomatic_complexity**: 480
-- **sloc**: 332197
-- **test_file_count**: 1863
+- **sloc**: 333258
+- **test_file_count**: 1867
 
 # Architecture: PostHog/hoglake
 
 ## Context
 - **Repository**: `PostHog/hoglake`
-- **SHA**: `c19e2cc4e828582cf6420e91963bb28c225d2ed9`
+- **SHA**: `8b68d55310c66608ab1714a02f8adea7c6852024`
 - **Ecosystem**: Java
 - **Framework**: Unknown
 
@@ -151,22 +151,22 @@ Showing top 60 representative components out of 63 across 5 module group(s):
 
 ## 6-Dimension Repository Scorecard
 
-- **Overall Grade**: `F` (35.98/100)
-- **Technical Debt Score**: 64.02
-- **Estimated Remediation Effort**: 334.50h
+- **Overall Grade**: `F` (35.99/100)
+- **Technical Debt Score**: 64.01
+- **Estimated Remediation Effort**: 334.49h
 
 | Dimension | Grade | Score | Weight | Details |
 | :--- | :---: | :---: | :---: | :--- |
-| Code Quality | `F` | 28.80 | 0.20 | avg_cc=7.80, max_cc=480, duplication=81.20%, dead_code=1 |
+| Code Quality | `F` | 28.84 | 0.20 | avg_cc=7.79, max_cc=480, duplication=81.18%, dead_code=1 |
 | Dependency Health | `A` | 98.50 | 0.15 | dependencies=535, outdated=0, vulnerable=16, has_lockfile=True |
-| Maintainability | `F` | 32.95 | 0.15 | avg_cognitive=6.35, max_cognitive=610, fitness_violations=3, oversized_files=25 |
+| Maintainability | `F` | 32.98 | 0.15 | avg_cognitive=6.34, max_cognitive=610, fitness_violations=3, oversized_files=25 |
 | Pipeline Health | `F` | 0.00 | 0.15 | workflows=19, operational_antipatterns=18, parallel_branches=True |
 | Security | `F` | 0.00 | 0.20 | vulnerabilities=26, secrets=105, pipeline_security_findings=1 |
 | Test Coverage | `C` | 70.00 | 0.15 | coverage=unavailable, ci_test_job=True, test_files_detected=True |
 
 ## Architecture Fitness & Workspace Boundaries
 
-- **[MEDIUM] `ATRUSS-ARCH-005` (COMPLEXITY_THRESHOLD)**: Repository duplication_pct (81.2) exceeds policy threshold (15.0).
+- **[MEDIUM] `ATRUSS-ARCH-005` (COMPLEXITY_THRESHOLD)**: Repository duplication_pct (81.18) exceeds policy threshold (15.0).
 - **[MEDIUM] `ATRUSS-ARCH-005` (COMPLEXITY_THRESHOLD)**: Repository max_cognitive_complexity (610.0) exceeds policy threshold (25.0).
 - **[MEDIUM] `ATRUSS-ARCH-005` (COMPLEXITY_THRESHOLD)**: Repository max_cyclomatic_complexity (480.0) exceeds policy threshold (20.0).
 
@@ -294,7 +294,7 @@ flowchart LR
     classDef atlasJob fill:#171c22,stroke:#8d9199,stroke-width:1px,color:#dfe3eb
     classDef atlasTarget fill:#005227,stroke:#8bd99b,stroke-width:1.5px,color:#a7f6b6
     subgraph code_modules["Code Modules"]
-        mod_34fbb772_2188_481b_a24b_15ad1861a587["34fbb772-2188-481b-a24b-15ad1861a587"]:::atlasCategory
+        mod_72565876_c40e_464e_8731_3d703036f574["72565876-c40e-464e-8731-3d703036f574"]:::atlasCategory
         mod_bench["bench"]:::atlasCategory
         mod_ci["ci"]:::atlasCategory
         mod_hedgerow["hedgerow"]:::atlasCategory
@@ -366,12 +366,12 @@ flowchart LR
     job_release_yml_tag_and_release -->|DEPLOYS_TO| env_release_tags
     job_release_yml_tag_pyhoglake -->|DEPLOYS_TO| env_release_tags
     job_release_yml_version_bump -->|DEPLOYS_TO| env_Release
-    mod_34fbb772_2188_481b_a24b_15ad1861a587 -->|BUILT_BY| job_bench_image_yml_image
-    mod_34fbb772_2188_481b_a24b_15ad1861a587 -->|BUILT_BY| job_millrace_image_yml_image
-    mod_34fbb772_2188_481b_a24b_15ad1861a587 -->|BUILT_BY| job_webui_yml_webui_test
-    mod_34fbb772_2188_481b_a24b_15ad1861a587 -->|DEPLOYED_BY| job_bench_image_yml_publish
-    mod_34fbb772_2188_481b_a24b_15ad1861a587 -->|DEPLOYED_BY| job_millrace_image_yml_publish
-    mod_34fbb772_2188_481b_a24b_15ad1861a587 -->|PACKAGED_BY| art_server_docker_compose_yml
+    mod_72565876_c40e_464e_8731_3d703036f574 -->|BUILT_BY| job_bench_image_yml_image
+    mod_72565876_c40e_464e_8731_3d703036f574 -->|BUILT_BY| job_millrace_image_yml_image
+    mod_72565876_c40e_464e_8731_3d703036f574 -->|BUILT_BY| job_webui_yml_webui_test
+    mod_72565876_c40e_464e_8731_3d703036f574 -->|DEPLOYED_BY| job_bench_image_yml_publish
+    mod_72565876_c40e_464e_8731_3d703036f574 -->|DEPLOYED_BY| job_millrace_image_yml_publish
+    mod_72565876_c40e_464e_8731_3d703036f574 -->|PACKAGED_BY| art_server_docker_compose_yml
     mod_bench -->|BUILT_BY| job_bench_image_yml_image
     mod_bench -->|BUILT_BY| job_semgrep_yml_semgrep_general
     mod_bench -->|BUILT_BY| job_semgrep_yml_semgrep_python
@@ -531,12 +531,12 @@ flowchart LR
 - `release.yml#tag-and-release` (ci_job) --[DEPLOYS_TO]--> `release-tags` (environment)
 - `release.yml#tag-pyhoglake` (ci_job) --[DEPLOYS_TO]--> `release-tags` (environment)
 - `release.yml#version-bump` (ci_job) --[DEPLOYS_TO]--> `Release` (environment)
-- `34fbb772-2188-481b-a24b-15ad1861a587` (code_module) --[BUILT_BY]--> `bench-image.yml#image` (ci_job)
-- `34fbb772-2188-481b-a24b-15ad1861a587` (code_module) --[BUILT_BY]--> `millrace-image.yml#image` (ci_job)
-- `34fbb772-2188-481b-a24b-15ad1861a587` (code_module) --[BUILT_BY]--> `webui.yml#webui-test` (ci_job)
-- `34fbb772-2188-481b-a24b-15ad1861a587` (code_module) --[DEPLOYED_BY]--> `bench-image.yml#publish` (ci_job)
-- `34fbb772-2188-481b-a24b-15ad1861a587` (code_module) --[DEPLOYED_BY]--> `millrace-image.yml#publish` (ci_job)
-- `34fbb772-2188-481b-a24b-15ad1861a587` (code_module) --[PACKAGED_BY]--> `server/docker-compose.yml` (container)
+- `72565876-c40e-464e-8731-3d703036f574` (code_module) --[BUILT_BY]--> `bench-image.yml#image` (ci_job)
+- `72565876-c40e-464e-8731-3d703036f574` (code_module) --[BUILT_BY]--> `millrace-image.yml#image` (ci_job)
+- `72565876-c40e-464e-8731-3d703036f574` (code_module) --[BUILT_BY]--> `webui.yml#webui-test` (ci_job)
+- `72565876-c40e-464e-8731-3d703036f574` (code_module) --[DEPLOYED_BY]--> `bench-image.yml#publish` (ci_job)
+- `72565876-c40e-464e-8731-3d703036f574` (code_module) --[DEPLOYED_BY]--> `millrace-image.yml#publish` (ci_job)
+- `72565876-c40e-464e-8731-3d703036f574` (code_module) --[PACKAGED_BY]--> `server/docker-compose.yml` (container)
 - `bench` (code_module) --[BUILT_BY]--> `bench-image.yml#image` (ci_job)
 - `bench` (code_module) --[BUILT_BY]--> `semgrep.yml#semgrep-general` (ci_job)
 - `bench` (code_module) --[BUILT_BY]--> `semgrep.yml#semgrep-python` (ci_job)

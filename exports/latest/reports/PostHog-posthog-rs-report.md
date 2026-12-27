@@ -6,7 +6,7 @@ description: Arc42 and Pipeline report for PostHog/posthog-rs
 # Repository Architecture Analysis: PostHog/posthog-rs
 
 ## Metadata
-- **SHA**: `c97b8c592baec45ee930957c26ac1ad69292ed29`
+- **SHA**: `b79ff029bf27ca8faf50b576961ff6b5d314cd07`
 - **Primary Ecosystem**: Rust
 
 ## Quality Metrics
@@ -18,22 +18,22 @@ description: Arc42 and Pipeline report for PostHog/posthog-rs
 - **dead_code_symbols**: 0 entry(ies)
 - **duplication_pct**: 0.0
 - **file_complexities**: 0 entry(ies)
-- **files_analyzed**: 257
+- **files_analyzed**: 259
 - **fitness_passed**: True
 - **fitness_violation_count**: 0
 - **framework**: Axum / Actix / Rocket
 - **import_edges**: 0 entry(ies)
-- **loc**: 120050
+- **loc**: 122960
 - **max_cognitive_complexity**: 0
 - **max_cyclomatic_complexity**: 0
-- **sloc**: 96449
-- **test_file_count**: 78
+- **sloc**: 98912
+- **test_file_count**: 79
 
 # Architecture: PostHog/posthog-rs
 
 ## Context
 - **Repository**: `PostHog/posthog-rs`
-- **SHA**: `c97b8c592baec45ee930957c26ac1ad69292ed29`
+- **SHA**: `b79ff029bf27ca8faf50b576961ff6b5d314cd07`
 - **Ecosystem**: Rust
 - **Framework**: Axum / Actix / Rocket
 
@@ -50,12 +50,12 @@ graph TD;
   classDef atlasAlert fill:#93000a,stroke:#ffb4ab,stroke-width:1.5px,color:#ffdad6
   classDef atlasMore fill:#252a31,stroke:#8d9199,stroke-dasharray:4 4,color:#c3c6cf
     repo_root(["PostHog/posthog-rs (250 components)"]):::atlasRoot
-    subgraph sg_dir_0_src["src (168)"]
+    subgraph sg_dir_0_src["src (169)"]
       direction TB
-      dir_0_src["src (168)"]:::atlasCategory
+      dir_0_src["src (169)"]:::atlasCategory
       sub_0_0_mcp["mcp (71)"]:::atlasWorkflow
       dir_0_src --> sub_0_0_mcp
-      sub_0_1_client["client (64)"]:::atlasWorkflow
+      sub_0_1_client["client (65)"]:::atlasWorkflow
       dir_0_src --> sub_0_1_client
       sub_0_2__module_root_["(module root) (17)"]:::atlasWorkflow
       dir_0_src --> sub_0_2__module_root_
@@ -63,7 +63,7 @@ graph TD;
       dir_0_src --> sub_0_more
     end
     repo_root --> dir_0_src
-    dir_1_tests["tests (60)"]:::atlasCategory
+    dir_1_tests["tests (59)"]:::atlasCategory
     repo_root --> dir_1_tests
     dir_2_examples["examples (11)"]:::atlasCategory
     repo_root --> dir_2_examples
@@ -84,13 +84,14 @@ graph TD;
 
 Showing top 60 representative components out of 250 across 5 module group(s):
 
-- **Module `src`** (168 components — module: 168)
-- **Module `tests`** (60 components — module: 60)
+- **Module `src`** (169 components — module: 169)
+- **Module `tests`** (59 components — module: 59)
 - **Module `examples`** (11 components — module: 11)
 - **Module `crates`** (10 components — module: 10)
 - **Module `compliance`** (1 components — module: 1)
 
 - **advanced_config** (`examples/advanced_config.rs`): module
+- **ai_cap** (`src/client/ai_cap.rs`): module
 - **analytics** (`src/mcp/analytics.rs`): module
 - **arguments** (`src/mcp/contract/arguments.rs`): module
 - **async_client** (`src/client/async_client.rs`): module
@@ -149,7 +150,6 @@ Showing top 60 representative components out of 250 across 5 module group(s):
 - **flag_listener_tests** (`src/client/stateful/flag_listener_tests.rs`): module
 - **flag_listeners** (`src/client/stateful/flag_listeners.rs`): module
 - **flag_reads** (`src/client/stateful/flag_reads.rs`): module
-- **flag_reads_tests** (`src/client/stateful/flag_reads_tests.rs`): module
 
 ## 6-Dimension Repository Scorecard
 
@@ -251,8 +251,8 @@ Showing top 60 representative components out of 250 across 5 module group(s):
 - `opentelemetry` `0.33` (cargo, `Cargo.toml`)
 - `os_info` `3.14` (cargo, `Cargo.toml`)
 - `posthog` `*` (cargo, `compliance/adapter/Cargo.toml`)
-- `posthog` `1.22.0` (cargo, `crates/posthog-rs-ffi/Cargo.toml`)
-- `posthog` `1.22.0` (cargo, `crates/posthog-rs/Cargo.toml`)
+- `posthog` `1.23.1` (cargo, `crates/posthog-rs-ffi/Cargo.toml`)
+- `posthog` `1.23.1` (cargo, `crates/posthog-rs/Cargo.toml`)
 - `regex` `1.10` (cargo, `Cargo.toml`)
 - `reqwest` `0.13.2` (cargo, `Cargo.toml`)
 - `rmcp` `3.7` (cargo, `Cargo.toml`)

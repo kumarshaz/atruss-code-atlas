@@ -1,18 +1,18 @@
 {
   "repository": "open-runtimes/open-runtimes",
-  "sha": "6a86600af8af42b541a1ae1f4146b7bcb39e9e8c",
+  "sha": "bf84cb79c6f2d48cc8eac261e09af1eb96e9b7bf",
   "ecosystem": "JavaScript/TypeScript",
   "metrics": {
-    "files_analyzed": 266,
-    "loc": 17836,
-    "sloc": 14775,
-    "component_count": 103,
-    "avg_cyclomatic_complexity": 6.77,
+    "files_analyzed": 270,
+    "loc": 19238,
+    "sloc": 15972,
+    "component_count": 102,
+    "avg_cyclomatic_complexity": 6.84,
     "max_cyclomatic_complexity": 67,
     "ast_engine": "tree-sitter",
-    "avg_cognitive_complexity": 6.52,
+    "avg_cognitive_complexity": 6.58,
     "max_cognitive_complexity": 100,
-    "duplication_pct": 65.94,
+    "duplication_pct": 64.0,
     "dead_code_count": 2,
     "dead_code_symbols": [
       {
@@ -58,10 +58,22 @@
         "cognitive": 99
       },
       {
+        "file": "ci/lifecycle.ts",
+        "loc": 343,
+        "cyclomatic": 63,
+        "cognitive": 96
+      },
+      {
         "file": "runtimes/deno/versions/latest/src/action.ts",
         "loc": 401,
         "cyclomatic": 67,
         "cognitive": 93
+      },
+      {
+        "file": "ci/lifecycle/upstream.ts",
+        "loc": 241,
+        "cyclomatic": 70,
+        "cognitive": 76
       },
       {
         "file": "runtimes/dotnet/versions/11/Program.cs",
@@ -94,6 +106,12 @@
         "cognitive": 52
       },
       {
+        "file": "ci/lifecycle/registry.ts",
+        "loc": 190,
+        "cyclomatic": 45,
+        "cognitive": 48
+      },
+      {
         "file": "runtimes/dotnet/versions/10/Program.cs",
         "loc": 314,
         "cyclomatic": 39,
@@ -104,6 +122,18 @@
         "loc": 301,
         "cyclomatic": 37,
         "cognitive": 46
+      },
+      {
+        "file": "ci/lifecycle/propose.ts",
+        "loc": 172,
+        "cyclomatic": 34,
+        "cognitive": 45
+      },
+      {
+        "file": "ci/lifecycle/github.ts",
+        "loc": 174,
+        "cyclomatic": 39,
+        "cognitive": 43
       },
       {
         "file": "runtimes/kotlin/versions/latest/src/main/kotlin/io/openruntimes/kotlin/RuntimeLogger.kt",
@@ -130,6 +160,12 @@
         "cognitive": 38
       },
       {
+        "file": "ci/lifecycle/plan.ts",
+        "loc": 142,
+        "cyclomatic": 33,
+        "cognitive": 37
+      },
+      {
         "file": "runtimes/python/versions/latest/src/logger.py",
         "loc": 132,
         "cyclomatic": 26,
@@ -140,120 +176,9 @@
         "loc": 212,
         "cyclomatic": 27,
         "cognitive": 34
-      },
-      {
-        "file": "ci/test.ts",
-        "loc": 285,
-        "cyclomatic": 44,
-        "cognitive": 32
-      },
-      {
-        "file": "runtimes/javascript/src/ssr/http-injection.mjs",
-        "loc": 129,
-        "cyclomatic": 17,
-        "cognitive": 32
-      },
-      {
-        "file": "runtimes/node/versions/latest/src/logger.js",
-        "loc": 189,
-        "cyclomatic": 26,
-        "cognitive": 31
-      },
-      {
-        "file": "runtimes/javascript/src/node-modules.mjs",
-        "loc": 231,
-        "cyclomatic": 51,
-        "cognitive": 30
-      },
-      {
-        "file": "runtimes/deno/versions/latest/src/logger.ts",
-        "loc": 170,
-        "cyclomatic": 25,
-        "cognitive": 30
-      },
-      {
-        "file": "runtimes/bun/versions/latest/src/logger.ts",
-        "loc": 163,
-        "cyclomatic": 22,
-        "cognitive": 28
       }
     ],
     "import_edges": [
-      {
-        "source_file": ".github/workflows/version-audit/src/DockerHub.ts",
-        "target_symbol": "fetch",
-        "confidence": 0.8
-      },
-      {
-        "source_file": ".github/workflows/version-audit/src/Local.ts",
-        "target_symbol": "data",
-        "confidence": 0.5
-      },
-      {
-        "source_file": ".github/workflows/version-audit/src/Semantics.ts",
-        "target_symbol": "DockerHub",
-        "confidence": 1.0
-      },
-      {
-        "source_file": ".github/workflows/version-audit/src/Semantics.ts",
-        "target_symbol": "normalizeNamespace",
-        "confidence": 0.8
-      },
-      {
-        "source_file": ".github/workflows/version-audit/src/helpers.ts",
-        "target_symbol": "DockerHub",
-        "confidence": 1.0
-      },
-      {
-        "source_file": ".github/workflows/version-audit/src/helpers.ts",
-        "target_symbol": "getLatestTag",
-        "confidence": 0.8
-      },
-      {
-        "source_file": ".github/workflows/version-audit/src/index.ts",
-        "target_symbol": "DockerHub",
-        "confidence": 1.0
-      },
-      {
-        "source_file": ".github/workflows/version-audit/src/index.ts",
-        "target_symbol": "Local",
-        "confidence": 1.0
-      },
-      {
-        "source_file": ".github/workflows/version-audit/src/index.ts",
-        "target_symbol": "Semantics",
-        "confidence": 1.0
-      },
-      {
-        "source_file": ".github/workflows/version-audit/src/index.ts",
-        "target_symbol": "getDockerImages",
-        "confidence": 0.8
-      },
-      {
-        "source_file": ".github/workflows/version-audit/src/index.ts",
-        "target_symbol": "getNewerVersion",
-        "confidence": 1.0
-      },
-      {
-        "source_file": ".github/workflows/version-audit/src/index.ts",
-        "target_symbol": "getRuntimesVersions",
-        "confidence": 0.8
-      },
-      {
-        "source_file": ".github/workflows/version-audit/src/index.ts",
-        "target_symbol": "getTagHash",
-        "confidence": 0.8
-      },
-      {
-        "source_file": ".github/workflows/version-audit/src/index.ts",
-        "target_symbol": "isValid",
-        "confidence": 0.8
-      },
-      {
-        "source_file": ".github/workflows/version-audit/src/index.ts",
-        "target_symbol": "parseVersion",
-        "confidence": 0.8
-      },
       {
         "source_file": "ci/bake.ts",
         "target_symbol": "BuildConfig",
@@ -262,7 +187,7 @@
       {
         "source_file": "ci/bake.ts",
         "target_symbol": "data",
-        "confidence": 0.5
+        "confidence": 1.0
       },
       {
         "source_file": "ci/bake.ts",
@@ -296,8 +221,18 @@
       },
       {
         "source_file": "ci/common.ts",
+        "target_symbol": "check",
+        "confidence": 0.8
+      },
+      {
+        "source_file": "ci/common.ts",
         "target_symbol": "data",
-        "confidence": 0.5
+        "confidence": 1.0
+      },
+      {
+        "source_file": "ci/common.ts",
+        "target_symbol": "prepare",
+        "confidence": 0.8
       },
       {
         "source_file": "ci/common.ts",
@@ -335,352 +270,417 @@
         "confidence": 1.0
       },
       {
-        "source_file": "ci/shutdown.ts",
-        "target_symbol": "catch",
+        "source_file": "ci/index.ts",
+        "target_symbol": "show",
         "confidence": 0.8
       },
       {
-        "source_file": "ci/shutdown.ts",
-        "target_symbol": "fetch",
-        "confidence": 0.8
-      },
-      {
-        "source_file": "ci/shutdown.ts",
-        "target_symbol": "text",
-        "confidence": 0.8
-      },
-      {
-        "source_file": "ci/test.ts",
-        "target_symbol": "Entry",
+        "source_file": "ci/lifecycle.ts",
+        "target_symbol": "BuildConfig",
         "confidence": 1.0
       },
       {
-        "source_file": "ci/test.ts",
-        "target_symbol": "checkShutdown",
+        "source_file": "ci/lifecycle.ts",
+        "target_symbol": "Candidate",
         "confidence": 1.0
       },
       {
-        "source_file": "ci/test.ts",
-        "target_symbol": "cpSync",
-        "confidence": 0.5
-      },
-      {
-        "source_file": "ci/test.ts",
-        "target_symbol": "dirname",
-        "confidence": 0.5
-      },
-      {
-        "source_file": "ci/test.ts",
-        "target_symbol": "existsSync",
-        "confidence": 0.5
-      },
-      {
-        "source_file": "ci/test.ts",
-        "target_symbol": "fetch",
-        "confidence": 0.8
-      },
-      {
-        "source_file": "ci/test.ts",
-        "target_symbol": "join",
-        "confidence": 0.5
-      },
-      {
-        "source_file": "ci/test.ts",
-        "target_symbol": "main",
-        "confidence": 0.8
-      },
-      {
-        "source_file": "ci/test.ts",
-        "target_symbol": "mkdirSync",
-        "confidence": 0.5
-      },
-      {
-        "source_file": "ci/test.ts",
-        "target_symbol": "readFileSync",
-        "confidence": 0.5
-      },
-      {
-        "source_file": "ci/test.ts",
-        "target_symbol": "readdirSync",
-        "confidence": 0.5
-      },
-      {
-        "source_file": "ci/test.ts",
-        "target_symbol": "resolveEntry",
+        "source_file": "ci/lifecycle.ts",
+        "target_symbol": "Cycle",
         "confidence": 1.0
       },
       {
-        "source_file": "ci/test.ts",
-        "target_symbol": "rmSync",
-        "confidence": 0.5
-      },
-      {
-        "source_file": "ci/test.ts",
-        "target_symbol": "writeFileSync",
-        "confidence": 0.5
-      },
-      {
-        "source_file": "runtimes/bun/versions/latest/src/logger.ts",
-        "target_symbol": "Logger",
-        "confidence": 0.8
-      },
-      {
-        "source_file": "runtimes/bun/versions/latest/src/logger.ts",
-        "target_symbol": "config",
+        "source_file": "ci/lifecycle.ts",
+        "target_symbol": "Eol",
         "confidence": 1.0
       },
       {
-        "source_file": "runtimes/bun/versions/latest/src/logger.ts",
-        "target_symbol": "end",
-        "confidence": 0.8
-      },
-      {
-        "source_file": "runtimes/bun/versions/latest/src/logger.ts",
-        "target_symbol": "generateId",
-        "confidence": 0.8
-      },
-      {
-        "source_file": "runtimes/bun/versions/latest/src/logger.ts",
-        "target_symbol": "node:fs",
-        "confidence": 0.5
-      },
-      {
-        "source_file": "runtimes/bun/versions/latest/src/logger.ts",
-        "target_symbol": "stream",
-        "confidence": 0.8
-      },
-      {
-        "source_file": "runtimes/bun/versions/latest/src/logger.ts",
-        "target_symbol": "superjson",
+        "source_file": "ci/lifecycle.ts",
+        "target_symbol": "EolRow",
         "confidence": 1.0
       },
       {
-        "source_file": "runtimes/bun/versions/latest/src/logger.ts",
-        "target_symbol": "write",
-        "confidence": 0.8
-      },
-      {
-        "source_file": "runtimes/bun/versions/latest/src/server.ts",
-        "target_symbol": "Logger",
+        "source_file": "ci/lifecycle.ts",
+        "target_symbol": "Outcome",
         "confidence": 1.0
       },
       {
-        "source_file": "runtimes/bun/versions/latest/src/server.ts",
+        "source_file": "ci/lifecycle.ts",
+        "target_symbol": "Proposal",
+        "confidence": 1.0
+      },
+      {
+        "source_file": "ci/lifecycle.ts",
+        "target_symbol": "PullRequest",
+        "confidence": 1.0
+      },
+      {
+        "source_file": "ci/lifecycle.ts",
+        "target_symbol": "Upstream",
+        "confidence": 1.0
+      },
+      {
+        "source_file": "ci/lifecycle.ts",
         "target_symbol": "action",
         "confidence": 0.8
       },
       {
-        "source_file": "runtimes/bun/versions/latest/src/server.ts",
-        "target_symbol": "catch",
-        "confidence": 0.8
+        "source_file": "ci/lifecycle.ts",
+        "target_symbol": "appendFileSync",
+        "confidence": 0.5
       },
       {
-        "source_file": "runtimes/bun/versions/latest/src/server.ts",
-        "target_symbol": "config",
+        "source_file": "ci/lifecycle.ts",
+        "target_symbol": "apply",
         "confidence": 1.0
       },
       {
-        "source_file": "runtimes/bun/versions/latest/src/server.ts",
-        "target_symbol": "end",
+        "source_file": "ci/lifecycle.ts",
+        "target_symbol": "body",
+        "confidence": 1.0
+      },
+      {
+        "source_file": "ci/lifecycle.ts",
+        "target_symbol": "branchFor",
+        "confidence": 1.0
+      },
+      {
+        "source_file": "ci/lifecycle.ts",
+        "target_symbol": "candidates",
+        "confidence": 1.0
+      },
+      {
+        "source_file": "ci/lifecycle.ts",
+        "target_symbol": "compareVersions",
+        "confidence": 1.0
+      },
+      {
+        "source_file": "ci/lifecycle.ts",
+        "target_symbol": "createHash",
+        "confidence": 0.5
+      },
+      {
+        "source_file": "ci/lifecycle.ts",
+        "target_symbol": "cycle",
         "confidence": 0.8
       },
       {
-        "source_file": "runtimes/bun/versions/latest/src/server.ts",
-        "target_symbol": "finish",
+        "source_file": "ci/lifecycle.ts",
+        "target_symbol": "daysUntil",
+        "confidence": 1.0
+      },
+      {
+        "source_file": "ci/lifecycle.ts",
+        "target_symbol": "dirname",
+        "confidence": 0.5
+      },
+      {
+        "source_file": "ci/lifecycle.ts",
+        "target_symbol": "ensureLabel",
+        "confidence": 1.0
+      },
+      {
+        "source_file": "ci/lifecycle.ts",
+        "target_symbol": "eolRows",
+        "confidence": 1.0
+      },
+      {
+        "source_file": "ci/lifecycle.ts",
+        "target_symbol": "fetch",
         "confidence": 0.8
       },
       {
-        "source_file": "runtimes/bun/versions/latest/src/server.ts",
-        "target_symbol": "fromNativeResponse",
+        "source_file": "ci/lifecycle.ts",
+        "target_symbol": "fetchEndoflife",
+        "confidence": 1.0
+      },
+      {
+        "source_file": "ci/lifecycle.ts",
+        "target_symbol": "formatEol",
+        "confidence": 1.0
+      },
+      {
+        "source_file": "ci/lifecycle.ts",
+        "target_symbol": "join",
+        "confidence": 0.5
+      },
+      {
+        "source_file": "ci/lifecycle.ts",
+        "target_symbol": "newestKey",
+        "confidence": 1.0
+      },
+      {
+        "source_file": "ci/lifecycle.ts",
+        "target_symbol": "openPullRequests",
+        "confidence": 1.0
+      },
+      {
+        "source_file": "ci/lifecycle.ts",
+        "target_symbol": "pick",
         "confidence": 0.8
       },
       {
-        "source_file": "runtimes/bun/versions/latest/src/server.ts",
-        "target_symbol": "overrideNativeLogs",
+        "source_file": "ci/lifecycle.ts",
+        "target_symbol": "policies",
+        "confidence": 1.0
+      },
+      {
+        "source_file": "ci/lifecycle.ts",
+        "target_symbol": "prepare",
+        "confidence": 1.0
+      },
+      {
+        "source_file": "ci/lifecycle.ts",
+        "target_symbol": "previousIssueBody",
+        "confidence": 1.0
+      },
+      {
+        "source_file": "ci/lifecycle.ts",
+        "target_symbol": "proposedBy",
+        "confidence": 1.0
+      },
+      {
+        "source_file": "ci/lifecycle.ts",
+        "target_symbol": "readFileSync",
+        "confidence": 0.5
+      },
+      {
+        "source_file": "ci/lifecycle.ts",
+        "target_symbol": "run",
+        "confidence": 1.0
+      },
+      {
+        "source_file": "ci/lifecycle.ts",
+        "target_symbol": "setEol",
+        "confidence": 1.0
+      },
+      {
+        "source_file": "ci/lifecycle.ts",
+        "target_symbol": "start",
         "confidence": 0.8
       },
       {
-        "source_file": "runtimes/bun/versions/latest/src/server.ts",
-        "target_symbol": "revertNativeLogs",
-        "confidence": 0.8
+        "source_file": "ci/lifecycle.ts",
+        "target_symbol": "statusOf",
+        "confidence": 1.0
       },
       {
-        "source_file": "runtimes/bun/versions/latest/src/server.ts",
-        "target_symbol": "send",
-        "confidence": 0.8
-      },
-      {
-        "source_file": "runtimes/bun/versions/latest/src/server.ts",
-        "target_symbol": "shutdown",
-        "confidence": 0.8
-      },
-      {
-        "source_file": "runtimes/bun/versions/latest/src/server.ts",
-        "target_symbol": "stream",
-        "confidence": 0.8
-      },
-      {
-        "source_file": "runtimes/bun/versions/latest/src/server.ts",
+        "source_file": "ci/lifecycle.ts",
         "target_symbol": "text",
         "confidence": 0.8
       },
       {
-        "source_file": "runtimes/bun/versions/latest/src/server.ts",
-        "target_symbol": "write",
-        "confidence": 0.8
-      },
-      {
-        "source_file": "runtimes/bun/versions/latest/src/ssr/injections.ts",
-        "target_symbol": "http",
-        "confidence": 0.5
-      },
-      {
-        "source_file": "runtimes/bun/versions/latest/src/ssr/injections.ts",
-        "target_symbol": "https",
-        "confidence": 0.5
-      },
-      {
-        "source_file": "runtimes/bun/versions/latest/src/ssr/injections.ts",
-        "target_symbol": "overrideEmit",
+        "source_file": "ci/lifecycle.ts",
+        "target_symbol": "title",
         "confidence": 1.0
       },
       {
-        "source_file": "runtimes/deno/versions/1.21/src/app.ts",
-        "target_symbol": "Application",
-        "confidence": 0.5
-      },
-      {
-        "source_file": "runtimes/deno/versions/1.21/src/jsonParser.ts",
-        "target_symbol": "superjson",
+        "source_file": "ci/lifecycle.ts",
+        "target_symbol": "upsertIssue",
         "confidence": 1.0
       },
       {
-        "source_file": "runtimes/deno/versions/1.24/src/app.ts",
-        "target_symbol": "Application",
-        "confidence": 0.5
-      },
-      {
-        "source_file": "runtimes/deno/versions/1.24/src/jsonParser.ts",
-        "target_symbol": "superjson",
+        "source_file": "ci/lifecycle.ts",
+        "target_symbol": "upsertPullRequest",
         "confidence": 1.0
       },
       {
-        "source_file": "runtimes/deno/versions/1.35/src/app.ts",
-        "target_symbol": "Application",
+        "source_file": "ci/lifecycle.ts",
+        "target_symbol": "writeFileSync",
         "confidence": 0.5
       },
       {
-        "source_file": "runtimes/deno/versions/1.40/src/app.ts",
-        "target_symbol": "Application",
-        "confidence": 0.5
+        "source_file": "ci/lifecycle/github.ts",
+        "target_symbol": "action",
+        "confidence": 0.8
       },
       {
-        "source_file": "runtimes/deno/versions/1.40/src/app.ts",
-        "target_symbol": "Server",
-        "confidence": 0.5
+        "source_file": "ci/lifecycle/github.ts",
+        "target_symbol": "body",
+        "confidence": 0.8
       },
       {
-        "source_file": "runtimes/deno/versions/1.40/src/app.ts",
-        "target_symbol": "gracefulServer",
+        "source_file": "ci/lifecycle/github.ts",
+        "target_symbol": "fingerprint",
+        "confidence": 0.8
+      },
+      {
+        "source_file": "ci/lifecycle/github.ts",
+        "target_symbol": "run",
+        "confidence": 0.8
+      },
+      {
+        "source_file": "ci/lifecycle/github.ts",
+        "target_symbol": "title",
+        "confidence": 0.8
+      },
+      {
+        "source_file": "ci/lifecycle/lifecycle.test.ts",
+        "target_symbol": "Cycle",
         "confidence": 1.0
       },
       {
-        "source_file": "runtimes/deno/versions/1.46/src/app.ts",
-        "target_symbol": "Application",
+        "source_file": "ci/lifecycle/lifecycle.test.ts",
+        "target_symbol": "Policy",
+        "confidence": 1.0
+      },
+      {
+        "source_file": "ci/lifecycle/lifecycle.test.ts",
+        "target_symbol": "Upstream",
+        "confidence": 1.0
+      },
+      {
+        "source_file": "ci/lifecycle/lifecycle.test.ts",
+        "target_symbol": "addVersion",
+        "confidence": 1.0
+      },
+      {
+        "source_file": "ci/lifecycle/lifecycle.test.ts",
+        "target_symbol": "candidates",
+        "confidence": 1.0
+      },
+      {
+        "source_file": "ci/lifecycle/lifecycle.test.ts",
+        "target_symbol": "describe",
         "confidence": 0.5
       },
       {
-        "source_file": "runtimes/deno/versions/1.46/src/app.ts",
-        "target_symbol": "Server",
+        "source_file": "ci/lifecycle/lifecycle.test.ts",
+        "target_symbol": "earliest",
+        "confidence": 1.0
+      },
+      {
+        "source_file": "ci/lifecycle/lifecycle.test.ts",
+        "target_symbol": "eolFor",
+        "confidence": 1.0
+      },
+      {
+        "source_file": "ci/lifecycle/lifecycle.test.ts",
+        "target_symbol": "eolRows",
+        "confidence": 1.0
+      },
+      {
+        "source_file": "ci/lifecycle/lifecycle.test.ts",
+        "target_symbol": "expect",
         "confidence": 0.5
       },
       {
-        "source_file": "runtimes/deno/versions/1.46/src/app.ts",
-        "target_symbol": "gracefulServer",
+        "source_file": "ci/lifecycle/lifecycle.test.ts",
+        "target_symbol": "parseBunReleases",
         "confidence": 1.0
       },
       {
-        "source_file": "runtimes/deno/versions/2.0/src/app.ts",
-        "target_symbol": "Application",
+        "source_file": "ci/lifecycle/lifecycle.test.ts",
+        "target_symbol": "parseEndoflife",
+        "confidence": 1.0
+      },
+      {
+        "source_file": "ci/lifecycle/lifecycle.test.ts",
+        "target_symbol": "parseFlutter",
+        "confidence": 1.0
+      },
+      {
+        "source_file": "ci/lifecycle/lifecycle.test.ts",
+        "target_symbol": "parseSwift",
+        "confidence": 1.0
+      },
+      {
+        "source_file": "ci/lifecycle/lifecycle.test.ts",
+        "target_symbol": "pickTag",
+        "confidence": 1.0
+      },
+      {
+        "source_file": "ci/lifecycle/lifecycle.test.ts",
+        "target_symbol": "policies",
+        "confidence": 1.0
+      },
+      {
+        "source_file": "ci/lifecycle/lifecycle.test.ts",
+        "target_symbol": "proposedBy",
+        "confidence": 1.0
+      },
+      {
+        "source_file": "ci/lifecycle/lifecycle.test.ts",
+        "target_symbol": "setEol",
+        "confidence": 1.0
+      },
+      {
+        "source_file": "ci/lifecycle/lifecycle.test.ts",
+        "target_symbol": "statusOf",
+        "confidence": 1.0
+      },
+      {
+        "source_file": "ci/lifecycle/lifecycle.test.ts",
+        "target_symbol": "templateOf",
+        "confidence": 1.0
+      },
+      {
+        "source_file": "ci/lifecycle/lifecycle.test.ts",
+        "target_symbol": "test",
         "confidence": 0.5
       },
       {
-        "source_file": "runtimes/deno/versions/2.0/src/app.ts",
-        "target_symbol": "Server",
-        "confidence": 0.5
+        "source_file": "ci/lifecycle/lifecycle.test.ts",
+        "target_symbol": "title",
+        "confidence": 0.8
       },
       {
-        "source_file": "runtimes/deno/versions/2.0/src/app.ts",
-        "target_symbol": "gracefulServer",
+        "source_file": "ci/lifecycle/plan.ts",
+        "target_symbol": "BuildConfig",
         "confidence": 1.0
       },
       {
-        "source_file": "runtimes/deno/versions/latest/src/action.ts",
-        "target_symbol": "Logger",
+        "source_file": "ci/lifecycle/plan.ts",
+        "target_symbol": "Cycle",
         "confidence": 1.0
       },
       {
-        "source_file": "runtimes/deno/versions/latest/src/action.ts",
-        "target_symbol": "catch",
-        "confidence": 0.8
-      },
-      {
-        "source_file": "runtimes/deno/versions/latest/src/action.ts",
-        "target_symbol": "config",
+        "source_file": "ci/lifecycle/plan.ts",
+        "target_symbol": "Eol",
         "confidence": 1.0
       },
       {
-        "source_file": "runtimes/deno/versions/latest/src/action.ts",
-        "target_symbol": "end",
-        "confidence": 0.8
-      },
-      {
-        "source_file": "runtimes/deno/versions/latest/src/action.ts",
-        "target_symbol": "finish",
-        "confidence": 0.8
-      },
-      {
-        "source_file": "runtimes/deno/versions/latest/src/action.ts",
-        "target_symbol": "fromNativeResponse",
-        "confidence": 0.8
-      },
-      {
-        "source_file": "runtimes/deno/versions/latest/src/action.ts",
-        "target_symbol": "getContextBody",
+        "source_file": "ci/lifecycle/plan.ts",
+        "target_symbol": "Policy",
         "confidence": 1.0
       },
       {
-        "source_file": "runtimes/deno/versions/latest/src/action.ts",
-        "target_symbol": "overrideNativeLogs",
+        "source_file": "ci/lifecycle/plan.ts",
+        "target_symbol": "compareVersions",
+        "confidence": 1.0
+      },
+      {
+        "source_file": "ci/lifecycle/plan.ts",
+        "target_symbol": "cycle",
         "confidence": 0.8
       },
       {
-        "source_file": "runtimes/deno/versions/latest/src/action.ts",
-        "target_symbol": "revertNativeLogs",
+        "source_file": "ci/lifecycle/plan.ts",
+        "target_symbol": "escape",
         "confidence": 0.8
       },
       {
-        "source_file": "runtimes/deno/versions/latest/src/action.ts",
-        "target_symbol": "send",
-        "confidence": 0.8
+        "source_file": "ci/lifecycle/plan.ts",
+        "target_symbol": "jdkOf",
+        "confidence": 1.0
       },
       {
-        "source_file": "runtimes/deno/versions/latest/src/action.ts",
-        "target_symbol": "stream",
-        "confidence": 0.8
-      },
-      {
-        "source_file": "runtimes/deno/versions/latest/src/action.ts",
+        "source_file": "ci/lifecycle/plan.ts",
         "target_symbol": "text",
         "confidence": 0.8
       },
       {
-        "source_file": "runtimes/deno/versions/latest/src/action.ts",
-        "target_symbol": "write",
+        "source_file": "ci/lifecycle/plan.ts",
+        "target_symbol": "title",
         "confidence": 0.8
+      },
+      {
+        "source_file": "ci/lifecycle/policy.ts",
+        "target_symbol": "Cycle",
+        "confidence": 1.0
       }
     ],
-    "test_file_count": 447,
+    "test_file_count": 448,
     "framework": "Next.js",
     "fitness_passed": false,
     "fitness_violation_count": 3
@@ -978,11 +978,126 @@
       }
     },
     {
+      "id": "runtime-lifecycle.yml",
+      "path": ".github/workflows/runtime-lifecycle.yml",
+      "name": "Runtime lifecycle",
+      "triggers": [
+        "schedule",
+        "workflow_dispatch"
+      ],
+      "jobs": {
+        "lifecycle": {
+          "runs-on": "ubuntu-latest",
+          "steps": [
+            {
+              "name": "Create GitHub App token",
+              "id": "app-token",
+              "if": "vars.RUNTIME_LIFECYCLE_APP_CLIENT_ID != '' && !(github.event_name == 'workflow_dispatch' && inputs.dry_run)",
+              "uses": "actions/create-github-app-token@f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc",
+              "with": {
+                "client-id": "${{ vars.RUNTIME_LIFECYCLE_APP_CLIENT_ID }}",
+                "private-key": "${{ secrets.RUNTIME_LIFECYCLE_APP_PRIVATE_KEY }}",
+                "permission-contents": "write",
+                "permission-pull-requests": "write"
+              }
+            },
+            {
+              "name": "Checkout",
+              "uses": "actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+              "with": {
+                "fetch-depth": 0,
+                "token": "${{ steps.app-token.outputs.token || github.token }}"
+              }
+            },
+            {
+              "name": "Setup Bun",
+              "uses": "oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6",
+              "with": {
+                "bun-version": "latest"
+              }
+            },
+            {
+              "name": "Check runtimes.toml",
+              "run": "bun ci/lifecycle.ts check"
+            },
+            {
+              "name": "Report",
+              "if": "github.event_name == 'workflow_dispatch' && inputs.dry_run",
+              "env": {
+                "GH_TOKEN": "${{ github.token }}"
+              },
+              "run": "bun ci/lifecycle.ts report"
+            },
+            {
+              "name": "Sync",
+              "if": "${{ !(github.event_name == 'workflow_dispatch' && inputs.dry_run) }}",
+              "env": {
+                "GH_TOKEN": "${{ github.token }}",
+                "PR_TOKEN": "${{ steps.app-token.outputs.token || github.token }}",
+                "DISPATCH_TESTS": "${{ steps.app-token.outputs.token == '' }}",
+                "MAX_PRS": "${{ inputs.max_prs || 5 }}"
+              },
+              "run": "bun ci/lifecycle.ts sync --max-prs \"$MAX_PRS\""
+            }
+          ]
+        }
+      },
+      "job_nodes": [
+        {
+          "id": "lifecycle",
+          "name": "lifecycle",
+          "runner": "ubuntu-latest",
+          "steps_count": 6,
+          "needs": [],
+          "environment": null
+        }
+      ],
+      "dag_metrics": {
+        "node_count": 1,
+        "edge_count": 0,
+        "is_valid_dag": true,
+        "max_depth": 0
+      },
+      "findings": [
+        "[LOW] NO_TIMEOUT: Job 'lifecycle' omits 'timeout-minutes', risking 360-minute hung runners."
+      ],
+      "anti_patterns": [
+        {
+          "rule_id": "ATRUSS-PIPE-012",
+          "type": "NO_TIMEOUT",
+          "severity": "LOW",
+          "message": "Job 'lifecycle' omits 'timeout-minutes', risking 360-minute hung runners.",
+          "entity_type": "PIPELINE",
+          "file_source": ".github/workflows/runtime-lifecycle.yml",
+          "start_line": 35,
+          "end_line": 72,
+          "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
+        }
+      ],
+      "cross_workflow_edges": [],
+      "blast_radius": {
+        "betweenness_centrality": {
+          "lifecycle": 0.0
+        },
+        "pagerank": {
+          "lifecycle": 1.0
+        },
+        "downstream_impact": {
+          "lifecycle": []
+        },
+        "critical_nodes": [
+          "lifecycle"
+        ],
+        "max_blast_radius": 0
+      }
+    },
+    {
       "id": "test.yaml",
       "path": ".github/workflows/test.yaml",
       "name": "Testing OpenRuntimes",
       "triggers": [
-        "pull_request"
+        "pull_request",
+        "workflow_dispatch"
       ],
       "jobs": {
         "prepare": {
@@ -1018,10 +1133,19 @@
               "run": "bun ./ci/bake.ts --check"
             },
             {
+              "name": "Check runtime lifecycle fields",
+              "run": "bun ./ci/lifecycle.ts check"
+            },
+            {
+              "name": "Test CI scripts",
+              "run": "bun test ./ci"
+            },
+            {
               "name": "Prepare",
               "id": "prepare",
               "env": {
-                "ALL_CHANGED_FILES": "${{ steps.changed-files.outputs.all_changed_files }}"
+                "ALL_CHANGED_FILES": "${{ steps.changed-files.outputs.all_changed_files }}",
+                "BASE_REF": "${{ github.base_ref }}"
               },
               "run": "bun ./ci/index.ts"
             }
@@ -1063,6 +1187,7 @@
         },
         "open-runtimes": {
           "needs": "prepare",
+          "if": "needs.prepare.outputs.matrix != '{\"include\":[]}'",
           "name": "${{ matrix.ID }}",
           "runs-on": "ubuntu-latest",
           "permissions": {
@@ -1119,7 +1244,7 @@
             },
             {
               "name": "Report image size",
-              "if": "always() && matrix.REPORT_SIZE",
+              "if": "always() && matrix.REPORT_SIZE && github.event_name == 'pull_request'",
               "continue-on-error": true,
               "uses": "actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3",
               "with": {
@@ -1130,7 +1255,7 @@
         },
         "report-startup-time": {
           "needs": "open-runtimes",
-          "if": "always()",
+          "if": "always() && github.event_name == 'pull_request'",
           "runs-on": "ubuntu-latest",
           "permissions": {
             "pull-requests": "write"
@@ -1160,7 +1285,7 @@
           "id": "prepare",
           "name": "prepare",
           "runner": "ubuntu-latest",
-          "steps_count": 5,
+          "steps_count": 7,
           "needs": [],
           "environment": null
         },
@@ -1226,8 +1351,8 @@
           "message": "Job 'prepare' omits least-privilege 'permissions:' or sets write-all.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/test.yaml",
-          "start_line": 10,
-          "end_line": 35,
+          "start_line": 14,
+          "end_line": 44,
           "remediation": "Declare explicit least-privilege 'permissions:' (for example, contents: read) at the workflow or job level."
         },
         {
@@ -1237,8 +1362,8 @@
           "message": "Job 'shell-format-check' omits least-privilege 'permissions:' or sets write-all.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/test.yaml",
-          "start_line": 37,
-          "end_line": 48,
+          "start_line": 46,
+          "end_line": 57,
           "remediation": "Declare explicit least-privilege 'permissions:' (for example, contents: read) at the workflow or job level."
         },
         {
@@ -1248,8 +1373,8 @@
           "message": "Job 'shell-script-check' omits least-privilege 'permissions:' or sets write-all.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/test.yaml",
-          "start_line": 50,
-          "end_line": 71,
+          "start_line": 59,
+          "end_line": 80,
           "remediation": "Declare explicit least-privilege 'permissions:' (for example, contents: read) at the workflow or job level."
         },
         {
@@ -1259,8 +1384,8 @@
           "message": "Job 'prepare' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/test.yaml",
-          "start_line": 10,
-          "end_line": 35,
+          "start_line": 14,
+          "end_line": 44,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         },
         {
@@ -1270,8 +1395,8 @@
           "message": "Job 'shell-format-check' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/test.yaml",
-          "start_line": 37,
-          "end_line": 48,
+          "start_line": 46,
+          "end_line": 57,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         },
         {
@@ -1281,8 +1406,8 @@
           "message": "Job 'shell-script-check' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/test.yaml",
-          "start_line": 50,
-          "end_line": 71,
+          "start_line": 59,
+          "end_line": 80,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         },
         {
@@ -1292,8 +1417,8 @@
           "message": "Job 'open-runtimes' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/test.yaml",
-          "start_line": 72,
-          "end_line": 153,
+          "start_line": 81,
+          "end_line": 164,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         },
         {
@@ -1303,8 +1428,8 @@
           "message": "Job 'report-startup-time' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/test.yaml",
-          "start_line": 158,
-          "end_line": 209,
+          "start_line": 169,
+          "end_line": 220,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         },
         {
@@ -1314,8 +1439,8 @@
           "message": "Job 'open-runtimes' runs actions/checkout without 'persist-credentials: false' and uploads build artifacts.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/test.yaml",
-          "start_line": 84,
-          "end_line": 84,
+          "start_line": 95,
+          "end_line": 95,
           "remediation": "Set 'with: persist-credentials: false' on actions/checkout steps in jobs that upload artifacts."
         }
       ],
@@ -1356,110 +1481,9 @@
         ],
         "max_blast_radius": 2
       }
-    },
-    {
-      "id": "version-audit.yml",
-      "path": ".github/workflows/version-audit.yml",
-      "name": "Version auditor",
-      "triggers": [
-        "workflow_dispatch"
-      ],
-      "jobs": {
-        "analyze-runtimes": {
-          "runs-on": "ubuntu-latest",
-          "steps": [
-            {
-              "name": "Checkout repository",
-              "uses": "actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1"
-            },
-            {
-              "name": "Setup Bun",
-              "uses": "oven-sh/setup-bun@f4d14e03ff726c06358e5557344e1da148b56cf7",
-              "with": {
-                "bun-version": "latest"
-              }
-            },
-            {
-              "name": "Install dependencies",
-              "run": "cd .github/workflows/version-audit\nbun install\n"
-            },
-            {
-              "name": "Run runtime analysis",
-              "run": "cd .github/workflows/version-audit\nbun run start"
-            }
-          ]
-        }
-      },
-      "job_nodes": [
-        {
-          "id": "analyze-runtimes",
-          "name": "analyze-runtimes",
-          "runner": "ubuntu-latest",
-          "steps_count": 4,
-          "needs": [],
-          "environment": null
-        }
-      ],
-      "dag_metrics": {
-        "node_count": 1,
-        "edge_count": 0,
-        "is_valid_dag": true,
-        "max_depth": 0
-      },
-      "findings": [
-        "[HIGH] EXCESSIVE_PERMISSIONS: Workflow omits explicit 'permissions:' block, inheriting default GITHUB_TOKEN permissions.",
-        "[LOW] NO_TIMEOUT: Job 'analyze-runtimes' omits 'timeout-minutes', risking 360-minute hung runners."
-      ],
-      "anti_patterns": [
-        {
-          "rule_id": "ATRUSS-PIPE-011",
-          "type": "EXCESSIVE_PERMISSIONS",
-          "severity": "HIGH",
-          "message": "Workflow omits explicit 'permissions:' block, inheriting default GITHUB_TOKEN permissions.",
-          "entity_type": "PIPELINE",
-          "file_source": ".github/workflows/version-audit.yml",
-          "start_line": 3,
-          "end_line": 4,
-          "remediation": "Declare explicit least-privilege 'permissions:' (for example, contents: read) at the workflow or job level."
-        },
-        {
-          "rule_id": "ATRUSS-PIPE-012",
-          "type": "NO_TIMEOUT",
-          "severity": "LOW",
-          "message": "Job 'analyze-runtimes' omits 'timeout-minutes', risking 360-minute hung runners.",
-          "entity_type": "PIPELINE",
-          "file_source": ".github/workflows/version-audit.yml",
-          "start_line": 7,
-          "end_line": 27,
-          "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
-        }
-      ],
-      "cross_workflow_edges": [],
-      "blast_radius": {
-        "betweenness_centrality": {
-          "analyze-runtimes": 0.0
-        },
-        "pagerank": {
-          "analyze-runtimes": 1.0
-        },
-        "downstream_impact": {
-          "analyze-runtimes": []
-        },
-        "critical_nodes": [
-          "analyze-runtimes"
-        ],
-        "max_blast_radius": 0
-      }
     }
   ],
   "architecture_components": [
-    {
-      "name": "version-audit",
-      "type": "MODULE",
-      "file": ".github/workflows/version-audit/package.json",
-      "ecosystem": "react_ts_js",
-      "dependencies": []
-    },
     {
       "name": "open-runtimes-bun",
       "type": "MODULE",
@@ -2141,31 +2165,31 @@
     }
   ],
   "scorecard": {
-    "overall_score": 48.05,
+    "overall_score": 47.94,
     "overall_grade": "F",
-    "technical_debt_score": 51.95,
-    "remediation_hours": 3560.18,
+    "technical_debt_score": 52.06,
+    "remediation_hours": 3614.32,
     "dimensions": {
       "code_quality": {
         "name": "Code Quality",
-        "score": 30.92,
+        "score": 30.64,
         "grade": "F",
         "weight": 0.2,
-        "details": "avg_cc=6.77, max_cc=67, duplication=65.94%, dead_code=2"
+        "details": "avg_cc=6.84, max_cc=67, duplication=64.00%, dead_code=2"
       },
       "security": {
         "name": "Security",
         "score": 0.0,
         "grade": "F",
         "weight": 0.2,
-        "details": "vulnerabilities=3512, secrets=0, pipeline_security_findings=7"
+        "details": "vulnerabilities=3568, secrets=0, pipeline_security_findings=6"
       },
       "maintainability": {
         "name": "Maintainability",
-        "score": 47.44,
+        "score": 47.26,
         "grade": "F",
         "weight": 0.15,
-        "details": "avg_cognitive=6.52, max_cognitive=100, fitness_violations=3, oversized_files=1"
+        "details": "avg_cognitive=6.58, max_cognitive=100, fitness_violations=3, oversized_files=1"
       },
       "test_coverage": {
         "name": "Test Coverage",
@@ -2176,10 +2200,10 @@
       },
       "dependency_health": {
         "name": "Dependency Health",
-        "score": 95.66,
+        "score": 95.51,
         "grade": "A",
         "weight": 0.15,
-        "details": "dependencies=7312, outdated=0, vulnerable=634, has_lockfile=True"
+        "details": "dependencies=7311, outdated=0, vulnerable=656, has_lockfile=True"
       },
       "pipeline_health": {
         "name": "Pipeline Health",
@@ -2191,19 +2215,6 @@
     }
   },
   "dependencies": [
-    {
-      "name": "bun-types",
-      "version": "",
-      "ecosystem": "npm",
-      "purl": "pkg:npm/bun-types",
-      "manifest_file": ".github/workflows/version-audit/package.json",
-      "line": 10,
-      "is_direct": true,
-      "license": null,
-      "is_outdated": false,
-      "latest_version": null,
-      "vulnerability_ids": []
-    },
     {
       "name": "phpunit/phpunit",
       "version": "9.5.13",
@@ -4159,8 +4170,7 @@
       "is_outdated": false,
       "latest_version": null,
       "vulnerability_ids": [
-        "GHSA-3g3m-2fjr-6pw4",
-        "GHSA-c6wh-w8c3-cv3g"
+        "GHSA-3g3m-2fjr-6pw4"
       ]
     },
     {
@@ -13473,7 +13483,8 @@
       "latest_version": null,
       "vulnerability_ids": [
         "GHSA-7gcc-r8m5-44qm",
-        "GHSA-g8mr-fgfg-5qpc"
+        "GHSA-g8mr-fgfg-5qpc",
+        "GHSA-hmmp-q352-cg4j"
       ]
     },
     {
@@ -13853,7 +13864,8 @@
       "latest_version": null,
       "vulnerability_ids": [
         "GHSA-7gcc-r8m5-44qm",
-        "GHSA-g8mr-fgfg-5qpc"
+        "GHSA-g8mr-fgfg-5qpc",
+        "GHSA-hmmp-q352-cg4j"
       ]
     },
     {
@@ -18630,6 +18642,7 @@
       "is_outdated": false,
       "latest_version": null,
       "vulnerability_ids": [
+        "GHSA-26pv-57r2-4g6r",
         "GHSA-35jp-ww65-95wh",
         "GHSA-3g43-6gmg-66jw",
         "GHSA-3p68-rc4w-qgx5",
@@ -18640,6 +18653,7 @@
         "GHSA-4hqw-qxg8-jxx2",
         "GHSA-5c9x-8gcm-mpgx",
         "GHSA-62hf-57xw-28j9",
+        "GHSA-6746-99mh-37fc",
         "GHSA-6chq-wfr3-2hj9",
         "GHSA-777c-7fjr-54vf",
         "GHSA-7q8q-rj6j-mhjq",
@@ -20114,7 +20128,9 @@
       "license": "MIT",
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "GHSA-r9w7-75q6-r884"
+      ]
     },
     {
       "name": "croner",
@@ -20748,7 +20764,14 @@
       "license": "BSD-2-Clause",
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "GHSA-42h4-gpjh-8xhf",
+        "GHSA-5pwf-qwq7-cwxj",
+        "GHSA-67qx-9g9r-35qr",
+        "GHSA-f3vc-4w2g-4762",
+        "GHSA-pvqx-4ghw-x6gp",
+        "GHSA-qx47-vpjg-465w"
+      ]
     },
     {
       "name": "dot-prop",
@@ -22566,8 +22589,7 @@
       "latest_version": null,
       "vulnerability_ids": [
         "GHSA-3g3m-2fjr-6pw4",
-        "GHSA-5j98-mcp5-4vw2",
-        "GHSA-c6wh-w8c3-cv3g"
+        "GHSA-5j98-mcp5-4vw2"
       ]
     },
     {
@@ -23113,7 +23135,9 @@
       "license": "BSD-2-Clause",
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "GHSA-f27v-pv5m-c5g6"
+      ]
     },
     {
       "name": "http-deceiver",
@@ -24139,7 +24163,9 @@
       "license": "MIT",
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "GHSA-wp8c-jm64-5g84"
+      ]
     },
     {
       "name": "jsesc",
@@ -24362,6 +24388,7 @@
       "latest_version": null,
       "vulnerability_ids": [
         "GHSA-7gcc-r8m5-44qm",
+        "GHSA-hmmp-q352-cg4j",
         "GHSA-jgmv-j7ww-jx2x",
         "GHSA-x2rg-q646-7m2v"
       ]
@@ -27593,7 +27620,9 @@
       "license": "MIT",
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "GHSA-wp8c-jm64-5g84"
+      ]
     },
     {
       "name": "entities",
@@ -27645,7 +27674,9 @@
       "license": "MIT",
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "GHSA-wp8c-jm64-5g84"
+      ]
     },
     {
       "name": "parseurl",
@@ -28270,6 +28301,7 @@
       "is_outdated": false,
       "latest_version": null,
       "vulnerability_ids": [
+        "GHSA-67xj-gfww-g738",
         "GHSA-rj75-hqrm-r3gf",
         "GHSA-w9m9-85wc-3x92"
       ]
@@ -28299,6 +28331,7 @@
       "is_outdated": false,
       "latest_version": null,
       "vulnerability_ids": [
+        "GHSA-67xj-gfww-g738",
         "GHSA-rj75-hqrm-r3gf",
         "GHSA-w9m9-85wc-3x92"
       ]
@@ -28484,6 +28517,7 @@
       "is_outdated": false,
       "latest_version": null,
       "vulnerability_ids": [
+        "GHSA-67xj-gfww-g738",
         "GHSA-rj75-hqrm-r3gf",
         "GHSA-w9m9-85wc-3x92"
       ]
@@ -37575,8 +37609,7 @@
       "latest_version": null,
       "vulnerability_ids": [
         "GHSA-3g3m-2fjr-6pw4",
-        "GHSA-5j98-mcp5-4vw2",
-        "GHSA-c6wh-w8c3-cv3g"
+        "GHSA-5j98-mcp5-4vw2"
       ]
     },
     {
@@ -39673,8 +39706,7 @@
       "latest_version": null,
       "vulnerability_ids": [
         "GHSA-3g3m-2fjr-6pw4",
-        "GHSA-5j98-mcp5-4vw2",
-        "GHSA-c6wh-w8c3-cv3g"
+        "GHSA-5j98-mcp5-4vw2"
       ]
     },
     {
@@ -40774,7 +40806,14 @@
       "license": "BSD-2-Clause",
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "GHSA-42h4-gpjh-8xhf",
+        "GHSA-5pwf-qwq7-cwxj",
+        "GHSA-67qx-9g9r-35qr",
+        "GHSA-f3vc-4w2g-4762",
+        "GHSA-pvqx-4ghw-x6gp",
+        "GHSA-qx47-vpjg-465w"
+      ]
     },
     {
       "name": "dunder-proto",
@@ -41747,9 +41786,7 @@
       "license": "ISC",
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": [
-        "GHSA-c6wh-w8c3-cv3g"
-      ]
+      "vulnerability_ids": []
     },
     {
       "name": "glob-parent",
@@ -42022,7 +42059,9 @@
       "license": "BSD-2-Clause",
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "GHSA-f27v-pv5m-c5g6"
+      ]
     },
     {
       "name": "http-deceiver",
@@ -44902,7 +44941,9 @@
       "license": "MIT",
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "GHSA-wp8c-jm64-5g84"
+      ]
     },
     {
       "name": "parse5-html-rewriting-stream",
@@ -45241,6 +45282,7 @@
       "is_outdated": false,
       "latest_version": null,
       "vulnerability_ids": [
+        "GHSA-67xj-gfww-g738",
         "GHSA-rj75-hqrm-r3gf",
         "GHSA-w9m9-85wc-3x92"
       ]
@@ -52895,6 +52937,7 @@
       "latest_version": null,
       "vulnerability_ids": [
         "GHSA-25mq-v84q-4j7r",
+        "GHSA-2g6w-c7gx-fxj8",
         "GHSA-94pj-82f3-465w",
         "GHSA-cwmx-hcrq-mhc3",
         "GHSA-cwxw-98qj-8qjx",
@@ -59495,8 +59538,7 @@
       "latest_version": null,
       "vulnerability_ids": [
         "GHSA-3g3m-2fjr-6pw4",
-        "GHSA-5j98-mcp5-4vw2",
-        "GHSA-c6wh-w8c3-cv3g"
+        "GHSA-5j98-mcp5-4vw2"
       ]
     },
     {
@@ -62976,6 +63018,7 @@
       "is_outdated": false,
       "latest_version": null,
       "vulnerability_ids": [
+        "GHSA-67xj-gfww-g738",
         "GHSA-rj75-hqrm-r3gf",
         "GHSA-w9m9-85wc-3x92"
       ]
@@ -62992,6 +63035,7 @@
       "is_outdated": false,
       "latest_version": null,
       "vulnerability_ids": [
+        "GHSA-67xj-gfww-g738",
         "GHSA-rj75-hqrm-r3gf",
         "GHSA-w9m9-85wc-3x92"
       ]
@@ -63628,9 +63672,7 @@
       "license": "ISC",
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": [
-        "GHSA-c6wh-w8c3-cv3g"
-      ]
+      "vulnerability_ids": []
     },
     {
       "name": "minimatch",
@@ -64551,6 +64593,7 @@
       "is_outdated": false,
       "latest_version": null,
       "vulnerability_ids": [
+        "GHSA-67xj-gfww-g738",
         "GHSA-rj75-hqrm-r3gf",
         "GHSA-w9m9-85wc-3x92"
       ]
@@ -71328,6 +71371,7 @@
       "is_outdated": false,
       "latest_version": null,
       "vulnerability_ids": [
+        "GHSA-67xj-gfww-g738",
         "GHSA-rj75-hqrm-r3gf",
         "GHSA-w9m9-85wc-3x92"
       ]
@@ -74792,7 +74836,14 @@
       "license": "BSD-2-Clause",
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "GHSA-42h4-gpjh-8xhf",
+        "GHSA-5pwf-qwq7-cwxj",
+        "GHSA-67qx-9g9r-35qr",
+        "GHSA-f3vc-4w2g-4762",
+        "GHSA-pvqx-4ghw-x6gp",
+        "GHSA-qx47-vpjg-465w"
+      ]
     },
     {
       "name": "electron-to-chromium",
@@ -75279,7 +75330,9 @@
       "license": "MIT",
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "GHSA-wp8c-jm64-5g84"
+      ]
     },
     {
       "name": "jsesc",
@@ -75608,7 +75661,9 @@
       "license": "MIT",
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "GHSA-wp8c-jm64-5g84"
+      ]
     },
     {
       "name": "parse5-htmlparser2-tree-adapter",
@@ -81254,7 +81309,14 @@
       "license": "BSD-2-Clause",
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "GHSA-42h4-gpjh-8xhf",
+        "GHSA-5pwf-qwq7-cwxj",
+        "GHSA-67qx-9g9r-35qr",
+        "GHSA-f3vc-4w2g-4762",
+        "GHSA-pvqx-4ghw-x6gp",
+        "GHSA-qx47-vpjg-465w"
+      ]
     },
     {
       "name": "dot-prop",
@@ -81815,8 +81877,7 @@
       "latest_version": null,
       "vulnerability_ids": [
         "GHSA-3g3m-2fjr-6pw4",
-        "GHSA-5j98-mcp5-4vw2",
-        "GHSA-c6wh-w8c3-cv3g"
+        "GHSA-5j98-mcp5-4vw2"
       ]
     },
     {
@@ -82505,7 +82566,9 @@
       "license": "MIT",
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "GHSA-wp8c-jm64-5g84"
+      ]
     },
     {
       "name": "jsesc",
@@ -83593,7 +83656,9 @@
       "license": "MIT",
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "GHSA-wp8c-jm64-5g84"
+      ]
     },
     {
       "name": "parse5-htmlparser2-tree-adapter",
@@ -90586,7 +90651,14 @@
       "license": "BSD-2-Clause",
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "GHSA-42h4-gpjh-8xhf",
+        "GHSA-5pwf-qwq7-cwxj",
+        "GHSA-67qx-9g9r-35qr",
+        "GHSA-f3vc-4w2g-4762",
+        "GHSA-pvqx-4ghw-x6gp",
+        "GHSA-qx47-vpjg-465w"
+      ]
     },
     {
       "name": "dot-prop",
@@ -91147,8 +91219,7 @@
       "latest_version": null,
       "vulnerability_ids": [
         "GHSA-3g3m-2fjr-6pw4",
-        "GHSA-5j98-mcp5-4vw2",
-        "GHSA-c6wh-w8c3-cv3g"
+        "GHSA-5j98-mcp5-4vw2"
       ]
     },
     {
@@ -91837,7 +91908,9 @@
       "license": "MIT",
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "GHSA-wp8c-jm64-5g84"
+      ]
     },
     {
       "name": "jsesc",
@@ -92925,7 +92998,9 @@
       "license": "MIT",
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "GHSA-wp8c-jm64-5g84"
+      ]
     },
     {
       "name": "parse5-htmlparser2-tree-adapter",
@@ -98673,7 +98748,14 @@
       "license": "BSD-2-Clause",
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "GHSA-42h4-gpjh-8xhf",
+        "GHSA-5pwf-qwq7-cwxj",
+        "GHSA-67qx-9g9r-35qr",
+        "GHSA-f3vc-4w2g-4762",
+        "GHSA-pvqx-4ghw-x6gp",
+        "GHSA-qx47-vpjg-465w"
+      ]
     },
     {
       "name": "electron-to-chromium",
@@ -99173,7 +99255,9 @@
       "license": "MIT",
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "GHSA-wp8c-jm64-5g84"
+      ]
     },
     {
       "name": "jsesc",
@@ -99669,7 +99753,9 @@
       "license": "MIT",
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "GHSA-wp8c-jm64-5g84"
+      ]
     },
     {
       "name": "parse5-htmlparser2-tree-adapter",
@@ -101522,19 +101608,6 @@
     },
     {
       "id": "GHSA-3g3m-2fjr-6pw4",
-      "package": "glob",
-      "purl": "pkg:npm/glob@10.5.0",
-      "installed_version": "10.5.0",
-      "fixed_version": null,
-      "severity": "MEDIUM",
-      "cvss_score": null,
-      "summary": "",
-      "reachability": "UNREACHABLE_DORMANT",
-      "manifest_file": "runtimes/node/versions/latest/package-lock.json",
-      "line": 841
-    },
-    {
-      "id": "GHSA-c6wh-w8c3-cv3g",
       "package": "glob",
       "purl": "pkg:npm/glob@10.5.0",
       "installed_version": "10.5.0",
@@ -105850,6 +105923,19 @@
       "line": 6345
     },
     {
+      "id": "GHSA-hmmp-q352-cg4j",
+      "package": "koa",
+      "purl": "pkg:npm/koa@3.0.1",
+      "installed_version": "3.0.1",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "tests/resources/functions/analog/package-lock.json",
+      "line": 6345
+    },
+    {
       "id": "GHSA-7gcc-r8m5-44qm",
       "package": "koa",
       "purl": "pkg:npm/koa@3.0.1",
@@ -105864,6 +105950,19 @@
     },
     {
       "id": "GHSA-g8mr-fgfg-5qpc",
+      "package": "koa",
+      "purl": "pkg:npm/koa@3.0.1",
+      "installed_version": "3.0.1",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "tests/resources/functions/analog/package-lock.json",
+      "line": 6872
+    },
+    {
+      "id": "GHSA-hmmp-q352-cg4j",
       "package": "koa",
       "purl": "pkg:npm/koa@3.0.1",
       "installed_version": "3.0.1",
@@ -106422,6 +106521,19 @@
       "line": 12222
     },
     {
+      "id": "GHSA-26pv-57r2-4g6r",
+      "package": "axios",
+      "purl": "pkg:npm/axios@1.12.2",
+      "installed_version": "1.12.2",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "tests/resources/functions/analog/package-lock.json",
+      "line": 12378
+    },
+    {
       "id": "GHSA-35jp-ww65-95wh",
       "package": "axios",
       "purl": "pkg:npm/axios@1.12.2",
@@ -106540,6 +106652,19 @@
     },
     {
       "id": "GHSA-62hf-57xw-28j9",
+      "package": "axios",
+      "purl": "pkg:npm/axios@1.12.2",
+      "installed_version": "1.12.2",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "tests/resources/functions/analog/package-lock.json",
+      "line": 12378
+    },
+    {
+      "id": "GHSA-6746-99mh-37fc",
       "package": "axios",
       "purl": "pkg:npm/axios@1.12.2",
       "installed_version": "1.12.2",
@@ -107033,6 +107158,19 @@
       "line": 13496
     },
     {
+      "id": "GHSA-r9w7-75q6-r884",
+      "package": "cron-parser",
+      "purl": "pkg:npm/cron-parser@4.9.0",
+      "installed_version": "4.9.0",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "tests/resources/functions/analog/package-lock.json",
+      "line": 13761
+    },
+    {
       "id": "GHSA-ghv9-86vm-4v8m",
       "package": "cross-spawn",
       "purl": "pkg:npm/cross-spawn@7.0.6",
@@ -107122,6 +107260,84 @@
       "reachability": "UNREACHABLE_DORMANT",
       "manifest_file": "tests/resources/functions/analog/package-lock.json",
       "line": 14275
+    },
+    {
+      "id": "GHSA-42h4-gpjh-8xhf",
+      "package": "domutils",
+      "purl": "pkg:npm/domutils@3.2.2",
+      "installed_version": "3.2.2",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "tests/resources/functions/analog/package-lock.json",
+      "line": 14469
+    },
+    {
+      "id": "GHSA-5pwf-qwq7-cwxj",
+      "package": "domutils",
+      "purl": "pkg:npm/domutils@3.2.2",
+      "installed_version": "3.2.2",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "tests/resources/functions/analog/package-lock.json",
+      "line": 14469
+    },
+    {
+      "id": "GHSA-67qx-9g9r-35qr",
+      "package": "domutils",
+      "purl": "pkg:npm/domutils@3.2.2",
+      "installed_version": "3.2.2",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "tests/resources/functions/analog/package-lock.json",
+      "line": 14469
+    },
+    {
+      "id": "GHSA-f3vc-4w2g-4762",
+      "package": "domutils",
+      "purl": "pkg:npm/domutils@3.2.2",
+      "installed_version": "3.2.2",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "tests/resources/functions/analog/package-lock.json",
+      "line": 14469
+    },
+    {
+      "id": "GHSA-pvqx-4ghw-x6gp",
+      "package": "domutils",
+      "purl": "pkg:npm/domutils@3.2.2",
+      "installed_version": "3.2.2",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "tests/resources/functions/analog/package-lock.json",
+      "line": 14469
+    },
+    {
+      "id": "GHSA-qx47-vpjg-465w",
+      "package": "domutils",
+      "purl": "pkg:npm/domutils@3.2.2",
+      "installed_version": "3.2.2",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "tests/resources/functions/analog/package-lock.json",
+      "line": 14469
     },
     {
       "id": "GHSA-2g4f-4pwh-qvx6",
@@ -107774,19 +107990,6 @@
       "line": 16269
     },
     {
-      "id": "GHSA-c6wh-w8c3-cv3g",
-      "package": "glob",
-      "purl": "pkg:npm/glob@10.4.5",
-      "installed_version": "10.4.5",
-      "fixed_version": null,
-      "severity": "MEDIUM",
-      "cvss_score": null,
-      "summary": "",
-      "reachability": "UNREACHABLE_DORMANT",
-      "manifest_file": "tests/resources/functions/analog/package-lock.json",
-      "line": 16269
-    },
-    {
       "id": "GHSA-23c5-xmqv-rm74",
       "package": "minimatch",
       "purl": "pkg:npm/minimatch@9.0.5",
@@ -107915,6 +108118,19 @@
       "reachability": "UNREACHABLE_DORMANT",
       "manifest_file": "tests/resources/functions/analog/package-lock.json",
       "line": 16499
+    },
+    {
+      "id": "GHSA-f27v-pv5m-c5g6",
+      "package": "http-cache-semantics",
+      "purl": "pkg:npm/http-cache-semantics@4.2.0",
+      "installed_version": "4.2.0",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "tests/resources/functions/analog/package-lock.json",
+      "line": 16796
     },
     {
       "id": "GHSA-64mm-vxmg-q3vj",
@@ -108177,7 +108393,33 @@
       "line": 17730
     },
     {
+      "id": "GHSA-wp8c-jm64-5g84",
+      "package": "parse5",
+      "purl": "pkg:npm/parse5@7.3.0",
+      "installed_version": "7.3.0",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "tests/resources/functions/analog/package-lock.json",
+      "line": 17826
+    },
+    {
       "id": "GHSA-7gcc-r8m5-44qm",
+      "package": "koa",
+      "purl": "pkg:npm/koa@2.15.4",
+      "installed_version": "2.15.4",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "tests/resources/functions/analog/package-lock.json",
+      "line": 18000
+    },
+    {
+      "id": "GHSA-hmmp-q352-cg4j",
       "package": "koa",
       "purl": "pkg:npm/koa@2.15.4",
       "installed_version": "2.15.4",
@@ -109282,6 +109524,32 @@
       "line": 21156
     },
     {
+      "id": "GHSA-wp8c-jm64-5g84",
+      "package": "parse5",
+      "purl": "pkg:npm/parse5@7.3.0",
+      "installed_version": "7.3.0",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "tests/resources/functions/analog/package-lock.json",
+      "line": 21307
+    },
+    {
+      "id": "GHSA-wp8c-jm64-5g84",
+      "package": "parse5",
+      "purl": "pkg:npm/parse5@7.3.0",
+      "installed_version": "7.3.0",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "tests/resources/functions/analog/package-lock.json",
+      "line": 21359
+    },
+    {
       "id": "GHSA-37ch-88jc-xwx2",
       "package": "path-to-regexp",
       "purl": "pkg:npm/path-to-regexp@0.1.12",
@@ -109399,6 +109667,19 @@
       "line": 21653
     },
     {
+      "id": "GHSA-67xj-gfww-g738",
+      "package": "postcss-selector-parser",
+      "purl": "pkg:npm/postcss-selector-parser@7.1.0",
+      "installed_version": "7.1.0",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "tests/resources/functions/analog/package-lock.json",
+      "line": 22030
+    },
+    {
       "id": "GHSA-rj75-hqrm-r3gf",
       "package": "postcss-selector-parser",
       "purl": "pkg:npm/postcss-selector-parser@7.1.0",
@@ -109425,6 +109706,19 @@
       "line": 22030
     },
     {
+      "id": "GHSA-67xj-gfww-g738",
+      "package": "postcss-selector-parser",
+      "purl": "pkg:npm/postcss-selector-parser@7.1.0",
+      "installed_version": "7.1.0",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "tests/resources/functions/analog/package-lock.json",
+      "line": 22060
+    },
+    {
       "id": "GHSA-rj75-hqrm-r3gf",
       "package": "postcss-selector-parser",
       "purl": "pkg:npm/postcss-selector-parser@7.1.0",
@@ -109449,6 +109743,19 @@
       "reachability": "UNREACHABLE_DORMANT",
       "manifest_file": "tests/resources/functions/analog/package-lock.json",
       "line": 22060
+    },
+    {
+      "id": "GHSA-67xj-gfww-g738",
+      "package": "postcss-selector-parser",
+      "purl": "pkg:npm/postcss-selector-parser@6.1.2",
+      "installed_version": "6.1.2",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "tests/resources/functions/analog/package-lock.json",
+      "line": 22294
     },
     {
       "id": "GHSA-rj75-hqrm-r3gf",
@@ -112610,19 +112917,6 @@
       "line": 4196
     },
     {
-      "id": "GHSA-c6wh-w8c3-cv3g",
-      "package": "glob",
-      "purl": "pkg:npm/glob@10.4.5",
-      "installed_version": "10.4.5",
-      "fixed_version": null,
-      "severity": "MEDIUM",
-      "cvss_score": null,
-      "summary": "",
-      "reachability": "UNREACHABLE_DORMANT",
-      "manifest_file": "tests/resources/functions/angular/package-lock.json",
-      "line": 4196
-    },
-    {
       "id": "GHSA-23c5-xmqv-rm74",
       "package": "minimatch",
       "purl": "pkg:npm/minimatch@9.0.5",
@@ -113182,19 +113476,6 @@
       "line": 6293
     },
     {
-      "id": "GHSA-c6wh-w8c3-cv3g",
-      "package": "glob",
-      "purl": "pkg:npm/glob@10.4.5",
-      "installed_version": "10.4.5",
-      "fixed_version": null,
-      "severity": "MEDIUM",
-      "cvss_score": null,
-      "summary": "",
-      "reachability": "UNREACHABLE_DORMANT",
-      "manifest_file": "tests/resources/functions/angular/package-lock.json",
-      "line": 6293
-    },
-    {
       "id": "GHSA-23c5-xmqv-rm74",
       "package": "minimatch",
       "purl": "pkg:npm/minimatch@9.0.5",
@@ -113728,6 +114009,84 @@
       "line": 7095
     },
     {
+      "id": "GHSA-42h4-gpjh-8xhf",
+      "package": "domutils",
+      "purl": "pkg:npm/domutils@3.2.2",
+      "installed_version": "3.2.2",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "tests/resources/functions/angular/package-lock.json",
+      "line": 7326
+    },
+    {
+      "id": "GHSA-5pwf-qwq7-cwxj",
+      "package": "domutils",
+      "purl": "pkg:npm/domutils@3.2.2",
+      "installed_version": "3.2.2",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "tests/resources/functions/angular/package-lock.json",
+      "line": 7326
+    },
+    {
+      "id": "GHSA-67qx-9g9r-35qr",
+      "package": "domutils",
+      "purl": "pkg:npm/domutils@3.2.2",
+      "installed_version": "3.2.2",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "tests/resources/functions/angular/package-lock.json",
+      "line": 7326
+    },
+    {
+      "id": "GHSA-f3vc-4w2g-4762",
+      "package": "domutils",
+      "purl": "pkg:npm/domutils@3.2.2",
+      "installed_version": "3.2.2",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "tests/resources/functions/angular/package-lock.json",
+      "line": 7326
+    },
+    {
+      "id": "GHSA-pvqx-4ghw-x6gp",
+      "package": "domutils",
+      "purl": "pkg:npm/domutils@3.2.2",
+      "installed_version": "3.2.2",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "tests/resources/functions/angular/package-lock.json",
+      "line": 7326
+    },
+    {
+      "id": "GHSA-qx47-vpjg-465w",
+      "package": "domutils",
+      "purl": "pkg:npm/domutils@3.2.2",
+      "installed_version": "3.2.2",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "tests/resources/functions/angular/package-lock.json",
+      "line": 7326
+    },
+    {
       "id": "GHSA-2gc4-cqfq-p2gv",
       "package": "engine.io",
       "purl": "pkg:npm/engine.io@6.6.4",
@@ -113988,17 +114347,17 @@
       "line": 8039
     },
     {
-      "id": "GHSA-c6wh-w8c3-cv3g",
-      "package": "glob",
-      "purl": "pkg:npm/glob@7.2.3",
-      "installed_version": "7.2.3",
+      "id": "GHSA-f27v-pv5m-c5g6",
+      "package": "http-cache-semantics",
+      "purl": "pkg:npm/http-cache-semantics@4.2.0",
+      "installed_version": "4.2.0",
       "fixed_version": null,
       "severity": "MEDIUM",
       "cvss_score": null,
       "summary": "",
       "reachability": "UNREACHABLE_DORMANT",
       "manifest_file": "tests/resources/functions/angular/package-lock.json",
-      "line": 8238
+      "line": 8500
     },
     {
       "id": "GHSA-64mm-vxmg-q3vj",
@@ -115392,6 +115751,19 @@
       "line": 11169
     },
     {
+      "id": "GHSA-wp8c-jm64-5g84",
+      "package": "parse5",
+      "purl": "pkg:npm/parse5@7.3.0",
+      "installed_version": "7.3.0",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "tests/resources/functions/angular/package-lock.json",
+      "line": 11250
+    },
+    {
       "id": "GHSA-37ch-88jc-xwx2",
       "package": "path-to-regexp",
       "purl": "pkg:npm/path-to-regexp@0.1.12",
@@ -115507,6 +115879,19 @@
       "reachability": "UNREACHABLE_DORMANT",
       "manifest_file": "tests/resources/functions/angular/package-lock.json",
       "line": 11450
+    },
+    {
+      "id": "GHSA-67xj-gfww-g738",
+      "package": "postcss-selector-parser",
+      "purl": "pkg:npm/postcss-selector-parser@7.1.0",
+      "installed_version": "7.1.0",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "tests/resources/functions/angular/package-lock.json",
+      "line": 11581
     },
     {
       "id": "GHSA-rj75-hqrm-r3gf",
@@ -120879,6 +121264,19 @@
     },
     {
       "id": "GHSA-25mq-v84q-4j7r",
+      "package": "guzzlehttp/guzzle",
+      "purl": "pkg:composer/guzzlehttp/guzzle",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "tests/resources/functions/php/latest/composer.json",
+      "line": 16
+    },
+    {
+      "id": "GHSA-2g6w-c7gx-fxj8",
       "package": "guzzlehttp/guzzle",
       "purl": "pkg:composer/guzzlehttp/guzzle",
       "installed_version": "",
@@ -134151,19 +134549,6 @@
       "line": 5869
     },
     {
-      "id": "GHSA-c6wh-w8c3-cv3g",
-      "package": "glob",
-      "purl": "pkg:npm/glob@10.4.5",
-      "installed_version": "10.4.5",
-      "fixed_version": null,
-      "severity": "MEDIUM",
-      "cvss_score": null,
-      "summary": "",
-      "reachability": "UNREACHABLE_DORMANT",
-      "manifest_file": "tests/resources/functions/remix/package-lock.json",
-      "line": 5869
-    },
-    {
       "id": "GHSA-2883-xcg3-v3hh",
       "package": "js-yaml",
       "purl": "pkg:npm/js-yaml@4.1.0",
@@ -134489,6 +134874,19 @@
       "line": 9304
     },
     {
+      "id": "GHSA-67xj-gfww-g738",
+      "package": "postcss-selector-parser",
+      "purl": "pkg:npm/postcss-selector-parser@6.1.2",
+      "installed_version": "6.1.2",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "tests/resources/functions/remix/package-lock.json",
+      "line": 9535
+    },
+    {
       "id": "GHSA-rj75-hqrm-r3gf",
       "package": "postcss-selector-parser",
       "purl": "pkg:npm/postcss-selector-parser@6.1.2",
@@ -134513,6 +134911,19 @@
       "reachability": "UNREACHABLE_DORMANT",
       "manifest_file": "tests/resources/functions/remix/package-lock.json",
       "line": 9535
+    },
+    {
+      "id": "GHSA-67xj-gfww-g738",
+      "package": "postcss-selector-parser",
+      "purl": "pkg:npm/postcss-selector-parser@7.1.0",
+      "installed_version": "7.1.0",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "tests/resources/functions/remix/package-lock.json",
+      "line": 9549
     },
     {
       "id": "GHSA-rj75-hqrm-r3gf",
@@ -134788,19 +135199,6 @@
       "line": 10155
     },
     {
-      "id": "GHSA-c6wh-w8c3-cv3g",
-      "package": "glob",
-      "purl": "pkg:npm/glob@7.2.3",
-      "installed_version": "7.2.3",
-      "fixed_version": null,
-      "severity": "MEDIUM",
-      "cvss_score": null,
-      "summary": "",
-      "reachability": "UNREACHABLE_DORMANT",
-      "manifest_file": "tests/resources/functions/remix/package-lock.json",
-      "line": 10166
-    },
-    {
       "id": "GHSA-23c5-xmqv-rm74",
       "package": "minimatch",
       "purl": "pkg:npm/minimatch@3.1.2",
@@ -134877,6 +135275,19 @@
       "reachability": "UNREACHABLE_DORMANT",
       "manifest_file": "tests/resources/functions/remix/package-lock.json",
       "line": 10626
+    },
+    {
+      "id": "GHSA-67xj-gfww-g738",
+      "package": "postcss-selector-parser",
+      "purl": "pkg:npm/postcss-selector-parser@6.1.2",
+      "installed_version": "6.1.2",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "tests/resources/functions/remix/package-lock.json",
+      "line": 11143
     },
     {
       "id": "GHSA-rj75-hqrm-r3gf",
@@ -137284,6 +137695,19 @@
       "line": 2441
     },
     {
+      "id": "GHSA-67xj-gfww-g738",
+      "package": "postcss-selector-parser",
+      "purl": "pkg:npm/postcss-selector-parser@6.1.2",
+      "installed_version": "6.1.2",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "tests/resources/functions/sveltekit/package-lock.json",
+      "line": 2544
+    },
+    {
       "id": "GHSA-rj75-hqrm-r3gf",
       "package": "postcss-selector-parser",
       "purl": "pkg:npm/postcss-selector-parser@6.1.2",
@@ -138311,6 +138735,84 @@
       "line": 3054
     },
     {
+      "id": "GHSA-42h4-gpjh-8xhf",
+      "package": "domutils",
+      "purl": "pkg:npm/domutils@3.2.2",
+      "installed_version": "3.2.2",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "tests/resources/functions/tanstack_start_native/package-lock.json",
+      "line": 3111
+    },
+    {
+      "id": "GHSA-5pwf-qwq7-cwxj",
+      "package": "domutils",
+      "purl": "pkg:npm/domutils@3.2.2",
+      "installed_version": "3.2.2",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "tests/resources/functions/tanstack_start_native/package-lock.json",
+      "line": 3111
+    },
+    {
+      "id": "GHSA-67qx-9g9r-35qr",
+      "package": "domutils",
+      "purl": "pkg:npm/domutils@3.2.2",
+      "installed_version": "3.2.2",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "tests/resources/functions/tanstack_start_native/package-lock.json",
+      "line": 3111
+    },
+    {
+      "id": "GHSA-f3vc-4w2g-4762",
+      "package": "domutils",
+      "purl": "pkg:npm/domutils@3.2.2",
+      "installed_version": "3.2.2",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "tests/resources/functions/tanstack_start_native/package-lock.json",
+      "line": 3111
+    },
+    {
+      "id": "GHSA-pvqx-4ghw-x6gp",
+      "package": "domutils",
+      "purl": "pkg:npm/domutils@3.2.2",
+      "installed_version": "3.2.2",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "tests/resources/functions/tanstack_start_native/package-lock.json",
+      "line": 3111
+    },
+    {
+      "id": "GHSA-qx47-vpjg-465w",
+      "package": "domutils",
+      "purl": "pkg:npm/domutils@3.2.2",
+      "installed_version": "3.2.2",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "tests/resources/functions/tanstack_start_native/package-lock.json",
+      "line": 3111
+    },
+    {
       "id": "GHSA-2883-xcg3-v3hh",
       "package": "js-yaml",
       "purl": "pkg:npm/js-yaml@3.14.1",
@@ -138376,6 +138878,19 @@
       "line": 3515
     },
     {
+      "id": "GHSA-wp8c-jm64-5g84",
+      "package": "parse5",
+      "purl": "pkg:npm/parse5@8.0.0",
+      "installed_version": "8.0.0",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "tests/resources/functions/tanstack_start_native/package-lock.json",
+      "line": 3581
+    },
+    {
       "id": "GHSA-28wg-ghj8-5hjv",
       "package": "nanoid",
       "purl": "pkg:npm/nanoid@3.3.11",
@@ -138413,6 +138928,19 @@
       "reachability": "UNREACHABLE_DORMANT",
       "manifest_file": "tests/resources/functions/tanstack_start_native/package-lock.json",
       "line": 3916
+    },
+    {
+      "id": "GHSA-wp8c-jm64-5g84",
+      "package": "parse5",
+      "purl": "pkg:npm/parse5@7.3.0",
+      "installed_version": "7.3.0",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "tests/resources/functions/tanstack_start_native/package-lock.json",
+      "line": 3961
     },
     {
       "id": "GHSA-3v7f-55p6-f55p",
@@ -140027,6 +140555,84 @@
       "line": 4441
     },
     {
+      "id": "GHSA-42h4-gpjh-8xhf",
+      "package": "domutils",
+      "purl": "pkg:npm/domutils@3.2.2",
+      "installed_version": "3.2.2",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "tests/resources/functions/tanstack_start_nitro_listener/package-lock.json",
+      "line": 4498
+    },
+    {
+      "id": "GHSA-5pwf-qwq7-cwxj",
+      "package": "domutils",
+      "purl": "pkg:npm/domutils@3.2.2",
+      "installed_version": "3.2.2",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "tests/resources/functions/tanstack_start_nitro_listener/package-lock.json",
+      "line": 4498
+    },
+    {
+      "id": "GHSA-67qx-9g9r-35qr",
+      "package": "domutils",
+      "purl": "pkg:npm/domutils@3.2.2",
+      "installed_version": "3.2.2",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "tests/resources/functions/tanstack_start_nitro_listener/package-lock.json",
+      "line": 4498
+    },
+    {
+      "id": "GHSA-f3vc-4w2g-4762",
+      "package": "domutils",
+      "purl": "pkg:npm/domutils@3.2.2",
+      "installed_version": "3.2.2",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "tests/resources/functions/tanstack_start_nitro_listener/package-lock.json",
+      "line": 4498
+    },
+    {
+      "id": "GHSA-pvqx-4ghw-x6gp",
+      "package": "domutils",
+      "purl": "pkg:npm/domutils@3.2.2",
+      "installed_version": "3.2.2",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "tests/resources/functions/tanstack_start_nitro_listener/package-lock.json",
+      "line": 4498
+    },
+    {
+      "id": "GHSA-qx47-vpjg-465w",
+      "package": "domutils",
+      "purl": "pkg:npm/domutils@3.2.2",
+      "installed_version": "3.2.2",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "tests/resources/functions/tanstack_start_nitro_listener/package-lock.json",
+      "line": 4498
+    },
+    {
       "id": "GHSA-3g3m-2fjr-6pw4",
       "package": "glob",
       "purl": "pkg:npm/glob@10.4.5",
@@ -140041,19 +140647,6 @@
     },
     {
       "id": "GHSA-5j98-mcp5-4vw2",
-      "package": "glob",
-      "purl": "pkg:npm/glob@10.4.5",
-      "installed_version": "10.4.5",
-      "fixed_version": null,
-      "severity": "MEDIUM",
-      "cvss_score": null,
-      "summary": "",
-      "reachability": "UNREACHABLE_DORMANT",
-      "manifest_file": "tests/resources/functions/tanstack_start_nitro_listener/package-lock.json",
-      "line": 4964
-    },
-    {
-      "id": "GHSA-c6wh-w8c3-cv3g",
       "package": "glob",
       "purl": "pkg:npm/glob@10.4.5",
       "installed_version": "10.4.5",
@@ -140194,6 +140787,19 @@
       "reachability": "UNREACHABLE_DORMANT",
       "manifest_file": "tests/resources/functions/tanstack_start_nitro_listener/package-lock.json",
       "line": 5541
+    },
+    {
+      "id": "GHSA-wp8c-jm64-5g84",
+      "package": "parse5",
+      "purl": "pkg:npm/parse5@8.0.0",
+      "installed_version": "8.0.0",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "tests/resources/functions/tanstack_start_nitro_listener/package-lock.json",
+      "line": 5607
     },
     {
       "id": "GHSA-r5fr-rjxr-66jc",
@@ -140740,6 +141346,19 @@
       "reachability": "UNREACHABLE_DORMANT",
       "manifest_file": "tests/resources/functions/tanstack_start_nitro_listener/package-lock.json",
       "line": 6453
+    },
+    {
+      "id": "GHSA-wp8c-jm64-5g84",
+      "package": "parse5",
+      "purl": "pkg:npm/parse5@7.3.0",
+      "installed_version": "7.3.0",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "tests/resources/functions/tanstack_start_nitro_listener/package-lock.json",
+      "line": 6667
     },
     {
       "id": "GHSA-3v7f-55p6-f55p",
@@ -142887,6 +143506,84 @@
       "line": 4441
     },
     {
+      "id": "GHSA-42h4-gpjh-8xhf",
+      "package": "domutils",
+      "purl": "pkg:npm/domutils@3.2.2",
+      "installed_version": "3.2.2",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "tests/resources/functions/tanstack_start_nitro_v2/package-lock.json",
+      "line": 4498
+    },
+    {
+      "id": "GHSA-5pwf-qwq7-cwxj",
+      "package": "domutils",
+      "purl": "pkg:npm/domutils@3.2.2",
+      "installed_version": "3.2.2",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "tests/resources/functions/tanstack_start_nitro_v2/package-lock.json",
+      "line": 4498
+    },
+    {
+      "id": "GHSA-67qx-9g9r-35qr",
+      "package": "domutils",
+      "purl": "pkg:npm/domutils@3.2.2",
+      "installed_version": "3.2.2",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "tests/resources/functions/tanstack_start_nitro_v2/package-lock.json",
+      "line": 4498
+    },
+    {
+      "id": "GHSA-f3vc-4w2g-4762",
+      "package": "domutils",
+      "purl": "pkg:npm/domutils@3.2.2",
+      "installed_version": "3.2.2",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "tests/resources/functions/tanstack_start_nitro_v2/package-lock.json",
+      "line": 4498
+    },
+    {
+      "id": "GHSA-pvqx-4ghw-x6gp",
+      "package": "domutils",
+      "purl": "pkg:npm/domutils@3.2.2",
+      "installed_version": "3.2.2",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "tests/resources/functions/tanstack_start_nitro_v2/package-lock.json",
+      "line": 4498
+    },
+    {
+      "id": "GHSA-qx47-vpjg-465w",
+      "package": "domutils",
+      "purl": "pkg:npm/domutils@3.2.2",
+      "installed_version": "3.2.2",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "tests/resources/functions/tanstack_start_nitro_v2/package-lock.json",
+      "line": 4498
+    },
+    {
       "id": "GHSA-3g3m-2fjr-6pw4",
       "package": "glob",
       "purl": "pkg:npm/glob@10.4.5",
@@ -142901,19 +143598,6 @@
     },
     {
       "id": "GHSA-5j98-mcp5-4vw2",
-      "package": "glob",
-      "purl": "pkg:npm/glob@10.4.5",
-      "installed_version": "10.4.5",
-      "fixed_version": null,
-      "severity": "MEDIUM",
-      "cvss_score": null,
-      "summary": "",
-      "reachability": "UNREACHABLE_DORMANT",
-      "manifest_file": "tests/resources/functions/tanstack_start_nitro_v2/package-lock.json",
-      "line": 4964
-    },
-    {
-      "id": "GHSA-c6wh-w8c3-cv3g",
       "package": "glob",
       "purl": "pkg:npm/glob@10.4.5",
       "installed_version": "10.4.5",
@@ -143054,6 +143738,19 @@
       "reachability": "UNREACHABLE_DORMANT",
       "manifest_file": "tests/resources/functions/tanstack_start_nitro_v2/package-lock.json",
       "line": 5541
+    },
+    {
+      "id": "GHSA-wp8c-jm64-5g84",
+      "package": "parse5",
+      "purl": "pkg:npm/parse5@8.0.0",
+      "installed_version": "8.0.0",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "tests/resources/functions/tanstack_start_nitro_v2/package-lock.json",
+      "line": 5607
     },
     {
       "id": "GHSA-r5fr-rjxr-66jc",
@@ -143600,6 +144297,19 @@
       "reachability": "UNREACHABLE_DORMANT",
       "manifest_file": "tests/resources/functions/tanstack_start_nitro_v2/package-lock.json",
       "line": 6453
+    },
+    {
+      "id": "GHSA-wp8c-jm64-5g84",
+      "package": "parse5",
+      "purl": "pkg:npm/parse5@7.3.0",
+      "installed_version": "7.3.0",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "tests/resources/functions/tanstack_start_nitro_v2/package-lock.json",
+      "line": 6667
     },
     {
       "id": "GHSA-3v7f-55p6-f55p",
@@ -145526,6 +146236,84 @@
       "line": 3138
     },
     {
+      "id": "GHSA-42h4-gpjh-8xhf",
+      "package": "domutils",
+      "purl": "pkg:npm/domutils@3.2.2",
+      "installed_version": "3.2.2",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "tests/resources/functions/tanstack_start_nitro_v3/package-lock.json",
+      "line": 3195
+    },
+    {
+      "id": "GHSA-5pwf-qwq7-cwxj",
+      "package": "domutils",
+      "purl": "pkg:npm/domutils@3.2.2",
+      "installed_version": "3.2.2",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "tests/resources/functions/tanstack_start_nitro_v3/package-lock.json",
+      "line": 3195
+    },
+    {
+      "id": "GHSA-67qx-9g9r-35qr",
+      "package": "domutils",
+      "purl": "pkg:npm/domutils@3.2.2",
+      "installed_version": "3.2.2",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "tests/resources/functions/tanstack_start_nitro_v3/package-lock.json",
+      "line": 3195
+    },
+    {
+      "id": "GHSA-f3vc-4w2g-4762",
+      "package": "domutils",
+      "purl": "pkg:npm/domutils@3.2.2",
+      "installed_version": "3.2.2",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "tests/resources/functions/tanstack_start_nitro_v3/package-lock.json",
+      "line": 3195
+    },
+    {
+      "id": "GHSA-pvqx-4ghw-x6gp",
+      "package": "domutils",
+      "purl": "pkg:npm/domutils@3.2.2",
+      "installed_version": "3.2.2",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "tests/resources/functions/tanstack_start_nitro_v3/package-lock.json",
+      "line": 3195
+    },
+    {
+      "id": "GHSA-qx47-vpjg-465w",
+      "package": "domutils",
+      "purl": "pkg:npm/domutils@3.2.2",
+      "installed_version": "3.2.2",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "tests/resources/functions/tanstack_start_nitro_v3/package-lock.json",
+      "line": 3195
+    },
+    {
       "id": "GHSA-2883-xcg3-v3hh",
       "package": "js-yaml",
       "purl": "pkg:npm/js-yaml@3.14.1",
@@ -145589,6 +146377,19 @@
       "reachability": "UNREACHABLE_DORMANT",
       "manifest_file": "tests/resources/functions/tanstack_start_nitro_v3/package-lock.json",
       "line": 3623
+    },
+    {
+      "id": "GHSA-wp8c-jm64-5g84",
+      "package": "parse5",
+      "purl": "pkg:npm/parse5@8.0.0",
+      "installed_version": "8.0.0",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "tests/resources/functions/tanstack_start_nitro_v3/package-lock.json",
+      "line": 3689
     },
     {
       "id": "GHSA-28wg-ghj8-5hjv",
@@ -145745,6 +146546,19 @@
       "reachability": "UNREACHABLE_DORMANT",
       "manifest_file": "tests/resources/functions/tanstack_start_nitro_v3/package-lock.json",
       "line": 4129
+    },
+    {
+      "id": "GHSA-wp8c-jm64-5g84",
+      "package": "parse5",
+      "purl": "pkg:npm/parse5@7.3.0",
+      "installed_version": "7.3.0",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "tests/resources/functions/tanstack_start_nitro_v3/package-lock.json",
+      "line": 4330
     },
     {
       "id": "GHSA-3v7f-55p6-f55p",
@@ -147001,7 +147815,7 @@
       "rule_id": "ATRUSS-ARCH-005",
       "type": "COMPLEXITY_THRESHOLD",
       "severity": "MEDIUM",
-      "message": "Repository duplication_pct (65.94) exceeds policy threshold (15.0).",
+      "message": "Repository duplication_pct (64.0) exceeds policy threshold (15.0).",
       "source_component": "runtimes/node/versions/latest/src/server.js",
       "target_component": "duplication_pct",
       "source_layer": "REPOSITORY",
@@ -147039,14 +147853,7 @@
   ],
   "code_to_cloud_edges": [
     {
-      "source": ".github/workflows/version-audit",
-      "source_type": "code_module",
-      "target": "version-audit.yml#analyze-runtimes",
-      "target_type": "ci_job",
-      "relationship": "BUILT_BY"
-    },
-    {
-      "source": "5cd7ac8e-e21a-4c2b-b0eb-99d65e87e91d",
+      "source": "49b9a4a2-5860-46b0-90b5-6fbca4efdd35",
       "source_type": "code_module",
       "target": "test.yaml#open-runtimes",
       "target_type": "ci_job",

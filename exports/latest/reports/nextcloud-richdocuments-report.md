@@ -6,34 +6,34 @@ description: Arc42 and Pipeline report for nextcloud/richdocuments
 # Repository Architecture Analysis: nextcloud/richdocuments
 
 ## Metadata
-- **SHA**: `fe626d36d7496a6400b73620c8b0d5b07d7bef36`
+- **SHA**: `9262e1a4f43026f1d40b114f393bc903578f0520`
 - **Primary Ecosystem**: PHP
 
 ## Quality Metrics
 - **ast_engine**: fallback
 - **avg_cognitive_complexity**: 0.0
 - **avg_cyclomatic_complexity**: 0.0
-- **component_count**: 195
+- **component_count**: 197
 - **dead_code_count**: 0
 - **dead_code_symbols**: 0 entry(ies)
 - **duplication_pct**: 0.0
 - **file_complexities**: 0 entry(ies)
-- **files_analyzed**: 195
+- **files_analyzed**: 197
 - **fitness_passed**: True
 - **fitness_violation_count**: 0
 - **framework**: PHP Composer
 - **import_edges**: 0 entry(ies)
-- **loc**: 23393
+- **loc**: 23593
 - **max_cognitive_complexity**: 0
 - **max_cyclomatic_complexity**: 0
-- **sloc**: 16552
-- **test_file_count**: 85
+- **sloc**: 16701
+- **test_file_count**: 88
 
 # Architecture: nextcloud/richdocuments
 
 ## Context
 - **Repository**: `nextcloud/richdocuments`
-- **SHA**: `fe626d36d7496a6400b73620c8b0d5b07d7bef36`
+- **SHA**: `9262e1a4f43026f1d40b114f393bc903578f0520`
 - **Ecosystem**: PHP
 - **Framework**: PHP Composer
 
@@ -49,7 +49,7 @@ graph TD;
   classDef atlasTarget fill:#005227,stroke:#8bd99b,stroke-width:1.5px,color:#a7f6b6
   classDef atlasAlert fill:#93000a,stroke:#ffb4ab,stroke-width:1.5px,color:#ffdad6
   classDef atlasMore fill:#252a31,stroke:#8d9199,stroke-dasharray:4 4,color:#c3c6cf
-    repo_root(["nextcloud/richdocuments (195 components)"]):::atlasRoot
+    repo_root(["nextcloud/richdocuments (197 components)"]):::atlasRoot
     subgraph sg_dir_0_lib["lib (133)"]
       direction TB
       dir_0_lib["lib (133)"]:::atlasCategory
@@ -63,10 +63,10 @@ graph TD;
       dir_0_lib --> sub_0_more
     end
     repo_root --> dir_0_lib
-    subgraph sg_dir_1_tests["tests (55)"]
+    subgraph sg_dir_1_tests["tests (57)"]
       direction TB
-      dir_1_tests["tests (55)"]:::atlasCategory
-      sub_1_0_lib["lib (46)"]:::atlasWorkflow
+      dir_1_tests["tests (57)"]:::atlasCategory
+      sub_1_0_lib["lib (48)"]:::atlasWorkflow
       dir_1_tests --> sub_1_0_lib
       sub_1_1_features["features (6)"]:::atlasWorkflow
       dir_1_tests --> sub_1_1_features
@@ -88,10 +88,10 @@ graph TD;
 
 ## Component Details
 
-Showing top 60 representative components out of 195 across 6 module group(s):
+Showing top 60 representative components out of 197 across 6 module group(s):
 
 - **Module `lib`** (133 components — module: 133)
-- **Module `tests`** (55 components — module: 55)
+- **Module `tests`** (57 components — module: 57)
 - **Module `templates`** (3 components — module: 3)
 - **Module `(root)`** (2 components — module: 2)
 - **Module `appinfo`** (1 components — module: 1)
@@ -116,6 +116,7 @@ Showing top 60 representative components out of 195 across 6 module group(s):
 - **Asset** (`lib/Db/Asset.php`): module
 - **AssetMapper** (`lib/Db/AssetMapper.php`): module
 - **AssetsController** (`lib/Controller/AssetsController.php`): module
+- **AssetsControllerTest** (`tests/lib/Controller/AssetsControllerTest.php`): module
 - **AuditService** (`lib/Service/AuditService.php`): module
 - **BeforeDirectFileDownloadListener** (`lib/Listener/BeforeDirectFileDownloadListener.php`): module
 - **BeforeDirectFileDownloadListenerTest** (`tests/lib/Listener/BeforeDirectFileDownloadListenerTest.php`): module
@@ -156,44 +157,51 @@ Showing top 60 representative components out of 195 across 6 module group(s):
 - **DocumentAPIController** (`lib/Controller/DocumentAPIController.php`): module
 - **DocumentController** (`lib/Controller/DocumentController.php`): module
 - **DocumentControllerTest** (`tests/lib/Controller/DocumentControllerTest.php`): module
-- **DocumentGenerationService** (`lib/Service/DocumentGenerationService.php`): module
 
 ## 6-Dimension Repository Scorecard
 
-- **Overall Grade**: `D` (60.46/100)
-- **Technical Debt Score**: 39.54
-- **Estimated Remediation Effort**: 79.39h
+- **Overall Grade**: `D` (60.45/100)
+- **Technical Debt Score**: 39.55
+- **Estimated Remediation Effort**: 87.39h
 
 | Dimension | Grade | Score | Weight | Details |
 | :--- | :---: | :---: | :---: | :--- |
 | Code Quality | `A` | 100.00 | 0.20 | avg_cc=0.00, max_cc=0, duplication=0.00%, dead_code=0 |
-| Dependency Health | `A` | 99.76 | 0.15 | dependencies=1463, outdated=0, vulnerable=7, has_lockfile=True |
+| Dependency Health | `A` | 99.69 | 0.15 | dependencies=1458, outdated=0, vulnerable=9, has_lockfile=True |
 | Maintainability | `A` | 100.00 | 0.15 | avg_cognitive=0.00, max_cognitive=0, fitness_violations=0, oversized_files=0 |
 | Pipeline Health | `F` | 0.00 | 0.15 | workflows=23, operational_antipatterns=48, parallel_branches=True |
-| Security | `F` | 0.00 | 0.20 | vulnerabilities=22, secrets=0, pipeline_security_findings=9 |
+| Security | `F` | 0.00 | 0.20 | vulnerabilities=30, secrets=0, pipeline_security_findings=9 |
 | Test Coverage | `C` | 70.00 | 0.15 | coverage=unavailable, ci_test_job=True, test_files_detected=True |
 
 ## Supply Chain Dependencies, Vulnerabilities & Secrets
 
-- **Dependencies Parsed**: 1463 | **Vulnerabilities**: 22 | **Secrets**: 0
+- **Dependencies Parsed**: 1458 | **Vulnerabilities**: 30 | **Secrets**: 0
 
 ### Known Vulnerabilities (OSV)
 - **[MEDIUM] `GHSA-25mq-v84q-4j7r`** `guzzlehttp/guzzle` `7.3` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-3q6v-r5mr-hxv8`** `league/commonmark` `2.10` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-42h4-gpjh-8xhf`** `domutils` `3.2.2` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-5pwf-qwq7-cwxj`** `domutils` `3.2.2` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-67qx-9g9r-35qr`** `domutils` `3.2.2` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-67xj-gfww-g738`** `postcss-selector-parser` `7.1.6` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-848j-6mx2-7j84`** `elliptic` `6.6.1` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-8rr7-cvq3-gmfh`** `league/commonmark` `2.10` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-94pj-82f3-465w`** `guzzlehttp/guzzle` `7.3` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-97jj-33gv-5xf9`** `league/commonmark` `2.10` (fixed: `none`, UNREACHABLE_DORMANT)
-- **[MEDIUM] `GHSA-c859-jr93-m5j4`** `minimatch` `9.0.9` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-c859-jr93-m5j4`** `minimatch` `11.0.3` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-cf2h-pxjq-68xw`** `minimatch` `11.0.3` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-cwmx-hcrq-mhc3`** `guzzlehttp/guzzle` `7.3` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-cwxw-98qj-8qjx`** `guzzlehttp/guzzle` `7.3` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-f283-ghqc-fg79`** `guzzlehttp/guzzle` `7.3` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-f2wf-25xc-69c9`** `guzzlehttp/guzzle` `7.3` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-f3vc-4w2g-4762`** `domutils` `3.2.2` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-f7vp-7xgx-4w4r`** `guzzlehttp/guzzle` `7.3` (fixed: `none`, UNREACHABLE_DORMANT)
-- **[MEDIUM] `GHSA-g3hv-75wg-m249`** `minimatch` `9.0.9` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-g446-98w2-8p5w`** `guzzlehttp/guzzle` `7.3` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-h95v-h523-3mw8`** `guzzlehttp/guzzle` `7.3` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-hqmv-qgp3-jx75`** `minimatch` `11.0.3` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-pvqx-4ghw-x6gp`** `domutils` `3.2.2` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-q559-8m2m-g699`** `guzzlehttp/guzzle` `7.3` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-qx47-vpjg-465w`** `domutils` `3.2.2` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-v5mv-p594-2x33`** `guzzlehttp/guzzle` `7.3` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-vvj3-c3rp-c85p`** `phpunit/phpunit` `11.5` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-vvj3-c3rp-c85p`** `phpunit/phpunit` `9.5` (fixed: `none`, UNREACHABLE_DORMANT)
@@ -219,20 +227,20 @@ Showing top 60 representative components out of 195 across 6 module group(s):
 - `@nextcloud/capabilities` `1.2.1` (npm, `package.json`)
 - `@nextcloud/dialogs` `7.5.0` (npm, `package.json`)
 - `@nextcloud/dialogs` `7.6.0` (npm, `package-lock.json`)
-- `@nextcloud/e2e-test-server` `0.6.1` (npm, `package-lock.json`)
-- `@nextcloud/e2e-test-server` `0.6.1` (npm, `package.json`)
+- `@nextcloud/e2e-test-server` `0.7.0` (npm, `package-lock.json`)
+- `@nextcloud/e2e-test-server` `0.7.0` (npm, `package.json`)
 - `@nextcloud/eslint-config` `9.0.1` (npm, `package-lock.json`)
 - `@nextcloud/eslint-config` `9.0.1` (npm, `package.json`)
 - `@nextcloud/event-bus` `3.3.3` (npm, `package-lock.json`)
 - `@nextcloud/event-bus` `3.3.3` (npm, `package.json`)
-- `@nextcloud/files` `4.1.1` (npm, `package-lock.json`)
-- `@nextcloud/files` `4.1.1` (npm, `package.json`)
+- `@nextcloud/files` `4.2.0` (npm, `package-lock.json`)
+- `@nextcloud/files` `4.2.0` (npm, `package.json`)
 - `@nextcloud/initial-state` `3.0.0` (npm, `package-lock.json`)
 - `@nextcloud/initial-state` `3.0.0` (npm, `package.json`)
-- `@nextcloud/l10n` `3.4.1` (npm, `package-lock.json`)
-- `@nextcloud/l10n` `3.4.1` (npm, `package.json`)
+- `@nextcloud/l10n` `3.5.0` (npm, `package-lock.json`)
+- `@nextcloud/l10n` `3.5.0` (npm, `package.json`)
 - `@nextcloud/paths` `3.1.0` (npm, `package-lock.json`)
-- ... (+1433 more dependencies)
+- ... (+1428 more dependencies)
 
 ## Section 7: Code-to-Cloud Deployment Traceability
 

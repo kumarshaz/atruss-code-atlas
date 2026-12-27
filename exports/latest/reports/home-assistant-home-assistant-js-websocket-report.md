@@ -105,7 +105,7 @@ flowchart LR
     classDef atlasJob fill:#171c22,stroke:#8d9199,stroke-width:1px,color:#dfe3eb
     classDef atlasTarget fill:#005227,stroke:#8bd99b,stroke-width:1.5px,color:#a7f6b6
     subgraph code_modules["Code Modules"]
-        mod_1292e156_d1af_42ed_919c_69ae3975d185["1292e156-d1af-42ed-919c-69ae3975d185"]:::atlasCategory
+        mod_85bb77dc_6399_41f3_a698_107b878fd779["85bb77dc-6399-41f3-a698-107b878fd779"]:::atlasCategory
     end
     subgraph ci_jobs["CI/CD Jobs"]
         job_ci_yml_build["ci.yml#build"]:::atlasJob
@@ -120,22 +120,22 @@ flowchart LR
     end
     job_publish_pages_yml_build -->|DEPLOYS_TO| env_github_pages
     job_publish_pages_yml_deploy -->|DEPLOYS_TO| env_github_pages
-    mod_1292e156_d1af_42ed_919c_69ae3975d185 -->|BUILT_BY| job_ci_yml_build
-    mod_1292e156_d1af_42ed_919c_69ae3975d185 -->|BUILT_BY| job_npmpublish_yml_build
-    mod_1292e156_d1af_42ed_919c_69ae3975d185 -->|BUILT_BY| job_publish_pages_yml_build
-    mod_1292e156_d1af_42ed_919c_69ae3975d185 -->|DEPLOYED_BY| job_npmpublish_yml_publish_npm
-    mod_1292e156_d1af_42ed_919c_69ae3975d185 -->|DEPLOYED_BY| job_publish_pages_yml_deploy
-    mod_1292e156_d1af_42ed_919c_69ae3975d185 -->|DEPLOYED_BY| job_release_drafter_yaml_update_release_draft
+    mod_85bb77dc_6399_41f3_a698_107b878fd779 -->|BUILT_BY| job_ci_yml_build
+    mod_85bb77dc_6399_41f3_a698_107b878fd779 -->|BUILT_BY| job_npmpublish_yml_build
+    mod_85bb77dc_6399_41f3_a698_107b878fd779 -->|BUILT_BY| job_publish_pages_yml_build
+    mod_85bb77dc_6399_41f3_a698_107b878fd779 -->|DEPLOYED_BY| job_npmpublish_yml_publish_npm
+    mod_85bb77dc_6399_41f3_a698_107b878fd779 -->|DEPLOYED_BY| job_publish_pages_yml_deploy
+    mod_85bb77dc_6399_41f3_a698_107b878fd779 -->|DEPLOYED_BY| job_release_drafter_yaml_update_release_draft
 ```
 
 - `publish-pages.yml#build` (ci_job) --[DEPLOYS_TO]--> `github-pages` (environment)
 - `publish-pages.yml#deploy` (ci_job) --[DEPLOYS_TO]--> `github-pages` (environment)
-- `1292e156-d1af-42ed-919c-69ae3975d185` (code_module) --[BUILT_BY]--> `ci.yml#build` (ci_job)
-- `1292e156-d1af-42ed-919c-69ae3975d185` (code_module) --[BUILT_BY]--> `npmpublish.yml#build` (ci_job)
-- `1292e156-d1af-42ed-919c-69ae3975d185` (code_module) --[BUILT_BY]--> `publish-pages.yml#build` (ci_job)
-- `1292e156-d1af-42ed-919c-69ae3975d185` (code_module) --[DEPLOYED_BY]--> `npmpublish.yml#publish-npm` (ci_job)
-- `1292e156-d1af-42ed-919c-69ae3975d185` (code_module) --[DEPLOYED_BY]--> `publish-pages.yml#deploy` (ci_job)
-- `1292e156-d1af-42ed-919c-69ae3975d185` (code_module) --[DEPLOYED_BY]--> `release-drafter.yaml#update_release_draft` (ci_job)
+- `85bb77dc-6399-41f3-a698-107b878fd779` (code_module) --[BUILT_BY]--> `ci.yml#build` (ci_job)
+- `85bb77dc-6399-41f3-a698-107b878fd779` (code_module) --[BUILT_BY]--> `npmpublish.yml#build` (ci_job)
+- `85bb77dc-6399-41f3-a698-107b878fd779` (code_module) --[BUILT_BY]--> `publish-pages.yml#build` (ci_job)
+- `85bb77dc-6399-41f3-a698-107b878fd779` (code_module) --[DEPLOYED_BY]--> `npmpublish.yml#publish-npm` (ci_job)
+- `85bb77dc-6399-41f3-a698-107b878fd779` (code_module) --[DEPLOYED_BY]--> `publish-pages.yml#deploy` (ci_job)
+- `85bb77dc-6399-41f3-a698-107b878fd779` (code_module) --[DEPLOYED_BY]--> `release-drafter.yaml#update_release_draft` (ci_job)
 
 
 ## CI/CD Pipeline Topology

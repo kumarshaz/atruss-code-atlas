@@ -6,34 +6,34 @@ description: Arc42 and Pipeline report for open-runtimes/open-runtimes
 # Repository Architecture Analysis: open-runtimes/open-runtimes
 
 ## Metadata
-- **SHA**: `6a86600af8af42b541a1ae1f4146b7bcb39e9e8c`
+- **SHA**: `bf84cb79c6f2d48cc8eac261e09af1eb96e9b7bf`
 - **Primary Ecosystem**: JavaScript/TypeScript
 
 ## Quality Metrics
 - **ast_engine**: tree-sitter
-- **avg_cognitive_complexity**: 6.52
-- **avg_cyclomatic_complexity**: 6.77
-- **component_count**: 103
+- **avg_cognitive_complexity**: 6.58
+- **avg_cyclomatic_complexity**: 6.84
+- **component_count**: 102
 - **dead_code_count**: 2
 - **dead_code_symbols**: 2 entry(ies)
-- **duplication_pct**: 65.94
+- **duplication_pct**: 64.0
 - **file_complexities**: 25 entry(ies)
-- **files_analyzed**: 266
+- **files_analyzed**: 270
 - **fitness_passed**: False
 - **fitness_violation_count**: 3
 - **framework**: Next.js
 - **import_edges**: 100 entry(ies)
-- **loc**: 17836
+- **loc**: 19238
 - **max_cognitive_complexity**: 100
 - **max_cyclomatic_complexity**: 67
-- **sloc**: 14775
-- **test_file_count**: 447
+- **sloc**: 15972
+- **test_file_count**: 448
 
 # Architecture: open-runtimes/open-runtimes
 
 ## Context
 - **Repository**: `open-runtimes/open-runtimes`
-- **SHA**: `6a86600af8af42b541a1ae1f4146b7bcb39e9e8c`
+- **SHA**: `bf84cb79c6f2d48cc8eac261e09af1eb96e9b7bf`
 - **Ecosystem**: JavaScript/TypeScript
 - **Framework**: Next.js
 
@@ -49,7 +49,7 @@ graph TD;
   classDef atlasTarget fill:#005227,stroke:#8bd99b,stroke-width:1.5px,color:#a7f6b6
   classDef atlasAlert fill:#93000a,stroke:#ffb4ab,stroke-width:1.5px,color:#ffdad6
   classDef atlasMore fill:#252a31,stroke:#8d9199,stroke-dasharray:4 4,color:#c3c6cf
-    repo_root(["open-runtimes/open-runtimes (103 components)"]):::atlasRoot
+    repo_root(["open-runtimes/open-runtimes (102 components)"]):::atlasRoot
     subgraph sg_dir_0_tests["tests (60)"]
       direction TB
       dir_0_tests["tests (60)"]:::atlasCategory
@@ -76,17 +76,14 @@ graph TD;
       dir_1_runtimes --> sub_1_more
     end
     repo_root --> dir_1_runtimes
-    dir_2__github[".github (1)"]:::atlasCategory
-    repo_root --> dir_2__github
 ```
 
 ## Component Details
 
-Showing top 60 representative components out of 103 across 3 module group(s):
+Showing top 60 representative components out of 102 across 2 module group(s):
 
 - **Module `tests`** (60 components — UI_COMPONENT: 41, MODULE: 16, API_ROUTE: 3)
 - **Module `runtimes`** (42 components — module: 35, MODULE: 7)
-- **Module `.github`** (1 components — MODULE: 1)
 
 - **App** (`tests/resources/functions/remix/app/root.tsx`): UI_COMPONENT
 - **AppController** (`tests/resources/functions/nestjs/src/app.controller.ts`): API_ROUTE
@@ -151,28 +148,28 @@ Showing top 60 representative components out of 103 across 3 module group(s):
 
 ## 6-Dimension Repository Scorecard
 
-- **Overall Grade**: `F` (48.05/100)
-- **Technical Debt Score**: 51.95
-- **Estimated Remediation Effort**: 3560.18h
+- **Overall Grade**: `F` (47.94/100)
+- **Technical Debt Score**: 52.06
+- **Estimated Remediation Effort**: 3614.32h
 
 | Dimension | Grade | Score | Weight | Details |
 | :--- | :---: | :---: | :---: | :--- |
-| Code Quality | `F` | 30.92 | 0.20 | avg_cc=6.77, max_cc=67, duplication=65.94%, dead_code=2 |
-| Dependency Health | `A` | 95.66 | 0.15 | dependencies=7312, outdated=0, vulnerable=634, has_lockfile=True |
-| Maintainability | `F` | 47.44 | 0.15 | avg_cognitive=6.52, max_cognitive=100, fitness_violations=3, oversized_files=1 |
+| Code Quality | `F` | 30.64 | 0.20 | avg_cc=6.84, max_cc=67, duplication=64.00%, dead_code=2 |
+| Dependency Health | `A` | 95.51 | 0.15 | dependencies=7311, outdated=0, vulnerable=656, has_lockfile=True |
+| Maintainability | `F` | 47.26 | 0.15 | avg_cognitive=6.58, max_cognitive=100, fitness_violations=3, oversized_files=1 |
 | Pipeline Health | `D` | 66.00 | 0.15 | workflows=3, operational_antipatterns=10, parallel_branches=True |
-| Security | `F` | 0.00 | 0.20 | vulnerabilities=3512, secrets=0, pipeline_security_findings=7 |
+| Security | `F` | 0.00 | 0.20 | vulnerabilities=3568, secrets=0, pipeline_security_findings=6 |
 | Test Coverage | `C` | 70.00 | 0.15 | coverage=unavailable, ci_test_job=True, test_files_detected=True |
 
 ## Architecture Fitness & Workspace Boundaries
 
-- **[MEDIUM] `ATRUSS-ARCH-005` (COMPLEXITY_THRESHOLD)**: Repository duplication_pct (65.94) exceeds policy threshold (15.0).
+- **[MEDIUM] `ATRUSS-ARCH-005` (COMPLEXITY_THRESHOLD)**: Repository duplication_pct (64.0) exceeds policy threshold (15.0).
 - **[MEDIUM] `ATRUSS-ARCH-005` (COMPLEXITY_THRESHOLD)**: Repository max_cognitive_complexity (100.0) exceeds policy threshold (25.0).
 - **[MEDIUM] `ATRUSS-ARCH-005` (COMPLEXITY_THRESHOLD)**: Repository max_cyclomatic_complexity (67.0) exceeds policy threshold (20.0).
 
 ## Supply Chain Dependencies, Vulnerabilities & Secrets
 
-- **Dependencies Parsed**: 7312 | **Vulnerabilities**: 3512 | **Secrets**: 0
+- **Dependencies Parsed**: 7311 | **Vulnerabilities**: 3568 | **Secrets**: 0
 
 ### Known Vulnerabilities (OSV)
 - **[MEDIUM] `GHSA-22cc-p3c6-wpvm`** `h3` `1.15.4` (fixed: `none`, UNREACHABLE_DORMANT)
@@ -247,7 +244,7 @@ Showing top 60 representative components out of 103 across 3 module group(s):
 - `io.javalin:javalin` `4.6.8` (Maven, `runtimes/kotlin/versions/1.9/build.gradle`)
 - `io.javalin:javalin` `4.6.8` (Maven, `runtimes/kotlin/versions/2.0/build.gradle`)
 - `io.javalin:javalin` `4.6.8` (Maven, `runtimes/kotlin/versions/2.3/build.gradle`)
-- ... (+7282 more dependencies)
+- ... (+7281 more dependencies)
 
 ## Section 7: Code-to-Cloud Deployment Traceability
 
@@ -259,8 +256,7 @@ flowchart LR
     classDef atlasJob fill:#171c22,stroke:#8d9199,stroke-width:1px,color:#dfe3eb
     classDef atlasTarget fill:#005227,stroke:#8bd99b,stroke-width:1.5px,color:#a7f6b6
     subgraph code_modules["Code Modules"]
-        mod__github_workflows_version_audit[".github/workflows/version-audit"]:::atlasCategory
-        mod_5cd7ac8e_e21a_4c2b_b0eb_99d65e87e91d["5cd7ac8e-e21a-4c2b-b0eb-99d65e87e91d"]:::atlasCategory
+        mod_49b9a4a2_5860_46b0_90b5_6fbca4efdd35["49b9a4a2-5860-46b0-90b5-6fbca4efdd35"]:::atlasCategory
         mod_runtimes_bun["runtimes/bun"]:::atlasCategory
         mod_runtimes_bun_versions_latest["runtimes/bun/versions/latest"]:::atlasCategory
         mod_runtimes_cpp["runtimes/cpp"]:::atlasCategory
@@ -327,10 +323,8 @@ flowchart LR
     subgraph ci_jobs["CI/CD Jobs"]
         job_test_yaml_open_runtimes["test.yaml#open-runtimes"]:::atlasJob
         job_test_yaml_shell_script_check["test.yaml#shell-script-check"]:::atlasJob
-        job_version_audit_yml_analyze_runtimes["version-audit.yml#analyze-runtimes"]:::atlasJob
     end
-    mod__github_workflows_version_audit -->|BUILT_BY| job_version_audit_yml_analyze_runtimes
-    mod_5cd7ac8e_e21a_4c2b_b0eb_99d65e87e91d -->|BUILT_BY| job_test_yaml_open_runtimes
+    mod_49b9a4a2_5860_46b0_90b5_6fbca4efdd35 -->|BUILT_BY| job_test_yaml_open_runtimes
     mod_runtimes_bun -->|PACKAGED_BY| art_runtimes_bun_Dockerfile
     mod_runtimes_bun -->|PACKAGED_BY| art_runtimes_cpp_Dockerfile
     mod_runtimes_bun -->|PACKAGED_BY| art_runtimes_dart_Dockerfile
@@ -438,8 +432,7 @@ flowchart LR
     art_runtimes_kotlin_Dockerfile -->|BUILT_BY| job_test_yaml_shell_script_check
 ```
 
-- `.github/workflows/version-audit` (code_module) --[BUILT_BY]--> `version-audit.yml#analyze-runtimes` (ci_job)
-- `5cd7ac8e-e21a-4c2b-b0eb-99d65e87e91d` (code_module) --[BUILT_BY]--> `test.yaml#open-runtimes` (ci_job)
+- `49b9a4a2-5860-46b0-90b5-6fbca4efdd35` (code_module) --[BUILT_BY]--> `test.yaml#open-runtimes` (ci_job)
 - `runtimes/bun` (code_module) --[PACKAGED_BY]--> `runtimes/bun/Dockerfile` (container)
 - `runtimes/bun` (code_module) --[PACKAGED_BY]--> `runtimes/cpp/Dockerfile` (container)
 - `runtimes/bun` (code_module) --[PACKAGED_BY]--> `runtimes/dart/Dockerfile` (container)
@@ -478,6 +471,7 @@ flowchart LR
 - `runtimes/go/versions/latest/src` (code_module) --[PACKAGED_BY]--> `runtimes/node/Dockerfile` (container)
 - `runtimes/go/versions/latest/src` (code_module) --[PACKAGED_BY]--> `runtimes/php/Dockerfile` (container)
 - `runtimes/go/versions/latest/src` (code_module) --[PACKAGED_BY]--> `runtimes/rust/Dockerfile` (container)
+- `runtimes/go/versions/latest/src` (code_module) --[PACKAGED_BY]--> `runtimes/swift/Dockerfile` (container)
 
 
 ## CI/CD Pipeline Topology
@@ -503,24 +497,24 @@ graph TD;
     0_build --> 0_publish
   end
   pipeline_root --> 0_prepare
-  subgraph Testing_OpenRuntimes_1["Testing OpenRuntimes"]
+  subgraph Runtime_lifecycle_1["Runtime lifecycle"]
     direction TB
-    1_prepare["prepare"]:::atlasJob
-    1_shell_format_check["shell-format-check"]:::atlasJob
-    1_shell_script_check["shell-script-check"]:::atlasJob
-    1_open_runtimes["open-runtimes"]:::atlasJob
-    1_prepare --> 1_open_runtimes
-    1_report_startup_time["report-startup-time"]:::atlasJob
-    1_open_runtimes --> 1_report_startup_time
-    wf_entry_1(["Trigger: Testing OpenRuntimes"]):::atlasWorkflow
-    wf_entry_1 --> 1_prepare
-    wf_entry_1 --> 1_shell_format_check
-    wf_entry_1 --> 1_shell_script_check
+    1_lifecycle["lifecycle"]:::atlasJob
   end
-  pipeline_root --> wf_entry_1
-  subgraph Version_auditor_2["Version auditor"]
+  pipeline_root --> 1_lifecycle
+  subgraph Testing_OpenRuntimes_2["Testing OpenRuntimes"]
     direction TB
-    2_analyze_runtimes["analyze-runtimes"]:::atlasJob
+    2_prepare["prepare"]:::atlasJob
+    2_shell_format_check["shell-format-check"]:::atlasJob
+    2_shell_script_check["shell-script-check"]:::atlasJob
+    2_open_runtimes["open-runtimes"]:::atlasJob
+    2_prepare --> 2_open_runtimes
+    2_report_startup_time["report-startup-time"]:::atlasJob
+    2_open_runtimes --> 2_report_startup_time
+    wf_entry_2(["Trigger: Testing OpenRuntimes"]):::atlasWorkflow
+    wf_entry_2 --> 2_prepare
+    wf_entry_2 --> 2_shell_format_check
+    wf_entry_2 --> 2_shell_script_check
   end
-  pipeline_root --> 2_analyze_runtimes
+  pipeline_root --> wf_entry_2
 ```

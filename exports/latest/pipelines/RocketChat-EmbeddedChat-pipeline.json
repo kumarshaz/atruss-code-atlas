@@ -1,8 +1,8 @@
 {
   "org": "RocketChat",
   "repository": "EmbeddedChat",
-  "sha": "cc6f6299d55cfca5622a7b2a06b78d901eeeb57c",
-  "analyzed_at": "2026-12-20T13:14:05Z",
+  "sha": "66be4f13dd4439bc11527614e8c5f7a8220c95a2",
+  "analyzed_at": "2026-12-27T14:11:40Z",
   "workflows": [
     {
       "id": "build-and-lint.yml",
@@ -399,14 +399,15 @@
       "path": ".github/workflows/pr-cleanup.yml",
       "name": "Pull Request Cleanup",
       "triggers": [
-        "pull_request_target"
+        "workflow_run",
+        "workflow_dispatch"
       ],
       "jobs": [
         {
           "id": "cleanup",
           "name": "cleanup",
           "runner": "ubuntu-latest",
-          "steps_count": 3,
+          "steps_count": 2,
           "needs": []
         }
       ],
@@ -416,7 +417,14 @@
         "is_valid_dag": true,
         "max_depth": 0
       },
-      "cross_workflow_edges": [],
+      "cross_workflow_edges": [
+        {
+          "source_workflow": ".github/workflows/pr-closed.yml",
+          "source_job": "",
+          "target_workflow": ".github/workflows/pr-cleanup.yml",
+          "edge_type": "workflow_run"
+        }
+      ],
       "blast_radius": {
         "betweenness_centrality": {
           "cleanup": 0.0
@@ -434,47 +442,66 @@
       },
       "anti_patterns": [
         {
-          "rule_id": "ATRUSS-PIPE-009",
-          "type": "TEMPLATE_INJECTION",
-          "severity": "CRITICAL",
-          "message": "Job 'cleanup' step 2 interpolates untrusted event context or writes untrusted data to $GITHUB_ENV/$GITHUB_PATH.",
-          "entity_type": "PIPELINE",
-          "file_source": ".github/workflows/pr-cleanup.yml",
-          "start_line": 18,
-          "end_line": 24,
-          "remediation": "Pass untrusted GitHub context values through intermediate step 'env:' variables, quote shell expansions, and avoid writing untrusted data to $GITHUB_ENV or $GITHUB_PATH."
-        },
-        {
-          "rule_id": "ATRUSS-PIPE-009",
-          "type": "TEMPLATE_INJECTION",
-          "severity": "CRITICAL",
-          "message": "Job 'cleanup' step 3 interpolates untrusted event context or writes untrusted data to $GITHUB_ENV/$GITHUB_PATH.",
-          "entity_type": "PIPELINE",
-          "file_source": ".github/workflows/pr-cleanup.yml",
-          "start_line": 27,
-          "end_line": 34,
-          "remediation": "Pass untrusted GitHub context values through intermediate step 'env:' variables, quote shell expansions, and avoid writing untrusted data to $GITHUB_ENV or $GITHUB_PATH."
-        },
-        {
-          "rule_id": "ATRUSS-PIPE-011",
-          "type": "EXCESSIVE_PERMISSIONS",
-          "severity": "HIGH",
-          "message": "Workflow omits explicit 'permissions:' block, inheriting default GITHUB_TOKEN permissions.",
-          "entity_type": "PIPELINE",
-          "file_source": ".github/workflows/pr-cleanup.yml",
-          "start_line": 2,
-          "end_line": 4,
-          "remediation": "Declare explicit least-privilege 'permissions:' (for example, contents: read) at the workflow or job level."
-        },
-        {
           "rule_id": "ATRUSS-PIPE-012",
           "type": "NO_TIMEOUT",
           "severity": "LOW",
           "message": "Job 'cleanup' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/pr-cleanup.yml",
-          "start_line": 7,
-          "end_line": 34,
+          "start_line": 15,
+          "end_line": 48,
+          "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
+        }
+      ]
+    },
+    {
+      "id": "pr-closed.yml",
+      "path": ".github/workflows/pr-closed.yml",
+      "name": "Pull Request Closed",
+      "triggers": [
+        "pull_request"
+      ],
+      "jobs": [
+        {
+          "id": "notify",
+          "name": "notify",
+          "runner": "ubuntu-latest",
+          "steps_count": 1,
+          "needs": []
+        }
+      ],
+      "dag_metrics": {
+        "node_count": 1,
+        "edge_count": 0,
+        "is_valid_dag": true,
+        "max_depth": 0
+      },
+      "cross_workflow_edges": [],
+      "blast_radius": {
+        "betweenness_centrality": {
+          "notify": 0.0
+        },
+        "pagerank": {
+          "notify": 1.0
+        },
+        "downstream_impact": {
+          "notify": []
+        },
+        "critical_nodes": [
+          "notify"
+        ],
+        "max_blast_radius": 0
+      },
+      "anti_patterns": [
+        {
+          "rule_id": "ATRUSS-PIPE-012",
+          "type": "NO_TIMEOUT",
+          "severity": "LOW",
+          "message": "Job 'notify' omits 'timeout-minutes', risking 360-minute hung runners.",
+          "entity_type": "PIPELINE",
+          "file_source": ".github/workflows/pr-closed.yml",
+          "start_line": 11,
+          "end_line": 14,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         }
       ]

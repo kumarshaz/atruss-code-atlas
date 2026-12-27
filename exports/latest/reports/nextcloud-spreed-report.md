@@ -6,7 +6,7 @@ description: Arc42 and Pipeline report for nextcloud/spreed
 # Repository Architecture Analysis: nextcloud/spreed
 
 ## Metadata
-- **SHA**: `1ec3737c72140a7dfb051605e1102e979ee303f7`
+- **SHA**: `d9dda166c6514ea1f429b0c13d14c36fac76a9a2`
 - **Primary Ecosystem**: PHP
 
 ## Quality Metrics
@@ -18,22 +18,22 @@ description: Arc42 and Pipeline report for nextcloud/spreed
 - **dead_code_symbols**: 0 entry(ies)
 - **duplication_pct**: 0.0
 - **file_complexities**: 0 entry(ies)
-- **files_analyzed**: 930
+- **files_analyzed**: 937
 - **fitness_passed**: True
 - **fitness_violation_count**: 0
 - **framework**: PHP Composer
 - **import_edges**: 0 entry(ies)
-- **loc**: 153659
+- **loc**: 156006
 - **max_cognitive_complexity**: 0
 - **max_cyclomatic_complexity**: 0
-- **sloc**: 110284
-- **test_file_count**: 461
+- **sloc**: 112077
+- **test_file_count**: 476
 
 # Architecture: nextcloud/spreed
 
 ## Context
 - **Repository**: `nextcloud/spreed`
-- **SHA**: `1ec3737c72140a7dfb051605e1102e979ee303f7`
+- **SHA**: `d9dda166c6514ea1f429b0c13d14c36fac76a9a2`
 - **Ecosystem**: PHP
 - **Framework**: PHP Composer
 
@@ -140,35 +140,40 @@ Showing top 60 representative components out of 250 across 3 module group(s):
 
 ## 6-Dimension Repository Scorecard
 
-- **Overall Grade**: `D` (60.43/100)
-- **Technical Debt Score**: 39.57
-- **Estimated Remediation Effort**: 121.89h
+- **Overall Grade**: `D` (60.42/100)
+- **Technical Debt Score**: 39.58
+- **Estimated Remediation Effort**: 124.39h
 
 | Dimension | Grade | Score | Weight | Details |
 | :--- | :---: | :---: | :---: | :--- |
 | Code Quality | `A` | 100.00 | 0.20 | avg_cc=0.00, max_cc=0, duplication=0.00%, dead_code=0 |
-| Dependency Health | `A` | 99.52 | 0.15 | dependencies=1262, outdated=0, vulnerable=12, has_lockfile=True |
+| Dependency Health | `A` | 99.48 | 0.15 | dependencies=1260, outdated=0, vulnerable=13, has_lockfile=True |
 | Maintainability | `A` | 100.00 | 0.15 | avg_cognitive=0.00, max_cognitive=0, fitness_violations=0, oversized_files=0 |
-| Pipeline Health | `F` | 0.00 | 0.15 | workflows=40, operational_antipatterns=86, parallel_branches=True |
-| Security | `F` | 0.00 | 0.20 | vulnerabilities=17, secrets=3, pipeline_security_findings=19 |
+| Pipeline Health | `F` | 0.00 | 0.15 | workflows=39, operational_antipatterns=85, parallel_branches=True |
+| Security | `F` | 0.00 | 0.20 | vulnerabilities=22, secrets=2, pipeline_security_findings=19 |
 | Test Coverage | `C` | 70.00 | 0.15 | coverage=unavailable, ci_test_job=True, test_files_detected=True |
 
 ## Supply Chain Dependencies, Vulnerabilities & Secrets
 
-- **Dependencies Parsed**: 1262 | **Vulnerabilities**: 17 | **Secrets**: 3
+- **Dependencies Parsed**: 1260 | **Vulnerabilities**: 22 | **Secrets**: 2
 
 ### Known Vulnerabilities (OSV)
+- **[MEDIUM] `GHSA-42h4-gpjh-8xhf`** `domutils` `3.2.2` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-5pwf-qwq7-cwxj`** `domutils` `3.2.2` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-67qx-9g9r-35qr`** `domutils` `3.2.2` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-848j-6mx2-7j84`** `elliptic` `6.6.1` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-c2qf-rxjj-qqgw`** `semver` `2.3.2` (fixed: `none`, UNREACHABLE_DORMANT)
-- **[MEDIUM] `GHSA-c6wh-w8c3-cv3g`** `glob` `13.0.7` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-c859-jr93-m5j4`** `minimatch` `10.2.6` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-c859-jr93-m5j4`** `minimatch` `10.2.6` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-c859-jr93-m5j4`** `minimatch` `11.0.3` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-cf2h-pxjq-68xw`** `minimatch` `11.0.3` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-f3vc-4w2g-4762`** `domutils` `3.2.2` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-g3hv-75wg-m249`** `minimatch` `10.2.6` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-g3hv-75wg-m249`** `minimatch` `10.2.6` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-hqmv-qgp3-jx75`** `minimatch` `11.0.3` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-pp7h-53gx-mx7r`** `bl` `0.8.2` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-pvqx-4ghw-x6gp`** `domutils` `3.2.2` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-qx47-vpjg-465w`** `domutils` `3.2.2` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-qxr8-q827-836c`** `glob` `13.0.7` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-rfgr-cjwv-66j6`** `semver` `2.3.2` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-vvj3-c3rp-c85p`** `phpunit/phpunit` `12.5` (fixed: `none`, UNREACHABLE_DORMANT)
@@ -179,11 +184,10 @@ Showing top 60 representative components out of 250 across 3 module group(s):
 ### Secret Findings (Redacted)
 - **[HIGH] `ATRUSS-SEC-005`** at `docs/signaling-messages.md:452` (`"key": "q0Yy***REDACTED***"`)
 - **[HIGH] `ATRUSS-SEC-005`** at `src/utils/generatePassword.ts:10` (`const passwordSet = 'abcd***REDACTED***'`)
-- **[HIGH] `ATRUSS-SEC-005`** at `tests/php/Matrix/Service/CryptoServiceTest.php:55` (`private const BACKUP_PUBLIC_KEY = 'E75P***REDACTED***';`)
 
 ### Inventory Sample
 - `bamarni/composer-bin-plugin` `1.9` (composer, `composer.json`)
-- `coenjacobs/mozart` `1.2.3` (composer, `vendor-bin/mozart/composer.json`)
+- `coenjacobs/mozart` `1.2.4` (composer, `vendor-bin/mozart/composer.json`)
 - `cuyz/valinor` `2.8` (composer, `composer.json`)
 - `cweagans/composer-patches` `2.0.0` (composer, `composer.json`)
 - `firebase/php-jwt` `7.3` (composer, `composer.json`)
@@ -201,8 +205,8 @@ Showing top 60 representative components out of 250 across 3 module group(s):
 - `@nextcloud/browserslist-config` `3.1.2` (npm, `package.json`)
 - `@nextcloud/capabilities` `1.2.1` (npm, `package-lock.json`)
 - `@nextcloud/capabilities` `1.2.1` (npm, `package.json`)
-- `@nextcloud/cdav-library` `3.0.0` (npm, `package-lock.json`)
-- `@nextcloud/cdav-library` `3.0.0` (npm, `package.json`)
+- `@nextcloud/cdav-library` `3.0.1` (npm, `package-lock.json`)
+- `@nextcloud/cdav-library` `3.0.1` (npm, `package.json`)
 - `@nextcloud/dialogs` `8.0.0` (npm, `package-lock.json`)
 - `@nextcloud/dialogs` `8.0.0` (npm, `package.json`)
 - `@nextcloud/eslint-config` `9.1.0` (npm, `package-lock.json`)
@@ -212,7 +216,7 @@ Showing top 60 representative components out of 250 across 3 module group(s):
 - `@nextcloud/files` `4.2.1` (npm, `package-lock.json`)
 - `@nextcloud/files` `4.2.1` (npm, `package.json`)
 - `@nextcloud/initial-state` `3.0.0` (npm, `package-lock.json`)
-- ... (+1232 more dependencies)
+- ... (+1230 more dependencies)
 
 
 ## CI/CD Pipeline Topology
@@ -227,8 +231,8 @@ graph TD;
   classDef atlasTarget fill:#005227,stroke:#8bd99b,stroke-width:1.5px,color:#a7f6b6
   classDef atlasAlert fill:#93000a,stroke:#ffb4ab,stroke-width:1.5px,color:#ffdad6
   classDef atlasMore fill:#252a31,stroke:#8d9199,stroke-dasharray:4 4,color:#c3c6cf
-  pipeline_root(["nextcloud/spreed (40 workflows)"]):::atlasRoot
-  subgraph sg_grp_0_CI___Verification["CI & Verification (23 workflows · 43 jobs)"]
+  pipeline_root(["nextcloud/spreed (39 workflows)"]):::atlasRoot
+  subgraph sg_grp_0_CI___Verification["CI & Verification (22 workflows · 42 jobs)"]
     direction TB
     subgraph sg_wf_13_Lint_eslint["Lint eslint (3 jobs)"]
       direction TB
@@ -309,14 +313,14 @@ graph TD;
     direction TB
     wf_1_Build_and_publish_app_release["Build and publish app release (1 jobs)"]:::atlasWorkflow
     pipeline_root --> wf_1_Build_and_publish_app_release
-    wf_34_Notify_release_relay_on_release["Notify release-relay on release (1 jobs)"]:::atlasWorkflow
-    pipeline_root --> wf_34_Notify_release_relay_on_release
+    wf_33_Notify_release_relay_on_release["Notify release-relay on release (1 jobs)"]:::atlasWorkflow
+    pipeline_root --> wf_33_Notify_release_relay_on_release
   end
   subgraph sg_grp_4_Automation___Other["Automation & Other (1 workflows · 2 jobs)"]
     direction TB
     wf_3_OpenAPI_Command["OpenAPI Command (2 jobs)"]:::atlasWorkflow
     pipeline_root --> wf_3_OpenAPI_Command
   end
-  wf_more["+30 more workflows"]:::atlasMore
+  wf_more["+29 more workflows"]:::atlasMore
   pipeline_root --> wf_more
 ```

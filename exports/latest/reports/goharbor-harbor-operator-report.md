@@ -177,22 +177,22 @@ Showing top 60 representative components out of 362 across 6 module group(s):
 
 ## 6-Dimension Repository Scorecard
 
-- **Overall Grade**: `F` (57.23/100)
-- **Technical Debt Score**: 42.77
-- **Estimated Remediation Effort**: 246.19h
+- **Overall Grade**: `F` (57.18/100)
+- **Technical Debt Score**: 42.82
+- **Estimated Remediation Effort**: 247.21h
 
 | Dimension | Grade | Score | Weight | Details |
 | :--- | :---: | :---: | :---: | :--- |
 | Code Quality | `A` | 100.00 | 0.20 | avg_cc=0.00, max_cc=0, duplication=0.00%, dead_code=0 |
-| Dependency Health | `C` | 78.20 | 0.15 | dependencies=147, outdated=0, vulnerable=20, has_lockfile=False |
+| Dependency Health | `C` | 77.86 | 0.15 | dependencies=147, outdated=0, vulnerable=21, has_lockfile=False |
 | Maintainability | `A` | 100.00 | 0.15 | avg_cognitive=0.00, max_cognitive=0, fitness_violations=0, oversized_files=0 |
 | Pipeline Health | `F` | 0.00 | 0.15 | workflows=8, operational_antipatterns=28, parallel_branches=True |
-| Security | `F` | 0.00 | 0.20 | vulnerabilities=129, secrets=7, pipeline_security_findings=44 |
+| Security | `F` | 0.00 | 0.20 | vulnerabilities=130, secrets=7, pipeline_security_findings=44 |
 | Test Coverage | `C` | 70.00 | 0.15 | coverage=unavailable, ci_test_job=True, test_files_detected=True |
 
 ## Supply Chain Dependencies, Vulnerabilities & Secrets
 
-- **Dependencies Parsed**: 147 | **Vulnerabilities**: 129 | **Secrets**: 7
+- **Dependencies Parsed**: 147 | **Vulnerabilities**: 130 | **Secrets**: 7
 
 ### Known Vulnerabilities (OSV)
 - **[MEDIUM] `GHSA-28r6-jm5h-mrgg`** `github.com/beego/beego` `1.12.9` (fixed: `none`, UNREACHABLE_DORMANT)
@@ -208,6 +208,7 @@ Showing top 60 representative components out of 362 across 6 module group(s):
 - **[MEDIUM] `GHSA-5cgq-3rg8-m6cv`** `golang.org/x/crypto` `0.1.0` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-5cv4-jp36-h3mw`** `golang.org/x/net` `0.8.0` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-685w-q87j-wqw3`** `github.com/docker/distribution` `2.8.2+incompatible` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-6gx8-r37x-4vw8`** `github.com/grpc-ecosystem/grpc-gateway/v2` `2.7.0` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-6v2p-p543-phr9`** `golang.org/x/oauth2` `0.4.0` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-6wvf-f2vw-3425`** `github.com/containers/image/v5` `5.16.1` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-78mq-xcr3-xm33`** `golang.org/x/crypto` `0.1.0` (fixed: `none`, UNREACHABLE_DORMANT)
@@ -234,7 +235,6 @@ Showing top 60 representative components out of 362 across 6 module group(s):
 - **[MEDIUM] `GHSA-p9f8-wvj8-2fg8`** `go.opentelemetry.io/otel/sdk` `1.12.0` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-pc3f-x583-g7j2`** `github.com/moby/spdystream` `0.2.0` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-q4h4-gmj2-qvw2`** `golang.org/x/crypto` `0.1.0` (fixed: `none`, UNREACHABLE_DORMANT)
-- **[MEDIUM] `GHSA-qc2q-p7wx-3px3`** `google.golang.org/grpc` `1.54.0` (fixed: `none`, UNREACHABLE_DORMANT)
 
 ### Secret Findings (Redacted)
 - **[HIGH] `ATRUSS-SEC-005`** at `config/samples/harborcluster-minimal/https.yaml:7` (`tls.key: LS0t***REDACTED***`)
@@ -288,11 +288,11 @@ flowchart LR
     classDef atlasJob fill:#171c22,stroke:#8d9199,stroke-width:1px,color:#dfe3eb
     classDef atlasTarget fill:#005227,stroke:#8bd99b,stroke-width:1.5px,color:#a7f6b6
     subgraph code_modules["Code Modules"]
+        mod_027fc016_5494_43e2_ae69_c7f7ea13b258["027fc016-5494-43e2-ae69-c7f7ea13b258"]:::atlasCategory
         mod_config_helm_crds["config/helm/crds"]:::atlasCategory
         mod_config_manager["config/manager"]:::atlasCategory
         mod_config_samples_harborcluster_minimal["config/samples/harborcluster-minimal"]:::atlasCategory
         mod_config_samples_harborcluster_standard["config/samples/harborcluster-standard"]:::atlasCategory
-        mod_e96dfb41_26e2_4191_8427_b9a916cbc91d["e96dfb41-26e2-4191-8427-b9a916cbc91d"]:::atlasCategory
         mod_manifests_cluster["manifests/cluster"]:::atlasCategory
     end
     subgraph build_artifacts["Build Artifacts / Containers"]
@@ -324,14 +324,14 @@ flowchart LR
     job_tests_yml_go_tests -->|DEPLOYS_TO| env_kubernetes
     job_tests_yml_kubernetes_resources -->|DEPLOYS_TO| env_azure
     job_tests_yml_operator_kubernetes_resources -->|DEPLOYS_TO| env_azure
+    mod_027fc016_5494_43e2_ae69_c7f7ea13b258 -->|BUILT_BY| job_build_dev_yml_docker
+    mod_027fc016_5494_43e2_ae69_c7f7ea13b258 -->|BUILT_BY| job_release_yml_docker
+    mod_027fc016_5494_43e2_ae69_c7f7ea13b258 -->|PACKAGED_BY| art_Dockerfile
+    mod_027fc016_5494_43e2_ae69_c7f7ea13b258 -->|PACKAGED_BY| art_docker_compose_yml
     mod_config_helm_crds -->|DEPLOYED_BY| job_chart_tests_yml_chart_tests
     mod_config_manager -->|PACKAGED_BY| art_Dockerfile
     mod_config_samples_harborcluster_minimal -->|DEPLOYED_BY| job_chart_tests_yml_chart_tests
     mod_config_samples_harborcluster_standard -->|DEPLOYED_BY| job_chart_tests_yml_chart_tests
-    mod_e96dfb41_26e2_4191_8427_b9a916cbc91d -->|BUILT_BY| job_build_dev_yml_docker
-    mod_e96dfb41_26e2_4191_8427_b9a916cbc91d -->|BUILT_BY| job_release_yml_docker
-    mod_e96dfb41_26e2_4191_8427_b9a916cbc91d -->|PACKAGED_BY| art_Dockerfile
-    mod_e96dfb41_26e2_4191_8427_b9a916cbc91d -->|PACKAGED_BY| art_docker_compose_yml
     mod_manifests_cluster -->|DEPLOYED_BY| job_contour_tests_yml_harbor_contour
     mod_manifests_cluster -->|DEPLOYED_BY| job_harbor_e2e_tests_yml_harbor_tests
     art_Dockerfile -->|BUILT_BY| job_build_dev_yml_docker
@@ -348,14 +348,14 @@ flowchart LR
 - `tests.yml#go-tests` (ci_job) --[DEPLOYS_TO]--> `kubernetes` (environment)
 - `tests.yml#kubernetes-resources` (ci_job) --[DEPLOYS_TO]--> `azure` (environment)
 - `tests.yml#operator-kubernetes-resources` (ci_job) --[DEPLOYS_TO]--> `azure` (environment)
+- `027fc016-5494-43e2-ae69-c7f7ea13b258` (code_module) --[BUILT_BY]--> `build-dev.yml#docker` (ci_job)
+- `027fc016-5494-43e2-ae69-c7f7ea13b258` (code_module) --[BUILT_BY]--> `release.yml#docker` (ci_job)
+- `027fc016-5494-43e2-ae69-c7f7ea13b258` (code_module) --[PACKAGED_BY]--> `Dockerfile` (container)
+- `027fc016-5494-43e2-ae69-c7f7ea13b258` (code_module) --[PACKAGED_BY]--> `docker-compose.yml` (container)
 - `config/helm/crds` (code_module) --[DEPLOYED_BY]--> `chart-tests.yml#chart-tests` (ci_job)
 - `config/manager` (code_module) --[PACKAGED_BY]--> `Dockerfile` (container)
 - `config/samples/harborcluster-minimal` (code_module) --[DEPLOYED_BY]--> `chart-tests.yml#chart-tests` (ci_job)
 - `config/samples/harborcluster-standard` (code_module) --[DEPLOYED_BY]--> `chart-tests.yml#chart-tests` (ci_job)
-- `e96dfb41-26e2-4191-8427-b9a916cbc91d` (code_module) --[BUILT_BY]--> `build-dev.yml#docker` (ci_job)
-- `e96dfb41-26e2-4191-8427-b9a916cbc91d` (code_module) --[BUILT_BY]--> `release.yml#docker` (ci_job)
-- `e96dfb41-26e2-4191-8427-b9a916cbc91d` (code_module) --[PACKAGED_BY]--> `Dockerfile` (container)
-- `e96dfb41-26e2-4191-8427-b9a916cbc91d` (code_module) --[PACKAGED_BY]--> `docker-compose.yml` (container)
 - `manifests/cluster` (code_module) --[DEPLOYED_BY]--> `contour-tests.yml#harbor-contour` (ci_job)
 - `manifests/cluster` (code_module) --[DEPLOYED_BY]--> `harbor-e2e-tests.yml#harbor-tests` (ci_job)
 - `Dockerfile` (container) --[BUILT_BY]--> `build-dev.yml#docker` (ci_job)

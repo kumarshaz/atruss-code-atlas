@@ -4442,10 +4442,10 @@
     }
   ],
   "scorecard": {
-    "overall_score": 57.23,
+    "overall_score": 57.18,
     "overall_grade": "F",
-    "technical_debt_score": 42.77,
-    "remediation_hours": 246.19,
+    "technical_debt_score": 42.82,
+    "remediation_hours": 247.21,
     "dimensions": {
       "code_quality": {
         "name": "Code Quality",
@@ -4459,7 +4459,7 @@
         "score": 0.0,
         "grade": "F",
         "weight": 0.2,
-        "details": "vulnerabilities=129, secrets=7, pipeline_security_findings=44"
+        "details": "vulnerabilities=130, secrets=7, pipeline_security_findings=44"
       },
       "maintainability": {
         "name": "Maintainability",
@@ -4477,10 +4477,10 @@
       },
       "dependency_health": {
         "name": "Dependency Health",
-        "score": 78.2,
+        "score": 77.86,
         "grade": "C",
         "weight": 0.15,
-        "details": "dependencies=147, outdated=0, vulnerable=20, has_lockfile=False"
+        "details": "dependencies=147, outdated=0, vulnerable=21, has_lockfile=False"
       },
       "pipeline_health": {
         "name": "Pipeline Health",
@@ -5567,7 +5567,9 @@
       "license": null,
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "GHSA-6gx8-r37x-4vw8"
+      ]
     },
     {
       "name": "github.com/hashicorp/golang-lru",
@@ -7296,6 +7298,19 @@
       "line": 58
     },
     {
+      "id": "GHSA-6gx8-r37x-4vw8",
+      "package": "github.com/grpc-ecosystem/grpc-gateway/v2",
+      "purl": "pkg:golang/github.com/grpc-ecosystem/grpc-gateway/v2@2.7.0",
+      "installed_version": "2.7.0",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "go.mod",
+      "line": 86
+    },
+    {
       "id": "GHSA-7jwh-3vrq-q3m8",
       "package": "github.com/jackc/pgproto3/v2",
       "purl": "pkg:golang/github.com/jackc/pgproto3/v2@2.1.1",
@@ -8384,6 +8399,34 @@
       "relationship": "DEPLOYS_TO"
     },
     {
+      "source": "027fc016-5494-43e2-ae69-c7f7ea13b258",
+      "source_type": "code_module",
+      "target": "build-dev.yml#docker",
+      "target_type": "ci_job",
+      "relationship": "BUILT_BY"
+    },
+    {
+      "source": "027fc016-5494-43e2-ae69-c7f7ea13b258",
+      "source_type": "code_module",
+      "target": "release.yml#docker",
+      "target_type": "ci_job",
+      "relationship": "BUILT_BY"
+    },
+    {
+      "source": "027fc016-5494-43e2-ae69-c7f7ea13b258",
+      "source_type": "code_module",
+      "target": "Dockerfile",
+      "target_type": "container",
+      "relationship": "PACKAGED_BY"
+    },
+    {
+      "source": "027fc016-5494-43e2-ae69-c7f7ea13b258",
+      "source_type": "code_module",
+      "target": "docker-compose.yml",
+      "target_type": "container",
+      "relationship": "PACKAGED_BY"
+    },
+    {
       "source": "config/helm/crds",
       "source_type": "code_module",
       "target": "chart-tests.yml#chart-tests",
@@ -8410,34 +8453,6 @@
       "target": "chart-tests.yml#chart-tests",
       "target_type": "ci_job",
       "relationship": "DEPLOYED_BY"
-    },
-    {
-      "source": "e96dfb41-26e2-4191-8427-b9a916cbc91d",
-      "source_type": "code_module",
-      "target": "build-dev.yml#docker",
-      "target_type": "ci_job",
-      "relationship": "BUILT_BY"
-    },
-    {
-      "source": "e96dfb41-26e2-4191-8427-b9a916cbc91d",
-      "source_type": "code_module",
-      "target": "release.yml#docker",
-      "target_type": "ci_job",
-      "relationship": "BUILT_BY"
-    },
-    {
-      "source": "e96dfb41-26e2-4191-8427-b9a916cbc91d",
-      "source_type": "code_module",
-      "target": "Dockerfile",
-      "target_type": "container",
-      "relationship": "PACKAGED_BY"
-    },
-    {
-      "source": "e96dfb41-26e2-4191-8427-b9a916cbc91d",
-      "source_type": "code_module",
-      "target": "docker-compose.yml",
-      "target_type": "container",
-      "relationship": "PACKAGED_BY"
     },
     {
       "source": "manifests/cluster",

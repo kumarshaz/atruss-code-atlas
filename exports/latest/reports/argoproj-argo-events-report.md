@@ -6,34 +6,34 @@ description: Arc42 and Pipeline report for argoproj/argo-events
 # Repository Architecture Analysis: argoproj/argo-events
 
 ## Metadata
-- **SHA**: `a5d4b427982eb317cf4a7fc52c803f87dd4cf148`
+- **SHA**: `57185e782f11b8f5b9e9fa7a9d7558619c168d3f`
 - **Primary Ecosystem**: Go
 
 ## Quality Metrics
 - **ast_engine**: fallback
 - **avg_cognitive_complexity**: 0.0
 - **avg_cyclomatic_complexity**: 0.0
-- **component_count**: 281
+- **component_count**: 282
 - **dead_code_count**: 0
 - **dead_code_symbols**: 0 entry(ies)
 - **duplication_pct**: 0.0
 - **file_complexities**: 0 entry(ies)
-- **files_analyzed**: 490
+- **files_analyzed**: 494
 - **fitness_passed**: True
 - **fitness_violation_count**: 0
 - **framework**: Go Service
 - **import_edges**: 0 entry(ies)
-- **loc**: 132145
+- **loc**: 132375
 - **max_cognitive_complexity**: 0
 - **max_cyclomatic_complexity**: 0
-- **sloc**: 117619
-- **test_file_count**: 233
+- **sloc**: 117799
+- **test_file_count**: 235
 
 # Architecture: argoproj/argo-events
 
 ## Context
 - **Repository**: `argoproj/argo-events`
-- **SHA**: `a5d4b427982eb317cf4a7fc52c803f87dd4cf148`
+- **SHA**: `57185e782f11b8f5b9e9fa7a9d7558619c168d3f`
 - **Ecosystem**: Go
 - **Framework**: Go Service
 
@@ -49,7 +49,7 @@ graph TD;
   classDef atlasTarget fill:#005227,stroke:#8bd99b,stroke-width:1.5px,color:#a7f6b6
   classDef atlasAlert fill:#93000a,stroke:#ffb4ab,stroke-width:1.5px,color:#ffdad6
   classDef atlasMore fill:#252a31,stroke:#8d9199,stroke-dasharray:4 4,color:#c3c6cf
-    repo_root(["argoproj/argo-events (281 components)"]):::atlasRoot
+    repo_root(["argoproj/argo-events (282 components)"]):::atlasRoot
     subgraph sg_dir_0_pkg["pkg (235)"]
       direction TB
       dir_0_pkg["pkg (235)"]:::atlasCategory
@@ -63,16 +63,16 @@ graph TD;
       dir_0_pkg --> sub_0_more
     end
     repo_root --> dir_0_pkg
-    subgraph sg_dir_1_manifests["manifests (27)"]
+    subgraph sg_dir_1_manifests["manifests (28)"]
       direction TB
-      dir_1_manifests["manifests (27)"]:::atlasCategory
+      dir_1_manifests["manifests (28)"]:::atlasCategory
       sub_1_0_base["base (9)"]:::atlasWorkflow
       dir_1_manifests --> sub_1_0_base
       sub_1_1_cluster_install["cluster-install (7)"]:::atlasWorkflow
       dir_1_manifests --> sub_1_1_cluster_install
       sub_1_2_extensions["extensions (7)"]:::atlasWorkflow
       dir_1_manifests --> sub_1_2_extensions
-      sub_1_more["+1 more submodules (4)"]:::atlasMore
+      sub_1_more["+2 more submodules (5)"]:::atlasMore
       dir_1_manifests --> sub_1_more
     end
     repo_root --> dir_1_manifests
@@ -88,10 +88,10 @@ graph TD;
 
 ## Component Details
 
-Showing top 60 representative components out of 281 across 6 module group(s):
+Showing top 60 representative components out of 282 across 6 module group(s):
 
 - **Module `pkg`** (235 components — module: 235)
-- **Module `manifests`** (27 components — module: 27)
+- **Module `manifests`** (28 components — module: 28)
 - **Module `cmd`** (8 components — module: 8)
 - **Module `hack`** (6 components — module: 6)
 - **Module `test`** (4 components — module: 4)
@@ -167,7 +167,7 @@ Showing top 60 representative components out of 281 across 6 module group(s):
 | Dimension | Grade | Score | Weight | Details |
 | :--- | :---: | :---: | :---: | :--- |
 | Code Quality | `A` | 100.00 | 0.20 | avg_cc=0.00, max_cc=0, duplication=0.00%, dead_code=0 |
-| Dependency Health | `B` | 84.73 | 0.15 | dependencies=367, outdated=0, vulnerable=2, has_lockfile=False |
+| Dependency Health | `B` | 84.73 | 0.15 | dependencies=365, outdated=0, vulnerable=2, has_lockfile=False |
 | Maintainability | `A` | 100.00 | 0.15 | avg_cognitive=0.00, max_cognitive=0, fitness_violations=0, oversized_files=0 |
 | Pipeline Health | `F` | 34.00 | 0.15 | workflows=11, operational_antipatterns=15, parallel_branches=True |
 | Security | `F` | 0.00 | 0.20 | vulnerabilities=5, secrets=0, pipeline_security_findings=5 |
@@ -175,7 +175,7 @@ Showing top 60 representative components out of 281 across 6 module group(s):
 
 ## Supply Chain Dependencies, Vulnerabilities & Secrets
 
-- **Dependencies Parsed**: 367 | **Vulnerabilities**: 5 | **Secrets**: 0
+- **Dependencies Parsed**: 365 | **Vulnerabilities**: 5 | **Secrets**: 0
 
 ### Known Vulnerabilities (OSV)
 - **[MEDIUM] `GO-2022-0635`** `github.com/aws/aws-sdk-go` `1.47.11` (fixed: `none`, UNREACHABLE_DORMANT)
@@ -215,7 +215,7 @@ Showing top 60 representative components out of 281 across 6 module group(s):
 - `github.com/eclipse/paho.mqtt.golang` `1.5.2` (golang, `go.mod`)
 - `github.com/emitter-io/go/v2` `2.1.0` (golang, `go.mod`)
 - `github.com/evilmonkeyinc/jsonpath` `0.8.1` (golang, `go.mod`)
-- ... (+337 more dependencies)
+- ... (+335 more dependencies)
 
 ## Section 7: Code-to-Cloud Deployment Traceability
 
@@ -227,7 +227,7 @@ flowchart LR
     classDef atlasJob fill:#171c22,stroke:#8d9199,stroke-width:1px,color:#dfe3eb
     classDef atlasTarget fill:#005227,stroke:#8bd99b,stroke-width:1.5px,color:#a7f6b6
     subgraph code_modules["Code Modules"]
-        mod_1e536175_acad_4b10_b498_f67c8abbef61["1e536175-acad-4b10-b498-f67c8abbef61"]:::atlasCategory
+        mod_0530a63f_f44c_4462_8cad_36f7ae48d326["0530a63f-f44c-4462-8cad-36f7ae48d326"]:::atlasCategory
         mod_manifests_base["manifests/base"]:::atlasCategory
         mod_third_party_nats_streaming_docker_amd64["third_party/nats-streaming-docker/amd64"]:::atlasCategory
         mod_third_party_prometheus_nats_exporter_docker_amd64["third_party/prometheus-nats-exporter-docker/amd64"]:::atlasCategory
@@ -237,7 +237,7 @@ flowchart LR
         art_third_party_nats_streaming_docker_amd64_Dockerfile["third_party/nats-streaming-docker/amd64/Dockerfile"]:::atlasWorkflow
         art_third_party_prometheus_nats_exporter_docker_amd64_Dockerfile["third_party/prometheus-nats-exporter-docker/amd64/Dockerfile"]:::atlasWorkflow
     end
-    mod_1e536175_acad_4b10_b498_f67c8abbef61 -->|PACKAGED_BY| art_Dockerfile
+    mod_0530a63f_f44c_4462_8cad_36f7ae48d326 -->|PACKAGED_BY| art_Dockerfile
     mod_manifests_base -->|PACKAGED_BY| art_Dockerfile
     mod_manifests_base -->|PACKAGED_BY| art_third_party_nats_streaming_docker_amd64_Dockerfile
     mod_third_party_nats_streaming_docker_amd64 -->|PACKAGED_BY| art_third_party_nats_streaming_docker_amd64_Dockerfile
@@ -245,7 +245,7 @@ flowchart LR
     mod_third_party_prometheus_nats_exporter_docker_amd64 -->|PACKAGED_BY| art_third_party_prometheus_nats_exporter_docker_amd64_Dockerfile
 ```
 
-- `1e536175-acad-4b10-b498-f67c8abbef61` (code_module) --[PACKAGED_BY]--> `Dockerfile` (container)
+- `0530a63f-f44c-4462-8cad-36f7ae48d326` (code_module) --[PACKAGED_BY]--> `Dockerfile` (container)
 - `manifests/base` (code_module) --[PACKAGED_BY]--> `Dockerfile` (container)
 - `manifests/base` (code_module) --[PACKAGED_BY]--> `third_party/nats-streaming-docker/amd64/Dockerfile` (container)
 - `third_party/nats-streaming-docker/amd64` (code_module) --[PACKAGED_BY]--> `third_party/nats-streaming-docker/amd64/Dockerfile` (container)

@@ -6,7 +6,7 @@ description: Arc42 and Pipeline report for TryGhost/SDK
 # Repository Architecture Analysis: TryGhost/SDK
 
 ## Metadata
-- **SHA**: `dd9118b0c7f3cacb5fb1a5629ad5223251416645`
+- **SHA**: `9642b0c1b91beff5efadb4ad41d01d3731597dcd`
 - **Primary Ecosystem**: JavaScript/TypeScript
 
 ## Quality Metrics
@@ -33,7 +33,7 @@ description: Arc42 and Pipeline report for TryGhost/SDK
 
 ## Context
 - **Repository**: `TryGhost/SDK`
-- **SHA**: `dd9118b0c7f3cacb5fb1a5629ad5223251416645`
+- **SHA**: `9642b0c1b91beff5efadb4ad41d01d3731597dcd`
 - **Ecosystem**: JavaScript/TypeScript
 - **Framework**: React (Vite)
 
@@ -49,7 +49,7 @@ graph TD;
   classDef atlasTarget fill:#005227,stroke:#8bd99b,stroke-width:1.5px,color:#a7f6b6
   classDef atlasAlert fill:#93000a,stroke:#ffb4ab,stroke-width:1.5px,color:#ffdad6
   classDef atlasMore fill:#252a31,stroke:#8d9199,stroke-dasharray:4 4,color:#c3c6cf
-    f4138400_6920_4d93_8f7a_a9c1470ea25c["f4138400-6920-4d93-8f7a-a9c1470ea25c : MODULE"]:::atlasJob
+    aa937107_2155_4006_a0e2_7963e9dcfd65["aa937107-2155-4006-a0e2-7963e9dcfd65 : MODULE"]:::atlasJob
     _tryghost_admin_api["@tryghost/admin-api : MODULE"]:::atlasJob
     _tryghost_color_utils["@tryghost/color-utils : MODULE"]:::atlasJob
     _tryghost_config_url_helpers["@tryghost/config-url-helpers : MODULE"]:::atlasJob
@@ -81,11 +81,11 @@ graph TD;
     repo_root --> _tryghost_string
     repo_root --> _tryghost_timezone_data
     repo_root --> _tryghost_url_utils
-    repo_root --> f4138400_6920_4d93_8f7a_a9c1470ea25c
+    repo_root --> aa937107_2155_4006_a0e2_7963e9dcfd65
 ```
 
 ## Component Details
-- **f4138400-6920-4d93-8f7a-a9c1470ea25c** (`package.json`): MODULE
+- **aa937107-2155-4006-a0e2-7963e9dcfd65** (`package.json`): MODULE
 - **@tryghost/admin-api** (`packages/admin-api/package.json`): MODULE
 - **@tryghost/color-utils** (`packages/color-utils/package.json`): MODULE
 - **@tryghost/config-url-helpers** (`packages/config-url-helpers/package.json`): MODULE
@@ -146,9 +146,9 @@ graph TD;
 
 ### Inventory Sample
 - `@babel/cli` `7.29.20` (npm, `packages/helpers-gatsby/package.json`)
-- `@babel/core` `7.29.20` (npm, `packages/content-api/package.json`)
-- `@babel/core` `7.29.20` (npm, `packages/helpers-gatsby/package.json`)
-- `@babel/core` `7.29.20` (npm, `packages/helpers/package.json`)
+- `@babel/core` `7.29.21` (npm, `packages/content-api/package.json`)
+- `@babel/core` `7.29.21` (npm, `packages/helpers-gatsby/package.json`)
+- `@babel/core` `7.29.21` (npm, `packages/helpers/package.json`)
 - `@babel/polyfill` `7.12.1` (npm, `packages/content-api/package.json`)
 - `@babel/polyfill` `7.12.1` (npm, `packages/helpers/package.json`)
 - `@babel/preset-env` `7.29.20` (npm, `packages/content-api/package.json`)
@@ -158,7 +158,7 @@ graph TD;
 - `@eslint/eslintrc` `3.3.7` (npm, `package.json`)
 - `@eslint/js` `9.39.5` (npm, `package.json`)
 - `@gatsbyjs/reach-router` `2.0.1` (npm, `packages/helpers-gatsby/package.json`)
-- `@nx/js` `24.1.1` (npm, `package.json`)
+- `@nx/js` `24.2.1` (npm, `package.json`)
 - `@rollup/plugin-babel` `7.2.1` (npm, `packages/content-api/package.json`)
 - `@rollup/plugin-babel` `7.2.1` (npm, `packages/helpers/package.json`)
 - `@rollup/plugin-json` `6.2.0` (npm, `packages/content-api/package.json`)

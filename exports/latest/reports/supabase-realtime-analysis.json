@@ -1,18 +1,18 @@
 {
   "repository": "supabase/realtime",
-  "sha": "83bfc8af570ffc683c0361393eb078e9b1503420",
+  "sha": "78572de56f110471d6e53fd0ab9ed7d97ff5e1c2",
   "ecosystem": "Elixir",
   "metrics": {
-    "files_analyzed": 759,
-    "loc": 161802,
-    "sloc": 124047,
+    "files_analyzed": 768,
+    "loc": 163181,
+    "sloc": 125040,
     "component_count": 253,
     "avg_cyclomatic_complexity": 3.89,
     "max_cyclomatic_complexity": 30,
     "ast_engine": "tree-sitter",
     "avg_cognitive_complexity": 3.5,
     "max_cognitive_complexity": 38,
-    "duplication_pct": 1.86,
+    "duplication_pct": 1.85,
     "dead_code_count": 12,
     "dead_code_symbols": [
       {
@@ -730,7 +730,7 @@
         "confidence": 1.0
       }
     ],
-    "test_file_count": 462,
+    "test_file_count": 466,
     "framework": "Phoenix",
     "fitness_passed": false,
     "fitness_violation_count": 2
@@ -5371,6 +5371,12 @@
       "line": 1
     },
     {
+      "name": "metrics_scrape",
+      "type": "module",
+      "file": "dev/bench/metrics_scrape.exs",
+      "line": 1
+    },
+    {
       "name": "pg_changes_delivery",
       "type": "module",
       "file": "dev/bench/pg_changes_delivery.exs",
@@ -6223,6 +6229,12 @@
       "line": 1
     },
     {
+      "name": "encryption",
+      "type": "module",
+      "file": "lib/realtime/tenants/encryption.ex",
+      "line": 1
+    },
+    {
       "name": "encryption_reconciler",
       "type": "module",
       "file": "lib/realtime/tenants/encryption_reconciler.ex",
@@ -6775,18 +6787,6 @@
       "line": 1
     },
     {
-      "name": "20260218120000_fix_bytea_double_encoding_in_cast",
-      "type": "module",
-      "file": "lib/realtime/tenants/repo/migrations/20260218120000_fix_bytea_double_encoding_in_cast.ex",
-      "line": 1
-    },
-    {
-      "name": "20260326120000_list_changes_with_slot_count",
-      "type": "module",
-      "file": "lib/realtime/tenants/repo/migrations/20260326120000_list_changes_with_slot_count.ex",
-      "line": 1
-    },
-    {
       "name": "assets",
       "type": "MODULE",
       "file": "assets/package.json",
@@ -6811,21 +6811,21 @@
     "overall_score": 43.17,
     "overall_grade": "F",
     "technical_debt_score": 56.83,
-    "remediation_hours": 226.08,
+    "remediation_hours": 230.08,
     "dimensions": {
       "code_quality": {
         "name": "Code Quality",
-        "score": 51.15,
+        "score": 51.16,
         "grade": "F",
         "weight": 0.2,
-        "details": "avg_cc=3.89, max_cc=30, duplication=1.86%, dead_code=12"
+        "details": "avg_cc=3.89, max_cc=30, duplication=1.85%, dead_code=12"
       },
       "security": {
         "name": "Security",
         "score": 0.0,
         "grade": "F",
         "weight": 0.2,
-        "details": "vulnerabilities=51, secrets=10, pipeline_security_findings=65"
+        "details": "vulnerabilities=51, secrets=12, pipeline_security_findings=65"
       },
       "maintainability": {
         "name": "Maintainability",
@@ -7367,9 +7367,9 @@
     },
     {
       "name": "@supabase/realtime-js",
-      "version": "2.120.1",
+      "version": "2.121.0",
       "ecosystem": "npm",
-      "purl": "pkg:npm/%40supabase/realtime-js@2.120.1",
+      "purl": "pkg:npm/%40supabase/realtime-js@2.121.0",
       "manifest_file": "assets/package-lock.json",
       "line": 667,
       "is_direct": true,
@@ -7432,9 +7432,9 @@
     },
     {
       "name": "@supabase/realtime-js",
-      "version": "2.120.1",
+      "version": "2.121.0",
       "ecosystem": "npm",
-      "purl": "pkg:npm/%40supabase/realtime-js@2.120.1",
+      "purl": "pkg:npm/%40supabase/realtime-js@2.121.0",
       "manifest_file": "assets/package.json",
       "line": 9,
       "is_direct": true,
@@ -7968,9 +7968,9 @@
     },
     {
       "name": "syn",
-      "version": "3.3",
+      "version": "3.7",
       "ecosystem": "hex",
-      "purl": "pkg:hex/syn@3.3",
+      "purl": "pkg:hex/syn@3.7",
       "manifest_file": "mix.exs",
       "line": 109,
       "is_direct": true,
@@ -8571,9 +8571,9 @@
     },
     {
       "name": "@supabase/supabase-js",
-      "version": "2.120.1",
+      "version": "2.121.0",
       "ecosystem": "npm",
-      "purl": "pkg:npm/%40supabase/supabase-js@2.120.1",
+      "purl": "pkg:npm/%40supabase/supabase-js@2.121.0",
       "manifest_file": "test/e2e/package.json",
       "line": 11,
       "is_direct": true,
@@ -9338,9 +9338,31 @@
       "rule_id": "ATRUSS-SEC-005",
       "type": "HIGH_ENTROPY_SECRET",
       "severity": "HIGH",
+      "file_source": "config/dev.exs",
+      "start_line": 57,
+      "end_line": 57,
+      "redacted_snippet": "secret_key_base: \"ktyW***REDACTED***\",",
+      "entropy": 5.1388,
+      "message": "High-entropy credential candidate (H=5.14 > 4.5) detected."
+    },
+    {
+      "rule_id": "ATRUSS-SEC-005",
+      "type": "HIGH_ENTROPY_SECRET",
+      "severity": "HIGH",
       "file_source": "config/test.exs",
       "start_line": 117,
       "end_line": 117,
+      "redacted_snippet": "secret_key_base: \"ktyW***REDACTED***\"",
+      "entropy": 5.1388,
+      "message": "High-entropy credential candidate (H=5.14 > 4.5) detected."
+    },
+    {
+      "rule_id": "ATRUSS-SEC-005",
+      "type": "HIGH_ENTROPY_SECRET",
+      "severity": "HIGH",
+      "file_source": "config/test.exs",
+      "start_line": 121,
+      "end_line": 121,
       "redacted_snippet": "secret_key_base: \"ktyW***REDACTED***\"",
       "entropy": 5.1388,
       "message": "High-entropy credential candidate (H=5.14 > 4.5) detected."
@@ -9449,48 +9471,6 @@
       "relationship": "PACKAGED_BY"
     },
     {
-      "source": "9f5887e5-db0f-4223-a4e6-bea6cd95ddb4",
-      "source_type": "code_module",
-      "target": "packaging.yml#docker_arm_build",
-      "target_type": "ci_job",
-      "relationship": "BUILT_BY"
-    },
-    {
-      "source": "9f5887e5-db0f-4223-a4e6-bea6cd95ddb4",
-      "source_type": "code_module",
-      "target": "packaging.yml#docker_x86_build",
-      "target_type": "ci_job",
-      "relationship": "BUILT_BY"
-    },
-    {
-      "source": "9f5887e5-db0f-4223-a4e6-bea6cd95ddb4",
-      "source_type": "code_module",
-      "target": "manual_prod_build.yml#docker_arm_release",
-      "target_type": "ci_job",
-      "relationship": "DEPLOYED_BY"
-    },
-    {
-      "source": "9f5887e5-db0f-4223-a4e6-bea6cd95ddb4",
-      "source_type": "code_module",
-      "target": "prod_build.yml#docker_arm_release",
-      "target_type": "ci_job",
-      "relationship": "DEPLOYED_BY"
-    },
-    {
-      "source": "9f5887e5-db0f-4223-a4e6-bea6cd95ddb4",
-      "source_type": "code_module",
-      "target": "prod_build.yml#docker_x86_release",
-      "target_type": "ci_job",
-      "relationship": "DEPLOYED_BY"
-    },
-    {
-      "source": "9f5887e5-db0f-4223-a4e6-bea6cd95ddb4",
-      "source_type": "code_module",
-      "target": "Dockerfile",
-      "target_type": "container",
-      "relationship": "PACKAGED_BY"
-    },
-    {
       "source": "assets",
       "source_type": "code_module",
       "target": "lint.yml#assets",
@@ -9513,6 +9493,48 @@
     },
     {
       "source": "assets",
+      "source_type": "code_module",
+      "target": "Dockerfile",
+      "target_type": "container",
+      "relationship": "PACKAGED_BY"
+    },
+    {
+      "source": "beeaeac5-5f09-4dd6-a545-01f9117c632d",
+      "source_type": "code_module",
+      "target": "packaging.yml#docker_arm_build",
+      "target_type": "ci_job",
+      "relationship": "BUILT_BY"
+    },
+    {
+      "source": "beeaeac5-5f09-4dd6-a545-01f9117c632d",
+      "source_type": "code_module",
+      "target": "packaging.yml#docker_x86_build",
+      "target_type": "ci_job",
+      "relationship": "BUILT_BY"
+    },
+    {
+      "source": "beeaeac5-5f09-4dd6-a545-01f9117c632d",
+      "source_type": "code_module",
+      "target": "manual_prod_build.yml#docker_arm_release",
+      "target_type": "ci_job",
+      "relationship": "DEPLOYED_BY"
+    },
+    {
+      "source": "beeaeac5-5f09-4dd6-a545-01f9117c632d",
+      "source_type": "code_module",
+      "target": "prod_build.yml#docker_arm_release",
+      "target_type": "ci_job",
+      "relationship": "DEPLOYED_BY"
+    },
+    {
+      "source": "beeaeac5-5f09-4dd6-a545-01f9117c632d",
+      "source_type": "code_module",
+      "target": "prod_build.yml#docker_x86_release",
+      "target_type": "ci_job",
+      "relationship": "DEPLOYED_BY"
+    },
+    {
+      "source": "beeaeac5-5f09-4dd6-a545-01f9117c632d",
       "source_type": "code_module",
       "target": "Dockerfile",
       "target_type": "container",

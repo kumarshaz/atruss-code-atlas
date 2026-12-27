@@ -6,7 +6,7 @@ description: Arc42 and Pipeline report for grafana/cog
 # Repository Architecture Analysis: grafana/cog
 
 ## Metadata
-- **SHA**: `ffb5d37681f5f0ea9eb4b96efdf500fa8d4cd3c5`
+- **SHA**: `60ff78df758bb1ad86a8895353cd610ef07a28f4`
 - **Primary Ecosystem**: Go
 
 ## Quality Metrics
@@ -23,17 +23,17 @@ description: Arc42 and Pipeline report for grafana/cog
 - **fitness_violation_count**: 0
 - **framework**: Go Service
 - **import_edges**: 0 entry(ies)
-- **loc**: 57713
+- **loc**: 57718
 - **max_cognitive_complexity**: 0
 - **max_cyclomatic_complexity**: 0
-- **sloc**: 44421
+- **sloc**: 44424
 - **test_file_count**: 74
 
 # Architecture: grafana/cog
 
 ## Context
 - **Repository**: `grafana/cog`
-- **SHA**: `ffb5d37681f5f0ea9eb4b96efdf500fa8d4cd3c5`
+- **SHA**: `60ff78df758bb1ad86a8895353cd610ef07a28f4`
 - **Ecosystem**: Go
 - **Framework**: Go Service
 
@@ -168,37 +168,31 @@ Showing top 60 representative components out of 250 across 5 module group(s):
 
 ## 6-Dimension Repository Scorecard
 
-- **Overall Grade**: `D` (67.34/100)
-- **Technical Debt Score**: 32.66
-- **Estimated Remediation Effort**: 26.16h
+- **Overall Grade**: `C` (73.15/100)
+- **Technical Debt Score**: 26.85
+- **Estimated Remediation Effort**: 20.71h
 
 | Dimension | Grade | Score | Weight | Details |
 | :--- | :---: | :---: | :---: | :--- |
 | Code Quality | `A` | 100.00 | 0.20 | avg_cc=0.00, max_cc=0, duplication=0.00%, dead_code=0 |
-| Dependency Health | `B` | 83.59 | 0.15 | dependencies=71, outdated=0, vulnerable=2, has_lockfile=False |
+| Dependency Health | `B` | 85.00 | 0.15 | dependencies=71, outdated=0, vulnerable=0, has_lockfile=False |
 | Maintainability | `A` | 100.00 | 0.15 | avg_cognitive=0.00, max_cognitive=0, fitness_violations=0, oversized_files=0 |
 | Pipeline Health | `F` | 46.00 | 0.15 | workflows=4, operational_antipatterns=11, parallel_branches=True |
-| Security | `F` | 12.00 | 0.20 | vulnerabilities=4, secrets=0, pipeline_security_findings=3 |
+| Security | `F` | 40.00 | 0.20 | vulnerabilities=0, secrets=0, pipeline_security_findings=3 |
 | Test Coverage | `C` | 70.00 | 0.15 | coverage=unavailable, ci_test_job=True, test_files_detected=True |
 
 ## Supply Chain Dependencies, Vulnerabilities & Secrets
 
-- **Dependencies Parsed**: 71 | **Vulnerabilities**: 4 | **Secrets**: 0
-
-### Known Vulnerabilities (OSV)
-- **[MEDIUM] `GO-2026-7051`** `golang.org/x/net` `0.62.0` (fixed: `none`, UNREACHABLE_DORMANT)
-- **[MEDIUM] `GO-2026-7051`** `golang.org/x/net` `0.63.0` (fixed: `none`, UNREACHABLE_DORMANT)
-- **[MEDIUM] `GO-2026-7052`** `golang.org/x/net` `0.62.0` (fixed: `none`, UNREACHABLE_DORMANT)
-- **[MEDIUM] `GO-2026-7052`** `golang.org/x/net` `0.63.0` (fixed: `none`, UNREACHABLE_DORMANT)
+- **Dependencies Parsed**: 71 | **Vulnerabilities**: 0 | **Secrets**: 0
 
 ### Inventory Sample
-- `mypy` `2.4.1` (PyPI, `requirements.txt`)
+- `mypy` `2.5.0` (PyPI, `requirements.txt`)
 - `mypy-extensions` `1.2.0` (PyPI, `requirements.txt`)
-- `zensical` `0.1.4` (PyPI, `requirements.txt`)
+- `zensical` `0.1.7` (PyPI, `requirements.txt`)
 - `cuelang.org/go` `0.11.0` (golang, `go.mod`)
 - `github.com/davecgh/go-spew` `1.1.1` (golang, `examples/language-plugin/go.mod`)
 - `github.com/fatih/color` `1.19.0` (golang, `go.mod`)
-- `github.com/getkin/kin-openapi` `0.153.0` (golang, `go.mod`)
+- `github.com/getkin/kin-openapi` `0.154.0` (golang, `go.mod`)
 - `github.com/goccy/go-yaml` `1.19.2` (golang, `go.mod`)
 - `github.com/google/go-cmp` `0.7.0` (golang, `go.mod`)
 - `github.com/grafana/codejen` `0.0.4` (golang, `examples/language-plugin/go.mod`)
@@ -206,14 +200,14 @@ Showing top 60 representative components out of 250 across 5 module group(s):
 - `github.com/grafana/cog` `0.0.0-00010101000000-000000000000` (golang, `examples/language-plugin/go.mod`)
 - `github.com/hashicorp/go-hclog` `1.6.3` (golang, `go.mod`)
 - `github.com/hashicorp/go-plugin` `1.8.0` (golang, `go.mod`)
-- `github.com/huandu/xstrings` `1.6.4` (golang, `go.mod`)
+- `github.com/huandu/xstrings` `1.6.12` (golang, `go.mod`)
 - `github.com/invopop/jsonschema` `0.14.0` (golang, `go.mod`)
 - `github.com/santhosh-tekuri/jsonschema/v6` `6.0.3` (golang, `go.mod`)
 - `github.com/spf13/cobra` `1.10.2` (golang, `go.mod`)
 - `github.com/stretchr/testify` `1.12.1` (golang, `go.mod`)
-- `golang.org/x/mod` `0.43.0` (golang, `go.mod`)
-- `golang.org/x/text` `0.44.0` (golang, `go.mod`)
-- `golang.org/x/tools` `0.53.0` (golang, `go.mod`)
+- `golang.org/x/mod` `0.44.0` (golang, `go.mod`)
+- `golang.org/x/text` `0.45.0` (golang, `go.mod`)
+- `golang.org/x/tools` `0.54.0` (golang, `go.mod`)
 - `cuelabs.dev/go/oci/ociregistry` `0.0.0-20261026160121-545c0455168d` (golang, `go.mod`)
 - `github.com/bahlo/generic-list-go` `0.2.0` (golang, `go.mod`)
 - `github.com/buger/jsonparser` `1.6.1` (golang, `go.mod`)

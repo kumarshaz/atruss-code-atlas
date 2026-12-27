@@ -1,9 +1,61 @@
 {
   "org": "zulip",
   "repository": "zulip",
-  "sha": "195f97894e70bf57735ae278d47d9c2eff813591",
-  "analyzed_at": "2026-12-20T13:14:01Z",
+  "sha": "c34b9078a0acf58b65bf3f3dd500ac9004468251",
+  "analyzed_at": "2026-12-27T14:11:36Z",
   "workflows": [
+    {
+      "id": "agent-and-workflow-files-changed-check.yml",
+      "path": ".github/workflows/agent-and-workflow-files-changed-check.yml",
+      "name": "Agent and workflow file changes",
+      "triggers": [
+        "pull_request"
+      ],
+      "jobs": [
+        {
+          "id": "warn-about-agent-and-workflow-changes",
+          "name": "warn-about-agent-and-workflow-changes",
+          "runner": "ubuntu-slim",
+          "steps_count": 1,
+          "needs": []
+        }
+      ],
+      "dag_metrics": {
+        "node_count": 1,
+        "edge_count": 0,
+        "is_valid_dag": true,
+        "max_depth": 0
+      },
+      "cross_workflow_edges": [],
+      "blast_radius": {
+        "betweenness_centrality": {
+          "warn-about-agent-and-workflow-changes": 0.0
+        },
+        "pagerank": {
+          "warn-about-agent-and-workflow-changes": 1.0
+        },
+        "downstream_impact": {
+          "warn-about-agent-and-workflow-changes": []
+        },
+        "critical_nodes": [
+          "warn-about-agent-and-workflow-changes"
+        ],
+        "max_blast_radius": 0
+      },
+      "anti_patterns": [
+        {
+          "rule_id": "ATRUSS-PIPE-012",
+          "type": "NO_TIMEOUT",
+          "severity": "LOW",
+          "message": "Job 'warn-about-agent-and-workflow-changes' omits 'timeout-minutes', risking 360-minute hung runners.",
+          "entity_type": "PIPELINE",
+          "file_source": ".github/workflows/agent-and-workflow-files-changed-check.yml",
+          "start_line": 37,
+          "end_line": 51,
+          "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
+        }
+      ]
+    },
     {
       "id": "api-docs-update-check.yml",
       "path": ".github/workflows/api-docs-update-check.yml",

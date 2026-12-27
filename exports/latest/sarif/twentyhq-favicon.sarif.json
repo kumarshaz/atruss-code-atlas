@@ -83,10 +83,42 @@
               }
             },
             {
+              "id": "GHSA-26pv-57r2-4g6r",
+              "name": "VULNERABILITY_GHSA-26pv-57r2-4g6r",
+              "shortDescription": {
+                "text": "Known vulnerability GHSA-26pv-57r2-4g6r affecting axios."
+              },
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "properties": {
+                "tags": [
+                  "atruss",
+                  "vulnerability"
+                ]
+              }
+            },
+            {
               "id": "GHSA-5v7r-6r5c-r473",
               "name": "VULNERABILITY_GHSA-5v7r-6r5c-r473",
               "shortDescription": {
                 "text": "Known vulnerability GHSA-5v7r-6r5c-r473 affecting file-type."
+              },
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "properties": {
+                "tags": [
+                  "atruss",
+                  "vulnerability"
+                ]
+              }
+            },
+            {
+              "id": "GHSA-6746-99mh-37fc",
+              "name": "VULNERABILITY_GHSA-6746-99mh-37fc",
+              "shortDescription": {
+                "text": "Known vulnerability GHSA-6746-99mh-37fc affecting axios."
               },
               "defaultConfiguration": {
                 "level": "warning"
@@ -197,6 +229,58 @@
             "category": "pipeline",
             "repository": "twentyhq/favicon",
             "remediation": "Enable built-in caching on setup-* actions (e.g., cache: 'pip' or 'npm') or add an explicit actions/cache step."
+          }
+        },
+        {
+          "ruleId": "GHSA-26pv-57r2-4g6r",
+          "level": "warning",
+          "message": {
+            "text": "[GHSA-26pv-57r2-4g6r] axios 1.20.0: Vulnerable package axios"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "package.json",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 31,
+                  "endLine": 31
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "MEDIUM",
+            "category": "vulnerability",
+            "repository": "twentyhq/favicon"
+          }
+        },
+        {
+          "ruleId": "GHSA-6746-99mh-37fc",
+          "level": "warning",
+          "message": {
+            "text": "[GHSA-6746-99mh-37fc] axios 1.20.0: Vulnerable package axios"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "package.json",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 31,
+                  "endLine": 31
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "MEDIUM",
+            "category": "vulnerability",
+            "repository": "twentyhq/favicon"
           }
         },
         {

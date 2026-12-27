@@ -6,34 +6,34 @@ description: Arc42 and Pipeline report for PostHog/posthog-python
 # Repository Architecture Analysis: PostHog/posthog-python
 
 ## Metadata
-- **SHA**: `7e9009942691e233c381c35992b2de3d56d9ea3c`
+- **SHA**: `d59fd916f9ae28919fa96ed9422b330857adb40a`
 - **Primary Ecosystem**: Python
 
 ## Quality Metrics
 - **ast_engine**: tree-sitter
 - **avg_cognitive_complexity**: 1.52
-- **avg_cyclomatic_complexity**: 2.09
+- **avg_cyclomatic_complexity**: 2.08
 - **component_count**: 50
-- **dead_code_count**: 33
-- **dead_code_symbols**: 33 entry(ies)
-- **duplication_pct**: 83.17
+- **dead_code_count**: 34
+- **dead_code_symbols**: 34 entry(ies)
+- **duplication_pct**: 83.37
 - **file_complexities**: 25 entry(ies)
-- **files_analyzed**: 443
+- **files_analyzed**: 447
 - **fitness_passed**: False
 - **fitness_violation_count**: 3
 - **framework**: FastAPI
 - **import_edges**: 100 entry(ies)
-- **loc**: 200759
+- **loc**: 209907
 - **max_cognitive_complexity**: 89
-- **max_cyclomatic_complexity**: 44
-- **sloc**: 164875
-- **test_file_count**: 288
+- **max_cyclomatic_complexity**: 42
+- **sloc**: 172295
+- **test_file_count**: 290
 
 # Architecture: PostHog/posthog-python
 
 ## Context
 - **Repository**: `PostHog/posthog-python`
-- **SHA**: `7e9009942691e233c381c35992b2de3d56d9ea3c`
+- **SHA**: `d59fd916f9ae28919fa96ed9422b330857adb40a`
 - **Ecosystem**: Python
 - **Framework**: FastAPI
 
@@ -135,31 +135,31 @@ graph TD;
 
 ## 6-Dimension Repository Scorecard
 
-- **Overall Grade**: `F` (37.91/100)
-- **Technical Debt Score**: 62.09
-- **Estimated Remediation Effort**: 797.91h
+- **Overall Grade**: `F` (37.90/100)
+- **Technical Debt Score**: 62.10
+- **Estimated Remediation Effort**: 806.20h
 
 | Dimension | Grade | Score | Weight | Details |
 | :--- | :---: | :---: | :---: | :--- |
-| Code Quality | `F` | 30.00 | 0.20 | avg_cc=2.09, max_cc=44, duplication=83.17%, dead_code=33 |
-| Dependency Health | `A` | 92.72 | 0.15 | dependencies=2426, outdated=0, vulnerable=353, has_lockfile=True |
+| Code Quality | `F` | 30.00 | 0.20 | avg_cc=2.08, max_cc=42, duplication=83.37%, dead_code=34 |
+| Dependency Health | `A` | 92.64 | 0.15 | dependencies=2426, outdated=0, vulnerable=357, has_lockfile=True |
 | Maintainability | `F` | 37.00 | 0.15 | avg_cognitive=1.52, max_cognitive=89, fitness_violations=3, oversized_files=24 |
 | Pipeline Health | `F` | 13.00 | 0.15 | workflows=12, operational_antipatterns=23, parallel_branches=True |
-| Security | `F` | 0.00 | 0.20 | vulnerabilities=678, secrets=10, pipeline_security_findings=3 |
+| Security | `F` | 0.00 | 0.20 | vulnerabilities=686, secrets=10, pipeline_security_findings=3 |
 | Test Coverage | `C` | 70.00 | 0.15 | coverage=unavailable, ci_test_job=True, test_files_detected=True |
 
 ## Architecture Fitness & Workspace Boundaries
 
-- **[MEDIUM] `ATRUSS-ARCH-005` (COMPLEXITY_THRESHOLD)**: Repository duplication_pct (83.17) exceeds policy threshold (15.0).
+- **[MEDIUM] `ATRUSS-ARCH-005` (COMPLEXITY_THRESHOLD)**: Repository duplication_pct (83.37) exceeds policy threshold (15.0).
 - **[MEDIUM] `ATRUSS-ARCH-005` (COMPLEXITY_THRESHOLD)**: Repository max_cognitive_complexity (89.0) exceeds policy threshold (25.0).
-- **[MEDIUM] `ATRUSS-ARCH-005` (COMPLEXITY_THRESHOLD)**: Repository max_cyclomatic_complexity (44.0) exceeds policy threshold (20.0).
+- **[MEDIUM] `ATRUSS-ARCH-005` (COMPLEXITY_THRESHOLD)**: Repository max_cyclomatic_complexity (42.0) exceeds policy threshold (20.0).
 
 ### Workspace Packages
 - **openfeature-provider-posthog** (`openfeature-provider`, python, uv)
 
 ## Supply Chain Dependencies, Vulnerabilities & Secrets
 
-- **Dependencies Parsed**: 2426 | **Vulnerabilities**: 678 | **Secrets**: 10
+- **Dependencies Parsed**: 2426 | **Vulnerabilities**: 686 | **Secrets**: 10
 
 ### Known Vulnerabilities (OSV)
 - **[MEDIUM] `GHSA-22hg-r758-rrw9`** `pillow` `12.3.0` (fixed: `none`, UNREACHABLE_DORMANT)
@@ -208,18 +208,18 @@ graph TD;
 - **[CRITICAL] `ATRUSS-SEC-004`** at `posthog/test/mcp/test_feedback.py:405` (`-----BEGIN ... PRIVATE KEY----- [REDACTED]`)
 - **[CRITICAL] `ATRUSS-SEC-004`** at `posthog/test/mcp/test_pipeline.py:274` (`-----BEGIN ... PRIVATE KEY----- [REDACTED]`)
 - **[CRITICAL] `ATRUSS-SEC-004`** at `posthog/test/mcp/test_pipeline.py:295` (`-----BEGIN ... PRIVATE KEY----- [REDACTED]`)
-- **[HIGH] `ATRUSS-SEC-005`** at `posthog/test/mcp/test_posthog_mcp.py:546` (`token = "phc_***REDACTED***"`)
-- **[HIGH] `ATRUSS-SEC-005`** at `posthog/test/test_code_variables.py:532` (`secret = "n8fK***REDACTED***"`)
-- **[CRITICAL] `ATRUSS-SEC-004`** at `posthog/test/test_code_variables.py:1214` (`-----BEGIN ... PRIVATE KEY----- [REDACTED]`)
-- **[CRITICAL] `ATRUSS-SEC-004`** at `posthog/test/test_code_variables.py:1215` (`-----BEGIN ... PRIVATE KEY----- [REDACTED]`)
-- **[HIGH] `ATRUSS-SEC-005`** at `posthog/test/test_code_variables.py:1369` (`secret = "n8fK***REDACTED***"`)
+- **[HIGH] `ATRUSS-SEC-005`** at `posthog/test/mcp/test_posthog_mcp.py:548` (`token = "phc_***REDACTED***"`)
+- **[HIGH] `ATRUSS-SEC-005`** at `posthog/test/test_code_variables.py:984` (`secret = "n8fK***REDACTED***"`)
+- **[CRITICAL] `ATRUSS-SEC-004`** at `posthog/test/test_code_variables.py:1666` (`-----BEGIN ... PRIVATE KEY----- [REDACTED]`)
+- **[CRITICAL] `ATRUSS-SEC-004`** at `posthog/test/test_code_variables.py:1667` (`-----BEGIN ... PRIVATE KEY----- [REDACTED]`)
+- **[HIGH] `ATRUSS-SEC-005`** at `posthog/test/test_code_variables.py:1821` (`secret = "n8fK***REDACTED***"`)
 - **[HIGH] `ATRUSS-SEC-005`** at `posthog/test/test_utils.py:26` (`TEST_API_KEY = "kOOl***REDACTED***"`)
 
 ### Inventory Sample
 - `anthropic` `0.72` (PyPI, `pyproject.toml`)
 - `anthropic` `0.80.0` (PyPI, `examples/example-ai-anthropic/pyproject.toml`)
 - `anthropic` `0.87.0` (PyPI, `examples/example-ai-anthropic/uv.lock`)
-- `anthropic` `2.17.0` (PyPI, `uv.lock`)
+- `anthropic` `2.20.0` (PyPI, `uv.lock`)
 - `autogen-agentchat` `0.4.0` (PyPI, `examples/example-ai-autogen/pyproject.toml`)
 - `autogen-agentchat` `0.7.5` (PyPI, `examples/example-ai-autogen/uv.lock`)
 - `autogen-ext` `0.4.0` (PyPI, `examples/example-ai-autogen/pyproject.toml`)
@@ -259,7 +259,7 @@ flowchart LR
     classDef atlasTarget fill:#005227,stroke:#8bd99b,stroke-width:1.5px,color:#a7f6b6
     subgraph code_modules["Code Modules"]
         mod_benchmarks["benchmarks"]:::atlasCategory
-        mod_eebe3b10_226c_4f96_9766_c16b311e81d3["eebe3b10-226c-4f96-9766-c16b311e81d3"]:::atlasCategory
+        mod_c6ae1ee1_81b7_4ca8_b1e4_8cb36be0b602["c6ae1ee1-81b7-4ca8-b1e4-8cb36be0b602"]:::atlasCategory
         mod_integration_tests_django5["integration_tests/django5"]:::atlasCategory
         mod_openfeature_provider["openfeature-provider"]:::atlasCategory
         mod_sdk_compliance_adapter["sdk_compliance_adapter"]:::atlasCategory
@@ -283,7 +283,7 @@ flowchart LR
     job_generate_references_yml_generate_references -->|DEPLOYS_TO| env_Release
     job_release_yml_version_bump -->|DEPLOYS_TO| env_Release
     mod_benchmarks -->|BUILT_BY| job_benchmarks_yml_benchmark
-    mod_eebe3b10_226c_4f96_9766_c16b311e81d3 -->|BUILT_BY| job_sdk_compliance_yml_compliance
+    mod_c6ae1ee1_81b7_4ca8_b1e4_8cb36be0b602 -->|BUILT_BY| job_sdk_compliance_yml_compliance
     mod_integration_tests_django5 -->|BUILT_BY| job_ci_yml_django5_integration
     mod_openfeature_provider -->|BUILT_BY| job_ci_yml_openfeature_provider
     mod_openfeature_provider -->|DEPLOYED_BY| job_release_yml_version_bump
@@ -300,7 +300,7 @@ flowchart LR
 - `generate-references.yml#generate-references` (ci_job) --[DEPLOYS_TO]--> `Release` (environment)
 - `release.yml#version-bump` (ci_job) --[DEPLOYS_TO]--> `Release` (environment)
 - `benchmarks` (code_module) --[BUILT_BY]--> `benchmarks.yml#benchmark` (ci_job)
-- `eebe3b10-226c-4f96-9766-c16b311e81d3` (code_module) --[BUILT_BY]--> `sdk-compliance.yml#compliance` (ci_job)
+- `c6ae1ee1-81b7-4ca8-b1e4-8cb36be0b602` (code_module) --[BUILT_BY]--> `sdk-compliance.yml#compliance` (ci_job)
 - `integration_tests/django5` (code_module) --[BUILT_BY]--> `ci.yml#django5-integration` (ci_job)
 - `openfeature-provider` (code_module) --[BUILT_BY]--> `ci.yml#openfeature-provider` (ci_job)
 - `openfeature-provider` (code_module) --[DEPLOYED_BY]--> `release.yml#version-bump` (ci_job)

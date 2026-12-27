@@ -1,8 +1,8 @@
 {
   "org": "grafana",
   "repository": "agento11y",
-  "sha": "9db7edf41aa81d53f9e6dbf9c77188bd346e18fd",
-  "analyzed_at": "2026-12-20T13:14:06Z",
+  "sha": "c9cce4d1b23e65fd5dee8e4c4010a28ca7d844d9",
+  "analyzed_at": "2026-12-27T14:11:41Z",
   "workflows": [
     {
       "id": "ci.yml",
@@ -115,7 +115,7 @@
           "id": "python",
           "name": "Python SDK",
           "runner": "ubuntu-latest",
-          "steps_count": 5,
+          "steps_count": 6,
           "needs": [
             "changes"
           ]
@@ -365,7 +365,7 @@
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/ci.yml",
           "start_line": 413,
-          "end_line": 457,
+          "end_line": 462,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         },
         {
@@ -375,8 +375,8 @@
           "message": "Job 'python-core' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/ci.yml",
-          "start_line": 459,
-          "end_line": 488,
+          "start_line": 464,
+          "end_line": 493,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         },
         {
@@ -386,8 +386,8 @@
           "message": "Job 'dotnet' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/ci.yml",
-          "start_line": 490,
-          "end_line": 533,
+          "start_line": 495,
+          "end_line": 538,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         },
         {
@@ -397,8 +397,8 @@
           "message": "Job 'java' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/ci.yml",
-          "start_line": 535,
-          "end_line": 552,
+          "start_line": 540,
+          "end_line": 557,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         }
       ]

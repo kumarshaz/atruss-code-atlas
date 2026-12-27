@@ -124,6 +124,54 @@
               }
             },
             {
+              "id": "GHSA-42h4-gpjh-8xhf",
+              "name": "VULNERABILITY_GHSA-42h4-gpjh-8xhf",
+              "shortDescription": {
+                "text": "Known vulnerability GHSA-42h4-gpjh-8xhf affecting domutils."
+              },
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "properties": {
+                "tags": [
+                  "atruss",
+                  "vulnerability"
+                ]
+              }
+            },
+            {
+              "id": "GHSA-5pwf-qwq7-cwxj",
+              "name": "VULNERABILITY_GHSA-5pwf-qwq7-cwxj",
+              "shortDescription": {
+                "text": "Known vulnerability GHSA-5pwf-qwq7-cwxj affecting domutils."
+              },
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "properties": {
+                "tags": [
+                  "atruss",
+                  "vulnerability"
+                ]
+              }
+            },
+            {
+              "id": "GHSA-67qx-9g9r-35qr",
+              "name": "VULNERABILITY_GHSA-67qx-9g9r-35qr",
+              "shortDescription": {
+                "text": "Known vulnerability GHSA-67qx-9g9r-35qr affecting domutils."
+              },
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "properties": {
+                "tags": [
+                  "atruss",
+                  "vulnerability"
+                ]
+              }
+            },
+            {
               "id": "GHSA-848j-6mx2-7j84",
               "name": "VULNERABILITY_GHSA-848j-6mx2-7j84",
               "shortDescription": {
@@ -156,22 +204,6 @@
               }
             },
             {
-              "id": "GHSA-c6wh-w8c3-cv3g",
-              "name": "VULNERABILITY_GHSA-c6wh-w8c3-cv3g",
-              "shortDescription": {
-                "text": "Known vulnerability GHSA-c6wh-w8c3-cv3g affecting glob."
-              },
-              "defaultConfiguration": {
-                "level": "warning"
-              },
-              "properties": {
-                "tags": [
-                  "atruss",
-                  "vulnerability"
-                ]
-              }
-            },
-            {
               "id": "GHSA-c859-jr93-m5j4",
               "name": "VULNERABILITY_GHSA-c859-jr93-m5j4",
               "shortDescription": {
@@ -192,6 +224,22 @@
               "name": "VULNERABILITY_GHSA-cf2h-pxjq-68xw",
               "shortDescription": {
                 "text": "Known vulnerability GHSA-cf2h-pxjq-68xw affecting minimatch."
+              },
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "properties": {
+                "tags": [
+                  "atruss",
+                  "vulnerability"
+                ]
+              }
+            },
+            {
+              "id": "GHSA-f3vc-4w2g-4762",
+              "name": "VULNERABILITY_GHSA-f3vc-4w2g-4762",
+              "shortDescription": {
+                "text": "Known vulnerability GHSA-f3vc-4w2g-4762 affecting domutils."
               },
               "defaultConfiguration": {
                 "level": "warning"
@@ -240,6 +288,38 @@
               "name": "VULNERABILITY_GHSA-pp7h-53gx-mx7r",
               "shortDescription": {
                 "text": "Known vulnerability GHSA-pp7h-53gx-mx7r affecting bl."
+              },
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "properties": {
+                "tags": [
+                  "atruss",
+                  "vulnerability"
+                ]
+              }
+            },
+            {
+              "id": "GHSA-pvqx-4ghw-x6gp",
+              "name": "VULNERABILITY_GHSA-pvqx-4ghw-x6gp",
+              "shortDescription": {
+                "text": "Known vulnerability GHSA-pvqx-4ghw-x6gp affecting domutils."
+              },
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "properties": {
+                "tags": [
+                  "atruss",
+                  "vulnerability"
+                ]
+              }
+            },
+            {
+              "id": "GHSA-qx47-vpjg-465w",
+              "name": "VULNERABILITY_GHSA-qx47-vpjg-465w",
+              "shortDescription": {
+                "text": "Known vulnerability GHSA-qx47-vpjg-465w affecting domutils."
               },
               "defaultConfiguration": {
                 "level": "warning"
@@ -1997,7 +2077,7 @@
                 },
                 "region": {
                   "startLine": 22,
-                  "endLine": 132
+                  "endLine": 133
                 }
               }
             }
@@ -2023,8 +2103,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 98,
-                  "endLine": 101
+                  "startLine": 99,
+                  "endLine": 102
                 }
               }
             }
@@ -2078,7 +2158,7 @@
                 },
                 "region": {
                   "startLine": 47,
-                  "endLine": 96
+                  "endLine": 98
                 }
               }
             }
@@ -2131,8 +2211,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 97,
-                  "endLine": 110
+                  "startLine": 99,
+                  "endLine": 112
                 }
               }
             }
@@ -2823,33 +2903,6 @@
           "ruleId": "ATRUSS-PIPE-012",
           "level": "note",
           "message": {
-            "text": "Job 'pr-feedback' omits 'timeout-minutes', risking 360-minute hung runners."
-          },
-          "locations": [
-            {
-              "physicalLocation": {
-                "artifactLocation": {
-                  "uri": ".github/workflows/pr-feedback.yml",
-                  "uriBaseId": "%SRCROOT%"
-                },
-                "region": {
-                  "startLine": 27,
-                  "endLine": 32
-                }
-              }
-            }
-          ],
-          "properties": {
-            "severity": "LOW",
-            "category": "pipeline",
-            "repository": "nextcloud/spreed",
-            "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
-          }
-        },
-        {
-          "ruleId": "ATRUSS-PIPE-012",
-          "level": "note",
-          "message": {
             "text": "Job 'static-analysis' omits 'timeout-minutes', risking 360-minute hung runners."
           },
           "locations": [
@@ -3211,8 +3264,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 5249,
-                  "endLine": 5249
+                  "startLine": 5207,
+                  "endLine": 5207
                 }
               }
             }
@@ -3237,8 +3290,164 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 5249,
-                  "endLine": 5249
+                  "startLine": 5207,
+                  "endLine": 5207
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "MEDIUM",
+            "category": "vulnerability",
+            "repository": "nextcloud/spreed"
+          }
+        },
+        {
+          "ruleId": "GHSA-42h4-gpjh-8xhf",
+          "level": "warning",
+          "message": {
+            "text": "[GHSA-42h4-gpjh-8xhf] domutils 3.2.2: Vulnerable package domutils"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "package-lock.json",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 6576,
+                  "endLine": 6576
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "MEDIUM",
+            "category": "vulnerability",
+            "repository": "nextcloud/spreed"
+          }
+        },
+        {
+          "ruleId": "GHSA-5pwf-qwq7-cwxj",
+          "level": "warning",
+          "message": {
+            "text": "[GHSA-5pwf-qwq7-cwxj] domutils 3.2.2: Vulnerable package domutils"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "package-lock.json",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 6576,
+                  "endLine": 6576
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "MEDIUM",
+            "category": "vulnerability",
+            "repository": "nextcloud/spreed"
+          }
+        },
+        {
+          "ruleId": "GHSA-67qx-9g9r-35qr",
+          "level": "warning",
+          "message": {
+            "text": "[GHSA-67qx-9g9r-35qr] domutils 3.2.2: Vulnerable package domutils"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "package-lock.json",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 6576,
+                  "endLine": 6576
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "MEDIUM",
+            "category": "vulnerability",
+            "repository": "nextcloud/spreed"
+          }
+        },
+        {
+          "ruleId": "GHSA-f3vc-4w2g-4762",
+          "level": "warning",
+          "message": {
+            "text": "[GHSA-f3vc-4w2g-4762] domutils 3.2.2: Vulnerable package domutils"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "package-lock.json",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 6576,
+                  "endLine": 6576
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "MEDIUM",
+            "category": "vulnerability",
+            "repository": "nextcloud/spreed"
+          }
+        },
+        {
+          "ruleId": "GHSA-pvqx-4ghw-x6gp",
+          "level": "warning",
+          "message": {
+            "text": "[GHSA-pvqx-4ghw-x6gp] domutils 3.2.2: Vulnerable package domutils"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "package-lock.json",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 6576,
+                  "endLine": 6576
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "MEDIUM",
+            "category": "vulnerability",
+            "repository": "nextcloud/spreed"
+          }
+        },
+        {
+          "ruleId": "GHSA-qx47-vpjg-465w",
+          "level": "warning",
+          "message": {
+            "text": "[GHSA-qx47-vpjg-465w] domutils 3.2.2: Vulnerable package domutils"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "package-lock.json",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 6576,
+                  "endLine": 6576
                 }
               }
             }
@@ -3263,8 +3472,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 6699,
-                  "endLine": 6699
+                  "startLine": 6657,
+                  "endLine": 6657
                 }
               }
             }
@@ -3289,8 +3498,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 6699,
-                  "endLine": 6699
+                  "startLine": 6657,
+                  "endLine": 6657
                 }
               }
             }
@@ -3315,34 +3524,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 6722,
-                  "endLine": 6722
-                }
-              }
-            }
-          ],
-          "properties": {
-            "severity": "MEDIUM",
-            "category": "vulnerability",
-            "repository": "nextcloud/spreed"
-          }
-        },
-        {
-          "ruleId": "GHSA-c6wh-w8c3-cv3g",
-          "level": "warning",
-          "message": {
-            "text": "[GHSA-c6wh-w8c3-cv3g] glob 13.0.7: Vulnerable package glob"
-          },
-          "locations": [
-            {
-              "physicalLocation": {
-                "artifactLocation": {
-                  "uri": "package-lock.json",
-                  "uriBaseId": "%SRCROOT%"
-                },
-                "region": {
-                  "startLine": 7942,
-                  "endLine": 7942
+                  "startLine": 6680,
+                  "endLine": 6680
                 }
               }
             }
@@ -3367,8 +3550,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 7942,
-                  "endLine": 7942
+                  "startLine": 7899,
+                  "endLine": 7899
                 }
               }
             }
@@ -3393,8 +3576,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 8003,
-                  "endLine": 8003
+                  "startLine": 7960,
+                  "endLine": 7960
                 }
               }
             }
@@ -3419,8 +3602,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 8003,
-                  "endLine": 8003
+                  "startLine": 7960,
+                  "endLine": 7960
                 }
               }
             }
@@ -3445,8 +3628,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 9513,
-                  "endLine": 9513
+                  "startLine": 9471,
+                  "endLine": 9471
                 }
               }
             }
@@ -3471,8 +3654,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 9513,
-                  "endLine": 9513
+                  "startLine": 9471,
+                  "endLine": 9471
                 }
               }
             }
@@ -3497,8 +3680,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 9513,
-                  "endLine": 9513
+                  "startLine": 9471,
+                  "endLine": 9471
                 }
               }
             }
@@ -3523,8 +3706,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 15247,
-                  "endLine": 15247
+                  "startLine": 15173,
+                  "endLine": 15173
                 }
               }
             }
@@ -3549,8 +3732,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 15247,
-                  "endLine": 15247
+                  "startLine": 15173,
+                  "endLine": 15173
                 }
               }
             }
@@ -3575,8 +3758,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 15247,
-                  "endLine": 15247
+                  "startLine": 15173,
+                  "endLine": 15173
                 }
               }
             }
@@ -3638,33 +3821,6 @@
             "severity": "MEDIUM",
             "category": "vulnerability",
             "repository": "nextcloud/spreed"
-          }
-        },
-        {
-          "ruleId": "ATRUSS-SEC-005",
-          "level": "error",
-          "message": {
-            "text": "High-entropy credential candidate (H=5.04 > 4.5) detected. Snippet: private const BACKUP_PUBLIC_KEY = 'E75P***REDACTED***';"
-          },
-          "locations": [
-            {
-              "physicalLocation": {
-                "artifactLocation": {
-                  "uri": "tests/php/Matrix/Service/CryptoServiceTest.php",
-                  "uriBaseId": "%SRCROOT%"
-                },
-                "region": {
-                  "startLine": 55,
-                  "endLine": 55
-                }
-              }
-            }
-          ],
-          "properties": {
-            "severity": "HIGH",
-            "category": "secret",
-            "repository": "nextcloud/spreed",
-            "remediation": "Remove hardcoded credential and use secret management."
           }
         },
         {

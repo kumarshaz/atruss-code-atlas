@@ -191,6 +191,22 @@
               }
             },
             {
+              "id": "GHSA-26pv-57r2-4g6r",
+              "name": "VULNERABILITY_GHSA-26pv-57r2-4g6r",
+              "shortDescription": {
+                "text": "Known vulnerability GHSA-26pv-57r2-4g6r affecting axios."
+              },
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "properties": {
+                "tags": [
+                  "atruss",
+                  "vulnerability"
+                ]
+              }
+            },
+            {
               "id": "GHSA-2883-xcg3-v3hh",
               "name": "VULNERABILITY_GHSA-2883-xcg3-v3hh",
               "shortDescription": {
@@ -991,22 +1007,6 @@
               }
             },
             {
-              "id": "GHSA-c6wh-w8c3-cv3g",
-              "name": "VULNERABILITY_GHSA-c6wh-w8c3-cv3g",
-              "shortDescription": {
-                "text": "Known vulnerability GHSA-c6wh-w8c3-cv3g affecting glob."
-              },
-              "defaultConfiguration": {
-                "level": "warning"
-              },
-              "properties": {
-                "tags": [
-                  "atruss",
-                  "vulnerability"
-                ]
-              }
-            },
-            {
               "id": "GHSA-c859-jr93-m5j4",
               "name": "VULNERABILITY_GHSA-c859-jr93-m5j4",
               "shortDescription": {
@@ -1059,6 +1059,22 @@
               "name": "VULNERABILITY_GHSA-f897-62hf-6gxq",
               "shortDescription": {
                 "text": "Known vulnerability GHSA-f897-62hf-6gxq affecting @modelcontextprotocol/server."
+              },
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "properties": {
+                "tags": [
+                  "atruss",
+                  "vulnerability"
+                ]
+              }
+            },
+            {
+              "id": "GHSA-fchq-xxfc-3c5m",
+              "name": "VULNERABILITY_GHSA-fchq-xxfc-3c5m",
+              "shortDescription": {
+                "text": "Known vulnerability GHSA-fchq-xxfc-3c5m affecting hono."
               },
               "defaultConfiguration": {
                 "level": "warning"
@@ -2067,33 +2083,6 @@
       },
       "results": [
         {
-          "ruleId": "ATRUSS-PIPE-001",
-          "level": "error",
-          "message": {
-            "text": "CRITICAL: Job 'approve-and-merge' performs deployment without upstream test gates ('needs:' block is empty)."
-          },
-          "locations": [
-            {
-              "physicalLocation": {
-                "artifactLocation": {
-                  "uri": ".github/workflows/auto-approve-management-api-types.yml",
-                  "uriBaseId": "%SRCROOT%"
-                },
-                "region": {
-                  "startLine": 11,
-                  "endLine": 141
-                }
-              }
-            }
-          ],
-          "properties": {
-            "severity": "CRITICAL",
-            "category": "pipeline",
-            "repository": "supabase/mcp",
-            "remediation": "Add a 'needs:' dependency on a test or verification job before executing deployment steps."
-          }
-        },
-        {
           "ruleId": "ATRUSS-PIPE-012",
           "level": "note",
           "message": {
@@ -2108,7 +2097,7 @@
                 },
                 "region": {
                   "startLine": 11,
-                  "endLine": 141
+                  "endLine": 166
                 }
               }
             }
@@ -2933,8 +2922,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 516,
-                  "endLine": 516
+                  "startLine": 540,
+                  "endLine": 540
                 }
               }
             }
@@ -2960,8 +2949,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 522,
-                  "endLine": 522
+                  "startLine": 546,
+                  "endLine": 546
                 }
               }
             }
@@ -3689,8 +3678,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 3902,
-                  "endLine": 3902
+                  "startLine": 3906,
+                  "endLine": 3906
                 }
               }
             }
@@ -3760,7 +3749,7 @@
           "ruleId": "ATRUSS-ARCH-005",
           "level": "warning",
           "message": {
-            "text": "Repository duplication_pct (86.02) exceeds policy threshold (15.0)."
+            "text": "Repository duplication_pct (85.67) exceeds policy threshold (15.0)."
           },
           "locations": [
             {
@@ -3786,7 +3775,7 @@
           "ruleId": "ATRUSS-ARCH-005",
           "level": "warning",
           "message": {
-            "text": "Repository max_cognitive_complexity (135.0) exceeds policy threshold (25.0)."
+            "text": "Repository max_cognitive_complexity (136.0) exceeds policy threshold (25.0)."
           },
           "locations": [
             {
@@ -3812,7 +3801,7 @@
           "ruleId": "ATRUSS-ARCH-005",
           "level": "warning",
           "message": {
-            "text": "Repository max_cyclomatic_complexity (87.0) exceeds policy threshold (20.0)."
+            "text": "Repository max_cyclomatic_complexity (88.0) exceeds policy threshold (20.0)."
           },
           "locations": [
             {
@@ -4979,6 +4968,32 @@
           }
         },
         {
+          "ruleId": "GHSA-26pv-57r2-4g6r",
+          "level": "warning",
+          "message": {
+            "text": "[GHSA-26pv-57r2-4g6r] axios 1.21.1: Vulnerable package axios"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "pnpm-lock.yaml",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 1515,
+                  "endLine": 1515
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "MEDIUM",
+            "category": "vulnerability",
+            "repository": "supabase/mcp"
+          }
+        },
+        {
           "ruleId": "GHSA-3jxr-9vmj-r5cp",
           "level": "warning",
           "message": {
@@ -5369,32 +5384,6 @@
           }
         },
         {
-          "ruleId": "GHSA-c6wh-w8c3-cv3g",
-          "level": "warning",
-          "message": {
-            "text": "[GHSA-c6wh-w8c3-cv3g] glob 10.4.5: Vulnerable package glob"
-          },
-          "locations": [
-            {
-              "physicalLocation": {
-                "artifactLocation": {
-                  "uri": "pnpm-lock.yaml",
-                  "uriBaseId": "%SRCROOT%"
-                },
-                "region": {
-                  "startLine": 1879,
-                  "endLine": 1879
-                }
-              }
-            }
-          ],
-          "properties": {
-            "severity": "MEDIUM",
-            "category": "vulnerability",
-            "repository": "supabase/mcp"
-          }
-        },
-        {
           "ruleId": "GHSA-834v-8h66-3h79",
           "level": "warning",
           "message": {
@@ -5436,6 +5425,32 @@
                 "region": {
                   "startLine": 1899,
                   "endLine": 1899
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "MEDIUM",
+            "category": "vulnerability",
+            "repository": "supabase/mcp"
+          }
+        },
+        {
+          "ruleId": "GHSA-fchq-xxfc-3c5m",
+          "level": "warning",
+          "message": {
+            "text": "[GHSA-fchq-xxfc-3c5m] hono 4.13.19: Vulnerable package hono"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "pnpm-lock.yaml",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 1922,
+                  "endLine": 1922
                 }
               }
             }

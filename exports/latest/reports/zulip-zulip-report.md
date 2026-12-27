@@ -6,34 +6,34 @@ description: Arc42 and Pipeline report for zulip/zulip
 # Repository Architecture Analysis: zulip/zulip
 
 ## Metadata
-- **SHA**: `195f97894e70bf57735ae278d47d9c2eff813591`
+- **SHA**: `c34b9078a0acf58b65bf3f3dd500ac9004468251`
 - **Primary Ecosystem**: Python
 
 ## Quality Metrics
 - **ast_engine**: tree-sitter
-- **avg_cognitive_complexity**: 2.95
+- **avg_cognitive_complexity**: 2.94
 - **avg_cyclomatic_complexity**: 2.73
 - **component_count**: 110
-- **dead_code_count**: 245
+- **dead_code_count**: 246
 - **dead_code_symbols**: 50 entry(ies)
-- **duplication_pct**: 90.31
+- **duplication_pct**: 90.34
 - **file_complexities**: 25 entry(ies)
-- **files_analyzed**: 2077
+- **files_analyzed**: 2080
 - **fitness_passed**: False
 - **fitness_violation_count**: 11
 - **framework**: Django
 - **import_edges**: 100 entry(ies)
-- **loc**: 443099
+- **loc**: 443689
 - **max_cognitive_complexity**: 959
 - **max_cyclomatic_complexity**: 350
-- **sloc**: 352314
-- **test_file_count**: 2308
+- **sloc**: 352832
+- **test_file_count**: 2312
 
 # Architecture: zulip/zulip
 
 ## Context
 - **Repository**: `zulip/zulip`
-- **SHA**: `195f97894e70bf57735ae278d47d9c2eff813591`
+- **SHA**: `c34b9078a0acf58b65bf3f3dd500ac9004468251`
 - **Ecosystem**: Python
 - **Framework**: Django
 
@@ -162,17 +162,17 @@ Showing top 60 representative components out of 110 across 6 module group(s):
 
 ## 6-Dimension Repository Scorecard
 
-- **Overall Grade**: `F` (37.81/100)
-- **Technical Debt Score**: 62.19
-- **Estimated Remediation Effort**: 1116.36h
+- **Overall Grade**: `F` (37.34/100)
+- **Technical Debt Score**: 62.66
+- **Estimated Remediation Effort**: 1123.23h
 
 | Dimension | Grade | Score | Weight | Details |
 | :--- | :---: | :---: | :---: | :--- |
-| Code Quality | `F` | 30.00 | 0.20 | avg_cc=2.73, max_cc=350, duplication=90.31%, dead_code=245 |
-| Dependency Health | `A` | 94.05 | 0.15 | dependencies=664, outdated=0, vulnerable=79, has_lockfile=True |
-| Maintainability | `F` | 0.00 | 0.15 | avg_cognitive=2.95, max_cognitive=959, fitness_violations=11, oversized_files=25 |
-| Pipeline Health | `F` | 48.00 | 0.15 | workflows=11, operational_antipatterns=18, parallel_branches=True |
-| Security | `F` | 0.00 | 0.20 | vulnerabilities=950, secrets=0, pipeline_security_findings=0 |
+| Code Quality | `F` | 30.00 | 0.20 | avg_cc=2.73, max_cc=350, duplication=90.34%, dead_code=246 |
+| Dependency Health | `A` | 93.90 | 0.15 | dependencies=664, outdated=0, vulnerable=81, has_lockfile=True |
+| Maintainability | `F` | 0.00 | 0.15 | avg_cognitive=2.94, max_cognitive=959, fitness_violations=11, oversized_files=25 |
+| Pipeline Health | `F` | 45.00 | 0.15 | workflows=12, operational_antipatterns=19, parallel_branches=True |
+| Security | `F` | 0.00 | 0.20 | vulnerabilities=956, secrets=0, pipeline_security_findings=0 |
 | Test Coverage | `C` | 70.00 | 0.15 | coverage=unavailable, ci_test_job=True, test_files_detected=True |
 
 ## Architecture Fitness & Workspace Boundaries
@@ -185,7 +185,7 @@ Showing top 60 representative components out of 110 across 6 module group(s):
 - **[HIGH] `ATRUSS-ARCH-004` (CIRCULAR_DEPENDENCY)**: Circular dependency detected between architectural components. (Confirmation -> RealmReactivationStatus -> Confirmation)
 - **[HIGH] `ATRUSS-ARCH-004` (CIRCULAR_DEPENDENCY)**: Circular dependency detected between architectural components. (Recipient -> Stream -> Recipient)
 - **[HIGH] `ATRUSS-ARCH-004` (CIRCULAR_DEPENDENCY)**: Circular dependency detected between architectural components. (Recipient -> Subscription -> Recipient)
-- **[MEDIUM] `ATRUSS-ARCH-005` (COMPLEXITY_THRESHOLD)**: Repository duplication_pct (90.31) exceeds policy threshold (15.0).
+- **[MEDIUM] `ATRUSS-ARCH-005` (COMPLEXITY_THRESHOLD)**: Repository duplication_pct (90.34) exceeds policy threshold (15.0).
 - **[MEDIUM] `ATRUSS-ARCH-005` (COMPLEXITY_THRESHOLD)**: Repository max_cognitive_complexity (959.0) exceeds policy threshold (25.0).
 - **[MEDIUM] `ATRUSS-ARCH-005` (COMPLEXITY_THRESHOLD)**: Repository max_cyclomatic_complexity (350.0) exceeds policy threshold (20.0).
 
@@ -194,7 +194,7 @@ Showing top 60 representative components out of 110 across 6 module group(s):
 
 ## Supply Chain Dependencies, Vulnerabilities & Secrets
 
-- **Dependencies Parsed**: 664 | **Vulnerabilities**: 950 | **Secrets**: 0
+- **Dependencies Parsed**: 664 | **Vulnerabilities**: 956 | **Secrets**: 0
 
 ### Known Vulnerabilities (OSV)
 - **[MEDIUM] `GHSA-22wc-j8c9-7gxg`** `filelock` `4.1.1` (fixed: `none`, UNREACHABLE_DORMANT)
@@ -336,102 +336,102 @@ graph TD;
   classDef atlasTarget fill:#005227,stroke:#8bd99b,stroke-width:1.5px,color:#a7f6b6
   classDef atlasAlert fill:#93000a,stroke:#ffb4ab,stroke-width:1.5px,color:#ffdad6
   classDef atlasMore fill:#252a31,stroke:#8d9199,stroke-dasharray:4 4,color:#c3c6cf
-  pipeline_root(["zulip/zulip (11 workflows)"]):::atlasRoot
+  pipeline_root(["zulip/zulip (12 workflows)"]):::atlasRoot
   subgraph sg_grp_0_Scheduled___Manual["Scheduled & Manual (5 workflows · 10 jobs)"]
     direction TB
-    subgraph sg_wf_0_API_Documentation_Update_Check["API Documentation Update Check (2 jobs)"]
+    subgraph sg_wf_1_API_Documentation_Update_Check["API Documentation Update Check (2 jobs)"]
       direction TB
-      wf_0_API_Documentation_Update_Check(["Trigger: API Documentation Update Check"]):::atlasWorkflow
-      job_0_check_feature_level_updated["check-feature-level-updated"]:::atlasJob
-      job_0_notify_if_api_docs_changed["notify-if-api-docs-changed"]:::atlasJob
-      wf_0_API_Documentation_Update_Check --> job_0_check_feature_level_updated
-      job_0_check_feature_level_updated --> job_0_notify_if_api_docs_changed
+      wf_1_API_Documentation_Update_Check(["Trigger: API Documentation Update Check"]):::atlasWorkflow
+      job_1_check_feature_level_updated["check-feature-level-updated"]:::atlasJob
+      job_1_notify_if_api_docs_changed["notify-if-api-docs-changed"]:::atlasJob
+      wf_1_API_Documentation_Update_Check --> job_1_check_feature_level_updated
+      job_1_check_feature_level_updated --> job_1_notify_if_api_docs_changed
     end
-    pipeline_root --> wf_0_API_Documentation_Update_Check
-    subgraph sg_wf_2_Code_scanning["Code scanning (1 jobs)"]
+    pipeline_root --> wf_1_API_Documentation_Update_Check
+    subgraph sg_wf_5_Zulip_production_suite["Zulip production suite (4 jobs)"]
       direction TB
-      wf_2_Code_scanning(["Trigger: Code scanning"]):::atlasWorkflow
-      job_2_CodeQL["CodeQL"]:::atlasJob
-      wf_2_Code_scanning --> job_2_CodeQL
+      wf_5_Zulip_production_suite(["Trigger: Zulip production suite"]):::atlasWorkflow
+      job_5_production_build["production_build"]:::atlasJob
+      job_5_production_install["production_install"]:::atlasJob
+      job_5_production_upgrade["production_upgrade"]:::atlasJob
+      wf_5_Zulip_production_suite --> job_5_production_build
+      job_5_production_build --> job_5_production_install
+      job_5_production_build --> job_5_production_upgrade
     end
-    pipeline_root --> wf_2_Code_scanning
-    subgraph sg_wf_4_Zulip_production_suite["Zulip production suite (4 jobs)"]
+    pipeline_root --> wf_5_Zulip_production_suite
+    subgraph sg_wf_10_Zulip_CI["Zulip CI (2 jobs)"]
       direction TB
-      wf_4_Zulip_production_suite(["Trigger: Zulip production suite"]):::atlasWorkflow
-      job_4_production_build["production_build"]:::atlasJob
-      job_4_production_install["production_install"]:::atlasJob
-      job_4_production_upgrade["production_upgrade"]:::atlasJob
-      wf_4_Zulip_production_suite --> job_4_production_build
-      job_4_production_build --> job_4_production_install
-      job_4_production_build --> job_4_production_upgrade
+      wf_10_Zulip_CI(["Trigger: Zulip CI"]):::atlasWorkflow
+      job_10_tests["tests"]:::atlasJob
+      job_10_required_jobs["required-jobs"]:::atlasJob
+      wf_10_Zulip_CI --> job_10_tests
+      job_10_tests --> job_10_required_jobs
     end
-    pipeline_root --> wf_4_Zulip_production_suite
-    subgraph sg_wf_9_Zulip_CI["Zulip CI (2 jobs)"]
-      direction TB
-      wf_9_Zulip_CI(["Trigger: Zulip CI"]):::atlasWorkflow
-      job_9_tests["tests"]:::atlasJob
-      job_9_required_jobs["required-jobs"]:::atlasJob
-      wf_9_Zulip_CI --> job_9_tests
-      job_9_tests --> job_9_required_jobs
-    end
-    pipeline_root --> wf_9_Zulip_CI
+    pipeline_root --> wf_10_Zulip_CI
   end
-  subgraph sg_grp_1_CI___Verification["CI & Verification (2 workflows · 2 jobs)"]
+  subgraph sg_grp_1_CI___Verification["CI & Verification (3 workflows · 3 jobs)"]
     direction TB
-    subgraph sg_wf_3_Commit_message_lint["Commit message lint (1 jobs)"]
+    subgraph sg_wf_0_Agent_and_workflow_file_changes["Agent and workflow file changes (1 jobs)"]
       direction TB
-      wf_3_Commit_message_lint(["Trigger: Commit message lint"]):::atlasWorkflow
-      job_3_gitlint["gitlint"]:::atlasJob
-      wf_3_Commit_message_lint --> job_3_gitlint
+      wf_0_Agent_and_workflow_file_changes(["Trigger: Agent and workflow file changes"]):::atlasWorkflow
+      job_0_warn_about_agent_and_workflow_changes["warn-about-agent-and-workflow-changes"]:::atlasJob
+      wf_0_Agent_and_workflow_file_changes --> job_0_warn_about_agent_and_workflow_changes
     end
-    pipeline_root --> wf_3_Commit_message_lint
-    subgraph sg_wf_5_Translation_file_changes["Translation file changes (1 jobs)"]
+    pipeline_root --> wf_0_Agent_and_workflow_file_changes
+    subgraph sg_wf_4_Commit_message_lint["Commit message lint (1 jobs)"]
       direction TB
-      wf_5_Translation_file_changes(["Trigger: Translation file changes"]):::atlasWorkflow
-      job_5_warn_about_direct_edits["warn-about-direct-edits"]:::atlasJob
-      wf_5_Translation_file_changes --> job_5_warn_about_direct_edits
+      wf_4_Commit_message_lint(["Trigger: Commit message lint"]):::atlasWorkflow
+      job_4_gitlint["gitlint"]:::atlasJob
+      wf_4_Commit_message_lint --> job_4_gitlint
     end
-    pipeline_root --> wf_5_Translation_file_changes
+    pipeline_root --> wf_4_Commit_message_lint
+    subgraph sg_wf_6_Translation_file_changes["Translation file changes (1 jobs)"]
+      direction TB
+      wf_6_Translation_file_changes(["Trigger: Translation file changes"]):::atlasWorkflow
+      job_6_warn_about_direct_edits["warn-about-direct-edits"]:::atlasJob
+      wf_6_Translation_file_changes --> job_6_warn_about_direct_edits
+    end
+    pipeline_root --> wf_6_Translation_file_changes
   end
   subgraph sg_grp_2_Release___Deploy["Release & Deploy (2 workflows · 3 jobs)"]
     direction TB
-    subgraph sg_wf_7_Update_one_click_apps["Update one click apps (1 jobs)"]
+    subgraph sg_wf_8_Update_one_click_apps["Update one click apps (1 jobs)"]
       direction TB
-      wf_7_Update_one_click_apps(["Trigger: Update one click apps"]):::atlasWorkflow
-      job_7_update_digitalocean_oneclick_app["update-digitalocean-oneclick-app"]:::atlasJob
-      wf_7_Update_one_click_apps --> job_7_update_digitalocean_oneclick_app
+      wf_8_Update_one_click_apps(["Trigger: Update one click apps"]):::atlasWorkflow
+      job_8_update_digitalocean_oneclick_app["update-digitalocean-oneclick-app"]:::atlasJob
+      wf_8_Update_one_click_apps --> job_8_update_digitalocean_oneclick_app
     end
-    pipeline_root --> wf_7_Update_one_click_apps
-    subgraph sg_wf_10_Notify_of_issues_resolved_in_latest_Zulip_Cloud_deploy["Notify of issues resolved in latest Zulip Cloud deploy (2 jobs)"]
+    pipeline_root --> wf_8_Update_one_click_apps
+    subgraph sg_wf_11_Notify_of_issues_resolved_in_latest_Zulip_Cloud_deploy["Notify of issues resolved in latest Zulip Cloud deploy (2 jobs)"]
       direction TB
-      wf_10_Notify_of_issues_resolved_in_latest_Zulip_Cloud_deploy(["Trigger: Notify of issues resolved in latest Zulip Cloud deploy"]):::atlasWorkflow
-      job_10_build_messages["build-messages"]:::atlasJob
-      job_10_send_messages["send-messages"]:::atlasJob
-      wf_10_Notify_of_issues_resolved_in_latest_Zulip_Cloud_deploy --> job_10_build_messages
-      job_10_build_messages --> job_10_send_messages
+      wf_11_Notify_of_issues_resolved_in_latest_Zulip_Cloud_deploy(["Trigger: Notify of issues resolved in latest Zulip Cloud deploy"]):::atlasWorkflow
+      job_11_build_messages["build-messages"]:::atlasJob
+      job_11_send_messages["send-messages"]:::atlasJob
+      wf_11_Notify_of_issues_resolved_in_latest_Zulip_Cloud_deploy --> job_11_build_messages
+      job_11_build_messages --> job_11_send_messages
     end
-    pipeline_root --> wf_10_Notify_of_issues_resolved_in_latest_Zulip_Cloud_deploy
+    pipeline_root --> wf_11_Notify_of_issues_resolved_in_latest_Zulip_Cloud_deploy
   end
   subgraph sg_grp_3_Automation___Other["Automation & Other (1 workflows · 1 jobs)"]
     direction TB
-    subgraph sg_wf_1_Auto_add_general_area_label["Auto add general area label (1 jobs)"]
+    subgraph sg_wf_2_Auto_add_general_area_label["Auto add general area label (1 jobs)"]
       direction TB
-      wf_1_Auto_add_general_area_label(["Trigger: Auto add general area label"]):::atlasWorkflow
-      job_1_add_general_label["add-general-label"]:::atlasJob
-      wf_1_Auto_add_general_area_label --> job_1_add_general_label
+      wf_2_Auto_add_general_area_label(["Trigger: Auto add general area label"]):::atlasWorkflow
+      job_2_add_general_label["add-general-label"]:::atlasJob
+      wf_2_Auto_add_general_area_label --> job_2_add_general_label
     end
-    pipeline_root --> wf_1_Auto_add_general_area_label
+    pipeline_root --> wf_2_Auto_add_general_area_label
   end
   subgraph sg_grp_4_Security___Governance["Security & Governance (1 workflows · 1 jobs)"]
     direction TB
-    subgraph sg_wf_8_GitHub_Actions_Security_Analysis_with_zizmor["GitHub Actions Security Analysis with zizmor (1 jobs)"]
+    subgraph sg_wf_9_GitHub_Actions_Security_Analysis_with_zizmor["GitHub Actions Security Analysis with zizmor (1 jobs)"]
       direction TB
-      wf_8_GitHub_Actions_Security_Analysis_with_zizmor(["Trigger: GitHub Actions Security Analysis with zizmor"]):::atlasWorkflow
-      job_8_zizmor["zizmor"]:::atlasJob
-      wf_8_GitHub_Actions_Security_Analysis_with_zizmor --> job_8_zizmor
+      wf_9_GitHub_Actions_Security_Analysis_with_zizmor(["Trigger: GitHub Actions Security Analysis with zizmor"]):::atlasWorkflow
+      job_9_zizmor["zizmor"]:::atlasJob
+      wf_9_GitHub_Actions_Security_Analysis_with_zizmor --> job_9_zizmor
     end
-    pipeline_root --> wf_8_GitHub_Actions_Security_Analysis_with_zizmor
+    pipeline_root --> wf_9_GitHub_Actions_Security_Analysis_with_zizmor
   end
-  wf_more["+1 more workflows"]:::atlasMore
+  wf_more["+2 more workflows"]:::atlasMore
   pipeline_root --> wf_more
 ```

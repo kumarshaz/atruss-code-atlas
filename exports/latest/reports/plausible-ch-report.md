@@ -6,7 +6,7 @@ description: Arc42 and Pipeline report for plausible/ch
 # Repository Architecture Analysis: plausible/ch
 
 ## Metadata
-- **SHA**: `aebe3b130259ccbc0f592214b05f6ddeff29ac3b`
+- **SHA**: `90beb71fa406881accb6191f3fed2b44de445181`
 - **Primary Ecosystem**: Elixir
 
 ## Quality Metrics
@@ -33,7 +33,7 @@ description: Arc42 and Pipeline report for plausible/ch
 
 ## Context
 - **Repository**: `plausible/ch`
-- **SHA**: `aebe3b130259ccbc0f592214b05f6ddeff29ac3b`
+- **SHA**: `90beb71fa406881accb6191f3fed2b44de445181`
 - **Ecosystem**: Elixir
 - **Framework**: Elixir Mix
 
@@ -160,15 +160,15 @@ flowchart LR
     classDef atlasJob fill:#171c22,stroke:#8d9199,stroke-width:1px,color:#dfe3eb
     classDef atlasTarget fill:#005227,stroke:#8bd99b,stroke-width:1.5px,color:#a7f6b6
     subgraph code_modules["Code Modules"]
-        mod_934dfd50_39f3_4174_b637_0f446bde7066["934dfd50-39f3-4174-b637-0f446bde7066"]:::atlasCategory
+        mod_61600ef7_4db5_424a_85c7_8e668b459f75["61600ef7-4db5-424a-85c7-8e668b459f75"]:::atlasCategory
     end
     subgraph ci_jobs["CI/CD Jobs"]
         job_ci_yml_test["ci.yml#test"]:::atlasJob
     end
-    mod_934dfd50_39f3_4174_b637_0f446bde7066 -->|BUILT_BY| job_ci_yml_test
+    mod_61600ef7_4db5_424a_85c7_8e668b459f75 -->|BUILT_BY| job_ci_yml_test
 ```
 
-- `934dfd50-39f3-4174-b637-0f446bde7066` (code_module) --[BUILT_BY]--> `ci.yml#test` (ci_job)
+- `61600ef7-4db5-424a-85c7-8e668b459f75` (code_module) --[BUILT_BY]--> `ci.yml#test` (ci_job)
 
 
 ## CI/CD Pipeline Topology

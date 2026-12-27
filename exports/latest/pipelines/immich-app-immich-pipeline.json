@@ -1,8 +1,8 @@
 {
   "org": "immich-app",
   "repository": "immich",
-  "sha": "57b42822b1d63d013e46cf47fe9d1dcaf47e54af",
-  "analyzed_at": "2026-12-20T13:14:00Z",
+  "sha": "9fb8ce76f51f86d7d84e876dc7628e8fc3f00278",
+  "analyzed_at": "2026-12-27T14:11:35Z",
   "workflows": [
     {
       "id": "auto-close.yml",
@@ -1917,7 +1917,7 @@
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/prepare-release.yml",
           "start_line": 40,
-          "end_line": 107,
+          "end_line": 108,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         }
       ]
@@ -2178,7 +2178,7 @@
           "id": "server-unit-tests",
           "name": "Test & Lint Server",
           "runner": "ubuntu-latest",
-          "steps_count": 4,
+          "steps_count": 6,
           "needs": [
             "pre-job"
           ]
@@ -2250,7 +2250,7 @@
           "id": "server-medium-tests",
           "name": "Medium Tests (Server)",
           "runner": "ubuntu-latest",
-          "steps_count": 4,
+          "steps_count": 6,
           "needs": [
             "pre-job"
           ]
@@ -2259,7 +2259,7 @@
           "id": "e2e-tests-server-cli",
           "name": "End-to-End Tests (Server & CLI)",
           "runner": "${{ matrix.runner }}",
-          "steps_count": 13,
+          "steps_count": 12,
           "needs": [
             "pre-job"
           ]
@@ -2268,7 +2268,7 @@
           "id": "e2e-tests-web",
           "name": "End-to-End Tests (Web)",
           "runner": "${{ matrix.runner }}",
-          "steps_count": 15,
+          "steps_count": 14,
           "needs": [
             "pre-job"
           ]
@@ -2288,7 +2288,7 @@
           "id": "mobile-unit-tests",
           "name": "Unit Test Mobile",
           "runner": "ubuntu-latest",
-          "steps_count": 8,
+          "steps_count": 6,
           "needs": [
             "pre-job"
           ]
@@ -2331,14 +2331,14 @@
           "id": "generated-api-up-to-date",
           "name": "OpenAPI Clients",
           "runner": "ubuntu-latest",
-          "steps_count": 8,
+          "steps_count": 11,
           "needs": []
         },
         {
           "id": "sql-schema-up-to-date",
           "name": "SQL Schema Checks",
           "runner": "ubuntu-latest",
-          "steps_count": 15,
+          "steps_count": 17,
           "needs": []
         }
       ],
@@ -2515,7 +2515,7 @@
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/test.yml",
           "start_line": 189,
-          "end_line": 218,
+          "end_line": 231,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         },
         {
@@ -2525,8 +2525,8 @@
           "message": "Job 'cli-unit-tests' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/test.yml",
-          "start_line": 220,
-          "end_line": 250,
+          "start_line": 233,
+          "end_line": 263,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         },
         {
@@ -2536,8 +2536,8 @@
           "message": "Job 'cli-unit-tests-win' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/test.yml",
-          "start_line": 252,
-          "end_line": 295,
+          "start_line": 265,
+          "end_line": 308,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         },
         {
@@ -2547,8 +2547,8 @@
           "message": "Job 'web-lint' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/test.yml",
-          "start_line": 297,
-          "end_line": 334,
+          "start_line": 310,
+          "end_line": 347,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         },
         {
@@ -2558,8 +2558,8 @@
           "message": "Job 'web-unit-tests' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/test.yml",
-          "start_line": 336,
-          "end_line": 366,
+          "start_line": 349,
+          "end_line": 379,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         },
         {
@@ -2569,8 +2569,8 @@
           "message": "Job 'web-medium-tests' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/test.yml",
-          "start_line": 368,
-          "end_line": 408,
+          "start_line": 381,
+          "end_line": 421,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         },
         {
@@ -2580,8 +2580,8 @@
           "message": "Job 'i18n-tests' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/test.yml",
-          "start_line": 409,
-          "end_line": 456,
+          "start_line": 422,
+          "end_line": 469,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         },
         {
@@ -2591,8 +2591,8 @@
           "message": "Job 'e2e-tests-lint' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/test.yml",
-          "start_line": 457,
-          "end_line": 488,
+          "start_line": 470,
+          "end_line": 501,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         },
         {
@@ -2602,8 +2602,8 @@
           "message": "Job 'server-medium-tests' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/test.yml",
-          "start_line": 490,
-          "end_line": 524,
+          "start_line": 503,
+          "end_line": 540,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         },
         {
@@ -2613,8 +2613,8 @@
           "message": "Job 'e2e-tests-server-cli' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/test.yml",
-          "start_line": 526,
-          "end_line": 619,
+          "start_line": 542,
+          "end_line": 630,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         },
         {
@@ -2624,8 +2624,8 @@
           "message": "Job 'e2e-tests-web' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/test.yml",
-          "start_line": 621,
-          "end_line": 728,
+          "start_line": 632,
+          "end_line": 734,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         },
         {
@@ -2635,8 +2635,8 @@
           "message": "Job 'success-check-e2e' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/test.yml",
-          "start_line": 730,
-          "end_line": 739,
+          "start_line": 736,
+          "end_line": 745,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         },
         {
@@ -2646,8 +2646,8 @@
           "message": "Job 'mobile-unit-tests' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/test.yml",
-          "start_line": 740,
-          "end_line": 800,
+          "start_line": 746,
+          "end_line": 779,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         },
         {
@@ -2657,8 +2657,8 @@
           "message": "Job 'ml-unit-tests' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/test.yml",
-          "start_line": 802,
-          "end_line": 830,
+          "start_line": 781,
+          "end_line": 809,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         },
         {
@@ -2668,8 +2668,8 @@
           "message": "Job 'e2e-tests-ml' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/test.yml",
-          "start_line": 832,
-          "end_line": 920,
+          "start_line": 811,
+          "end_line": 899,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         },
         {
@@ -2679,8 +2679,8 @@
           "message": "Job 'github-files-formatting' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/test.yml",
-          "start_line": 921,
-          "end_line": 955,
+          "start_line": 900,
+          "end_line": 934,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         },
         {
@@ -2690,8 +2690,8 @@
           "message": "Job 'shellcheck' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/test.yml",
-          "start_line": 957,
-          "end_line": 978,
+          "start_line": 936,
+          "end_line": 957,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         },
         {
@@ -2701,8 +2701,8 @@
           "message": "Job 'generated-api-up-to-date' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/test.yml",
-          "start_line": 979,
-          "end_line": 1031,
+          "start_line": 958,
+          "end_line": 1020,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         },
         {
@@ -2712,8 +2712,8 @@
           "message": "Job 'sql-schema-up-to-date' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/test.yml",
-          "start_line": 1032,
-          "end_line": 1133,
+          "start_line": 1021,
+          "end_line": 1125,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         }
       ]

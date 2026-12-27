@@ -6,7 +6,7 @@ description: Arc42 and Pipeline report for TryGhost/docker-library-ghost
 # Repository Architecture Analysis: TryGhost/docker-library-ghost
 
 ## Metadata
-- **SHA**: `ecef7c6dccadd1658135b7056ca0721142e14a6b`
+- **SHA**: `99f4e2655feb231e78ab43692cba9da0eb8eb6fb`
 - **Primary Ecosystem**: Container / Helm / IaC
 
 ## Quality Metrics
@@ -32,7 +32,7 @@ description: Arc42 and Pipeline report for TryGhost/docker-library-ghost
 
 ## Context
 - **Repository**: `TryGhost/docker-library-ghost`
-- **SHA**: `ecef7c6dccadd1658135b7056ca0721142e14a6b`
+- **SHA**: `99f4e2655feb231e78ab43692cba9da0eb8eb6fb`
 - **Ecosystem**: Container / Helm / IaC
 - **Framework**: Container
 
@@ -85,7 +85,7 @@ flowchart LR
     classDef atlasJob fill:#171c22,stroke:#8d9199,stroke-width:1px,color:#dfe3eb
     classDef atlasTarget fill:#005227,stroke:#8bd99b,stroke-width:1.5px,color:#a7f6b6
     subgraph code_modules["Code Modules"]
-        mod_55e35993_2f71_4f24_9e26_ccb701039568["55e35993-2f71-4f24-9e26-ccb701039568"]:::atlasCategory
+        mod_42281c4f_a816_4219_a9ac_24a9939fe749["42281c4f-a816-4219-a9ac-24a9939fe749"]:::atlasCategory
         mod_6_next_alpine3_24["6-next/alpine3.24"]:::atlasCategory
         mod_6_next_trixie["6-next/trixie"]:::atlasCategory
         mod_6_alpine3_24["6/alpine3.24"]:::atlasCategory
@@ -98,7 +98,7 @@ flowchart LR
         art_6_bookworm_Dockerfile["6/bookworm/Dockerfile"]:::atlasWorkflow
         art_Dockerfile_template["Dockerfile.template"]:::atlasWorkflow
     end
-    mod_55e35993_2f71_4f24_9e26_ccb701039568 -->|PACKAGED_BY| art_Dockerfile_template
+    mod_42281c4f_a816_4219_a9ac_24a9939fe749 -->|PACKAGED_BY| art_Dockerfile_template
     mod_6_next_alpine3_24 -->|PACKAGED_BY| art_6_next_alpine3_24_Dockerfile
     mod_6_next_alpine3_24 -->|PACKAGED_BY| art_6_alpine3_24_Dockerfile
     mod_6_next_trixie -->|PACKAGED_BY| art_6_next_trixie_Dockerfile
@@ -108,7 +108,7 @@ flowchart LR
     mod_6_bookworm -->|PACKAGED_BY| art_Dockerfile_template
 ```
 
-- `55e35993-2f71-4f24-9e26-ccb701039568` (code_module) --[PACKAGED_BY]--> `Dockerfile.template` (container)
+- `42281c4f-a816-4219-a9ac-24a9939fe749` (code_module) --[PACKAGED_BY]--> `Dockerfile.template` (container)
 - `6-next/alpine3.24` (code_module) --[PACKAGED_BY]--> `6-next/alpine3.24/Dockerfile` (container)
 - `6-next/alpine3.24` (code_module) --[PACKAGED_BY]--> `6/alpine3.24/Dockerfile` (container)
 - `6-next/trixie` (code_module) --[PACKAGED_BY]--> `6-next/trixie/Dockerfile` (container)

@@ -2,7 +2,7 @@
   "$schema": "http://cyclonedx.org/schema/bom-1.6.schema.json",
   "bomFormat": "CycloneDX",
   "specVersion": "1.6",
-  "serialNumber": "urn:uuid:22c523b1-ffae-43cc-bb81-95d3b2e929ca",
+  "serialNumber": "urn:uuid:2dae94ca-ab0d-4c93-8415-bb72703f90c9",
   "version": 1,
   "metadata": {
     "tools": {
@@ -16,9 +16,9 @@
     },
     "component": {
       "type": "application",
-      "bom-ref": "pkg:github/supabase/edge-runtime@3f1966ee823f6aa65df54668859afd386dab6ff7",
+      "bom-ref": "pkg:github/supabase/edge-runtime@d6a03c0c95ee37a319be1c2c652d7e96f7c0f16a",
       "name": "supabase/edge-runtime",
-      "version": "3f1966ee823f6aa65df54668859afd386dab6ff7"
+      "version": "d6a03c0c95ee37a319be1c2c652d7e96f7c0f16a"
     }
   },
   "components": [
@@ -27911,7 +27911,7 @@
   ],
   "dependencies": [
     {
-      "ref": "pkg:github/supabase/edge-runtime@3f1966ee823f6aa65df54668859afd386dab6ff7",
+      "ref": "pkg:github/supabase/edge-runtime@d6a03c0c95ee37a319be1c2c652d7e96f7c0f16a",
       "dependsOn": [
         "pkg:cargo/aead-gcm-stream@0.4",
         "pkg:cargo/aes",
@@ -36906,39 +36906,6 @@
       ]
     },
     {
-      "id": "GHSA-c6wh-w8c3-cv3g",
-      "source": {
-        "name": "OSV",
-        "url": "https://osv.dev/vulnerability/GHSA-c6wh-w8c3-cv3g"
-      },
-      "ratings": [
-        {
-          "severity": "medium"
-        }
-      ],
-      "affects": [
-        {
-          "ref": "pkg:npm/glob@7.2.3",
-          "versions": [
-            {
-              "version": "7.2.3",
-              "status": "affected"
-            }
-          ]
-        }
-      ],
-      "properties": [
-        {
-          "name": "atruss:reachability",
-          "value": "UNREACHABLE_DORMANT"
-        },
-        {
-          "name": "atruss:manifest_file",
-          "value": "k6/package-lock.json"
-        }
-      ]
-    },
-    {
       "id": "GHSA-c83g-rgw3-j3cx",
       "source": {
         "name": "OSV",
@@ -37700,6 +37667,39 @@
         {
           "name": "atruss:manifest_file",
           "value": "ext/ai/Cargo.toml"
+        }
+      ]
+    },
+    {
+      "id": "GHSA-fchq-xxfc-3c5m",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/GHSA-fchq-xxfc-3c5m"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:npm/hono@4.7.2",
+          "versions": [
+            {
+              "version": "4.7.2",
+              "status": "affected"
+            }
+          ]
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "REACHABLE_FROM_RUNTIME"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "crates/base/test_cases/commonjs-hono-websocket/package.json"
         }
       ]
     },

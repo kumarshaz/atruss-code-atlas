@@ -173,7 +173,7 @@ Showing top 60 representative components out of 250 across 6 module group(s):
 
 - **Overall Grade**: `C` (75.25/100)
 - **Technical Debt Score**: 24.75
-- **Estimated Remediation Effort**: 55.19h
+- **Estimated Remediation Effort**: 56.19h
 
 | Dimension | Grade | Score | Weight | Details |
 | :--- | :---: | :---: | :---: | :--- |
@@ -181,12 +181,12 @@ Showing top 60 representative components out of 250 across 6 module group(s):
 | Dependency Health | `A` | 98.32 | 0.15 | dependencies=477, outdated=0, vulnerable=16, has_lockfile=True |
 | Maintainability | `A` | 100.00 | 0.15 | avg_cognitive=0.00, max_cognitive=0, fitness_violations=0, oversized_files=0 |
 | Pipeline Health | `A` | 100.00 | 0.15 | workflows=2, operational_antipatterns=0, parallel_branches=False |
-| Security | `F` | 0.00 | 0.20 | vulnerabilities=46, secrets=0, pipeline_security_findings=2 |
+| Security | `F` | 0.00 | 0.20 | vulnerabilities=47, secrets=0, pipeline_security_findings=2 |
 | Test Coverage | `C` | 70.00 | 0.15 | coverage=unavailable, ci_test_job=False, test_files_detected=True |
 
 ## Supply Chain Dependencies, Vulnerabilities & Secrets
 
-- **Dependencies Parsed**: 477 | **Vulnerabilities**: 46 | **Secrets**: 0
+- **Dependencies Parsed**: 477 | **Vulnerabilities**: 47 | **Secrets**: 0
 
 ### Known Vulnerabilities (OSV)
 - **[MEDIUM] `GHSA-2883-xcg3-v3hh`** `js-yaml` `4.1.1` (fixed: `none`, UNREACHABLE_DORMANT)
@@ -200,6 +200,7 @@ Showing top 60 representative components out of 250 across 6 module group(s):
 - **[MEDIUM] `GHSA-4x5r-pxfx-6jf8`** `@babel/core` `7.29.0` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-52cp-r559-cp3m`** `js-yaml` `4.1.1` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-5p4m-2wfm-xmqj`** `js-yaml` `4.1.1` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-67xj-gfww-g738`** `postcss-selector-parser` `7.1.1` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-68fv-2mgg-jv7q`** `source-map-js` `1.2.1` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-6g55-p6wh-862q`** `postcss` `8.5.8` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-6j4f-fj2g-mc7p`** `brace-expansion` `1.1.12` (fixed: `none`, UNREACHABLE_DORMANT)
@@ -228,7 +229,6 @@ Showing top 60 representative components out of 250 across 6 module group(s):
 - **[MEDIUM] `GHSA-rj75-hqrm-r3gf`** `postcss-selector-parser` `7.1.1` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-v2hh-gcrm-f6hx`** `fast-uri` `3.1.0` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-v39h-62p7-jpjc`** `fast-uri` `3.1.0` (fixed: `none`, UNREACHABLE_DORMANT)
-- **[MEDIUM] `GHSA-w3gc-668g-rf8f`** `cross-spawn` `7.0.6` (fixed: `none`, UNREACHABLE_DORMANT)
 
 ### Inventory Sample
 - `rubocop-discourse` `*` (gem, `Gemfile`)
@@ -273,18 +273,18 @@ flowchart LR
     classDef atlasJob fill:#171c22,stroke:#8d9199,stroke-width:1px,color:#dfe3eb
     classDef atlasTarget fill:#005227,stroke:#8bd99b,stroke-width:1.5px,color:#a7f6b6
     subgraph code_modules["Code Modules"]
-        mod_8227b02c_e698_45db_8d31_779b8ea0487d["8227b02c-e698-45db-8d31-779b8ea0487d"]:::atlasCategory
+        mod_def77a79_0fed_45e4_ae4d_efa1b8d80be9["def77a79-0fed-45e4-ae4d-efa1b8d80be9"]:::atlasCategory
     end
     subgraph ci_jobs["CI/CD Jobs"]
         job_d_compat_branch_yml_ci["d-compat-branch.yml#ci"]:::atlasJob
         job_discourse_plugin_yml_ci["discourse-plugin.yml#ci"]:::atlasJob
     end
-    mod_8227b02c_e698_45db_8d31_779b8ea0487d -->|BUILT_BY| job_d_compat_branch_yml_ci
-    mod_8227b02c_e698_45db_8d31_779b8ea0487d -->|BUILT_BY| job_discourse_plugin_yml_ci
+    mod_def77a79_0fed_45e4_ae4d_efa1b8d80be9 -->|BUILT_BY| job_d_compat_branch_yml_ci
+    mod_def77a79_0fed_45e4_ae4d_efa1b8d80be9 -->|BUILT_BY| job_discourse_plugin_yml_ci
 ```
 
-- `8227b02c-e698-45db-8d31-779b8ea0487d` (code_module) --[BUILT_BY]--> `d-compat-branch.yml#ci` (ci_job)
-- `8227b02c-e698-45db-8d31-779b8ea0487d` (code_module) --[BUILT_BY]--> `discourse-plugin.yml#ci` (ci_job)
+- `def77a79-0fed-45e4-ae4d-efa1b8d80be9` (code_module) --[BUILT_BY]--> `d-compat-branch.yml#ci` (ci_job)
+- `def77a79-0fed-45e4-ae4d-efa1b8d80be9` (code_module) --[BUILT_BY]--> `discourse-plugin.yml#ci` (ci_job)
 
 
 ## CI/CD Pipeline Topology

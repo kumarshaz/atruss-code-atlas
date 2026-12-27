@@ -6,7 +6,7 @@ description: Arc42 and Pipeline report for appwrite/mcp
 # Repository Architecture Analysis: appwrite/mcp
 
 ## Metadata
-- **SHA**: `60b2231a4c48deee813859e4cd1869f842eaff09`
+- **SHA**: `243f9064a5e0086e066f71672ff2bd8e76976a65`
 - **Primary Ecosystem**: Rust
 
 ## Quality Metrics
@@ -23,17 +23,17 @@ description: Arc42 and Pipeline report for appwrite/mcp
 - **fitness_violation_count**: 0
 - **framework**: Axum / Actix / Rocket
 - **import_edges**: 0 entry(ies)
-- **loc**: 11213
+- **loc**: 11681
 - **max_cognitive_complexity**: 0
 - **max_cyclomatic_complexity**: 0
-- **sloc**: 10797
+- **sloc**: 11237
 - **test_file_count**: 20
 
 # Architecture: appwrite/mcp
 
 ## Context
 - **Repository**: `appwrite/mcp`
-- **SHA**: `60b2231a4c48deee813859e4cd1869f842eaff09`
+- **SHA**: `243f9064a5e0086e066f71672ff2bd8e76976a65`
 - **Ecosystem**: Rust
 - **Framework**: Axum / Actix / Rocket
 
@@ -193,7 +193,7 @@ flowchart LR
     classDef atlasJob fill:#171c22,stroke:#8d9199,stroke-width:1px,color:#dfe3eb
     classDef atlasTarget fill:#005227,stroke:#8bd99b,stroke-width:1.5px,color:#a7f6b6
     subgraph code_modules["Code Modules"]
-        mod_c41e8184_bef2_421b_95d1_93ce1cf0b281["c41e8184-bef2-421b-95d1-93ce1cf0b281"]:::atlasCategory
+        mod_fecc5a2e_3687_4c31_8b2b_1a9cf3d5668b["fecc5a2e-3687-4c31-8b2b-1a9cf3d5668b"]:::atlasCategory
     end
     subgraph build_artifacts["Build Artifacts / Containers"]
         art_Dockerfile["Dockerfile"]:::atlasWorkflow
@@ -215,22 +215,22 @@ flowchart LR
         job_staging_yml_deploy["staging.yml#deploy"]:::atlasJob
         job_update_docs_index_yml_update["update-docs-index.yml#update"]:::atlasJob
     end
-    mod_c41e8184_bef2_421b_95d1_93ce1cf0b281 -->|BUILT_BY| job_ci_yml_coverage
-    mod_c41e8184_bef2_421b_95d1_93ce1cf0b281 -->|BUILT_BY| job_ci_yml_dependencies
-    mod_c41e8184_bef2_421b_95d1_93ce1cf0b281 -->|BUILT_BY| job_ci_yml_docker
-    mod_c41e8184_bef2_421b_95d1_93ce1cf0b281 -->|BUILT_BY| job_ci_yml_tests
-    mod_c41e8184_bef2_421b_95d1_93ce1cf0b281 -->|BUILT_BY| job_ci_yml_workflows
-    mod_c41e8184_bef2_421b_95d1_93ce1cf0b281 -->|BUILT_BY| job_production_yml_build
-    mod_c41e8184_bef2_421b_95d1_93ce1cf0b281 -->|BUILT_BY| job_publish_yml_wheels
-    mod_c41e8184_bef2_421b_95d1_93ce1cf0b281 -->|BUILT_BY| job_rust_quality_yml_mutations
-    mod_c41e8184_bef2_421b_95d1_93ce1cf0b281 -->|BUILT_BY| job_rust_quality_yml_size
-    mod_c41e8184_bef2_421b_95d1_93ce1cf0b281 -->|BUILT_BY| job_staging_yml_build
-    mod_c41e8184_bef2_421b_95d1_93ce1cf0b281 -->|BUILT_BY| job_update_docs_index_yml_update
-    mod_c41e8184_bef2_421b_95d1_93ce1cf0b281 -->|DEPLOYED_BY| job_production_yml_deploy
-    mod_c41e8184_bef2_421b_95d1_93ce1cf0b281 -->|DEPLOYED_BY| job_publish_yml_publish
-    mod_c41e8184_bef2_421b_95d1_93ce1cf0b281 -->|DEPLOYED_BY| job_publish_yml_publish_mcp_registry
-    mod_c41e8184_bef2_421b_95d1_93ce1cf0b281 -->|DEPLOYED_BY| job_staging_yml_deploy
-    mod_c41e8184_bef2_421b_95d1_93ce1cf0b281 -->|PACKAGED_BY| art_Dockerfile
+    mod_fecc5a2e_3687_4c31_8b2b_1a9cf3d5668b -->|BUILT_BY| job_ci_yml_coverage
+    mod_fecc5a2e_3687_4c31_8b2b_1a9cf3d5668b -->|BUILT_BY| job_ci_yml_dependencies
+    mod_fecc5a2e_3687_4c31_8b2b_1a9cf3d5668b -->|BUILT_BY| job_ci_yml_docker
+    mod_fecc5a2e_3687_4c31_8b2b_1a9cf3d5668b -->|BUILT_BY| job_ci_yml_tests
+    mod_fecc5a2e_3687_4c31_8b2b_1a9cf3d5668b -->|BUILT_BY| job_ci_yml_workflows
+    mod_fecc5a2e_3687_4c31_8b2b_1a9cf3d5668b -->|BUILT_BY| job_production_yml_build
+    mod_fecc5a2e_3687_4c31_8b2b_1a9cf3d5668b -->|BUILT_BY| job_publish_yml_wheels
+    mod_fecc5a2e_3687_4c31_8b2b_1a9cf3d5668b -->|BUILT_BY| job_rust_quality_yml_mutations
+    mod_fecc5a2e_3687_4c31_8b2b_1a9cf3d5668b -->|BUILT_BY| job_rust_quality_yml_size
+    mod_fecc5a2e_3687_4c31_8b2b_1a9cf3d5668b -->|BUILT_BY| job_staging_yml_build
+    mod_fecc5a2e_3687_4c31_8b2b_1a9cf3d5668b -->|BUILT_BY| job_update_docs_index_yml_update
+    mod_fecc5a2e_3687_4c31_8b2b_1a9cf3d5668b -->|DEPLOYED_BY| job_production_yml_deploy
+    mod_fecc5a2e_3687_4c31_8b2b_1a9cf3d5668b -->|DEPLOYED_BY| job_publish_yml_publish
+    mod_fecc5a2e_3687_4c31_8b2b_1a9cf3d5668b -->|DEPLOYED_BY| job_publish_yml_publish_mcp_registry
+    mod_fecc5a2e_3687_4c31_8b2b_1a9cf3d5668b -->|DEPLOYED_BY| job_staging_yml_deploy
+    mod_fecc5a2e_3687_4c31_8b2b_1a9cf3d5668b -->|PACKAGED_BY| art_Dockerfile
     art_Dockerfile -->|BUILT_BY| job_production_yml_build
     art_Dockerfile -->|BUILT_BY| job_staging_yml_build
     art_Dockerfile -->|DEPLOYED_BY| job_production_yml_deploy
@@ -239,22 +239,22 @@ flowchart LR
     art_Dockerfile -->|DEPLOYED_BY| job_staging_yml_deploy
 ```
 
-- `c41e8184-bef2-421b-95d1-93ce1cf0b281` (code_module) --[BUILT_BY]--> `ci.yml#coverage` (ci_job)
-- `c41e8184-bef2-421b-95d1-93ce1cf0b281` (code_module) --[BUILT_BY]--> `ci.yml#dependencies` (ci_job)
-- `c41e8184-bef2-421b-95d1-93ce1cf0b281` (code_module) --[BUILT_BY]--> `ci.yml#docker` (ci_job)
-- `c41e8184-bef2-421b-95d1-93ce1cf0b281` (code_module) --[BUILT_BY]--> `ci.yml#tests` (ci_job)
-- `c41e8184-bef2-421b-95d1-93ce1cf0b281` (code_module) --[BUILT_BY]--> `ci.yml#workflows` (ci_job)
-- `c41e8184-bef2-421b-95d1-93ce1cf0b281` (code_module) --[BUILT_BY]--> `production.yml#build` (ci_job)
-- `c41e8184-bef2-421b-95d1-93ce1cf0b281` (code_module) --[BUILT_BY]--> `publish.yml#wheels` (ci_job)
-- `c41e8184-bef2-421b-95d1-93ce1cf0b281` (code_module) --[BUILT_BY]--> `rust-quality.yml#mutations` (ci_job)
-- `c41e8184-bef2-421b-95d1-93ce1cf0b281` (code_module) --[BUILT_BY]--> `rust-quality.yml#size` (ci_job)
-- `c41e8184-bef2-421b-95d1-93ce1cf0b281` (code_module) --[BUILT_BY]--> `staging.yml#build` (ci_job)
-- `c41e8184-bef2-421b-95d1-93ce1cf0b281` (code_module) --[BUILT_BY]--> `update-docs-index.yml#update` (ci_job)
-- `c41e8184-bef2-421b-95d1-93ce1cf0b281` (code_module) --[DEPLOYED_BY]--> `production.yml#deploy` (ci_job)
-- `c41e8184-bef2-421b-95d1-93ce1cf0b281` (code_module) --[DEPLOYED_BY]--> `publish.yml#publish` (ci_job)
-- `c41e8184-bef2-421b-95d1-93ce1cf0b281` (code_module) --[DEPLOYED_BY]--> `publish.yml#publish-mcp-registry` (ci_job)
-- `c41e8184-bef2-421b-95d1-93ce1cf0b281` (code_module) --[DEPLOYED_BY]--> `staging.yml#deploy` (ci_job)
-- `c41e8184-bef2-421b-95d1-93ce1cf0b281` (code_module) --[PACKAGED_BY]--> `Dockerfile` (container)
+- `fecc5a2e-3687-4c31-8b2b-1a9cf3d5668b` (code_module) --[BUILT_BY]--> `ci.yml#coverage` (ci_job)
+- `fecc5a2e-3687-4c31-8b2b-1a9cf3d5668b` (code_module) --[BUILT_BY]--> `ci.yml#dependencies` (ci_job)
+- `fecc5a2e-3687-4c31-8b2b-1a9cf3d5668b` (code_module) --[BUILT_BY]--> `ci.yml#docker` (ci_job)
+- `fecc5a2e-3687-4c31-8b2b-1a9cf3d5668b` (code_module) --[BUILT_BY]--> `ci.yml#tests` (ci_job)
+- `fecc5a2e-3687-4c31-8b2b-1a9cf3d5668b` (code_module) --[BUILT_BY]--> `ci.yml#workflows` (ci_job)
+- `fecc5a2e-3687-4c31-8b2b-1a9cf3d5668b` (code_module) --[BUILT_BY]--> `production.yml#build` (ci_job)
+- `fecc5a2e-3687-4c31-8b2b-1a9cf3d5668b` (code_module) --[BUILT_BY]--> `publish.yml#wheels` (ci_job)
+- `fecc5a2e-3687-4c31-8b2b-1a9cf3d5668b` (code_module) --[BUILT_BY]--> `rust-quality.yml#mutations` (ci_job)
+- `fecc5a2e-3687-4c31-8b2b-1a9cf3d5668b` (code_module) --[BUILT_BY]--> `rust-quality.yml#size` (ci_job)
+- `fecc5a2e-3687-4c31-8b2b-1a9cf3d5668b` (code_module) --[BUILT_BY]--> `staging.yml#build` (ci_job)
+- `fecc5a2e-3687-4c31-8b2b-1a9cf3d5668b` (code_module) --[BUILT_BY]--> `update-docs-index.yml#update` (ci_job)
+- `fecc5a2e-3687-4c31-8b2b-1a9cf3d5668b` (code_module) --[DEPLOYED_BY]--> `production.yml#deploy` (ci_job)
+- `fecc5a2e-3687-4c31-8b2b-1a9cf3d5668b` (code_module) --[DEPLOYED_BY]--> `publish.yml#publish` (ci_job)
+- `fecc5a2e-3687-4c31-8b2b-1a9cf3d5668b` (code_module) --[DEPLOYED_BY]--> `publish.yml#publish-mcp-registry` (ci_job)
+- `fecc5a2e-3687-4c31-8b2b-1a9cf3d5668b` (code_module) --[DEPLOYED_BY]--> `staging.yml#deploy` (ci_job)
+- `fecc5a2e-3687-4c31-8b2b-1a9cf3d5668b` (code_module) --[PACKAGED_BY]--> `Dockerfile` (container)
 - `Dockerfile` (container) --[BUILT_BY]--> `production.yml#build` (ci_job)
 - `Dockerfile` (container) --[BUILT_BY]--> `staging.yml#build` (ci_job)
 - `Dockerfile` (container) --[DEPLOYED_BY]--> `production.yml#deploy` (ci_job)

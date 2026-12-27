@@ -6,7 +6,7 @@ description: Arc42 and Pipeline report for mastodon/mastodon
 # Repository Architecture Analysis: mastodon/mastodon
 
 ## Metadata
-- **SHA**: `404178eb7d9a31ea55464c1811dff2eb26fcafe5`
+- **SHA**: `aa681189f3ef03f319cdb8674c3bdb623f6da4f1`
 - **Primary Ecosystem**: Ruby
 
 ## Quality Metrics
@@ -18,22 +18,22 @@ description: Arc42 and Pipeline report for mastodon/mastodon
 - **dead_code_symbols**: 0 entry(ies)
 - **duplication_pct**: 0.43
 - **file_complexities**: 9 entry(ies)
-- **files_analyzed**: 3394
+- **files_analyzed**: 3396
 - **fitness_passed**: False
 - **fitness_violation_count**: 2
 - **framework**: Ruby on Rails
 - **import_edges**: 40 entry(ies)
-- **loc**: 199260
+- **loc**: 199363
 - **max_cognitive_complexity**: 287
 - **max_cyclomatic_complexity**: 110
-- **sloc**: 149187
+- **sloc**: 149264
 - **test_file_count**: 34
 
 # Architecture: mastodon/mastodon
 
 ## Context
 - **Repository**: `mastodon/mastodon`
-- **SHA**: `404178eb7d9a31ea55464c1811dff2eb26fcafe5`
+- **SHA**: `aa681189f3ef03f319cdb8674c3bdb623f6da4f1`
 - **Ecosystem**: Ruby
 - **Framework**: Ruby on Rails
 
@@ -138,7 +138,7 @@ Showing top 60 representative components out of 255 across 3 module group(s):
 
 - **Overall Grade**: `F` (48.81/100)
 - **Technical Debt Score**: 51.19
-- **Estimated Remediation Effort**: 146.38h
+- **Estimated Remediation Effort**: 148.38h
 
 | Dimension | Grade | Score | Weight | Details |
 | :--- | :---: | :---: | :---: | :--- |
@@ -146,7 +146,7 @@ Showing top 60 representative components out of 255 across 3 module group(s):
 | Dependency Health | `B` | 81.85 | 0.15 | dependencies=317, outdated=0, vulnerable=20, has_lockfile=False |
 | Maintainability | `F` | 33.00 | 0.15 | avg_cognitive=14.35, max_cognitive=287, fitness_violations=2, oversized_files=1 |
 | Pipeline Health | `F` | 55.00 | 0.15 | workflows=19, operational_antipatterns=11, parallel_branches=True |
-| Security | `F` | 0.00 | 0.20 | vulnerabilities=94, secrets=4, pipeline_security_findings=14 |
+| Security | `F` | 0.00 | 0.20 | vulnerabilities=94, secrets=4, pipeline_security_findings=15 |
 | Test Coverage | `C` | 70.00 | 0.15 | coverage=unavailable, ci_test_job=True, test_files_detected=True |
 
 ## Architecture Fitness & Workspace Boundaries
@@ -207,7 +207,7 @@ Showing top 60 representative components out of 255 across 3 module group(s):
 - **[HIGH] `ATRUSS-SEC-005`** at `.env.development:2` (`ACTIVE_RECORD_ENCRYPTION_DETERMINISTIC_KEY=fkSx***REDACTED***`)
 - **[HIGH] `ATRUSS-SEC-005`** at `.env.development:3` (`ACTIVE_RECORD_ENCRYPTION_KEY_DERIVATION_SALT=r0hv***REDACTED***`)
 - **[HIGH] `ATRUSS-SEC-005`** at `.env.development:4` (`ACTIVE_RECORD_ENCRYPTION_PRIMARY_KEY=PhdF***REDACTED***`)
-- **[HIGH] `ATRUSS-SEC-005`** at `app/javascript/mastodon/locales/th.json:412` (`"keyboard_shortcuts.toggle_hidden": "แสดง***REDACTED***",`)
+- **[HIGH] `ATRUSS-SEC-005`** at `app/javascript/mastodon/locales/th.json:403` (`"keyboard_shortcuts.toggle_hidden": "แสดง***REDACTED***",`)
 
 ### Inventory Sample
 - `active_model_serializers` `0.10` (gem, `Gemfile`)
@@ -253,7 +253,7 @@ flowchart LR
     classDef atlasTarget fill:#005227,stroke:#8bd99b,stroke-width:1.5px,color:#a7f6b6
     subgraph code_modules["Code Modules"]
         mod__devcontainer[".devcontainer"]:::atlasCategory
-        mod_df3e1009_7298_4fcd_9dcf_dc85ef2d9907["df3e1009-7298-4fcd-9dcf-dc85ef2d9907"]:::atlasCategory
+        mod_ad88c819_ddba_4a4c_9374_508b05cfc957["ad88c819-ddba-4a4c-9374-508b05cfc957"]:::atlasCategory
         mod_streaming["streaming"]:::atlasCategory
     end
     subgraph build_artifacts["Build Artifacts / Containers"]
@@ -268,10 +268,10 @@ flowchart LR
         job_test_ruby_yml_test_e2e["test-ruby.yml#test-e2e"]:::atlasJob
     end
     mod__devcontainer -->|PACKAGED_BY| art__devcontainer_Dockerfile
-    mod_df3e1009_7298_4fcd_9dcf_dc85ef2d9907 -->|BUILT_BY| job_build_container_image_yml_build_image
-    mod_df3e1009_7298_4fcd_9dcf_dc85ef2d9907 -->|PACKAGED_BY| art_____inputs_file_to_build___
-    mod_df3e1009_7298_4fcd_9dcf_dc85ef2d9907 -->|PACKAGED_BY| art_Dockerfile
-    mod_df3e1009_7298_4fcd_9dcf_dc85ef2d9907 -->|PACKAGED_BY| art_docker_compose_yml
+    mod_ad88c819_ddba_4a4c_9374_508b05cfc957 -->|BUILT_BY| job_build_container_image_yml_build_image
+    mod_ad88c819_ddba_4a4c_9374_508b05cfc957 -->|PACKAGED_BY| art_____inputs_file_to_build___
+    mod_ad88c819_ddba_4a4c_9374_508b05cfc957 -->|PACKAGED_BY| art_Dockerfile
+    mod_ad88c819_ddba_4a4c_9374_508b05cfc957 -->|PACKAGED_BY| art_docker_compose_yml
     mod_streaming -->|BUILT_BY| job_test_ruby_yml_test_e2e
     mod_streaming -->|PACKAGED_BY| art_docker_compose_yml
     mod_streaming -->|PACKAGED_BY| art_streaming_Dockerfile
@@ -279,10 +279,10 @@ flowchart LR
 ```
 
 - `.devcontainer` (code_module) --[PACKAGED_BY]--> `.devcontainer/Dockerfile` (container)
-- `df3e1009-7298-4fcd-9dcf-dc85ef2d9907` (code_module) --[BUILT_BY]--> `build-container-image.yml#build-image` (ci_job)
-- `df3e1009-7298-4fcd-9dcf-dc85ef2d9907` (code_module) --[PACKAGED_BY]--> `${{ inputs.file_to_build }}` (container)
-- `df3e1009-7298-4fcd-9dcf-dc85ef2d9907` (code_module) --[PACKAGED_BY]--> `Dockerfile` (container)
-- `df3e1009-7298-4fcd-9dcf-dc85ef2d9907` (code_module) --[PACKAGED_BY]--> `docker-compose.yml` (container)
+- `ad88c819-ddba-4a4c-9374-508b05cfc957` (code_module) --[BUILT_BY]--> `build-container-image.yml#build-image` (ci_job)
+- `ad88c819-ddba-4a4c-9374-508b05cfc957` (code_module) --[PACKAGED_BY]--> `${{ inputs.file_to_build }}` (container)
+- `ad88c819-ddba-4a4c-9374-508b05cfc957` (code_module) --[PACKAGED_BY]--> `Dockerfile` (container)
+- `ad88c819-ddba-4a4c-9374-508b05cfc957` (code_module) --[PACKAGED_BY]--> `docker-compose.yml` (container)
 - `streaming` (code_module) --[BUILT_BY]--> `test-ruby.yml#test-e2e` (ci_job)
 - `streaming` (code_module) --[PACKAGED_BY]--> `docker-compose.yml` (container)
 - `streaming` (code_module) --[PACKAGED_BY]--> `streaming/Dockerfile` (container)

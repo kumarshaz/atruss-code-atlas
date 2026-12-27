@@ -57,17 +57,17 @@ graph TD;
 
 ## 6-Dimension Repository Scorecard
 
-- **Overall Grade**: `D` (66.28/100)
-- **Technical Debt Score**: 33.72
-- **Estimated Remediation Effort**: 114.44h
+- **Overall Grade**: `D` (66.30/100)
+- **Technical Debt Score**: 33.70
+- **Estimated Remediation Effort**: 113.44h
 
 | Dimension | Grade | Score | Weight | Details |
 | :--- | :---: | :---: | :---: | :--- |
 | Code Quality | `C` | 75.00 | 0.20 | avg_cc=2.41, max_cc=12, duplication=72.57%, dead_code=0 |
-| Dependency Health | `A` | 95.89 | 0.15 | dependencies=475, outdated=0, vulnerable=39, has_lockfile=True |
+| Dependency Health | `A` | 96.00 | 0.15 | dependencies=475, outdated=0, vulnerable=38, has_lockfile=True |
 | Maintainability | `A` | 94.00 | 0.15 | avg_cognitive=1.88, max_cognitive=15, fitness_violations=1, oversized_files=0 |
 | Pipeline Health | `B` | 82.00 | 0.15 | workflows=2, operational_antipatterns=4, parallel_branches=False |
-| Security | `F` | 0.00 | 0.20 | vulnerabilities=84, secrets=0, pipeline_security_findings=2 |
+| Security | `F` | 0.00 | 0.20 | vulnerabilities=83, secrets=0, pipeline_security_findings=2 |
 | Test Coverage | `C` | 70.00 | 0.15 | coverage=unavailable, ci_test_job=True, test_files_detected=True |
 
 ## Architecture Fitness & Workspace Boundaries
@@ -76,7 +76,7 @@ graph TD;
 
 ## Supply Chain Dependencies, Vulnerabilities & Secrets
 
-- **Dependencies Parsed**: 475 | **Vulnerabilities**: 84 | **Secrets**: 0
+- **Dependencies Parsed**: 475 | **Vulnerabilities**: 83 | **Secrets**: 0
 
 ### Known Vulnerabilities (OSV)
 - **[MEDIUM] `GHSA-23c5-xmqv-rm74`** `minimatch` `3.0.4` (fixed: `none`, UNREACHABLE_DORMANT)
@@ -118,7 +118,7 @@ graph TD;
 - **[MEDIUM] `GHSA-c2qf-rxjj-qqgw`** `semver` `7.3.5` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-c2qf-rxjj-qqgw`** `semver` `6.3.0` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-c2qf-rxjj-qqgw`** `semver` `7.3.5` (fixed: `none`, UNREACHABLE_DORMANT)
-- **[MEDIUM] `GHSA-c6wh-w8c3-cv3g`** `glob` `7.2.0` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-c83g-rgw3-j3cx`** `browserslist` `4.19.1` (fixed: `none`, UNREACHABLE_DORMANT)
 
 ### Inventory Sample
 - `@jsonhero/json-infer-types` `1.2.3` (npm, `package-lock.json`)
@@ -163,18 +163,18 @@ flowchart LR
     classDef atlasJob fill:#171c22,stroke:#8d9199,stroke-width:1px,color:#dfe3eb
     classDef atlasTarget fill:#005227,stroke:#8bd99b,stroke-width:1.5px,color:#a7f6b6
     subgraph code_modules["Code Modules"]
-        mod_ddf7cc37_f0bd_42e4_bba8_3dc17bc2df2b["ddf7cc37-f0bd-42e4-bba8-3dc17bc2df2b"]:::atlasCategory
+        mod_b510db50_b60c_45e0_9dbe_44f428e59feb["b510db50-b60c-45e0-9dbe-44f428e59feb"]:::atlasCategory
     end
     subgraph ci_jobs["CI/CD Jobs"]
         job_release_yml_build["release.yml#build"]:::atlasJob
         job_test_yml_build["test.yml#build"]:::atlasJob
     end
-    mod_ddf7cc37_f0bd_42e4_bba8_3dc17bc2df2b -->|BUILT_BY| job_release_yml_build
-    mod_ddf7cc37_f0bd_42e4_bba8_3dc17bc2df2b -->|BUILT_BY| job_test_yml_build
+    mod_b510db50_b60c_45e0_9dbe_44f428e59feb -->|BUILT_BY| job_release_yml_build
+    mod_b510db50_b60c_45e0_9dbe_44f428e59feb -->|BUILT_BY| job_test_yml_build
 ```
 
-- `ddf7cc37-f0bd-42e4-bba8-3dc17bc2df2b` (code_module) --[BUILT_BY]--> `release.yml#build` (ci_job)
-- `ddf7cc37-f0bd-42e4-bba8-3dc17bc2df2b` (code_module) --[BUILT_BY]--> `test.yml#build` (ci_job)
+- `b510db50-b60c-45e0-9dbe-44f428e59feb` (code_module) --[BUILT_BY]--> `release.yml#build` (ci_job)
+- `b510db50-b60c-45e0-9dbe-44f428e59feb` (code_module) --[BUILT_BY]--> `test.yml#build` (ci_job)
 
 
 ## CI/CD Pipeline Topology

@@ -3889,6 +3889,33 @@
           "ruleId": "ATRUSS-SEC-005",
           "level": "error",
           "message": {
+            "text": "High-entropy credential candidate (H=5.14 > 4.5) detected. Snippet: secret_key_base: \"ktyW***REDACTED***\","
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "config/dev.exs",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 57,
+                  "endLine": 57
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "HIGH",
+            "category": "secret",
+            "repository": "supabase/realtime",
+            "remediation": "Remove hardcoded credential and use secret management."
+          }
+        },
+        {
+          "ruleId": "ATRUSS-SEC-005",
+          "level": "error",
+          "message": {
             "text": "High-entropy credential candidate (H=5.14 > 4.5) detected. Snippet: secret_key_base: \"ktyW***REDACTED***\""
           },
           "locations": [
@@ -3901,6 +3928,33 @@
                 "region": {
                   "startLine": 117,
                   "endLine": 117
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "HIGH",
+            "category": "secret",
+            "repository": "supabase/realtime",
+            "remediation": "Remove hardcoded credential and use secret management."
+          }
+        },
+        {
+          "ruleId": "ATRUSS-SEC-005",
+          "level": "error",
+          "message": {
+            "text": "High-entropy credential candidate (H=5.14 > 4.5) detected. Snippet: secret_key_base: \"ktyW***REDACTED***\""
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "config/test.exs",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 121,
+                  "endLine": 121
                 }
               }
             }

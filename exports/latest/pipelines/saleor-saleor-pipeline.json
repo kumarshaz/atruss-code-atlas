@@ -1,8 +1,8 @@
 {
   "org": "saleor",
   "repository": "saleor",
-  "sha": "32422bc0e03eb6f099eaa327feba817a6a549190",
-  "analyzed_at": "2026-12-20T13:14:01Z",
+  "sha": "30e96205b5ec2045a8f298aea62f831a296eecfe",
+  "analyzed_at": "2026-12-27T14:11:36Z",
   "workflows": [
     {
       "id": "bump-dependencies.yml",
@@ -622,7 +622,7 @@
           "id": "build",
           "name": "build",
           "runner": "ubuntu-latest",
-          "steps_count": 2,
+          "steps_count": 3,
           "needs": []
         }
       ],
@@ -656,8 +656,8 @@
           "message": "Job 'build' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/graphql-inspector.yml",
-          "start_line": 10,
-          "end_line": 22,
+          "start_line": 11,
+          "end_line": 47,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         }
       ]

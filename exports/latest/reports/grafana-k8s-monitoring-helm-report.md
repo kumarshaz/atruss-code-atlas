@@ -6,7 +6,7 @@ description: Arc42 and Pipeline report for grafana/k8s-monitoring-helm
 # Repository Architecture Analysis: grafana/k8s-monitoring-helm
 
 ## Metadata
-- **SHA**: `48e51466badb860a6a562b5164db4c82a1fea420`
+- **SHA**: `1f28a3825077536dd1da779e734bee6c47f93226`
 - **Primary Ecosystem**: Container / Helm / IaC
 
 ## Quality Metrics
@@ -23,17 +23,17 @@ description: Arc42 and Pipeline report for grafana/k8s-monitoring-helm
 - **fitness_violation_count**: 0
 - **framework**: Helm Chart
 - **import_edges**: 0 entry(ies)
-- **loc**: 335931
+- **loc**: 335980
 - **max_cognitive_complexity**: 0
 - **max_cyclomatic_complexity**: 0
-- **sloc**: 287961
+- **sloc**: 287996
 - **test_file_count**: 862
 
 # Architecture: grafana/k8s-monitoring-helm
 
 ## Context
 - **Repository**: `grafana/k8s-monitoring-helm`
-- **SHA**: `48e51466badb860a6a562b5164db4c82a1fea420`
+- **SHA**: `1f28a3825077536dd1da779e734bee6c47f93226`
 - **Ecosystem**: Container / Helm / IaC
 - **Framework**: Helm Chart
 
