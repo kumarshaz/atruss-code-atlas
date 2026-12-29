@@ -607,6 +607,10 @@ def test_mcp_server_framing_and_all_10_tools(tmp_path: Path) -> None:
         "query_antipatterns",
         "get_repo_scorecard",
         "check_boundary_violation",
+        "get_drift_summary",
+        "get_api_contracts",
+        "get_external_sarif_overlay",
+        "find_shared_action_or_package_usage",
     ]
     assert tool_names == expected_tools
 
@@ -621,7 +625,7 @@ def test_mcp_server_framing_and_all_10_tools(tmp_path: Path) -> None:
     })
     assert err_tool is not None and err_tool["error"]["code"] == -32602
 
-    # 2. Verify all 10 tools return structured payloads
+    # 2. Verify all 14 tools return structured payloads
     def _call(name: str, args: dict) -> dict:
         resp = server.handle_message({
             "jsonrpc": "2.0",
@@ -722,7 +726,7 @@ def test_mcp_server_framing_and_all_10_tools(tmp_path: Path) -> None:
     out_lines = [json.loads(line) for line in ndjson_out.getvalue().splitlines() if line.strip()]
     assert len(out_lines) == 3
     assert out_lines[0]["id"] == 1
-    assert len(out_lines[1]["result"]["tools"]) == 10
+    assert len(out_lines[1]["result"]["tools"]) == 14
     assert out_lines[2]["error"]["code"] == -32700
 
     # 4. Content-Length framing via BytesIO
@@ -743,3 +747,371 @@ def test_mcp_server_framing_and_all_10_tools(tmp_path: Path) -> None:
     res_cli = runner.invoke(mcp_app, ["--exports-dir", str(latest_dir)], input=cli_in)
     assert res_cli.exit_code == 0
     assert json.loads(res_cli.stdout.strip())["id"] == 42
+
+
+def test_drift_v2_signal_only_markdown_and_critical_regressions(tmp_path: Path) -> None:
+    from src.analyzers.drift import compute_snapshot_diff
+
+    t1 = tmp_path / "t1"
+    t2 = tmp_path / "t2"
+    _make_sample_snapshot(t1)
+    _make_sample_snapshot(t2)
+
+    # Identical snapshots omit unchanged repo from Scorecard Transitions
+    same_report = compute_snapshot_diff(t1, t2)
+    same_md = render_drift_markdown(same_report)
+    assert "1 repository unchanged (omitted)" in same_md
+    assert "- **acme/orders-api**:" not in same_md
+
+    # Add MAL-* vuln, TEST_FIXTURE secret (no regression), PRODUCTION secret, and agentic finding
+    rep_path = t2 / "reports" / "acme-orders-api-analysis.json"
+    rep_data = json.loads(rep_path.read_text(encoding="utf-8"))
+    rep_data["vulnerabilities"].append({
+        "id": "MAL-2026-4242",
+        "package": "bad-pkg",
+        "purl": "pkg:pypi/bad-pkg@0.1.0",
+        "severity": "MEDIUM",
+        "summary": "Malicious package",
+    })
+    rep_data["secrets"].extend([
+        {
+            "rule_id": "ATRUSS-SEC-001",
+            "type": "AWS_ACCESS_KEY",
+            "severity": "CRITICAL",
+            "context_scope": "TEST_FIXTURE",
+            "file_source": "tests/fixtures/mock.env",
+            "start_line": 1,
+        },
+        {
+            "rule_id": "ATRUSS-SEC-003",
+            "type": "API_KEY",
+            "severity": "MEDIUM",
+            "context_scope": "PRODUCTION",
+            "file_source": "src/config.py",
+            "start_line": 9,
+        },
+    ])
+    rep_data["agentic_findings"] = [
+        {
+            "rule_id": "ATRUSS-AI-001",
+            "type": "HIDDEN_UNICODE_AGENT_RULE",
+            "severity": "CRITICAL",
+            "file_source": "AGENTS.md",
+            "start_line": 3,
+            "message": "Hidden BiDi character",
+        }
+    ]
+    rep_path.write_text(json.dumps(rep_data), encoding="utf-8")
+
+    diff_rep = compute_drift_report(t1, t2)
+    assert diff_rep["has_regression"] is True
+    assert diff_rep["summary"]["new_agentic_findings_count"] == 1
+    cats = {(r["category"], r["severity"]) for r in diff_rep["regressions"]}
+    assert ("vulnerability", "CRITICAL") in cats
+    assert ("secret", "MEDIUM") in cats
+    assert ("agentic_finding", "CRITICAL") in cats
+    # TEST_FIXTURE secret must not create a regression
+    assert not any("mock.env" in r["message"] for r in diff_rep["regressions"])
+
+    md = render_drift_markdown(diff_rep)
+    assert "| Agentic Findings | 1 | 0 |" in md
+    assert "acme/orders-api" in md
+    assert "unchanged (omitted)" not in md
+
+
+def test_sarif_v2_pipe015_018_agentic_and_security_severity() -> None:
+    from src.models.artifacts import AgenticFinding
+
+    artifact = PortableArtifact(
+        repository="acme/boundary-demo",
+        sha="deadbeef",
+        ecosystem="Python",
+        pipelines=[
+            PipelineWorkflow(
+                id="ci.yml",
+                path=".github/workflows/ci.yml",
+                anti_patterns=[
+                    {
+                        "rule_id": "ATRUSS-PIPE-015",
+                        "type": "WORKFLOW_RUN_ARTIFACT_TRUST",
+                        "severity": "CRITICAL",
+                        "start_line": 10,
+                        "message": "workflow_run downloads untrusted artifact",
+                    },
+                    {
+                        "rule_id": "ATRUSS-PIPE-016",
+                        "type": "SECRETS_INHERIT_EXPOSURE",
+                        "severity": "HIGH",
+                        "start_line": 20,
+                        "message": "secrets: inherit to external workflow",
+                    },
+                    {
+                        "rule_id": "ATRUSS-PIPE-017",
+                        "type": "SELF_HOSTED_UNTRUSTED_TRIGGER",
+                        "severity": "CRITICAL",
+                        "start_line": 30,
+                        "message": "self-hosted on pull_request",
+                    },
+                    {
+                        "rule_id": "ATRUSS-PIPE-018",
+                        "type": "COMPOSITE_ACTION_UNPINNED_OR_INJECTION",
+                        "severity": "HIGH",
+                        "start_line": 40,
+                        "message": "composite action unpinned",
+                    },
+                ],
+            )
+        ],
+        agentic_findings=[
+            AgenticFinding(
+                rule_id="ATRUSS-AI-001",
+                type="HIDDEN_UNICODE_AGENT_RULE",
+                severity="CRITICAL",
+                file_source="AGENTS.md",
+                start_line=2,
+                message="Zero-width char",
+            ),
+            AgenticFinding(
+                rule_id="ATRUSS-AI-002",
+                type="UNPINNED_OR_SECRET_MCP_CONFIG",
+                severity="HIGH",
+                file_source=".mcp.json",
+                start_line=5,
+                message="Unpinned npx",
+            ),
+            AgenticFinding(
+                rule_id="ATRUSS-AI-003",
+                type="UNTRUSTED_AI_CI_WORKFLOW",
+                severity="CRITICAL",
+                file_source=".github/workflows/ai.yml",
+                start_line=7,
+                message="Agent workflow with write perms",
+            ),
+        ],
+    )
+    sarif_a = build_sarif_report(artifact)
+    sarif_b = build_sarif_report(artifact)
+    assert sarif_a == sarif_b
+    rules = {r["id"]: r for r in sarif_a["runs"][0]["tool"]["driver"]["rules"]}
+    expected_ids = {
+        "ATRUSS-PIPE-015",
+        "ATRUSS-PIPE-016",
+        "ATRUSS-PIPE-017",
+        "ATRUSS-PIPE-018",
+        "ATRUSS-AI-001",
+        "ATRUSS-AI-002",
+        "ATRUSS-AI-003",
+    }
+    assert expected_ids.issubset(rules.keys())
+    for rid in expected_ids:
+        props = rules[rid]["properties"]
+        assert "security" in props["tags"]
+        assert float(props["security-severity"]) >= 7.0
+    assert len(sarif_a["runs"][0]["results"]) == 7
+
+
+def test_per_repo_llms_txt_and_determinism(tmp_path: Path) -> None:
+    from src.core.exporters.llms_exporter import export_per_repo_llms_txt
+
+    latest_dir = _make_sample_snapshot(tmp_path / "latest")
+    rep_path = latest_dir / "reports" / "acme-orders-api-analysis.json"
+    rep = json.loads(rep_path.read_text(encoding="utf-8"))
+    rep["architecture_styles"] = ["Clean / Layered Architecture", "Microservice / API-First"]
+    rep["contracts"] = [
+        {
+            "kind": "HTTP_ROUTE",
+            "name": "list_orders",
+            "method": "GET",
+            "path": "/orders",
+            "auth_guarded": True,
+        }
+    ]
+    rep["external_security_overlay"] = {
+        "enabled": True,
+        "tools": ["trivy"],
+        "total_findings": 2,
+    }
+    rep["architectural_risk_hotspots"] = [
+        {"component": "OrdersService", "risk_score": 8.5, "blast_radius_count": 3}
+    ]
+    rep_path.write_text(json.dumps(rep), encoding="utf-8")
+
+    export_llms_context(latest_dir, output_dir=tmp_path / "out1")
+    written_2 = export_per_repo_llms_txt(latest_dir, output_dir=tmp_path / "out2")
+    p1 = tmp_path / "out1" / "acme-orders-api.txt"
+    p2 = tmp_path / "out2" / "acme-orders-api.txt"
+    assert p1.exists() and p2 in written_2
+    assert hashlib.sha256(p1.read_bytes()).hexdigest() == hashlib.sha256(
+        p2.read_bytes()
+    ).hexdigest()
+    txt = p1.read_text(encoding="utf-8")
+    assert "Clean / Layered Architecture" in txt
+    assert "GET /orders (auth)" in txt
+    assert "External SARIF Overlay: 2 (tools: trivy)" in txt
+    assert "OrdersService" in txt
+
+
+def test_org_summary_calibrated_maturity_and_catalog_index(tmp_path: Path) -> None:
+    import subprocess
+    import sys
+
+    from src.core.exporters.org_summary_exporter import build_catalog_index, build_org_summary
+
+    latest_dir = _make_sample_snapshot(tmp_path / "latest", include_antipattern=True)
+    # Mark HasPipeline=True and set pipeline_health=80.0 (even though 1 anti-pattern exists!)
+    repos_path = latest_dir / "repos" / "repositories.json"
+    repos = json.loads(repos_path.read_text(encoding="utf-8"))
+    repos["items"][0]["HasPipeline"] = True
+    repos_path.write_text(json.dumps(repos), encoding="utf-8")
+
+    rep_path = latest_dir / "reports" / "acme-orders-api-analysis.json"
+    rep = json.loads(rep_path.read_text(encoding="utf-8"))
+    rep["metrics"]["ast_engine"] = "tree-sitter"
+    rep["scorecard"]["dimensions"]["pipeline_health"]["score"] = 80.0
+    rep["architecture_styles"] = ["Microservice / API-First"]
+    rep["secrets"] = [
+        {"context_scope": "PRODUCTION", "severity": "HIGH", "file_source": "src/app.py"}
+    ]
+    rep["agentic_findings"] = [{"rule_id": "ATRUSS-AI-001", "severity": "CRITICAL"}]
+    rep["external_security_overlay"] = {"total_findings": 3}
+    rep_path.write_text(json.dumps(rep), encoding="utf-8")
+
+    orgs = build_org_summary(latest_dir)
+    assert len(orgs) == 1
+    # 100% pipeline coverage * 0.6 + (80 / 100) * 40 = 60 + 32 = 92.0 (not 60.0 binary!)
+    assert orgs[0]["maturity_score"] == 92.0
+
+    cat = build_catalog_index(latest_dir)
+    assert cat["schema_version"] == "2.0"
+    assert cat["repo_count"] == 1
+    entry = cat["repositories"]["acme/orders-api"]
+    assert entry["overall_score"] == 92.0
+    assert entry["pipeline_score"] == 80.0
+    assert entry["ast_engine"] == "tree-sitter"
+    assert entry["prod_secrets"] == 1
+    assert entry["agentic_findings_count"] == 1
+    assert entry["external_sarif_count"] == 3
+    assert entry["critical_threats"] == 2
+    assert cat["summary"]["total_external_sarif_findings"] == 3
+
+    # CLI flag --catalog-output
+    out_orgs = tmp_path / "orgs.json"
+    out_cat = tmp_path / "custom-catalog.json"
+    proc = subprocess.run(
+        [
+            sys.executable,
+            "scripts/generate-org-summary.py",
+            "--exports-dir",
+            str(latest_dir),
+            "--output",
+            str(out_orgs),
+            "--catalog-output",
+            str(out_cat),
+        ],
+        capture_output=True,
+        text=True,
+        check=True,
+    )
+    assert out_orgs.exists() and out_cat.exists()
+    assert json.loads(out_cat.read_text(encoding="utf-8")) == cat
+    assert "custom-catalog.json" in proc.stdout
+
+
+def test_mcp_v2_four_new_tools(tmp_path: Path) -> None:
+    latest_dir = _make_sample_snapshot(tmp_path / "latest", include_antipattern=True)
+    # Add drift_report.json & catalog-history.json
+    (latest_dir / "drift").mkdir(exist_ok=True)
+    (latest_dir / "drift" / "drift_report.json").write_text(
+        json.dumps({
+            "has_regression": True,
+            "summary": {"regressions_count": 1},
+            "regressions": [
+                {"repository": "acme/orders-api", "severity": "HIGH", "message": "score drop"}
+            ],
+        }),
+        encoding="utf-8",
+    )
+    (latest_dir / "catalog-history.json").write_text(
+        json.dumps({
+            "snapshots": [
+                {
+                    "timestamp": "2026-12-28",
+                    "repo_count": 1,
+                    "average_overall_score": 90.0,
+                    "total_vulnerabilities": 0,
+                    "total_fitness_violations": 0,
+                    "total_secrets": 0,
+                },
+                {
+                    "timestamp": "2026-12-29",
+                    "repo_count": 1,
+                    "average_overall_score": 92.0,
+                    "total_vulnerabilities": 1,
+                    "total_fitness_violations": 0,
+                    "total_secrets": 0,
+                },
+            ]
+        }),
+        encoding="utf-8",
+    )
+    # Add contracts, overlay, hotspots, and SBOM github action
+    rep_path = latest_dir / "reports" / "acme-orders-api-analysis.json"
+    rep = json.loads(rep_path.read_text(encoding="utf-8"))
+    rep["architecture_styles"] = ["Hexagonal / Ports & Adapters"]
+    rep["contracts"] = [
+        {"kind": "HTTP_ROUTE", "name": "create_order", "method": "POST", "path": "/orders"},
+        {"kind": "DATABASE", "name": "postgres", "method": "", "path": ""},
+    ]
+    rep["external_security_overlay"] = {
+        "enabled": True,
+        "tools": ["codeql"],
+        "total_findings": 2,
+        "findings": [
+            {"source_tool": "codeql", "severity": "CRITICAL", "rule_id": "py/sql-injection"},
+            {"source_tool": "codeql", "severity": "LOW", "rule_id": "py/unused"},
+        ],
+    }
+    rep["architectural_risk_hotspots"] = [
+        {"component": "OrdersRepo", "risk_score": 9.2, "blast_radius_count": 2}
+    ]
+    rep_path.write_text(json.dumps(rep), encoding="utf-8")
+
+    sbom_path = latest_dir / "sbom" / "acme-orders-api.cdx.json"
+    sbom = json.loads(sbom_path.read_text(encoding="utf-8"))
+    sbom["components"].append({
+        "name": "actions/checkout",
+        "version": "v4",
+        "purl": "pkg:githubactions/actions/checkout@v4",
+    })
+    sbom_path.write_text(json.dumps(sbom), encoding="utf-8")
+
+    server = AtrussMCPServer(latest_dir)
+
+    drift_res = server.call_tool("get_drift_summary", {"repository": "acme/orders-api"})
+    assert drift_res["found"] is True
+    assert drift_res["has_regression"] is True
+    assert drift_res["regressions_count"] == 1
+    assert drift_res["history_latest_delta"]["average_overall_score_delta"] == 2.0
+    assert drift_res["history_latest_delta"]["total_vulnerabilities_delta"] == 1
+
+    ct_res = server.call_tool(
+        "get_api_contracts", {"repository": "acme/orders-api", "kind": "HTTP_ROUTE"}
+    )
+    assert ct_res["found"] is True
+    assert ct_res["contracts_count"] == 1
+    assert ct_res["architecture_styles"] == ["Hexagonal / Ports & Adapters"]
+
+    ov_res = server.call_tool(
+        "get_external_sarif_overlay", {"repository": "acme/orders-api", "severity": "CRITICAL"}
+    )
+    assert ov_res["found"] is True
+    assert ov_res["external_security_overlay"]["filtered_count"] == 1
+    assert ov_res["architectural_risk_hotspots"][0]["component"] == "OrdersRepo"
+
+    act_res = server.call_tool("find_shared_action_or_package_usage", {"query": "actions/checkout"})
+    assert act_res["affected_repositories"] == ["acme/orders-api"]
+    assert act_res["action_usages_count"] == 1
+
+    pkg_res = server.call_tool("find_shared_action_or_package_usage", {"query": "fastapi"})
+    assert pkg_res["affected_repositories"] == ["acme/orders-api"]
+    assert pkg_res["package_usages_count"] >= 1

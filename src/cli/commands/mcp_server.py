@@ -206,6 +206,76 @@ _TOOL_DEFINITIONS: list[dict[str, Any]] = [
             "additionalProperties": False,
         },
     },
+    {
+        "name": "get_drift_summary",
+        "description": (
+            "Return latest architectural and pipeline drift summary from drift_report.json "
+            "plus the latest snapshot delta from catalog-history.json."
+        ),
+        "inputSchema": {
+            "type": "object",
+            "properties": {
+                "repository": {
+                    "type": "string",
+                    "description": "Optional repository filter for regressions",
+                },
+            },
+            "additionalProperties": False,
+        },
+    },
+    {
+        "name": "get_api_contracts",
+        "description": (
+            "Return extracted inbound API routes, schema contracts, outbound integrations, "
+            "and inferred architecture_styles for a repository."
+        ),
+        "inputSchema": {
+            "type": "object",
+            "properties": {
+                "repository": {"type": "string", "description": "Repository name or org/repo"},
+                "kind": {"type": "string", "description": "Optional contract kind filter"},
+            },
+            "required": ["repository"],
+            "additionalProperties": False,
+        },
+    },
+    {
+        "name": "get_external_sarif_overlay",
+        "description": (
+            "Return passive external SARIF security overlay findings and architectural risk "
+            "hotspots mapped to components and blast-radius hubs for a repository."
+        ),
+        "inputSchema": {
+            "type": "object",
+            "properties": {
+                "repository": {"type": "string", "description": "Repository name or org/repo"},
+                "severity": {
+                    "type": "string",
+                    "description": "Optional severity filter (CRITICAL|HIGH|MEDIUM|LOW)",
+                },
+            },
+            "required": ["repository"],
+            "additionalProperties": False,
+        },
+    },
+    {
+        "name": "find_shared_action_or_package_usage",
+        "description": (
+            "Search across all indexed repositories, CI/CD pipelines, and CycloneDX SBOMs "
+            "for a given GitHub Action or package name to quantify portfolio blast radius."
+        ),
+        "inputSchema": {
+            "type": "object",
+            "properties": {
+                "query": {
+                    "type": "string",
+                    "description": "GitHub Action slug (owner/repo) or package name/PURL fragment",
+                },
+            },
+            "required": ["query"],
+            "additionalProperties": False,
+        },
+    },
 ]
 
 
@@ -325,11 +395,24 @@ class AtrussMCPServer:
                     )
                     pipelines[key] = pdata
 
+        sboms: dict[str, dict[str, Any]] = {}
+        sbom_dir = root / "sbom"
+        if sbom_dir.is_dir():
+            for sfile in sorted(sbom_dir.glob("*.cdx.json")):
+                sdata = _safe_load_json(sfile)
+                if isinstance(sdata, dict):
+                    comp_name = str(
+                        (sdata.get("metadata") or {}).get("component", {}).get("name", "")
+                    ).strip()
+                    key = comp_name or sfile.name.removesuffix(".cdx.json")
+                    sboms[key] = sdata
+
         topology = _safe_load_json(root / "relationships" / "pipeline_topology.json")
         return {
             "inventory": repos_inv,
             "reports": reports,
             "pipelines": pipelines,
+            "sboms": sboms,
             "topology": topology if isinstance(topology, dict) else {},
         }
 
@@ -722,6 +805,22 @@ class AtrussMCPServer:
                     "line": sec.get("start_line", 1),
                     "message": sec.get("message", ""),
                 })
+            for af in rep.get("agentic_findings", []) or []:
+                if not isinstance(af, dict):
+                    continue
+                sev = str(af.get("severity", "HIGH")).upper()
+                if sev_filter and sev != sev_filter:
+                    continue
+                findings.append({
+                    "repository": rep_key,
+                    "category": "agentic_boundary",
+                    "rule_id": str(af.get("rule_id", "ATRUSS-AI-001")),
+                    "type": str(af.get("type", "")),
+                    "severity": sev,
+                    "file_source": af.get("file_source", ""),
+                    "line": af.get("start_line", 1),
+                    "message": af.get("message", ""),
+                })
 
         for pip_key, pdata in sorted(idx["pipelines"].items()):
             if (
@@ -881,6 +980,7 @@ class AtrussMCPServer:
             vulnerabilities=rep.get("vulnerabilities") or [],
             secrets=rep.get("secrets") or [],
             fitness_violations=rep.get("fitness_violations") or [],
+            agentic_findings=rep.get("agentic_findings") or [],
         )
         return {
             "found": True,
@@ -974,6 +1074,282 @@ class AtrussMCPServer:
             "violations": [v.model_dump() for v in existing_violations],
         }
 
+    def _tool_get_drift_summary(self, args: dict[str, Any]) -> dict[str, Any]:
+        repo_filter = str(args.get("repository") or "").strip().lower()
+        drift_path = self.exports_dir / "drift" / "drift_report.json"
+        drift_data = _safe_load_json(drift_path)
+        history_path = self.exports_dir / "catalog-history.json"
+        history_data = _safe_load_json(history_path)
+
+        snapshots: list[dict[str, Any]] = []
+        if isinstance(history_data, dict) and isinstance(history_data.get("snapshots"), list):
+            snapshots = [s for s in history_data["snapshots"] if isinstance(s, dict)]
+
+        history_delta: dict[str, Any] | None = None
+        if len(snapshots) >= 2:
+            prev_s, curr_s = snapshots[-2], snapshots[-1]
+            history_delta = {
+                "from_timestamp": prev_s.get("timestamp"),
+                "to_timestamp": curr_s.get("timestamp"),
+                "repo_count_delta": int(curr_s.get("repo_count", 0) or 0)
+                - int(prev_s.get("repo_count", 0) or 0),
+                "average_overall_score_delta": round(
+                    float(curr_s.get("average_overall_score", 0.0) or 0.0)
+                    - float(prev_s.get("average_overall_score", 0.0) or 0.0),
+                    2,
+                ),
+                "total_vulnerabilities_delta": int(curr_s.get("total_vulnerabilities", 0) or 0)
+                - int(prev_s.get("total_vulnerabilities", 0) or 0),
+                "total_fitness_violations_delta": int(
+                    curr_s.get("total_fitness_violations", 0) or 0
+                )
+                - int(prev_s.get("total_fitness_violations", 0) or 0),
+                "total_secrets_delta": int(curr_s.get("total_secrets", 0) or 0)
+                - int(prev_s.get("total_secrets", 0) or 0),
+            }
+
+        if not isinstance(drift_data, dict) and history_delta is None and not snapshots:
+            return {
+                "found": False,
+                "error": "Neither drift_report.json nor catalog-history.json found in exports.",
+            }
+
+        regressions: list[dict[str, Any]] = []
+        if isinstance(drift_data, dict):
+            raw_regs = [r for r in (drift_data.get("regressions") or []) if isinstance(r, dict)]
+            if repo_filter:
+                regressions = [
+                    r
+                    for r in raw_regs
+                    if repo_filter in str(r.get("repository", "")).lower()
+                    or repo_filter == str(r.get("repository", "")).split("/")[-1].lower()
+                ]
+            else:
+                regressions = raw_regs
+
+        return {
+            "found": True,
+            "has_regression": bool(drift_data.get("has_regression", False))
+            if isinstance(drift_data, dict)
+            else False,
+            "drift_summary": drift_data.get("summary", {}) if isinstance(drift_data, dict) else {},
+            "regressions_count": len(regressions),
+            "regressions": regressions,
+            "snapshot_count": len(snapshots),
+            "history_latest_delta": history_delta,
+        }
+
+    def _tool_get_api_contracts(self, args: dict[str, Any]) -> dict[str, Any]:
+        repo_q = str(args.get("repository", "")).strip()
+        kind_filter = str(args.get("kind") or "").strip().upper()
+        idx = self._load_index()
+        rep_key = self._match_repo_key(repo_q, idx["reports"])
+        if not rep_key:
+            return {
+                "found": False,
+                "repository": repo_q,
+                "error": f"Architecture report not found for '{repo_q}'.",
+                "available_repositories": sorted(idx["reports"].keys()),
+            }
+        rep = idx["reports"][rep_key]
+        raw_contracts = [c for c in (rep.get("contracts") or []) if isinstance(c, dict)]
+        if kind_filter:
+            contracts = [
+                c for c in raw_contracts if str(c.get("kind", "")).strip().upper() == kind_filter
+            ]
+        else:
+            contracts = raw_contracts
+        contracts.sort(
+            key=lambda c: (
+                str(c.get("kind", "")),
+                str(c.get("method", "")),
+                str(c.get("path", "")),
+                str(c.get("name", "")),
+            )
+        )
+        styles = sorted({str(s) for s in (rep.get("architecture_styles") or []) if s})
+        return {
+            "found": True,
+            "repository": rep.get("repository", rep_key),
+            "architecture_styles": styles,
+            "contracts_count": len(contracts),
+            "contracts": contracts,
+        }
+
+    def _tool_get_external_sarif_overlay(self, args: dict[str, Any]) -> dict[str, Any]:
+        repo_q = str(args.get("repository", "")).strip()
+        sev_filter = str(args.get("severity") or "").strip().upper()
+        idx = self._load_index()
+        rep_key = self._match_repo_key(repo_q, idx["reports"])
+        if not rep_key:
+            return {
+                "found": False,
+                "repository": repo_q,
+                "error": f"Architecture report not found for '{repo_q}'.",
+                "available_repositories": sorted(idx["reports"].keys()),
+            }
+        rep = idx["reports"][rep_key]
+        raw_overlay = rep.get("external_security_overlay")
+        overlay: dict[str, Any] = dict(raw_overlay) if isinstance(raw_overlay, dict) else {
+            "enabled": False,
+            "tools": [],
+            "total_findings": 0,
+            "severity_counts": {},
+            "by_component": {},
+            "findings": [],
+        }
+        if sev_filter and isinstance(overlay.get("findings"), list):
+            filtered = [
+                f
+                for f in overlay["findings"]
+                if isinstance(f, dict) and str(f.get("severity", "")).upper() == sev_filter
+            ]
+            overlay["findings"] = filtered
+            overlay["filtered_count"] = len(filtered)
+        hotspots = [
+            h for h in (rep.get("architectural_risk_hotspots") or []) if isinstance(h, dict)
+        ]
+        hotspots.sort(
+            key=lambda h: (-float(h.get("risk_score", 0.0) or 0.0), str(h.get("component", "")))
+        )
+        return {
+            "found": True,
+            "repository": rep.get("repository", rep_key),
+            "external_security_overlay": overlay,
+            "architectural_risk_hotspots": hotspots,
+        }
+
+    def _tool_find_shared_action_or_package_usage(self, args: dict[str, Any]) -> dict[str, Any]:
+        query = str(args.get("query") or args.get("target") or "").strip()
+        q_low = query.lower()
+        idx = self._load_index()
+
+        affected_repos: set[str] = set()
+        action_usages: list[dict[str, Any]] = []
+        action_seen: set[tuple[str, str, str, str]] = set()
+        package_usages: list[dict[str, Any]] = []
+        pkg_seen: set[tuple[str, str, str, str]] = set()
+
+        def _record_action(repo_key: str, wf_name: str, job_id: str, ref: str, source: str) -> None:
+            sig = (repo_key, wf_name, job_id, ref)
+            if sig in action_seen:
+                return
+            action_seen.add(sig)
+            affected_repos.add(repo_key)
+            action_usages.append({
+                "repository": repo_key,
+                "workflow": wf_name,
+                "job": job_id,
+                "ref": ref,
+                "source": source,
+            })
+
+        def _record_package(
+            repo_key: str, name: str, version: str, purl: str, source: str
+        ) -> None:
+            sig = (repo_key, name, version, purl)
+            if sig in pkg_seen:
+                return
+            pkg_seen.add(sig)
+            affected_repos.add(repo_key)
+            package_usages.append({
+                "repository": repo_key,
+                "package": name,
+                "version": version,
+                "purl": purl,
+                "source": source,
+            })
+
+        def _scan_workflows(repo_key: str, workflows: list[Any]) -> None:
+            for wf in workflows:
+                if not isinstance(wf, dict):
+                    continue
+                wf_name = str(wf.get("id") or wf.get("path") or wf.get("name") or "")
+                raw_jobs = wf.get("jobs")
+                job_pairs: list[tuple[str, dict[str, Any]]] = []
+                if isinstance(raw_jobs, dict):
+                    for jid, jdata in raw_jobs.items():
+                        if isinstance(jdata, dict):
+                            job_pairs.append((str(jid), jdata))
+                elif isinstance(raw_jobs, list):
+                    for jdata in raw_jobs:
+                        if isinstance(jdata, dict):
+                            job_pairs.append((str(jdata.get("id", "")), jdata))
+
+                for jid, jdata in job_pairs:
+                    j_uses = str(jdata.get("uses") or "")
+                    if j_uses and (not q_low or q_low in j_uses.lower()):
+                        _record_action(repo_key, wf_name, jid, j_uses, "job_uses")
+                    for step in jdata.get("steps") or []:
+                        if isinstance(step, dict):
+                            s_uses = str(step.get("uses") or "")
+                            if s_uses and (not q_low or q_low in s_uses.lower()):
+                                _record_action(repo_key, wf_name, jid, s_uses, "step_uses")
+
+                for edge in wf.get("cross_workflow_edges") or []:
+                    if not isinstance(edge, dict):
+                        continue
+                    tgt = str(edge.get("target_workflow") or "")
+                    if tgt and (not q_low or q_low in tgt.lower()):
+                        _record_action(
+                            repo_key,
+                            wf_name,
+                            str(edge.get("source_job") or ""),
+                            tgt,
+                            "cross_workflow_edge",
+                        )
+
+                for ap in wf.get("anti_patterns") or []:
+                    if not isinstance(ap, dict):
+                        continue
+                    msg = str(ap.get("message") or "")
+                    if q_low and q_low in msg.lower() and (
+                        "action" in str(ap.get("type", "")).lower() or "@" in msg
+                    ):
+                        _record_action(repo_key, wf_name, "", msg, "antipattern")
+
+        for pip_key, pdata in sorted(idx["pipelines"].items()):
+            _scan_workflows(pip_key, pdata.get("workflows") or [])
+
+        for rep_key, rep in sorted(idx["reports"].items()):
+            _scan_workflows(rep_key, rep.get("pipelines") or [])
+            for dep in rep.get("dependencies") or []:
+                if not isinstance(dep, dict):
+                    continue
+                d_name = str(dep.get("name") or "")
+                d_purl = str(dep.get("purl") or "")
+                d_ver = str(dep.get("version") or "")
+                if not q_low or q_low in d_name.lower() or q_low in d_purl.lower():
+                    _record_package(rep_key, d_name, d_ver, d_purl, "analysis_dependencies")
+
+        for sbom_key, sbom in sorted(idx["sboms"].items()):
+            for comp in sbom.get("components") or []:
+                if not isinstance(comp, dict):
+                    continue
+                c_name = str(comp.get("name") or "")
+                c_purl = str(comp.get("purl") or "")
+                c_ver = str(comp.get("version") or "")
+                hay = f"{c_name} {c_purl}".lower()
+                if q_low and q_low not in hay:
+                    continue
+                if c_purl.lower().startswith("pkg:githubactions/"):
+                    _record_action(sbom_key, "sbom", "", c_purl, "sbom_github_action")
+                else:
+                    _record_package(sbom_key, c_name, c_ver, c_purl, "sbom_component")
+
+        action_usages.sort(key=lambda a: (a["repository"], a["workflow"], a["job"], a["ref"]))
+        package_usages.sort(key=lambda p: (p["repository"], p["package"], p["version"], p["purl"]))
+
+        return {
+            "query": query,
+            "affected_repositories_count": len(affected_repos),
+            "affected_repositories": sorted(affected_repos),
+            "action_usages_count": len(action_usages),
+            "action_usages": action_usages,
+            "package_usages_count": len(package_usages),
+            "package_usages": package_usages,
+        }
+
     def call_tool(self, name: str, arguments: dict[str, Any] | None = None) -> dict[str, Any]:
         args = arguments if isinstance(arguments, dict) else {}
         dispatch = {
@@ -987,6 +1363,10 @@ class AtrussMCPServer:
             "query_antipatterns": self._tool_query_antipatterns,
             "get_repo_scorecard": self._tool_get_repo_scorecard,
             "check_boundary_violation": self._tool_check_boundary_violation,
+            "get_drift_summary": self._tool_get_drift_summary,
+            "get_api_contracts": self._tool_get_api_contracts,
+            "get_external_sarif_overlay": self._tool_get_external_sarif_overlay,
+            "find_shared_action_or_package_usage": self._tool_find_shared_action_or_package_usage,
         }
         handler = dispatch.get(name)
         if handler is None:

@@ -1,5 +1,7 @@
 from __future__ import annotations
 
+import math
+from collections import Counter
 from pathlib import Path
 from typing import Any
 
@@ -20,7 +22,37 @@ SECURITY_PIPELINE_ANTIPATTERNS: frozenset[str] = frozenset({
     "EXCESSIVE_PERMISSIONS",
     "ARTIFACT_CREDENTIAL_PERSISTENCE",
     "STATIC_CLOUD_CREDENTIALS",
+    "WORKFLOW_RUN_ARTIFACT_TRUST",
+    "SECRETS_INHERIT_EXPOSURE",
+    "SELF_HOSTED_UNTRUSTED_TRIGGER",
+    "COMPOSITE_ACTION_UNPINNED_OR_INJECTION",
 })
+
+_CRITICAL_FLOOR_PIPELINE_TYPES: frozenset[str] = frozenset({
+    "PWN_REQUEST_RISK",
+})
+
+_CRITICAL_FLOOR_AGENTIC_RULES: frozenset[str] = frozenset({
+    "ATRUSS-AI-001",
+    "ATRUSS-AI-003",
+})
+
+_NON_PROD_SECRET_SCOPES: frozenset[str] = frozenset({
+    "TEST_FIXTURE",
+    "DOCUMENTATION",
+    "EXAMPLE",
+})
+
+_CI_IAC_SECRET_SCOPES: frozenset[str] = frozenset({
+    "CI_WORKFLOW",
+    "IAC_CONFIG",
+})
+
+_DENSITY_CAPPED_OP_CAPS: dict[str, float] = {
+    "NO_TIMEOUT": 15.0,
+    "NO_CACHE": 15.0,
+    "SEQUENTIAL_ONLY": 15.0,
+}
 
 _LOCKFILE_NAMES: frozenset[str] = frozenset({
     "uv.lock",
@@ -70,6 +102,24 @@ _TEST_RUN_TOKENS: tuple[str, ...] = (
     "vitest",
     "go test",
     "cargo test",
+)
+
+_COVERAGE_TOOL_TOKENS: tuple[str, ...] = (
+    "pytest --cov",
+    "--cov=",
+    "--cov ",
+    "codecov",
+    "jacoco",
+    "lcov",
+    "coverlet",
+    "coveralls",
+    "coverage xml",
+    "coverage run",
+    "go test -cover",
+    "cargo tarpaulin",
+    "cargo llvm-cov",
+    "vitest --coverage",
+    "jest --coverage",
 )
 
 DIMENSION_WEIGHTS: dict[str, tuple[str, float]] = {
@@ -123,14 +173,10 @@ def _extract_anti_patterns(pipeline: Any) -> list[dict[str, Any]]:
     return normalized
 
 
-def _pipeline_has_test_job(pipelines: list[Any]) -> bool:
+def _iter_pipeline_job_entries(pipelines: list[Any]) -> list[tuple[str, dict[str, Any]]]:
+    job_entries: list[tuple[str, dict[str, Any]]] = []
     for wf in pipelines:
-        wf_name = str(_attr_or_key(wf, "name", "") or _attr_or_key(wf, "id", "")).lower()
-        if "test" in wf_name and not _attr_or_key(wf, "jobs", None):
-            return True
-
         jobs = _attr_or_key(wf, "jobs", None)
-        job_entries: list[tuple[str, dict[str, Any]]] = []
         if isinstance(jobs, dict):
             for jid, jdata in jobs.items():
                 job_entries.append((str(jid), jdata if isinstance(jdata, dict) else {}))
@@ -144,19 +190,41 @@ def _pipeline_has_test_job(pipelines: list[Any]) -> bool:
             for jdata in job_nodes:
                 if isinstance(jdata, dict):
                     job_entries.append((str(jdata.get("id", "")), jdata))
+    return job_entries
 
-        for jid, jdata in job_entries:
-            label = f"{jid} {jdata.get('name', '')}".lower()
-            if any(kw in label for kw in _TEST_KEYWORDS):
+
+def _pipeline_has_test_job(pipelines: list[Any]) -> bool:
+    for wf in pipelines:
+        wf_name = str(_attr_or_key(wf, "name", "") or _attr_or_key(wf, "id", "")).lower()
+        if "test" in wf_name and not _attr_or_key(wf, "jobs", None):
+            return True
+
+    for jid, jdata in _iter_pipeline_job_entries(pipelines):
+        label = f"{jid} {jdata.get('name', '')}".lower()
+        if any(kw in label for kw in _TEST_KEYWORDS):
+            return True
+        steps = jdata.get("steps", [])
+        if isinstance(steps, list):
+            for step in steps:
+                if not isinstance(step, dict):
+                    continue
+                run_cmd = str(step.get("run", "")).lower()
+                if any(tok in run_cmd for tok in _TEST_RUN_TOKENS):
+                    return True
+    return False
+
+
+def _pipeline_has_coverage_tooling(pipelines: list[Any]) -> bool:
+    for _jid, jdata in _iter_pipeline_job_entries(pipelines):
+        steps = jdata.get("steps", [])
+        if not isinstance(steps, list):
+            continue
+        for step in steps:
+            if not isinstance(step, dict):
+                continue
+            blob = f"{step.get('uses', '')} {step.get('run', '')} {step.get('name', '')}".lower()
+            if any(tok in blob for tok in _COVERAGE_TOOL_TOKENS):
                 return True
-            steps = jdata.get("steps", [])
-            if isinstance(steps, list):
-                for step in steps:
-                    if not isinstance(step, dict):
-                        continue
-                    run_cmd = str(step.get("run", "")).lower()
-                    if any(tok in run_cmd for tok in _TEST_RUN_TOKENS):
-                        return True
     return False
 
 
@@ -243,6 +311,44 @@ def _severity_penalty(severity: str, mapping: dict[str, float], default: float) 
     return mapping.get(str(severity).strip().upper(), default)
 
 
+_SEV_RANK: dict[str, int] = {"CRITICAL": 4, "HIGH": 3, "MEDIUM": 2, "LOW": 1}
+
+
+def _is_reachable_vuln(vuln: Any) -> bool:
+    reach = str(_attr_or_key(vuln, "reachability", "UNREACHABLE_DORMANT") or "").strip().upper()
+    return reach in {"REACHABLE_FROM_RUNTIME", "REACHABLE_FROM_CI"} or (
+        "REACHABLE" in reach and "UNREACHABLE" not in reach
+    )
+
+
+def _deduplicate_vulnerabilities(vulns: list[Any]) -> list[dict[str, Any]]:
+    dedup: dict[tuple[str, str], dict[str, Any]] = {}
+    for v in vulns:
+        vid = str(_attr_or_key(v, "id", "") or "").strip()
+        purl = str(_attr_or_key(v, "purl", "") or "").strip()
+        sev = str(_attr_or_key(v, "severity", "MEDIUM") or "MEDIUM").strip().upper()
+        if vid.upper().startswith("MAL-"):
+            sev = "CRITICAL"
+        reach = str(_attr_or_key(v, "reachability", "UNREACHABLE_DORMANT") or "").strip().upper()
+        pkg = str(_attr_or_key(v, "package", "") or "").strip()
+        key = (vid, purl)
+        existing = dedup.get(key)
+        if existing is None:
+            dedup[key] = {
+                "id": vid,
+                "purl": purl,
+                "package": pkg,
+                "severity": sev,
+                "reachability": reach,
+            }
+        else:
+            if _SEV_RANK.get(sev, 0) > _SEV_RANK.get(existing["severity"], 0):
+                existing["severity"] = sev
+            if _is_reachable_vuln({"reachability": reach}) and not _is_reachable_vuln(existing):
+                existing["reachability"] = reach
+    return [dedup[k] for k in sorted(dedup.keys())]
+
+
 def compute_repository_scorecard(
     metrics: dict[str, Any] | None = None,
     components: list[dict[str, Any]] | None = None,
@@ -252,44 +358,62 @@ def compute_repository_scorecard(
     secrets: list[SecretFinding] | None = None,
     fitness_violations: list[FitnessViolation] | None = None,
     coverage_percent: float | None = None,
+    agentic_findings: list[Any] | None = None,
 ) -> RepositoryScorecard:
     """
-    Compute the deterministic 6-Dimension A-F Repository Scorecard and Technical Debt
-    Score per PRD Section 6.3.
+    Compute the deterministic Calibrated Scorecard v2 (6-Dimension A-F Repository
+    Scorecard with confidence tiers, diminishing decay, and critical severity floors).
     """
     m = metrics or {}
     comps = components or []
     pipes = pipelines or []
     deps = dependencies or []
-    vulns = vulnerabilities or []
+    raw_vulns = vulnerabilities or []
+    dedup_vulns = _deduplicate_vulnerabilities(raw_vulns)
     sec_findings = secrets or []
     fitness = fitness_violations or []
+    ag_findings = agentic_findings or []
 
-    # 1. Code Quality (0.20)
+    # Detect unmeasured fallback AST runs
     avg_cc = float(m.get("avg_cyclomatic_complexity", 0.0) or 0.0)
     max_cc = float(m.get("max_cyclomatic_complexity", 0.0) or 0.0)
     dup_pct = max(0.0, float(m.get("duplication_pct", 0.0) or 0.0))
     dead_cnt = max(0, int(m.get("dead_code_count", 0) or 0))
+    ast_engine = str(m.get("ast_engine", "") or "").strip().lower()
+    is_fallback_unmeasured = ast_engine == "fallback" and avg_cc == 0.0 and max_cc == 0.0
 
-    cq_penalty = 0.0
-    if avg_cc > 3.0:
-        cq_penalty += min(30.0, (avg_cc - 3.0) * 4.0)
-    if max_cc > 15.0:
-        cq_penalty += min(25.0, (max_cc - 15.0) * 1.5)
-    if dup_pct > 0.0:
-        cq_penalty += min(25.0, dup_pct * 1.5)
-    if dead_cnt > 0:
-        cq_penalty += min(20.0, dead_cnt * 2.0)
-    cq_score = _clamp_score(100.0 - cq_penalty)
-    cq_details = (
-        f"avg_cc={avg_cc:.2f}, max_cc={max_cc:.0f}, "
-        f"duplication={dup_pct:.2f}%, dead_code={dead_cnt}"
-    )
+    # 1. Code Quality (0.20)
+    if is_fallback_unmeasured:
+        cq_score = 0.0
+        cq_grade = "N/A"
+        cq_conf = "UNMEASURED"
+        cq_details = (
+            f"ast_engine=fallback (unmeasured), duplication={dup_pct:.2f}%, dead_code={dead_cnt}"
+        )
+    else:
+        cq_penalty = 0.0
+        if avg_cc > 3.0:
+            cq_penalty += min(30.0, (avg_cc - 3.0) * 4.0)
+        if max_cc > 15.0:
+            cq_penalty += min(25.0, (max_cc - 15.0) * 1.5)
+        if dup_pct > 0.0:
+            cq_penalty += min(25.0, dup_pct * 1.5)
+        if dead_cnt > 0:
+            cq_penalty += min(20.0, dead_cnt * 2.0)
+        cq_score = _clamp_score(100.0 - cq_penalty)
+        cq_grade = score_to_grade(cq_score)
+        cq_conf = "MEASURED"
+        cq_details = (
+            f"avg_cc={avg_cc:.2f}, max_cc={max_cc:.0f}, "
+            f"duplication={dup_pct:.2f}%, dead_code={dead_cnt}"
+        )
 
-    # 2. Security (0.20)
-    vuln_penalties = {"CRITICAL": 25.0, "HIGH": 15.0, "MEDIUM": 7.0, "LOW": 2.0}
-    secret_penalties = {"CRITICAL": 25.0, "HIGH": 18.0, "MEDIUM": 10.0, "LOW": 5.0}
-    pipe_sec_penalties = {"CRITICAL": 20.0, "HIGH": 12.0, "MEDIUM": 6.0, "LOW": 2.0}
+    # 2. Security (0.20) — deduplicated + reachability-aware diminishing decay + critical floors
+    reachable_vuln_units = {"CRITICAL": 25.0, "HIGH": 14.0, "MEDIUM": 6.0, "LOW": 2.0}
+    dormant_vuln_units = {"CRITICAL": 14.0, "HIGH": 8.0, "MEDIUM": 3.5, "LOW": 1.0}
+    secret_units = {"CRITICAL": 25.0, "HIGH": 18.0, "MEDIUM": 10.0, "LOW": 5.0}
+    pipe_sec_units = {"CRITICAL": 20.0, "HIGH": 12.0, "MEDIUM": 6.0, "LOW": 2.0}
+    agentic_units = {"CRITICAL": 20.0, "HIGH": 12.0, "MEDIUM": 6.0, "LOW": 2.0}
 
     all_aps: list[dict[str, Any]] = []
     for wf in pipes:
@@ -304,20 +428,108 @@ def compute_repository_scorecard(
         if str(ap.get("type", "")).strip().upper() not in SECURITY_PIPELINE_ANTIPATTERNS
     ]
 
-    sec_penalty = 0.0
-    for v in vulns:
-        sev = str(_attr_or_key(v, "severity", "MEDIUM"))
-        sec_penalty += _severity_penalty(sev, vuln_penalties, 7.0)
+    critical_floor_reasons: list[str] = []
+
+    mal_count = 0
+    reach_counts: Counter[str] = Counter()
+    dormant_counts: Counter[str] = Counter()
+    for v in dedup_vulns:
+        vid_upper = v["id"].upper()
+        sev = v["severity"]
+        is_reach = _is_reachable_vuln(v)
+        if vid_upper.startswith("MAL-"):
+            mal_count += 1
+            if "MAL_ADVISORY" not in critical_floor_reasons:
+                critical_floor_reasons.append("MAL_ADVISORY")
+        elif is_reach:
+            reach_counts[sev] += 1
+            if sev == "CRITICAL" and "REACHABLE_CRITICAL_CVE" not in critical_floor_reasons:
+                critical_floor_reasons.append("REACHABLE_CRITICAL_CVE")
+        else:
+            dormant_counts[sev] += 1
+
+    vuln_penalty = 0.0
+    if mal_count > 0:
+        vuln_penalty += min(60.0, 25.0 * math.log2(1 + mal_count))
+    reach_penalty = sum(
+        _severity_penalty(sev, reachable_vuln_units, 6.0) * math.log2(1 + cnt)
+        for sev, cnt in sorted(reach_counts.items())
+    )
+    dormant_penalty = sum(
+        _severity_penalty(sev, dormant_vuln_units, 3.5) * math.log2(1 + cnt)
+        for sev, cnt in sorted(dormant_counts.items())
+    )
+    vuln_penalty += min(60.0, reach_penalty) + min(35.0, dormant_penalty)
+
+    prod_secret_counts: Counter[str] = Counter()
+    ci_iac_secret_counts: Counter[str] = Counter()
+    non_prod_secret_count = 0
     for s in sec_findings:
-        sev = str(_attr_or_key(s, "severity", "HIGH"))
-        sec_penalty += _severity_penalty(sev, secret_penalties, 18.0)
+        sev = str(_attr_or_key(s, "severity", "HIGH") or "HIGH").strip().upper()
+        scope = str(_attr_or_key(s, "context_scope", "PRODUCTION") or "PRODUCTION").strip().upper()
+        if scope in _NON_PROD_SECRET_SCOPES:
+            non_prod_secret_count += 1
+        elif scope in _CI_IAC_SECRET_SCOPES:
+            ci_iac_secret_counts[sev] += 1
+        else:
+            prod_secret_counts[sev] += 1
+            if "PRODUCTION_SECRET" not in critical_floor_reasons:
+                critical_floor_reasons.append("PRODUCTION_SECRET")
+
+    prod_secret_count = sum(prod_secret_counts.values())
+    secret_penalty = sum(
+        _severity_penalty(sev, secret_units, 18.0) * math.log2(1 + cnt)
+        for sev, cnt in sorted(prod_secret_counts.items())
+    )
+    secret_penalty += sum(
+        _severity_penalty(sev, secret_units, 18.0) * 0.75 * math.log2(1 + cnt)
+        for sev, cnt in sorted(ci_iac_secret_counts.items())
+    )
+    if non_prod_secret_count > 0:
+        secret_penalty += min(10.0, 2.0 * math.log2(1 + non_prod_secret_count))
+
+    pipe_sec_counts: Counter[tuple[str, str]] = Counter()
     for ap in sec_aps:
-        sev = str(ap.get("severity", "MEDIUM"))
-        sec_penalty += _severity_penalty(sev, pipe_sec_penalties, 6.0)
+        ap_type = str(ap.get("type", "")).strip().upper()
+        sev = str(ap.get("severity", "MEDIUM")).strip().upper()
+        pipe_sec_counts[(ap_type, sev)] += 1
+        if ap_type in _CRITICAL_FLOOR_PIPELINE_TYPES and ap_type not in critical_floor_reasons:
+            critical_floor_reasons.append(ap_type)
+
+    pipe_sec_penalty = sum(
+        _severity_penalty(sev, pipe_sec_units, 6.0) * math.log2(1 + cnt)
+        for (_t, sev), cnt in sorted(pipe_sec_counts.items())
+    )
+
+    ag_counts: Counter[tuple[str, str]] = Counter()
+    for af in ag_findings:
+        rule_id = str(_attr_or_key(af, "rule_id", "") or "").strip().upper()
+        sev = str(_attr_or_key(af, "severity", "HIGH") or "HIGH").strip().upper()
+        ag_counts[(rule_id, sev)] += 1
+        if rule_id in _CRITICAL_FLOOR_AGENTIC_RULES and rule_id not in critical_floor_reasons:
+            critical_floor_reasons.append(rule_id)
+
+    agentic_penalty = sum(
+        _severity_penalty(sev, agentic_units, 12.0) * math.log2(1 + cnt)
+        for (_rid, sev), cnt in sorted(ag_counts.items())
+    )
+
+    sec_penalty = vuln_penalty + secret_penalty + pipe_sec_penalty + agentic_penalty
     sec_score = _clamp_score(100.0 - sec_penalty)
+    if critical_floor_reasons:
+        sec_score = min(sec_score, 50.0)
+    sec_grade = score_to_grade(sec_score)
+    sec_conf = "MEASURED"
+    floor_note = (
+        f", critical_floor={','.join(sorted(critical_floor_reasons))}"
+        if critical_floor_reasons
+        else ""
+    )
     sec_details = (
-        f"vulnerabilities={len(vulns)}, secrets={len(sec_findings)}, "
-        f"pipeline_security_findings={len(sec_aps)}"
+        f"vulnerabilities={len(dedup_vulns)} (raw={len(raw_vulns)}), "
+        f"secrets={len(sec_findings)} (prod={prod_secret_count}), "
+        f"pipeline_security_findings={len(sec_aps)}, agentic_findings={len(ag_findings)}"
+        f"{floor_note}"
     )
 
     # 3. Maintainability (0.15)
@@ -330,47 +542,81 @@ def compute_repository_scorecard(
             if isinstance(fc, dict) and int(fc.get("loc", 0) or 0) > 500:
                 oversized_files += 1
 
-    fit_penalties = {"CRITICAL": 18.0, "HIGH": 12.0, "MEDIUM": 6.0, "LOW": 2.0}
-    maint_penalty = 0.0
-    if avg_cog > 5.0:
-        maint_penalty += min(25.0, (avg_cog - 5.0) * 3.0)
-    if max_cog > 20.0:
-        maint_penalty += min(25.0, (max_cog - 20.0) * 1.5)
-    for fv in fitness:
-        sev = str(_attr_or_key(fv, "severity", "HIGH"))
-        maint_penalty += _severity_penalty(sev, fit_penalties, 12.0)
-    if oversized_files > 0:
-        maint_penalty += min(20.0, oversized_files * 5.0)
-    maint_score = _clamp_score(100.0 - maint_penalty)
-    maint_details = (
-        f"avg_cognitive={avg_cog:.2f}, max_cognitive={max_cog:.0f}, "
-        f"fitness_violations={len(fitness)}, oversized_files={oversized_files}"
-    )
+    if is_fallback_unmeasured:
+        maint_score = 0.0
+        maint_grade = "N/A"
+        maint_conf = "UNMEASURED"
+        maint_details = (
+            f"ast_engine=fallback (unmeasured), fitness_violations={len(fitness)}, "
+            f"oversized_files={oversized_files}"
+        )
+    else:
+        fit_penalties = {"CRITICAL": 18.0, "HIGH": 12.0, "MEDIUM": 6.0, "LOW": 2.0}
+        maint_penalty = 0.0
+        if avg_cog > 5.0:
+            maint_penalty += min(25.0, (avg_cog - 5.0) * 3.0)
+        if max_cog > 20.0:
+            maint_penalty += min(25.0, (max_cog - 20.0) * 1.5)
+        for fv in fitness:
+            sev = str(_attr_or_key(fv, "severity", "HIGH"))
+            maint_penalty += _severity_penalty(sev, fit_penalties, 12.0)
+        if oversized_files > 0:
+            maint_penalty += min(20.0, oversized_files * 5.0)
+        maint_score = _clamp_score(100.0 - maint_penalty)
+        maint_grade = score_to_grade(maint_score)
+        maint_conf = "MEASURED"
+        maint_details = (
+            f"avg_cognitive={avg_cog:.2f}, max_cognitive={max_cog:.0f}, "
+            f"fitness_violations={len(fitness)}, oversized_files={oversized_files}"
+        )
 
-    # 4. Test Coverage (0.15)
+    # 4. Test Coverage (0.15) — passive static maturity when coverage_percent absent
     resolved_cov = coverage_percent if coverage_percent is not None else m.get("coverage_percent")
     has_ci_tests = _pipeline_has_test_job(pipes)
     has_tests = _has_test_files(comps, m)
+    has_cov_tooling = _pipeline_has_coverage_tooling(pipes)
+    test_file_count = max(0, int(m.get("test_file_count", 0) or 0))
+    files_analyzed = max(0, int(m.get("files_analyzed", 0) or 0))
 
     if resolved_cov is not None:
         base_cov = max(0.0, min(100.0, float(resolved_cov)))
         cov_score = _clamp_score(base_cov + (5.0 if has_ci_tests else 0.0))
+        cov_conf = "MEASURED"
         cov_details = f"coverage={base_cov:.2f}%, ci_test_job={has_ci_tests}"
     else:
-        cov_score = 70.0 if (has_ci_tests or has_tests) else 40.0
+        cov_conf = "ESTIMATED"
+        est_score = 40.0
+        if has_tests:
+            est_score += 15.0
+        ratio_bonus = 0.0
+        if test_file_count > 0 and files_analyzed > 0:
+            test_ratio = test_file_count / files_analyzed
+            ratio_bonus = min(10.0, test_ratio * 40.0)
+            est_score += ratio_bonus
+        if has_ci_tests:
+            est_score += 15.0
+        if has_cov_tooling:
+            est_score += 5.0
+        cov_score = round(max(40.0, min(85.0, est_score)), 2)
         cov_details = (
-            f"coverage=unavailable, ci_test_job={has_ci_tests}, test_files_detected={has_tests}"
+            f"coverage=unavailable, ci_test_job={has_ci_tests}, "
+            f"test_files_detected={has_tests}, test_file_count={test_file_count}, "
+            f"coverage_tooling={has_cov_tooling}"
         )
+    cov_grade = score_to_grade(cov_score)
 
     # 5. Dependency Health (0.15)
     if not deps:
-        if vulns:
-            dep_score = _clamp_score(90.0 - min(60.0, len(vulns) * 15.0))
-            dep_details = f"dependencies=0, external_vulnerabilities={len(vulns)}"
+        if dedup_vulns:
+            dep_score = _clamp_score(90.0 - min(60.0, len(dedup_vulns) * 15.0))
+            dep_conf = "MEASURED"
+            dep_details = f"dependencies=0, external_vulnerabilities={len(dedup_vulns)}"
         else:
             dep_score = 90.0
+            dep_conf = "ESTIMATED"
             dep_details = "dependencies=0 (no manifests parsed)"
     else:
+        dep_conf = "MEASURED"
         dep_penalty = 0.0
         manifest_names = {
             Path(str(_attr_or_key(d, "manifest_file", ""))).name.lower()
@@ -392,16 +638,8 @@ def compute_repository_scorecard(
         outdated_ratio = outdated_count / len(deps)
         dep_penalty += outdated_ratio * 35.0
 
-        vuln_purls = {
-            str(_attr_or_key(v, "purl", ""))
-            for v in vulns
-            if _attr_or_key(v, "purl", "")
-        }
-        vuln_pkgs = {
-            str(_attr_or_key(v, "package", "")).lower()
-            for v in vulns
-            if _attr_or_key(v, "package", "")
-        }
+        vuln_purls = {v["purl"] for v in dedup_vulns if v["purl"]}
+        vuln_pkgs = {v["package"].lower() for v in dedup_vulns if v["package"]}
         vuln_dep_count = 0
         for d in deps:
             d_vids = _attr_or_key(d, "vulnerability_ids", []) or []
@@ -409,8 +647,8 @@ def compute_repository_scorecard(
             d_name = str(_attr_or_key(d, "name", "")).lower()
             if d_vids or (d_purl and d_purl in vuln_purls) or (d_name and d_name in vuln_pkgs):
                 vuln_dep_count += 1
-        if vuln_dep_count == 0 and vulns:
-            vuln_dep_count = min(len(deps), len(vulns))
+        if vuln_dep_count == 0 and dedup_vulns:
+            vuln_dep_count = min(len(deps), len(dedup_vulns))
         vuln_ratio = vuln_dep_count / len(deps)
         dep_penalty += vuln_ratio * 50.0
 
@@ -419,17 +657,33 @@ def compute_repository_scorecard(
             f"dependencies={len(deps)}, outdated={outdated_count}, "
             f"vulnerable={vuln_dep_count}, has_lockfile={has_lockfile}"
         )
+    dep_grade = score_to_grade(dep_score)
 
-    # 6. Pipeline Health (0.15)
+    # 6. Pipeline Health (0.15) — density-normalized diminishing caps
     if not pipes:
         pipe_score = 40.0
+        pipe_conf = "ESTIMATED"
         pipe_details = "workflows=0"
     else:
-        op_penalties = {"CRITICAL": 20.0, "HIGH": 12.0, "MEDIUM": 6.0, "LOW": 3.0}
-        pipe_penalty = sum(
-            _severity_penalty(str(ap.get("severity", "MEDIUM")), op_penalties, 6.0)
-            for ap in op_aps
-        )
+        pipe_conf = "MEASURED"
+        op_units = {"CRITICAL": 20.0, "HIGH": 12.0, "MEDIUM": 6.0, "LOW": 3.0}
+        op_grouped: Counter[tuple[str, str]] = Counter()
+        for ap in op_aps:
+            ap_type = str(ap.get("type", "")).strip().upper()
+            sev = str(ap.get("severity", "MEDIUM")).strip().upper()
+            op_grouped[(ap_type, sev)] += 1
+
+        pipe_penalty = 0.0
+        per_type_totals: dict[str, float] = {}
+        for (ap_type, sev), cnt in sorted(op_grouped.items()):
+            unit = _severity_penalty(sev, op_units, 6.0)
+            contrib = unit * math.log2(1 + cnt)
+            per_type_totals[ap_type] = per_type_totals.get(ap_type, 0.0) + contrib
+
+        for ap_type, raw_pen in sorted(per_type_totals.items()):
+            cap = _DENSITY_CAPPED_OP_CAPS.get(ap_type)
+            pipe_penalty += min(cap, raw_pen) if cap is not None else raw_pen
+
         has_parallel = _pipeline_has_parallelism(pipes)
         bonus = 5.0 if has_parallel else 0.0
         pipe_score = _clamp_score(100.0 - pipe_penalty + bonus)
@@ -437,41 +691,50 @@ def compute_repository_scorecard(
             f"workflows={len(pipes)}, operational_antipatterns={len(op_aps)}, "
             f"parallel_branches={has_parallel}"
         )
+    pipe_grade = score_to_grade(pipe_score)
 
-    raw_dimensions = {
-        "code_quality": (cq_score, cq_details),
-        "security": (sec_score, sec_details),
-        "maintainability": (maint_score, maint_details),
-        "test_coverage": (cov_score, cov_details),
-        "dependency_health": (dep_score, dep_details),
-        "pipeline_health": (pipe_score, pipe_details),
+    raw_dimensions: dict[str, tuple[float, str, str, str]] = {
+        "code_quality": (cq_score, cq_grade, cq_conf, cq_details),
+        "security": (sec_score, sec_grade, sec_conf, sec_details),
+        "maintainability": (maint_score, maint_grade, maint_conf, maint_details),
+        "test_coverage": (cov_score, cov_grade, cov_conf, cov_details),
+        "dependency_health": (dep_score, dep_grade, dep_conf, dep_details),
+        "pipeline_health": (pipe_score, pipe_grade, pipe_conf, pipe_details),
     }
 
     dimensions: dict[str, ScorecardDimension] = {}
     for key, (dim_name, weight) in DIMENSION_WEIGHTS.items():
-        dim_score, dim_details = raw_dimensions[key]
+        dim_score, dim_grade, dim_conf, dim_details = raw_dimensions[key]
         dimensions[key] = ScorecardDimension(
             name=dim_name,
             score=dim_score,
-            grade=score_to_grade(dim_score),
+            grade=dim_grade,
             weight=weight,
+            confidence=dim_conf,
             details=dim_details,
         )
 
-    overall_score = _clamp_score(sum(d.score * d.weight for d in dimensions.values()))
-    overall_grade = score_to_grade(overall_score)
+    active_dims = [d for d in dimensions.values() if d.confidence != "UNMEASURED"]
+    active_weight = sum(d.weight for d in active_dims)
+    if active_weight > 0.0:
+        overall_score = _clamp_score(
+            sum(d.score * d.weight for d in active_dims) / active_weight
+        )
+        overall_grade = score_to_grade(overall_score)
+    else:
+        overall_score = 0.0
+        overall_grade = "N/A"
     technical_debt_score = _clamp_score(100.0 - overall_score)
 
     # Deterministic remediation effort estimation (hours)
     ap_effort_map = {"CRITICAL": 2.0, "HIGH": 1.5, "MEDIUM": 1.0, "LOW": 0.5}
     vuln_effort_map = {"CRITICAL": 4.0, "HIGH": 2.0, "MEDIUM": 1.0, "LOW": 0.5}
     fit_effort_map = {"CRITICAL": 4.0, "HIGH": 2.5, "MEDIUM": 1.5, "LOW": 0.5}
+    ag_effort_map = {"CRITICAL": 3.0, "HIGH": 1.5, "MEDIUM": 1.0, "LOW": 0.5}
 
     remediation_hours = 0.0
-    for v in vulns:
-        remediation_hours += _severity_penalty(
-            str(_attr_or_key(v, "severity", "MEDIUM")), vuln_effort_map, 1.0
-        )
+    for v in dedup_vulns:
+        remediation_hours += _severity_penalty(v["severity"], vuln_effort_map, 1.0)
     remediation_hours += len(sec_findings) * 2.0
     for fv in fitness:
         remediation_hours += _severity_penalty(
@@ -480,6 +743,10 @@ def compute_repository_scorecard(
     for ap in all_aps:
         remediation_hours += _severity_penalty(
             str(ap.get("severity", "MEDIUM")), ap_effort_map, 1.0
+        )
+    for af in ag_findings:
+        remediation_hours += _severity_penalty(
+            str(_attr_or_key(af, "severity", "HIGH")), ag_effort_map, 1.5
         )
     remediation_hours += dead_cnt * 0.25 + (dup_pct / 5.0) + oversized_files * 1.5
     remediation_hours += technical_debt_score * 0.25
@@ -490,5 +757,6 @@ def compute_repository_scorecard(
         overall_grade=overall_grade,
         technical_debt_score=technical_debt_score,
         remediation_hours=remediation_hours,
+        scorecard_schema_version="2.0",
         dimensions=dimensions,
     )

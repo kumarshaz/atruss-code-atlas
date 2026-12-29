@@ -181,7 +181,8 @@ def build_llms_txt(exports_latest_dir: Path) -> str:
         "- `list_repositories`, `get_repo_architecture`, `get_pipeline_dag`, "
         "`find_cross_repo_impacts`, `get_blast_radius`, `trace_entrypoint_chain`, "
         "`get_security_findings`, `query_antipatterns`, `get_repo_scorecard`, "
-        "`check_boundary_violation`",
+        "`check_boundary_violation`, `get_drift_summary`, `get_api_contracts`, "
+        "`get_external_sarif_overlay`, `find_shared_action_or_package_usage`",
         "",
     ])
     return "\n".join(lines)
@@ -245,9 +246,11 @@ def build_llms_full_txt(exports_latest_dir: Path) -> str:
             for dim_key in sorted(dims.keys()):
                 dim = dims[dim_key]
                 if isinstance(dim, dict):
+                    conf = dim.get("confidence")
+                    conf_suffix = f" [{conf}]" if conf else ""
                     lines.append(
                         f"- {dim.get('name', dim_key)}: {dim.get('grade', '?')} "
-                        f"({dim.get('score', 0.0)}) — {dim.get('details', '')}"
+                        f"({dim.get('score', 0.0)}){conf_suffix} — {dim.get('details', '')}"
                     )
 
         # 2. Architecture Boundaries & Fitness Violations
@@ -394,13 +397,193 @@ def build_llms_full_txt(exports_latest_dir: Path) -> str:
     return "\n".join(lines)
 
 
+def _build_single_repo_llms_txt(
+    key: str,
+    inv: dict[str, Any],
+    rep: dict[str, Any],
+    pip: dict[str, Any],
+    sbom: dict[str, Any],
+) -> str:
+    eco = str(inv.get("PrimaryLanguage") or rep.get("ecosystem") or "Unknown")
+    fw = str(
+        inv.get("FrameworkType")
+        or (rep.get("metrics") or {}).get("framework")
+        or "Unknown"
+    )
+    sha = str(rep.get("sha") or pip.get("sha") or "unknown")
+    styles = sorted({str(s) for s in (rep.get("architecture_styles") or []) if s})
+
+    lines: list[str] = [
+        f"# {key}",
+        "",
+        f"> Ecosystem: {eco} | Framework: {fw} | SHA: `{sha}`",
+    ]
+    if styles:
+        lines.append(f"- Architecture Styles: {', '.join(styles)}")
+
+    # Scorecard v2
+    sc = rep.get("scorecard")
+    if isinstance(sc, dict):
+        schema_ver = str(sc.get("scorecard_schema_version") or "2.0")
+        lines.extend([
+            "",
+            f"## Scorecard (v{schema_ver})",
+            "",
+            (
+                f"- Overall: {sc.get('overall_grade', '?')} "
+                f"({sc.get('overall_score', 0.0)}/100), "
+                f"Debt: {sc.get('technical_debt_score', 0.0)}, "
+                f"Remediation: {sc.get('remediation_hours', 0.0)}h"
+            ),
+        ])
+        dims = sc.get("dimensions") or {}
+        for dim_key in sorted(dims.keys()):
+            dim = dims[dim_key]
+            if isinstance(dim, dict):
+                conf = str(dim.get("confidence") or "MEASURED")
+                lines.append(
+                    f"- {dim.get('name', dim_key)}: {dim.get('grade', '?')} "
+                    f"({dim.get('score', 0.0)}) [{conf}]"
+                )
+
+    # Top Components
+    comps = [c for c in (rep.get("architecture_components") or []) if isinstance(c, dict)]
+    if comps:
+        sorted_comps = sorted(
+            comps,
+            key=lambda c: (
+                str(c.get("type", "")),
+                str(c.get("name", "")),
+                str(c.get("file", "")),
+            ),
+        )
+        lines.extend(["", f"## Top Components ({len(sorted_comps)} total)", ""])
+        for comp in sorted_comps[:25]:
+            layer = comp.get("layer") or comp.get("type", "COMPONENT")
+            lines.append(f"- [{layer}] {comp.get('name', '')} (`{comp.get('file', '')}`)")
+        if len(sorted_comps) > 25:
+            lines.append(f"- ... ({len(sorted_comps) - 25} more)")
+
+    # API & Integration Contracts
+    contracts = [c for c in (rep.get("contracts") or []) if isinstance(c, dict)]
+    if contracts:
+        sorted_contracts = sorted(
+            contracts,
+            key=lambda c: (
+                str(c.get("kind", "")),
+                str(c.get("method", "")),
+                str(c.get("path", "")),
+                str(c.get("name", "")),
+            ),
+        )
+        lines.extend(["", f"## Contracts ({len(sorted_contracts)})", ""])
+        for ct in sorted_contracts[:30]:
+            method = f"{ct.get('method', '')} " if ct.get("method") else ""
+            path = str(ct.get("path") or ct.get("name") or "")
+            auth = ct.get("auth_guarded")
+            auth_note = (
+                " (auth)" if auth is True else (" (unauthenticated)" if auth is False else "")
+            )
+            lines.append(f"- [{ct.get('kind', 'CONTRACT')}] {method}{path}{auth_note}")
+
+    # Workflows
+    workflows: list[dict[str, Any]] = []
+    if isinstance(pip.get("workflows"), list):
+        workflows.extend(w for w in pip["workflows"] if isinstance(w, dict))
+    elif isinstance(rep.get("pipelines"), list):
+        workflows.extend(w for w in rep["pipelines"] if isinstance(w, dict))
+    if workflows:
+        lines.extend(["", f"## Workflows ({len(workflows)})", ""])
+        for wf in sorted(workflows, key=lambda w: str(w.get("id") or w.get("name") or "")):
+            wf_name = str(wf.get("name") or wf.get("id") or "workflow")
+            triggers = ", ".join(sorted(str(t) for t in (wf.get("triggers") or []))) or "none"
+            ap_cnt = len(wf.get("anti_patterns") or [])
+            lines.append(f"- `{wf_name}` (triggers: {triggers}, findings: {ap_cnt})")
+
+    # Security & External SARIF Overlay Posture
+    vulns = [v for v in (rep.get("vulnerabilities") or []) if isinstance(v, dict)]
+    secrets = [s for s in (rep.get("secrets") or []) if isinstance(s, dict)]
+    agentic = [a for a in (rep.get("agentic_findings") or []) if isinstance(a, dict)]
+    overlay = (
+        rep.get("external_security_overlay")
+        if isinstance(rep.get("external_security_overlay"), dict)
+        else {}
+    )
+    hotspots = [h for h in (rep.get("architectural_risk_hotspots") or []) if isinstance(h, dict)]
+    sbom_comps = [c for c in (sbom.get("components") or []) if isinstance(c, dict)]
+    prod_secrets = sum(
+        1
+        for s in secrets
+        if str(s.get("context_scope", "PRODUCTION") or "PRODUCTION").upper() == "PRODUCTION"
+    )
+    overlay_total = int(overlay.get("total_findings", 0) or 0) if overlay else 0
+    overlay_tools = sorted(str(t) for t in (overlay.get("tools") or [])) if overlay else []
+
+    lines.extend([
+        "",
+        "## Security & Overlay Posture",
+        "",
+        f"- Vulnerabilities: {len(vulns)} | SBOM Components: {len(sbom_comps)}",
+        f"- Secrets: {len(secrets)} (PRODUCTION: {prod_secrets})",
+        f"- Agentic Boundary Findings: {len(agentic)}",
+        f"- External SARIF Overlay: {overlay_total}"
+        + (f" (tools: {', '.join(overlay_tools)})" if overlay_tools else ""),
+    ])
+    if hotspots:
+        lines.append(f"- Risk Hotspots: {len(hotspots)}")
+        for hs in sorted(
+            hotspots,
+            key=lambda h: (-float(h.get("risk_score", 0.0) or 0.0), str(h.get("component", ""))),
+        )[:5]:
+            lines.append(
+                f"  - `{hs.get('component', '')}` (score={hs.get('risk_score', 0.0)}, "
+                f"blast={hs.get('blast_radius_count', 0)})"
+            )
+
+    lines.append("")
+    return "\n".join(lines)
+
+
+def export_per_repo_llms_txt(
+    exports_latest_dir: Path,
+    output_dir: Path | None = None,
+) -> list[Path]:
+    """
+    Generate deterministic per-repository `llms/{org}-{repo}.txt` summaries
+    from exported repository, analysis, pipeline, and SBOM artifacts (FR-020).
+    """
+    latest_path = Path(exports_latest_dir)
+    target_dir = Path(output_dir) if output_dir is not None else (latest_path / "llms")
+    target_dir.mkdir(parents=True, exist_ok=True)
+
+    snap = _load_exports_snapshot(latest_path)
+    repos: dict[str, dict[str, Any]] = snap["repos"]
+    pipelines: dict[str, dict[str, Any]] = snap["pipelines"]
+    reports: dict[str, dict[str, Any]] = snap["reports"]
+    sboms: dict[str, dict[str, Any]] = snap["sboms"]
+
+    all_keys = sorted(set(repos) | set(pipelines) | set(reports) | set(sboms))
+    written: list[Path] = []
+    for key in all_keys:
+        inv = _resolve_match(key, repos) or {}
+        rep = _resolve_match(key, reports) or {}
+        pip = _resolve_match(key, pipelines) or {}
+        sbom = _resolve_match(key, sboms) or {}
+        safe_slug = key.replace("/", "-").replace("\\", "-")
+        out_path = target_dir / f"{safe_slug}.txt"
+        content = _build_single_repo_llms_txt(key, inv, rep, pip, sbom)
+        out_path.write_text(content, encoding="utf-8")
+        written.append(out_path)
+    return written
+
+
 def export_llms_context(
     exports_latest_dir: Path,
     output_dir: Path | None = None,
 ) -> tuple[Path, Path]:
     """
-    Generate and write deterministic `llms.txt` and `llms-full.txt` into `output_dir`
-    (defaulting to `{exports_latest_dir}/llms/`) (FR-029).
+    Generate and write deterministic `llms.txt`, `llms-full.txt`, and per-repo
+    `{org}-{repo}.txt` files into `output_dir` (defaulting to `{exports_latest_dir}/llms/`).
     """
     latest_path = Path(exports_latest_dir)
     target_dir = Path(output_dir) if output_dir is not None else (latest_path / "llms")
@@ -411,4 +594,5 @@ def export_llms_context(
 
     llms_path.write_text(build_llms_txt(latest_path), encoding="utf-8")
     llms_full_path.write_text(build_llms_full_txt(latest_path), encoding="utf-8")
+    export_per_repo_llms_txt(latest_path, output_dir=target_dir)
     return llms_path, llms_full_path

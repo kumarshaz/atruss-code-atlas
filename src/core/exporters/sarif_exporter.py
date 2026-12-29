@@ -68,6 +68,25 @@ _PIPELINE_TYPE_TO_RULE: dict[str, tuple[str, str]] = {
         "ATRUSS-PIPE-014",
         "Cloud authentication uses static keys instead of OIDC id-token federation.",
     ),
+    "WORKFLOW_RUN_ARTIFACT_TRUST": (
+        "ATRUSS-PIPE-015",
+        (
+            "workflow_run trigger downloads untrusted artifacts in a privileged "
+            "or script-executing job."
+        ),
+    ),
+    "SECRETS_INHERIT_EXPOSURE": (
+        "ATRUSS-PIPE-016",
+        "Job calls an external reusable workflow with secrets: inherit.",
+    ),
+    "SELF_HOSTED_UNTRUSTED_TRIGGER": (
+        "ATRUSS-PIPE-017",
+        "Self-hosted runner executes on an untrusted pull_request or issue_comment trigger.",
+    ),
+    "COMPOSITE_ACTION_UNPINNED_OR_INJECTION": (
+        "ATRUSS-PIPE-018",
+        "Local composite action contains unpinned action references or template injection.",
+    ),
 }
 
 _ARCH_RULE_DESCRIPTIONS: dict[str, str] = {
@@ -86,6 +105,62 @@ _SEC_RULE_DESCRIPTIONS: dict[str, str] = {
     "ATRUSS-SEC-005": "High-entropy credential candidate detected.",
 }
 
+_AGENTIC_RULE_DESCRIPTIONS: dict[str, str] = {
+    "ATRUSS-AI-001": (
+        "Hidden Unicode Tag, zero-width, or BiDi override characters detected in agent "
+        "instruction file."
+    ),
+    "ATRUSS-AI-002": (
+        "Unpinned remote MCP server command or literal credential detected in MCP configuration."
+    ),
+    "ATRUSS-AI-003": (
+        "AI coding/review agent workflow runs on an untrusted trigger with write permissions."
+    ),
+}
+
+_SECURITY_PIPELINE_RULE_IDS: frozenset[str] = frozenset({
+    "ATRUSS-PIPE-004",
+    "ATRUSS-PIPE-008",
+    "ATRUSS-PIPE-009",
+    "ATRUSS-PIPE-010",
+    "ATRUSS-PIPE-011",
+    "ATRUSS-PIPE-013",
+    "ATRUSS-PIPE-014",
+    "ATRUSS-PIPE-015",
+    "ATRUSS-PIPE-016",
+    "ATRUSS-PIPE-017",
+    "ATRUSS-PIPE-018",
+})
+
+_DEFAULT_RULE_SECURITY_SEVERITY: dict[str, str] = {
+    "ATRUSS-PIPE-004": "9.0",
+    "ATRUSS-PIPE-008": "7.5",
+    "ATRUSS-PIPE-009": "9.0",
+    "ATRUSS-PIPE-010": "9.5",
+    "ATRUSS-PIPE-011": "7.5",
+    "ATRUSS-PIPE-013": "7.0",
+    "ATRUSS-PIPE-014": "8.0",
+    "ATRUSS-PIPE-015": "9.5",
+    "ATRUSS-PIPE-016": "8.0",
+    "ATRUSS-PIPE-017": "9.5",
+    "ATRUSS-PIPE-018": "8.0",
+    "ATRUSS-AI-001": "9.5",
+    "ATRUSS-AI-002": "8.0",
+    "ATRUSS-AI-003": "9.5",
+    "ATRUSS-SEC-001": "9.5",
+    "ATRUSS-SEC-002": "9.0",
+    "ATRUSS-SEC-003": "8.5",
+    "ATRUSS-SEC-004": "9.5",
+    "ATRUSS-SEC-005": "7.5",
+}
+
+_SEVERITY_TO_SECURITY_SCORE: dict[str, str] = {
+    "CRITICAL": "9.5",
+    "HIGH": "8.0",
+    "MEDIUM": "5.5",
+    "LOW": "3.0",
+}
+
 
 def _map_severity_to_sarif_level(severity: str) -> str:
     sev = str(severity or "").strip().upper()
@@ -94,6 +169,17 @@ def _map_severity_to_sarif_level(severity: str) -> str:
     if sev in {"MEDIUM", "MODERATE", "WARNING"}:
         return "warning"
     return "note"
+
+
+def _resolve_security_severity(rule_id: str, category: str, severity: str) -> str | None:
+    rid = rule_id.upper()
+    if rid.startswith("MAL-"):
+        return "9.8"
+    if rid in _DEFAULT_RULE_SECURITY_SEVERITY:
+        return _DEFAULT_RULE_SECURITY_SEVERITY[rid]
+    if category in {"secret", "vulnerability", "agentic"} or rid in _SECURITY_PIPELINE_RULE_IDS:
+        return _SEVERITY_TO_SECURITY_SCORE.get(str(severity or "MEDIUM").strip().upper(), "5.5")
+    return None
 
 
 def _norm_uri(raw: str | None, fallback: str) -> str:
@@ -116,8 +202,8 @@ def build_sarif_report(
 ) -> dict[str, Any]:
     """
     Build a deterministic OASIS SARIF v2.1.0 report across pipeline anti-patterns,
-    architectural fitness violations, secret findings, vulnerabilities, and explicit
-    finding dicts without wall-clock timestamps (FR-028).
+    architectural fitness violations, secret findings, agentic boundary findings,
+    vulnerabilities, and explicit finding dicts without wall-clock timestamps (FR-028).
     """
     artifact_list = [artifacts] if isinstance(artifacts, PortableArtifact) else list(artifacts)
 
@@ -130,16 +216,22 @@ def build_sarif_report(
         description: str,
         level: str,
         category: str,
+        severity: str = "MEDIUM",
         remediation: str = "",
     ) -> None:
         if rule_id in rules_meta:
             return
+        props: dict[str, Any] = {"tags": ["atruss", category]}
+        sec_sev = _resolve_security_severity(rule_id, category, severity)
+        if sec_sev is not None:
+            props["tags"].append("security")
+            props["security-severity"] = sec_sev
         rule_obj: dict[str, Any] = {
             "id": rule_id,
             "name": name,
             "shortDescription": {"text": description or name},
             "defaultConfiguration": {"level": level},
-            "properties": {"tags": ["atruss", category]},
+            "properties": props,
         }
         if remediation:
             rule_obj["help"] = {"text": remediation}
@@ -162,7 +254,15 @@ def build_sarif_report(
         safe_end = max(safe_start, int(end_line or safe_start))
         safe_uri = _norm_uri(uri, "repository")
         level = _map_severity_to_sarif_level(severity)
-        _register_rule(rule_id, rule_name, rule_desc, level, category, remediation=remediation)
+        _register_rule(
+            rule_id,
+            rule_name,
+            rule_desc,
+            level,
+            category,
+            severity=severity,
+            remediation=remediation,
+        )
 
         dedup_key = (safe_uri, safe_start, safe_end, rule_id, message)
         if dedup_key in results_dedup:
@@ -200,7 +300,7 @@ def build_sarif_report(
     for artifact in artifact_list:
         art_repo = repo_name or artifact.repository
 
-        # 1. Pipeline anti-patterns (ATRUSS-PIPE-001..014)
+        # 1. Pipeline anti-patterns (ATRUSS-PIPE-001..018)
         for wf in artifact.pipelines:
             wf_fallback = (
                 _get_field(wf, "path")
@@ -282,7 +382,32 @@ def build_sarif_report(
                 repository=art_repo,
             )
 
-        # 4. Dependency vulnerabilities (ATRUSS-CVE / vuln.id)
+        # 4. Agentic boundary findings (ATRUSS-AI-001..003)
+        for af in getattr(artifact, "agentic_findings", []) or []:
+            rule_id = str(_get_field(af, "rule_id", "") or "ATRUSS-AI-001")
+            af_type = str(_get_field(af, "type", "AGENTIC_BOUNDARY"))
+            sev = str(_get_field(af, "severity", "HIGH")).upper()
+            msg = str(_get_field(af, "message", af_type))
+            uri = _norm_uri(_get_field(af, "file_source"), "repository")
+            s_line = int(_get_field(af, "start_line", 1) or 1)
+            e_line = int(_get_field(af, "end_line", s_line) or s_line)
+            remediation = str(_get_field(af, "remediation", "") or "")
+            desc = _AGENTIC_RULE_DESCRIPTIONS.get(rule_id, af_type)
+            _add_result(
+                rule_id=rule_id,
+                rule_name=af_type,
+                rule_desc=desc,
+                severity=sev,
+                message=msg,
+                uri=uri,
+                start_line=s_line,
+                end_line=e_line,
+                category="agentic",
+                remediation=remediation,
+                repository=art_repo,
+            )
+
+        # 5. Dependency vulnerabilities (ATRUSS-CVE / vuln.id)
         for vuln in artifact.vulnerabilities:
             vid = str(_get_field(vuln, "id", "") or "ATRUSS-CVE")
             pkg = str(_get_field(vuln, "package", ""))
@@ -308,7 +433,7 @@ def build_sarif_report(
                 repository=art_repo,
             )
 
-    # 5. Optional explicit finding dicts
+    # 6. Optional explicit finding dicts
     for item in findings or []:
         if not isinstance(item, dict):
             continue

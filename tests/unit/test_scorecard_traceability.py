@@ -220,11 +220,204 @@ def test_scorecard_penalized_repository_and_fallbacks() -> None:
     assert empty_sc.dimensions["pipeline_health"].score == 40.0
     assert empty_sc.dimensions["test_coverage"].score == 40.0
 
-    # Test files present without coverage_percent -> 70.0
+    # Test files present without coverage_percent or CI tests -> 55.0 (ESTIMATED)
     test_file_sc = compute_repository_scorecard(
         components=[{"name": "test_app", "type": "FUNCTION", "file": "tests/test_app.py"}]
     )
-    assert test_file_sc.dimensions["test_coverage"].score == 70.0
+    assert test_file_sc.dimensions["test_coverage"].score == 55.0
+    assert test_file_sc.dimensions["test_coverage"].confidence == "ESTIMATED"
+    assert test_file_sc.scorecard_schema_version == "2.0"
+
+
+def test_scorecard_v2_fallback_unmeasured_renormalization() -> None:
+    sc = compute_repository_scorecard(
+        metrics={
+            "ast_engine": "fallback",
+            "avg_cyclomatic_complexity": 0.0,
+            "max_cyclomatic_complexity": 0.0,
+            "files_analyzed": 10,
+        },
+        components=[{"name": "App", "type": "MODULE", "file": "app.sh"}],
+        pipelines=[],
+        dependencies=[],
+        vulnerabilities=[],
+        secrets=[],
+        fitness_violations=[],
+    )
+    assert sc.scorecard_schema_version == "2.0"
+    assert sc.dimensions["code_quality"].confidence == "UNMEASURED"
+    assert sc.dimensions["code_quality"].grade == "N/A"
+    assert sc.dimensions["code_quality"].score == 0.0
+    assert sc.dimensions["maintainability"].confidence == "UNMEASURED"
+    assert sc.dimensions["maintainability"].grade == "N/A"
+    assert sc.dimensions["maintainability"].score == 0.0
+
+    active = [d for d in sc.dimensions.values() if d.confidence != "UNMEASURED"]
+    expected = round(sum(d.score * d.weight for d in active) / sum(d.weight for d in active), 2)
+    assert sc.overall_score == pytest.approx(expected)
+    assert sc.overall_grade == score_to_grade(expected)
+
+
+def test_scorecard_v2_security_dedup_decay_and_floors() -> None:
+    # 1. 15 dormant medium vulns (+ duplicate entries) must NOT zero-saturate security
+    dormant_vulns = [
+        VulnerabilityRecord(
+            id=f"GHSA-0000-{i:04d}",
+            package=f"pkg-{i}",
+            purl=f"pkg:pypi/pkg-{i}@1.0.0",
+            severity="MEDIUM",
+            reachability="UNREACHABLE_DORMANT",
+            manifest_file="requirements.txt",
+        )
+        for i in range(15)
+    ]
+    duped_vulns = [*dormant_vulns, *dormant_vulns]
+    sc_dormant = compute_repository_scorecard(vulnerabilities=duped_vulns)
+    sc_dedup = compute_repository_scorecard(vulnerabilities=dormant_vulns)
+    assert sc_dormant.dimensions["security"].score == sc_dedup.dimensions["security"].score
+    assert sc_dormant.dimensions["security"].score > 80.0
+    assert "raw=30" in sc_dormant.dimensions["security"].details
+
+    # 2. Test-fixture / doc secrets must NOT trigger critical floor or nuke security
+    fixture_secrets = [
+        SecretFinding(
+            rule_id="ATRUSS-SEC-001",
+            type="AWS_ACCESS_KEY",
+            severity="CRITICAL",
+            context_scope="TEST_FIXTURE",
+            file_source="tests/fixtures/aws.env",
+            start_line=i,
+            end_line=i,
+        )
+        for i in range(1, 6)
+    ]
+    sc_fix = compute_repository_scorecard(secrets=fixture_secrets)
+    assert sc_fix.dimensions["security"].score >= 90.0
+    assert sc_fix.dimensions["security"].grade == "A"
+
+    # 3. Critical severity floor checks (<= 50.0, Grade F)
+    sc_mal = compute_repository_scorecard(
+        vulnerabilities=[
+            VulnerabilityRecord(
+                id="MAL-2026-0001",
+                package="evil-pkg",
+                purl="pkg:npm/evil-pkg@1.0.0",
+                severity="MEDIUM",
+                reachability="UNREACHABLE_DORMANT",
+            )
+        ]
+    )
+    assert sc_mal.dimensions["security"].score <= 50.0
+    assert sc_mal.dimensions["security"].grade == "F"
+
+    sc_reach_crit = compute_repository_scorecard(
+        vulnerabilities=[
+            VulnerabilityRecord(
+                id="CVE-2026-9999",
+                package="core-lib",
+                purl="pkg:pypi/core-lib@1.0.0",
+                severity="CRITICAL",
+                reachability="REACHABLE_FROM_RUNTIME",
+            )
+        ]
+    )
+    assert sc_reach_crit.dimensions["security"].score <= 50.0
+    assert sc_reach_crit.dimensions["security"].grade == "F"
+
+    sc_prod_sec = compute_repository_scorecard(
+        secrets=[
+            SecretFinding(
+                rule_id="ATRUSS-SEC-001",
+                type="AWS_ACCESS_KEY",
+                severity="LOW",
+                context_scope="PRODUCTION",
+                file_source="src/config.py",
+                start_line=1,
+            )
+        ]
+    )
+    assert sc_prod_sec.dimensions["security"].score <= 50.0
+
+    sc_pwn = compute_repository_scorecard(
+        pipelines=[
+            PipelineWorkflow(
+                id="pr.yml",
+                anti_patterns=[
+                    {"rule_id": "ATRUSS-PIPE-010", "type": "PWN_REQUEST_RISK", "severity": "HIGH"}
+                ],
+            )
+        ]
+    )
+    assert sc_pwn.dimensions["security"].score <= 50.0
+
+    for rule_id in ("ATRUSS-AI-001", "ATRUSS-AI-003"):
+        sc_ai = compute_repository_scorecard(
+            agentic_findings=[
+                {
+                    "rule_id": rule_id,
+                    "type": "AGENTIC_RISK",
+                    "severity": "CRITICAL",
+                    "file_source": "AGENTS.md",
+                }
+            ]
+        )
+        assert sc_ai.dimensions["security"].score <= 50.0
+        assert sc_ai.dimensions["security"].grade == "F"
+
+
+def test_scorecard_v2_pipeline_timeout_cap_and_passive_test_maturity() -> None:
+    # 30 NO_TIMEOUT findings must be capped so pipeline_health does not flatline to 0.0
+    many_timeouts = [
+        {"rule_id": "ATRUSS-PIPE-012", "type": "NO_TIMEOUT", "severity": "LOW"}
+        for _ in range(30)
+    ]
+    sc_pipe = compute_repository_scorecard(
+        pipelines=[PipelineWorkflow(id="mono.yml", anti_patterns=many_timeouts)]
+    )
+    assert sc_pipe.dimensions["pipeline_health"].score >= 85.0
+    assert sc_pipe.dimensions["pipeline_health"].confidence == "MEASURED"
+
+    # Passive test maturity progression (40.0 -> 55.0 -> 70.0 -> 80.0 -> 85.0)
+    s_none = compute_repository_scorecard()
+    s_files = compute_repository_scorecard(
+        metrics={"has_tests": True},
+    )
+    s_ci = compute_repository_scorecard(
+        metrics={"has_tests": True},
+        pipelines=[
+            PipelineWorkflow(
+                id="ci.yml",
+                jobs={"test": {"steps": [{"run": "pytest"}]}},
+            )
+        ],
+    )
+    s_ratio = compute_repository_scorecard(
+        metrics={"has_tests": True, "test_file_count": 5, "files_analyzed": 10},
+        pipelines=[
+            PipelineWorkflow(
+                id="ci.yml",
+                jobs={"test": {"steps": [{"run": "pytest"}]}},
+            )
+        ],
+    )
+    s_cov_tool = compute_repository_scorecard(
+        metrics={"has_tests": True, "test_file_count": 5, "files_analyzed": 10},
+        pipelines=[
+            PipelineWorkflow(
+                id="ci.yml",
+                jobs={"test": {"steps": [{"run": "pytest --cov=src"}]}},
+            )
+        ],
+    )
+    assert s_none.dimensions["test_coverage"].score == 40.0
+    assert s_files.dimensions["test_coverage"].score == 55.0
+    assert s_ci.dimensions["test_coverage"].score == 70.0
+    assert s_ratio.dimensions["test_coverage"].score == 80.0
+    assert s_cov_tool.dimensions["test_coverage"].score == 85.0
+    assert all(
+        sc.dimensions["test_coverage"].confidence == "ESTIMATED"
+        for sc in (s_none, s_files, s_ci, s_ratio, s_cov_tool)
+    )
 
 
 def test_code_to_cloud_traceability_monorepo_and_mermaid(tmp_path: Path) -> None:

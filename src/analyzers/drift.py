@@ -240,15 +240,44 @@ def _index_secrets(
         fpath = str(sec.get("file_source", ""))
         line = int(sec.get("start_line", 1) or 1)
         sev = str(sec.get("severity", "HIGH")).upper()
+        scope = str(sec.get("context_scope", "PRODUCTION") or "PRODUCTION").strip().upper()
         key = (rule_id, fpath, line)
         out[key] = {
             "repository": repo_key,
             "rule_id": rule_id,
             "type": str(sec.get("type", "HARDCODED_SECRET")),
             "severity": sev,
+            "context_scope": scope,
             "file_source": fpath,
             "start_line": line,
             "message": str(sec.get("message", "")),
+        }
+    return out
+
+
+def _index_agentic_findings(
+    repo_key: str,
+    report: dict[str, Any] | None,
+) -> dict[tuple[str, str, int], dict[str, Any]]:
+    out: dict[tuple[str, str, int], dict[str, Any]] = {}
+    if not isinstance(report, dict):
+        return out
+    for af in report.get("agentic_findings", []) or []:
+        if not isinstance(af, dict):
+            continue
+        rule_id = str(af.get("rule_id", "")).strip()
+        fpath = str(af.get("file_source", "")).strip()
+        line = int(af.get("start_line", 1) or 1)
+        sev = str(af.get("severity", "HIGH")).strip().upper()
+        key = (rule_id, fpath, line)
+        out[key] = {
+            "repository": repo_key,
+            "rule_id": rule_id,
+            "type": str(af.get("type", "AGENTIC_FINDING")),
+            "severity": sev,
+            "file_source": fpath,
+            "start_line": line,
+            "message": str(af.get("message", "")),
         }
     return out
 
@@ -326,6 +355,8 @@ def compute_drift_report(
     resolved_vulns: list[dict[str, Any]] = []
     new_secrets: list[dict[str, Any]] = []
     resolved_secrets: list[dict[str, Any]] = []
+    new_agentic: list[dict[str, Any]] = []
+    resolved_agentic: list[dict[str, Any]] = []
     metric_deltas: dict[str, dict[str, dict[str, float]]] = {}
     scorecard_transitions: dict[str, dict[str, Any]] = {}
 
@@ -362,6 +393,13 @@ def compute_drift_report(
             new_secrets.append(t_sec[skey])
         for skey in sorted(set(b_sec) - set(t_sec)):
             resolved_secrets.append(b_sec[skey])
+
+        b_ag = _index_agentic_findings(repo_key, b_rep)
+        t_ag = _index_agentic_findings(repo_key, t_rep)
+        for akey in sorted(set(t_ag) - set(b_ag)):
+            new_agentic.append(t_ag[akey])
+        for akey in sorted(set(b_ag) - set(t_ag)):
+            resolved_agentic.append(b_ag[akey])
 
         if isinstance(b_rep, dict) and isinstance(t_rep, dict):
             b_metrics = b_rep.get("metrics") or {}
@@ -487,24 +525,40 @@ def compute_drift_report(
             })
 
     for vuln in new_vulns:
-        if vuln["severity"] in _HIGH_SEVERITIES:
+        is_mal = vuln["id"].upper().startswith("MAL-")
+        if vuln["severity"] in _HIGH_SEVERITIES or is_mal:
+            eff_sev = "CRITICAL" if is_mal else vuln["severity"]
             regressions.append({
                 "repository": vuln["repository"],
                 "category": "vulnerability",
-                "severity": vuln["severity"],
+                "severity": eff_sev,
                 "message": (
-                    f"New {vuln['severity']} vulnerability {vuln['id']} ({vuln['package']})."
+                    f"New {eff_sev} vulnerability {vuln['id']} ({vuln['package']})."
                 ),
             })
 
     for sec in new_secrets:
-        if sec["severity"] in _HIGH_SEVERITIES:
+        scope = str(sec.get("context_scope", "PRODUCTION") or "PRODUCTION").strip().upper()
+        if scope == "PRODUCTION":
             regressions.append({
                 "repository": sec["repository"],
                 "category": "secret",
                 "severity": sec["severity"],
                 "message": (
-                    f"New {sec['severity']} secret {sec['rule_id']} in {sec['file_source']}."
+                    f"New {sec['severity']} PRODUCTION secret {sec['rule_id']} "
+                    f"in {sec['file_source']}."
+                ),
+            })
+
+    for af in new_agentic:
+        if af["severity"] in _HIGH_SEVERITIES:
+            regressions.append({
+                "repository": af["repository"],
+                "category": "agentic_finding",
+                "severity": af["severity"],
+                "message": (
+                    f"New {af['severity']} agentic boundary finding {af['rule_id']} "
+                    f"in {af['file_source']}."
                 ),
             })
 
@@ -531,6 +585,8 @@ def compute_drift_report(
         "resolved_vulnerabilities_count": len(resolved_vulns),
         "new_secrets_count": len(new_secrets),
         "resolved_secrets_count": len(resolved_secrets),
+        "new_agentic_findings_count": len(new_agentic),
+        "resolved_agentic_findings_count": len(resolved_agentic),
         "regressions_count": len(regressions),
     }
 
@@ -558,14 +614,41 @@ def compute_drift_report(
             "resolved_vulnerabilities": resolved_vulns,
             "new_secrets": new_secrets,
             "resolved_secrets": resolved_secrets,
+            "new_agentic_findings": new_agentic,
+            "resolved_agentic_findings": resolved_agentic,
             "metric_deltas": metric_deltas,
         },
         "scorecard_transitions": scorecard_transitions,
     }
 
 
+compute_snapshot_diff = compute_drift_report
+
+
+def _repos_with_finding_deltas(report: dict[str, Any]) -> set[str]:
+    changed: set[str] = set()
+    pipes = report.get("pipelines", {}) or {}
+    arch = report.get("architecture", {}) or {}
+    for bucket in (
+        pipes.get("new_antipatterns", []),
+        pipes.get("resolved_antipatterns", []),
+        arch.get("new_fitness_violations", []),
+        arch.get("resolved_fitness_violations", []),
+        arch.get("new_vulnerabilities", []),
+        arch.get("resolved_vulnerabilities", []),
+        arch.get("new_secrets", []),
+        arch.get("resolved_secrets", []),
+        arch.get("new_agentic_findings", []),
+        arch.get("resolved_agentic_findings", []),
+    ):
+        for item in bucket or []:
+            if isinstance(item, dict) and item.get("repository"):
+                changed.add(str(item["repository"]))
+    return changed
+
+
 def render_drift_markdown(report: dict[str, Any]) -> str:
-    """Render a deterministic Markdown summary of a compute_drift_report() output."""
+    """Render a deterministic signal-only Markdown summary of a compute_drift_report() output."""
     summary = report.get("summary", {})
     has_reg = bool(report.get("has_regression", False))
     status_label = "REGRESSION DETECTED" if has_reg else "NO REGRESSIONS"
@@ -610,6 +693,10 @@ def render_drift_markdown(report: dict[str, Any]) -> str:
             f"| Secrets | {summary.get('new_secrets_count', 0)} "
             f"| {summary.get('resolved_secrets_count', 0)} |"
         ),
+        (
+            f"| Agentic Findings | {summary.get('new_agentic_findings_count', 0)} "
+            f"| {summary.get('resolved_agentic_findings_count', 0)} |"
+        ),
         "",
     ]
 
@@ -628,21 +715,38 @@ def render_drift_markdown(report: dict[str, Any]) -> str:
 
     transitions = report.get("scorecard_transitions", {})
     if transitions:
+        finding_delta_repos = _repos_with_finding_deltas(report)
         lines.append("## Scorecard Transitions")
         lines.append("")
+        unchanged_count = 0
         for repo_key, trans in sorted(transitions.items()):
             ov = trans.get("overall", {})
             debt = trans.get("technical_debt", {})
+            dims = trans.get("dimensions") or {}
+            score_delta = float(ov.get("delta", 0.0) or 0.0)
+            same_grade = ov.get("from") == ov.get("to")
+            if (
+                score_delta == 0.0
+                and same_grade
+                and float(debt.get("delta", 0.0) or 0.0) == 0.0
+                and not dims
+                and repo_key not in finding_delta_repos
+            ):
+                unchanged_count += 1
+                continue
             lines.append(
                 f"- **{repo_key}**: Overall `{ov.get('from', '?')}` -> `{ov.get('to', '?')}` "
-                f"(score delta `{ov.get('delta', 0.0):+.2f}`, "
-                f"debt delta `{debt.get('delta', 0.0):+.2f}`)"
+                f"(score delta `{score_delta:+.2f}`, "
+                f"debt delta `{float(debt.get('delta', 0.0) or 0.0):+.2f}`)"
             )
-            for dim_k, dim_v in sorted((trans.get("dimensions") or {}).items()):
+            for dim_k, dim_v in sorted(dims.items()):
                 lines.append(
                     f"  - `{dim_k}`: `{dim_v.get('from', '?')}` -> `{dim_v.get('to', '?')}` "
-                    f"(`{dim_v.get('delta', 0.0):+.2f}`)"
+                    f"(`{float(dim_v.get('delta', 0.0) or 0.0):+.2f}`)"
                 )
+        if unchanged_count > 0:
+            noun = "repository" if unchanged_count == 1 else "repositories"
+            lines.append(f"- {unchanged_count} {noun} unchanged (omitted)")
         lines.append("")
 
     return "\n".join(lines)
