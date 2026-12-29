@@ -1,358 +1,271 @@
-# Atruss Code Atlas — 2026 Year-End Architectural Audit & Enhancement Plan (Extraction, Display & Modern Security Threat Intelligence)
+# Atruss Code Atlas — 2026 Year-End Architectural Audit & Enhancement Plan (Architectural Backbone, Display & Boundary Security Posture)
 
 **Document ID**: `PLAN-ATRUSS-2026-YEAR-END`  
+**Version**: `2.0` *(Refocused on Core Architectural Backbone + Non-Bloat Security Posture)*  
 **Branch**: `improve/2026-year-end`  
 **Date**: 2026-12-29  
 **Baseline Audited**: `origin/main` (`4bce895`, 320-repository / 50-organization live production corpus in `exports/latest/`, 41 historical snapshots in `catalog-history.json`)  
 **Companion Specs & Docs**: [`docs/atruss-code-atlas-prd.md`](./atruss-code-atlas-prd.md) · [`docs/metrics-methodology.md`](./metrics-methodology.md) · [`specs/010-parity-and-hardening/spec.md`](../specs/010-parity-and-hardening/spec.md) · [`.specify/memory/constitution.md`](../.specify/memory/constitution.md)  
-**Scope**: Comprehensive forensic evaluation of **Extraction**, **Display**, and **Modern Security Threat Identification (2025–2026+)** with a phased, constitutionally compliant implementation plan (zero database, zero backend server, deterministic Docs-as-Code & Policy-as-Code).
+**Scope**: Forensic evaluation of **Extraction**, **Display**, and **Architectural-Boundary Security Posture**—deliberately keeping Atruss Code Atlas focused on its uncontested architectural sweet spot rather than turning it into another vulnerability scanner.
 
 ---
 
-## 1. Executive Verdict: What Works Today vs. Where the Signal Breaks
+## 1. Strategic Positioning & Explicit Non-Goals (The Architectural Backbone Thesis)
 
-**Atruss Code Atlas** has already crossed a rare engineering threshold: a stateless, offline-capable, zero-agent Python engine backed by Policy-as-Code YAML manifests, feeding a static Astro 6 + Material Design 3 web portal, CycloneDX v1.6 SBOMs, OASIS SARIF v2.1.0 gates, `llms.txt`, and a 10-tool stdio MCP server—running daily and weekly across **320 live public repositories** (`50` organizations, `10` ecosystems, `2,546` GitHub Actions workflows, `242,681` parsed dependencies, `11,022` Code-to-Cloud edges).
+Commercial and open-source vulnerability scanners already saturate line-level code scanning (CodeQL, Semgrep, SonarQube), dependency/CVE scanning (Snyk, Dependabot, Grype, Trivy), secret scanning (Gitleaks, TruffleHog, GHAS), and IaC compliance (Checkov, Wiz, Trivy). Rebuilding those rule catalogs inside Atruss Code Atlas would create high maintenance drag and dilute its core differentiator.
 
-However, a **forensic empirical audit** of the live `exports/latest/` corpus (`2026-12-29`) paired with line-level inspection of `src/` and `web/src/` reveals an urgent **Signal-to-Noise & Perspective Asymmetry**:
+**Atruss Code Atlas owns the structural gap that code scanners miss**:
+> **Code scanners inspect isolated lines, files, and packages. They are blind to how a system is structurally architected, layered, coupled, built, and shipped across Code, CI/CD Pipelines, and Cloud Infrastructure.**
 
-> **Core Finding (The Signal Inversion Problem)**: Atruss already captures massive structural surface area, but several silent extraction bugs, unbounded scoring formulas, and display blind spots currently invert signal—flatlining **71.25% (`228/320`)** of repositories to `Security: 0.0 (F)`, rewarding **97.0% (`98/101`)** of unparsed fallback ecosystems with `Code Quality: 100.0 (A)`, misclassifying **100% (`53,269/53,269`)** of OSV advisories (including `33` `MAL-*` malware records) as `MEDIUM` with empty summaries, and leaving the fastest-growing 2025–2026 attack surfaces (**AI/Agentic supply chains, IaC/container misconfigurations, CI cache poisoning, and cross-layer attack paths**) completely unmonitored.
+Atruss's mandate for 2027 is therefore **double-disciplined**:
+1. **Deepen the Architectural Backbone (Extraction & Display)**: Polyglot CST metrics across all 9 code ecosystems, true architectural layer semantics (`DOMAIN` / `APPLICATION` / `INFRASTRUCTURE` / `API_ROUTE` / `DATA_ACCESS_LAYER`), API/data/integration contract extraction, Code-to-Pipeline-to-Cloud topology, PageRank structural blast radius, temporal architectural drift, and AI-agentic context (`llms.txt` / MCP).
+2. **Protect Security Posture *at the Architectural Boundary* — Without Reinventing Scanners**:
+   - Repair existing signal defects in built-in OSV, secret, and pipeline checks so the `Security` scorecard dimension is trustworthy and noise-free.
+   - Guard only the **structural trust boundaries** that line-level scanners miss (CI/CD delivery DAG boundaries, architectural entrypoint-to-cloud exposure, and lightweight agentic config hygiene).
+   - **Consume external best-in-class scanners via passive `--ingest-sarif`** (mirroring Atruss's existing `--otel-traces` and `--coverage` adapters in `src/analyzers/observability.py`), projecting findings from CodeQL, Semgrep, Trivy, Gitleaks, or Snyk directly onto Atruss's **Architecture Tree, PageRank Blast-Radius Hubs, and Code-to-Cloud Topology**.
 
-### 1.1 Empirical Baseline Audit Table (`exports/latest/`, N = 320 Repos)
+### 1.1 Hard Scope Boundary: What Atruss Owns vs. Explicit Non-Goals
 
-| Telemetry Area | Live Corpus Metric (`2026-12-29`) | Verified Root Cause / Signal Defect | Code Location |
+| Domain | What Atruss Code Atlas **OWNS** (Sweet Spot) | Explicit **NON-GOALS** (Defer to Dedicated Scanners via `--ingest-sarif`) |
+| :--- | :--- | :--- |
+| **Code & Architecture** | Polyglot CST complexity/clones/dead-code (9 langs), architectural style & layer boundaries (`DOMAIN`/`INFRA`), API/event/DB contracts, PageRank blast radius, Arc42 generation. | General-purpose SAST / interprocedural taint analysis (use **CodeQL / Semgrep / SonarQube**). |
+| **Dependencies & SBOM** | Clean, lockfile-resolved dependency inventory, CycloneDX v1.6 SBOM (with real dependency edges), hydrated OSV baseline signal (no versionless noise), 9-ecosystem import reachability. | Full commercial SCA / VEX vulnerability management workflow or massive proprietary CVE feeds (use **Snyk / Dependabot / Trivy / Grype**). |
+| **CI/CD Pipelines** | First-class workflow DAGs, cross-workflow `workflow_call`/`workflow_run` graphs, operational health, and **delivery-boundary trust guardrails** (pinning, permissions, untrusted triggers, secrets handoff). | Exhaustive shell linting or vendor-specific DevSecOps policy engines (complement with **zizmor / actionlint** via SARIF). |
+| **Containers & IaC** | Extracting `Dockerfile`, Compose, K8s/Helm, and Terraform **topology & Code-to-Cloud deployment edges** linking code modules to runtime environments. | Maintaining hundreds of CIS/AWS/GCP/K8s/Terraform compliance rules (use **Trivy / Checkov / Wiz** → overlay onto Atruss C2C graph). |
+| **Secrets & Agentic Files** | Low-noise built-in hygiene guardrail (prod-vs-test context separation) + recognizing `AGENTS.md`/`SKILL.md`/`.mcp.json` as architectural artifacts with 3 lightweight boundary checks. | Competing with 500-detector secret engines, Git-history scrubbers, or standalone LLM security suites (use **Gitleaks / TruffleHog**). |
+
+---
+
+## 2. Empirical Baseline Audit (`exports/latest/`, N = 320 Live Repositories)
+
+A direct audit of `exports/latest/` (`2026-12-29`, `320` repositories, `50` organizations, `10` ecosystems) and `src/` / `web/src/` uncovered concrete signal inversions and display bugs that undermine both architectural insight and security posture credibility today:
+
+| Area | Empirical Finding (`2026-12-29`) | Verified Root Cause | Code Location |
 | :--- | :--- | :--- | :--- |
-| **OSV Vulnerability Hydration** | `53,269 / 53,269` (`100.0%`) have `severity="MEDIUM"`, `cvss_score=None`, `fixed_version=None`, `summary=""` (incl. `33` `MAL-*` advisories) | `OSVBatchClient` posts to `/v1/querybatch` (which returns only `{id, modified}` stubs) and **never hydrates `/v1/vulns/{id}`**. | `src/analyzers/dependencies/osv_client.py:424-441, 637-663` |
-| **Versionless OSV False Positives** | `15,051 / 53,269` (`28.3%`) CVEs have `installed_version=""` (`pom.xml`: 5,357; `package.json`: 4,053; `Cargo.toml`: 2,806; `requirements.txt`: 1,360) | Querying OSV without a version returns **every historical CVE and compromised-version `MAL-*` malware** ever filed for that package name (e.g., phantom `nx`, `chalk`, `axios` malware hits). | `src/analyzers/dependencies/osv_client.py:209-224` |
-| **Intra-Repo CVE Duplication** | `26,333 / 53,269` (`49.4%`) are duplicate `(id, package, version)` entries (`26,936` unique) | Manifest + lockfile + multi-workspace sub-packages emit duplicate records; `scorecard.py` deducts `-7` per duplicate line. | `src/analyzers/scorecard.py:308-310` |
-| **Ecosystem Reachability Blindness** | Reachability only implemented for 4 of 9 ecosystems (`pypi`, `npm`, `nuget`, `maven`) | `golang` (`1,040` `GO-*`), `cargo` (`2,407` `RUSTSEC-*`), `gem`, `composer`, and `hex` (`176` `EEF-*`) always fall through `_is_runtime_reachable() -> False`. | `src/analyzers/dependencies/osv_client.py:505-552` |
-| **Secret Scanner Signal-to-Noise** | `1,596` secrets across `117` repos: **`1,265` (`79.3%`) in tests/fixtures + `57` (`3.6%`) in docs = `82.8%` non-production noise** | No path context/confidence classifier (`PROD` vs `TEST_FIXTURE` vs `DOCS`); `max_scan_files = 2000` silently truncates monorepos; regex misses modern `sk-ant-*`, hyphenated `sk-proj-*`, `hf_*`, `AIza*`, `xox*`. | `src/analyzers/dependencies/secret_scanner.py:94-150, 466` |
-| **Scorecard Saturation & Bias** | Grades: **`F: 163, D: 75, C: 42, B: 38, A: 2`**; `security == 0.0` in **`228/320` (`71.25%`)**; `pipeline_health == 0.0` in **`82/320` (`25.6%`)** | Unbounded linear penalties (`NO_TIMEOUT`: `3,621` hits across `268` repos) crush multi-workflow repos to `0.0`, while **`98/101` (`97.0%`) `fallback` AST repos score a perfect `100.0 (A)`** on `code_quality` because unmeasured complexity = `0`. | `src/analyzers/scorecard.py:268-439` |
-| **Passive Coverage & OTel Gaps** | `0/320` repos have coverage (`max = 70.0/C`); `0/320` repos have `observability` data; `0/242,681` deps marked `is_outdated` | Passive scans cannot read CI coverage artifacts or live registries; unmeasured dimensions distort weighted averages without confidence indicators. | `src/analyzers/scorecard.py:351-394`, `src/analyzers/observability.py` |
-| **Dead & Inconsistent Arch Layers** | `20,014` lowercase `"module"` vs `2,144` `"MODULE"`; **`ATRUSS-ARCH-003` (`DOMAIN -> INFRASTRUCTURE`) fired `0` times** | `_run_generic_structural()` emits lowercase `"module"`; no analyzer classifies `DOMAIN` or `INFRASTRUCTURE` layers; `32/320` repos have `0` components; `9` repos classified `Unknown` (including 2 AI agent-skills repos). | `src/analyzers/code/orchestrator.py:85`, `manifests/architecture-rules.yaml:31-36` |
-| **CI/CD Rule Logic Bypasses** | `EXCESSIVE_PERMISSIONS` bypass; `TEMPLATE_INJECTION`: `421` noisy hits; `PWN_REQUEST_RISK`: only `1` hit; `75+` false `UNPINNED_ACTION` on `$/.github/actions/*` | `_is_least_privilege_permission()` returns `True` for *any* `dict` (even `contents: write, id-token: write`); `UNPINNED_ACTION` skips `docker://` and job-level `uses:`; `GITHUB_ENV` flags benign `$VAR >> $GITHUB_ENV`; `HARDCODED_SECRET` skips any `run:` containing `${{`. | `src/analyzers/pipeline/heuristics.py:423, 445-474, 652-736` |
-| **`atruss check` Double-Run & Blind Gate** | Re-runs every analyzer twice & hardcodes `vulnerabilities=[]` | `_run_local_check()` invokes `orchestrate_full_analysis()` and then re-runs fitness, workspaces, pipelines, dependencies, secrets, and traceability from scratch while dropping cached/live OSV vulns. | `src/cli/commands/check.py:55-146` |
-| **UI Display Bugs & Build Bottleneck** | Dead Scorecard chip on Tab 3; fake `env:Dockerfile` shared across 53 repos; homepage Risk card ignores security; **~1.1 GB redundant JSON parsing per Astro build** | `ArchitectureView.astro:108` reads `scorecard?.grade` instead of `overall_grade`; `CrossRepoTopology.astro:97,138` groups raw filenames (`Dockerfile`) and caps alphabetically at `28` edges; `RiskFlags.astro` checks only `HasDockerfile && !HasPipeline`; `ScorecardHeatmap.astro:40-58` parses `3.4 MB` `catalog-history.json` **320 times** at build time. | `web/src/components/{ArchitectureView,CrossRepoTopology,RiskFlags,ScorecardHeatmap}.astro` |
+| **Polyglot AST Blind Spot & Score Bias** | `101 / 320` (`31.6%`) repos run `fallback` AST (Go 51, PHP 20, Rust 12, Ruby 10, Elixir 6, Infra 32); **`98 / 101` (`97.0%`) score a perfect `100.0 (A)` on `Code Quality`** | `treesitter_engine.py` covers 5 languages; fallback emits `0` complexity/duplication/dead-code, which `scorecard.py` rewards with `0` penalty (`100.0 / A`). | `src/analyzers/code/treesitter_engine.py:39-55`, `src/analyzers/scorecard.py:268-287` |
+| **Dead Architectural Layer Rule & Case Drift** | `20,014` lowercase `"module"` vs `2,144` `"MODULE"`; **`ATRUSS-ARCH-003` (`DOMAIN -> INFRASTRUCTURE`) fired `0` times**; `32` repos have `0` components; `9` repos `Unknown` (incl. 2 AI agent-skill repos) | `_run_generic_structural()` emits lowercase `"module"`; no analyzer classifies `DOMAIN` or `INFRASTRUCTURE`; agent-skill repos (`medusa-agent-skills`, `metabase/agent-skills`) aren't in `ecosystems.yaml`. | `src/analyzers/code/orchestrator.py:85`, `manifests/architecture-rules.yaml:31-36` |
+| **OSV Hydration Bug (100% Unhydrated)** | **`53,269 / 53,269` (`100.0%`)** vulns have `severity="MEDIUM"`, `cvss_score=None`, `fixed_version=None`, `summary=""` (incl. `33` `MAL-*` advisories) | `OSVBatchClient` queries `/v1/querybatch` (which only returns `{id, modified}`) and never hydrates `/v1/vulns/{id}`. | `src/analyzers/dependencies/osv_client.py:424-441, 637-663` |
+| **Versionless OSV Phantom CVEs & Duplication** | **`15,051` (`28.3%`)** vulns come from empty `installed_version=""`; **`26,333` (`49.4%`)** are intra-repo duplicates; reachability ignores Go/Rust/Ruby/PHP/Elixir | Querying OSV without a version returns every historical CVE/malware ever filed for a package name; `scorecard.py` deducts `-7` per duplicate row. | `src/analyzers/dependencies/osv_client.py:209-224, 505-552`, `src/analyzers/scorecard.py:308-310` |
+| **Secret Scanner Test-Fixture Noise** | **`1,322 / 1,596` (`82.8%`)** secret findings are in tests/fixtures (`1,265`) or docs (`57`), vs `274` (`17.2%`) in production paths | No path context tier (`PROD` vs `TEST_FIXTURE` vs `DOCS`); `max_scan_files = 2000` silently truncates monorepos alphabetically. | `src/analyzers/dependencies/secret_scanner.py:339-466` |
+| **Scorecard Zero-Saturation** | Overall grades: **`F: 163, D: 75, C: 42, B: 38, A: 2`**; `security == 0.0` in **`228 / 320` (`71.25%`)**; `pipeline_health == 0.0` in **`82 / 320` (`25.6%`)**; `test_coverage` capped at `70.0` (`0/320` live coverage) | Unbounded linear penalties (`NO_TIMEOUT`: `3,621` hits across `268` repos) wipe out multi-workflow repos to `0.0`, destroying cross-repo ranking signal. | `src/analyzers/scorecard.py:289-439` |
+| **Pipeline Heuristic Logic Bugs** | `EXCESSIVE_PERMISSIONS` bypass; `75+` false `UNPINNED_ACTION` on `$/.github/actions/*`; `421` noisy `TEMPLATE_INJECTION` hits; only `1` `PWN_REQUEST_RISK` | `_is_least_privilege_permission()` returns `True` for *any* `dict` (even all-write); `UNPINNED_ACTION` skips `docker://` and job-level `uses:`; `$GITHUB_ENV` flags benign `$VAR`; `HARDCODED_SECRET` skips any `run:` containing `${{`. | `src/analyzers/pipeline/heuristics.py:423, 445-474, 652-736` |
+| **`atruss check` Double-Execution & Self-Scan Lag** | `check.py` runs every analyzer twice and hardcodes `vulnerabilities=[]`; self-scan of `atruss-code-atlas` takes `61.1s` (vs ~2s median) | `_run_local_check()` repeats work already completed by `orchestrate_full_analysis()`; `exports/` (`1,631` files) is not in `SKIP_DIRS`. | `src/cli/commands/check.py:55-146`, `src/analyzers/code/base.py` |
+| **Display Bugs & ~1.1 GB Build Waste** | Dead Scorecard badge on Tab 3; fake shared `env:Dockerfile` across `53` repos; homepage Risk card only checks Docker-without-CI; `drift_report.md` dumps `320` `+0.00` lines | `ArchitectureView.astro:108` reads `scorecard?.grade` instead of `overall_grade`; `CrossRepoTopology.astro:97,138` groups bare filenames and caps alphabetically at `28`; `ScorecardHeatmap.astro:40-58` parses `3.4 MB` `catalog-history.json` **320 times** during `astro build`. | `web/src/components/{ArchitectureView,CrossRepoTopology,RiskFlags,ScorecardHeatmap}.astro`, `src/analyzers/drift.py` |
 
 ---
 
-## 2. Target Architecture: Unifying Extraction, Modern Security & Multi-Lens Display
+## 3. Target Architecture: Architectural Backbone + Passive Posture Overlay
 
-Atruss Code Atlas's unique competitive moat—compared to SonarQube, GHAS, Backstage, Snyk, or `zizmor` alone—is **passive cross-layer correlation**. Rather than bolting on disconnected scanners, the 2026 Year-End upgrade connects **six extraction domains** into a single deterministic **Unified Architecture & Threat Graph**, consumed by **four dedicated portal lenses**, SARIF/SBOM/MCP ports, and drift gates.
+Rather than bloating the core engine with generic vulnerability scanner engines, Atruss keeps a **clean hexagonal core** focused on structural architecture and delivery topology, and introduces a **Passive SARIF Overlay Adapter (`--ingest-sarif`)** parallel to `--otel-traces` and `--coverage`.
 
 ```mermaid
 flowchart TB
-    accTitle: Atruss Code Atlas 2026 Year-End Target Architecture
-    accDescr: End-to-end architecture connecting six passive extraction engines into a calibrated scoring and cross-layer attack-path synthesizer, exporting deterministic artifacts to a four-lens Astro portal, SARIF/CycloneDX compliance feeds, and MCP/llms.txt AI interfaces.
+    accTitle: Atruss Code Atlas Architectural Backbone and Passive Security Overlay Architecture
+    accDescr: Hexagonal architecture centering on Structural Code Architecture, System Contracts, CI/CD Delivery Topology, and Code-to-Cloud Traceability, complemented by repaired lightweight posture guardrails and an external SARIF overlay adapter feeding a fast static Material Design 3 observatory and MCP server.
 
-    subgraph Extract["1. Enhanced Passive Extraction Layer (src/analyzers/)"]
-        E1["Polyglot Tree-sitter CST (9 Langs)<br/>Python · C# · TS/JS · Java<br/>+ Go · Rust · Ruby · PHP · Elixir"]
-        E2["Architecture & Contract Extractor<br/>DDD/Hexagonal Layers (DOMAIN/INFRA)<br/>API Routes + Auth Guards · DB/Brokers"]
-        E3["Supply-Chain & Threat Intel<br/>Hydrated OSV + CISA KEV + FIRST EPSS<br/>Lockfile Resolution · Install Hooks · Licenses"]
-        E4["CI/CD Security Engine v2<br/>ATRUSS-PIPE-001..022 · Composite Actions<br/>GitLab CI / Azure Pipelines Adapters"]
-        E5["IaC & Container Security<br/>Dockerfile · Compose · K8s/Helm<br/>Terraform/Bicep · OCI Base Images"]
-        E6["AI / Agentic Surface & Modern Secrets<br/>AGENTS.md · CLAUDE.md · .cursorrules · SKILL.md<br/>.mcp.json · Context-Aware 35+ Secret Rules"]
+    subgraph CoreExtract["1. Core Architectural Backbone Extraction (src/analyzers/)"]
+        A1["Polyglot Tree-sitter CST (9 Langs)<br/>Complexity · Cognitive · Clones · Dead Code<br/>True Internal Import & Call Graphs"]
+        A2["Architectural Semantics & Contracts<br/>DDD/Hexagonal Layers (DOMAIN / INFRA)<br/>Style Inference · API Routes · DB & Queues"]
+        A3["CI/CD Delivery & Code-to-Cloud Backbone<br/>Workflow + Cross-Workflow DAGs · Multi-CI<br/>Repo-Scoped Code -> Container/IaC -> Env"]
+        A4["Agentic & Workspace Inventory<br/>Monorepo Workspaces · AGENTS.md / SKILL.md<br/>MCP Tool Configs as Architectural Surfaces"]
     end
 
-    subgraph Synth["2. Synthesis, Calibration & Attack-Path Engine"]
-        S1["Cross-Layer Attack Path Synthesizer<br/>(NetworkX: Trigger -> Code/CI -> Creds -> Cloud)"]
-        S2["Calibrated 6-D Scorecard v2<br/>Confidence Tags (MEASURED vs N/A)<br/>Diminishing Decay + Critical Severity Floors"]
-        S3["Signal-Only Drift Engine v2<br/>Zero-Noise Deltas · Security Regression Gates"]
+    subgraph Posture["2. Right-Sized Security Posture Protection (No Scanner Bloat)"]
+        P1["Repaired Built-In Baseline Hygiene<br/>Hydrated OSV · No Versionless Phantom CVEs<br/>Prod vs Test Secrets · Fixed PIPE-001..014"]
+        P2["Architectural Trust-Boundary Guardrails<br/>CI Delivery Boundaries (PIPE-015..018)<br/>Entrypoint-to-Cloud Exposure · 3 Agentic Checks"]
+        P3["Bring-Your-Own-Scanner Overlay (--ingest-sarif)<br/>Ingest CodeQL / Semgrep / Trivy / Gitleaks SARIF<br/>Project onto Architecture Tree & Blast Radius"]
     end
 
-    subgraph Contract["3. Canonical Immutable Artifacts (exports/latest/)"]
-        C1["reports/*-analysis.json + catalog-index.json<br/>sbom/*.cdx.json (with Actions + OCI + Edges)<br/>sarif/*.sarif.json · drift/ · llms/{org}-{repo}.txt"]
+    subgraph Synth["3. Calibration, Graph Synthesis & Temporal Drift"]
+        S1["Calibrated 6-D Scorecard v2<br/>Confidence Tags (MEASURED / ESTIMATED / N/A)<br/>Diminishing Decay + Critical Boundary Floors"]
+        S2["Structural Blast Radius & Drift v2<br/>PageRank Hub Concentration · Signal-Only Deltas"]
     end
 
-    subgraph Display["4. Four-Lens Static M3 Portal & Agent Ports"]
-        D1["Lens 1: Command Center (/)<br/>Multi-Vector Threat Watchlist · Grade Badges<br/>Sort/Filter + URL Query State"]
-        D2["Lens 2: Threat & Supply-Chain (/security/)<br/>KEV/MAL Triage · Attack Paths<br/>Shared Dep/Action Blast Radius"]
-        D3["Lens 3: Drift & Orgs (/drift/, /orgs/)<br/>41+ Snapshot Timeline · Filtered Topology<br/>Org Drilldown & Security Posture"]
-        D4["Lens 4: 5-Tab Repo Deep Dive + MCP v2<br/>Security-Annotated DAGs · Layer Tree<br/>Full Searchable Tables · SBOM/SARIF Downloads"]
+    subgraph Display["4. Static M3 Observatory & AI Context (web/ + exports/latest/)"]
+        D1["Command Center (/) & Org Benchmarks (/orgs/)<br/>6-D Grade Cards · Sort/URL State · Posture Watchlist<br/>Clean Cross-Repo Topology · Memoized Build Cache"]
+        D2["New Temporal Drift View (/drift/)<br/>41+ Snapshot Architectural & Posture Trends<br/>Structural Erosion & Regression Ledger"]
+        D3["Refined 4-Tab Repo Observatory + MCP/llms.txt<br/>Layer/Blast-Radius/Posture Tree Overlays<br/>Cross-Workflow DAGs · SBOM/SARIF Downloads"]
     end
 
-    E1 & E2 & E3 & E4 & E5 & E6 --> S1 & S2
-    S1 & S2 --> S3 --> C1
-    C1 --> D1 & D2 & D3 & D4
+    A1 & A2 & A3 & A4 --> S1 & S2
+    P1 & P2 & P3 --> S1 & S2
+    S1 & S2 --> D1 & D2 & D3
 ```
 
 ---
 
-## 3. Extraction Perspectives: Detailed Audit & Enhancement Blueprint
+## 4. Extraction Enhancements: Deepening the Architectural Backbone
 
-### 3.1 Code Structure, Polyglot AST & Architectural Semantics (`src/analyzers/code/`)
+### 4.1 Polyglot CST Depth & Architectural Semantics (`src/analyzers/code/`)
+1. **Complete 9-Language Tree-sitter CST Coverage (Completing Spec `010` `FR-004`/`FR-005`)**:
+   - Extend `treesitter_engine.py` with precompiled grammar wheels for **Go, Rust, Ruby, PHP, and Elixir** alongside Python, C#, TS/JS, and Java—eliminating the `101/320` fallback blind spot while preserving safe `"fallback"` degradation.
+   - Normalize `_run_generic_structural()` component type casing from `"module"` to `"MODULE"` (`orchestrator.py:85`) and add a lightweight structural extractor (`iac_structural.py`) for `infra_devops` repos (Dockerfile stages, Helm charts, K8s Deployments/Services, Terraform modules/resources) so those `32` repos have meaningful architectural graphs rather than raw file lists.
+2. **Activate True Architectural Layers & Style Detection (`manifests/architecture-rules.yaml`)**:
+   - Fix dead rule `ATRUSS-ARCH-003` (`DOMAIN -> INFRASTRUCTURE`, currently `0` hits across `320` repos) by adding declarative YAML path/symbol layer rules for `DOMAIN` (`domain/`, `core/`, `entities/`, `ports/`, `aggregates/`), `APPLICATION` (`application/`, `usecases/`, `handlers/`, `commands/`, `queries/`), and `INFRASTRUCTURE` (`infrastructure/`, `adapters/`, `persistence/`, `clients/`, `gateways/`).
+   - Infer high-level **Architectural Style Signals** (`Hexagonal / Ports & Adapters`, `Clean / Onion`, `Layered N-Tier`, `CQRS`, `Event-Driven`, `Modular Monolith`, `Workspace Monorepo`) directly from folder/import/layer topology to enrich Arc42 Section 4 (*Solution Strategy*) and Section 5 (*Building Block View*).
+3. **System Context, API Contracts & Integration Surface Extraction (`contract_extractor.py`)**:
+   - Move beyond class/file names to extract the actual **Architectural Boundary Contracts** code scanners ignore:
+     - **Inbound Contracts**: HTTP routes (`verb`, `path`, presence of auth guard decorator/middleware) from FastAPI/Flask/Django, ASP.NET Core, Express/NestJS/Next.js, Spring Boot, plus OpenAPI/Swagger, GraphQL `.graphql`, and gRPC `.proto` definitions.
+     - **Outbound & Data Integrations**: Detected databases/ORMs (Postgres, MySQL, MongoDB, Redis, ClickHouse, EF Core, SQLAlchemy, Prisma, Hibernate), message brokers (Kafka, RabbitMQ, SQS, NATS, EventBridge), and external API/LLM SDK integrations.
+   - Feeds directly into Arc42 **Section 3 (System Scope & Context)** and **Section 6 (Runtime & Data Flow)**—giving architects living boundary diagrams generated deterministically from code.
+4. **Ecosystem & Traversal Hygiene**:
+   - Exclude `exports/`, `.cache/`, `vendor/`, `third_party/`, and `.terraform/` in `SKIP_DIRS` (cutting `atruss-code-atlas`'s `61.1s` self-scan back to `<5s`).
+   - Add `Python CLI (Typer/Click)`, `Dart/Flutter`, and `AI Agent Skills / MCP Toolkit` classifications in `manifests/ecosystems.yaml` (resolving the `9` `Unknown` repos, including `medusajs/medusa-agent-skills` and `metabase/agent-skills`).
+   - Consolidate redundant filesystem traversals into a single bounded `RepoInventory` pass shared across code, dependency, secret, pipeline, and traceability analyzers.
 
-| Current Gap | Concrete Enhancement | Target Files | Constitutional Fit |
-| :--- | :--- | :--- | :--- |
-| **5 of 9 programming ecosystems lack CST metrics** (`101/320` fallback repos: Go 51, PHP 20, Rust 12, Ruby 10, Elixir 6) | Extend `TreeSitterEngine` with precompiled grammar wheels for **Go, Rust, Ruby, PHP, Elixir** (completing Spec `010` `FR-004`/`FR-005`) while retaining safe `"fallback"` degradation. | `src/analyzers/code/treesitter_engine.py`, `src/analyzers/code/orchestrator.py`, `pyproject.toml` | Zero SDK required; deterministic |
-| **Case bug (`"module"` vs `"MODULE"`) & `32` zero-component repos** | Normalize all emitted component types to uppercase (`MODULE`, `IAC_RESOURCE`, `CONTAINER_IMAGE`, `AGENT_SKILL`); extract structured Docker/Helm/Terraform resources for `infra_devops` repos instead of flat generic file entries. | `src/analyzers/code/orchestrator.py:85`, `src/analyzers/code/iac_structural.py` *(new)* | Single canonical schema |
-| **Dead layer rule `ATRUSS-ARCH-003` (`DOMAIN -> INFRASTRUCTURE`: 0 hits)** | Add declarative path/symbol-to-layer classification rules in `manifests/architecture-rules.yaml` mapping Clean/Hexagonal/DDD conventions (`domain/`, `core/`, `entities/`, `ports/` -> `DOMAIN`; `adapters/`, `infra/`, `infrastructure/`, `repositories/` -> `INFRASTRUCTURE`) and infer architectural style tags (`Hexagonal`, `Layered`, `CQRS`, `Event-Driven`, `Monorepo`). | `manifests/architecture-rules.yaml`, `src/analyzers/code/fitness_engine.py`, `src/analyzers/code/*_structural.py` | Principle I (Policy-as-Code YAML) |
-| **Missing API Contract & Integration Perspective** | Extract concrete API endpoints (HTTP verb + path + auth guard decorator/middleware) from FastAPI/Flask/Django, ASP.NET Core, Express/NestJS/Next.js, Spring Boot, and OpenAPI/GraphQL/`.proto` files, plus external integrations (DBs, queues, LLM SDKs) into `PortableArtifact.contracts` & `integrations`. | `src/analyzers/code/contract_extractor.py` *(new)*, `src/models/artifacts.py` | Enables Attack-Surface & Arc42 §3/§5 views |
-| **Self-scan slowdown (`61.1s` on `atruss-code-atlas`) & `Unknown` repos** | Add `exports/`, `.cache/`, `vendor/`, `third_party/`, and `.terraform/` to default `SKIP_DIRS`; add `Typer`/`Click` (Python CLI), `Dart/Flutter`, and `Agent Skills / MCP Toolkit` classifications in `manifests/ecosystems.yaml` (resolving the `9` `Unknown` repos, including `medusa-agent-skills` and `metabase/agent-skills`). | `manifests/ecosystems.yaml`, `src/analyzers/code/base.py`, `src/analyzers/dependencies/manifest_parser.py` | Principle IV (`<=180s` SLA) |
+### 4.2 Code-to-Pipeline-to-Cloud Backbone & Multi-CI (`src/analyzers/pipeline/`, `src/analyzers/traceability.py`)
+1. **Repo-Scoped Code-to-Cloud Edges**:
+   - Disambiguate relative container/IaC targets (`{repo}:Dockerfile` internally vs short display label locally) so cross-repo topology graphs never conflate 53 unrelated `Dockerfile`s into one shared node.
+   - Enrich `CodeToCloudEdge` with `boundary_exposure` metadata (e.g., public trigger -> build job -> deployment environment) and link `ArchitectureComponent` layers to the `WorkspacePackage` / `ModuleUnit` that ships them.
+2. **Multi-CI Platform Normalization**:
+   - Add passive adapters for **`.gitlab-ci.yml`**, **`azure-pipelines.yml`**, and **`.github/actions/**/action.yml`** (composite actions) emitting the canonical `PipelineWorkflow` DAG contract so non-GitHub-Actions enterprise portfolios receive full pipeline observability.
+3. **True SBOM Dependency Graph Fidelity (`src/core/exporters/sbom_exporter.py`)**:
+   - Populate real parent-to-child transitive `dependencies[].dependsOn` edges from lockfiles (`package-lock.json`, `pnpm-lock.yaml`, `uv.lock`, `Cargo.lock`, `go.mod`) instead of empty `[]` (`sbom_exporter.py:129`), capture package licenses where present in lockfiles, and include `pkg:githubactions/...` references in CycloneDX v1.6 so the architectural dependency graph spans both code and CI supply chains.
 
-### 3.2 Dependencies, Supply-Chain Integrity & Vulnerability Intelligence (`src/analyzers/dependencies/`)
-
-1. **Two-Phase OSV Hydration with Content-Addressed Cache (`osv_client.py`)**:
-   - Phase 1: Batch `POST /v1/querybatch` (`<= 500` queries/request) to collect `(vuln_id, modified)` pairs.
-   - Phase 2: Hydrate unique `vuln_id`s missing or stale (`modified` changed) via bounded async `GET /v1/vulns/{id}` into a dedicated `osv_vulns_cache.json` keyed by `vuln_id`.
-   - Extract full `CVSS v3/v4` scores, canonical `CVE-*` aliases, `affected[].ranges[].events[].fixed` versions, concise `summary`, and **explicitly force `MAL-*` advisories to `severity = "CRITICAL"`** even when CVSS vectors are absent!
-2. **Eliminate Versionless Phantom CVEs (`15,051` False Positives)**:
-   - When a manifest entry has `version == ""` (e.g., Maven `<dependencyManagement>` inherited version, pnpm `catalog:`, `workspace:*`, unpinned `requirements.txt`), **first resolve its concrete version from companion lockfiles** (`package-lock.json`, `pnpm-lock.yaml`, `yarn.lock`, `uv.lock`, `poetry.lock`, `Cargo.lock`, `go.sum`, `Gemfile.lock`, `composer.lock`, `packages.lock.json`) or parent POM properties.
-   - If still unresolved, **do NOT send a versionless package query to OSV.dev**; instead mark `is_unpinned = True` and emit an explicit `ATRUSS-DEP-001 (UNPINNED_DEPENDENCY)` hygiene finding.
-3. **Deduplicated Vulnerability Model & Full 9-Ecosystem Reachability**:
-   - Group identical `(vuln_id, purl)` entries across multiple manifests in the same repo into one `VulnerabilityRecord` with `manifest_files: list[str]`.
-   - Extend `_is_runtime_reachable()` beyond the 4 legacy ecosystems to cover **Go** (`import "..."` in `.go`), **Rust** (`use crate_name::` / `extern crate` in `.rs`), **Ruby** (`require`/`require_relative` in `.rb`), **PHP** (`use Vendor\Pkg` in `.php`), and **Elixir** (`alias`/`import`/`use` in `.ex`), upgrading to **Tree-sitter import-edge matching** to distinguish `DIRECT_IMPORTED`, `TRANSITIVE_LOCKED`, `DEV_TEST_ONLY`, `REACHABLE_FROM_CI`, and `UNREACHABLE_DORMANT`.
-4. **CISA KEV, FIRST EPSS, Install Hooks & License Compliance**:
-   - Add cacheable offline-safe **CISA KEV** (`known_exploited_vulnerabilities.json`) and **FIRST EPSS** (`api.first.org/data/v1/epss`) enrichers adding `is_kev: bool`, `epss_score: float | None`, and `epss_percentile: float | None` to `VulnerabilityRecord`.
-   - Populate `DependencyRecord.is_outdated` / `latest_version` (Spec `010` `FR-001`, opt-in/cached) and `license` (parsed from lockfiles/manifests) with copyleft/unknown-license policy checks.
-   - Detect **`preinstall` / `postinstall` / `install` lifecycle scripts** in `package.json` / `package-lock.json` and arbitrary `setup.py` `cmdclass` hooks (`ATRUSS-DEP-002`).
-5. **CycloneDX v1.6 SBOM Fidelity (`sbom_exporter.py`)**:
-   - Emit **GitHub Actions & reusable workflows** as `pkg:githubactions/owner/repo@ref` components and **Dockerfile base images** as `pkg:oci/image@digest_or_tag` components.
-   - Populate actual parent-to-child transitive edges in SBOM `dependencies[].dependsOn` (currently `[]` for all libraries at `sbom_exporter.py:129`) from lockfile dependency graphs (`package-lock.json` v2/v3, `pnpm-lock.yaml`, `uv.lock`, `Cargo.lock`, `go.mod`).
-
-### 3.3 Pipeline, Code-to-Cloud & Multi-CI Extraction (`src/analyzers/pipeline/`, `src/analyzers/traceability.py`)
-
-1. **Harden Existing Rules (`ATRUSS-PIPE-004`, `008`–`011`)**:
-   - `ATRUSS-PIPE-004`: Scan line-by-line instead of skipping an entire `run:` script when `${{` appears once (`heuristics.py:423`).
-   - `ATRUSS-PIPE-008`: Scan **job-level `uses:`** (reusable workflows), **Docker actions** (`docker://img:tag` without `@sha256:`), and **composite actions** (`.github/actions/**/action.yml`); ignore relative `$/.github/actions/` prefixes; distinguish same-org actions (`LOW`/`INFO`) from external third-party actions (`HIGH`) and optionally flag unpinned `actions/*` (`MEDIUM`).
-   - `ATRUSS-PIPE-009`: Inspect `actions/github-script` `with.script` blocks; add `github.event.commits[*].message`, `github.event.head_commit.*`, `github.event.workflow_run.*`, and `inputs.*`; restrict `$GITHUB_ENV`/`$GITHUB_PATH` alerts to taint-bearing expressions or unquoted command substitution rather than benign `$HOME` / `$TAG` assignments.
-   - `ATRUSS-PIPE-010`: Expand beyond `pull_request_target` + explicit `actions/checkout` ref to detect `workflow_run` + `download-artifact` execution, `issue_comment` + `gh pr checkout`, `refs/pull/.../merge`, and `pull_request_target` calling reusable workflows with `secrets: inherit`.
-   - `ATRUSS-PIPE-011`: Inspect `permissions` dictionary values (`heuristics.py:471`), flagging workflow-level `write` grants (`contents: write`, `id-token: write`, `packages: write`, `actions: write`, `security-events: write`) when not scoped to a single deploy job.
-2. **Multi-CI Platform Parsers**:
-   - Add normalized adapters for **`.gitlab-ci.yml`**, **`azure-pipelines.yml`**, and **`.github/actions/**/action.yml`** into the same `PipelineWorkflow` contract so non-GitHub-Actions enterprise repos do not appear as `workflows=0`.
-3. **Scoped Code-to-Cloud Targets (`traceability.py`)**:
-   - Qualify relative container/IaC targets with repository scope (`{repo}:Dockerfile`) for cross-repo aggregation while keeping short display labels locally, eliminating the fake shared `env:Dockerfile` collision.
-
-### 3.4 Calibrated Scoring, Drift & PR Gate (`scorecard.py`, `drift.py`, `check.py`)
-
-1. **Scorecard v2 Calibration (Fixing 71.25% Zero-Saturation & Blind-Spot Inflation)**:
-   - Add `confidence: Literal["MEASURED", "PARTIAL", "ESTIMATED", "UNMEASURED"]` to `ScorecardDimension`.
-   - **Never award `100.0 (A)` for unmeasured fallback ASTs**: when `ast_engine == "fallback"`, mark `code_quality` and `maintainability` as `UNMEASURED` (excluded from weighted denominator, or transparently capped at neutral `N/A` rather than `100.0`).
-   - **Diminishing-Returns Density Decay + Hard Severity Floors** for `security` and `pipeline_health`:
-     - Normalize `NO_TIMEOUT` / `NO_CACHE` operational findings by workflow/job count (`min(15, rate * 25)`) so a 20-workflow monorepo isn't crushed to `0.0` by `LOW` timeout hints.
-     - Deduplicate vulnerabilities by `(vuln_id, purl)` and weight by **Reachability × Exploitability**:
-       - `MAL-*` or `CISA KEV` or reachable `CRITICAL` CVE: heavy deduction + **hard cap (`Security <= 45 / F`)**.
-       - Production-path high-confidence secret or `PWN_REQUEST_RISK`: heavy deduction + **hard cap (`Security <= 50 / F`)**.
-       - `UNREACHABLE_DORMANT` transitive `MEDIUM` CVEs or `TEST_FIXTURE` secret matches: damped logarithmic penalty (`min(15, 4 * log2(1 + n))`) so real risks remain clearly separable from background dependency noise!
-   - **Passive Test Maturity Signals**: When `coverage_percent` is unavailable, differentiate `test_coverage` (`40`–`85`, tagged `ESTIMATED`) using verifiable static evidence: test-to-source file ratio, CI test gate presence, multi-tier tests (unit + integration/e2e), and CI coverage reporting steps (`pytest --cov`, `codecov`, `jacoco`, `lcov`).
-2. **Fix `atruss check` (`src/cli/commands/check.py`)**:
-   - Reuse the result from `orchestrate_full_analysis()` instead of running all analyzers twice (~2x faster local PR gate).
-   - Add `--osv-cache`, `--live-osv`, `--kev-cache`, `--fail-on-kev`, and `--ignore-test-secrets` flags so PR gates evaluate real vulnerability & modern security posture.
-3. **Signal-Only Drift Engine (`src/analyzers/drift.py`)**:
-   - Omit unchanged (`score_delta == 0.00` and zero finding deltas) repositories from `Scorecard Transitions` in `drift_report.md`.
-   - Treat newly introduced **CRITICAL/HIGH vulnerabilities**, **`MAL-*` packages**, **CISA KEV CVEs**, **production secrets**, **IaC critical misconfigs**, and **AI/Agentic threat findings** as explicit `REGRESSIONS` that fail `--fail-on-regression`.
+### 4.3 Calibrated 6-Dimension Scorecard v2 & Signal-Only Drift (`scorecard.py`, `drift.py`)
+1. **Instrumentation Confidence & Fair Scoring (`ScorecardDimension.confidence`)**:
+   - Add `confidence: "MEASURED" | "ESTIMATED" | "UNMEASURED"` and `scorecard_schema_version: "2.0"`.
+   - **End the Blind-Spot Reward**: When `ast_engine == "fallback"`, mark `code_quality` and `maintainability` as `UNMEASURED` (`N/A` rather than `100.0 / A`) and re-normalize composite weights transparently across measured dimensions.
+   - **Eliminate Zero-Saturation**: Replace unbounded linear counts on `pipeline_health` and `security` with **density-normalized / diminishing-returns curves** (`NO_TIMEOUT` capped at `-15` instead of `-90`), **deduplicated** `(vuln_id, purl)` counting, reachability weighting, and **hard critical floor caps** (e.g., verified production secret, active `MAL-*`, or `PWN_REQUEST_RISK` caps `Security <= 50 / F`, while dormant transitive CVEs degrade smoothly instead of flatlining 71% of the catalog to `0.0`).
+   - **Passive Test Maturity Signals**: When `coverage_percent` is unavailable, derive an `ESTIMATED` score (`40`–`85`) from verifiable static indicators (test-to-source ratio, unit vs integration/e2e test suites, CI test jobs, and CI coverage reporting steps) instead of a flat `70.0` ceiling.
+2. **Signal-Only Architectural Drift (`src/analyzers/drift.py`)**:
+   - Suppress unchanged `+0.00` repositories from `drift_report.md` so only genuine structural, pipeline, and security deltas surface.
+   - Track architectural erosion metrics explicitly: new circular dependencies, new layer boundary bypasses, PageRank hub growth, new critical threats, and grade transitions.
 
 ---
 
-## 4. Modern Security Threat Intelligence Avenues (2025–2026+ Landscape)
+## 5. Protecting Security Posture Without Becoming a Vulnerability Scanner
 
-Because Atruss already has passive access to **Source CSTs + Lockfiles + CI/CD Workflow YAMLs + Docker/K8s/Terraform + Agent Configs + Cross-Repo Topologies**, it can detect **five modern threat classes** deterministically, offline-first, and via Policy-as-Code YAML manifests—without turning into a bloated commercial SAST platform.
+To keep security posture genuinely protected **without building a bloated SAST/SCA/IaC scanner**, security work is strictly bounded to **three high-leverage, low-maintenance pillars**:
 
-```mermaid
-flowchart LR
-    accTitle: Five Modern Security Threat Detection Avenues for Atruss Code Atlas
-    accDescr: Five passive security threat detection domains feeding into a Cross-Layer Attack Path Synthesizer: AI and Agentic Supply-Chain Threats, Next-Gen CI/CD Attacks, Exploit-Prioritized Dependency Intelligence, IaC and Container Misconfigurations, and High-Precision Tree-sitter Security Sinks and CBOM.
+### Pillar 1: Repair & Denoise the Existing Built-In Posture Baseline (High Immediate Impact)
+Fix what is already shipped in `src/` so every built-in security number is accurate and defensible:
+- **OSV Hydration & Versionless Guard (`osv_client.py`)**: Add Phase-2 `/v1/vulns/{id}` hydration with a content-addressed cache (`osv_vulns_cache.json`) so CVSS, severity, fixed versions, and summaries actually populate, and force `MAL-*` advisories to `CRITICAL`. Resolve manifest versions from companion lockfiles before querying; **never** query OSV with an empty version (eliminating `15,051` phantom CVEs and flagging unpinned manifests cleanly instead). Extend lightweight import reachability to Go, Rust, Ruby, PHP, and Elixir.
+- **Secret Scanner Context Separation (`secret_scanner.py`)**: Tag findings with `context_scope` (`PRODUCTION`, `CI_WORKFLOW`, `TEST_FIXTURE`, `DOCUMENTATION`) so test vectors (`82.8%` of current hits) are transparently separated from production risk; add priority-ordered file scanning (preventing `max_scan_files = 2000` from dropping `.env` / config / workflow files) and `.atrussignore` / `# atruss:ignore` suppression. Keep the regex set compact and high-precision (fixing the `sk-proj-*` hyphen/underscore gap and adding Anthropic `sk-ant-*` / GCP `AIza*` without chasing a 500-pattern catalog).
+- **Fix Concrete Logic Bugs in `ATRUSS-PIPE-001`–`014` (`heuristics.py`) & `check.py`**:
+  - Inspect `permissions:` dictionary values (fixing the all-write bypass in `_is_least_privilege_permission()`).
+  - Check job-level reusable `uses:` and `docker://` actions in `UNPINNED_ACTION`; ignore relative `$/.github/actions/*` paths; distinguish same-org internal actions from third-party actions.
+  - Tighten `$GITHUB_ENV` / `$GITHUB_PATH` taint matching in `TEMPLATE_INJECTION` to eliminate benign shell-variable false positives, and inspect `actions/github-script` `with.script` interpolation.
+  - Scan `run:` scripts line-by-line in `HARDCODED_SECRET` instead of skipping the entire step whenever `${{` appears.
+  - Refactor `atruss check` (`src/cli/commands/check.py`) to run single-pass (reusing `orchestrate_full_analysis()`) and support `--osv-cache` / `--live-osv` instead of hardcoding `vulnerabilities=[]`.
 
-    A1["A. AI & Agentic Threats<br/>Hidden Unicode / Rules Backdoor<br/>Unpinned .mcp.json · AI-in-CI Injection"]
-    A2["B. Next-Gen CI/CD Attacks<br/>Cache Poisoning · workflow_run Trust<br/>secrets: inherit · Public Self-Hosted"]
-    A3["C. Exploit-Driven SCA<br/>Hydrated OSV + MAL-* CRITICAL<br/>CISA KEV · FIRST EPSS · Install Hooks"]
-    A4["D. IaC & Container Security<br/>Dockerfile Root/Unpinned · K8s Priv/RBAC<br/>docker.sock · Terraform 0.0.0.0/0 & IAM *"]
-    A5["E. Tree-sitter Sinks & CBOM<br/>Unauth API Routes · Shell/Deser Sinks<br/>35+ Modern Secrets · PQC Crypto Inventory"]
+### Pillar 2: Structural & Delivery-Boundary Security (What Line Scanners Miss)
+Add only **tight, topology-level security checks** that directly leverage Atruss's graphs:
+1. **CI/CD Delivery-Boundary Rules (`ATRUSS-PIPE-015`–`018` in `manifests/pipeline-rules.yaml`)**:
+   - **`ATRUSS-PIPE-015` (`WORKFLOW_RUN_ARTIFACT_TRUST`)**: Privileged `workflow_run` job downloads/executes artifacts from an untrusted PR workflow.
+   - **`ATRUSS-PIPE-016` (`SECRETS_INHERIT_EXPOSURE`)**: `secrets: inherit` passed to external or unpinned reusable workflows across repository boundaries.
+   - **`ATRUSS-PIPE-017` (`SELF_HOSTED_UNTRUSTED_TRIGGER`)**: `self-hosted` runner triggered by external/untrusted events (`pull_request`, `pull_request_target`, `issue_comment`).
+   - **`ATRUSS-PIPE-018` (`COMPOSITE_ACTION_UNPINNED_OR_INJECTION`)**: Traverse `.github/actions/**/action.yml` using the existing pipeline rules so composite actions aren't an unmonitored blind spot.
+2. **Architectural Exposure & Blast-Radius Correlation (`src/analyzers/traceability.py` + `fitness_engine.py`)**:
+   - Flag **High-Blast-Radius Risk Convergence** directly on the architectural graph—e.g., when a high-PageRank structural hub or an unauthenticated `API_ROUTE` combines with an architectural layer violation, a reachable vulnerability, or an ungated production deployment path. This is pure architectural intelligence no line-level scanner can compute.
+3. **Minimal Agentic Architecture Boundary Guardrails (`ATRUSS-AI-001`–`003`)**:
+   - Because modern repositories increasingly contain autonomous coding-agent control planes (`AGENTS.md`, `CLAUDE.md`, `SKILL.md`, `.cursorrules`, `.mcp.json`, AI-in-CI workflows), surface them in Discovery/Architecture and enforce just **3 high-precision boundary rules**:
+     - `ATRUSS-AI-001`: Hidden Unicode / BiDi control characters (`U+E0000`–`U+E007F`, `U+202A`–`U+202E`, `U+200B`–`U+200F`) in agent instruction files (trojan/invisible instruction tampering).
+     - `ATRUSS-AI-002`: Unpinned remote execution (`npx -y`, `uvx`, `docker run :latest`) or plaintext credentials inside committed `.mcp.json` / `mcp.json` tool manifests.
+     - `ATRUSS-AI-003`: AI coding/review agent workflows triggered on `pull_request_target` / `issue_comment` with write permissions (`contents: write` / `pull-requests: write`).
 
-    SYN["Cross-Layer Attack Path Synthesizer<br/>(Deterministic NetworkX Threat Chains +<br/>Cross-Repo Shared Blast Radius)"]
-
-    OUT["Unified Outputs:<br/>SARIF v2.1 · CycloneDX 1.6 (VEX+CBOM)<br/>Portal /security/ Lens · MCP Threat Tools"]
-
-    A1 & A2 & A3 & A4 & A5 --> SYN --> OUT
-```
-
-### Avenue A: AI & Agentic Supply-Chain Security (`manifests/agentic-security-rules.yaml`, `ATRUSS-AI-001`..`008`) — *Highest 2026 Differentiation*
-
-Modern repositories increasingly embed instructions, skills, and tool configs that steer autonomous AI coding agents with developer or CI privileges (already visible in `exports/latest/`: `medusajs/medusa-agent-skills`, `metabase/agent-skills`, and `11` repos containing `.cursor/Dockerfile`).
-
-| Rule ID | Threat Vector | Static Passive Detection Mechanism | Default Severity |
-| :--- | :--- | :--- | :---: |
-| **`ATRUSS-AI-001`** | **Rules File Backdoor / Hidden Unicode Prompt Injection** | Scan `AGENTS.md`, `CLAUDE.md`, `SKILL.md`, `.cursorrules`, `.cursor/rules/*.mdc`, `.github/copilot-instructions.md`, `.windsurfrules`, `.clinerules` for invisible Unicode Tag characters (`U+E0000`–`U+E007F`), zero-width obfuscation (`U+200B`–`U+200F`), and BiDi overrides (`U+202A`–`U+202E`, `U+2066`–`U+2069`, Trojan Source CVE-2021-42574). | `CRITICAL` |
-| **`ATRUSS-AI-002`** | **Malicious Instruction / Exfiltration Directive in Agent Files** | Flag agent rules/skills instructing agents to curl/pipe shell scripts (`curl ... \| sh`), read `~/.ssh`/`.env`/tokens, disable security tests/linters, or exfiltrate workspace state to external domains. | `HIGH` |
-| **`ATRUSS-AI-003`** | **Unpinned / Rug-Pull MCP Server Invocation** | Parse `.mcp.json`, `mcp.json`, `.cursor/mcp.json`, `.vscode/mcp.json`, `claude_desktop_config.json`; flag `npx -y <pkg>` / `uvx <pkg>` / `docker run <img:latest>` lacking exact pinned version/digest. | `HIGH` |
-| **`ATRUSS-AI-004`** | **Hardcoded Secrets or Unauthenticated Remote MCP Transport** | Flag literal tokens/keys inside MCP server `env` blocks or remote `http://` / `0.0.0.0` SSE/Streamable-HTTP MCP servers without auth headers. | `CRITICAL` |
-| **`ATRUSS-AI-005`** | **Indirect Prompt Injection in AI-Powered CI/CD Workflows** | Detect workflows invoking LLM/coding agents (`claude-code-action`, `openai/codex`, `copilot`, `anthropic`, custom LLM PR bots) triggered by untrusted external events (`pull_request_target`, `issue_comment`, `issues`) with `contents: write` or `pull-requests: write` permissions. | `CRITICAL` |
-| **`ATRUSS-AI-006`** | **Unsafe MCP Tool Handler Sinks (Code AST)** | Correlate Python/TS functions decorated/registered as MCP tools (`@mcp.tool`, `server.tool`, `call_tool`) that invoke `subprocess(..., shell=True)`, `eval`/`exec`, or unconstrained filesystem writes. | `HIGH` |
-| **`ATRUSS-AI-007`** | **AI Agent Sandbox Escape / Over-Privileged Devcontainer** | Inspect `.cursor/Dockerfile`, `.devcontainer/devcontainer.json` for `--privileged`, Docker socket mounts (`/var/run/docker.sock`), or host-network access granted to autonomous coding environments. | `HIGH` |
-| **`ATRUSS-AI-008`** | **Unbounded LLM SDK / Model Endpoint Governance** | Inventory LLM SDKs (`openai`, `anthropic`, `google-genai`, `langchain`, `mcp`) and flag unpinned model strings or plaintext API keys passed to client constructors. | `LOW` / `INFO` |
-
-### Avenue B: Next-Generation CI/CD Supply-Chain Threats (`manifests/pipeline-rules.yaml`, `ATRUSS-PIPE-015`..`022`)
-
-Closing post-2025 attack patterns seen in `tj-actions/changed-files` (CVE-2025-30066), `ultralytics` cache poisoning, `GhostAction`, and `reviewdog`:
-
-| Rule ID | Threat Vector | Detection Logic | Severity |
-| :--- | :--- | :--- | :---: |
-| **`ATRUSS-PIPE-015`** | **CI Cache Poisoning (`Cacheract` / `ultralytics` Vector)** | Untrusted PR trigger (`pull_request_target`, `issue_comment`) shares `actions/cache` or setup-action cache key scope with privileged release/publish workflows. | `HIGH` |
-| **`ATRUSS-PIPE-016`** | **Privileged `workflow_run` Artifact Execution** | Workflow triggered on `workflow_run` downloads artifacts (`actions/download-artifact`) and executes scripts/binaries or extracts them into workspace with write permissions. | `CRITICAL` |
-| **`ATRUSS-PIPE-017`** | **`secrets: inherit` to External / Unpinned Reusable Workflow** | Job uses `uses: org/repo/.github/workflows/...@ref` with `secrets: inherit`, leaking the entire secret store across trust boundaries. | `HIGH` |
-| **`ATRUSS-PIPE-018`** | **Self-Hosted Runner Exposed to Untrusted Public Triggers** | Public repository (or `pull_request` / `issue_comment` trigger) executes on `runs-on: self-hosted`, allowing external fork PRs to compromise internal networks. | `CRITICAL` |
-| **`ATRUSS-PIPE-019`** | **Unpinned Workflow `container:` / `services:` / `docker://` Action** | Mutable image tags (`:latest`, `:22`) without `@sha256:` immutable digests in CI execution containers or Docker actions. | `MEDIUM` |
-| **`ATRUSS-PIPE-020`** | **Composite Action & Reusable Workflow Transitive Pinning** | Recursively parse `.github/actions/**/action.yml` and job-level `jobs.<id>.uses` for unpinned actions, template injections, and `curl \| bash` installers. | `HIGH` |
-| **`ATRUSS-PIPE-021`** | **Workflow-Level Write Permission Over-Scoping** | Top-level `permissions:` grants `write` scopes (`contents`, `id-token`, `packages`, `actions`, `security-events`) across all jobs instead of scoping minimally to individual deploy jobs. | `HIGH` |
-| **`ATRUSS-PIPE-022`** | **Missing Build Provenance / Artifact Attestation on Release Jobs** | Release/publish jobs pushing to npm, PyPI, Docker/GHCR, or Maven without `actions/attest-build-provenance`, `cosign`, or `id-token: write` trusted publishing (SLSA Level 2/3 gap). | `LOW` |
-
-### Avenue C: Exploitability-Driven Dependency & Supply-Chain Threat Intelligence (`ATRUSS-DEP-001`..`005`)
-
-- **`MAL-*` Active Malware Elevation (`CRITICAL`)**: Once OSV `/v1/vulns/{id}` is hydrated and versionless queries are stopped, any verified `MAL-*` match on a pinned dependency triggers an immediate `CRITICAL` malware alert.
-- **CISA KEV + FIRST EPSS Triage (`ATRUSS-DEP-003`)**: Prioritize vulnerabilities actively exploited in the wild (`is_kev = True`) or high exploitation probability (`epss >= 0.70`), combined with AST reachability (`DIRECT_IMPORTED` > `TRANSITIVE_LOCKED` > `DEV_TEST_ONLY` > `UNREACHABLE_DORMANT`).
-- **Package Lifecycle Install Script Detection (`ATRUSS-DEP-002`)**: Flag `preinstall` / `postinstall` / `prepare` scripts executing shell/network commands in `package.json` / `package-lock.json` (primary infection vector of 2025–2026 npm worms like `Shai-Hulud` and compromised `nx`/`chalk` releases) and arbitrary `setup.py` execution hooks.
-- **GitHub Action Vulnerability Scanning (`ATRUSS-DEP-004`)**: Include `pkg:githubactions/...` entries in OSV batch queries so compromised GitHub Actions are flagged alongside npm/PyPI/Go packages.
-- **Unpinned / Non-Canonical Dependency Sourcing (`ATRUSS-DEP-001`, `ATRUSS-DEP-005`)**: Flag direct URL/git-branch dependencies (`git+https://...@main`), typosquatting/dependency-confusion risk (unscoped private-looking names without registry lock), and missing lockfiles.
-
-### Avenue D: IaC, Container & Cloud-Native Security (`manifests/iac-rules.yaml`, `ATRUSS-IAC-001`..`016`)
-
-`258/320` corpus repos already have Code-to-Cloud container/IaC edges, yet **0** IaC security checks run today. Adding pure-Python, zero-binary parsers (`yaml`, HCL/regex/tree-sitter):
-- **Dockerfiles (`ATRUSS-IAC-001`..`005`)**: Missing non-root `USER`, unpinned `FROM :latest`/tag without `@sha256:`, `curl | sh` piped remote execution, secrets in `ARG`/`ENV`, `ADD` from remote HTTP URLs.
-- **Kubernetes / Helm / Docker Compose (`ATRUSS-IAC-006`..`011`)**: `privileged: true`, `hostNetwork`/`hostPID`/`hostIPC: true`, `/var/run/docker.sock` bind mount, `runAsNonRoot: false` / `runAsUser: 0`, `allowPrivilegeEscalation: true` or `SYS_ADMIN`/`NET_ADMIN` capabilities, wildcard RBAC (`verbs: ["*"]`, `resources: ["*"]`), default service account token automount.
-- **Terraform / Bicep (`ATRUSS-IAC-012`..`016`)**: `0.0.0.0/0` ingress on SSH/RDP/DB ports, public storage buckets (`public-read`), wildcard IAM (`Action: "*"`, `Resource: "*"`), unencrypted storage/DB volumes, plaintext secrets in `.tf`/`.tfvars`.
-
-### Avenue E: High-Precision Tree-sitter Security Sinks, Modern Secrets & CBOM (`ATRUSS-SEC-001`..`020`)
-
-1. **Context-Aware Modern Secret Scanner v2 (`secret_scanner.py`)**:
-   - Classify every finding with `context_scope`: `PRODUCTION`, `CI_WORKFLOW`, `IAC_CONFIG`, `TEST_FIXTURE`, `DOCUMENTATION`, `EXAMPLE`.
-   - Expand regex catalog to **35+ high-precision provider patterns**: Anthropic (`sk-ant-*`), OpenAI (`sk-proj-*` including `_-`), Google/Gemini (`AIza[0-9A-Za-z_-]{35}`), HuggingFace (`hf_*`), GitHub (`gh[pousr]_*`, `github_pat_*`), AWS (`AKIA*`, `ASIA*`), Stripe (`[sr]k_live_*`), Slack (`xox[baprs]-*`), GitLab (`glpat-*`), npm (`npm_*`), PyPI (`pypi-*`), Supabase/JWT signing keys, DB connection strings with embedded credentials (`postgres://user:pass@host`), and tracked `.env` files!
-   - Replace alphabetical `max_scan_files = 2000` truncation with **priority-ordered scanning** (`.env*`, `.github/`, `.mcp.json`, `k8s/`, `terraform/`, `config/`, `src/` first; `tests/` and `docs/` last) and add `.atrussignore` / inline `# atruss:ignore <rule>` support.
-2. **High-Precision Tree-sitter SAST Sinks (`manifests/security-sinks.yaml`)**:
-   - Strictly high-confidence sinks (low false-positive budget) mapped onto existing `ArchitectureComponent` nodes:
-     - Shell command injection (`subprocess(..., shell=True)`, `os.system`, `child_process.exec`, `Runtime.exec` with non-literal args).
-     - Unsafe deserialization / dynamic eval (`pickle.loads`, `yaml.load` sans `SafeLoader`, `BinaryFormatter`, `ObjectInputStream`, `eval`/`new Function`).
-     - TLS verification bypass (`verify=False`, `InsecureSkipVerify: true`, `NODE_TLS_REJECT_UNAUTHORIZED=0`).
-     - SQL string interpolation in query execution calls.
-     - **Unauthenticated Public API Routes**: `API_ROUTE` components lacking recognized auth decorators/middleware (`@login_required`, `Depends(...)`, `[Authorize]`, `@PreAuthorize`, `authMiddleware`).
-3. **Cryptographic Bill of Materials (CBOM) & Post-Quantum Readiness**:
-   - Leverage CycloneDX v1.6's native `cryptoProperties` schema to inventory weak/deprecated algorithms (`MD5`, `SHA-1`, `DES`/`3DES`, `RC4`, `TLS 1.0/1.1`) and quantum-vulnerable public-key primitives (`RSA-1024/2048`, `ECDSA`, `Ed25519`) discovered statically in code, TLS configs, and IaC.
-
-### Avenue F: Cross-Layer Attack Path Synthesis (`src/analyzers/attack_paths.py` *(new)*)
-
-Atruss's highest-leverage differentiator—combining existing NetworkX graphs into deterministic, auditable `AttackPath` objects:
-1. **CI-to-Cloud Takeover Chain**: `Untrusted PR/Issue Trigger` -> `PWN_REQUEST_RISK` / `TEMPLATE_INJECTION` / `AI-in-CI` -> `id-token: write` or `STATIC_CLOUD_CREDENTIALS` -> `Production Cloud Environment`.
-2. **Internet-to-Host Exploit Chain**: `Unauthenticated API_ROUTE` -> `SERVICE` -> `DIRECT_IMPORTED KEV/CRITICAL CVE` or `Command/Deser Sink` -> `Privileged / Root Container or Host-Mounted K8s Pod`.
-3. **Agentic Pivot Chain**: `Poisoned Agent Rules / Unpinned .mcp.json` -> `Devcontainer with docker.sock` or `CI Agent Job` -> `Repo Write / Secrets`.
-4. **Portfolio Supply-Chain Blast Radius**: Single vulnerable package (`purl`) or compromised GitHub Action (`uses`) -> All affected repos, workflows, and production environments across the 50-organization catalog.
+### Pillar 3: Bring-Your-Own-Scanner Architectural Overlay (`--ingest-sarif`) — Maximum Security Leverage, Zero Scanner Bloat
+Mirroring [`src/analyzers/observability.py`](../src/analyzers/observability.py) (`--otel-traces` and `--coverage`):
+- Add **`atruss analyze-code --path . --ingest-sarif <file1.sarif> [--ingest-sarif <file2.sarif> ...]`** (and `atruss check --ingest-sarif ...`).
+- Parse standard **OASIS SARIF v2.1.0** outputs produced by **CodeQL, Semgrep, Trivy, Gitleaks, Checkov, Snyk, or zizmor** (`src/analyzers/sarif_overlay.py`).
+- **Map external findings by file path & line range onto Atruss's Architectural Backbone**:
+  - Tag each `ArchitectureComponent`, folder node in the Architecture Tree, and `CodeToCloudEdge` with its overlaid external findings (`external_findings_count`, `max_severity`, `scanner_tools`).
+  - Rank findings by **Architectural Blast Radius × Severity** (*"Which Trivy/CodeQL alerts hit our highest-centrality shared modules or production deployment pipelines?"*).
+  - Preserve **strict provenance** (`source_tool`: e.g., `trivy`, `codeql`, `gitleaks`) in `PortableArtifact.external_security_overlay`, the Astro UI, `llms.txt`, and `atruss mcp`—making Atruss the **architectural command layer** on top of an enterprise's existing security stack!
 
 ---
 
-## 5. Display & Portal Perspectives: Detailed Audit & Enhancement Blueprint (`web/` & Exporters)
+## 6. Display & Portal Enhancements (`web/` & Exporters)
 
-### 5.1 Immediate Bug Fixes & Build Performance Recovery
+Preserving the ratified **Astro 6 + Starlight + Mermaid v12 ELK + Material Design 3** static portal and its **4-Tab Repository Detail View** (keeping UX clean and cohesive rather than sprawling):
 
-| Issue | Current Defect | Planned Fix | Impact |
-| :--- | :--- | :--- | :--- |
-| **Dead Scorecard Chip on Tab 3** | `ArchitectureView.astro:108` checks `scorecard?.grade` (undefined) instead of `scorecard?.overall_grade`. | Fix to `scorecard?.overall_grade` and align badge tone styling. | Restores missing grade chip across all 320 repo pages. |
-| **Fake Cross-Repo Shared Targets** | `CrossRepoTopology.astro:97` aggregates bare `Dockerfile` (`53` repos), `docker-compose.yml` (`29`), `.cursor/Dockerfile` (`11`) as "shared targets" and slices alphabetically to first `28` edges. | Restrict shared edges to real cross-repo links: external `workflow_call`, shared org environments, shared internal workspace packages, and **shared vulnerable packages/actions**; add org + edge-type filter controls. | Eliminates misleading cross-org topology hallucinations. |
-| **~1.1 GB Redundant Build I/O** | `ScorecardHeatmap.astro:40-58` reads and `JSON.parse()`s `3.4 MB` `catalog-history.json` **320 times** during `astro build` (once per `.mdx` page). | Introduce a build-time memoized data loader (`web/src/lib/exports-cache.ts`) + precomputed lightweight `exports/latest/catalog-index.json` generated alongside `orgs-summary.json`. | Cuts Astro build I/O by >95% and accelerates static builds comfortably under SLA (`<35s`). |
-| **Tab 3 / Tab 4 Content Duplication** | Tab 3 (`ArchitectureView.astro`) renders both the interactive Module Tree AND the full `*-report.md`, duplicating scorecard/vuln/secret tables already rendered in Tab 4. | Keep `*-report.md` complete for standalone Docs-as-Code / GitHub viewing, while rendering clean section-filtered Arc42 views (Context, Building Blocks, C2C Diagram, Decisions) inside Tab 3. | Eliminates redundant scrolling and clarifies each tab's role. |
+### 6.1 Immediate Display Bug Fixes & Build Performance Recovery
+1. **Fix Dead Scorecard Chip (`ArchitectureView.astro:108`)**: Change `scorecard?.grade` → `scorecard?.overall_grade` so Tab 3 displays the repository's 6-D grade chip.
+2. **Fix Fake Cross-Repo Shared Targets (`CrossRepoTopology.astro:97,138`)**: Stop grouping bare relative filenames (`Dockerfile`, `docker-compose.yml`, `.cursor/Dockerfile`) across unrelated orgs; display genuine cross-repo edges (`workflow_call`, shared org environments, shared workspace packages, and shared third-party Actions/packages), remove the alphabetical `slice(0, 28)` bias, and add interactive **Org** and **Edge-Type** filters.
+3. **Eliminate ~1.1 GB Redundant Build I/O (`web/src/lib/exports-cache.ts`)**: Memoize `catalog-history.json` (`3.4 MB`) at module level instead of reading and `JSON.parse()`ing it **320 times** inside `ScorecardHeatmap.astro`, and precompute a compact `exports/latest/catalog-index.json` in `scripts/generate-org-summary.py`—driving full 320-page Astro builds well under `45s`.
+4. **Deduplicate Tab 3 vs. Tab 4 Content**: Keep `{org}-{repo}-report.md` self-contained for standalone GitHub/Docs-as-Code viewing, while rendering clean architectural Arc42 sections inside Tab 3 (`ArchitectureView.astro`) without repeating the Scorecard/CVE/Secret tables already rendered interactively in Tab 4.
 
-### 5.2 Upgrading Existing Views & Adding Two Missing Observatory Lenses
-
-1. **Lens 1 — Command Center Homepage (`/`, `AtlasSummary.astro`, `OrgHealthStrip.astro`, `RiskFlags.astro`, `RepoGrid.astro`, `RepoCard.astro`)**:
-   - **Executive Posture KPI Strip**: Expand `OrgHealthStrip.astro` to show `Total Repos`, `Portfolio Mean 6-D Grade (Measured)`, `Active Critical Threats (KEV + MAL + CI Critical + Prod Secrets)`, `CI/CD & Container Coverage`, and `Latest Drift Delta` (linking to `/drift/`).
-   - **Multi-Vector Threat Watchlist (Replacing Narrow `RiskFlags.astro`)**: Surface top actionable threats across five tabs/buckets: *Critical CI/CD*, *MAL/KEV & Critical CVEs*, *Production Secrets*, *IaC/Agentic Risks*, and *Unmanaged Containers*, each deep-linking directly to the repo's relevant tab.
-   - **Data-Dense `RepoCard.astro` + Rich `RepoGrid.astro` Filtering & Sorting**:
-     - Show **6-D Grade Badge (`A–F`)**, **Security Grade**, **Critical Threat Count**, and **`CST`/`Structural` AST badge** directly on each card (sourced from precomputed `catalog-index.json`).
-     - Add **Sort Dropdown** (`Security Risk`, `Overall Score Asc/Desc`, `Technical Debt`, `Recently Updated`, `A–Z`), **Grade Chips (`A`–`F`)**, **Threat Chips** (`Critical Threats`, `Prod Secrets`, `Fitness Violations`, `Agentic Surface`), and **URL Query-Parameter Sync** (`?eco=go&grade=F&sort=risk`) for shareable executive links.
-2. **Lens 2 — New `/security/` Threat & Supply-Chain Command Center** *(New Route + Sidebar Entry)*:
-   - **Portfolio Threat Matrix**: Breakdown across CI/CD, Dependencies (KEV/EPSS/MAL), Secrets (Prod vs Test/Fixture toggle), IaC/Containers, and AI/Agentic Supply Chain.
-   - **Cross-Repo Supply-Chain Blast Radius Search**: Client-side instant search across a precomputed `exports/latest/security-index.json` answering *"Which repos use action `X`, package `Y`, or base image `Z`?"* in `<50ms` (zero backend!).
-   - **Synthesized Attack Paths Gallery**: Visual Mermaid attack chains ranked by severity and blast radius.
-3. **Lens 3 — New `/drift/` Temporal Drift Timeline & Upgraded `/orgs/` Leaderboard**:
-   - **`/drift/` Route**: Interactive portfolio-level SVG trend chart over the `41+` snapshots in `catalog-history.json` (Mean Overall, Mean Security, Critical Threat Count, Ecosystem Growth) + clean signal-only changelog from `exports/latest/drift/drift_report.json` (added/resolved threats, grade regressions, new repos).
-   - **`/orgs/` Upgrade (`OrgComparisonTable.astro`, `LeaderboardView.astro`, `org_summary_exporter.py`)**:
-     - Add client-side **column sorting** and **org search**.
-     - Upgrade `OrgMaturityScore` so `LOW` warnings like `NO_TIMEOUT` do not zero-out the entire 40% quality band (use mean Pipeline Health score instead of binary `ap_count == 0`).
-     - Add **Expandable Organization Drilldown** (inline accordion or per-org view listing all repos in that org, not just a single flagship link!).
-4. **Lens 4 — Enhanced 5-Tab Repository Detail View (`RepoTabs.astro` + Tab Components)**:
-   - **Artifact Download Bar in `RepoTabs.astro` Header**: Direct one-click links to download the repository's **CycloneDX SBOM (`.cdx.json`)**, **SARIF v2.1.0 (`.sarif.json`)**, **Canonical JSON**, **Arc42 Markdown**, and **Per-Repo `llms.txt`**.
-   - **Tab 2 (`PipelineView.astro`)**: Add interactive **Cross-Workflow DAG View** (`workflow_call` / `workflow_run` Mermaid mode), **security severity coloring + PageRank blast-radius badges on job nodes**, and **Category (`Security` vs `Operational`) + Severity filter pills** on findings.
-   - **Tab 3 (`ArchitectureView.astro`)**: Fix `overall_grade` badge; add **Layer/Complexity/Fitness Overlay toggle** on the interactive Module Architecture Tree; render an **Interactive Code-to-Cloud Mermaid Diagram Card** (zoom/pan/SVG/PNG) + **API Contract & Integration Table**.
-   - **Tab 4 (`ScorecardHeatmap.astro`)**: Add **6-Axis SVG Radar Chart**, explicit **Confidence Badges (`MEASURED` / `ESTIMATED` / `UNMEASURED`)** on each dimension card, and **searchable/filterable/paginated tables** (no silent `.slice(0, 40)` truncation!).
-   - **Tab 5 (`SecurityPostureView.astro` *(new)*)**: Dedicated AppSec lens showing **Attack Paths**, **KEV/EPSS/MAL-prioritized CVEs** (filterable by severity, reachability, KEV, direct vs transitive), **Secrets (Prod vs Test/Fixture tabs)**, **IaC/Container Misconfigurations**, **AI/Agentic Security Audit**, and **CBOM Crypto Inventory**.
-5. **Exporters & AI Agent Interface Upgrades (`llms_exporter.py`, `sarif_exporter.py`, `mcp_server.py`)**:
-   - Emit per-repo **`exports/latest/llms/{org}-{repo}.txt`** concise summaries alongside portfolio `llms.txt`.
-   - Enrich **SARIF v2.1.0** with `CWE` tags, `security-severity` CVSS scores (required by GitHub Code Scanning UI for severity sorting!), and new rule families (`ATRUSS-IAC-*`, `ATRUSS-AI-*`, `ATRUSS-DEP-*`, `ATRUSS-SAST-*`).
-   - Upgrade **`atruss mcp`** protocol version and add 5 read-only threat tools: `get_attack_paths`, `find_shared_dependency_blast_radius`, `get_iac_findings`, `get_agentic_surface`, and `get_drift_summary`.
+### 6.2 Elevating Architectural & Executive Perspectives Across the Portal
+1. **Upgraded Command Center (`/`)**:
+   - **Executive KPI Strip (`OrgHealthStrip.astro`)**: Add `Portfolio Mean 6-D Grade (Measured)`, `Architectural Fitness Compliance %`, `Critical Posture Alerts` (CI Critical + Prod Secrets + Verified High/Critical Reachable CVEs), and `Latest Drift Delta` link.
+   - **Actionable Governance Watchlist (`RiskFlags.astro` v2)**: Expand beyond `HasDockerfile && !HasPipeline` to a compact tabbed watchlist surfacing **Architectural Erosion** (circular deps / layer bypasses), **CI/CD Delivery Risks** (missing test gates / critical pipeline rules), **Posture Alerts** (prod secrets / verified critical CVEs), and **Unmanaged Containers**.
+   - **Richer `RepoCard.astro` + `RepoGrid.astro`**: Display the **6-D Overall Grade Badge (`A–F`)**, **Security Grade**, and **AST Depth tag (`CST` vs `Structural`)** on every card; add **Sort Controls** (`Overall Score`, `Technical Debt`, `Security Posture`, `Recently Updated`, `A–Z`), **Grade Filter Chips (`A–F`)**, and **URL Query-State Sync** (`?eco=go&grade=C&sort=debt`) for shareable links.
+2. **New `/drift/` Architectural & Posture Evolution Route** *(Sidebar Entry)*:
+   - Unlock the `41+` historical snapshots already stored in `catalog-history.json` and `exports/latest/drift/drift_report.json` with a clean portfolio trend SVG (Mean Health, Structural Fitness, Posture Score) and a **signal-only change ledger** (added/resolved boundary violations, workflow changes, grade transitions, and new repos).
+3. **Upgraded `/orgs/` Leaderboard (`OrgComparisonTable.astro`, `LeaderboardView.astro`, `org_summary_exporter.py`)**:
+   - Add client-side **column sorting**, **org search**, and an **inline Org Drilldown** showing all repositories in an organization (instead of linking only to one flagship repo).
+   - Recalibrate `OrgMaturityScore` so a single `LOW` `NO_TIMEOUT` warning no longer zeros out the entire 40% quality band (use mean Pipeline Health score instead of binary `ap_count == 0`).
+4. **Upgraded 4-Tab Repository Detail View (`RepoTabs.astro` + Tabs 1–4)**:
+   - **One-Click Artifact Bar in `RepoTabs.astro`**: Direct download buttons for **CycloneDX SBOM (`.cdx.json`)**, **SARIF v2.1.0 (`.sarif.json`)**, **Canonical JSON**, **Arc42 Markdown**, and **Per-Repo `llms.txt`**.
+   - **Tab 2 (`PipelineView.astro`)**: Add interactive **Cross-Workflow DAG view** (`workflow_call`/`workflow_run`), **severity + PageRank blast-radius styling on job nodes**, and **Category (`Delivery Security` vs `Operational`) + Severity filters** on findings.
+   - **Tab 3 (`ArchitectureView.astro`)**: Add **Interactive Layer / Complexity / Fitness / SARIF-Overlay coloring toggles** on the Module Architecture Tree, an **Interactive Code-to-Cloud Mermaid Diagram Card** (zoom/pan/SVG/PNG), and an **API Contracts & External Integrations Table** (Arc42 §3 & §5).
+   - **Tab 4 (`ScorecardHeatmap.astro`)**: Add a **6-Axis SVG Radar Chart**, explicit **Confidence Badges (`MEASURED` / `ESTIMATED` / `UNMEASURED`)** per dimension, **client-side Search / Filter / Pagination** on Vulnerabilities, Fitness Violations, Secrets (**Production vs. Test/Fixture toggle**), and **External Scanner Overlay (`--ingest-sarif`)**—eliminating silent `.slice(0, 40)` / `.slice(0, 30)` truncation!
+5. **AI Coding Agent Context Upgrades (`llms_exporter.py`, `mcp_server.py`)**:
+   - Emit concise per-repository **`exports/latest/llms/{org}-{repo}.txt`** alongside portfolio `llms.txt` so coding agents load targeted architectural context in <2k tokens.
+   - Add read-only architectural MCP tools (`get_drift_summary`, `get_api_contracts`, `get_external_sarif_overlay`, `find_shared_action_or_package_usage`) and update `MCP_PROTOCOL_VERSION`.
 
 ---
 
-## 6. Skeptic Architect Scrutiny: Trade-Offs, Risks & Guardrails
+## 7. Skeptic Architect Guardrails & Trade-Offs
 
-Applying the `skeptic-architect` discipline before writing a single line of implementation code:
-
-| Risk / Hidden Cost | Failure Scenario | Concrete Architectural Guardrail |
+| Risk / Hidden Cost | Failure Mode if Ignored | Concrete Guardrail |
 | :--- | :--- | :--- |
-| **1. Alert Fatigue & SAST Noise** | Naive AST sinks or loose AI-rule regexes generate thousands of false positives across 320 OSS repos, repeating the current `82.8%` test-secret problem. | Enforce a **Precision-First Rule Gate**: every new rule must be validated on a stratified sample of the 320-repo corpus before enabling by default; separate `PRODUCTION` vs `TEST_FIXTURE` vs `DOCS` scopes; support `.atrussignore` and inline `# atruss:ignore`. |
-| **2. Network Dependency & Non-Determinism** | Live `/v1/vulns/{id}`, CISA KEV, FIRST EPSS, and registry outdated checks could break offline/air-gapped execution or Gate 5 SHA-256 determinism (`NFR-DET-01`). | **Strict Offline-First Cache Invariant**: all external threat feeds are opt-in (`--live-osv`, `--live-epss`, `--check-outdated`) and persisted in sorted, content-addressed cache files (`.cache/`). Offline runs and CI tests use local cache/mocked `httpx.MockTransport` and remain 100% deterministic. |
-| **3. Static Portal Bundle Bloat** | Adding `/security/`, `/drift/`, Tab 5, and full un-truncated CVE tables across 320+ repos could explode HTML size or Astro build time past the `65s` budget. | Use build-time **memoized data caching** (`exports-cache.ts`), precompute compact JSON indices (`catalog-index.json`, `security-index.json`) in Python (`scripts/generate-org-summary.py`), keep per-page initial DOM small with lazy client-side JSON fetching or compact pagination, and keep `web/public/artifacts/` optional/configurable for GitHub Pages size limits. |
-| **4. Scorecard Backward-Compatibility Shock** | Recalibrating `scorecard.py` will shift historical grades in `catalog-history.json`, making trend sparklines jump abruptly on rollout day. | Stamp `scorecard_schema_version: "2.0"` into `RepositoryScorecard` and `catalog-history.json` snapshots, visually marking the v1 -> v2 calibration boundary on trend charts rather than rewriting history. |
-| **5. Monorepo Timeout Regressions** | Adding 5 new Tree-sitter grammars + IaC/Agentic/Sink scanning could push large monorepos (`n8n`, `supabase`, `home-assistant/core`) past the `180s` circuit breaker. | Share a **single directory walk** (`RepoInventory` context) across code, dependency, secret, IaC, agentic, and traceability analyzers instead of 6 redundant `os.walk()` passes; enforce per-file byte caps (`<= 512 KB`) and priority-ordered file budgets. |
+| **1. Scope Creep Back into Scanner Territory** | Well-meaning contributors add dozens of bespoke SAST/IaC/secret regex rules, turning Atruss into a noisy, unmaintainable Trivy/CodeQL clone. | Enforce Section 1.1 **Non-Goals** in PR reviews; route deep vulnerability/SAST/IaC scanning through `--ingest-sarif` while keeping built-in security rules strictly scoped to delivery & architectural boundaries. |
+| **2. Offline Determinism vs. OSV Hydration** | Live `/v1/vulns/{id}` calls could break air-gapped execution or Gate 5 SHA-256 determinism (`NFR-DET-01`). | Hydration is strictly opt-in (`--live-osv`) and persisted in a sorted, content-addressed `osv_vulns_cache.json`. Offline runs and unit tests (`httpx.MockTransport`) remain 100% deterministic. |
+| **3. Scorecard v1 -> v2 Historical Discontinuity** | Fixing `fallback = 100.0` and `security = 0.0` saturation will shift scores in `catalog-history.json` on rollout day. | Stamp `scorecard_schema_version: "2.0"` into snapshots and mark the calibration boundary visibly on `/drift/` and repo sparklines instead of altering historical records. |
+| **4. Static Portal Build Time & HTML Weight** | Un-truncated tables across 320+ pages can inflate build times or HTML size. | Use memoized build caching (`exports-cache.ts`), precomputed `catalog-index.json`, and compact client-side pagination on finding tables; verify dual builds stay `<= 45s`. |
 
 ---
 
-## 7. Phased Implementation Roadmap (5 Vertical Waves)
+## 8. Focused 4-Wave Implementation Plan
 
-Following **QRSPI** vertical slicing and SpecKit governance (each wave ships end-to-end with unit tests, integration tests, schema contracts, UI rendering, and `validate_agent_workflow.py` Grade `A` verification):
+Structured as **QRSPI vertical slices** so every wave delivers measurable, tested producer-to-consumer value and passes `scripts/validate_agent_workflow.py` at **Grade `A`**:
 
 ```mermaid
 flowchart LR
-    accTitle: Five-Wave 2026 Year-End Execution Roadmap
-    accDescr: Sequential and parallelizable implementation waves progressing from Wave 1 Signal Repair and Build Speed, Wave 2 Modern Threat Extractors, Wave 3 Polyglot Depth and Architecture Semantics, Wave 4 Observatory UI and Four-Lens Portal, to Wave 5 Cross-Layer Attack Paths, MCP v2, and 372-Repo SLA Certification.
+    accTitle: Four-Wave 2026 Year-End Execution Plan
+    accDescr: Four focused vertical waves progressing from Wave 1 Signal Integrity and Quick Wins, Wave 2 Architectural Backbone Depth, Wave 3 Boundary Posture and SARIF Overlay, to Wave 4 Observatory UX, Temporal Drift, and 372-Repo SLA Certification.
 
-    W1["Wave 1 (P0 · Critical)<br/>Signal Repair & Quick Wins<br/>OSV Hydration · Stop Versionless<br/>Test-Secret Context · Scorecard v2<br/>UI Bugs + Build Cache"]
-    W2["Wave 2 (P0/P1 · Security)<br/>Modern Threat Detection<br/>CI/CD PIPE-015..022 · IaC/K8s/TF<br/>AI/Agentic Rules · KEV/EPSS<br/>35+ Modern Secrets · SARIF CWE"]
-    W3["Wave 3 (P1 · Extraction)<br/>Polyglot & Architecture Depth<br/>Go/Rust/Ruby/PHP/Elixir CST<br/>DOMAIN/INFRA Layers · API Contracts<br/>SBOM Tree+Actions+OCI · GitLab/ADO"]
-    W4["Wave 4 (P1 · Display)<br/>Four-Lens M3 Observatory<br/>/security/ · /drift/ · 5-Tab Repo<br/>Rich RepoCards + Sort + URL State<br/>Cross-WF DAGs · Artifact Downloads"]
-    W5["Wave 5 (P2 · Synthesis)<br/>Attack Paths, MCP v2 & Scale<br/>NetworkX Attack Paths · CBOM<br/>Single-Pass Walker · MCP +5 Tools<br/>372-Repo SLA (>=98% / >=90%)"]
+    W1["Wave 1 (P0 · Foundation)<br/>Signal Repair & Quick Wins<br/>OSV Hydration · No Versionless CVEs<br/>Prod vs Test Secrets · Fixed PIPE-001..014<br/>Scorecard v2 · UI Bugs + Build Cache"]
+    W2["Wave 2 (P1 · Core Sweet Spot)<br/>Architectural Backbone Depth<br/>Go/Rust/Ruby/PHP/Elixir CST<br/>DOMAIN/INFRA Layers · Style Inference<br/>API & Data Contracts · Multi-CI · SBOM Tree"]
+    W3["Wave 3 (P1 · Right-Sized Security)<br/>Boundary Posture & SARIF Overlay<br/>CI Boundary Rules (PIPE-015..018)<br/>3 Agentic Guardrails · Blast-Radius Exposure<br/>Passive --ingest-sarif Adapter"]
+    W4["Wave 4 (P1/P2 · Display & Scale)<br/>Observatory UX, /drift/ & Scale<br/>Rich RepoCards + Sort/URL State · /drift/<br/>Layer/Overlay Tree · Cross-WF DAGs<br/>Per-Repo llms.txt · MCP · 372-Repo SLA"]
 
     W1 --> W2 --> W4
     W1 --> W3 --> W4
-    W2 & W3 & W4 --> W5
 ```
 
-### Wave 1 — Signal Integrity, Bug Fixes & Build Acceleration (`P0` — Highest Immediate ROI)
-- **W1.1 — OSV Advisory Hydration & Versionless Guard**: Implement Phase-2 `/v1/vulns/{id}` hydration with `osv_vulns_cache.json`, force `MAL-* -> CRITICAL`, resolve manifest versions from companion lockfiles, stop versionless OSV queries, emit `UNPINNED_DEPENDENCY`, and deduplicate `(vuln_id, purl)` per repo.
-- **W1.2 — Secret Scanner Context Tiers & Priority Walker**: Add `context_scope` (`PRODUCTION`, `CI_WORKFLOW`, `IAC_CONFIG`, `TEST_FIXTURE`, `DOCUMENTATION`, `EXAMPLE`), priority-ordered walking (eliminating silent alphabetical truncation), `.atrussignore` / inline ignore support, and expand high-confidence patterns (Anthropic `sk-ant-*`, OpenAI `sk-proj-*` with `_-`, GCP `AIza*`, HuggingFace `hf_*`, Slack, Stripe, GitLab, npm, PyPI, DB URIs).
-- **W1.3 — Pipeline Security Rule Fixes**: Patch `heuristics.py` bugs (`permissions` dict bypass, `docker://` and job-level `uses:` pinning, `$/.github/actions/*` false positive, `$GITHUB_ENV` false positive, `HARDCODED_SECRET` `${{` skip, `actions/github-script` injection, expanded `PWN_REQUEST_RISK`).
-- **W1.4 — Calibrated Scorecard v2 & `atruss check` Unification**: Add `confidence` metadata (`MEASURED` / `ESTIMATED` / `UNMEASURED`), stop rewarding `fallback` AST with `100.0`, replace linear saturation with reachability/exploitability-weighted diminishing decay + critical floor caps, fix `check.py` double execution, and wire `--osv-cache` / `--live-osv` into `atruss check`.
-- **W1.5 — Critical Portal Bug Fixes & Memoized Build Loader**: Fix `ArchitectureView.astro` (`overall_grade`), fix `CrossRepoTopology.astro` (`Dockerfile` fake sharing + alphabetical truncation), add `web/src/lib/exports-cache.ts` (eliminating 320× `catalog-history.json` reads), exclude `exports/` and `.cache/` from `SKIP_DIRS`, and filter `0.00`-delta noise out of `drift_report.md`.
+### Wave 1 — Signal Integrity, Bug Fixes & Build Acceleration (`P0`)
+- **W1.1 — OSV Hydration & Versionless Guard**: Implement `/v1/vulns/{id}` hydration with `osv_vulns_cache.json`, elevate `MAL-* -> CRITICAL`, resolve manifest versions from lockfiles, block versionless OSV queries, and deduplicate `(vuln_id, purl)` records.
+- **W1.2 — Secret Context Tiers & Pipeline Rule Fixes**: Add `context_scope` (`PRODUCTION`/`CI_WORKFLOW`/`TEST_FIXTURE`/`DOCUMENTATION`), `.atrussignore`, priority-ordered file walk, and patch `heuristics.py` bugs (`permissions` dict bypass, `docker://` + job-level `uses:`, `$/.github/actions/*`, benign `$GITHUB_ENV`, `HARDCODED_SECRET` `${{` skip, `actions/github-script`).
+- **W1.3 — Calibrated Scorecard v2, `atruss check` Unification & Signal-Only Drift**: Add `confidence` tags (`MEASURED`/`ESTIMATED`/`UNMEASURED`), stop rewarding `fallback` AST with `100.0`, apply diminishing decay + critical floors, fix `check.py` double execution + cached/live OSV support, exclude `exports/`/`.cache/` from `SKIP_DIRS`, and filter `+0.00` noise from `drift_report.md`.
+- **W1.4 — Portal Quick Fixes & Build Cache**: Fix `ArchitectureView.astro` (`overall_grade`), fix `CrossRepoTopology.astro` (repo-scoped targets + remove alphabetical `28`-edge bias), and add memoized `web/src/lib/exports-cache.ts` (eliminating 320× `catalog-history.json` parsing).
 
-### Wave 2 — Modern Security Threat Detection Suite (`P0/P1`)
-- **W2.1 — AI & Agentic Security Analyzer (`src/analyzers/security/agentic_scanner.py`)**: Implement `manifests/agentic-security-rules.yaml` (`ATRUSS-AI-001`–`008`): hidden Unicode/BiDi detection in `AGENTS.md`/`CLAUDE.md`/`SKILL.md`/`.cursorrules`/`copilot-instructions.md`, `.mcp.json` unpinned/secret checks, AI-in-CI prompt injection detection, and devcontainer sandbox checks.
-- **W2.2 — Next-Gen CI/CD Security Rules (`ATRUSS-PIPE-015`–`022`)**: Cache poisoning, `workflow_run` artifact execution, `secrets: inherit`, public `self-hosted` runner exposure, unpinned CI `container:`/`services:`, composite action `.github/actions/**/action.yml` scanning, workflow-level write permissions, and provenance attestation check.
-- **W2.3 — IaC & Container Security Analyzer (`src/analyzers/security/iac_scanner.py`)**: Implement `manifests/iac-rules.yaml` (`ATRUSS-IAC-001`–`016`) across `Dockerfile`, `docker-compose.yml`, Kubernetes/Helm YAML, and Terraform/Bicep.
-- **W2.4 — CISA KEV, FIRST EPSS & Lifecycle Hook Intelligence**: Cache-backed KEV + EPSS enrichment on `VulnerabilityRecord`, npm/Python install-hook detection (`ATRUSS-DEP-002`), GitHub Actions OSV queries (`pkg:githubactions/...`), and SARIF `CWE` + `security-severity` enrichment.
+### Wave 2 — Architectural Backbone Depth (`P1` — Core Differentiator & Spec `010` Completion)
+- **W2.1 — Full 9-Language Tree-sitter CST & Reachability**: Add Go, Rust, Ruby, PHP, and Elixir grammars to `treesitter_engine.py`; extend import reachability to all 9 ecosystems; normalize `"module"` -> `"MODULE"`; add `iac_structural.py` for Container/Helm/Terraform resource extraction; classify `Python CLI`, `Dart/Flutter`, and `Agent Skills / MCP Toolkit` in `manifests/ecosystems.yaml`.
+- **W2.2 — Architectural Layers, Style Detection & Contracts**: Activate `DOMAIN` / `APPLICATION` / `INFRASTRUCTURE` layer mapping (`ATRUSS-ARCH-003`), infer architectural styles (`Hexagonal`, `Clean`, `Layered`, `CQRS`, `Event-Driven`), and implement `contract_extractor.py` (inbound API routes + auth guard detection, OpenAPI/GraphQL/`.proto`, databases/brokers/external SDKs) feeding Arc42 §3 & §5.
+- **W2.3 — Multi-CI Adapters, SBOM Dependency Tree & Single-Pass Walker**: Add `.gitlab-ci.yml` and `azure-pipelines.yml` parsers; emit real lockfile `dependencies[].dependsOn`, licenses, and `pkg:githubactions/...` in CycloneDX v1.6; consolidate redundant `os.walk()` calls into one shared `RepoInventory` pass.
 
-### Wave 3 — Polyglot Extraction Depth & Architectural Semantics (`P1` — Supersedes & Completes Spec `010`)
-- **W3.1 — Full 9-Language Tree-sitter CST & Reachability**: Add Go, Rust, Ruby, PHP, and Elixir grammars to `treesitter_engine.py`, extend AST import reachability to all 9 ecosystems, and add `Dart/Flutter`, `Python CLI`, and `Agent Skills` to `manifests/ecosystems.yaml`.
-- **W3.2 — Architectural Layers, API Contracts & High-Precision Sinks**: Activate `DOMAIN` and `INFRASTRUCTURE` layer classification (`ATRUSS-ARCH-003`), extract API routes + auth guard presence + external integrations, and add `manifests/security-sinks.yaml` high-precision Tree-sitter sinks (`ATRUSS-SAST-*`).
-- **W3.3 — SBOM v1.6 Fidelity & Multi-CI Adapters**: Emit real transitive `dependencies[].dependsOn`, `pkg:githubactions/...`, `pkg:oci/...`, package licenses, and optional `is_outdated`/`latest_version` checks; add `.gitlab-ci.yml` and `azure-pipelines.yml` parsers.
+### Wave 3 — Architectural-Boundary Security & Passive `--ingest-sarif` Overlay (`P1`)
+- **W3.1 — CI Delivery-Boundary & Agentic Boundary Guardrails**: Add `ATRUSS-PIPE-015`–`018` (`workflow_run` artifact trust, `secrets: inherit`, untrusted `self-hosted` triggers, `.github/actions/**/action.yml` composite action traversal) and `ATRUSS-AI-001`–`003` (hidden Unicode/BiDi in agent rules, unpinned/secret `.mcp.json`, untrusted-PR AI-in-CI write workflows).
+- **W3.2 — Architectural Exposure & Blast-Radius Convergence**: Correlate high-PageRank architectural hubs, unauthenticated API routes, layer violations, reachable vulns, and ungated production Code-to-Cloud paths into structured `architectural_risk_hotspots`.
+- **W3.3 — Bring-Your-Own-Scanner SARIF Overlay (`src/analyzers/sarif_overlay.py`)**: Add `--ingest-sarif <path>` to `analyze-code` and `check`, projecting external CodeQL/Semgrep/Trivy/Gitleaks/Snyk findings onto Atruss's components, Architecture Tree, Code-to-Cloud edges, and blast-radius rankings.
 
-### Wave 4 — Four-Lens Material Design 3 Observatory (`P1`)
-- **W4.1 — Precomputed Portal Indices**: Extend `scripts/generate-org-summary.py` to emit `catalog-index.json` (per-repo scorecard/threat summary for cards) and `security-index.json` (portfolio threat & cross-repo package/action blast-radius index).
-- **W4.2 — Command Center Upgrade (`/`)**: Multi-Vector Threat Watchlist (`RiskFlags.astro` v2), Executive Posture KPI Strip (`OrgHealthStrip.astro` v2), Grade/Security badges on `RepoCard.astro`, Sort + Grade/Threat filter chips + URL query sync in `RepoGrid.astro`.
-- **W4.3 — New `/security/` & `/drift/` Routes + Enhanced `/orgs/`**: Launch the Threat & Supply-Chain Command Center (with instant cross-repo package/action blast-radius search), the 41+-snapshot Drift Timeline, sortable `/orgs/` table with calibrated `OrgMaturityScore` and org drilldowns, and filtered `CrossRepoTopology.astro`.
-- **W4.4 — 5-Tab Repository Experience**: Add **Tab 5 (`SecurityPostureView.astro`)**, upgrade Tab 2 with Cross-Workflow DAGs + security-colored/blast-radius job nodes, upgrade Tab 3 with Layer/Complexity overlay + interactive Code-to-Cloud diagram + API Contract table, upgrade Tab 4 with 6-Axis Radar + Confidence tags + full searchable/paginated tables, and add SBOM/SARIF/JSON/Arc42/`llms.txt` download buttons in `RepoTabs.astro`.
-
-### Wave 5 — Cross-Layer Attack Paths, CBOM, MCP v2 & 372-Repo Certification (`P2`)
-- **W5.1 — Cross-Layer Attack Path Synthesizer (`src/analyzers/attack_paths.py`)**: Compute deterministic `AttackPath` chains across CI-to-Cloud, Internet-to-Host, Agentic Pivot, and Portfolio Blast Radius; surface in Tab 5, `/security/`, SARIF, and Arc42 reports.
-- **W5.2 — Cryptographic Bill of Materials (CBOM)**: Emit CycloneDX v1.6 `cryptoProperties` inventory for weak crypto & PQC transition tracking.
-- **W5.3 — Single-Pass Repo Walker, Per-Repo `llms.txt` & MCP Server v2**: Consolidate multi-analyzer filesystem walks into one bounded traversal; emit `llms/{org}-{repo}.txt`; add 5 security/drift MCP tools and update MCP protocol version.
-- **W5.4 — Corpus Parity & Certification**: Sync `scripts/curate_corpus.py` to all 372 repos, expand `--random-sample` to all searchable ecosystems, certify **`>= 98%` crash-free completion** and **`>= 90%` classification accuracy** at `--timeout 180`, verify Astro dual builds (`<= 45s`), and pass all 5 gates of `scripts/validate_agent_workflow.py` at **Grade `A`**.
+### Wave 4 — Multi-Lens Observatory UX, `/drift/` & 372-Repo SLA Certification (`P1/P2`)
+- **W4.1 — Command Center (`/`) & `/orgs/` Upgrades**: Precompute `catalog-index.json`; add 6-D Grade / Security / AST badges to `RepoCard.astro`, sort/grade filters + URL query state to `RepoGrid.astro`, multi-vector governance watchlist to `RiskFlags.astro`, sortable columns + calibrated `OrgMaturityScore` + inline repo drilldown to `/orgs/`, and filtered `CrossRepoTopology.astro`.
+- **W4.2 — New `/drift/` Evolution Page & Refined 4-Tab Repo View**: Launch `/drift/` over `catalog-history.json` (`41+` snapshots) + `drift_report.json`; add Cross-Workflow DAGs + blast-radius job styling to Tab 2; add Layer/Complexity/SARIF-Overlay tree toggles + interactive Code-to-Cloud diagram + API Contracts table to Tab 3; add 6-Axis Radar + Confidence tags + searchable/paginated tables (with Prod/Test secret toggle & External SARIF Overlay section) to Tab 4; add SBOM/SARIF/Arc42/`llms.txt` downloads to `RepoTabs.astro`.
+- **W4.3 — Per-Repo `llms.txt`, MCP Enhancements & 372-Repo Certification**: Emit `exports/latest/llms/{org}-{repo}.txt`; add architectural & overlay MCP tools; sync `scripts/curate_corpus.py` to 372 repos; expand `--random-sample`; certify `>= 98%` crash-free and `>= 90%` classification accuracy at `--timeout 180`, dual Astro builds `<= 45s`, and `validate_agent_workflow.py` **Grade `A`**.
 
 ---
 
-## 8. Measurable Success Criteria (`SC-2026-01` – `SC-2026-08`)
+## 9. Measurable Success Criteria (`SC-2026-01` – `SC-2026-07`)
 
 | ID | Target Outcome | Verification Method |
 | :--- | :--- | :--- |
-| **`SC-2026-01`** | **100% OSV Hydration & Zero Versionless Phantom CVEs**: `>= 99%` of reported OSV vulnerabilities carry populated `severity`, `summary`, and `cvss_score` (where published); `0` versionless manifest queries sent to OSV; `100%` of verified `MAL-*` advisories graded `CRITICAL`. | Automated corpus audit script against `exports/latest/reports/*-analysis.json` + unit tests with `httpx.MockTransport`. |
-| **`SC-2026-02`** | **Secret & Pipeline Precision Recovery**: Production vs. test/doc secret separation reduces non-production Security score penalties by `> 80%`; `0` false positives on `$/.github/actions/*` and benign `$GITHUB_ENV` writes; `permissions` dict write-overscoping and `docker://` actions caught accurately. | Regression fixture suite in `tests/unit/test_pipeline_security.py` and `tests/unit/test_dependencies_osv_sbom.py` + 320-repo corpus delta check. |
-| **`SC-2026-03`** | **Calibrated Scorecard Discrimination**: `< 15%` of corpus repos flatline at `Security == 0.0` (down from `71.25%`); `0` `fallback`-AST repos receive unmeasured `100.0 (A)` on `code_quality`; full A–F grade spread restored with explicit confidence tags. | Statistical distribution check over `exports/latest/` after Wave 1 + Wave 3 rerun. |
-| **`SC-2026-04`** | **Modern Threat Coverage Operational**: `ATRUSS-AI-001..008`, `ATRUSS-PIPE-015..022`, `ATRUSS-IAC-001..016`, KEV/EPSS enrichment, and Cross-Layer Attack Paths produce deterministic JSON + SARIF v2.1.0 (with CWE & `security-severity`) + CycloneDX v1.6 (with Actions, OCI, and dependency edges). | Dedicated security unit & integration suites (`0` skips) + SARIF/CycloneDX JSON schema validation. |
-| **`SC-2026-05`** | **Polyglot CST & Layer Completeness**: All 9 programming ecosystems emit non-fallback Tree-sitter CST complexity, clones, dead code, and import reachability; `ATRUSS-ARCH-003` (`DOMAIN -> INFRASTRUCTURE`) active and tested. | `tests/unit/test_treesitter_engine.py`, `tests/unit/test_multi_ecosystem_support.py`, `tests/unit/test_fitness_engine.py`. |
-| **`SC-2026-06`** | **Four-Lens M3 Observatory & Fast Static Build**: `/`, `/security/`, `/drift/`, `/orgs/`, and 5-tab `/reports/{org}/{repo}/` pass `npm test`, zero dead UI chips (`overall_grade`), zero fake `env:Dockerfile` topology edges, and build cleanly (`/` + subpath `ASTRO_BASE`) in `<= 45s` for `320+` pages. | `web` Vitest suite (`npm test`) + timed dual `npm run build` + link integrity check. |
-| **`SC-2026-07`** | **Zero-Overhead PR Gate & Signal-Only Drift**: `atruss check` runs single-pass (no duplicate orchestration), evaluates cached/live OSV + IaC + Agentic rules, and `atruss diff` omits `+0.00` no-op lines while failing on newly introduced critical threats. | `tests/unit/test_drift_sarif_mcp.py` + `tests/integration/test_horizon2_e2e.py`. |
-| **`SC-2026-08`** | **Full 5-Gate Governance & Benchmark SLA**: `ruff check`, `pytest --strict-markers` (`0` skips), `validate_agent_workflow.py` (`Grade: A`), and 372-repo corpus benchmark (`>= 98%` crash-free, `>= 90%` accuracy at `--timeout 180`). | CI workflow (`.github/workflows/tests.yml`) + production corpus benchmark report. |
+| **`SC-2026-01`** | **Polyglot Architectural Depth**: All 9 programming ecosystems produce non-fallback Tree-sitter CST complexity, clones, dead code, and import reachability; `ATRUSS-ARCH-003` (`DOMAIN -> INFRASTRUCTURE`) and API/integration contract extraction are active and verified. | `tests/unit/test_treesitter_engine.py`, `test_multi_ecosystem_support.py`, `test_fitness_engine.py`, `test_contract_extractor.py`. |
+| **`SC-2026-02`** | **Clean Built-In Security Signal**: `>= 99%` of OSV findings hydrated with real severity/summary (`0` versionless phantom queries; `MAL-*` = `CRITICAL`); `> 80%` reduction in test/doc secret noise affecting Security scores; `0` false positives on `$/.github/actions/*` and benign `$GITHUB_ENV`. | Corpus audit script on `exports/latest/` + `httpx.MockTransport` unit suites. |
+| **`SC-2026-03`** | **Calibrated Scorecard Discrimination**: `< 15%` of repos flatline at `Security == 0.0` (down from `71.25%`); `0` `fallback` repos receive unmeasured `100.0 (A)`; explicit `confidence` tags rendered across UI and JSON. | Statistical distribution check over `exports/latest/` + `test_scorecard_traceability.py`. |
+| **`SC-2026-04`** | **Boundary Security & `--ingest-sarif` Overlay**: `PIPE-015..018`, `AI-001..003`, architectural risk hotspots, and external SARIF overlay (tested against real Trivy/CodeQL/Gitleaks SARIF fixtures) project accurately onto components, blast radius, and UI without bloating core dependencies. | Unit & integration tests (`test_sarif_overlay.py`, `test_pipeline_security.py`, `test_agentic_boundaries.py`). |
+| **`SC-2026-05`** | **Fast, High-Signal Static Observatory**: Zero dead badges (`overall_grade`), zero fake `env:Dockerfile` topology edges, `/drift/` live over `41+` snapshots, rich sortable `RepoGrid`, searchable Tab 4 tables, and dual Astro builds (`/` + subpath) in `<= 45s` for `320+` pages. | `web` Vitest suite (`npm test`) + timed dual `npm run build`. |
+| **`SC-2026-06`** | **Single-Pass PR Gate & Signal-Only Drift**: `atruss check` runs single-pass with cached/live OSV & `--ingest-sarif` support; `atruss diff` suppresses `+0.00` unchanged noise while gating on real architectural or critical posture regressions. | `test_drift_sarif_mcp.py` + `test_horizon2_e2e.py`. |
+| **`SC-2026-07`** | **Governance & 372-Repo SLA Compliance**: `ruff check`, `pytest --strict-markers` (`0` skips), `validate_agent_workflow.py` (`Grade: A`), and 372-repo corpus benchmark (`>= 98%` crash-free, `>= 90%` accuracy at `--timeout 180`). | `.github/workflows/tests.yml` + benchmark summary report. |
