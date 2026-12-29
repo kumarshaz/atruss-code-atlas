@@ -230,7 +230,7 @@ def _extract_workflows_for_traceability(
     for rel_id, content in discover_local_workflows(repo_dir):
         if Path(rel_id).name in seen_ids and entries:
             continue
-        parsed = parse_workflow_yaml(content)
+        parsed = parse_workflow_yaml(content, file_path=rel_id)
         if parsed and isinstance(parsed.get("jobs"), dict):
             entries.append((rel_id, parsed))
 
@@ -311,6 +311,7 @@ def extract_code_to_cloud_traceability(
     modules: list[dict[str, Any]] | None = None,
     workspace_packages: list[WorkspacePackage] | None = None,
     pipelines: list[Any] | None = None,
+    repo_label: str | None = None,
 ) -> list[CodeToCloudEdge]:
     """
     Correlate code modules, container/IaC build artifacts, CI/CD workflow jobs,
@@ -320,6 +321,7 @@ def extract_code_to_cloud_traceability(
     code_modules = _discover_code_modules(repo_dir, files, modules, workspace_packages)
     artifacts, artifact_contents = _discover_containers_and_iac(repo_dir, files)
     workflows = _extract_workflows_for_traceability(repo_dir, pipelines)
+    scope_prefix = (repo_label or repo_dir.name or "").strip()
 
     edges: dict[tuple[str, str, str, str, str], CodeToCloudEdge] = {}
 
@@ -334,12 +336,18 @@ def extract_code_to_cloud_traceability(
             return
         key = (source, source_type, target, target_type, relationship)
         if key not in edges:
+            scoped_target = (
+                target
+                if (not scope_prefix or target.startswith(f"{scope_prefix}:"))
+                else f"{scope_prefix}:{target}"
+            )
             edges[key] = CodeToCloudEdge(
                 source=source,
                 source_type=source_type,
                 target=target,
                 target_type=target_type,
                 relationship=relationship,
+                repo_scoped_target=scoped_target,
             )
 
     artifact_by_path = {art["path"]: art for art in artifacts}

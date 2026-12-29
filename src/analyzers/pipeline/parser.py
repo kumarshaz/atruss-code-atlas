@@ -4,14 +4,392 @@ from typing import Any
 
 import yaml
 
+_GITLAB_RESERVED_KEYS = frozenset({
+    "stages",
+    "variables",
+    "default",
+    "include",
+    "workflow",
+    "image",
+    "services",
+    "before_script",
+    "after_script",
+    "cache",
+    "spec",
+})
 
-def parse_workflow_yaml(yaml_content: str) -> dict[str, Any]:
-    """Parse a GitHub Actions workflow YAML file safely."""
+
+def _as_str_list(value: Any) -> list[str]:
+    if value is None:
+        return []
+    if isinstance(value, str):
+        return [value] if value.strip() else []
+    if isinstance(value, list):
+        return [str(item) for item in value if item is not None and str(item).strip()]
+    return []
+
+
+def _extract_gitlab_triggers(data: dict[str, Any]) -> list[str]:
+    triggers: set[str] = set()
+
+    def _scan_rules(rules: Any) -> None:
+        if not isinstance(rules, list):
+            return
+        for rule in rules:
+            if not isinstance(rule, dict):
+                continue
+            if_expr = str(rule.get("if", "")).lower()
+            if not if_expr:
+                continue
+            if "merge_request" in if_expr:
+                triggers.add("pull_request")
+            if (
+                "ci_commit_branch" in if_expr
+                or "ci_commit_ref_name" in if_expr
+                or "ci_pipeline_source == \"push\"" in if_expr
+                or "ci_pipeline_source == 'push'" in if_expr
+            ):
+                triggers.add("push")
+            if "ci_commit_tag" in if_expr:
+                triggers.add("tag")
+            if "schedule" in if_expr:
+                triggers.add("schedule")
+            if "web" in if_expr or "trigger" in if_expr:
+                triggers.add("workflow_dispatch")
+
+    def _scan_only(only_cfg: Any) -> None:
+        refs: list[str] = []
+        if isinstance(only_cfg, list):
+            refs = [str(item).lower() for item in only_cfg]
+        elif isinstance(only_cfg, dict):
+            refs = [str(item).lower() for item in _as_str_list(only_cfg.get("refs"))]
+        for ref in refs:
+            if ref == "merge_requests":
+                triggers.add("pull_request")
+            elif ref in {"branches", "main", "master", "pushes"}:
+                triggers.add("push")
+            elif ref == "tags":
+                triggers.add("tag")
+            elif ref == "schedules":
+                triggers.add("schedule")
+            elif ref in {"web", "triggers", "api"}:
+                triggers.add("workflow_dispatch")
+
+    wf_cfg = data.get("workflow")
+    if isinstance(wf_cfg, dict):
+        _scan_rules(wf_cfg.get("rules"))
+
+    for key, val in data.items():
+        if key in _GITLAB_RESERVED_KEYS or str(key).startswith(".") or not isinstance(val, dict):
+            continue
+        _scan_rules(val.get("rules"))
+        _scan_only(val.get("only"))
+
+    return sorted(triggers) if triggers else ["push"]
+
+
+def _is_gitlab_ci(data: dict[str, Any], file_path: str | None) -> bool:
+    if file_path:
+        low_path = file_path.replace("\\", "/").lower()
+        name = Path(low_path).name
+        if name in {".gitlab-ci.yml", ".gitlab-ci.yaml"}:
+            return True
+    if "on" in data or True in data:
+        return False
+    if isinstance(data.get("jobs"), dict):
+        return False
+    stages = data.get("stages")
+    if isinstance(stages, list) and all(isinstance(item, str) for item in stages):
+        return True
+    if isinstance(data.get("workflow"), dict) and "rules" in data["workflow"]:
+        return True
+    if isinstance(data.get("default"), dict) and any(
+        k in data["default"] for k in ("image", "before_script", "after_script", "tags", "cache")
+    ):
+        return True
+    for key, val in data.items():
+        if key in _GITLAB_RESERVED_KEYS or str(key).startswith(".") or not isinstance(val, dict):
+            continue
+        if any(k in val for k in ("script", "stage", "extends")) and "steps" not in val:
+            return True
+    return False
+
+
+def _normalize_gitlab_ci(data: dict[str, Any]) -> dict[str, Any]:
+    stages = _as_str_list(data.get("stages"))
+    default_cfg = data.get("default") if isinstance(data.get("default"), dict) else {}
+    global_before = _as_str_list(data.get("before_script", default_cfg.get("before_script")))
+    global_after = _as_str_list(data.get("after_script", default_cfg.get("after_script")))
+    global_tags = _as_str_list(default_cfg.get("tags"))
+
+    raw_jobs: list[tuple[str, dict[str, Any]]] = []
+    stage_to_jobs: dict[str, list[str]] = {}
+    for key, val in data.items():
+        key_str = str(key)
+        if key_str in _GITLAB_RESERVED_KEYS or key_str.startswith("."):
+            continue
+        if not isinstance(val, dict):
+            continue
+        if not any(k in val for k in ("script", "stage", "trigger", "needs", "extends", "image")):
+            continue
+        raw_jobs.append((key_str, val))
+        stage_name = str(val.get("stage") or "test")
+        stage_to_jobs.setdefault(stage_name, []).append(key_str)
+
+    normalized_jobs: dict[str, dict[str, Any]] = {}
+    for job_id, job_data in raw_jobs:
+        stage_name = str(job_data.get("stage") or "test")
+        explicit_needs_raw = job_data.get("needs")
+        needs: list[str] = []
+        if explicit_needs_raw is not None:
+            if isinstance(explicit_needs_raw, str):
+                needs = [explicit_needs_raw]
+            elif isinstance(explicit_needs_raw, list):
+                for item in explicit_needs_raw:
+                    if isinstance(item, str) and item.strip():
+                        needs.append(item.strip())
+                    elif isinstance(item, dict) and item.get("job"):
+                        needs.append(str(item["job"]).strip())
+        elif stages and stage_name in stages:
+            stage_idx = stages.index(stage_name)
+            for prev_idx in range(stage_idx - 1, -1, -1):
+                prev_jobs = stage_to_jobs.get(stages[prev_idx], [])
+                if prev_jobs:
+                    needs = sorted(prev_jobs)
+                    break
+
+        steps: list[dict[str, Any]] = []
+        before_cmds = _as_str_list(job_data.get("before_script")) or global_before
+        script_cmds = _as_str_list(job_data.get("script"))
+        after_cmds = _as_str_list(job_data.get("after_script")) or global_after
+        for cmd in (*before_cmds, *script_cmds, *after_cmds):
+            steps.append({"run": cmd})
+
+        job_tags = _as_str_list(job_data.get("tags")) or global_tags
+        runs_on: str | list[str] = job_tags if job_tags else "gitlab-runner"
+
+        norm_job: dict[str, Any] = {
+            "name": job_id,
+            "stage": stage_name,
+            "runs-on": runs_on,
+            "steps": steps,
+        }
+        if needs:
+            norm_job["needs"] = needs
+        if job_data.get("environment") is not None:
+            norm_job["environment"] = job_data["environment"]
+        if isinstance(job_data.get("variables"), dict):
+            norm_job["env"] = dict(job_data["variables"])
+        normalized_jobs[job_id] = norm_job
+
+    result: dict[str, Any] = {
+        "name": str(data.get("name") or "GitLab CI"),
+        "provider": "gitlab",
+        "on": _extract_gitlab_triggers(data),
+        "jobs": normalized_jobs,
+    }
+    if stages:
+        result["stages"] = stages
+    if isinstance(data.get("variables"), dict):
+        result["env"] = dict(data["variables"])
+    return result
+
+
+def _extract_azure_runner(pool_cfg: Any) -> str:
+    if isinstance(pool_cfg, str) and pool_cfg.strip():
+        return pool_cfg.strip()
+    if isinstance(pool_cfg, dict):
+        vm_image = pool_cfg.get("vmImage")
+        if vm_image:
+            return str(vm_image).strip()
+        name = pool_cfg.get("name")
+        if name:
+            return str(name).strip()
+    return "azure-hosted"
+
+
+def _azure_trigger_enabled(raw_val: Any) -> bool:
+    if raw_val is True or isinstance(raw_val, dict):
+        return True
+    if isinstance(raw_val, list):
+        return len(raw_val) > 0
+    return isinstance(raw_val, str) and raw_val.strip().lower() not in {"none", "false"}
+
+
+def _extract_azure_triggers(data: dict[str, Any]) -> list[str]:
+    triggers: set[str] = set()
+    if _azure_trigger_enabled(data.get("trigger")):
+        triggers.add("push")
+    if _azure_trigger_enabled(data.get("pr")):
+        triggers.add("pull_request")
+    if isinstance(data.get("schedules"), list) and data["schedules"]:
+        triggers.add("schedule")
+
+    return sorted(triggers) if triggers else ["manual"]
+
+
+def _normalize_azure_steps(raw_steps: Any) -> list[dict[str, Any]]:
+    if not isinstance(raw_steps, list):
+        return []
+    steps: list[dict[str, Any]] = []
+    for step in raw_steps:
+        if not isinstance(step, dict):
+            continue
+        norm: dict[str, Any] = {}
+        if step.get("displayName"):
+            norm["name"] = str(step["displayName"])
+        for shell_key in ("script", "bash", "pwsh", "powershell"):
+            if shell_key in step and step[shell_key] is not None:
+                norm["run"] = str(step[shell_key])
+                break
+        if "task" in step and step["task"]:
+            norm["uses"] = str(step["task"])
+            if isinstance(step.get("inputs"), dict):
+                norm["with"] = dict(step["inputs"])
+        if isinstance(step.get("env"), dict):
+            norm["env"] = dict(step["env"])
+        if norm:
+            steps.append(norm)
+    return steps
+
+
+def _is_azure_pipelines(data: dict[str, Any], file_path: str | None) -> bool:
+    if file_path:
+        low_path = file_path.replace("\\", "/").lower()
+        name = Path(low_path).name
+        if name in {"azure-pipelines.yml", "azure-pipelines.yaml"} or (
+            "/.azure-pipelines/" in f"/{low_path}"
+        ):
+            return True
+    if "on" in data or True in data:
+        return False
+    if isinstance(data.get("stages"), list) and any(
+        isinstance(item, dict) and ("stage" in item or "jobs" in item) for item in data["stages"]
+    ):
+        return True
+    if isinstance(data.get("jobs"), list) and any(
+        isinstance(item, dict) and any(k in item for k in ("job", "deployment", "template"))
+        for item in data["jobs"]
+    ):
+        return True
+    return any(k in data for k in ("trigger", "pr", "pool")) and (
+        isinstance(data.get("steps"), list)
+        or isinstance(data.get("jobs"), list)
+        or isinstance(data.get("stages"), list)
+    )
+
+
+def _normalize_azure_pipelines(data: dict[str, Any]) -> dict[str, Any]:
+    top_pool = data.get("pool")
+    normalized_jobs: dict[str, dict[str, Any]] = {}
+    stage_names: list[str] = []
+    stage_terminal_jobs: dict[str, list[str]] = {}
+
+    def _add_azure_job(
+        raw_job: dict[str, Any],
+        default_id: str,
+        stage_name: str | None,
+        stage_deps: list[str],
+    ) -> str:
+        base_id = str(raw_job.get("job") or raw_job.get("deployment") or default_id).strip()
+        job_id = base_id
+        if job_id in normalized_jobs and stage_name:
+            job_id = f"{stage_name}_{base_id}"
+        needs = _as_str_list(raw_job.get("dependsOn"))
+        if not needs and stage_deps:
+            resolved_stage_deps: list[str] = []
+            for dep_stage in stage_deps:
+                resolved_stage_deps.extend(stage_terminal_jobs.get(dep_stage, []))
+            needs = sorted(set(resolved_stage_deps))
+        pool = raw_job.get("pool") if raw_job.get("pool") is not None else top_pool
+        norm_job: dict[str, Any] = {
+            "name": str(raw_job.get("displayName") or job_id),
+            "runs-on": _extract_azure_runner(pool),
+            "steps": _normalize_azure_steps(raw_job.get("steps")),
+        }
+        if stage_name:
+            norm_job["stage"] = stage_name
+        if needs:
+            norm_job["needs"] = needs
+        if raw_job.get("environment") is not None:
+            norm_job["environment"] = raw_job["environment"]
+        if raw_job.get("timeoutInMinutes") is not None:
+            norm_job["timeout-minutes"] = raw_job["timeoutInMinutes"]
+        if isinstance(raw_job.get("variables"), dict):
+            norm_job["env"] = dict(raw_job["variables"])
+        normalized_jobs[job_id] = norm_job
+        return job_id
+
+    raw_stages = data.get("stages")
+    if isinstance(raw_stages, list):
+        prev_stage: str | None = None
+        for s_idx, stage in enumerate(raw_stages):
+            if not isinstance(stage, dict):
+                continue
+            stage_name = str(stage.get("stage") or f"stage_{s_idx + 1}")
+            stage_names.append(stage_name)
+            if "dependsOn" in stage:
+                stage_deps = _as_str_list(stage.get("dependsOn"))
+            elif prev_stage is not None:
+                stage_deps = [prev_stage]
+            else:
+                stage_deps = []
+            created_ids: list[str] = []
+            for j_idx, raw_job in enumerate(
+                stage.get("jobs", []) if isinstance(stage.get("jobs"), list) else []
+            ):
+                if isinstance(raw_job, dict):
+                    jid = _add_azure_job(
+                        raw_job,
+                        f"{stage_name}_job_{j_idx + 1}",
+                        stage_name,
+                        stage_deps,
+                    )
+                    created_ids.append(jid)
+            if created_ids:
+                stage_terminal_jobs[stage_name] = created_ids
+            prev_stage = stage_name
+    elif isinstance(data.get("jobs"), list):
+        for j_idx, raw_job in enumerate(data["jobs"]):
+            if isinstance(raw_job, dict):
+                _add_azure_job(raw_job, f"job_{j_idx + 1}", None, [])
+    elif isinstance(data.get("steps"), list):
+        normalized_jobs["default"] = {
+            "name": "default",
+            "runs-on": _extract_azure_runner(top_pool),
+            "steps": _normalize_azure_steps(data["steps"]),
+        }
+
+    result: dict[str, Any] = {
+        "name": str(data.get("name") or "Azure Pipelines"),
+        "provider": "azure-pipelines",
+        "on": _extract_azure_triggers(data),
+        "jobs": normalized_jobs,
+    }
+    if stage_names:
+        result["stages"] = stage_names
+    if isinstance(data.get("variables"), dict):
+        result["env"] = dict(data["variables"])
+    return result
+
+
+def parse_workflow_yaml(yaml_content: str, file_path: str | None = None) -> dict[str, Any]:
+    """
+    Parse a GitHub Actions, GitLab CI (`.gitlab-ci.yml`), or Azure Pipelines
+    (`azure-pipelines.yml`) YAML file safely into a normalized workflow dict.
+    """
     try:
         data = yaml.safe_load(yaml_content)
-        return data if isinstance(data, dict) else {}
+        if not isinstance(data, dict):
+            return {}
     except yaml.YAMLError:
         return {}
+
+    if _is_azure_pipelines(data, file_path):
+        return _normalize_azure_pipelines(data)
+    if _is_gitlab_ci(data, file_path):
+        return _normalize_gitlab_ci(data)
+    return data
 
 
 def extract_triggers(workflow: dict[str, Any]) -> list[str]:
@@ -341,8 +719,11 @@ def extract_cross_workflow_references(
 
 def discover_local_workflows(repo_dir: Path) -> list[tuple[str, str]]:
     """
-    Recursively discover `.github/workflows/*.yml` and `*.yaml` files inside a local repository.
-    Returns deterministic sorted pairs of `(relative_workflow_id, file_content)`.
+    Recursively discover GitHub Actions (`.github/workflows/*.{yml,yaml}`),
+    GitLab CI (`.gitlab-ci.{yml,yaml}`), and Azure Pipelines
+    (`azure-pipelines.{yml,yaml}`, `.azure-pipelines/*.{yml,yaml}`) files inside
+    a local repository. Returns deterministic sorted pairs of
+    `(relative_workflow_id, file_content)`.
     """
     workflow_files: list[Path] = []
     for workflows_dir in repo_dir.rglob("workflows"):
@@ -354,6 +735,21 @@ def discover_local_workflows(repo_dir: Path) -> list[tuple[str, str]]:
         ):
             for ext in ("*.yml", "*.yaml"):
                 workflow_files.extend(workflows_dir.glob(ext))
+
+    for root_name in (
+        ".gitlab-ci.yml",
+        ".gitlab-ci.yaml",
+        "azure-pipelines.yml",
+        "azure-pipelines.yaml",
+    ):
+        candidate = repo_dir / root_name
+        if candidate.is_file():
+            workflow_files.append(candidate)
+
+    azure_dir = repo_dir / ".azure-pipelines"
+    if azure_dir.is_dir():
+        for ext in ("*.yml", "*.yaml"):
+            workflow_files.extend(azure_dir.glob(ext))
 
     unique_files = sorted(set(workflow_files), key=lambda p: str(p.relative_to(repo_dir)))
     results: list[tuple[str, str]] = []

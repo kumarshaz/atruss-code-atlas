@@ -49,6 +49,13 @@ _DEPLOY_ACTION_PREFIXES = (
     "docker/build-push-action",
 )
 _SHA40_RE = re.compile(r"^[0-9a-fA-F]{40}$")
+_DOCKER_SHA256_RE = re.compile(r"@sha256:[0-9a-fA-F]{64}$", re.IGNORECASE)
+_LOCAL_USES_PREFIXES = ("./", ".\\", "$/.github/")
+_PLACEHOLDER_TOKENS = ("example", "dummy", "placeholder", "changeme")
+_HIGH_RISK_WRITE_SCOPES = frozenset({"contents", "actions", "packages", "security-events"})
+_UNTRUSTED_SELF_HOSTED_TRIGGERS = frozenset(
+    {"pull_request", "pull_request_target", "issue_comment"}
+)
 _UNTRUSTED_GHA_EXPR_RE = re.compile(
     r"\$\{\{[^}]*\b(?:"
     r"github\.event\.issue\b"
@@ -57,7 +64,11 @@ _UNTRUSTED_GHA_EXPR_RE = re.compile(
     r"|github\.event\.review(?:_comment)?\b"
     r"|github\.event\.discussion\b"
     r"|github\.event\.pages\b"
+    r"|github\.event\.commits(?:\[[^\]]+\]|\.\d+)?\.message\b"
+    r"|github\.event\.head_commit\b"
+    r"|github\.event\.workflow_run\b"
     r"|github\.head_ref\b"
+    r"|inputs\.[A-Za-z0-9_-]+"
     r")[^}]*\}\}",
     re.IGNORECASE,
 )
@@ -66,7 +77,7 @@ _GITHUB_ENV_PATH_WRITE_RE = re.compile(
     re.IGNORECASE,
 )
 _GITHUB_ENV_PATH_TOKEN_RE = re.compile(r"['\"]?\$\{?GITHUB_(?:ENV|PATH)\}?['\"]?", re.IGNORECASE)
-_SHELL_INTERPOLATION_RE = re.compile(r"\$\{\{|\$\(|`|\$[A-Za-z_0-9{]")
+_SHELL_INTERPOLATION_RE = re.compile(r"\$\{\{|\$\(|`")
 _CLOUD_LOGIN_PREFIXES = ("aws-actions/", "azure/login", "google-github-actions/auth")
 _STATIC_CLOUD_WITH_KEYS = frozenset(
     {"aws-access-key-id", "aws-secret-access-key", "creds", "credentials_json"}
@@ -182,6 +193,46 @@ _FALLBACK_RULES: tuple[dict[str, Any], ...] = (
         "default_severity": "HIGH",
         "enabled": True,
         "remediation": "Use OIDC federation with 'permissions: id-token: write'.",
+    },
+    {
+        "rule_id": "ATRUSS-PIPE-015",
+        "type": "WORKFLOW_RUN_ARTIFACT_TRUST",
+        "default_severity": "CRITICAL",
+        "enabled": True,
+        "remediation": (
+            "Do not execute downloaded workflow_run artifacts with write permissions; "
+            "verify provenance and drop to read-only permissions."
+        ),
+    },
+    {
+        "rule_id": "ATRUSS-PIPE-016",
+        "type": "SECRETS_INHERIT_EXPOSURE",
+        "default_severity": "HIGH",
+        "enabled": True,
+        "remediation": (
+            "Replace 'secrets: inherit' with explicit named secret mappings on external "
+            "reusable workflow calls."
+        ),
+    },
+    {
+        "rule_id": "ATRUSS-PIPE-017",
+        "type": "SELF_HOSTED_UNTRUSTED_TRIGGER",
+        "default_severity": "CRITICAL",
+        "enabled": True,
+        "remediation": (
+            "Use ephemeral GitHub-hosted runners for pull_request, pull_request_target, "
+            "or issue_comment triggers."
+        ),
+    },
+    {
+        "rule_id": "ATRUSS-PIPE-018",
+        "type": "COMPOSITE_ACTION_UNPINNED_OR_INJECTION",
+        "default_severity": "HIGH",
+        "enabled": True,
+        "remediation": (
+            "Pin third-party actions and docker:// images to immutable SHAs/digests and "
+            "pass inputs through step 'env:' variables in composite actions."
+        ),
     },
 )
 
@@ -420,14 +471,54 @@ def _check_secret_exposure(
                     (step_prefix, f"job:{job_id}"),
                 )
                 run_str = str(step.get("run", ""))
-                if "${{" not in run_str and any(pat.search(run_str) for pat in _SECRET_PATTERNS):
-                    findings.append(
-                        (
-                            (f"{step_prefix}:run", step_prefix, f"job:{job_id}"),
-                            f"Potential hardcoded secret detected in run script of job '{job_id}'.",
+                for line in run_str.splitlines():
+                    if "${{" in line:
+                        continue
+                    if any(p in line.lower() for p in _PLACEHOLDER_TOKENS):
+                        continue
+                    if any(pat.search(line) for pat in _SECRET_PATTERNS):
+                        findings.append(
+                            (
+                                (f"{step_prefix}:run", step_prefix, f"job:{job_id}"),
+                                f"Potential hardcoded secret detected in run script of job "
+                                f"'{job_id}'.",
+                            )
                         )
-                    )
+                        break
     return findings
+
+
+def _check_unpinned_uses(
+    uses: str,
+    trusted_owners: set[str],
+    repo_owner: str = "",
+) -> tuple[bool, str | None, str]:
+    """
+    Validate a GitHub Actions `uses:` reference (step action, reusable workflow,
+    or `docker://` image). Returns `(is_unpinned, severity_override, detail)`.
+    """
+    cleaned = uses.strip()
+    if not cleaned:
+        return False, None, ""
+    if cleaned.startswith(_LOCAL_USES_PREFIXES):
+        return False, None, ""
+    if cleaned.lower().startswith("docker://"):
+        if _DOCKER_SHA256_RE.search(cleaned):
+            return False, None, ""
+        return True, None, "Pin docker:// container images to an immutable @sha256: digest."
+    if "@" in cleaned:
+        action_part, ref = cleaned.rsplit("@", 1)
+    else:
+        action_part, ref = cleaned, ""
+    owner = action_part.split("/", 1)[0].strip().lower() if "/" in action_part else ""
+    if owner in trusted_owners:
+        return False, None, ""
+    if _SHA40_RE.fullmatch(ref.strip()):
+        return False, None, ""
+    norm_repo_owner = repo_owner.strip().lower()
+    if norm_repo_owner and owner == norm_repo_owner:
+        return True, "LOW", "Same-org action is unpinned; pin to a 40-character commit SHA."
+    return True, None, "Pin to a 40-character commit SHA."
 
 
 _MULTILINE_BRACE_ENV_RE = re.compile(
@@ -473,6 +564,61 @@ def _is_least_privilege_permission(perms: Any) -> bool:
     return isinstance(perms, str) and perms.strip().lower() == "read-all"
 
 
+def _evaluate_excessive_permission_dict(
+    perms: Any,
+    *,
+    is_top_level: bool,
+    job_count: int,
+) -> str | None:
+    if not isinstance(perms, dict) or not is_top_level:
+        return None
+    write_scopes = sorted(
+        str(k).strip().lower()
+        for k, v in perms.items()
+        if str(v).strip().lower() == "write"
+    )
+    if len(write_scopes) >= 2:
+        joined = ", ".join(write_scopes)
+        return (
+            f"Workflow grants multiple top-level write permissions ({joined}). "
+            "Scope write permissions to individual jobs."
+        )
+    if job_count >= 2:
+        broad_high = [s for s in write_scopes if s in _HIGH_RISK_WRITE_SCOPES]
+        if broad_high:
+            return (
+                f"Workflow grants top-level '{broad_high[0]}: write' across {job_count} jobs. "
+                "Scope write permissions to individual jobs."
+            )
+    return None
+
+
+def _has_write_permissions(wf_perms: Any, job_perms: Any) -> bool:
+    effective = job_perms if job_perms is not None else wf_perms
+    if effective is None:
+        # Omitted permissions inherit repository defaults, which may grant write access.
+        return True
+    if _is_write_all_permission(effective):
+        return True
+    if isinstance(effective, dict):
+        return any(str(v).strip().lower() == "write" for v in effective.values())
+    return False
+
+
+def _uses_self_hosted_runner(runs_on: Any) -> bool:
+    if isinstance(runs_on, str):
+        return "self-hosted" in runs_on.lower()
+    if isinstance(runs_on, list):
+        return any(str(item).strip().lower() == "self-hosted" for item in runs_on)
+    if isinstance(runs_on, dict):
+        labels = runs_on.get("labels")
+        if isinstance(labels, str):
+            return "self-hosted" in labels.lower()
+        if isinstance(labels, list):
+            return any(str(item).strip().lower() == "self-hosted" for item in labels)
+    return False
+
+
 def _has_id_token_write(wf_perms: Any, job_perms: Any) -> bool:
     effective = job_perms if job_perms is not None else wf_perms
     return isinstance(effective, dict) and str(effective.get("id-token", "")).strip().lower() == (
@@ -495,14 +641,21 @@ def analyze_workflow_anti_patterns(
     file_source: str | None = None,
     raw_yaml: str | None = None,
     policy_path: Path | str | None = None,
+    repo_owner: str | None = None,
 ) -> list[dict[str, Any]]:
     """
-    Evaluate all 14 Policy-as-Code CI/CD anti-patterns & supply-chain security rules
-    (ATRUSS-PIPE-001 through ATRUSS-PIPE-014) for a parsed GitHub Actions workflow.
+    Evaluate Policy-as-Code CI/CD anti-patterns & supply-chain security rules
+    (ATRUSS-PIPE-001 through ATRUSS-PIPE-017) for a parsed workflow.
+    (ATRUSS-PIPE-018 runs via `analyze_composite_actions()`.)
     Returns clean JSON-serializable finding dicts with line numbers and remediation.
     """
     policy = load_pipeline_rules(policy_path)
     registry, trusted_owners = _resolve_rule_registry(policy)
+    effective_repo_owner = (
+        str(repo_owner).strip().lower()
+        if repo_owner
+        else str(policy.get("repo_owner", "")).strip().lower()
+    )
 
     if raw_yaml:
         start_map, end_map = _extract_workflow_line_spans(raw_yaml)
@@ -648,10 +801,23 @@ def analyze_workflow_anti_patterns(
                 f"job:{jid}",
             )
 
-    # 8. ATRUSS-PIPE-008: Unpinned third-party actions
+    # 8. ATRUSS-PIPE-008: Unpinned third-party actions, reusable workflows, and docker:// images
     for jid, jdata in jobs.items():
         if not isinstance(jdata, dict):
             continue
+        job_uses = str(jdata.get("uses", "")).strip()
+        if job_uses:
+            is_unpinned, sev_override, detail = _check_unpinned_uses(
+                job_uses, trusted_owners, effective_repo_owner
+            )
+            if is_unpinned:
+                _emit(
+                    "UNPINNED_ACTION",
+                    f"Job '{jid}' uses unpinned reusable workflow '{job_uses}'. {detail}",
+                    f"job:{jid}:uses",
+                    f"job:{jid}",
+                    severity_override=sev_override,
+                )
         steps = jdata.get("steps", [])
         if not isinstance(steps, list):
             continue
@@ -659,26 +825,22 @@ def analyze_workflow_anti_patterns(
             if not isinstance(step, dict):
                 continue
             uses = str(step.get("uses", "")).strip()
-            if not uses or uses.startswith(("./", ".\\", "docker://")):
+            if not uses:
                 continue
-            if "@" in uses:
-                action_part, ref = uses.rsplit("@", 1)
-            else:
-                action_part, ref = uses, ""
-            owner = action_part.split("/", 1)[0].strip().lower() if "/" in action_part else ""
-            if owner in trusted_owners:
-                continue
-            if not _SHA40_RE.fullmatch(ref.strip()):
+            is_unpinned, sev_override, detail = _check_unpinned_uses(
+                uses, trusted_owners, effective_repo_owner
+            )
+            if is_unpinned:
                 _emit(
                     "UNPINNED_ACTION",
-                    f"Job '{jid}' step {idx + 1} uses unpinned action '{uses}'. "
-                    "Pin to a 40-character commit SHA.",
+                    f"Job '{jid}' step {idx + 1} uses unpinned action '{uses}'. {detail}",
                     f"job:{jid}:step:{idx}:uses",
                     f"job:{jid}:step:{idx}",
                     f"job:{jid}",
+                    severity_override=sev_override,
                 )
 
-    # 9. ATRUSS-PIPE-009: Template injection via untrusted context or $GITHUB_ENV/$GITHUB_PATH
+    # 9. ATRUSS-PIPE-009: Template injection via untrusted context, github-script, or ENV/PATH
     for jid, jdata in jobs.items():
         if not isinstance(jdata, dict):
             continue
@@ -689,19 +851,33 @@ def analyze_workflow_anti_patterns(
             if not isinstance(step, dict):
                 continue
             run_str = str(step.get("run", ""))
-            if not run_str:
-                continue
-            has_untrusted_expr = bool(_UNTRUSTED_GHA_EXPR_RE.search(run_str))
-            has_env_write = _writes_untrusted_to_github_env_or_path(run_str)
-            if has_untrusted_expr or has_env_write:
-                _emit(
-                    "TEMPLATE_INJECTION",
-                    f"Job '{jid}' step {idx + 1} interpolates untrusted event context "
-                    "or writes untrusted data to $GITHUB_ENV/$GITHUB_PATH.",
-                    f"job:{jid}:step:{idx}:run",
-                    f"job:{jid}:step:{idx}",
-                    f"job:{jid}",
-                )
+            if run_str:
+                has_untrusted_expr = bool(_UNTRUSTED_GHA_EXPR_RE.search(run_str))
+                has_env_write = _writes_untrusted_to_github_env_or_path(run_str)
+                if has_untrusted_expr or has_env_write:
+                    _emit(
+                        "TEMPLATE_INJECTION",
+                        f"Job '{jid}' step {idx + 1} interpolates untrusted event context "
+                        "or writes untrusted data to $GITHUB_ENV/$GITHUB_PATH.",
+                        f"job:{jid}:step:{idx}:run",
+                        f"job:{jid}:step:{idx}",
+                        f"job:{jid}",
+                    )
+            uses_low = str(step.get("uses", "")).lower()
+            if "actions/github-script" in uses_low:
+                with_cfg = step.get("with", {})
+                if isinstance(with_cfg, dict):
+                    script_str = str(with_cfg.get("script", ""))
+                    if script_str and _UNTRUSTED_GHA_EXPR_RE.search(script_str):
+                        _emit(
+                            "TEMPLATE_INJECTION",
+                            f"Job '{jid}' step {idx + 1} interpolates untrusted event context "
+                            "inside actions/github-script 'with.script'.",
+                            f"job:{jid}:step:{idx}:with:script",
+                            f"job:{jid}:step:{idx}:with",
+                            f"job:{jid}:step:{idx}",
+                            f"job:{jid}",
+                        )
 
     # 10. ATRUSS-PIPE-010: Pwn request risk (pull_request_target + checkout PR head)
     triggers = extract_triggers(workflow_data)
@@ -737,6 +913,7 @@ def analyze_workflow_anti_patterns(
 
     # 11. ATRUSS-PIPE-011: Excessive or omitted permissions
     if jobs:
+        dict_jobs = [(jid, jd) for jid, jd in jobs.items() if isinstance(jd, dict)]
         has_top_perms = (
             "permissions" in workflow_data and workflow_data.get("permissions") is not None
         )
@@ -753,8 +930,22 @@ def analyze_workflow_anti_patterns(
                     "top:on",
                     "top:jobs",
                 )
-            for jid, jdata in jobs.items():
-                if isinstance(jdata, dict) and _is_write_all_permission(jdata.get("permissions")):
+            else:
+                dict_issue = _evaluate_excessive_permission_dict(
+                    top_perms,
+                    is_top_level=True,
+                    job_count=len(dict_jobs),
+                )
+                if dict_issue:
+                    _emit(
+                        "EXCESSIVE_PERMISSIONS",
+                        dict_issue,
+                        "top:permissions",
+                        "top:on",
+                        "top:jobs",
+                    )
+            for jid, jdata in dict_jobs:
+                if _is_write_all_permission(jdata.get("permissions")):
                     _emit(
                         "EXCESSIVE_PERMISSIONS",
                         f"Job '{jid}' sets 'permissions: write-all'.",
@@ -762,7 +953,6 @@ def analyze_workflow_anti_patterns(
                         f"job:{jid}",
                     )
         else:
-            dict_jobs = [(jid, jd) for jid, jd in jobs.items() if isinstance(jd, dict)]
             offending: list[tuple[str, Any]] = []
             for jid, jdata in dict_jobs:
                 jperms = jdata.get("permissions")
@@ -902,4 +1092,270 @@ def analyze_workflow_anti_patterns(
                     f"job:{jid}",
                 )
 
+    # 15. ATRUSS-PIPE-015: workflow_run artifact trust boundary
+    if "workflow_run" in triggers:
+        for jid, jdata in jobs.items():
+            if not isinstance(jdata, dict):
+                continue
+            steps = jdata.get("steps", [])
+            if not isinstance(steps, list):
+                continue
+            download_idx: int | None = None
+            executes_scripts = False
+            for idx, step in enumerate(steps):
+                if not isinstance(step, dict):
+                    continue
+                uses_low = str(step.get("uses", "")).lower()
+                if "download-artifact" in uses_low and download_idx is None:
+                    download_idx = idx
+                if step.get("run") or "actions/github-script" in uses_low:
+                    executes_scripts = True
+            has_write = _has_write_permissions(top_perms, jdata.get("permissions"))
+            if download_idx is not None and (executes_scripts or has_write):
+                reasons = []
+                if executes_scripts:
+                    reasons.append("executes scripts")
+                if has_write:
+                    reasons.append("holds write/default permissions")
+                reason_text = " and ".join(reasons)
+                _emit(
+                    "WORKFLOW_RUN_ARTIFACT_TRUST",
+                    f"Job '{jid}' runs on 'workflow_run', downloads artifacts, and {reason_text}.",
+                    f"job:{jid}:step:{download_idx}:uses",
+                    f"job:{jid}:step:{download_idx}",
+                    f"job:{jid}",
+                    "top:on:workflow_run",
+                    "top:on",
+                )
+
+    # 16. ATRUSS-PIPE-016: secrets: inherit passed to external reusable workflow
+    for jid, jdata in jobs.items():
+        if not isinstance(jdata, dict):
+            continue
+        job_uses = str(jdata.get("uses", "")).strip()
+        secrets_val = jdata.get("secrets")
+        if (
+            job_uses
+            and ".github/workflows/" in job_uses
+            and not job_uses.startswith(_LOCAL_USES_PREFIXES)
+            and isinstance(secrets_val, str)
+            and secrets_val.strip().lower() == "inherit"
+        ):
+            _emit(
+                "SECRETS_INHERIT_EXPOSURE",
+                f"Job '{jid}' calls external reusable workflow '{job_uses}' with "
+                "'secrets: inherit'. Pass explicit named secrets instead.",
+                f"job:{jid}:secrets",
+                f"job:{jid}:uses",
+                f"job:{jid}",
+            )
+
+    # 17. ATRUSS-PIPE-017: Self-hosted runner combined with untrusted trigger
+    untrusted_hits = sorted(set(triggers) & _UNTRUSTED_SELF_HOSTED_TRIGGERS)
+    if untrusted_hits:
+        trigger_list = ", ".join(untrusted_hits)
+        for jid, jdata in jobs.items():
+            if not isinstance(jdata, dict):
+                continue
+            if _uses_self_hosted_runner(jdata.get("runs-on")):
+                _emit(
+                    "SELF_HOSTED_UNTRUSTED_TRIGGER",
+                    f"Job '{jid}' executes on a self-hosted runner for untrusted trigger(s): "
+                    f"{trigger_list}.",
+                    f"job:{jid}:runs-on",
+                    f"job:{jid}",
+                    "top:on",
+                )
+
     return results
+
+
+def _extract_composite_step_lines(raw_yaml: str) -> dict[str, tuple[int, int]]:
+    """Extract 1-indexed `(start_line, end_line)` spans for `runs.steps[i]` fields."""
+    spans: dict[str, tuple[int, int]] = {}
+    if not raw_yaml or not raw_yaml.strip():
+        return spans
+    try:
+        root = next(yaml.compose_all(raw_yaml, Loader=yaml.SafeLoader), None)
+    except yaml.YAMLError:
+        return spans
+    if not isinstance(root, yaml.MappingNode):
+        return spans
+
+    for top_k, top_v in root.value:
+        if not (isinstance(top_k, yaml.ScalarNode) and str(top_k.value) == "runs"):
+            continue
+        if not isinstance(top_v, yaml.MappingNode):
+            continue
+        for rk, rv in top_v.value:
+            if not (isinstance(rk, yaml.ScalarNode) and str(rk.value) == "steps"):
+                continue
+            if not isinstance(rv, yaml.SequenceNode):
+                continue
+            for idx, step_node in enumerate(rv.value):
+                step_start = step_node.start_mark.line + 1
+                step_end = max(step_start, step_node.end_mark.line + 1)
+                spans[f"step:{idx}"] = (step_start, step_end)
+                if not isinstance(step_node, yaml.MappingNode):
+                    continue
+                for sk, sv in step_node.value:
+                    if not isinstance(sk, yaml.ScalarNode):
+                        continue
+                    attr = str(sk.value)
+                    s_line = sk.start_mark.line + 1
+                    e_line = max(s_line, sv.end_mark.line + 1)
+                    spans[f"step:{idx}:{attr}"] = (s_line, e_line)
+                    if attr == "with" and isinstance(sv, yaml.MappingNode):
+                        for wk, wv in sv.value:
+                            if isinstance(wk, yaml.ScalarNode):
+                                w_attr = str(wk.value)
+                                ws = wk.start_mark.line + 1
+                                we = max(ws, wv.end_mark.line + 1)
+                                spans[f"step:{idx}:with:{w_attr}"] = (ws, we)
+    return spans
+
+
+def analyze_composite_actions(
+    repo_dir: Path,
+    policy_path: Path | str | None = None,
+    repo_owner: str | None = None,
+) -> list[dict[str, Any]]:
+    """
+    Scan local composite actions (`.github/actions/**/action.yml` and `action.yaml`)
+    for unpinned third-party `uses:` / `docker://` references and template injections
+    (ATRUSS-PIPE-018).
+    """
+    policy = load_pipeline_rules(policy_path)
+    registry, trusted_owners = _resolve_rule_registry(policy)
+    rule = registry.get("COMPOSITE_ACTION_UNPINNED_OR_INJECTION")
+    if not rule or not bool(rule.get("enabled", True)):
+        return []
+
+    effective_repo_owner = (
+        str(repo_owner).strip().lower()
+        if repo_owner
+        else str(policy.get("repo_owner", "")).strip().lower()
+    )
+    default_severity = str(rule.get("default_severity", "HIGH"))
+    rule_id = str(rule.get("rule_id", "ATRUSS-PIPE-018"))
+    rule_type = str(rule.get("type", "COMPOSITE_ACTION_UNPINNED_OR_INJECTION"))
+    remediation = str(rule.get("remediation", "")).strip()
+
+    actions_dir = repo_dir / ".github" / "actions"
+    if not actions_dir.is_dir():
+        return []
+
+    action_files: list[Path] = []
+    for pattern in ("action.yml", "action.yaml"):
+        for path in actions_dir.rglob(pattern):
+            if path.is_file() and ".git" not in path.parts and "node_modules" not in path.parts:
+                action_files.append(path)
+
+    findings: list[dict[str, Any]] = []
+    for action_path in sorted(set(action_files), key=lambda p: p.relative_to(repo_dir).as_posix()):
+        rel_path = action_path.relative_to(repo_dir).as_posix()
+        try:
+            raw_yaml = action_path.read_text(encoding="utf-8", errors="replace")
+        except OSError:
+            continue
+        try:
+            parsed = yaml.safe_load(raw_yaml)
+        except yaml.YAMLError:
+            continue
+        if not isinstance(parsed, dict):
+            continue
+        runs_cfg = parsed.get("runs")
+        if not isinstance(runs_cfg, dict):
+            continue
+        if str(runs_cfg.get("using", "")).strip().lower() != "composite":
+            continue
+        steps = runs_cfg.get("steps")
+        if not isinstance(steps, list):
+            continue
+
+        spans = _extract_composite_step_lines(raw_yaml)
+
+        def _span(*keys: str, _spans: dict[str, tuple[int, int]] = spans) -> tuple[int, int]:
+            for key in keys:
+                if key in _spans:
+                    return _spans[key]
+            return 1, 1
+
+        for idx, step in enumerate(steps):
+            if not isinstance(step, dict):
+                continue
+            uses = str(step.get("uses", "")).strip()
+            if uses:
+                is_unpinned, sev_override, detail = _check_unpinned_uses(
+                    uses, trusted_owners, effective_repo_owner
+                )
+                if is_unpinned:
+                    start_line, end_line = _span(f"step:{idx}:uses", f"step:{idx}")
+                    findings.append(
+                        {
+                            "rule_id": rule_id,
+                            "type": rule_type,
+                            "severity": sev_override or default_severity,
+                            "message": (
+                                f"Composite action '{rel_path}' step {idx + 1} uses unpinned "
+                                f"reference '{uses}'. {detail}"
+                            ),
+                            "entity_type": "PIPELINE",
+                            "file_source": rel_path,
+                            "start_line": start_line,
+                            "end_line": end_line,
+                            "remediation": remediation,
+                        }
+                    )
+
+            run_str = str(step.get("run", ""))
+            if run_str and (
+                _UNTRUSTED_GHA_EXPR_RE.search(run_str)
+                or _writes_untrusted_to_github_env_or_path(run_str)
+            ):
+                start_line, end_line = _span(f"step:{idx}:run", f"step:{idx}")
+                findings.append(
+                    {
+                        "rule_id": rule_id,
+                        "type": rule_type,
+                        "severity": default_severity,
+                        "message": (
+                            f"Composite action '{rel_path}' step {idx + 1} interpolates untrusted "
+                            "inputs/event context or writes dynamic data to "
+                            "$GITHUB_ENV/$GITHUB_PATH."
+                        ),
+                        "entity_type": "PIPELINE",
+                        "file_source": rel_path,
+                        "start_line": start_line,
+                        "end_line": end_line,
+                        "remediation": remediation,
+                    }
+                )
+
+            if "actions/github-script" in uses.lower():
+                with_cfg = step.get("with", {})
+                if isinstance(with_cfg, dict):
+                    script_str = str(with_cfg.get("script", ""))
+                    if script_str and _UNTRUSTED_GHA_EXPR_RE.search(script_str):
+                        start_line, end_line = _span(
+                            f"step:{idx}:with:script", f"step:{idx}:with", f"step:{idx}"
+                        )
+                        findings.append(
+                            {
+                                "rule_id": rule_id,
+                                "type": rule_type,
+                                "severity": default_severity,
+                                "message": (
+                                    f"Composite action '{rel_path}' step {idx + 1} interpolates "
+                                    "untrusted context inside actions/github-script 'with.script'."
+                                ),
+                                "entity_type": "PIPELINE",
+                                "file_source": rel_path,
+                                "start_line": start_line,
+                                "end_line": end_line,
+                                "remediation": remediation,
+                            }
+                        )
+
+    findings.sort(key=lambda item: (item["file_source"], item["start_line"], item["message"]))
+    return findings

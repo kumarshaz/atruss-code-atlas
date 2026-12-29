@@ -91,19 +91,21 @@ rules:
     trusted_action_owners:
       - "actions"
     description: >
-      Third-party GitHub Action is referenced by a mutable branch or tag rather
-      than an immutable 40-character commit SHA.
+      Third-party GitHub Action, reusable workflow, or docker:// container image
+      is referenced by a mutable branch or tag rather than an immutable
+      40-character commit SHA or @sha256: digest.
     remediation: >
-      Pin third-party actions to a full 40-character commit SHA (for example,
-      uses: owner/action@<40-hex-sha> # v1.2.3).
+      Pin third-party actions and reusable workflows to a full 40-character
+      commit SHA and docker:// images to an immutable @sha256: digest.
 
   - rule_id: "ATRUSS-PIPE-009"
     type: "TEMPLATE_INJECTION"
     default_severity: "CRITICAL"
     enabled: true
     description: >
-      Shell script interpolates untrusted GitHub event context expressions or
-      writes untrusted variables directly to $GITHUB_ENV or $GITHUB_PATH.
+      Shell script or actions/github-script step interpolates untrusted GitHub
+      event/input context expressions or writes dynamic expressions directly to
+      $GITHUB_ENV or $GITHUB_PATH.
     remediation: >
       Pass untrusted GitHub context values through intermediate step 'env:'
       variables, quote shell expansions, and avoid writing untrusted data to
@@ -125,11 +127,13 @@ rules:
     default_severity: "HIGH"
     enabled: true
     description: >
-      Workflow omits explicit GITHUB_TOKEN permissions or grants broad
-      'write-all' permissions.
+      Workflow omits explicit GITHUB_TOKEN permissions, grants 'write-all', or
+      assigns broad top-level write scopes across multiple jobs instead of
+      scoping write permissions to individual jobs.
     remediation: >
       Declare explicit least-privilege 'permissions:' (for example, contents:
-      read) at the workflow or job level.
+      read) at the workflow level and grant write scopes only on the specific
+      jobs that require them.
 
   - rule_id: "ATRUSS-PIPE-012"
     type: "NO_TIMEOUT"
@@ -163,3 +167,50 @@ rules:
     remediation: >
       Configure short-lived OIDC federation with 'permissions: id-token: write'
       and replace long-lived static cloud keys.
+
+  - rule_id: "ATRUSS-PIPE-015"
+    type: "WORKFLOW_RUN_ARTIFACT_TRUST"
+    default_severity: "CRITICAL"
+    enabled: true
+    description: >
+      Privileged workflow triggered by 'workflow_run' downloads untrusted
+      artifacts from an upstream run and executes scripts or holds write
+      permissions.
+    remediation: >
+      Avoid executing downloaded workflow_run artifacts in privileged contexts;
+      validate checksums/provenance, restrict permissions to read-only, and
+      isolate parsing from secret-bearing jobs.
+
+  - rule_id: "ATRUSS-PIPE-016"
+    type: "SECRETS_INHERIT_EXPOSURE"
+    default_severity: "HIGH"
+    enabled: true
+    description: >
+      Job invokes an external reusable workflow with 'secrets: inherit',
+      exposing all repository and organization secrets beyond least privilege.
+    remediation: >
+      Replace 'secrets: inherit' with explicit named secret mappings so the
+      called reusable workflow receives only the minimum required secrets.
+
+  - rule_id: "ATRUSS-PIPE-017"
+    type: "SELF_HOSTED_UNTRUSTED_TRIGGER"
+    default_severity: "CRITICAL"
+    enabled: true
+    description: >
+      Job executes on a self-hosted runner for an untrusted external trigger
+      (pull_request, pull_request_target, or issue_comment).
+    remediation: >
+      Use ephemeral GitHub-hosted runners for untrusted pull request and comment
+      triggers, or gate self-hosted execution behind maintainer approval.
+
+  - rule_id: "ATRUSS-PIPE-018"
+    type: "COMPOSITE_ACTION_UNPINNED_OR_INJECTION"
+    default_severity: "HIGH"
+    enabled: true
+    description: >
+      Local composite action under .github/actions/**/action.yml references an
+      unpinned third-party action/image or interpolates untrusted expressions
+      directly into a run script or $GITHUB_ENV/$GITHUB_PATH write.
+    remediation: >
+      Pin third-party actions and docker:// references in composite actions to
+      immutable SHAs/digests and pass inputs through step 'env:' variables.

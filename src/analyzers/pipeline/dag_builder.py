@@ -277,10 +277,22 @@ def build_workflow_graph_payload(
             )
 
     wf_name = str(workflow_data.get("name") or Path(workflow_id).name)
+    provider = str(workflow_data.get("provider") or "").strip()
+    if not provider:
+        low_wf = workflow_id.replace("\\", "/").lower()
+        if Path(low_wf).name in {".gitlab-ci.yml", ".gitlab-ci.yaml"}:
+            provider = "gitlab"
+        elif Path(low_wf).name in {"azure-pipelines.yml", "azure-pipelines.yaml"} or (
+            "/.azure-pipelines/" in f"/{low_wf}"
+        ):
+            provider = "azure-pipelines"
+        else:
+            provider = "github-actions"
     payload = {
         "id": Path(workflow_id).name,
         "path": workflow_id,
         "name": wf_name,
+        "provider": provider,
         "triggers": triggers,
         "jobs": job_items,
         "dag_metrics": get_dag_metrics(G),

@@ -12,14 +12,17 @@ from src.analyzers.pipeline.dag_builder import (
     compute_blast_radius,
 )
 from src.analyzers.pipeline.heuristics import (
+    analyze_composite_actions,
     analyze_workflow_anti_patterns,
     load_pipeline_rules,
 )
 from src.analyzers.pipeline.parser import (
+    discover_local_workflows,
     extract_cross_workflow_references,
     extract_workflow_line_map,
     parse_workflow_yaml,
 )
+from src.analyzers.traceability import extract_code_to_cloud_traceability
 
 PINNED_SHA = "a81bbbf8298c0fa03ea29cdc473d45769f953675"
 
@@ -40,13 +43,13 @@ def _analyze_raw(
     )
 
 
-def test_pipeline_rules_manifest_contains_all_14_rules():
+def test_pipeline_rules_manifest_contains_all_18_rules():
     policy = load_pipeline_rules()
     assert policy["trusted_action_owners"] == ["actions"]
     rules = policy["rules"]
-    assert len(rules) == 14
+    assert len(rules) == 18
     rule_ids = [r["rule_id"] for r in rules]
-    assert rule_ids == [f"ATRUSS-PIPE-{i:03d}" for i in range(1, 15)]
+    assert rule_ids == [f"ATRUSS-PIPE-{i:03d}" for i in range(1, 19)]
     for rule in rules:
         assert rule["enabled"] is True
         assert rule["default_severity"] in {"CRITICAL", "HIGH", "MEDIUM", "LOW"}
@@ -55,6 +58,7 @@ def test_pipeline_rules_manifest_contains_all_14_rules():
 
 
 def test_pipe_008_unpinned_action_detection_and_skips():
+    pinned_digest = "a" * 64
     raw_yaml = f"""
 name: Action Pinning Check
 on:
@@ -71,19 +75,22 @@ jobs:
         with:
           persist-credentials: false
       - uses: ./.github/actions/local-helper
+      - uses: $/.github/actions/dollar-local-helper
       - uses: docker://alpine:3.20
+      - uses: docker://alpine@sha256:{pinned_digest}
       - uses: third-party/pinned-action@{PINNED_SHA}
       - uses: third-party/floating-tag@v2
       - uses: github/codeql-action/init@v3
 """
     findings = _analyze_raw(raw_yaml)
     unpinned = [f for f in findings if f["type"] == "UNPINNED_ACTION"]
-    assert len(unpinned) == 2
+    assert len(unpinned) == 3
     assert all(f["rule_id"] == "ATRUSS-PIPE-008" for f in unpinned)
     assert all(f["severity"] == "HIGH" for f in unpinned)
-    assert "third-party/floating-tag@v2" in unpinned[0]["message"]
-    assert "github/codeql-action/init@v3" in unpinned[1]["message"]
-    assert unpinned[0]["start_line"] < unpinned[1]["start_line"]
+    assert "docker://alpine:3.20" in unpinned[0]["message"]
+    assert "third-party/floating-tag@v2" in unpinned[1]["message"]
+    assert "github/codeql-action/init@v3" in unpinned[2]["message"]
+    assert unpinned[0]["start_line"] < unpinned[1]["start_line"] < unpinned[2]["start_line"]
 
 
 def test_pipe_008_custom_policy_trusted_owner_and_disable(tmp_path: Path):
@@ -144,8 +151,12 @@ rules:
         'echo "Comment: ${{ github.event.comment.body }}"',
         'echo "Review: ${{ github.event.review.body }}"',
         'echo "Discussion: ${{ github.event.discussion.title }}"',
+        'echo "Commit: ${{ github.event.commits[0].message }}"',
+        'echo "HeadCommit: ${{ github.event.head_commit.message }}"',
+        'echo "WfRun: ${{ github.event.workflow_run.head_branch }}"',
+        'echo "Input: ${{ inputs.target_branch }}"',
         'echo "Head: ${{ github.head_ref }}"',
-        'echo "VAR=$UNTRUSTED_VAL" >> $GITHUB_ENV',
+        'echo "VAR=$(curl -s https://example.com)" >> $GITHUB_ENV',
         'echo "${{ inputs.custom_path }}" >> "$GITHUB_PATH"',
     ],
 )
@@ -191,6 +202,8 @@ jobs:
         run: |
           echo "PR Title: $PR_TITLE"
           echo "NODE_ENV=production" >> "$GITHUB_ENV"
+          echo "$HOME/.cargo/bin" >> $GITHUB_PATH
+          echo "VERSION=$TAG" >> $GITHUB_ENV
 """
     findings = _analyze_raw(raw_yaml)
     assert findings == []
@@ -629,7 +642,7 @@ on:
   pull_request:
     branches: [main]
 permissions:
-  contents: write
+  contents: read
   id-token: write
 jobs:
   test:
@@ -643,6 +656,9 @@ jobs:
       - uses: actions/upload-artifact@v4
   deploy_multi:
     needs: test
+    permissions:
+      contents: write
+      id-token: write
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
@@ -689,3 +705,401 @@ jobs:
     hash_a = hashlib.sha256(json.dumps(findings_a, sort_keys=True).encode("utf-8")).hexdigest()
     hash_b = hashlib.sha256(json.dumps(findings_b, sort_keys=True).encode("utf-8")).hexdigest()
     assert hash_a == hash_b
+
+
+def test_pipe_004_line_by_line_run_scan_ignores_only_expr_and_placeholder_lines():
+    fake_ghp = "ghp_" + "1234567890abcdefghijklmnop"
+    raw_yaml = f"""
+name: Line-By-Line Secret Scan
+on:
+  pull_request:
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - run: |
+          echo "Commit: ${{{{ github.sha }}}}"
+          echo "token={fake_ghp}"
+      - run: |
+          echo "api_key=placeholder_secret_value"
+          echo "Commit: ${{{{ github.sha }}}}"
+"""
+    findings = _analyze_raw(raw_yaml)
+    secrets = [f for f in findings if f["type"] == "HARDCODED_SECRET"]
+    assert len(secrets) == 1
+    assert secrets[0]["rule_id"] == "ATRUSS-PIPE-004"
+
+
+def test_pipe_008_job_level_reusable_uses_and_same_org_low_severity():
+    raw_yaml = """
+name: Reusable And Same-Org Check
+on:
+  pull_request:
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  call-external:
+    uses: other-org/shared/.github/workflows/ci.yml@v2
+  call-same-org:
+    uses: my-org/shared/.github/workflows/lint.yml@main
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: my-org/custom-action@v1
+"""
+    parsed = parse_workflow_yaml(raw_yaml)
+    dag = build_workflow_dag(parsed)
+    findings = analyze_workflow_anti_patterns(parsed, dag, raw_yaml=raw_yaml, repo_owner="my-org")
+    unpinned = [f for f in findings if f["type"] == "UNPINNED_ACTION"]
+    assert len(unpinned) == 3
+    by_msg = {f["message"]: f for f in unpinned}
+    ext_finding = next(v for k, v in by_msg.items() if "other-org/shared" in k)
+    org_wf_finding = next(v for k, v in by_msg.items() if "my-org/shared" in k)
+    org_step_finding = next(v for k, v in by_msg.items() if "my-org/custom-action" in k)
+    assert ext_finding["severity"] == "HIGH"
+    assert org_wf_finding["severity"] == "LOW"
+    assert org_step_finding["severity"] == "LOW"
+
+
+def test_pipe_009_github_script_with_script_interpolation():
+    raw_yaml = f"""
+name: GitHub Script Injection
+on:
+  issues:
+    types: [opened]
+permissions:
+  contents: read
+jobs:
+  comment:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/github-script@{PINNED_SHA}
+        with:
+          script: |
+            const title = "${{{{ github.event.issue.title }}}}";
+            console.log(title);
+      - uses: actions/github-script@{PINNED_SHA}
+        env:
+          ISSUE_TITLE: ${{{{ github.event.issue.title }}}}
+        with:
+          script: |
+            console.log(process.env.ISSUE_TITLE);
+"""
+    findings = _analyze_raw(raw_yaml)
+    inj = [f for f in findings if f["type"] == "TEMPLATE_INJECTION"]
+    assert len(inj) == 1
+    assert inj[0]["rule_id"] == "ATRUSS-PIPE-009"
+    assert "github-script" in inj[0]["message"]
+
+
+def test_pipe_011_top_level_write_scopes_multi_job_vs_single_job():
+    multi_job_contents_write = """
+name: Broad Top-Level Contents Write
+on:
+  pull_request:
+    branches: [main]
+permissions:
+  contents: write
+jobs:
+  lint:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - run: echo lint
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - run: echo test
+"""
+    findings_multi = _analyze_raw(multi_job_contents_write)
+    assert any(f["rule_id"] == "ATRUSS-PIPE-011" for f in findings_multi)
+
+    two_writes_single_job = """
+name: Multiple Top-Level Write Scopes
+on:
+  pull_request:
+    branches: [main]
+permissions:
+  contents: write
+  pull-requests: write
+jobs:
+  only_job:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - run: echo ok
+"""
+    findings_two = _analyze_raw(two_writes_single_job)
+    assert any(f["rule_id"] == "ATRUSS-PIPE-011" for f in findings_two)
+
+    single_job_oidc = """
+name: Single Job OIDC
+on:
+  pull_request:
+    branches: [main]
+permissions:
+  contents: read
+  id-token: write
+jobs:
+  only_job:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - run: echo ok
+"""
+    assert _analyze_raw(single_job_oidc) == []
+
+
+def test_pipe_015_workflow_run_artifact_trust():
+    risky_yaml = """
+name: Unsafe Workflow Run
+on:
+  workflow_run:
+    workflows: ["CI"]
+    types: [completed]
+permissions:
+  contents: read
+  pull-requests: write
+jobs:
+  consume:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/download-artifact@v4
+      - run: ./scripts/process-artifact.sh
+"""
+    findings = _analyze_raw(risky_yaml)
+    hits = [f for f in findings if f["type"] == "WORKFLOW_RUN_ARTIFACT_TRUST"]
+    assert len(hits) == 1
+    assert hits[0]["rule_id"] == "ATRUSS-PIPE-015"
+    assert hits[0]["severity"] == "CRITICAL"
+
+    readonly_no_exec = """
+name: Safe Workflow Run Read-Only
+on:
+  workflow_run:
+    workflows: ["CI"]
+    types: [completed]
+permissions:
+  contents: read
+jobs:
+  inspect:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/download-artifact@v4
+"""
+    assert _analyze_raw(readonly_no_exec) == []
+
+
+def test_pipe_016_secrets_inherit_external_reusable_workflow():
+    risky_yaml = f"""
+name: Inherit External Secrets
+on:
+  pull_request:
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  ext_call:
+    uses: external-org/reusable/.github/workflows/build.yml@{PINNED_SHA}
+    secrets: inherit
+  local_call:
+    uses: ./.github/workflows/local-build.yml
+    secrets: inherit
+"""
+    findings = _analyze_raw(risky_yaml)
+    hits = [f for f in findings if f["type"] == "SECRETS_INHERIT_EXPOSURE"]
+    assert len(hits) == 1
+    assert hits[0]["rule_id"] == "ATRUSS-PIPE-016"
+    assert hits[0]["severity"] == "HIGH"
+    assert "external-org/reusable" in hits[0]["message"]
+
+
+def test_pipe_017_self_hosted_untrusted_trigger():
+    risky_yaml = """
+name: Self-Hosted On PR
+on:
+  pull_request:
+    branches: [main]
+  issue_comment:
+    types: [created]
+permissions:
+  contents: read
+jobs:
+  labeled_runner:
+    runs-on: [self-hosted, linux, x64, ci]
+    timeout-minutes: 10
+    steps:
+      - run: echo hello
+"""
+    findings = _analyze_raw(risky_yaml)
+    hits = [f for f in findings if f["type"] == "SELF_HOSTED_UNTRUSTED_TRIGGER"]
+    assert len(hits) == 1
+    assert hits[0]["rule_id"] == "ATRUSS-PIPE-017"
+    assert hits[0]["severity"] == "CRITICAL"
+
+    trusted_push_yaml = """
+name: Self-Hosted On Push Only
+on:
+  push:
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  labeled_runner:
+    runs-on: [self-hosted, linux, x64, prod]
+    timeout-minutes: 10
+    steps:
+      - run: echo deploy
+"""
+    trusted_types = [f["type"] for f in _analyze_raw(trusted_push_yaml)]
+    assert "SELF_HOSTED_UNTRUSTED_TRIGGER" not in trusted_types
+
+
+def test_pipe_018_analyze_composite_actions(tmp_path: Path):
+    risky_action = tmp_path / ".github" / "actions" / "helper"
+    risky_action.mkdir(parents=True)
+    (risky_action / "action.yml").write_text(
+        f"""
+name: Helper
+runs:
+  using: composite
+  steps:
+    - uses: third-party/tool@v2
+    - uses: third-party/pinned@{PINNED_SHA}
+    - shell: bash
+      run: echo "${{{{ inputs.user_value }}}}"
+""",
+        encoding="utf-8",
+    )
+
+    clean_js = tmp_path / ".github" / "actions" / "js-action"
+    clean_js.mkdir(parents=True)
+    (clean_js / "action.yaml").write_text(
+        """
+name: JS Action
+runs:
+  using: node20
+  main: dist/index.js
+""",
+        encoding="utf-8",
+    )
+
+    findings = analyze_composite_actions(tmp_path)
+    assert len(findings) == 2
+    assert all(f["rule_id"] == "ATRUSS-PIPE-018" for f in findings)
+    assert all(f["type"] == "COMPOSITE_ACTION_UNPINNED_OR_INJECTION" for f in findings)
+    assert all(f["file_source"] == ".github/actions/helper/action.yml" for f in findings)
+    assert any("third-party/tool@v2" in f["message"] for f in findings)
+    assert any("untrusted inputs/event context" in f["message"] for f in findings)
+
+
+def test_multi_ci_discovery_and_normalization_gitlab_and_azure(tmp_path: Path):
+    gitlab_content = """
+stages:
+  - build
+  - test
+  - deploy
+
+workflow:
+  rules:
+    - if: '$CI_PIPELINE_SOURCE == "merge_request_event"'
+    - if: '$CI_COMMIT_BRANCH == "main"'
+
+compile:
+  stage: build
+  script:
+    - echo build
+
+unit_test:
+  stage: test
+  needs:
+    - job: compile
+  script:
+    - pytest
+
+ship_prod:
+  stage: deploy
+  environment: production
+  script:
+    - echo deploy
+  only:
+    - tags
+"""
+    azure_content = """
+trigger:
+  branches:
+    include: [main]
+pr:
+  branches:
+    include: [main]
+pool:
+  vmImage: ubuntu-latest
+stages:
+  - stage: Build
+    jobs:
+      - job: Compile
+        steps:
+          - script: dotnet build
+  - stage: Deploy
+    dependsOn: Build
+    jobs:
+      - deployment: ProdDeploy
+        environment: production
+        steps:
+          - task: AzureWebApp@1
+            inputs:
+              appName: demo
+"""
+    (tmp_path / ".gitlab-ci.yml").write_text(gitlab_content, encoding="utf-8")
+    (tmp_path / "azure-pipelines.yml").write_text(azure_content, encoding="utf-8")
+
+    discovered = discover_local_workflows(tmp_path)
+    paths = [p for p, _ in discovered]
+    assert ".gitlab-ci.yml" in paths
+    assert "azure-pipelines.yml" in paths
+
+    by_path = dict(discovered)
+    gl_parsed = parse_workflow_yaml(by_path[".gitlab-ci.yml"], file_path=".gitlab-ci.yml")
+    gl_payload, gl_dag = build_workflow_graph_payload(".gitlab-ci.yml", gl_parsed)
+    assert gl_payload["provider"] == "gitlab"
+    assert set(gl_payload["triggers"]) == {"pull_request", "push", "tag"}
+    assert set(gl_dag.edges) == {("compile", "unit_test"), ("unit_test", "ship_prod")}
+
+    az_parsed = parse_workflow_yaml(by_path["azure-pipelines.yml"], file_path="azure-pipelines.yml")
+    az_payload, az_dag = build_workflow_graph_payload("azure-pipelines.yml", az_parsed)
+    assert az_payload["provider"] == "azure-pipelines"
+    assert set(az_payload["triggers"]) == {"pull_request", "push"}
+    assert ("Compile", "ProdDeploy") in set(az_dag.edges)
+
+
+def test_traceability_populates_repo_scoped_target(tmp_path: Path):
+    repo_dir = tmp_path / "orders-service"
+    repo_dir.mkdir()
+    (repo_dir / "pyproject.toml").write_text('[project]\nname = "orders"\n', encoding="utf-8")
+    (repo_dir / "Dockerfile").write_text("FROM python:3.12-slim\n", encoding="utf-8")
+
+    edges_default = extract_code_to_cloud_traceability(repo_dir)
+    assert edges_default
+    assert all(e.repo_scoped_target.startswith("orders-service:") for e in edges_default)
+    assert any(
+        e.target == "Dockerfile" and e.repo_scoped_target == "orders-service:Dockerfile"
+        for e in edges_default
+    )
+
+    edges_labeled = extract_code_to_cloud_traceability(repo_dir, repo_label="acme/orders-service")
+    assert all(e.repo_scoped_target.startswith("acme/orders-service:") for e in edges_labeled)
+    assert any(
+        e.target == "Dockerfile" and e.repo_scoped_target == "acme/orders-service:Dockerfile"
+        for e in edges_labeled
+    )
+
