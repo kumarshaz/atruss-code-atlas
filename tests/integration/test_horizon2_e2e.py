@@ -396,7 +396,7 @@ def test_horizon2_check_and_diff_gates_and_mcp_stdio(tmp_path: Path):
     server = AtrussMCPServer(target_exports / "latest")
     tools = server.handle_message({"jsonrpc": "2.0", "id": 1, "method": "tools/list"})
     assert tools is not None
-    assert len(tools["result"]["tools"]) == 10
+    assert len(tools["result"]["tools"]) == 14
 
     scorecard_res = server.call_tool("get_repo_scorecard", {"repository": "org/shared-svc"})
     assert scorecard_res["found"] is True

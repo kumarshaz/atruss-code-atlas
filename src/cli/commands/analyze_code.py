@@ -70,6 +70,11 @@ _COVERAGE_OPT = typer.Option(
 _LIVE_OSV_OPT = typer.Option(
     False, "--live-osv", help="Enable live OSV.dev API queries (offline-safe cache by default)"
 )
+_INGEST_SARIF_OPT = typer.Option(
+    None,
+    "--ingest-sarif",
+    help="Optional external OASIS SARIF v2.1.0 report path(s) to overlay onto architecture",
+)
 
 
 def _get_git_sha(repo_dir: Path) -> str:
@@ -97,6 +102,7 @@ def _analyze_repo_code(
     enable_live_osv: bool = False,
     osv_transport: httpx.BaseTransport | None = None,
     osv_cache_path: Path | None = None,
+    sarif_paths: list[Path] | None = None,
 ) -> PortableArtifact:
     sha = _get_git_sha(repo_dir)
     analysis = orchestrate_full_analysis(
@@ -108,6 +114,7 @@ def _analyze_repo_code(
         enable_live_osv=enable_live_osv,
         osv_transport=osv_transport,
         osv_cache_path=osv_cache_path,
+        sarif_paths=sarif_paths,
     )
 
     merged_metrics = {
@@ -124,14 +131,19 @@ def _analyze_repo_code(
         metrics=merged_metrics,
         pipelines=analysis.pipelines,
         architecture_components=analysis.components,
+        architecture_styles=analysis.architecture_styles,
+        contracts=analysis.contracts,
         scorecard=analysis.scorecard,
         dependencies=analysis.dependencies,
         vulnerabilities=analysis.vulnerabilities,
         secrets=analysis.secrets,
+        agentic_findings=analysis.agentic_findings,
         fitness_violations=analysis.fitness_violations,
         code_to_cloud_edges=analysis.code_to_cloud_edges,
         workspace_packages=analysis.workspace_packages,
         observability=analysis.observability,
+        external_security_overlay=analysis.external_security_overlay,
+        architectural_risk_hotspots=analysis.architectural_risk_hotspots,
     )
 
 
@@ -179,6 +191,7 @@ def analyze_code(
     otel_traces: Path | None = _OTEL_TRACES_OPT,
     coverage: Path | None = _COVERAGE_OPT,
     live_osv: bool = _LIVE_OSV_OPT,
+    ingest_sarif: list[Path] | None = _INGEST_SARIF_OPT,
 ):
     """Performs deep architectural code scanning exporting strictly offline artifacts."""
     fmt = output_format.strip().lower()
@@ -252,6 +265,7 @@ def analyze_code(
                         otel_traces=otel_traces,
                         coverage_path=coverage,
                         enable_live_osv=live_osv,
+                        sarif_paths=ingest_sarif,
                     )
                     processed.append((item["org"], item["repo"], artifact))
     else:
@@ -267,6 +281,7 @@ def analyze_code(
             otel_traces=otel_traces,
             coverage_path=coverage,
             enable_live_osv=live_osv,
+            sarif_paths=ingest_sarif,
         )
         processed.append(("local", local_dir.name, artifact))
 
@@ -301,6 +316,7 @@ def analyze_code(
                 art.dependencies,
                 art.vulnerabilities,
                 output_path=sbom_path,
+                workflows=art.pipelines,
             )
             if "sbom" not in published_modules:
                 published_modules.append("sbom")

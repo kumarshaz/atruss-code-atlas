@@ -6,13 +6,19 @@ from typing import Any
 import httpx
 import typer
 
+from src.analyzers.agentic_boundaries import scan_agentic_boundaries
 from src.analyzers.classification import Ecosystem, classify_repository
 from src.analyzers.code.base import SKIP_DIRS, compute_text_loc_metrics, iter_source_files
+from src.analyzers.code.contract_extractor import extract_contracts
 from src.analyzers.code.dotnet_structural import analyze_dotnet_structural
 from src.analyzers.code.fitness_engine import (
+    classify_component_layers,
+    compute_architectural_risk_hotspots,
     discover_workspace_packages,
     evaluate_architecture_fitness,
+    infer_architecture_styles,
 )
+from src.analyzers.code.iac_structural import analyze_iac_structural
 from src.analyzers.code.java_structural import analyze_java_structural
 from src.analyzers.code.js_ts_structural import analyze_js_ts_structural
 from src.analyzers.code.python_ast import analyze_python_with_metrics
@@ -20,6 +26,7 @@ from src.analyzers.code.treesitter_engine import (
     MAX_DEAD_CODE_SYMBOLS,
     MAX_FILE_COMPLEXITIES,
     MAX_IMPORT_EDGES,
+    analyze_polyglot_directory,
     is_treesitter_available,
 )
 from src.analyzers.dependencies import (
@@ -29,11 +36,18 @@ from src.analyzers.dependencies import (
 )
 from src.analyzers.observability import apply_observability_overlay
 from src.analyzers.pipeline.dag_builder import build_workflow_graph_payload
-from src.analyzers.pipeline.heuristics import analyze_workflow_anti_patterns
+from src.analyzers.pipeline.heuristics import (
+    analyze_composite_actions,
+    analyze_workflow_anti_patterns,
+)
 from src.analyzers.pipeline.parser import discover_local_workflows, parse_workflow_yaml
+from src.analyzers.sarif_overlay import apply_sarif_overlay
 from src.analyzers.scorecard import compute_repository_scorecard
 from src.analyzers.traceability import extract_code_to_cloud_traceability
 from src.models.artifacts import (
+    AgenticFinding,
+    ApiContractRecord,
+    ArchitecturalRiskHotspot,
     CodeToCloudEdge,
     DependencyRecord,
     FitnessViolation,
@@ -50,6 +64,8 @@ class CodeAnalysisResult:
     ecosystem: str
     framework: str
     components: list[dict[str, Any]] = field(default_factory=list)
+    architecture_styles: list[str] = field(default_factory=list)
+    contracts: list[ApiContractRecord] = field(default_factory=list)
     metrics: dict[str, Any] = field(default_factory=dict)
     modules: list[dict[str, Any]] = field(default_factory=list)
     fitness_violations: list[FitnessViolation] = field(default_factory=list)
@@ -57,20 +73,27 @@ class CodeAnalysisResult:
     dependencies: list[DependencyRecord] = field(default_factory=list)
     vulnerabilities: list[VulnerabilityRecord] = field(default_factory=list)
     secrets: list[SecretFinding] = field(default_factory=list)
+    agentic_findings: list[AgenticFinding] = field(default_factory=list)
     workspace_packages: list[WorkspacePackage] = field(default_factory=list)
     code_to_cloud_edges: list[CodeToCloudEdge] = field(default_factory=list)
     pipelines: list[PipelineWorkflow] = field(default_factory=list)
     observability: dict[str, Any] = field(default_factory=dict)
+    external_security_overlay: dict[str, Any] = field(default_factory=dict)
+    architectural_risk_hotspots: list[ArchitecturalRiskHotspot] = field(default_factory=list)
     scorecard: RepositoryScorecard | None = None
 
 
-_EXTRA_ECOSYSTEM_EXTENSIONS: dict[Ecosystem, tuple[str, ...]] = {
+_POLYGLOT_CST_EXTENSIONS: dict[Ecosystem, tuple[str, ...]] = {
     Ecosystem.GO: (".go",),
     Ecosystem.RUST: (".rs",),
     Ecosystem.RUBY: (".rb",),
     Ecosystem.PHP: (".php",),
     Ecosystem.ELIXIR: (".ex", ".exs"),
-    Ecosystem.INFRA_DEVOPS: (".tf", ".bicep", ".yml", ".yaml"),
+}
+
+_EXTRA_ECOSYSTEM_EXTENSIONS: dict[Ecosystem, tuple[str, ...]] = {
+    Ecosystem.DART_FLUTTER: (".dart",),
+    Ecosystem.AGENT_SKILLS: (".md", ".json", ".yaml", ".yml"),
 }
 
 
@@ -82,7 +105,7 @@ def _run_generic_structural(
     components = [
         {
             "name": fpath.stem,
-            "type": "module",
+            "type": "MODULE",
             "file": str(fpath.relative_to(target_dir)).replace("\\", "/"),
             "line": 1,
         }
@@ -105,6 +128,10 @@ def _run_analyzer_for_ecosystem(
         return analyze_js_ts_structural(target_dir)
     if eco == Ecosystem.JAVA_SPRINGBOOT:
         return analyze_java_structural(target_dir)
+    if eco in _POLYGLOT_CST_EXTENSIONS:
+        return analyze_polyglot_directory(target_dir, _POLYGLOT_CST_EXTENSIONS[eco])
+    if eco == Ecosystem.INFRA_DEVOPS:
+        return analyze_iac_structural(target_dir)
     if eco in _EXTRA_ECOSYSTEM_EXTENSIONS:
         return _run_generic_structural(target_dir, _EXTRA_ECOSYSTEM_EXTENSIONS[eco])
     return [], {"files_analyzed": 0, "loc": 0, "sloc": 0, "component_count": 0}
@@ -170,7 +197,7 @@ def _parse_local_pipelines(
 ) -> list[PipelineWorkflow]:
     workflows: list[PipelineWorkflow] = []
     for wf_path, content in discover_local_workflows(repo_dir):
-        parsed = parse_workflow_yaml(content)
+        parsed = parse_workflow_yaml(content, file_path=wf_path)
         if not parsed:
             continue
         wf_payload, dag = build_workflow_graph_payload(wf_path, parsed)
@@ -200,6 +227,29 @@ def _parse_local_pipelines(
                 blast_radius=wf_payload.get("blast_radius", {}),
             )
         )
+
+    composite_aps = analyze_composite_actions(repo_dir, policy_path=pipeline_policy_path)
+    if composite_aps:
+        workflows.append(
+            PipelineWorkflow(
+                id="composite-actions",
+                path=".github/actions",
+                name="Composite Actions",
+                triggers=["composite_action"],
+                jobs={},
+                job_nodes=[],
+                dag_metrics={
+                    "node_count": 0,
+                    "edge_count": 0,
+                    "is_valid_dag": True,
+                    "max_depth": 0,
+                },
+                findings=[
+                    f"[{ap['severity']}] {ap['type']}: {ap['message']}" for ap in composite_aps
+                ],
+                anti_patterns=composite_aps,
+            )
+        )
     return workflows
 
 
@@ -215,6 +265,7 @@ def orchestrate_full_analysis(
     osv_cache_path: Path | None = None,
     pipelines: list[PipelineWorkflow] | None = None,
     include_local_pipelines: bool = True,
+    sarif_paths: list[Path] | None = None,
 ) -> CodeAnalysisResult:
     """
     Classify a local repository (including monorepo submodules) and orchestrate
@@ -405,12 +456,19 @@ def orchestrate_full_analysis(
     if test_file_count > 0:
         agg_metrics["test_file_count"] = test_file_count
 
-    # Horizon 2 Engines (deterministic, offline-safe unless enable_live_osv=True)
+    # Horizon 2 & Spec 011 Engines (deterministic, offline-safe unless enable_live_osv=True)
+    classify_component_layers(components, policy_path=policy_path)
     workspace_packages = discover_workspace_packages(repo_dir)
     fitness_violations, fitness_summary = evaluate_architecture_fitness(
         components,
         metrics=agg_metrics,
         policy_path=policy_path,
+    )
+    contracts = extract_contracts(repo_dir)
+    architecture_styles = infer_architecture_styles(
+        components,
+        all_files,
+        workspace_packages=workspace_packages,
     )
     dependencies = parse_repository_dependencies(repo_dir)
     vulnerabilities = scan_dependencies_with_osv(
@@ -432,6 +490,8 @@ def orchestrate_full_analysis(
     else:
         resolved_pipelines = []
 
+    agentic_findings = scan_agentic_boundaries(repo_dir, pipelines=resolved_pipelines)
+
     c2c_edges = extract_code_to_cloud_traceability(
         repo_dir,
         modules=module_summaries,
@@ -447,6 +507,26 @@ def orchestrate_full_analysis(
     if observability.get("enabled") and observability.get("coverage_percent") is not None:
         agg_metrics["coverage_percent"] = observability["coverage_percent"]
 
+    external_security_overlay = (
+        apply_sarif_overlay(
+            sarif_paths,
+            components,
+            blast_radius=fitness_summary.get("blast_radius"),
+            code_to_cloud_edges=c2c_edges,
+        )
+        if sarif_paths
+        else {}
+    )
+    architectural_risk_hotspots = compute_architectural_risk_hotspots(
+        components,
+        fitness_summary.get("blast_radius") or {},
+        fitness_violations=fitness_violations,
+        contracts=contracts,
+        vulnerabilities=vulnerabilities,
+        external_overlay=external_security_overlay or None,
+        code_to_cloud_edges=c2c_edges,
+    )
+
     scorecard = compute_repository_scorecard(
         metrics=agg_metrics,
         components=components,
@@ -456,12 +536,15 @@ def orchestrate_full_analysis(
         secrets=secrets,
         fitness_violations=fitness_violations,
         coverage_percent=agg_metrics.get("coverage_percent"),
+        agentic_findings=agentic_findings,
     )
 
     return CodeAnalysisResult(
         ecosystem=classification.display_language,
         framework=classification.framework,
         components=components,
+        architecture_styles=architecture_styles,
+        contracts=contracts,
         metrics=agg_metrics,
         modules=module_summaries,
         fitness_violations=fitness_violations,
@@ -469,10 +552,13 @@ def orchestrate_full_analysis(
         dependencies=dependencies,
         vulnerabilities=vulnerabilities,
         secrets=secrets,
+        agentic_findings=agentic_findings,
         workspace_packages=workspace_packages,
         code_to_cloud_edges=c2c_edges,
         pipelines=resolved_pipelines,
         observability=observability,
+        external_security_overlay=external_security_overlay,
+        architectural_risk_hotspots=architectural_risk_hotspots,
         scorecard=scorecard,
     )
 

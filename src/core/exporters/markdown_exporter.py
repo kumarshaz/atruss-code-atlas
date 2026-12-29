@@ -268,6 +268,11 @@ class MarkdownArchiver:
                     code_to_cloud_edges=artifact.code_to_cloud_edges,
                     workspace_packages=artifact.workspace_packages,
                     observability=artifact.observability,
+                    architecture_styles=artifact.architecture_styles,
+                    contracts=artifact.contracts,
+                    agentic_findings=artifact.agentic_findings,
+                    external_security_overlay=artifact.external_security_overlay,
+                    architectural_risk_hotspots=artifact.architectural_risk_hotspots,
                 )
             )
         else:
@@ -280,6 +285,11 @@ class MarkdownArchiver:
                 code_to_cloud_edges=artifact.code_to_cloud_edges,
                 workspace_packages=artifact.workspace_packages,
                 observability=artifact.observability,
+                architecture_styles=artifact.architecture_styles,
+                contracts=artifact.contracts,
+                agentic_findings=artifact.agentic_findings,
+                external_security_overlay=artifact.external_security_overlay,
+                architectural_risk_hotspots=artifact.architectural_risk_hotspots,
             )
             if h2_lines:
                 sections.append("")

@@ -21,6 +21,8 @@ class Ecosystem(str, Enum):
     RUBY = "ruby"
     PHP = "php"
     ELIXIR = "elixir"
+    DART_FLUTTER = "dart_flutter"
+    AGENT_SKILLS = "agent_skills"
     INFRA_DEVOPS = "infra_devops"
     UNKNOWN = "unknown"
 

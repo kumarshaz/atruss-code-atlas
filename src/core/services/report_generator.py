@@ -251,12 +251,18 @@ def render_horizon2_sections_markdown(
     code_to_cloud_edges: list[Any] | None = None,
     workspace_packages: list[Any] | None = None,
     observability: dict[str, Any] | None = None,
+    architecture_styles: list[str] | None = None,
+    contracts: list[Any] | None = None,
+    agentic_findings: list[Any] | None = None,
+    external_security_overlay: dict[str, Any] | None = None,
+    architectural_risk_hotspots: list[Any] | None = None,
 ) -> list[str]:
     """
-    Render progressive-disclosure Markdown sections for Horizon 2 artifacts:
-    6-Dimension Scorecard, Architectural Fitness & Workspaces, Supply Chain / CVEs /
-    Redacted Secrets, and Section 7 Code-to-Cloud Traceability + Observability.
-    Returns an empty list when all Horizon 2 inputs are absent/disabled.
+    Render progressive-disclosure Markdown sections for Horizon 2 & Spec 011 artifacts:
+    Architectural Styles & Contracts, 6-Dimension Scorecard, Architectural Fitness &
+    Risk Hotspots, Supply Chain / CVEs / Redacted Secrets / Agentic Boundaries,
+    External SARIF Overlay, and Section 7 Code-to-Cloud Traceability + Observability.
+    Returns an empty list when all inputs are absent/disabled.
     """
     fv_list = list(fitness_violations or [])
     dep_list = list(dependencies or [])
@@ -264,7 +270,14 @@ def render_horizon2_sections_markdown(
     sec_list = list(secrets or [])
     c2c_list = list(code_to_cloud_edges or [])
     wp_list = list(workspace_packages or [])
+    style_list = [str(s) for s in (architecture_styles or []) if str(s).strip()]
+    contract_list = list(contracts or [])
+    agentic_list = list(agentic_findings or [])
+    hotspot_list = list(architectural_risk_hotspots or [])
     obs_enabled = isinstance(observability, dict) and bool(observability.get("enabled"))
+    ext_enabled = isinstance(external_security_overlay, dict) and bool(
+        external_security_overlay.get("enabled")
+    )
 
     if not any([
         scorecard is not None,
@@ -274,11 +287,59 @@ def render_horizon2_sections_markdown(
         sec_list,
         c2c_list,
         wp_list,
+        style_list,
+        contract_list,
+        agentic_list,
+        hotspot_list,
         obs_enabled,
+        ext_enabled,
     ]):
         return []
 
     lines: list[str] = []
+
+    if style_list or contract_list:
+        lines.extend(["## Section 3 & 5: Architectural Styles, API Contracts & Integrations", ""])
+        if style_list:
+            lines.append(
+                f"- **Inferred Architectural Styles**: {', '.join(f'`{s}`' for s in style_list)}"
+            )
+            lines.append("")
+        if contract_list:
+            sorted_contracts = sorted(
+                contract_list,
+                key=lambda c: (
+                    str(_field(c, "kind", "")),
+                    str(_field(c, "path", "") or _field(c, "name", "")),
+                    str(_field(c, "method", "")),
+                    str(_field(c, "file_source", "")),
+                ),
+            )
+            lines.extend([
+                "| Kind | Endpoint / Resource | Auth Guard | Framework | Source |",
+                "| :--- | :--- | :---: | :--- | :--- |",
+            ])
+            for c in sorted_contracts[:40]:
+                kind = str(_field(c, "kind", ""))
+                method = str(_field(c, "method", ""))
+                path_val = str(_field(c, "path", "") or _field(c, "name", ""))
+                label = f"`{method} {path_val}`" if method else f"`{path_val}`"
+                auth_val = _field(c, "auth_guarded", None)
+                auth_mech = str(_field(c, "auth_mechanism", ""))
+                if auth_val is True:
+                    auth_str = f"Guarded ({auth_mech})" if auth_mech else "Guarded"
+                elif auth_val is False:
+                    auth_str = "Unauthenticated"
+                else:
+                    auth_str = "—"
+                fw = str(_field(c, "framework", "") or "—")
+                fsrc = str(_field(c, "file_source", ""))
+                fline = int(_field(c, "line", 1) or 1)
+                src_str = f"`{fsrc}:{fline}`" if fsrc else "—"
+                lines.append(f"| {kind} | {label} | {auth_str} | {fw} | {src_str} |")
+            if len(sorted_contracts) > 40:
+                lines.append(f"\n- ... (+{len(sorted_contracts) - 40} more contract records)")
+            lines.append("")
 
     if scorecard is not None:
         overall_grade = str(_field(scorecard, "overall_grade", "?"))
@@ -473,6 +534,59 @@ def render_horizon2_sections_markdown(
                 "",
             ])
 
+    if agentic_list:
+        lines.extend(["## Agentic Architecture Boundary Guardrails", ""])
+        sorted_af = sorted(
+            agentic_list,
+            key=lambda a: (
+                str(_field(a, "rule_id", "")),
+                str(_field(a, "file_source", "")),
+                int(_field(a, "start_line", 1) or 1),
+            ),
+        )
+        for af in sorted_af[:30]:
+            sev = str(_field(af, "severity", "HIGH")).upper()
+            rid = str(_field(af, "rule_id", "ATRUSS-AI-001"))
+            fsrc = str(_field(af, "file_source", ""))
+            sline = int(_field(af, "start_line", 1) or 1)
+            msg = str(_field(af, "message", ""))
+            lines.append(f"- **[{sev}] `{rid}`** at `{fsrc}:{sline}`: {msg}")
+        lines.append("")
+
+    if hotspot_list:
+        lines.extend(["## Architectural Risk Hotspots (Blast-Radius Convergence)", ""])
+        for hs in hotspot_list[:20]:
+            comp = str(_field(hs, "component", ""))
+            layer = str(_field(hs, "layer", ""))
+            rscore = float(_field(hs, "risk_score", 0.0) or 0.0)
+            bcount = int(_field(hs, "blast_radius_count", 0) or 0)
+            sigs = ", ".join(str(s) for s in (_field(hs, "signals", []) or []))
+            lines.append(
+                f"- **{comp}** ({layer or 'MODULE'}) — Risk `{rscore:.1f}`, "
+                f"Blast Radius `{bcount}` | Signals: {sigs}"
+            )
+        lines.append("")
+
+    if ext_enabled and isinstance(external_security_overlay, dict):
+        tools_str = ", ".join(str(t) for t in (external_security_overlay.get("tools") or []))
+        total_ext = int(external_security_overlay.get("total_findings", 0) or 0)
+        lines.extend([
+            "## External Scanner Posture Overlay (`--ingest-sarif`)",
+            "",
+            f"- **Ingested Scanners**: {tools_str or 'unknown'} | **Total Findings**: {total_ext}",
+            "",
+        ])
+        for ext in (external_security_overlay.get("findings") or [])[:30]:
+            if not isinstance(ext, dict):
+                continue
+            sev = str(ext.get("severity", "MEDIUM")).upper()
+            tool = str(ext.get("source_tool", "sarif"))
+            rid = str(ext.get("rule_id", ""))
+            comp = str(ext.get("mapped_component", "") or ext.get("file_source", ""))
+            msg = str(ext.get("message", ""))
+            lines.append(f"- **[{sev}] `{tool}:{rid}`** (`{comp}`): {msg}")
+        lines.append("")
+
     return lines
 
 
@@ -493,6 +607,11 @@ def generate_arc42_markdown(
     code_to_cloud_edges: list[Any] | None = None,
     workspace_packages: list[Any] | None = None,
     observability: dict[str, Any] | None = None,
+    architecture_styles: list[str] | None = None,
+    contracts: list[Any] | None = None,
+    agentic_findings: list[Any] | None = None,
+    external_security_overlay: dict[str, Any] | None = None,
+    architectural_risk_hotspots: list[Any] | None = None,
 ) -> str:
     """Generates an Arc42 compliant markdown string with bounded top-down Mermaid diagrams."""
     lines: list[str] = []
@@ -654,6 +773,11 @@ def generate_arc42_markdown(
         code_to_cloud_edges=code_to_cloud_edges,
         workspace_packages=workspace_packages,
         observability=observability,
+        architecture_styles=architecture_styles,
+        contracts=contracts,
+        agentic_findings=agentic_findings,
+        external_security_overlay=external_security_overlay,
+        architectural_risk_hotspots=architectural_risk_hotspots,
     )
     if h2_sections:
         lines.append("")
