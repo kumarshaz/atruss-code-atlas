@@ -665,6 +665,20 @@ def _parse_python_lockfile(path: Path, rel_path: str, *, is_uv: bool) -> list[De
                             direct_names.add(_normalize_pypi_name(str(dep_item["name"])))
 
     line_map = _find_package_block_lines(text)
+    pkg_purl_by_norm: dict[str, str] = {}
+    for pkg in packages:
+        source = pkg.get("source")
+        if is_uv and isinstance(source, dict) and (
+            source.get("virtual") == "." or source.get("editable") == "."
+        ):
+            continue
+        p_name = str(pkg.get("name") or "").strip()
+        if not p_name:
+            continue
+        p_ver = str(pkg.get("version") or "").strip()
+        p_norm = _normalize_pypi_name(p_name)
+        pkg_purl_by_norm.setdefault(p_norm, build_purl("PyPI", p_name, p_ver))
+
     records: list[DependencyRecord] = []
 
     for pkg in packages:
@@ -684,17 +698,47 @@ def _parse_python_lockfile(path: Path, rel_path: str, *, is_uv: bool) -> list[De
             else None
         )
         norm = _normalize_pypi_name(name)
+        self_purl = build_purl("PyPI", name, version)
+        dep_refs: set[str] = set()
+        raw_deps = pkg.get("dependencies")
+        dep_entries: list[Any] = []
+        if isinstance(raw_deps, list):
+            dep_entries.extend(raw_deps)
+        elif isinstance(raw_deps, dict):
+            for k in raw_deps:
+                dep_entries.append({"name": k})
+        opt_deps = pkg.get("optional-dependencies")
+        if isinstance(opt_deps, dict):
+            for grp_items in opt_deps.values():
+                if isinstance(grp_items, list):
+                    dep_entries.extend(grp_items)
+        for dep_item in dep_entries:
+            dep_name = ""
+            if isinstance(dep_item, dict):
+                dep_name = str(dep_item.get("name") or "").strip()
+            elif isinstance(dep_item, str):
+                dep_name = dep_item.strip()
+            if not dep_name:
+                continue
+            dep_norm = _normalize_pypi_name(dep_name)
+            if dep_norm == norm:
+                continue
+            dep_purl = pkg_purl_by_norm.get(dep_norm, build_purl("PyPI", dep_name))
+            if dep_purl != self_purl:
+                dep_refs.add(dep_purl)
+
         line_no = line_map.get((norm, version), 1)
         records.append(
             DependencyRecord(
                 name=name,
                 version=version,
                 ecosystem="PyPI",
-                purl=build_purl("PyPI", name, version),
+                purl=self_purl,
                 manifest_file=rel_path,
                 line=line_no,
                 is_direct=norm in direct_names,
                 license=license_val,
+                depends_on=sorted(dep_refs),
             )
         )
     return records
@@ -866,6 +910,44 @@ def _parse_package_lock_json(path: Path, rel_path: str) -> list[DependencyRecord
                     direct_names.update(str(k) for k in sec_map)
 
         key_line_map = _extract_json_object_lines(text, {"packages"})
+        key_to_purl: dict[str, str] = {}
+        name_to_purl: dict[str, str] = {}
+        for pkg_key, info in packages.items():
+            if not pkg_key or not isinstance(info, dict):
+                continue
+            if info.get("link") is True and not info.get("version"):
+                continue
+            p_name = (
+                pkg_key.rsplit("node_modules/", 1)[-1]
+                if "node_modules/" in pkg_key
+                else str(info.get("name") or pkg_key)
+            )
+            p_ver = _clean_version(str(info.get("version") or ""))
+            p_purl = build_purl("npm", p_name, p_ver)
+            key_to_purl[pkg_key] = p_purl
+            if pkg_key == f"node_modules/{p_name}" or p_name not in name_to_purl:
+                name_to_purl[p_name] = p_purl
+
+        def _resolve_npm_lock_dep(owner_key: str, dep_name: str) -> str:
+            nested_key = f"{owner_key}/node_modules/{dep_name}"
+            if nested_key in key_to_purl:
+                return key_to_purl[nested_key]
+            # Walk up ancestor node_modules prefixes
+            prefix = owner_key
+            while "node_modules/" in prefix:
+                prefix = prefix.rsplit("node_modules/", 1)[0].rstrip("/")
+                candidate = (
+                    f"{prefix}/node_modules/{dep_name}"
+                    if prefix
+                    else f"node_modules/{dep_name}"
+                )
+                if candidate in key_to_purl:
+                    return key_to_purl[candidate]
+            root_candidate = f"node_modules/{dep_name}"
+            if root_candidate in key_to_purl:
+                return key_to_purl[root_candidate]
+            return name_to_purl.get(dep_name, build_purl("npm", dep_name))
+
         for pkg_key, info in packages.items():
             if not pkg_key or not isinstance(info, dict):
                 continue
@@ -877,11 +959,22 @@ def _parse_package_lock_json(path: Path, rel_path: str) -> list[DependencyRecord
                 pkg_name = str(info.get("name") or pkg_key)
 
             version = _clean_version(str(info.get("version") or ""))
+            self_purl = build_purl("npm", pkg_name, version)
             lic = _normalize_npm_license(info.get("license"))
             if has_root_deps or direct_names:
                 is_direct = pkg_key == f"node_modules/{pkg_name}" and pkg_name in direct_names
             else:
                 is_direct = pkg_key.count("node_modules/") == 1
+
+            dep_refs: set[str] = set()
+            for dep_sec in ("dependencies", "optionalDependencies", "peerDependencies"):
+                sec_map = info.get(dep_sec)
+                if isinstance(sec_map, dict):
+                    for dep_name in sec_map:
+                        if isinstance(dep_name, str) and dep_name.strip():
+                            target_purl = _resolve_npm_lock_dep(pkg_key, dep_name.strip())
+                            if target_purl != self_purl:
+                                dep_refs.add(target_purl)
 
             line_no = key_line_map.get(("packages", pkg_key), 0)
             if line_no == 0:
@@ -896,11 +989,12 @@ def _parse_package_lock_json(path: Path, rel_path: str) -> list[DependencyRecord
                     name=pkg_name,
                     version=version,
                     ecosystem="npm",
-                    purl=build_purl("npm", pkg_name, version),
+                    purl=self_purl,
                     manifest_file=rel_path,
                     line=line_no,
                     is_direct=is_direct,
                     license=lic,
+                    depends_on=sorted(dep_refs),
                 )
             )
         return records
@@ -909,6 +1003,12 @@ def _parse_package_lock_json(path: Path, rel_path: str) -> list[DependencyRecord
     top_deps = data.get("dependencies")
     if not isinstance(top_deps, dict):
         return []
+
+    v1_top_purls: dict[str, str] = {}
+    for p_name, p_info in top_deps.items():
+        if isinstance(p_info, dict):
+            p_ver = _clean_version(str(p_info.get("version") or ""))
+            v1_top_purls[p_name] = build_purl("npm", p_name, p_ver)
 
     def _find_key_line(key: str, start_from: int = 1) -> int:
         pat = re.compile(rf'^\s*"{re.escape(key)}"\s*:')
@@ -923,20 +1023,43 @@ def _parse_package_lock_json(path: Path, rel_path: str) -> list[DependencyRecord
                 continue
             line_no = _find_key_line(pkg_name, search_start)
             version = _clean_version(str(info.get("version") or ""))
+            self_purl = build_purl("npm", pkg_name, version)
             is_direct = depth == 0 and (not direct_names or pkg_name in direct_names)
+            nested = info.get("dependencies")
+            local_purls: dict[str, str] = {}
+            if isinstance(nested, dict):
+                for n_name, n_info in nested.items():
+                    if isinstance(n_info, dict):
+                        n_ver = _clean_version(str(n_info.get("version") or ""))
+                        local_purls[n_name] = build_purl("npm", n_name, n_ver)
+            dep_refs: set[str] = set()
+            requires = info.get("requires")
+            if isinstance(requires, dict):
+                for r_name in requires:
+                    if isinstance(r_name, str) and r_name.strip():
+                        target = local_purls.get(
+                            r_name,
+                            v1_top_purls.get(r_name, build_purl("npm", r_name)),
+                        )
+                        if target != self_purl:
+                            dep_refs.add(target)
+            for target in local_purls.values():
+                if target != self_purl:
+                    dep_refs.add(target)
+
             records.append(
                 DependencyRecord(
                     name=pkg_name,
                     version=version,
                     ecosystem="npm",
-                    purl=build_purl("npm", pkg_name, version),
+                    purl=self_purl,
                     manifest_file=rel_path,
                     line=line_no,
                     is_direct=is_direct,
                     license=_normalize_npm_license(info.get("license")),
+                    depends_on=sorted(dep_refs),
                 )
             )
-            nested = info.get("dependencies")
             if isinstance(nested, dict):
                 _walk_v1(nested, depth + 1, line_no)
 
@@ -1028,7 +1151,18 @@ def _parse_pnpm_lock_yaml(path: Path, rel_path: str) -> list[DependencyRecord]:
 
     records: list[DependencyRecord] = []
     packages = data.get("packages")
+    snapshots = data.get("snapshots") if isinstance(data.get("snapshots"), dict) else {}
     if isinstance(packages, dict) and packages:
+        pkg_purl_by_name: dict[str, str] = {}
+        for raw_key, info in packages.items():
+            parsed = _parse_pnpm_package_key(str(raw_key))
+            if not parsed:
+                continue
+            p_name, p_ver = parsed
+            if not p_ver and isinstance(info, dict) and info.get("version"):
+                p_ver = _clean_version(str(info["version"]))
+            pkg_purl_by_name.setdefault(p_name, build_purl("npm", p_name, p_ver))
+
         for raw_key, info in packages.items():
             parsed = _parse_pnpm_package_key(str(raw_key))
             if not parsed:
@@ -1036,21 +1170,48 @@ def _parse_pnpm_lock_yaml(path: Path, rel_path: str) -> list[DependencyRecord]:
             pkg_name, ver = parsed
             if not ver and isinstance(info, dict) and info.get("version"):
                 ver = _clean_version(str(info["version"]))
+            self_purl = build_purl("npm", pkg_name, ver)
             lic = (
                 _normalize_npm_license(info.get("license"))
                 if isinstance(info, dict)
                 else None
             )
+            dep_refs: set[str] = set()
+            dep_sources: list[dict[str, Any]] = []
+            if isinstance(info, dict):
+                dep_sources.append(info)
+            if isinstance(snapshots.get(raw_key), dict):
+                dep_sources.append(snapshots[raw_key])
+            for src_obj in dep_sources:
+                for dep_sec in ("dependencies", "optionalDependencies"):
+                    sec_map = src_obj.get(dep_sec)
+                    if isinstance(sec_map, dict):
+                        for dep_name, dep_spec in sec_map.items():
+                            d_name = str(dep_name).strip()
+                            if not d_name or d_name == pkg_name:
+                                continue
+                            spec_str = str(dep_spec).split("(", 1)[0].strip() if dep_spec else ""
+                            dep_ver = _clean_version(spec_str)
+                            if dep_ver:
+                                target_purl = build_purl("npm", d_name, dep_ver)
+                            else:
+                                target_purl = pkg_purl_by_name.get(
+                                    d_name, build_purl("npm", d_name)
+                                )
+                            if target_purl != self_purl:
+                                dep_refs.add(target_purl)
+
             records.append(
                 DependencyRecord(
                     name=pkg_name,
                     version=ver,
                     ecosystem="npm",
-                    purl=build_purl("npm", pkg_name, ver),
+                    purl=self_purl,
                     manifest_file=rel_path,
                     line=_find_yaml_key_line(str(raw_key)),
                     is_direct=pkg_name in direct_names,
                     license=lic,
+                    depends_on=sorted(dep_refs),
                 )
             )
         return records
@@ -1527,6 +1688,20 @@ def _parse_cargo_lock(path: Path, rel_path: str) -> list[DependencyRecord]:
     pkgs = data.get("package") if isinstance(data, dict) else None
     if not isinstance(pkgs, list):
         return []
+    name_to_purl: dict[str, str] = {}
+    exact_purls: dict[tuple[str, str], str] = {}
+    for pkg in pkgs:
+        if not isinstance(pkg, dict):
+            continue
+        p_name = str(pkg.get("name") or "").strip()
+        p_ver = str(pkg.get("version") or "").strip()
+        if not p_name:
+            continue
+        p_purl = build_purl("cargo", p_name, p_ver)
+        name_to_purl.setdefault(p_name, p_purl)
+        if p_ver:
+            exact_purls[(p_name, p_ver)] = p_purl
+
     records: list[DependencyRecord] = []
     for idx, pkg in enumerate(pkgs, start=1):
         if not isinstance(pkg, dict):
@@ -1535,15 +1710,50 @@ def _parse_cargo_lock(path: Path, rel_path: str) -> list[DependencyRecord]:
         ver = str(pkg.get("version") or "").strip()
         if not name:
             continue
+        self_purl = build_purl("cargo", name, ver)
+        raw_license = pkg.get("license")
+        license_val = (
+            str(raw_license).strip()
+            if isinstance(raw_license, str) and raw_license.strip()
+            else None
+        )
+        dep_refs: set[str] = set()
+        raw_deps = pkg.get("dependencies")
+        if isinstance(raw_deps, list):
+            for entry in raw_deps:
+                if not isinstance(entry, str):
+                    continue
+                parts = entry.strip().split()
+                if not parts:
+                    continue
+                dep_name = parts[0]
+                dep_ver = (
+                    _clean_version(parts[1])
+                    if len(parts) >= 2 and not parts[1].startswith("(")
+                    else ""
+                )
+                if dep_name == name and (not dep_ver or dep_ver == ver):
+                    continue
+                if dep_ver:
+                    target_purl = exact_purls.get(
+                        (dep_name, dep_ver), build_purl("cargo", dep_name, dep_ver)
+                    )
+                else:
+                    target_purl = name_to_purl.get(dep_name, build_purl("cargo", dep_name))
+                if target_purl != self_purl:
+                    dep_refs.add(target_purl)
+
         records.append(
             DependencyRecord(
                 ecosystem="cargo",
                 name=name,
                 version=ver,
-                purl=build_purl("cargo", name, ver),
+                purl=self_purl,
                 manifest_file=rel_path,
                 line=idx,
                 is_direct=False,
+                license=license_val,
+                depends_on=sorted(dep_refs),
             )
         )
     return records
@@ -1672,6 +1882,136 @@ def _iter_manifest_files(repo_dir: Path) -> list[Path]:
     return matched
 
 
+_LOCKFILE_BASENAMES = frozenset({
+    "uv.lock",
+    "poetry.lock",
+    "package-lock.json",
+    "pnpm-lock.yaml",
+    "packages.lock.json",
+    "cargo.lock",
+})
+
+
+def _norm_dep_name(ecosystem: str, name: str) -> str:
+    eco_low = ecosystem.strip().lower()
+    if eco_low == "pypi":
+        return _normalize_pypi_name(name)
+    return name.strip().lower()
+
+
+def _dir_posix(manifest_file: str) -> str:
+    if "/" not in manifest_file:
+        return ""
+    return manifest_file.rsplit("/", 1)[0]
+
+
+def _parent_dirs(dir_path: str) -> list[str]:
+    dirs: list[str] = []
+    cur = dir_path
+    while True:
+        dirs.append(cur)
+        if not cur:
+            break
+        cur = cur.rsplit("/", 1)[0] if "/" in cur else ""
+    return dirs
+
+
+def _rebuild_dep_purl(rec: DependencyRecord, version: str) -> str:
+    eco_low = rec.ecosystem.strip().lower()
+    if eco_low == "maven" and ":" in rec.name:
+        group, artifact = rec.name.split(":", 1)
+        return build_purl(rec.ecosystem, artifact, version, group=group)
+    return build_purl(rec.ecosystem, rec.name, version)
+
+
+def _resolve_versions_from_lockfiles(records: list[DependencyRecord]) -> None:
+    """Resolve empty manifest versions/licenses from lockfiles; flag unresolved as unpinned."""
+    lock_versions: dict[tuple[str, str, str], str] = {}
+    lock_licenses: dict[tuple[str, str, str], str] = {}
+    repo_fallback_versions: dict[tuple[str, str], str] = {}
+    repo_fallback_licenses: dict[tuple[str, str], str] = {}
+
+    # Deterministic order: direct lockfile entries first, then sorted manifest/version
+    lock_records = [
+        r
+        for r in records
+        if r.manifest_file.rsplit("/", 1)[-1].lower() in _LOCKFILE_BASENAMES and r.version
+    ]
+    lock_records.sort(
+        key=lambda r: (
+            0 if r.is_direct else 1,
+            r.manifest_file,
+            r.ecosystem.lower(),
+            _norm_dep_name(r.ecosystem, r.name),
+            r.version,
+        )
+    )
+    for lr in lock_records:
+        eco_low = lr.ecosystem.strip().lower()
+        norm_name = _norm_dep_name(eco_low, lr.name)
+        dir_key = (_dir_posix(lr.manifest_file), eco_low, norm_name)
+        lock_versions.setdefault(dir_key, lr.version)
+        repo_fallback_versions.setdefault((eco_low, norm_name), lr.version)
+        if lr.license:
+            lock_licenses.setdefault(dir_key, lr.license)
+            repo_fallback_licenses.setdefault((eco_low, norm_name), lr.license)
+
+    # Also index any lockfile licenses even when version was empty
+    for r in records:
+        if r.manifest_file.rsplit("/", 1)[-1].lower() in _LOCKFILE_BASENAMES and r.license:
+            eco_low = r.ecosystem.strip().lower()
+            norm_name = _norm_dep_name(eco_low, r.name)
+            dir_key = (_dir_posix(r.manifest_file), eco_low, norm_name)
+            lock_licenses.setdefault(dir_key, r.license)
+            repo_fallback_licenses.setdefault((eco_low, norm_name), r.license)
+
+    # Track unambiguous single versions in repo-wide fallback
+    distinct_versions: dict[tuple[str, str], set[str]] = {}
+    for lr in lock_records:
+        eco_low = lr.ecosystem.strip().lower()
+        norm_name = _norm_dep_name(eco_low, lr.name)
+        distinct_versions.setdefault((eco_low, norm_name), set()).add(lr.version)
+
+    for rec in records:
+        eco_low = rec.ecosystem.strip().lower()
+        norm_name = _norm_dep_name(eco_low, rec.name)
+        search_dirs = _parent_dirs(_dir_posix(rec.manifest_file))
+
+        if not rec.license:
+            resolved_lic: str | None = None
+            for d in search_dirs:
+                resolved_lic = lock_licenses.get((d, eco_low, norm_name))
+                if resolved_lic:
+                    break
+            if not resolved_lic:
+                resolved_lic = repo_fallback_licenses.get((eco_low, norm_name))
+            if resolved_lic:
+                rec.license = resolved_lic
+
+        if rec.version:
+            rec.is_unpinned = False
+            continue
+
+        resolved_ver = ""
+        for d in search_dirs:
+            found = lock_versions.get((d, eco_low, norm_name))
+            if found:
+                resolved_ver = found
+                break
+
+        if not resolved_ver:
+            candidates = distinct_versions.get((eco_low, norm_name), set())
+            if len(candidates) == 1:
+                resolved_ver = next(iter(candidates))
+
+        if resolved_ver:
+            rec.version = resolved_ver
+            rec.purl = _rebuild_dep_purl(rec, resolved_ver)
+            rec.is_unpinned = False
+        else:
+            rec.is_unpinned = True
+
+
 def parse_repository_dependencies(repo_dir: Path) -> list[DependencyRecord]:
     """
     Parse direct and transitive dependency manifests and lockfiles across Python,
@@ -1720,6 +2060,8 @@ def parse_repository_dependencies(repo_dir: Path) -> list[DependencyRecord]:
             records.extend(_parse_composer_json(fpath, rel_path))
         elif low == "mix.exs":
             records.extend(_parse_mix_exs(fpath, rel_path))
+
+    _resolve_versions_from_lockfiles(records)
 
     # Deduplicate exact (manifest_file, line, purl) collisions while sorting deterministically
     unique: dict[tuple[str, int, str], DependencyRecord] = {}

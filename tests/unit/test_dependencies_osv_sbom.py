@@ -490,6 +490,9 @@ def test_osv_scan_severity_reachability_and_cache(tmp_path: Path) -> None:
     assert req_vuln.fixed_version == "2.32.0"
     assert req_vuln.reachability == "REACHABLE_FROM_RUNTIME"
     assert req_vuln.manifest_file == "requirements.txt"
+    assert req_vuln.manifest_files == ["requirements.txt"]
+    assert req_vuln.aliases == ["CVE-2024-35195"]
+    assert req_vuln.hydrated is True
     assert req_vuln.line == 2
     assert deps[0].vulnerability_ids == ["GHSA-9wx4-h78v-vm56"]
 
@@ -497,11 +500,13 @@ def test_osv_scan_severity_reachability_and_cache(tmp_path: Path) -> None:
     assert ci_vuln.severity == "MEDIUM"
     assert ci_vuln.fixed_version == "8.0.0"
     assert ci_vuln.reachability == "REACHABLE_FROM_CI"
+    assert ci_vuln.hydrated is True
     assert deps[1].vulnerability_ids == ["CVE-2024-99999"]
 
     mal_vuln = by_id["MAL-2024-1111"]
-    assert mal_vuln.severity == "HIGH"
+    assert mal_vuln.severity == "CRITICAL"
     assert mal_vuln.reachability == "UNREACHABLE_DORMANT"
+    assert mal_vuln.hydrated is True
     assert deps[2].vulnerability_ids == ["MAL-2024-1111"]
 
     # Offline run using persisted cache must return identical findings with no network
@@ -969,3 +974,693 @@ def test_secret_scanner_nested_gitignore_and_env_unquoted(tmp_path: Path) -> Non
     assert "services/ec.key" in files
     for finding in findings:
         assert unquoted_secret not in finding.redacted_snippet
+
+
+def test_osv_phase2_hydration_cache_stale_refetch_and_404(tmp_path: Path) -> None:
+    (tmp_path / "src").mkdir()
+    (tmp_path / "src" / "app.py").write_text("import requests\nimport evilpkg\n", encoding="utf-8")
+
+    deps = [
+        DependencyRecord(
+            name="requests",
+            version="2.31.0",
+            ecosystem="PyPI",
+            purl="pkg:pypi/requests@2.31.0",
+            manifest_file="requirements.txt",
+            line=1,
+        ),
+        DependencyRecord(
+            name="evilpkg",
+            version="1.0.0",
+            ecosystem="PyPI",
+            purl="pkg:pypi/evilpkg@1.0.0",
+            manifest_file="requirements.txt",
+            line=2,
+        ),
+        DependencyRecord(
+            name="ghostpkg",
+            version="0.1.0",
+            ecosystem="PyPI",
+            purl="pkg:pypi/ghostpkg@0.1.0",
+            manifest_file="requirements.txt",
+            line=3,
+        ),
+    ]
+
+    get_calls: list[str] = []
+    vuln_details: dict[str, dict[str, object]] = {
+        "GHSA-1111-2222-3333": {
+            "id": "GHSA-1111-2222-3333",
+            "modified": "2026-01-01T00:00:00Z",
+            "aliases": ["CVE-2026-1001"],
+            "summary": "Hydrated HTTP smuggling vulnerability",
+            "severity": [
+                {
+                    "type": "CVSS_V3",
+                    "score": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
+                }
+            ],
+            "affected": [
+                {
+                    "package": {"purl": "pkg:pypi/requests@2.31.0"},
+                    "ranges": [{"type": "ECOSYSTEM", "events": [{"fixed": "2.32.4"}]}],
+                }
+            ],
+        },
+        "MAL-2026-9999": {
+            "id": "MAL-2026-9999",
+            "modified": "2026-01-01T00:00:00Z",
+            "summary": "Malicious install hook exfiltrating env vars",
+            "database_specific": {"severity": "LOW"},
+        },
+    }
+
+    def handler(request: httpx.Request) -> httpx.Response:
+        if request.method == "POST" and request.url.path == "/v1/querybatch":
+            return httpx.Response(
+                200,
+                json={
+                    "results": [
+                        {
+                            "vulns": [
+                                {
+                                    "id": "GHSA-1111-2222-3333",
+                                    "modified": "2026-01-01T00:00:00Z",
+                                }
+                            ]
+                        },
+                        {"vulns": [{"id": "MAL-2026-9999", "modified": "2026-01-01T00:00:00Z"}]},
+                        {"vulns": [{"id": "OSV-MISSING-404", "modified": "2026-01-01T00:00:00Z"}]},
+                    ]
+                },
+            )
+        if request.method == "GET" and request.url.path.startswith("/v1/vulns/"):
+            vid = request.url.path.rsplit("/", 1)[-1]
+            get_calls.append(vid)
+            if vid in vuln_details:
+                return httpx.Response(200, json=vuln_details[vid])
+            return httpx.Response(404, json={"message": "not found"})
+        return httpx.Response(400)
+
+    cache_path = tmp_path / "cache" / "osv.json"
+    vulns_cache_path = cache_path.parent / "osv_vulns_cache.json"
+
+    vulns = scan_dependencies_with_osv(
+        deps,
+        repo_dir=tmp_path,
+        transport=httpx.MockTransport(handler),
+        cache_path=cache_path,
+    )
+    assert sorted(get_calls) == ["GHSA-1111-2222-3333", "MAL-2026-9999", "OSV-MISSING-404"]
+    assert vulns_cache_path.exists()
+
+    by_id = {v.id: v for v in vulns}
+    ghsa = by_id["GHSA-1111-2222-3333"]
+    assert ghsa.severity == "CRITICAL"
+    assert ghsa.cvss_score == 9.8
+    assert ghsa.fixed_version == "2.32.4"
+    assert ghsa.summary == "Hydrated HTTP smuggling vulnerability"
+    assert ghsa.aliases == ["CVE-2026-1001"]
+    assert ghsa.hydrated is True
+    assert ghsa.reachability == "REACHABLE_FROM_RUNTIME"
+
+    mal = by_id["MAL-2026-9999"]
+    assert mal.severity == "CRITICAL"
+    assert mal.hydrated is True
+
+    missing = by_id["OSV-MISSING-404"]
+    assert missing.hydrated is False
+    assert missing.severity == "MEDIUM"
+
+    # Offline run reads both caches without hitting network
+    offline_vulns = scan_dependencies_with_osv(
+        [d.model_copy(update={"vulnerability_ids": []}) for d in deps],
+        repo_dir=tmp_path,
+        transport=None,
+        cache_path=cache_path,
+    )
+    assert [v.model_dump() for v in offline_vulns] == [v.model_dump() for v in vulns]
+
+    # Updating stub modified timestamp in querybatch cache triggers stale refetch
+    batch_cache = json.loads(cache_path.read_text(encoding="utf-8"))
+    batch_cache["pkg:pypi/requests@2.31.0"] = [
+        {"id": "GHSA-1111-2222-3333", "modified": "2026-02-01T00:00:00Z"}
+    ]
+    cache_path.write_text(json.dumps(batch_cache), encoding="utf-8")
+    vuln_details["GHSA-1111-2222-3333"] = {
+        **vuln_details["GHSA-1111-2222-3333"],
+        "modified": "2026-02-01T00:00:00Z",
+        "summary": "Updated hydrated advisory summary",
+    }
+    get_calls.clear()
+    refetched = scan_dependencies_with_osv(
+        [deps[0].model_copy(update={"vulnerability_ids": []})],
+        repo_dir=tmp_path,
+        transport=httpx.MockTransport(handler),
+        cache_path=cache_path,
+    )
+    assert get_calls == ["GHSA-1111-2222-3333"]
+    assert refetched[0].summary == "Updated hydrated advisory summary"
+
+
+def test_osv_dedup_intra_repo_and_versionless_guard(tmp_path: Path) -> None:
+    deps = [
+        DependencyRecord(
+            name="requests",
+            version="2.31.0",
+            ecosystem="PyPI",
+            purl="pkg:pypi/requests@2.31.0",
+            manifest_file="uv.lock",
+            line=15,
+        ),
+        DependencyRecord(
+            name="requests",
+            version="2.31.0",
+            ecosystem="PyPI",
+            purl="pkg:pypi/requests@2.31.0",
+            manifest_file="pyproject.toml",
+            line=4,
+        ),
+        DependencyRecord(
+            name="unpinned-pkg",
+            version="",
+            ecosystem="PyPI",
+            purl="pkg:pypi/unpinned-pkg",
+            manifest_file="requirements.txt",
+            line=1,
+            is_unpinned=True,
+        ),
+    ]
+
+    # Seed a poisoned cache entry for the versionless PURL to ensure it is never returned
+    cache_path = tmp_path / "osv_cache.json"
+    cache_path.write_text(
+        json.dumps(
+            {
+                "pkg:pypi/unpinned-pkg": [
+                    {
+                        "id": "MAL-2025-0001",
+                        "summary": "Phantom historical malware hit",
+                    }
+                ]
+            }
+        ),
+        encoding="utf-8",
+    )
+
+    queried_purls: list[str] = []
+
+    def handler(request: httpx.Request) -> httpx.Response:
+        if request.method == "POST":
+            body = json.loads(request.content.decode("utf-8"))
+            for q in body["queries"]:
+                queried_purls.append(q["package"]["purl"])
+            return httpx.Response(
+                200,
+                json={
+                    "results": [
+                        {
+                            "vulns": [
+                                {
+                                    "id": "GHSA-dup-0001",
+                                    "summary": "Duplicate advisory",
+                                    "severity": [{"type": "CVSS_V3", "score": "7.5"}],
+                                }
+                            ]
+                        }
+                    ]
+                },
+            )
+        return httpx.Response(404)
+
+    vulns = scan_dependencies_with_osv(
+        deps,
+        repo_dir=tmp_path,
+        transport=httpx.MockTransport(handler),
+        cache_path=cache_path,
+    )
+    # Only the pinned dependency is queried; versionless is completely skipped
+    assert queried_purls == ["pkg:pypi/requests@2.31.0"]
+    assert len(vulns) == 1
+    assert vulns[0].manifest_file == "pyproject.toml"
+    assert vulns[0].manifest_files == ["pyproject.toml", "uv.lock"]
+    assert vulns[0].line == 4
+    assert deps[0].vulnerability_ids == ["GHSA-dup-0001"]
+    assert deps[1].vulnerability_ids == ["GHSA-dup-0001"]
+    assert deps[2].vulnerability_ids == []
+
+
+def test_lockfile_version_resolution_and_transitive_depends_on(tmp_path: Path) -> None:
+    # Monorepo Python: root uv.lock resolves both root pyproject.toml and subpackage
+    (tmp_path / "pyproject.toml").write_text(
+        '[project]\nname = "root-app"\ndependencies = [\n  "requests",\n  "orphan-lib",\n]\n',
+        encoding="utf-8",
+    )
+    (tmp_path / "uv.lock").write_text(
+        'version = 1\n\n'
+        '[[package]]\nname = "root-app"\nversion = "0.1.0"\n'
+        'source = { virtual = "." }\ndependencies = [{ name = "requests" }]\n\n'
+        '[[package]]\nname = "requests"\nversion = "2.31.0"\n'
+        'license = "Apache-2.0"\n'
+        'dependencies = [{ name = "urllib3" }]\n\n'
+        '[[package]]\nname = "urllib3"\nversion = "2.2.1"\n'
+        'license = "MIT"\n',
+        encoding="utf-8",
+    )
+    sub_py = tmp_path / "services" / "worker"
+    sub_py.mkdir(parents=True)
+    (sub_py / "pyproject.toml").write_text(
+        '[project]\nname = "worker"\ndependencies = ["requests"]\n',
+        encoding="utf-8",
+    )
+
+    # npm package-lock v3 with nested node_modules + unpinned package.json
+    js_dir = tmp_path / "web"
+    js_dir.mkdir()
+    (js_dir / "package.json").write_text(
+        json.dumps({"name": "web", "dependencies": {"express": "*", "unpinned-js": "*"}}),
+        encoding="utf-8",
+    )
+    (js_dir / "package-lock.json").write_text(
+        json.dumps(
+            {
+                "name": "web",
+                "lockfileVersion": 3,
+                "packages": {
+                    "": {"dependencies": {"express": "*"}},
+                    "node_modules/express": {
+                        "version": "4.19.2",
+                        "license": "MIT",
+                        "dependencies": {"debug": "^2.6.9", "ms": "^2.1.3"},
+                    },
+                    "node_modules/express/node_modules/debug": {
+                        "version": "2.6.9",
+                        "license": "MIT",
+                        "dependencies": {"ms": "2.0.0"},
+                    },
+                    "node_modules/express/node_modules/ms": {
+                        "version": "2.0.0",
+                        "license": "MIT",
+                    },
+                    "node_modules/ms": {
+                        "version": "2.1.3",
+                        "license": "MIT",
+                    },
+                },
+            }
+        ),
+        encoding="utf-8",
+    )
+
+    # pnpm-lock v9 with snapshots
+    pnpm_dir = tmp_path / "pnpm_pkg"
+    pnpm_dir.mkdir()
+    (pnpm_dir / "pnpm-lock.yaml").write_text(
+        "lockfileVersion: '9.0'\n"
+        "importers:\n"
+        "  .:\n"
+        "    dependencies:\n"
+        "      fastify:\n"
+        "        specifier: ^4.26.0\n"
+        "        version: 4.26.0\n"
+        "packages:\n"
+        "  fastify@4.26.0:\n"
+        "    resolution: {integrity: sha512-aaa}\n"
+        "  avvio@8.2.1:\n"
+        "    resolution: {integrity: sha512-bbb}\n"
+        "snapshots:\n"
+        "  fastify@4.26.0:\n"
+        "    dependencies:\n"
+        "      avvio: 8.2.1\n",
+        encoding="utf-8",
+    )
+
+    # Rust Cargo.lock with dependencies and license
+    rs_dir = tmp_path / "rust_svc"
+    rs_dir.mkdir()
+    (rs_dir / "Cargo.lock").write_text(
+        '[[package]]\nname = "axum"\nversion = "0.7.5"\nlicense = "MIT"\n'
+        'dependencies = ["tokio 1.37.0"]\n\n'
+        '[[package]]\nname = "tokio"\nversion = "1.37.0"\nlicense = "MIT"\n',
+        encoding="utf-8",
+    )
+
+    deps = parse_repository_dependencies(tmp_path)
+    by_key = {(d.manifest_file, d.name): d for d in deps}
+
+    root_req = by_key[("pyproject.toml", "requests")]
+    assert root_req.version == "2.31.0"
+    assert root_req.purl == "pkg:pypi/requests@2.31.0"
+    assert root_req.is_unpinned is False
+    assert root_req.license == "Apache-2.0"
+
+    sub_req = by_key[("services/worker/pyproject.toml", "requests")]
+    assert sub_req.version == "2.31.0"
+    assert sub_req.is_unpinned is False
+
+    orphan = by_key[("pyproject.toml", "orphan-lib")]
+    assert orphan.version == ""
+    assert orphan.is_unpinned is True
+
+    uv_req = by_key[("uv.lock", "requests")]
+    assert uv_req.depends_on == ["pkg:pypi/urllib3@2.2.1"]
+
+    js_exp = by_key[("web/package.json", "express")]
+    assert js_exp.version == "4.19.2"
+    assert js_exp.is_unpinned is False
+    assert by_key[("web/package.json", "unpinned-js")].is_unpinned is True
+
+    lock_exp = by_key[("web/package-lock.json", "express")]
+    assert lock_exp.depends_on == ["pkg:npm/debug@2.6.9", "pkg:npm/ms@2.0.0"]
+
+    pnpm_fast = by_key[("pnpm_pkg/pnpm-lock.yaml", "fastify")]
+    assert pnpm_fast.depends_on == ["pkg:npm/avvio@8.2.1"]
+
+    cargo_axum = by_key[("rust_svc/Cargo.lock", "axum")]
+    assert cargo_axum.license == "MIT"
+    assert cargo_axum.depends_on == ["pkg:cargo/tokio@1.37.0"]
+
+
+def test_nine_ecosystem_runtime_reachability(tmp_path: Path) -> None:
+    (tmp_path / "main.go").write_text(
+        "package main\n"
+        "import (\n"
+        '\t"fmt"\n'
+        '\t"github.com/gin-gonic/gin"\n'
+        ")\n"
+        "func main() { fmt.Println(gin.Mode()) }\n",
+        encoding="utf-8",
+    )
+    (tmp_path / "main.rs").write_text(
+        "extern crate tokio;\nuse serde_json::Value;\nfn main() {}\n",
+        encoding="utf-8",
+    )
+    (tmp_path / "app.rb").write_text(
+        "require 'rails'\nrequire \"rack/cors\"\n",
+        encoding="utf-8",
+    )
+    (tmp_path / "index.php").write_text(
+        "<?php\n"
+        "use Monolog\\Logger;\n"
+        "use Illuminate\\Support\\Str;\n"
+        "use Symfony\\Component\\Yaml\\Yaml;\n",
+        encoding="utf-8",
+    )
+    (tmp_path / "router.ex").write_text(
+        "defmodule MyWeb.Router do\n  use Phoenix.Router\n  alias Jason\nend\n",
+        encoding="utf-8",
+    )
+    (tmp_path / "comment_only.go").write_text(
+        'package other\n// "github.com/unused/pkg"\nvar s = "github.com/unused/pkg"\n',
+        encoding="utf-8",
+    )
+
+    def _dep(
+        name: str, ver: str, eco: str, purl: str, manifest: str, line: int
+    ) -> DependencyRecord:
+        return DependencyRecord(
+            name=name,
+            version=ver,
+            ecosystem=eco,
+            purl=purl,
+            manifest_file=manifest,
+            line=line,
+        )
+
+    deps = [
+        _dep(
+            "github.com/gin-gonic/gin",
+            "1.9.1",
+            "golang",
+            "pkg:golang/github.com/gin-gonic/gin@1.9.1",
+            "go.mod",
+            1,
+        ),
+        _dep(
+            "github.com/unused/pkg",
+            "0.1.0",
+            "golang",
+            "pkg:golang/github.com/unused/pkg@0.1.0",
+            "go.mod",
+            2,
+        ),
+        _dep("serde-json", "1.0.114", "cargo", "pkg:cargo/serde-json@1.0.114", "Cargo.toml", 1),
+        _dep("tokio", "1.37.0", "cargo", "pkg:cargo/tokio@1.37.0", "Cargo.toml", 2),
+        _dep("rails", "7.1.3", "gem", "pkg:gem/rails@7.1.3", "Gemfile", 1),
+        _dep("rack-cors", "2.0.1", "gem", "pkg:gem/rack-cors@2.0.1", "Gemfile", 2),
+        _dep(
+            "monolog/monolog",
+            "3.5.0",
+            "composer",
+            "pkg:composer/monolog/monolog@3.5.0",
+            "composer.json",
+            1,
+        ),
+        _dep(
+            "laravel/framework",
+            "11.0.0",
+            "composer",
+            "pkg:composer/laravel/framework@11.0.0",
+            "composer.json",
+            2,
+        ),
+        _dep(
+            "symfony/yaml",
+            "7.0.0",
+            "composer",
+            "pkg:composer/symfony/yaml@7.0.0",
+            "composer.json",
+            3,
+        ),
+        _dep("phoenix", "1.7.11", "hex", "pkg:hex/phoenix@1.7.11", "mix.exs", 1),
+        _dep("jason", "1.4.1", "hex", "pkg:hex/jason@1.4.1", "mix.exs", 2),
+    ]
+
+    def handler(request: httpx.Request) -> httpx.Response:
+        body = json.loads(request.content.decode("utf-8"))
+        return httpx.Response(
+            200,
+            json={
+                "results": [
+                    {
+                        "vulns": [
+                            {
+                                "id": f"CVE-2026-90{i:02d}",
+                                "severity": [{"type": "CVSS_V3", "score": "7.2"}],
+                            }
+                        ]
+                    }
+                    for i, _ in enumerate(body["queries"], start=1)
+                ]
+            },
+        )
+
+    vulns = scan_dependencies_with_osv(
+        deps,
+        repo_dir=tmp_path,
+        transport=httpx.MockTransport(handler),
+    )
+    reach_by_pkg = {v.package: v.reachability for v in vulns}
+    assert reach_by_pkg["github.com/gin-gonic/gin"] == "REACHABLE_FROM_RUNTIME"
+    assert reach_by_pkg["github.com/unused/pkg"] == "UNREACHABLE_DORMANT"
+    assert reach_by_pkg["serde-json"] == "REACHABLE_FROM_RUNTIME"
+    assert reach_by_pkg["tokio"] == "REACHABLE_FROM_RUNTIME"
+    assert reach_by_pkg["rails"] == "REACHABLE_FROM_RUNTIME"
+    assert reach_by_pkg["rack-cors"] == "REACHABLE_FROM_RUNTIME"
+    assert reach_by_pkg["monolog/monolog"] == "REACHABLE_FROM_RUNTIME"
+    assert reach_by_pkg["laravel/framework"] == "REACHABLE_FROM_RUNTIME"
+    assert reach_by_pkg["symfony/yaml"] == "REACHABLE_FROM_RUNTIME"
+    assert reach_by_pkg["phoenix"] == "REACHABLE_FROM_RUNTIME"
+    assert reach_by_pkg["jason"] == "REACHABLE_FROM_RUNTIME"
+
+
+def test_secret_scanner_context_scope_suppressions_priority_and_patterns(tmp_path: Path) -> None:
+    aws_key = "AKIA" + "7Z6Y5X4W3V2U1T0S"
+    openai_proj = "sk-proj-" + "aB3cD6eF_9gH2iJ-5kL8mN1oP4qR7s"
+    anthropic_key = "sk-ant-" + "api03-AbCdEfGhIjKlMnOpQrStUv_123"
+    gcp_key = "AIza" + "SyAbCdEfGhIjKlMnOpQrStUvWxYz1234567"
+    gh_oauth = "gho_" + "1234567890AbCdEfGhIjKlMnOpQr"
+    gh_user = "ghu_" + "AbCdEfGhIjKlMnOpQr1234567890"
+    gh_server = "ghs_" + "ZyXwVuTsRqPoNmLkJiHg98765432"
+    gh_refresh = "ghr_" + "QrStUvWxYzAbCdEfGhIj01234567"
+
+    # Context scopes
+    (tmp_path / "src").mkdir()
+    (tmp_path / "src" / "service.py").write_text(
+        f'OPENAI = "{openai_proj}"\n'
+        f'ANTHROPIC = "{anthropic_key}"\n'
+        f'GCP = "{gcp_key}"\n'
+        f'SUPPRESSED = "{aws_key}"  # atruss:ignore\n'
+        f'RULE_SUPPRESSED = "{aws_key}"  # atruss:ignore ATRUSS-SEC-001\n'
+        f'NOT_SUPPRESSED = "{aws_key}"  # atruss:ignore ATRUSS-SEC-002\n',
+        encoding="utf-8",
+    )
+    (tmp_path / "src" / "client.ts").write_text(
+        f'const tok = "{gh_oauth}"; // atruss:ignore ATRUSS-SEC-002\n'
+        f'const userTok = "{gh_user}";\n'
+        f'const srvTok = "{gh_server}";\n'
+        f'const refTok = "{gh_refresh}";\n',
+        encoding="utf-8",
+    )
+    wf_dir = tmp_path / ".github" / "workflows"
+    wf_dir.mkdir(parents=True)
+    (wf_dir / "deploy.yml").write_text(f"env:\n  AWS_ACCESS_KEY_ID: {aws_key}\n", encoding="utf-8")
+
+    iac_dir = tmp_path / "terraform"
+    iac_dir.mkdir()
+    (iac_dir / "main.tf").write_text(f'aws_key = "{aws_key}"\n', encoding="utf-8")
+
+    test_dir = tmp_path / "tests" / "fixtures"
+    test_dir.mkdir(parents=True)
+    (test_dir / "creds.py").write_text(f'TOKEN = "{aws_key}"\n', encoding="utf-8")
+
+    docs_dir = tmp_path / "docs"
+    docs_dir.mkdir()
+    (docs_dir / "guide.md").write_text(f"Never commit {aws_key}\n", encoding="utf-8")
+
+    (tmp_path / ".env.example").write_text(f"AWS_KEY={aws_key}\n", encoding="utf-8")
+
+    # .atrussignore suppresses ignored_dir and specific file
+    sup_dir = tmp_path / "vendor_ignored"
+    sup_dir.mkdir()
+    (sup_dir / "secret.py").write_text(f'KEY = "{aws_key}"\n', encoding="utf-8")
+    (tmp_path / ".atrussignore").write_text("vendor_ignored/\n", encoding="utf-8")
+
+    findings = scan_repository_secrets(tmp_path)
+    scopes_by_file = {f.file_source: f.context_scope for f in findings}
+
+    assert scopes_by_file["src/service.py"] == "PRODUCTION"
+    assert scopes_by_file["src/client.ts"] == "PRODUCTION"
+    assert scopes_by_file[".github/workflows/deploy.yml"] == "CI_WORKFLOW"
+    assert scopes_by_file["terraform/main.tf"] == "IAC_CONFIG"
+    assert scopes_by_file["tests/fixtures/creds.py"] == "TEST_FIXTURE"
+    assert scopes_by_file["docs/guide.md"] == "DOCUMENTATION"
+    assert scopes_by_file[".env.example"] == "EXAMPLE"
+    assert "vendor_ignored/secret.py" not in scopes_by_file
+
+    svc_findings = [f for f in findings if f.file_source == "src/service.py"]
+    assert [f.start_line for f in svc_findings] == [1, 2, 3, 6]
+    assert {f.type for f in svc_findings[:3]} == {
+        "API_SECRET_KEY",
+        "ANTHROPIC_API_KEY",
+        "GCP_API_KEY",
+    }
+
+    ts_findings = [f for f in findings if f.file_source == "src/client.ts"]
+    assert [f.start_line for f in ts_findings] == [2, 3, 4]
+
+    # Priority scanning: early doc/test files must not starve .env/.github/config/src
+    prio_dir = tmp_path / "priority_repo"
+    (prio_dir / "aaa_docs").mkdir(parents=True)
+    for i in range(10):
+        (prio_dir / "aaa_docs" / f"doc_{i:02d}.md").write_text(f"Note {i}\n", encoding="utf-8")
+    (prio_dir / "a_tests").mkdir()
+    for i in range(10):
+        (prio_dir / "a_tests" / f"test_{i:02d}.py").write_text(f"x = {i}\n", encoding="utf-8")
+    (prio_dir / ".env.prod").write_text(f"AWS_KEY={aws_key}\n", encoding="utf-8")
+    wf_ci_dir = prio_dir / ".github" / "workflows"
+    wf_ci_dir.mkdir(parents=True)
+    (wf_ci_dir / "ci.yml").write_text(f"KEY: {aws_key}\n", encoding="utf-8")
+    (prio_dir / "config").mkdir()
+    (prio_dir / "config" / "app.yml").write_text(f"key: {aws_key}\n", encoding="utf-8")
+    (prio_dir / "src").mkdir()
+    (prio_dir / "src" / "main.py").write_text(f'K = "{aws_key}"\n', encoding="utf-8")
+
+    prio_findings = scan_repository_secrets(prio_dir, max_scan_files=4)
+    assert {f.file_source for f in prio_findings} == {
+        ".env.prod",
+        ".github/workflows/ci.yml",
+        "config/app.yml",
+        "src/main.py",
+    }
+
+
+def test_cyclonedx_16_sbom_depends_on_and_github_actions() -> None:
+    deps = [
+        DependencyRecord(
+            name="requests",
+            version="2.31.0",
+            ecosystem="PyPI",
+            purl="pkg:pypi/requests@2.31.0",
+            manifest_file="uv.lock",
+            line=10,
+            is_direct=True,
+            license="Apache-2.0",
+            depends_on=["pkg:pypi/urllib3@2.2.1", "pkg:pypi/requests@2.31.0", "certifi"],
+        ),
+        DependencyRecord(
+            name="urllib3",
+            version="2.2.1",
+            ecosystem="PyPI",
+            purl="pkg:pypi/urllib3@2.2.1",
+            manifest_file="uv.lock",
+            line=20,
+            is_direct=False,
+            license="MIT OR Apache-2.0",
+        ),
+        DependencyRecord(
+            name="certifi",
+            version="2024.2.2",
+            ecosystem="PyPI",
+            purl="pkg:pypi/certifi@2024.2.2",
+            manifest_file="uv.lock",
+            line=30,
+            is_direct=False,
+            license="MPL-2.0",
+        ),
+    ]
+    workflows = [
+        {
+            "path": ".github/workflows/ci.yml",
+            "jobs": {
+                "build": {
+                    "steps": [
+                        {"uses": "actions/checkout@v4"},
+                        {"uses": "github/codeql-action/analyze@v3"},
+                        {"uses": "./.github/actions/local"},
+                        {"uses": "docker://alpine:3.19"},
+                    ]
+                },
+                "reuse": {
+                    "uses": "acme/shared-ci/.github/workflows/lint.yml@main",
+                },
+            },
+        }
+    ]
+
+    sbom_no_wf = build_cyclonedx_sbom("acme/app", "abc123", deps, [])
+    dep_map_no_wf = {entry["ref"]: entry["dependsOn"] for entry in sbom_no_wf["dependencies"]}
+    assert dep_map_no_wf["pkg:pypi/requests@2.31.0"] == [
+        "pkg:pypi/certifi@2024.2.2",
+        "pkg:pypi/urllib3@2.2.1",
+    ]
+    comp_licenses = {
+        c["bom-ref"]: c.get("licenses") for c in sbom_no_wf["components"]
+    }
+    assert comp_licenses["pkg:pypi/requests@2.31.0"] == [{"license": {"id": "Apache-2.0"}}]
+    assert comp_licenses["pkg:pypi/urllib3@2.2.1"] == [{"license": {"name": "MIT OR Apache-2.0"}}]
+
+    sbom_a = build_cyclonedx_sbom("acme/app", "abc123", deps, [], workflows=workflows)
+    sbom_b = build_cyclonedx_sbom(
+        "acme/app", "abc123", list(reversed(deps)), [], workflows=workflows
+    )
+    assert sbom_a == sbom_b
+
+    action_refs = {
+        c["purl"]
+        for c in sbom_a["components"]
+        if c["purl"].startswith("pkg:githubactions/")
+    }
+    assert action_refs == {
+        "pkg:githubactions/actions/checkout@v4",
+        "pkg:githubactions/github/codeql-action/analyze@v3",
+        "pkg:githubactions/acme/shared-ci/.github/workflows/lint.yml@main",
+    }
+    root_deps = next(
+        d["dependsOn"]
+        for d in sbom_a["dependencies"]
+        if d["ref"] == "pkg:github/acme/app@abc123"
+    )
+    assert "pkg:githubactions/actions/checkout@v4" in root_deps
+    assert sbom_a["serialNumber"] != sbom_no_wf["serialNumber"]
+

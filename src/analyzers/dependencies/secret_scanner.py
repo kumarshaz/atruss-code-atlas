@@ -103,17 +103,96 @@ _HIGH_CONFIDENCE_PATTERNS: tuple[tuple[str, str, str, re.Pattern[str], str], ...
         "ATRUSS-SEC-002",
         "GITHUB_TOKEN",
         "CRITICAL",
-        re.compile(r"\b(ghp_[A-Za-z0-9]{20,}|github_pat_[A-Za-z0-9_]{20,})\b"),
+        re.compile(r"\b(gh[pousr]_[A-Za-z0-9]{20,}|github_pat_[A-Za-z0-9_]{20,})\b"),
         "Potential hardcoded GitHub Personal Access Token detected.",
     ),
     (
         "ATRUSS-SEC-003",
         "API_SECRET_KEY",
         "CRITICAL",
-        re.compile(r"\b(sk-(?:proj-)?[A-Za-z0-9]{20,})\b"),
+        re.compile(r"\b(sk-(?!ant-)(?:proj-)?[A-Za-z0-9_-]{20,})\b"),
         "Potential hardcoded API secret key (`sk-...`) detected.",
     ),
+    (
+        "ATRUSS-SEC-003",
+        "ANTHROPIC_API_KEY",
+        "CRITICAL",
+        re.compile(r"\b(sk-ant-[A-Za-z0-9_-]{20,})\b"),
+        "Potential hardcoded Anthropic API key (`sk-ant-...`) detected.",
+    ),
+    (
+        "ATRUSS-SEC-003",
+        "GCP_API_KEY",
+        "CRITICAL",
+        re.compile(r"\b(AIza[0-9A-Za-z_-]{35})\b"),
+        "Potential hardcoded Google/GCP API key (`AIza...`) detected.",
+    ),
 )
+
+_INLINE_IGNORE_RE = re.compile(
+    r"(?:#|//|<!--|/\*)\s*atruss:ignore(?:\s+([A-Za-z0-9_.,-]+))?",
+    re.IGNORECASE,
+)
+
+_TEST_DIR_SEGMENTS = frozenset({
+    "test",
+    "tests",
+    "__tests__",
+    "spec",
+    "specs",
+    "fixtures",
+    "fixture",
+    "testdata",
+    "test_data",
+    "mocks",
+    "mock",
+    "__mocks__",
+    "e2e",
+})
+_DOC_DIR_SEGMENTS = frozenset({"docs", "doc", "documentation", "wiki", "adr", "rfcs"})
+_EXAMPLE_DIR_SEGMENTS = frozenset({"example", "examples", "sample", "samples", "demo", "demos"})
+_IAC_DIR_SEGMENTS = frozenset({
+    "terraform",
+    "tf",
+    "infra",
+    "infrastructure",
+    "iac",
+    "k8s",
+    "kubernetes",
+    "helm",
+    "charts",
+    "deploy",
+    "deployment",
+    "manifests",
+    "ansible",
+    "pulumi",
+    "cdk",
+    "bicep",
+    "cloudformation",
+})
+_CI_FILENAMES = frozenset({
+    ".gitlab-ci.yml",
+    ".gitlab-ci.yaml",
+    "azure-pipelines.yml",
+    "azure-pipelines.yaml",
+    "jenkinsfile",
+    ".travis.yml",
+    "bitbucket-pipelines.yml",
+    "cloudbuild.yaml",
+    "cloudbuild.yml",
+})
+_IAC_FILENAMES = frozenset({
+    "dockerfile",
+    "compose.yml",
+    "compose.yaml",
+    "chart.yaml",
+    "kustomization.yaml",
+    "kustomization.yml",
+})
+_DOC_EXTENSIONS = frozenset({".md", ".mdx", ".rst", ".adoc"})
+_IAC_EXTENSIONS = frozenset({".tf", ".tfvars", ".hcl", ".bicep"})
+_HIGH_RISK_CONFIG_NAMES = frozenset({".env", ".npmrc", ".pypirc", ".netrc"})
+_HIGH_RISK_CONFIG_EXTENSIONS = frozenset({".env", ".pem", ".key", ".p12", ".pfx"})
 
 _PRIVATE_KEY_BEGIN_RE = re.compile(
     r"-----BEGIN (?:RSA |EC |OPENSSH )?PRIVATE KEY-----"
@@ -316,7 +395,112 @@ def _redact_secret_in_line(line: str, secret: str) -> str:
     return redacted_line
 
 
-def _is_scannable_file(path: Path) -> bool:
+def classify_secret_context_scope(rel_path: str) -> str:
+    """Classify path into PRODUCTION/CI_WORKFLOW/IAC_CONFIG/TEST_FIXTURE/DOCUMENTATION/EXAMPLE."""
+    norm = rel_path.replace("\\", "/").lower()
+    while norm.startswith("./"):
+        norm = norm[2:]
+    norm = norm.lstrip("/")
+    parts = [p for p in norm.split("/") if p]
+    if not parts:
+        return "PRODUCTION"
+    filename = parts[-1]
+    dir_parts = set(parts[:-1])
+    suffix = Path(filename).suffix
+
+    # 1. Explicit example/sample/template files and example directories
+    if (
+        filename.endswith((".example", ".sample", ".template", ".dist"))
+        or ".example." in filename
+        or ".sample." in filename
+        or ".template." in filename
+        or (dir_parts & _EXAMPLE_DIR_SEGMENTS)
+    ):
+        return "EXAMPLE"
+
+    # 2. Tests and fixtures
+    if (
+        (dir_parts & _TEST_DIR_SEGMENTS)
+        or filename.startswith(("test_", "fixture_", "fixtures_"))
+        or filename == "conftest.py"
+        or bool(re.search(r"(?:_test|\.test|\.spec)\.[a-z0-9]+$", filename))
+    ):
+        return "TEST_FIXTURE"
+
+    # 3. CI/CD workflows
+    if (
+        norm.startswith(
+            (".github/workflows/", ".github/actions/", ".circleci/", ".buildkite/", ".gitlab/")
+        )
+        or filename in _CI_FILENAMES
+    ):
+        return "CI_WORKFLOW"
+
+    # 4. IaC and container configs
+    if (
+        (dir_parts & _IAC_DIR_SEGMENTS)
+        or filename in _IAC_FILENAMES
+        or filename.startswith(("dockerfile", "docker-compose", "values."))
+        or suffix in _IAC_EXTENSIONS
+    ):
+        return "IAC_CONFIG"
+
+    # 5. Documentation
+    if (
+        (dir_parts & _DOC_DIR_SEGMENTS)
+        or suffix in _DOC_EXTENSIONS
+        or (suffix == ".txt" and not filename.startswith(".env"))
+    ):
+        return "DOCUMENTATION"
+
+    return "PRODUCTION"
+
+
+def _scan_priority(rel_path: str, context_scope: str) -> int:
+    """Lower value scans earlier so max_scan_files never drops high-risk files."""
+    norm = rel_path.replace("\\", "/").lower()
+    while norm.startswith("./"):
+        norm = norm[2:]
+    norm = norm.lstrip("/")
+    parts = [p for p in norm.split("/") if p]
+    filename = parts[-1] if parts else norm
+    dir_parts = set(parts[:-1])
+    suffix = Path(filename).suffix
+
+    if (
+        filename in _HIGH_RISK_CONFIG_NAMES
+        or filename.startswith(".env.")
+        or suffix in _HIGH_RISK_CONFIG_EXTENSIONS
+    ) and context_scope not in {"TEST_FIXTURE", "DOCUMENTATION", "EXAMPLE"}:
+        return 0
+    if context_scope in {"CI_WORKFLOW", "IAC_CONFIG"} or (
+        "config" in dir_parts and context_scope == "PRODUCTION"
+    ):
+        return 1
+    if context_scope == "PRODUCTION":
+        return 2
+    if context_scope == "EXAMPLE":
+        return 3
+    if context_scope == "TEST_FIXTURE":
+        return 4
+    return 5
+
+
+def _is_line_suppressed(line: str, rule_id: str, sec_type: str = "") -> bool:
+    """Return True if an inline `# atruss:ignore` / `// atruss:ignore` suppresses the finding."""
+    match = _INLINE_IGNORE_RE.search(line)
+    if not match:
+        return False
+    raw_rules = match.group(1)
+    if not raw_rules:
+        return True
+    tokens = {tok.strip().upper() for tok in re.split(r"[,;]+", raw_rules) if tok.strip()}
+    if not tokens:
+        return True
+    return rule_id.upper() in tokens or (bool(sec_type) and sec_type.upper() in tokens)
+
+
+def _is_cheaply_scannable(path: Path) -> bool:
     low_name = path.name.lower()
     if low_name in _LOCKFILE_NAMES:
         return False
@@ -327,6 +511,15 @@ def _is_scannable_file(path: Path) -> bool:
     try:
         if path.stat().st_size > _MAX_SCAN_BYTES:
             return False
+    except OSError:
+        return False
+    return True
+
+
+def _is_scannable_file(path: Path) -> bool:
+    if not _is_cheaply_scannable(path):
+        return False
+    try:
         with path.open("rb") as fh:
             head = fh.read(8192)
         if b"\x00" in head:
@@ -336,7 +529,13 @@ def _is_scannable_file(path: Path) -> bool:
     return True
 
 
-def _scan_file_lines(rel_path: str, text: str) -> list[SecretFinding]:
+def _scan_file_lines(
+    rel_path: str,
+    text: str,
+    *,
+    context_scope: str | None = None,
+) -> list[SecretFinding]:
+    scope = context_scope or classify_secret_context_scope(rel_path)
     lines = text.splitlines()
     findings: list[SecretFinding] = []
     private_key_lines: set[int] = set()
@@ -356,19 +555,21 @@ def _scan_file_lines(rel_path: str, text: str) -> list[SecretFinding]:
                 j += 1
             for ln in range(line_no, end_line + 1):
                 private_key_lines.add(ln)
-            findings.append(
-                SecretFinding(
-                    rule_id="ATRUSS-SEC-004",
-                    type="PRIVATE_KEY",
-                    severity="CRITICAL",
-                    file_source=rel_path,
-                    start_line=line_no,
-                    end_line=end_line,
-                    redacted_snippet="-----BEGIN ... PRIVATE KEY----- [REDACTED]",
-                    entropy=round(shannon_entropy(line), 4),
-                    message="Private key material header detected.",
+            if not _is_line_suppressed(line, "ATRUSS-SEC-004", "PRIVATE_KEY"):
+                findings.append(
+                    SecretFinding(
+                        rule_id="ATRUSS-SEC-004",
+                        type="PRIVATE_KEY",
+                        severity="CRITICAL",
+                        file_source=rel_path,
+                        start_line=line_no,
+                        end_line=end_line,
+                        redacted_snippet="-----BEGIN ... PRIVATE KEY----- [REDACTED]",
+                        entropy=round(shannon_entropy(line), 4),
+                        context_scope=scope,
+                        message="Private key material header detected.",
+                    )
                 )
-            )
             idx = end_line
             continue
         idx += 1
@@ -387,6 +588,8 @@ def _scan_file_lines(rel_path: str, text: str) -> list[SecretFinding]:
                 if _is_placeholder(secret_val) or _is_placeholder(key_ctx):
                     continue
                 matched_tokens_on_line.add(secret_val)
+                if _is_line_suppressed(line, rule_id, sec_type):
+                    continue
                 findings.append(
                     SecretFinding(
                         rule_id=rule_id,
@@ -397,6 +600,7 @@ def _scan_file_lines(rel_path: str, text: str) -> list[SecretFinding]:
                         end_line=idx,
                         redacted_snippet=_redact_secret_in_line(line, secret_val),
                         entropy=round(shannon_entropy(secret_val), 4),
+                        context_scope=scope,
                         message=message,
                     )
                 )
@@ -426,6 +630,8 @@ def _scan_file_lines(rel_path: str, text: str) -> list[SecretFinding]:
                 ent = shannon_entropy(secret_val)
                 if ent > _ENTROPY_THRESHOLD:
                     matched_tokens_on_line.add(secret_val)
+                    if _is_line_suppressed(line, "ATRUSS-SEC-005", "HIGH_ENTROPY_SECRET"):
+                        continue
                     findings.append(
                         SecretFinding(
                             rule_id="ATRUSS-SEC-005",
@@ -436,6 +642,7 @@ def _scan_file_lines(rel_path: str, text: str) -> list[SecretFinding]:
                             end_line=idx,
                             redacted_snippet=_redact_secret_in_line(line, secret_val),
                             entropy=round(ent, 4),
+                            context_scope=scope,
                             message=(
                                 f"High-entropy credential candidate (H={ent:.2f} > 4.5) detected."
                             ),
@@ -445,11 +652,17 @@ def _scan_file_lines(rel_path: str, text: str) -> list[SecretFinding]:
     return findings
 
 
-def scan_repository_secrets(repo_dir: Path) -> list[SecretFinding]:
+def scan_repository_secrets(
+    repo_dir: Path,
+    *,
+    max_scan_files: int = 2000,
+) -> list[SecretFinding]:
     """
     Scan source and configuration files inside `repo_dir` for hardcoded secrets
-    and high-entropy credentials while honoring `.gitignore`, skip directories,
-    lockfiles, binaries, and placeholder patterns.
+    and high-entropy credentials while honoring `.gitignore`, `.atrussignore`,
+    inline `atruss:ignore` comments, skip directories, lockfiles, binaries, and
+    placeholder patterns. High-risk config/workflow/IaC/source files are scanned
+    before tests and docs so `max_scan_files` never silently drops them.
     """
     if not repo_dir.exists() or not repo_dir.is_dir():
         return []
@@ -459,15 +672,17 @@ def scan_repository_secrets(repo_dir: Path) -> list[SecretFinding]:
     if root_gitignore.is_file():
         root_rules.extend(_parse_gitignore_file(root_gitignore, ""))
 
+    atruss_ignore_rules: list[_GitIgnoreRule] = []
+    root_atrussignore = repo_dir / ".atrussignore"
+    if root_atrussignore.is_file():
+        atruss_ignore_rules.extend(_parse_gitignore_file(root_atrussignore, ""))
+
     rules_by_dir: dict[str, list[_GitIgnoreRule]] = {"": root_rules}
     has_negation = any(r.negated for r in root_rules)
-    findings: list[SecretFinding] = []
-    scanned_files = 0
-    max_scan_files = 2000
+    has_atruss_negation = any(r.negated for r in atruss_ignore_rules)
 
+    candidates: list[tuple[int, str, str, Path]] = []
     for root, dirnames, filenames in os.walk(repo_dir):
-        if scanned_files >= max_scan_files:
-            break
         root_path = Path(root)
         rel_root = root_path.relative_to(repo_dir)
         rel_root_posix = "" if rel_root == Path(".") else rel_root.as_posix()
@@ -493,26 +708,41 @@ def scan_repository_secrets(repo_dir: Path) -> list[SecretFinding]:
             d_rel = f"{rel_root_posix}/{d}" if rel_root_posix else d
             if not has_negation and _is_gitignored(d_rel, True, local_rules):
                 continue
+            if not has_atruss_negation and _is_gitignored(d_rel, True, atruss_ignore_rules):
+                continue
             kept_dirs.append(d)
         dirnames[:] = kept_dirs
 
         for fname in sorted(filenames):
-            if scanned_files >= max_scan_files:
-                break
-            if fname == ".gitignore":
+            if fname in {".gitignore", ".atrussignore"}:
                 continue
             fpath = root_path / fname
             rel_posix = f"{rel_root_posix}/{fname}" if rel_root_posix else fname
             if _is_gitignored(rel_posix, False, local_rules):
                 continue
-            if not _is_scannable_file(fpath):
+            if atruss_ignore_rules and _is_gitignored(rel_posix, False, atruss_ignore_rules):
                 continue
-            scanned_files += 1
-            try:
-                text = fpath.read_text(encoding="utf-8", errors="replace")
-            except OSError:
+            if not _is_cheaply_scannable(fpath):
                 continue
-            findings.extend(_scan_file_lines(rel_posix, text))
+            scope = classify_secret_context_scope(rel_posix)
+            priority = _scan_priority(rel_posix, scope)
+            candidates.append((priority, rel_posix, scope, fpath))
+
+    candidates.sort(key=lambda item: (item[0], item[1]))
+
+    findings: list[SecretFinding] = []
+    scanned_files = 0
+    for _priority, rel_posix, scope, fpath in candidates:
+        if scanned_files >= max_scan_files:
+            break
+        if not _is_scannable_file(fpath):
+            continue
+        scanned_files += 1
+        try:
+            text = fpath.read_text(encoding="utf-8", errors="replace")
+        except OSError:
+            continue
+        findings.extend(_scan_file_lines(rel_posix, text, context_scope=scope))
 
     return sorted(
         findings,

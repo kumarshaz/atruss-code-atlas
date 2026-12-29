@@ -8,6 +8,7 @@ import re
 import tempfile
 from pathlib import Path
 from typing import Any
+from urllib.parse import quote
 
 import httpx
 
@@ -19,9 +20,17 @@ logger = logging.getLogger(__name__)
 OSV_API_BASE = "https://api.osv.dev"
 OSV_QUERYBATCH_PATH = "/v1/querybatch"
 OSV_QUERYBATCH_URL = f"{OSV_API_BASE}{OSV_QUERYBATCH_PATH}"
+OSV_VULNS_PATH = "/v1/vulns"
+OSV_VULNS_CACHE_FILENAME = "osv_vulns_cache.json"
 MAX_OSV_BATCH_SIZE = 500
 
 _VALID_SEVERITIES = frozenset({"CRITICAL", "HIGH", "MEDIUM", "LOW"})
+_SEVERITY_RANK: dict[str, int] = {"CRITICAL": 4, "HIGH": 3, "MEDIUM": 2, "LOW": 1}
+_REACHABILITY_RANK: dict[str, int] = {
+    "REACHABLE_FROM_RUNTIME": 3,
+    "REACHABLE_FROM_CI": 2,
+    "UNREACHABLE_DORMANT": 1,
+}
 
 _PYPI_IMPORT_ALIASES: dict[str, tuple[str, ...]] = {
     "pyyaml": ("yaml",),
@@ -34,6 +43,10 @@ _PYPI_IMPORT_ALIASES: dict[str, tuple[str, ...]] = {
     "python-dateutil": ("dateutil",),
     "attrs": ("attr", "attrs"),
     "pycryptodome": ("Crypto",),
+}
+
+_COMPOSER_IMPORT_ALIASES: dict[str, tuple[str, ...]] = {
+    "laravel/framework": ("illuminate", "laravel"),
 }
 
 _SOURCE_EXTENSIONS: dict[str, frozenset[str]] = {
@@ -206,7 +219,53 @@ def _extract_vuln_id(vuln: dict[str, Any]) -> str:
     return str(aliases[0]).strip() if aliases else "OSV-UNKNOWN"
 
 
+def _extract_aliases(vuln: dict[str, Any], vuln_id: str) -> list[str]:
+    raw_aliases = vuln.get("aliases", []) or []
+    if not isinstance(raw_aliases, list):
+        return []
+    cleaned = {
+        str(a).strip()
+        for a in raw_aliases
+        if isinstance(a, str) and str(a).strip() and str(a).strip() != vuln_id
+    }
+    return sorted(cleaned)
+
+
+def _needs_hydration(vuln: dict[str, Any]) -> bool:
+    """Return True when an OSV record is a minimal stub lacking rich advisory details."""
+    raw_id = str(vuln.get("id") or "").strip()
+    if not raw_id:
+        return False
+    if vuln.get("severity"):
+        return False
+    if isinstance(vuln.get("summary"), str) and vuln["summary"].strip():
+        return False
+    if isinstance(vuln.get("details"), str) and vuln["details"].strip():
+        return False
+    if isinstance(vuln.get("affected"), list) and vuln["affected"]:
+        return False
+    for container_key in ("database_specific", "ecosystem_specific"):
+        container = vuln.get(container_key)
+        if isinstance(container, dict) and _normalize_severity_label(container.get("severity")):
+            return False
+    return True
+
+
+def _has_concrete_version(dep: DependencyRecord) -> bool:
+    """Return True only if dep carries a concrete version or a PURL with @version."""
+    if dep.version and dep.version.strip():
+        return True
+    if dep.purl:
+        tail = dep.purl.rsplit("/", 1)[-1]
+        if "@" in tail:
+            ver_part = tail.rsplit("@", 1)[-1].strip()
+            return bool(ver_part)
+    return False
+
+
 def _build_osv_query(dep: DependencyRecord) -> dict[str, Any] | None:
+    if not _has_concrete_version(dep):
+        return None
     if dep.purl:
         tail = dep.purl.rsplit("/", 1)[-1]
         has_purl_ver = "@" in tail
@@ -398,6 +457,142 @@ class OSVBatchClient:
                 await client.aclose()
         return all_results
 
+    @property
+    def vulns_cache_path(self) -> Path | None:
+        if self.cache_path is None:
+            return None
+        return self.cache_path.parent / OSV_VULNS_CACHE_FILENAME
+
+    def load_vulns_cache(self) -> dict[str, dict[str, Any]]:
+        path = self.vulns_cache_path
+        if path is None or not path.exists():
+            return {}
+        try:
+            data = json.loads(path.read_text(encoding="utf-8"))
+        except (OSError, json.JSONDecodeError):
+            return {}
+        if not isinstance(data, dict):
+            return {}
+        return {
+            k: v
+            for k, v in data.items()
+            if isinstance(k, str) and isinstance(v, dict)
+        }
+
+    def save_vulns_cache(self, cache: dict[str, dict[str, Any]]) -> None:
+        path = self.vulns_cache_path
+        if path is None:
+            return
+        try:
+            path.parent.mkdir(parents=True, exist_ok=True)
+            merged = {**self.load_vulns_cache(), **cache}
+            sorted_payload = {k: merged[k] for k in sorted(merged)}
+            fd, tmp_name = tempfile.mkstemp(
+                prefix=".osv_vulns_cache_",
+                suffix=".tmp",
+                dir=str(path.parent),
+            )
+            tmp_path = Path(tmp_name)
+            try:
+                with os.fdopen(fd, "w", encoding="utf-8") as handle:
+                    handle.write(json.dumps(sorted_payload, indent=2, sort_keys=True) + "\n")
+                os.replace(tmp_path, path)
+            except Exception:
+                tmp_path.unlink(missing_ok=True)
+                raise
+        except OSError as exc:
+            logger.warning("Failed to write OSV vulns cache %s: %s", path, exc)
+
+    def _get_vuln_sync(self, client: httpx.Client, vuln_id: str) -> dict[str, Any] | None:
+        encoded = quote(vuln_id, safe="")
+        try:
+            resp = client.get(f"{OSV_VULNS_PATH}/{encoded}")
+            if resp.status_code == 404:
+                logger.debug("OSV vuln %s not found (404)", vuln_id)
+                return None
+            resp.raise_for_status()
+            payload = resp.json()
+        except (httpx.HTTPError, httpx.InvalidURL, ValueError, RuntimeError) as exc:
+            logger.warning("OSV vuln hydration request failed for %s: %s", vuln_id, exc)
+            return None
+        return payload if isinstance(payload, dict) else None
+
+    def hydrate_vulns(
+        self,
+        vuln_map: dict[str, list[dict[str, Any]]],
+        *,
+        enable_live: bool = False,
+    ) -> dict[str, list[dict[str, Any]]]:
+        """
+        Hydrate minimal `{id, modified}` stubs from `osv_vulns_cache.json` and,
+        when live/transport access is enabled, via `GET /v1/vulns/{id}`.
+        Existing rich inline entries are preserved without overwriting.
+        """
+        if not vuln_map:
+            return {}
+
+        vulns_cache = self.load_vulns_cache()
+        live_allowed = (
+            self.transport is not None
+            or enable_live
+            or os.getenv("ATRUSS_ENABLE_LIVE_OSV") == "1"
+        )
+
+        # Track unique stub IDs that need hydration and whether cache entry is missing/stale
+        to_fetch: set[str] = set()
+        for vulns in vuln_map.values():
+            for raw_vuln in vulns:
+                if not isinstance(raw_vuln, dict) or not _needs_hydration(raw_vuln):
+                    continue
+                vuln_id = str(raw_vuln.get("id") or "").strip()
+                if not vuln_id:
+                    continue
+                stub_mod = str(raw_vuln.get("modified") or "").strip()
+                cached = vulns_cache.get(vuln_id)
+                if cached is None or (
+                    stub_mod and str(cached.get("modified") or "").strip() != stub_mod
+                ):
+                    to_fetch.add(vuln_id)
+
+        if live_allowed and to_fetch:
+            own_client = self._sync_client is None
+            client = self._sync_client or self._create_sync_client()
+            newly_cached: dict[str, dict[str, Any]] = {}
+            try:
+                for vuln_id in sorted(to_fetch):
+                    fetched = self._get_vuln_sync(client, vuln_id)
+                    if fetched is not None:
+                        vulns_cache[vuln_id] = fetched
+                        newly_cached[vuln_id] = fetched
+            finally:
+                if own_client:
+                    client.close()
+            if newly_cached:
+                self.save_vulns_cache(newly_cached)
+
+        hydrated_map: dict[str, list[dict[str, Any]]] = {}
+        for key, vulns in vuln_map.items():
+            merged_list: list[dict[str, Any]] = []
+            for raw_vuln in vulns:
+                if not isinstance(raw_vuln, dict):
+                    continue
+                if not _needs_hydration(raw_vuln):
+                    merged_list.append(raw_vuln)
+                    continue
+                vuln_id = str(raw_vuln.get("id") or "").strip()
+                cached = vulns_cache.get(vuln_id)
+                if cached is not None:
+                    merged = dict(raw_vuln)
+                    for ck, cv in cached.items():
+                        if cv is not None and cv != "" and cv != [] and cv != {}:
+                            merged[ck] = cv
+                    merged_list.append(merged)
+                else:
+                    merged_list.append(raw_vuln)
+            hydrated_map[key] = merged_list
+
+        return hydrated_map
+
     def query_dependencies(
         self,
         dependencies: list[DependencyRecord],
@@ -412,8 +607,9 @@ class OSVBatchClient:
             or os.getenv("ATRUSS_ENABLE_LIVE_OSV") == "1"
         )
 
+        pinned_deps = [dep for dep in dependencies if _has_concrete_version(dep)]
         keyed_queries: dict[str, dict[str, Any]] = {}
-        for dep in dependencies:
+        for dep in pinned_deps:
             key = _cache_key(dep)
             if not key or key in cache or key in keyed_queries:
                 continue
@@ -436,7 +632,7 @@ class OSVBatchClient:
 
         return {
             _cache_key(dep): cache.get(_cache_key(dep), [])
-            for dep in dependencies
+            for dep in pinned_deps
             if _cache_key(dep)
         }
 
@@ -549,6 +745,93 @@ def _is_runtime_reachable(dep: DependencyRecord, runtime_by_ext: dict[str, list[
         maven_re = re.compile("|".join(patterns))
         return any(maven_re.search(txt) for txt in texts)
 
+    if eco == "golang":
+        mod = dep.name.strip()
+        if not mod:
+            return False
+        escaped = re.escape(mod)
+        go_re = re.compile(
+            rf'(?:^\s*import\s+(?:[A-Za-z0-9_.]+\s+)?|^\s*(?:[A-Za-z0-9_.]+\s+)?)"{escaped}(?:/[^"]*)?"',
+            re.MULTILINE,
+        )
+        # Ensure matches inside multi-line import (...) blocks or single-line import statements
+        for txt in texts:
+            if re.search(
+                rf'^\s*import\s+(?:[A-Za-z0-9_.]+\s+)?"{escaped}(?:/[^"]*)?"',
+                txt,
+                re.MULTILINE,
+            ):
+                return True
+            for block in re.findall(r"import\s*\(([^)]*)\)", txt, re.DOTALL):
+                if go_re.search(block):
+                    return True
+        return False
+
+    if eco == "cargo":
+        raw_crate = dep.name.strip()
+        if not raw_crate:
+            return False
+        crate_ident = re.escape(raw_crate.replace("-", "_"))
+        cargo_re = re.compile(
+            rf"(?:\b(?:pub(?:\([^)]*\))?\s+)?use\s+(?:::)?"
+            rf"{crate_ident}(?:::|\s*;|\s+as\b)|\bextern\s+crate\s+{crate_ident}\b)",
+            re.MULTILINE,
+        )
+        return any(cargo_re.search(txt) for txt in texts)
+
+    if eco == "gem":
+        gem_name = dep.name.strip()
+        if not gem_name:
+            return False
+        candidates = {gem_name, gem_name.replace("-", "_"), gem_name.replace("-", "/")}
+        alts = "|".join(re.escape(c) for c in sorted(candidates) if c)
+        gem_re = re.compile(
+            rf"""\brequire(?:_relative)?\s*(?:\(\s*|\s+)['"](?:{alts})(?:/[^'"]*)?['"]""",
+        )
+        return any(gem_re.search(txt) for txt in texts)
+
+    if eco == "composer":
+        raw_name = dep.name.strip()
+        if not raw_name:
+            return False
+        aliases = _COMPOSER_IMPORT_ALIASES.get(raw_name.lower(), ())
+        patterns = []
+        for alias in aliases:
+            patterns.append(rf"\buse\s+\\?{re.escape(alias)}(?:\\|\s*;|\s+as\b)")
+        if "/" in raw_name:
+            vendor, pkg = raw_name.split("/", 1)
+            vendor_pat = re.escape(vendor.replace("-", ""))
+            vendor_sep = re.escape(vendor)
+            pkg_tokens = [re.escape(tok) for tok in re.split(r"[-_]+", pkg) if tok]
+            pkg_pat = r"[_\\-]*".join(pkg_tokens) if pkg_tokens else re.escape(pkg)
+            patterns.append(
+                rf"\buse\s+\\?(?:{vendor_sep}|{vendor_pat})(?:\\[A-Za-z0-9_]+)*\\{pkg_pat}\b"
+            )
+            patterns.append(
+                rf"\buse\s+\\?(?:{vendor_sep}|{vendor_pat})\\(?:\s|\w)"
+                if vendor.lower() == pkg.lower()
+                else rf"\buse\s+\\?(?:{vendor_sep}|{vendor_pat})\\{pkg_pat}\b"
+            )
+        else:
+            patterns.append(rf"\buse\s+\\?{re.escape(raw_name)}\b")
+        comp_re = re.compile("|".join(dict.fromkeys(patterns)), re.IGNORECASE)
+        return any(comp_re.search(txt) for txt in texts)
+
+    if eco == "hex":
+        raw_app = dep.name.strip().lstrip(":")
+        if not raw_app:
+            return False
+        parts = [p for p in re.split(r"[_-]+", raw_app) if p]
+        camel = "".join(p.capitalize() for p in parts)
+        dotted = r"\.".join(re.escape(p) for p in parts)
+        candidates = {raw_app, camel}
+        alts = "|".join([*(re.escape(c) for c in sorted(candidates) if c), dotted])
+        hex_re = re.compile(
+            rf"^\s*(?:alias|import|use|require)\s+(?:{alts})(?:[.,\s]|$)",
+            re.MULTILINE | re.IGNORECASE,
+        )
+        return any(hex_re.search(txt) for txt in texts)
+
     return False
 
 
@@ -591,6 +874,49 @@ def _classify_reachability(
     return "UNREACHABLE_DORMANT"
 
 
+def _merge_vuln_records(existing: VulnerabilityRecord, incoming: VulnerabilityRecord) -> None:
+    """Merge duplicate (id, purl) vulnerability records across manifest files deterministically."""
+    all_manifests = sorted(
+        {
+            m
+            for m in (
+                *existing.manifest_files,
+                existing.manifest_file,
+                *incoming.manifest_files,
+                incoming.manifest_file,
+            )
+            if m
+        }
+    )
+    if all_manifests:
+        first_manifest = all_manifests[0]
+        if incoming.manifest_file == first_manifest and (
+            existing.manifest_file != first_manifest or incoming.line < existing.line
+        ):
+            existing.line = incoming.line
+        existing.manifest_file = first_manifest
+        existing.manifest_files = all_manifests
+
+    if _SEVERITY_RANK.get(incoming.severity, 0) > _SEVERITY_RANK.get(existing.severity, 0):
+        existing.severity = incoming.severity
+    if incoming.cvss_score is not None and (
+        existing.cvss_score is None or incoming.cvss_score > existing.cvss_score
+    ):
+        existing.cvss_score = incoming.cvss_score
+    if _REACHABILITY_RANK.get(incoming.reachability, 0) > _REACHABILITY_RANK.get(
+        existing.reachability, 0
+    ):
+        existing.reachability = incoming.reachability
+    if not existing.fixed_version and incoming.fixed_version:
+        existing.fixed_version = incoming.fixed_version
+    if len(incoming.summary) > len(existing.summary):
+        existing.summary = incoming.summary
+    if not existing.installed_version and incoming.installed_version:
+        existing.installed_version = incoming.installed_version
+    existing.aliases = sorted(set(existing.aliases) | set(incoming.aliases))
+    existing.hydrated = existing.hydrated or incoming.hydrated
+
+
 def scan_dependencies_with_osv(
     dependencies: list[DependencyRecord],
     *,
@@ -601,6 +927,8 @@ def scan_dependencies_with_osv(
 ) -> list[VulnerabilityRecord]:
     """
     Scan parsed dependencies against OSV.dev batch API (or local cache when offline),
+    hydrate minimal `{id, modified}` stubs via `/v1/vulns/{id}`, elevate `MAL-*` to
+    `CRITICAL`, deduplicate intra-repo `(id, purl)` hits across `manifest_files`,
     classify reachability (`REACHABLE_FROM_CI`, `REACHABLE_FROM_RUNTIME`, `UNREACHABLE_DORMANT`),
     and populate `dep.vulnerability_ids`.
     """
@@ -611,14 +939,19 @@ def scan_dependencies_with_osv(
     if transport is None and not live_enabled and cache_path is None:
         return []
 
+    pinned_deps = [dep for dep in dependencies if _has_concrete_version(dep)]
+    if not pinned_deps:
+        return []
+
     client = OSVBatchClient(transport=transport, cache_path=cache_path)
-    vuln_map = client.query_dependencies(dependencies, enable_live=enable_live)
+    vuln_map = client.query_dependencies(pinned_deps, enable_live=enable_live)
+    vuln_map = client.hydrate_vulns(vuln_map, enable_live=enable_live)
 
     runtime_by_ext, ci_lines = _collect_reachability_corpora(repo_dir)
     reachability_cache: dict[tuple[str, str], str] = {}
-    records: list[VulnerabilityRecord] = []
+    deduped: dict[tuple[str, str], VulnerabilityRecord] = {}
 
-    for dep in dependencies:
+    for dep in pinned_deps:
         key = _cache_key(dep)
         raw_vulns = vuln_map.get(key, [])
         if not raw_vulns:
@@ -637,34 +970,47 @@ def scan_dependencies_with_osv(
         for raw_vuln in raw_vulns:
             vuln_id = _extract_vuln_id(raw_vuln)
             severity, cvss_score = _extract_severity_and_cvss(raw_vuln)
+            if vuln_id.upper().startswith("MAL-"):
+                severity = "CRITICAL"
             fixed_version = _extract_fixed_version(raw_vuln, dep)
             summary = str(raw_vuln.get("summary") or raw_vuln.get("details") or "").strip()
             if len(summary) > 300:
                 summary = summary[:297].rstrip() + "..."
+            aliases = _extract_aliases(raw_vuln, vuln_id)
+            hydrated = not _needs_hydration(raw_vuln)
 
             if vuln_id not in seen_for_dep:
                 seen_for_dep.add(vuln_id)
                 dep_vuln_ids.append(vuln_id)
 
-            records.append(
-                VulnerabilityRecord(
-                    id=vuln_id,
-                    package=dep.name,
-                    purl=dep.purl,
-                    installed_version=dep.version,
-                    fixed_version=fixed_version,
-                    severity=severity,
-                    cvss_score=cvss_score,
-                    summary=summary,
-                    reachability=reachability,
-                    manifest_file=dep.manifest_file,
-                    line=dep.line,
-                )
+            manifest_list = [dep.manifest_file] if dep.manifest_file else []
+            candidate = VulnerabilityRecord(
+                id=vuln_id,
+                package=dep.name,
+                purl=dep.purl,
+                installed_version=dep.version,
+                fixed_version=fixed_version,
+                severity=severity,
+                cvss_score=cvss_score,
+                summary=summary,
+                reachability=reachability,
+                manifest_file=dep.manifest_file,
+                manifest_files=manifest_list,
+                aliases=aliases,
+                hydrated=hydrated,
+                line=dep.line,
             )
+
+            dedup_key = (vuln_id, dep.purl or f"pkg:{dep.ecosystem.lower()}/{dep.name}")
+            existing = deduped.get(dedup_key)
+            if existing is None:
+                deduped[dedup_key] = candidate
+            else:
+                _merge_vuln_records(existing, candidate)
 
         dep.vulnerability_ids = sorted(set(dep_vuln_ids))
 
     return sorted(
-        records,
+        deduped.values(),
         key=lambda v: (v.manifest_file, v.line, v.purl, v.id),
     )
