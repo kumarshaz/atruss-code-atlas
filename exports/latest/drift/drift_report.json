@@ -1,5 +1,5 @@
 {
-  "has_regression": true,
+  "has_regression": false,
   "summary": {
     "baseline_dir": "exports/latest (previous)",
     "target_dir": "exports/latest",
@@ -14,38 +14,13 @@
     "resolved_antipatterns_count": 0,
     "new_fitness_violations_count": 0,
     "resolved_fitness_violations_count": 0,
-    "new_vulnerabilities_count": 0,
+    "new_vulnerabilities_count": 1,
     "resolved_vulnerabilities_count": 0,
-    "new_secrets_count": 4,
-    "resolved_secrets_count": 4,
-    "regressions_count": 4
+    "new_secrets_count": 0,
+    "resolved_secrets_count": 0,
+    "regressions_count": 0
   },
-  "regressions": [
-    {
-      "repository": "kumarshaz/atruss-code-atlas",
-      "category": "secret",
-      "severity": "CRITICAL",
-      "message": "New CRITICAL secret ATRUSS-SEC-004 in exports/latest/reports/keycloak-terraform-provider-keycloak-analysis.json."
-    },
-    {
-      "repository": "kumarshaz/atruss-code-atlas",
-      "category": "secret",
-      "severity": "HIGH",
-      "message": "New HIGH secret ATRUSS-SEC-005 in exports/latest/reports/grafana-agento11y-analysis.json."
-    },
-    {
-      "repository": "kumarshaz/atruss-code-atlas",
-      "category": "secret",
-      "severity": "HIGH",
-      "message": "New HIGH secret ATRUSS-SEC-005 in exports/latest/reports/grafana-mimir-analysis.json."
-    },
-    {
-      "repository": "kumarshaz/atruss-code-atlas",
-      "category": "secret",
-      "severity": "HIGH",
-      "message": "New HIGH secret ATRUSS-SEC-005 in exports/latest/reports/nextcloud-groupfolders-analysis.json."
-    }
-  ],
+  "regressions": [],
   "inventory": {
     "added": [],
     "removed": [],
@@ -62,112 +37,30 @@
     "removed_components": [],
     "new_fitness_violations": [],
     "resolved_fitness_violations": [],
-    "new_vulnerabilities": [],
+    "new_vulnerabilities": [
+      {
+        "repository": "PostHog/posthog-elixir",
+        "id": "EEF-CVE-2026-155482",
+        "package": "mint",
+        "purl": "pkg:hex/mint@1.10.2",
+        "severity": "MEDIUM",
+        "summary": ""
+      }
+    ],
     "resolved_vulnerabilities": [],
-    "new_secrets": [
-      {
-        "repository": "kumarshaz/atruss-code-atlas",
-        "rule_id": "ATRUSS-SEC-004",
-        "type": "PRIVATE_KEY",
-        "severity": "CRITICAL",
-        "file_source": "exports/latest/reports/keycloak-terraform-provider-keycloak-analysis.json",
-        "start_line": 809,
-        "message": "Private key material header detected."
-      },
-      {
-        "repository": "kumarshaz/atruss-code-atlas",
-        "rule_id": "ATRUSS-SEC-005",
-        "type": "HIGH_ENTROPY_SECRET",
-        "severity": "HIGH",
-        "file_source": "exports/latest/reports/grafana-agento11y-analysis.json",
-        "start_line": 2328,
-        "message": "High-entropy credential candidate (H=5.02 > 4.5) detected."
-      },
-      {
-        "repository": "kumarshaz/atruss-code-atlas",
-        "rule_id": "ATRUSS-SEC-005",
-        "type": "HIGH_ENTROPY_SECRET",
-        "severity": "HIGH",
-        "file_source": "exports/latest/reports/grafana-mimir-analysis.json",
-        "start_line": 523,
-        "message": "High-entropy credential candidate (H=4.91 > 4.5) detected."
-      },
-      {
-        "repository": "kumarshaz/atruss-code-atlas",
-        "rule_id": "ATRUSS-SEC-005",
-        "type": "HIGH_ENTROPY_SECRET",
-        "severity": "HIGH",
-        "file_source": "exports/latest/reports/nextcloud-groupfolders-analysis.json",
-        "start_line": 4023,
-        "message": "High-entropy credential candidate (H=4.56 > 4.5) detected."
-      }
-    ],
-    "resolved_secrets": [
-      {
-        "repository": "kumarshaz/atruss-code-atlas",
-        "rule_id": "ATRUSS-SEC-004",
-        "type": "PRIVATE_KEY",
-        "severity": "CRITICAL",
-        "file_source": "exports/latest/reports/keycloak-terraform-provider-keycloak-analysis.json",
-        "start_line": 802,
-        "message": "Private key material header detected."
-      },
-      {
-        "repository": "kumarshaz/atruss-code-atlas",
-        "rule_id": "ATRUSS-SEC-005",
-        "type": "HIGH_ENTROPY_SECRET",
-        "severity": "HIGH",
-        "file_source": "exports/latest/reports/grafana-agento11y-analysis.json",
-        "start_line": 2322,
-        "message": "High-entropy credential candidate (H=5.02 > 4.5) detected."
-      },
-      {
-        "repository": "kumarshaz/atruss-code-atlas",
-        "rule_id": "ATRUSS-SEC-005",
-        "type": "HIGH_ENTROPY_SECRET",
-        "severity": "HIGH",
-        "file_source": "exports/latest/reports/grafana-mimir-analysis.json",
-        "start_line": 838,
-        "message": "High-entropy credential candidate (H=4.91 > 4.5) detected."
-      },
-      {
-        "repository": "kumarshaz/atruss-code-atlas",
-        "rule_id": "ATRUSS-SEC-005",
-        "type": "HIGH_ENTROPY_SECRET",
-        "severity": "HIGH",
-        "file_source": "exports/latest/reports/nextcloud-groupfolders-analysis.json",
-        "start_line": 4022,
-        "message": "High-entropy credential candidate (H=4.56 > 4.5) detected."
-      }
-    ],
+    "new_secrets": [],
+    "resolved_secrets": [],
     "metric_deltas": {
-      "dani-garcia/vaultwarden": {
-        "loc": {
-          "from": 47054.0,
-          "to": 47236.0,
-          "delta": 182.0
-        },
-        "sloc": {
-          "from": 36742.0,
-          "to": 36880.0,
-          "delta": 138.0
-        },
-        "duplication_pct": {
-          "from": 4.69,
-          "to": 4.67,
-          "delta": -0.02
-        }
-      },
       "getsentry/sentry-php": {
         "loc": {
-          "from": 59716.0,
-          "to": 59803.0,
-          "delta": 87.0
+          "from": 59803.0,
+          "to": 59749.0,
+          "delta": -54.0
         },
         "sloc": {
-          "from": 40390.0,
-          "to": 40438.0,
-          "delta": 48.0
+          "from": 40438.0,
+          "to": 40439.0,
+          "delta": 1.0
         }
       }
     }
@@ -1557,24 +1450,16 @@
       "overall": {
         "from": "D",
         "to": "D",
-        "from_score": 65.29,
+        "from_score": 65.3,
         "to_score": 65.3,
-        "delta": 0.01
+        "delta": 0.0
       },
       "technical_debt": {
-        "from": 34.71,
+        "from": 34.7,
         "to": 34.7,
-        "delta": -0.01
+        "delta": 0.0
       },
-      "dimensions": {
-        "code_quality": {
-          "from": "A",
-          "to": "A",
-          "from_score": 92.97,
-          "to_score": 93.0,
-          "delta": 0.03
-        }
-      }
+      "dimensions": {}
     },
     "directus/directus": {
       "overall": {

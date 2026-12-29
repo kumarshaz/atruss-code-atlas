@@ -246,7 +246,7 @@ flowchart LR
     classDef atlasJob fill:#171c22,stroke:#8d9199,stroke-width:1px,color:#dfe3eb
     classDef atlasTarget fill:#005227,stroke:#8bd99b,stroke-width:1.5px,color:#a7f6b6
     subgraph code_modules["Code Modules"]
-        mod_7ec80b7d_2253_4bca_a8b2_398438cfff8e["7ec80b7d-2253-4bca-a8b2-398438cfff8e"]:::atlasCategory
+        mod_410bcdeb_a472_488f_af3b_1fb3fc033231["410bcdeb-a472-488f-af3b-1fb3fc033231"]:::atlasCategory
     end
     subgraph build_artifacts["Build Artifacts / Containers"]
         art_coverage_out["coverage.out"]:::atlasWorkflow
@@ -255,14 +255,14 @@ flowchart LR
         job_ci_yaml_lint_go["ci.yaml#lint-go"]:::atlasJob
         job_ci_yaml_test["ci.yaml#test"]:::atlasJob
     end
-    mod_7ec80b7d_2253_4bca_a8b2_398438cfff8e -->|BUILT_BY| job_ci_yaml_lint_go
-    mod_7ec80b7d_2253_4bca_a8b2_398438cfff8e -->|BUILT_BY| job_ci_yaml_test
-    mod_7ec80b7d_2253_4bca_a8b2_398438cfff8e -->|PACKAGED_BY| art_coverage_out
+    mod_410bcdeb_a472_488f_af3b_1fb3fc033231 -->|BUILT_BY| job_ci_yaml_lint_go
+    mod_410bcdeb_a472_488f_af3b_1fb3fc033231 -->|BUILT_BY| job_ci_yaml_test
+    mod_410bcdeb_a472_488f_af3b_1fb3fc033231 -->|PACKAGED_BY| art_coverage_out
 ```
 
-- `7ec80b7d-2253-4bca-a8b2-398438cfff8e` (code_module) --[BUILT_BY]--> `ci.yaml#lint-go` (ci_job)
-- `7ec80b7d-2253-4bca-a8b2-398438cfff8e` (code_module) --[BUILT_BY]--> `ci.yaml#test` (ci_job)
-- `7ec80b7d-2253-4bca-a8b2-398438cfff8e` (code_module) --[PACKAGED_BY]--> `coverage.out` (container)
+- `410bcdeb-a472-488f-af3b-1fb3fc033231` (code_module) --[BUILT_BY]--> `ci.yaml#lint-go` (ci_job)
+- `410bcdeb-a472-488f-af3b-1fb3fc033231` (code_module) --[BUILT_BY]--> `ci.yaml#test` (ci_job)
+- `410bcdeb-a472-488f-af3b-1fb3fc033231` (code_module) --[PACKAGED_BY]--> `coverage.out` (container)
 
 
 ## CI/CD Pipeline Topology

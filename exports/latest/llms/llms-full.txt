@@ -5250,12 +5250,12 @@ Total Indexed Repositories: 320
 - SHA: `ff867acffc3608d27e0929907fe0ef428bacf7dd`
 
 ### 6-Dimension Scorecard
-- Overall: C (70.3/100), Technical Debt: 29.7, Remediation Hours: 46.42h
+- Overall: C (70.3/100), Technical Debt: 29.7, Remediation Hours: 47.42h
 - Code Quality: A (100.0) — avg_cc=0.00, max_cc=0, duplication=0.00%, dead_code=0
 - Dependency Health: A (93.33) — dependencies=15, outdated=0, vulnerable=2, has_lockfile=False
 - Maintainability: A (100.0) — avg_cognitive=0.00, max_cognitive=0, fitness_violations=0, oversized_files=0
 - Pipeline Health: C (72.0) — workflows=8, operational_antipatterns=11, parallel_branches=True
-- Security: F (0.0) — vulnerabilities=32, secrets=0, pipeline_security_findings=1
+- Security: F (0.0) — vulnerabilities=33, secrets=0, pipeline_security_findings=1
 - Test Coverage: C (70.0) — coverage=unavailable, ci_test_job=True, test_files_detected=True
 
 ### Architecture Components
@@ -5387,7 +5387,7 @@ Total Indexed Repositories: 320
   - Finding [LOW] NO_TIMEOUT: Job 'stale' omits 'timeout-minutes', risking 360-minute hung runners.
 
 ### Dependencies & Security
-- Dependencies: 15, Vulnerabilities: 32, Secrets: 0
+- Dependencies: 15, Vulnerabilities: 33, Secrets: 0
   - [MEDIUM] EEF-CVE-2026-105659 in bandit 1.7 (fixed: none)
   - [MEDIUM] EEF-CVE-2026-105660 in bandit 1.7 (fixed: none)
   - [MEDIUM] EEF-CVE-2026-108525 in bandit 1.7 (fixed: none)
@@ -5404,6 +5404,7 @@ Total Indexed Repositories: 320
   - [MEDIUM] EEF-CVE-2026-143856 in mint 1.10.2 (fixed: none)
   - [MEDIUM] EEF-CVE-2026-144881 in mint 1.10.2 (fixed: none)
   - [MEDIUM] EEF-CVE-2026-144982 in mint 1.10.2 (fixed: none)
+  - [MEDIUM] EEF-CVE-2026-155482 in mint 1.10.2 (fixed: none)
   - [MEDIUM] EEF-CVE-2026-39803 in bandit 1.7 (fixed: none)
   - [MEDIUM] EEF-CVE-2026-39804 in bandit 1.7 (fixed: none)
   - [MEDIUM] EEF-CVE-2026-39805 in bandit 1.7 (fixed: none)
@@ -21672,9 +21673,9 @@ Total Indexed Repositories: 320
 - ... (2 more components)
 
 ### Code-to-Cloud Traceability
-- 7ec80b7d-2253-4bca-a8b2-398438cfff8e (code_module) --[BUILT_BY]--> ci.yaml#lint-go (ci_job)
-- 7ec80b7d-2253-4bca-a8b2-398438cfff8e (code_module) --[BUILT_BY]--> ci.yaml#test (ci_job)
-- 7ec80b7d-2253-4bca-a8b2-398438cfff8e (code_module) --[PACKAGED_BY]--> coverage.out (container)
+- 410bcdeb-a472-488f-af3b-1fb3fc033231 (code_module) --[BUILT_BY]--> ci.yaml#lint-go (ci_job)
+- 410bcdeb-a472-488f-af3b-1fb3fc033231 (code_module) --[BUILT_BY]--> ci.yaml#test (ci_job)
+- 410bcdeb-a472-488f-af3b-1fb3fc033231 (code_module) --[PACKAGED_BY]--> coverage.out (container)
 
 ### CI/CD Workflows
 - Workflow `CI` (triggers: push, pull_request, anti-patterns: 4)
@@ -28233,9 +28234,9 @@ Total Indexed Repositories: 320
 ### Code-to-Cloud Traceability
 - release.yml#docker-build (ci_job) --[DEPLOYS_TO]--> release (environment)
 - release.yml#merge-manifests (ci_job) --[DEPLOYS_TO]--> release (environment)
-- 67aced1e-5a12-4d60-b8b2-9ce293a7a253 (code_module) --[BUILT_BY]--> hadolint.yml#hadolint (ci_job)
-- 67aced1e-5a12-4d60-b8b2-9ce293a7a253 (code_module) --[PACKAGED_BY]--> Dockerfile (container)
-- 67aced1e-5a12-4d60-b8b2-9ce293a7a253 (code_module) --[PACKAGED_BY]--> playwright/docker-compose.yml (container)
+- 50416257-c2fa-459d-99b5-7c4e6e189a3d (code_module) --[BUILT_BY]--> hadolint.yml#hadolint (ci_job)
+- 50416257-c2fa-459d-99b5-7c4e6e189a3d (code_module) --[PACKAGED_BY]--> Dockerfile (container)
+- 50416257-c2fa-459d-99b5-7c4e6e189a3d (code_module) --[PACKAGED_BY]--> playwright/docker-compose.yml (container)
 - docker (code_module) --[BUILT_BY]--> check-templates.yml#docker-templates (ci_job)
 - docker (code_module) --[BUILT_BY]--> hadolint.yml#hadolint (ci_job)
 - docker (code_module) --[BUILT_BY]--> release-dryrun.yml#docker-build (ci_job)
@@ -32177,8 +32178,8 @@ Total Indexed Repositories: 320
 - [MEDIUM] ATRUSS-ARCH-005: Repository duplication_pct (84.99) exceeds policy threshold (15.0).
 
 ### Code-to-Cloud Traceability
-- be874ed6-c814-4849-800f-7f58a2a618b7 (code_module) --[PACKAGED_BY]--> docker-compose.override.yml (container)
-- be874ed6-c814-4849-800f-7f58a2a618b7 (code_module) --[PACKAGED_BY]--> docker-compose.yml (container)
+- 5b942797-6a95-4b8c-a5fc-3805022569a8 (code_module) --[PACKAGED_BY]--> docker-compose.override.yml (container)
+- 5b942797-6a95-4b8c-a5fc-3805022569a8 (code_module) --[PACKAGED_BY]--> docker-compose.yml (container)
 - src/PublicApi (code_module) --[PACKAGED_BY]--> docker-compose.yml (container)
 - src/PublicApi (code_module) --[PACKAGED_BY]--> src/PublicApi/Dockerfile (container)
 - src/Web (code_module) --[PACKAGED_BY]--> docker-compose.yml (container)
@@ -37789,7 +37790,7 @@ Total Indexed Repositories: 320
 ## Repository: getsentry/sentry-php
 - Ecosystem: PHP
 - Framework: PHP Composer
-- SHA: `464e6e5a715e0191689875f395fe13580345281d`
+- SHA: `aa906eec1f4126f4b2699f4e6f547e226c1ab080`
 
 ### 6-Dimension Scorecard
 - Overall: D (66.76/100), Technical Debt: 33.24, Remediation Hours: 49.34h
@@ -52716,7 +52717,7 @@ Total Indexed Repositories: 320
 - [MEDIUM] ATRUSS-ARCH-005: Repository duplication_pct (64.11) exceeds policy threshold (15.0).
 
 ### Code-to-Cloud Traceability
-- 1202a7d3-cbd9-406a-9523-69709fdf5d1d (code_module) --[PACKAGED_BY]--> Dockerfile (container)
+- d12b1582-c680-4dc5-8ef5-ef3990e87f30 (code_module) --[PACKAGED_BY]--> Dockerfile (container)
 
 ### Dependencies & Security
 - Dependencies: 11, Vulnerabilities: 16, Secrets: 0
@@ -58341,7 +58342,7 @@ Total Indexed Repositories: 320
 ## Repository: kumarshaz/atruss-code-atlas
 - Ecosystem: Python
 - Framework: Unknown
-- SHA: `6236fb66dd20d35a7eea347e02bdd9ac32508632`
+- SHA: `b8607d0a5a633a4b3579e34050d358b12805cf02`
 
 ### 6-Dimension Scorecard
 - Overall: F (47.87/100), Technical Debt: 52.13, Remediation Hours: 228.02h
@@ -87939,7 +87940,7 @@ Total Indexed Repositories: 320
 ### Code-to-Cloud Traceability
 - deploy-and-test-cluster.yml#deploy-and-test-cluster (ci_job) --[DEPLOYS_TO]--> kubernetes (environment)
 - .devcontainer (code_module) --[PACKAGED_BY]--> .devcontainer/Dockerfile (container)
-- aa65bc1c-4d18-41a5-9a2b-ad92d29e9d20 (code_module) --[PACKAGED_BY]--> docker-compose.yml (container)
+- 0359f609-2ac1-4ebc-ae4b-b12c2726326e (code_module) --[PACKAGED_BY]--> docker-compose.yml (container)
 - k8s/db.yml (iac) --[DEPLOYED_BY]--> deploy-and-test-cluster.yml#deploy-and-test-cluster (ci_job)
 - k8s/petclinic.yml (iac) --[DEPLOYED_BY]--> deploy-and-test-cluster.yml#deploy-and-test-cluster (ci_job)
 

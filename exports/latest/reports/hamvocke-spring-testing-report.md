@@ -123,15 +123,15 @@ flowchart LR
     classDef atlasJob fill:#171c22,stroke:#8d9199,stroke-width:1px,color:#dfe3eb
     classDef atlasTarget fill:#005227,stroke:#8bd99b,stroke-width:1.5px,color:#a7f6b6
     subgraph code_modules["Code Modules"]
-        mod_1202a7d3_cbd9_406a_9523_69709fdf5d1d["1202a7d3-cbd9-406a-9523-69709fdf5d1d"]:::atlasCategory
+        mod_d12b1582_c680_4dc5_8ef5_ef3990e87f30["d12b1582-c680-4dc5-8ef5-ef3990e87f30"]:::atlasCategory
     end
     subgraph build_artifacts["Build Artifacts / Containers"]
         art_Dockerfile["Dockerfile"]:::atlasWorkflow
     end
-    mod_1202a7d3_cbd9_406a_9523_69709fdf5d1d -->|PACKAGED_BY| art_Dockerfile
+    mod_d12b1582_c680_4dc5_8ef5_ef3990e87f30 -->|PACKAGED_BY| art_Dockerfile
 ```
 
-- `1202a7d3-cbd9-406a-9523-69709fdf5d1d` (code_module) --[PACKAGED_BY]--> `Dockerfile` (container)
+- `d12b1582-c680-4dc5-8ef5-ef3990e87f30` (code_module) --[PACKAGED_BY]--> `Dockerfile` (container)
 
 
 ## CI/CD Pipeline Topology

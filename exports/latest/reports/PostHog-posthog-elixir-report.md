@@ -168,7 +168,7 @@ Showing top 60 representative components out of 99 across 5 module group(s):
 
 - **Overall Grade**: `C` (70.30/100)
 - **Technical Debt Score**: 29.70
-- **Estimated Remediation Effort**: 46.42h
+- **Estimated Remediation Effort**: 47.42h
 
 | Dimension | Grade | Score | Weight | Details |
 | :--- | :---: | :---: | :---: | :--- |
@@ -176,12 +176,12 @@ Showing top 60 representative components out of 99 across 5 module group(s):
 | Dependency Health | `A` | 93.33 | 0.15 | dependencies=15, outdated=0, vulnerable=2, has_lockfile=False |
 | Maintainability | `A` | 100.00 | 0.15 | avg_cognitive=0.00, max_cognitive=0, fitness_violations=0, oversized_files=0 |
 | Pipeline Health | `C` | 72.00 | 0.15 | workflows=8, operational_antipatterns=11, parallel_branches=True |
-| Security | `F` | 0.00 | 0.20 | vulnerabilities=32, secrets=0, pipeline_security_findings=1 |
+| Security | `F` | 0.00 | 0.20 | vulnerabilities=33, secrets=0, pipeline_security_findings=1 |
 | Test Coverage | `C` | 70.00 | 0.15 | coverage=unavailable, ci_test_job=True, test_files_detected=True |
 
 ## Supply Chain Dependencies, Vulnerabilities & Secrets
 
-- **Dependencies Parsed**: 15 | **Vulnerabilities**: 32 | **Secrets**: 0
+- **Dependencies Parsed**: 15 | **Vulnerabilities**: 33 | **Secrets**: 0
 
 ### Known Vulnerabilities (OSV)
 - **[MEDIUM] `EEF-CVE-2026-105659`** `bandit` `1.7` (fixed: `none`, UNREACHABLE_DORMANT)
@@ -200,6 +200,7 @@ Showing top 60 representative components out of 99 across 5 module group(s):
 - **[MEDIUM] `EEF-CVE-2026-143856`** `mint` `1.10.2` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `EEF-CVE-2026-144881`** `mint` `1.10.2` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `EEF-CVE-2026-144982`** `mint` `1.10.2` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `EEF-CVE-2026-155482`** `mint` `1.10.2` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `EEF-CVE-2026-39803`** `bandit` `1.7` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `EEF-CVE-2026-39804`** `bandit` `1.7` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `EEF-CVE-2026-39805`** `bandit` `1.7` (fixed: `none`, UNREACHABLE_DORMANT)
