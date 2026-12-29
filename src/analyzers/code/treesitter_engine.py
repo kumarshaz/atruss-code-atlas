@@ -10,7 +10,7 @@ from functools import lru_cache
 from pathlib import Path
 from typing import Any
 
-from src.analyzers.code.base import iter_source_files
+from src.analyzers.code.base import compute_text_loc_metrics, iter_source_files
 
 try:
     import tree_sitter
@@ -30,6 +30,31 @@ except ImportError:  # pragma: no cover
     tree_sitter_typescript = None  # type: ignore[assignment]
     TREESITTER_AVAILABLE = False
 
+try:
+    import tree_sitter_go
+except ImportError:  # pragma: no cover
+    tree_sitter_go = None  # type: ignore[assignment]
+
+try:
+    import tree_sitter_rust
+except ImportError:  # pragma: no cover
+    tree_sitter_rust = None  # type: ignore[assignment]
+
+try:
+    import tree_sitter_ruby
+except ImportError:  # pragma: no cover
+    tree_sitter_ruby = None  # type: ignore[assignment]
+
+try:
+    import tree_sitter_php
+except ImportError:  # pragma: no cover
+    tree_sitter_php = None  # type: ignore[assignment]
+
+try:
+    import tree_sitter_elixir
+except ImportError:  # pragma: no cover
+    tree_sitter_elixir = None  # type: ignore[assignment]
+
 
 CLONE_MIN_TOKENS = 15
 MAX_DEAD_CODE_SYMBOLS = 50
@@ -48,11 +73,27 @@ _EXT_TO_LANG: dict[str, str] = {
     ".java": "java",
     ".kt": "kotlin",
     ".kts": "kotlin",
+    ".go": "go",
+    ".rs": "rust",
+    ".rb": "ruby",
+    ".php": "php",
+    ".ex": "elixir",
+    ".exs": "elixir",
 }
 
-_TS_SUPPORTED_LANGS = frozenset(
-    {"python", "c_sharp", "typescript", "tsx", "javascript", "java"}
-)
+_TS_SUPPORTED_LANGS = frozenset({
+    "python",
+    "c_sharp",
+    "typescript",
+    "tsx",
+    "javascript",
+    "java",
+    "go",
+    "rust",
+    "ruby",
+    "php",
+    "elixir",
+})
 
 _TOKEN_SKIP_TYPES = frozenset({
     "comment",
@@ -63,27 +104,37 @@ _TOKEN_SKIP_TYPES = frozenset({
     "import_declaration",
     "using_directive",
     "package_declaration",
+    "package_clause",
+    "use_declaration",
+    "namespace_definition",
+    "namespace_use_declaration",
 })
 _TOKEN_STRING_TYPES = frozenset({
     "string",
     "string_literal",
     "verbatim_string_literal",
     "interpolated_string_expression",
+    "interpreted_string_literal",
+    "raw_string_literal",
     "template_string",
     "character_literal",
+    "char_literal",
+    "encapsed_string",
 })
 _TOKEN_NUMBER_TYPES = frozenset({
     "integer",
     "float",
     "number",
     "integer_literal",
+    "int_literal",
     "real_literal",
     "decimal_integer_literal",
     "hex_integer_literal",
     "float_literal",
+    "rune_literal",
 })
-_TOKEN_BOOL_TYPES = frozenset({"true", "false", "boolean_literal"})
-_TOKEN_NULL_TYPES = frozenset({"none", "null_literal", "null", "undefined"})
+_TOKEN_BOOL_TYPES = frozenset({"true", "false", "boolean_literal", "boolean"})
+_TOKEN_NULL_TYPES = frozenset({"none", "null_literal", "null", "undefined", "nil"})
 _TOKEN_IDENT_TYPES = frozenset({
     "identifier",
     "type_identifier",
@@ -91,6 +142,9 @@ _TOKEN_IDENT_TYPES = frozenset({
     "field_identifier",
     "shorthand_property_identifier",
     "shorthand_property_identifier_pattern",
+    "name",
+    "constant",
+    "alias",
 })
 
 _LOOP_NODE_TYPES = frozenset({
@@ -100,19 +154,46 @@ _LOOP_NODE_TYPES = frozenset({
     "enhanced_for_statement",
     "while_statement",
     "do_statement",
+    "for_expression",
+    "while_expression",
+    "loop_expression",
+    "for",
+    "while",
+    "until",
 })
 _SWITCH_NODE_TYPES = frozenset({
     "switch_statement",
     "switch_expression",
     "match_statement",
+    "expression_switch_statement",
+    "type_switch_statement",
+    "select_statement",
+    "match_expression",
+    "case",
 })
-_CATCH_NODE_TYPES = frozenset({"catch_clause", "except_clause"})
-_TERNARY_NODE_TYPES = frozenset({"conditional_expression", "ternary_expression"})
+_CATCH_NODE_TYPES = frozenset({
+    "catch_clause",
+    "except_clause",
+    "rescue",
+    "rescue_block",
+})
+_TERNARY_NODE_TYPES = frozenset({
+    "conditional_expression",
+    "ternary_expression",
+    "conditional",
+})
 _CASE_NODE_TYPES = frozenset({
     "case_clause",
     "switch_case",
     "switch_section",
     "switch_block_statement_group",
+    "expression_case",
+    "type_case",
+    "communication_case",
+    "match_arm",
+    "when",
+    "case_statement",
+    "stab_clause",
 })
 
 _FUNC_NODE_TYPES = frozenset({
@@ -123,6 +204,9 @@ _FUNC_NODE_TYPES = frozenset({
     "method_definition",
     "constructor_declaration",
     "local_function_statement",
+    "function_item",
+    "method",
+    "singleton_method",
 })
 _LAMBDA_NODE_TYPES = frozenset({
     "lambda",
@@ -131,6 +215,9 @@ _LAMBDA_NODE_TYPES = frozenset({
     "function_expression",
     "generator_function",
     "anonymous_method_expression",
+    "func_literal",
+    "closure_expression",
+    "anonymous_function",
 })
 _CLASS_NODE_TYPES = frozenset({
     "class_definition",
@@ -138,7 +225,19 @@ _CLASS_NODE_TYPES = frozenset({
     "interface_declaration",
     "record_declaration",
     "struct_declaration",
+    "type_spec",
+    "struct_item",
+    "enum_item",
+    "trait_item",
+    "class",
+    "module",
+    "trait_declaration",
 })
+
+_ELIXIR_IMPORT_CALLS = frozenset({"alias", "import", "use", "require"})
+_ELIXIR_DEF_CALLS = frozenset({"def", "defp", "defmacro", "defmacrop"})
+_ELIXIR_BRANCH_CALLS = frozenset({"if", "unless"})
+_ELIXIR_SWITCH_CALLS = frozenset({"case", "cond", "with"})
 
 _ENDPOINT_OR_FRAMEWORK_DECORATORS = frozenset({
     "get",
@@ -214,22 +313,32 @@ def detect_language(file_path: str) -> str:
     return _EXT_TO_LANG.get(suffix, "unknown")
 
 
-@lru_cache(maxsize=8)
+@lru_cache(maxsize=16)
 def _build_ts_language(language: str) -> Any | None:
     if not TREESITTER_AVAILABLE or tree_sitter is None:
         return None
-    if language == "python":
+    if language == "python" and tree_sitter_python is not None:
         return tree_sitter.Language(tree_sitter_python.language())
-    if language == "c_sharp":
+    if language == "c_sharp" and tree_sitter_c_sharp is not None:
         return tree_sitter.Language(tree_sitter_c_sharp.language())
-    if language == "typescript":
+    if language == "typescript" and tree_sitter_typescript is not None:
         return tree_sitter.Language(tree_sitter_typescript.language_typescript())
-    if language == "tsx":
+    if language == "tsx" and tree_sitter_typescript is not None:
         return tree_sitter.Language(tree_sitter_typescript.language_tsx())
-    if language == "javascript":
+    if language == "javascript" and tree_sitter_javascript is not None:
         return tree_sitter.Language(tree_sitter_javascript.language())
-    if language == "java":
+    if language == "java" and tree_sitter_java is not None:
         return tree_sitter.Language(tree_sitter_java.language())
+    if language == "go" and tree_sitter_go is not None:
+        return tree_sitter.Language(tree_sitter_go.language())
+    if language == "rust" and tree_sitter_rust is not None:
+        return tree_sitter.Language(tree_sitter_rust.language())
+    if language == "ruby" and tree_sitter_ruby is not None:
+        return tree_sitter.Language(tree_sitter_ruby.language())
+    if language == "php" and tree_sitter_php is not None:
+        return tree_sitter.Language(tree_sitter_php.language_php())
+    if language == "elixir" and tree_sitter_elixir is not None:
+        return tree_sitter.Language(tree_sitter_elixir.language())
     return None
 
 
@@ -255,6 +364,15 @@ def _binary_operator_text(node: Any, source_bytes: bytes) -> str:
     return ""
 
 
+def _elixir_call_target(node: Any, source_bytes: bytes) -> str:
+    if node.type != "call":
+        return ""
+    target = node.child_by_field_name("target")
+    if target is None:
+        return ""
+    return _node_text(target, source_bytes).strip()
+
+
 def _is_non_default_case(node: Any, source_bytes: bytes) -> bool:
     if node.type == "case_clause":
         # Python match case: skip bare wildcard `case _:`
@@ -262,8 +380,21 @@ def _is_non_default_case(node: Any, source_bytes: bytes) -> bool:
             if child.type == "case_pattern" and _node_text(child, source_bytes).strip() == "_":
                 return False
         return True
-    if node.type == "switch_case":
+    if node.type in (
+        "switch_case",
+        "expression_case",
+        "type_case",
+        "communication_case",
+        "when",
+        "case_statement",
+    ):
         return True
+    if node.type == "match_arm":
+        pat = node.child_by_field_name("pattern")
+        return not (pat is not None and _node_text(pat, source_bytes).strip() == "_")
+    if node.type == "stab_clause":
+        left = node.child_by_field_name("left")
+        return not (left is not None and _node_text(left, source_bytes).strip() in ("_", "true"))
     if node.type == "switch_section":
         for child in node.children:
             if not child.is_named and _node_text(child, source_bytes).strip() == "case":
@@ -286,25 +417,47 @@ def _compute_cyclomatic_ts(
     source_bytes: bytes,
     skip_nested_named_fns: bool = False,
     root_fn: Any = None,
+    language: str = "",
 ) -> int:
     branches = 0
 
     def walk(cur: Any) -> None:
         nonlocal branches
-        if skip_nested_named_fns and cur is not root_fn and cur.type in _FUNC_NODE_TYPES:
+        if not cur.is_named:
             return
+        if skip_nested_named_fns and cur is not root_fn:
+            if cur.type in _FUNC_NODE_TYPES:
+                return
+            if language == "elixir" and _elixir_call_target(cur, source_bytes) in _ELIXIR_DEF_CALLS:
+                return
 
         ntype = cur.type
-        if ntype in (
+        if language == "elixir" and ntype == "call":
+            if _elixir_call_target(cur, source_bytes) in _ELIXIR_BRANCH_CALLS:
+                branches += 1
+        elif ntype in (
             "if_statement",
+            "if_expression",
             "elif_clause",
+            "else_if_clause",
             "if_clause",
+            "if",
+            "elsif",
+            "unless",
+            "if_modifier",
+            "unless_modifier",
             *_LOOP_NODE_TYPES,
             *_CATCH_NODE_TYPES,
             *_TERNARY_NODE_TYPES,
         ) or (ntype in _CASE_NODE_TYPES and _is_non_default_case(cur, source_bytes)):
             branches += 1
-        elif ntype in ("boolean_operator", "binary_expression", "assignment_expression"):
+        elif ntype in (
+            "boolean_operator",
+            "binary_expression",
+            "assignment_expression",
+            "binary_operator",
+            "binary",
+        ):
             op = _binary_operator_text(cur, source_bytes)
             if op in ("&&", "||", "and", "or", "??", "??="):
                 branches += 1
@@ -316,7 +469,12 @@ def _compute_cyclomatic_ts(
     return 1 + branches
 
 
-def _compute_cognitive_ts(node: Any, source_bytes: bytes, root_is_fn: bool = True) -> int:
+def _compute_cognitive_ts(
+    node: Any,
+    source_bytes: bytes,
+    root_is_fn: bool = True,
+    language: str = "",
+) -> int:
     total = 0
 
     def walk(
@@ -326,9 +484,38 @@ def _compute_cognitive_ts(node: Any, source_bytes: bytes, root_is_fn: bool = Tru
         is_else_if: bool = False,
     ) -> None:
         nonlocal total
+        if not cur.is_named:
+            return
         ntype = cur.type
 
-        if ntype == "if_statement":
+        if language == "elixir" and ntype == "call":
+            target = _elixir_call_target(cur, source_bytes)
+            if target in _ELIXIR_BRANCH_CALLS:
+                total += 1 if is_else_if else (1 + nesting)
+                for child in cur.children:
+                    if child.type == "arguments":
+                        walk(child, nesting, None, False)
+                    elif child.type == "do_block":
+                        for sub in child.children:
+                            if sub.type == "else_block":
+                                total += 1
+                                for esub in sub.children:
+                                    walk(esub, nesting + 1, None, False)
+                            else:
+                                walk(sub, nesting + 1, None, False)
+                return
+            if target in _ELIXIR_SWITCH_CALLS:
+                total += 1 + nesting
+                for child in cur.children:
+                    walk(child, nesting + 1, None, False)
+                return
+            if cur is not node and target in _ELIXIR_DEF_CALLS:
+                next_nesting = nesting + 1 if root_is_fn else 0
+                for child in cur.children:
+                    walk(child, next_nesting, None, False)
+                return
+
+        if ntype in ("if_statement", "if_expression", "if", "unless"):
             total += 1 if is_else_if else (1 + nesting)
             cond = cur.child_by_field_name("condition")
             cons = cur.child_by_field_name("consequence")
@@ -338,9 +525,9 @@ def _compute_cognitive_ts(node: Any, source_bytes: bytes, root_is_fn: bool = Tru
             if cons is not None:
                 walk(cons, nesting + 1, None, False)
             for alt in alts:
-                if alt.type == "if_statement":
+                if alt.type in ("if_statement", "if_expression", "if"):
                     walk(alt, nesting, None, True)
-                elif alt.type == "elif_clause":
+                elif alt.type in ("elif_clause", "else_if_clause", "elsif"):
                     total += 1
                     e_cond = alt.child_by_field_name("condition")
                     e_cons = alt.child_by_field_name("consequence")
@@ -348,9 +535,17 @@ def _compute_cognitive_ts(node: Any, source_bytes: bytes, root_is_fn: bool = Tru
                         walk(e_cond, nesting, None, False)
                     if e_cons is not None:
                         walk(e_cons, nesting + 1, None, False)
+                    if e_cons is None:
+                        for sub in alt.children:
+                            if sub is not e_cond:
+                                walk(sub, nesting + 1, None, False)
                 elif alt.type == "else_clause":
                     named_kids = [c for c in alt.children if c.is_named]
-                    if len(named_kids) == 1 and named_kids[0].type == "if_statement":
+                    if len(named_kids) == 1 and named_kids[0].type in (
+                        "if_statement",
+                        "if_expression",
+                        "if",
+                    ):
                         walk(named_kids[0], nesting, None, True)
                     else:
                         total += 1
@@ -359,6 +554,12 @@ def _compute_cognitive_ts(node: Any, source_bytes: bytes, root_is_fn: bool = Tru
                 else:
                     total += 1
                     walk(alt, nesting + 1, None, False)
+            return
+
+        if ntype in ("if_modifier", "unless_modifier"):
+            total += 1 + nesting
+            for child in cur.children:
+                walk(child, nesting, None, False)
             return
 
         if ntype in _LOOP_NODE_TYPES or ntype in _SWITCH_NODE_TYPES or ntype in _CATCH_NODE_TYPES:
@@ -373,7 +574,7 @@ def _compute_cognitive_ts(node: Any, source_bytes: bytes, root_is_fn: bool = Tru
                 walk(child, nesting + 1, None, False)
             return
 
-        if ntype in ("boolean_operator", "binary_expression"):
+        if ntype in ("boolean_operator", "binary_expression", "binary_operator", "binary"):
             op = _binary_operator_text(cur, source_bytes)
             if op in ("&&", "||", "and", "or"):
                 if op != parent_bool_op:
@@ -387,8 +588,8 @@ def _compute_cognitive_ts(node: Any, source_bytes: bytes, root_is_fn: bool = Tru
                 walk(child, nesting, parent_bool_op, False)
             return
 
-        if ntype in ("break_statement", "continue_statement"):
-            if any(c.type in ("identifier", "statement_identifier") for c in cur.children):
+        if ntype in ("break_statement", "continue_statement", "break_expression"):
+            if any(c.type in ("identifier", "statement_identifier", "label") for c in cur.children):
                 total += 1
             return
 
@@ -502,6 +703,10 @@ def _modifier_words(node: Any, source_bytes: bytes, language: str) -> set[str]:
     elif language in ("typescript", "tsx", "javascript"):
         for child in node.children:
             if child.type == "accessibility_modifier":
+                words.add(_node_text(child, source_bytes).strip().lower())
+    elif language in ("rust", "php"):
+        for child in node.children:
+            if child.type == "visibility_modifier":
                 words.add(_node_text(child, source_bytes).strip().lower())
     return words
 
@@ -696,6 +901,126 @@ def _extract_imports_ts(root_node: Any, source_bytes: bytes, language: str) -> l
                 "is_wildcard": is_wild,
             })
             return
+        elif language == "go":
+            if ntype == "import_spec":
+                line = node.start_point.row + 1
+                path_node = node.child_by_field_name("path")
+                if path_node is not None:
+                    mod = _node_text(path_node, source_bytes).strip().strip('"`')
+                    alias_node = node.child_by_field_name("name")
+                    alias = (
+                        _node_text(alias_node, source_bytes).strip()
+                        if alias_node is not None
+                        else ""
+                    )
+                    sym = alias if alias and alias not in (".", "_") else mod.rsplit("/", 1)[-1]
+                    imports.append({
+                        "module": mod,
+                        "symbols": [sym] if sym else [],
+                        "line": line,
+                        "is_relative": mod.startswith("."),
+                        "is_wildcard": alias == ".",
+                    })
+                return
+        elif language == "rust":
+            if ntype == "use_declaration":
+                line = node.start_point.row + 1
+                raw = _node_text(node, source_bytes).strip().rstrip(";")
+                raw = re.sub(r"^(?:pub(?:\([^)]*\))?\s+)?use\s+", "", raw).strip()
+                is_rel = raw.startswith(("crate::", "self::", "super::"))
+                is_wild = raw.endswith("::*")
+                if "{" in raw and "}" in raw:
+                    prefix = raw.split("{", 1)[0].rstrip(": ")
+                    inner = raw.split("{", 1)[1].rsplit("}", 1)[0]
+                    syms = [
+                        tok.strip().split(" as ")[0].strip()
+                        for tok in inner.split(",")
+                        if tok.strip() and tok.strip() != "self"
+                    ]
+                    imports.append({
+                        "module": prefix.replace("::", "/"),
+                        "symbols": syms,
+                        "line": line,
+                        "is_relative": is_rel,
+                        "is_wildcard": "*" in syms,
+                    })
+                else:
+                    clean = raw.split(" as ", 1)[0].strip()
+                    clean_no_wild = clean.removesuffix("::*")
+                    imports.append({
+                        "module": clean_no_wild.replace("::", "/"),
+                        "symbols": [] if is_wild else [clean_no_wild.rsplit("::", 1)[-1]],
+                        "line": line,
+                        "is_relative": is_rel,
+                        "is_wildcard": is_wild,
+                    })
+                return
+        elif language == "ruby":
+            if ntype == "call":
+                method_node = node.child_by_field_name("method")
+                args_node = node.child_by_field_name("arguments")
+                if method_node is not None and args_node is not None:
+                    mname = _node_text(method_node, source_bytes).strip()
+                    if mname in ("require", "require_relative"):
+                        for arg in args_node.children:
+                            if arg.type == "string":
+                                mod = _node_text(arg, source_bytes).strip().strip("'\"")
+                                imports.append({
+                                    "module": mod,
+                                    "symbols": [Path(mod).stem],
+                                    "line": node.start_point.row + 1,
+                                    "is_relative": mname == "require_relative"
+                                    or mod.startswith("."),
+                                    "is_wildcard": False,
+                                })
+                                return
+        elif language == "php":
+            if ntype == "namespace_use_clause":
+                line = node.start_point.row + 1
+                raw = _node_text(node, source_bytes).strip().lstrip("\\")
+                mod_part = raw.split(" as ", 1)[0].strip()
+                imports.append({
+                    "module": mod_part.replace("\\", "/"),
+                    "symbols": [mod_part.rsplit("\\", 1)[-1]],
+                    "line": line,
+                    "is_relative": False,
+                    "is_wildcard": False,
+                })
+                return
+            if ntype in (
+                "require_expression",
+                "require_once_expression",
+                "include_expression",
+                "include_once_expression",
+            ):
+                for child in node.children:
+                    if child.type in ("string", "encapsed_string"):
+                        mod = _node_text(child, source_bytes).strip().strip("'\"")
+                        imports.append({
+                            "module": mod,
+                            "symbols": [Path(mod).stem],
+                            "line": node.start_point.row + 1,
+                            "is_relative": True,
+                            "is_wildcard": False,
+                        })
+                        return
+        elif language == "elixir" and ntype == "call":
+            target = _elixir_call_target(node, source_bytes)
+            if target in _ELIXIR_IMPORT_CALLS:
+                line = node.start_point.row + 1
+                for child in node.children:
+                    if child.type == "arguments":
+                        for arg in child.children:
+                            if arg.type == "alias":
+                                mod = _node_text(arg, source_bytes).strip()
+                                imports.append({
+                                    "module": mod,
+                                    "symbols": [mod.rsplit(".", 1)[-1]],
+                                    "line": line,
+                                    "is_relative": False,
+                                    "is_wildcard": target in ("import", "use"),
+                                })
+                                return
 
         for child in node.children:
             walk(child)
@@ -711,6 +1036,7 @@ def _is_exported_ts(
     language: str,
     enclosing_class_exported: bool,
     explicit_exports: set[str],
+    ruby_visibility: str = "public",
 ) -> bool:
     if name in explicit_exports:
         return True
@@ -749,7 +1075,48 @@ def _is_exported_ts(
             and node.parent.parent.type == "interface_declaration"
         )
 
+    if language == "go":
+        return bool(name and name[0].isupper())
+
+    if language == "rust":
+        mods = _modifier_words(node, source_bytes, language)
+        if any(m.startswith("pub") for m in mods):
+            return True
+        return bool(
+            node.parent is not None
+            and node.parent.parent is not None
+            and node.parent.parent.type == "trait_item"
+        )
+
+    if language == "ruby":
+        if node.type in _CLASS_NODE_TYPES:
+            return True
+        if ruby_visibility in ("private", "protected") or name.startswith("_"):
+            return False
+        return bool(enclosing_class_exported)
+
+    if language == "php":
+        if node.type in _CLASS_NODE_TYPES:
+            return True
+        mods = _modifier_words(node, source_bytes, language)
+        if "private" in mods or "protected" in mods:
+            return False
+        return bool("public" in mods and enclosing_class_exported)
+
     return False
+
+
+def _extract_elixir_def_name(call_node: Any, source_bytes: bytes) -> str:
+    for child in call_node.children:
+        if child.type == "arguments":
+            for arg in child.children:
+                if arg.type == "call":
+                    inner_t = arg.child_by_field_name("target")
+                    if inner_t is not None:
+                        return _node_text(inner_t, source_bytes).strip()
+                if arg.type in ("identifier", "alias"):
+                    return _node_text(arg, source_bytes).strip()
+    return ""
 
 
 def _analyze_with_treesitter_parser(
@@ -775,8 +1142,99 @@ def _analyze_with_treesitter_parser(
         fn_depth: int,
         class_exported: bool,
         enclosing_class_name: str | None,
+        ruby_visibility: str = "public",
     ) -> None:
         ntype = node.type
+
+        if language == "ruby" and ntype == "body_statement":
+            vis = ruby_visibility
+            for child in node.children:
+                if child.type == "identifier":
+                    txt = _node_text(child, source_bytes).strip()
+                    if txt in ("public", "private", "protected"):
+                        vis = txt
+                        continue
+                walk_decls(child, fn_depth, class_exported, enclosing_class_name, vis)
+            return
+
+        if language == "rust" and ntype == "impl_item":
+            type_node = node.child_by_field_name("type")
+            impl_name = (
+                _node_text(type_node, source_bytes).strip()
+                if type_node is not None
+                else enclosing_class_name
+            )
+            for child in node.children:
+                walk_decls(child, fn_depth, True, impl_name, ruby_visibility)
+            return
+
+        if language == "elixir" and ntype == "call":
+            target = _elixir_call_target(node, source_bytes)
+            if target == "defmodule":
+                mod_name = _extract_elixir_def_name(node, source_bytes)
+                if mod_name:
+                    classes.append({
+                        "name": mod_name,
+                        "line": node.start_point.row + 1,
+                        "end_line": node.end_point.row + 1,
+                        "is_exported": True,
+                        "is_decorated_endpoint": False,
+                        "decorators": [],
+                    })
+                    declared_symbols.append({
+                        "name": mod_name,
+                        "kind": "class",
+                        "line": node.start_point.row + 1,
+                        "is_exported": True,
+                        "is_decorated_endpoint": False,
+                        "is_file_local": False,
+                    })
+                for child in node.children:
+                    walk_decls(child, fn_depth, True, mod_name or enclosing_class_name)
+                return
+            if target in _ELIXIR_DEF_CALLS:
+                fname = _extract_elixir_def_name(node, source_bytes)
+                if fname:
+                    is_exp = target in ("def", "defmacro")
+                    cc = _compute_cyclomatic_ts(
+                        node,
+                        source_bytes,
+                        skip_nested_named_fns=True,
+                        root_fn=node,
+                        language=language,
+                    )
+                    cog = _compute_cognitive_ts(
+                        node, source_bytes, root_is_fn=True, language=language
+                    )
+                    functions.append({
+                        "name": fname,
+                        "line": node.start_point.row + 1,
+                        "end_line": node.end_point.row + 1,
+                        "cyclomatic_complexity": cc,
+                        "cognitive_complexity": cog,
+                        "is_exported": is_exp,
+                        "is_decorated_endpoint": False,
+                        "is_nested": fn_depth > 0,
+                    })
+                    for child in node.children:
+                        if child.type == "arguments":
+                            for arg in child.children:
+                                if arg.type == "call":
+                                    inner_t = arg.child_by_field_name("target")
+                                    if inner_t is not None:
+                                        decl_name_spans.add((inner_t.start_byte, inner_t.end_byte))
+                                elif arg.type == "identifier":
+                                    decl_name_spans.add((arg.start_byte, arg.end_byte))
+                    if fn_depth == 0:
+                        declared_symbols.append({
+                            "name": fname,
+                            "kind": "function",
+                            "line": node.start_point.row + 1,
+                            "is_exported": is_exp,
+                            "is_decorated_endpoint": False,
+                            "is_file_local": not is_exp,
+                        })
+                return
 
         if ntype in _CLASS_NODE_TYPES:
             name_node = node.child_by_field_name("name")
@@ -786,7 +1244,13 @@ def _analyze_with_treesitter_parser(
                 decs = _decorator_names_from_node(node, source_bytes, language)
                 is_dec_ep = any(d in _ENDPOINT_OR_FRAMEWORK_DECORATORS for d in decs)
                 is_exp = _is_exported_ts(
-                    node, cname, source_bytes, language, class_exported, explicit_exports
+                    node,
+                    cname,
+                    source_bytes,
+                    language,
+                    class_exported,
+                    explicit_exports,
+                    ruby_visibility=ruby_visibility,
                 )
                 cls_info = {
                     "name": cname,
@@ -806,7 +1270,7 @@ def _analyze_with_treesitter_parser(
                     "is_file_local": not is_exp and language != "python",
                 })
                 for child in node.children:
-                    walk_decls(child, fn_depth, is_exp, cname)
+                    walk_decls(child, fn_depth, is_exp, cname, "public")
                 return
 
         if ntype in _FUNC_NODE_TYPES:
@@ -817,18 +1281,32 @@ def _analyze_with_treesitter_parser(
                 decs = _decorator_names_from_node(node, source_bytes, language)
                 is_dec_ep = any(d in _ENDPOINT_OR_FRAMEWORK_DECORATORS for d in decs)
                 is_exp = _is_exported_ts(
-                    node, fname, source_bytes, language, class_exported, explicit_exports
+                    node,
+                    fname,
+                    source_bytes,
+                    language,
+                    class_exported,
+                    explicit_exports,
+                    ruby_visibility=ruby_visibility,
                 )
                 is_ctor = enclosing_class_name is not None and fname == enclosing_class_name
                 if ntype == "constructor_declaration" or (
                     language == "typescript" and fname == "constructor"
                 ):
                     is_ctor = True
+                if language == "php" and fname == "__construct":
+                    is_ctor = True
                 is_nested = fn_depth > 0
                 cc = _compute_cyclomatic_ts(
-                    node, source_bytes, skip_nested_named_fns=True, root_fn=node
+                    node,
+                    source_bytes,
+                    skip_nested_named_fns=True,
+                    root_fn=node,
+                    language=language,
                 )
-                cog = _compute_cognitive_ts(node, source_bytes, root_is_fn=True)
+                cog = _compute_cognitive_ts(
+                    node, source_bytes, root_is_fn=True, language=language
+                )
                 functions.append({
                     "name": fname,
                     "line": node.start_point.row + 1,
@@ -849,6 +1327,7 @@ def _analyze_with_treesitter_parser(
                         and enclosing_class_name is not None
                         and fname.startswith("_")
                     )
+                    or (language in ("go", "rust", "ruby", "php") and not is_exp)
                 )
                 if not is_ctor and not is_nested:
                     declared_symbols.append({
@@ -884,9 +1363,15 @@ def _analyze_with_treesitter_parser(
                 )
                 is_nested = fn_depth > 0
                 cc = _compute_cyclomatic_ts(
-                    val_node, source_bytes, skip_nested_named_fns=True, root_fn=val_node
+                    val_node,
+                    source_bytes,
+                    skip_nested_named_fns=True,
+                    root_fn=val_node,
+                    language=language,
                 )
-                cog = _compute_cognitive_ts(val_node, source_bytes, root_is_fn=True)
+                cog = _compute_cognitive_ts(
+                    val_node, source_bytes, root_is_fn=True, language=language
+                )
                 functions.append({
                     "name": fname,
                     "line": node.start_point.row + 1,
@@ -911,7 +1396,7 @@ def _analyze_with_treesitter_parser(
                 return
 
         for child in node.children:
-            walk_decls(child, fn_depth, class_exported, enclosing_class_name)
+            walk_decls(child, fn_depth, class_exported, enclosing_class_name, ruby_visibility)
 
     walk_decls(root, 0, False, None)
 
@@ -925,8 +1410,25 @@ def _analyze_with_treesitter_parser(
             "import_declaration",
             "using_directive",
             "package_declaration",
+            "package_clause",
+            "use_declaration",
+            "namespace_definition",
+            "namespace_use_declaration",
         ):
             return
+        if (
+            language == "elixir"
+            and node.type == "call"
+            and _elixir_call_target(node, source_bytes) in _ELIXIR_IMPORT_CALLS
+        ):
+            return
+        if language == "ruby" and node.type == "call":
+            m_node = node.child_by_field_name("method")
+            if m_node is not None and _node_text(m_node, source_bytes).strip() in (
+                "require",
+                "require_relative",
+            ):
+                return
         if node.type in _TOKEN_IDENT_TYPES:
             span = (node.start_byte, node.end_byte)
             if span not in decl_name_spans:
@@ -939,11 +1441,13 @@ def _analyze_with_treesitter_parser(
 
     walk_refs(root)
 
-    file_cc = _compute_cyclomatic_ts(root, source_bytes, skip_nested_named_fns=False)
+    file_cc = _compute_cyclomatic_ts(
+        root, source_bytes, skip_nested_named_fns=False, language=language
+    )
     top_cog = sum(fn["cognitive_complexity"] for fn in functions if not fn.get("is_nested"))
     # Include top-level statements outside functions/classes if there are no functions
     if not functions:
-        top_cog = _compute_cognitive_ts(root, source_bytes, root_is_fn=False)
+        top_cog = _compute_cognitive_ts(root, source_bytes, root_is_fn=False, language=language)
 
     functions.sort(key=lambda fn: (fn["line"], fn["name"]))
     classes.sort(key=lambda cls: (cls["line"], cls["name"]))
@@ -1393,7 +1897,18 @@ def _is_test_file(rel_path: str) -> bool:
         return True
     if ".test." in fname or ".spec." in fname:
         return True
-    return fname.endswith(("test.java", "tests.java", "test.cs", "tests.cs", "spec.cs"))
+    return fname.endswith((
+        "test.java",
+        "tests.java",
+        "test.cs",
+        "tests.cs",
+        "spec.cs",
+        "_test.go",
+        "_test.rb",
+        "_spec.rb",
+        "test.php",
+        "_test.exs",
+    ))
 
 
 def _compute_clone_duplication_pct(file_tokens_list: list[list[str]]) -> float:
@@ -1661,3 +2176,63 @@ def analyze_repo_treesitter_metrics(
         "file_complexities": file_complexities[:MAX_FILE_COMPLEXITIES],
         "import_edges": import_edges,
     }
+
+
+analyze_directory_with_treesitter = analyze_repo_treesitter_metrics
+
+_ALL_POLYGLOT_EXTENSIONS: tuple[str, ...] = tuple(sorted(_EXT_TO_LANG.keys()))
+
+
+def analyze_polyglot_directory(
+    target_dir: Path,
+    extensions: tuple[str, ...] | None = None,
+) -> tuple[list[dict[str, Any]], dict[str, Any]]:
+    """
+    Analyze a polyglot source directory (Go, Rust, Ruby, PHP, Elixir, and core 5 languages)
+    via tree-sitter CST, returning uppercase MODULE components and unified quality metrics.
+    """
+    exts = extensions if extensions is not None else _ALL_POLYGLOT_EXTENSIONS
+    files = iter_source_files(target_dir, exts)
+    loc_metrics = compute_text_loc_metrics(files)
+    ts_metrics = analyze_repo_treesitter_metrics(target_dir, exts)
+
+    components: list[dict[str, Any]] = []
+    comp_by_file: dict[str, dict[str, Any]] = {}
+    name_set: set[str] = set()
+
+    for fpath in files[:250]:
+        rel_path = str(fpath.relative_to(target_dir)).replace("\\", "/")
+        lang = detect_language(rel_path)
+        comp = {
+            "name": fpath.stem,
+            "type": "MODULE",
+            "file": rel_path,
+            "line": 1,
+            "ecosystem": lang,
+            "dependencies": [],
+        }
+        components.append(comp)
+        comp_by_file[rel_path] = comp
+        name_set.add(fpath.stem)
+
+    for edge in ts_metrics.get("import_edges", []):
+        src_file = str(edge.get("source_file", ""))
+        tgt_sym = str(edge.get("target_symbol", ""))
+        src_comp = comp_by_file.get(src_file)
+        if (
+            src_comp is not None
+            and tgt_sym in name_set
+            and tgt_sym != src_comp["name"]
+            and tgt_sym not in src_comp["dependencies"]
+        ):
+            src_comp["dependencies"].append(tgt_sym)
+
+    for comp in components:
+        comp["dependencies"].sort()
+
+    return components, {
+        **loc_metrics,
+        "component_count": len(components),
+        **ts_metrics,
+    }
+

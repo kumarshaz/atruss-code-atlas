@@ -17,7 +17,11 @@ SKIP_DIRS = frozenset({
     ".astro",
     ".pytest_cache",
     ".ruff_cache",
+    ".cache",
+    "exports",
     "vendor",
+    "third_party",
+    ".terraform",
 })
 
 

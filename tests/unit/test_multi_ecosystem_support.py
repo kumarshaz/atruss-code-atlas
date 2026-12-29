@@ -87,3 +87,117 @@ def test_orchestrate_full_analysis_on_go_service(tmp_path: Path):
     assert result.metrics["loc"] == 4
     assert len(result.dependencies) == 1
     assert result.scorecard is not None
+
+
+def test_analyze_iac_structural_all_formats(tmp_path: Path):
+    from src.analyzers.code.iac_structural import analyze_iac_structural
+
+    # Multi-stage Dockerfile
+    (tmp_path / "Dockerfile").write_text(
+        "FROM python:3.12-slim AS builder\n"
+        "RUN pip install build\n"
+        "FROM builder AS runtime\n"
+        "CMD ['python', 'app.py']\n",
+        encoding="utf-8",
+    )
+    # Docker Compose
+    (tmp_path / "docker-compose.yml").write_text(
+        "services:\n"
+        "  api:\n"
+        "    build: .\n"
+        "    depends_on:\n"
+        "      - db\n"
+        "  db:\n"
+        "    image: postgres:16\n",
+        encoding="utf-8",
+    )
+    # Helm chart
+    chart_dir = tmp_path / "charts" / "atlas"
+    chart_dir.mkdir(parents=True)
+    (chart_dir / "Chart.yaml").write_text(
+        "apiVersion: v2\nname: atlas-chart\nversion: 1.2.0\nappVersion: '2.0.0'\n",
+        encoding="utf-8",
+    )
+    # Kubernetes multi-document YAML
+    k8s_dir = tmp_path / "k8s"
+    k8s_dir.mkdir()
+    (k8s_dir / "app.yaml").write_text(
+        "apiVersion: apps/v1\nkind: Deployment\nmetadata:\n  name: web-api\n"
+        "---\n"
+        "apiVersion: v1\nkind: Service\nmetadata:\n  name: web-svc\n",
+        encoding="utf-8",
+    )
+    # Terraform
+    tf_dir = tmp_path / "terraform"
+    tf_dir.mkdir()
+    (tf_dir / "main.tf").write_text(
+        'module "vpc" {\n  source = "./modules/vpc"\n}\n\n'
+        'data "aws_ami" "ubuntu" {\n  most_recent = true\n}\n\n'
+        'resource "aws_instance" "app" {\n  ami = data.aws_ami.ubuntu.id\n'
+        '  subnet_id = module.vpc.subnet_id\n}\n',
+        encoding="utf-8",
+    )
+    # Workflow YAML should be ignored by IaC structural parser
+    wf_dir = tmp_path / ".github" / "workflows"
+    wf_dir.mkdir(parents=True)
+    (wf_dir / "ci.yml").write_text("name: CI\non: push\njobs: {}\n", encoding="utf-8")
+
+    # Ignored directory
+    (tmp_path / ".terraform").mkdir()
+    (tmp_path / ".terraform" / "cached.tf").write_text(
+        'resource "null_resource" "skip" {}\n', encoding="utf-8"
+    )
+
+    comps, metrics = analyze_iac_structural(tmp_path)
+    by_name = {c["name"]: c for c in comps}
+
+    assert by_name["builder"]["type"] == "CONTAINER_IMAGE"
+    assert by_name["runtime"]["type"] == "CONTAINER_IMAGE"
+    assert by_name["runtime"]["dependencies"] == ["builder"]
+    assert by_name["api"]["type"] == "IAC_SERVICE"
+    assert by_name["api"]["dependencies"] == ["db"]
+    assert by_name["atlas-chart"]["type"] == "HELM_CHART"
+    assert by_name["Deployment/web-api"]["type"] == "IAC_RESOURCE"
+    assert by_name["Service/web-svc"]["type"] == "IAC_RESOURCE"
+    assert by_name["aws_instance.app"]["type"] == "IAC_RESOURCE"
+    assert set(by_name["aws_instance.app"]["dependencies"]) == {
+        "data.aws_ami.ubuntu",
+        "module.vpc",
+    }
+    assert "null_resource.skip" not in by_name
+    assert metrics["files_analyzed"] == 5
+    assert metrics["component_count"] == len(comps)
+
+
+def test_classify_python_cli_dart_flutter_and_agent_skills():
+    # Python CLI via typer/click
+    py_cli = classify_repository(
+        ["pyproject.toml", "src/cli.py"],
+        file_contents={"pyproject.toml": '[project]\ndependencies = ["typer>=0.12"]\n'},
+    )
+    assert py_cli.ecosystem == Ecosystem.PYTHON
+    assert py_cli.framework == "Python CLI"
+
+    # Dart / Flutter
+    flutter_res = classify_repository(
+        ["pubspec.yaml", "lib/main.dart"],
+        file_contents={
+            "pubspec.yaml": "name: my_app\ndependencies:\n  flutter:\n    sdk: flutter\n"
+        },
+    )
+    assert flutter_res.display_language == "Dart/Flutter"
+    assert flutter_res.framework == "Flutter"
+
+    # Pure agent skills / MCP repo no longer falls to Unknown display_language
+    skills_res = classify_repository(["skills/deploy/SKILL.md", "AGENTS.md", ".mcp.json"])
+    assert skills_res.display_language == "AI Agent Skills / MCP Toolkit"
+    assert "MCP Toolkit" in skills_res.all_frameworks
+
+    # Code repo containing AGENTS.md + .mcp.json stays classified by primary language
+    code_with_agents = classify_repository(
+        ["package.json", "src/index.ts", "AGENTS.md", ".mcp.json"],
+        file_contents={"package.json": '{"name": "web-app", "dependencies": {"express": "^4"}}'},
+    )
+    assert code_with_agents.ecosystem == Ecosystem.REACT_TS_JS
+    assert code_with_agents.display_language == "JavaScript/TypeScript"
+

@@ -45,3 +45,35 @@ threshold_rule:
   rule_id: "ATRUSS-ARCH-005"
   type: "COMPLEXITY_THRESHOLD"
   severity: "MEDIUM"
+
+layer_inference_patterns:
+  DOMAIN:
+    path_patterns:
+      - "(^|/)domain(/|$)"
+      - "(^|/)core(/|$)"
+      - "(^|/)entities(/|$)"
+      - "(^|/)ports(/|$)"
+      - "(^|/)aggregates(/|$)"
+    symbol_patterns:
+      - "(Entity|Aggregate|DomainEvent|ValueObject|Port)$"
+  APPLICATION:
+    path_patterns:
+      - "(^|/)application(/|$)"
+      - "(^|/)usecases(/|$)"
+      - "(^|/)use_cases(/|$)"
+      - "(^|/)handlers(/|$)"
+      - "(^|/)commands(/|$)"
+      - "(^|/)queries(/|$)"
+    symbol_patterns:
+      - "(UseCase|CommandHandler|QueryHandler|Handler)$"
+  INFRASTRUCTURE:
+    path_patterns:
+      - "(^|/)infrastructure(/|$)"
+      - "(^|/)infra(/|$)"
+      - "(^|/)adapters(/|$)"
+      - "(^|/)persistence(/|$)"
+      - "(^|/)clients(/|$)"
+      - "(^|/)gateways(/|$)"
+    symbol_patterns:
+      - "(Adapter|Gateway|SqlRepo|SqlRepository|DbClient|HttpClient|S3Client)$"
+

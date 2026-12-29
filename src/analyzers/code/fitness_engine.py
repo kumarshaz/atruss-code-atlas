@@ -13,7 +13,11 @@ import networkx as nx
 import yaml
 
 from src.analyzers.code.base import SKIP_DIRS
-from src.models.artifacts import FitnessViolation, WorkspacePackage
+from src.models.artifacts import (
+    ArchitecturalRiskHotspot,
+    FitnessViolation,
+    WorkspacePackage,
+)
 
 try:
     import tomllib
@@ -219,6 +223,88 @@ def _build_component_graph(
     return G
 
 
+_LAYER_INFERABLE_TYPES = frozenset({"MODULE", "module", "SERVICE", "DATA_ACCESS_LAYER"})
+
+
+def _normalize_layer_patterns(
+    rules: dict[str, Any],
+) -> list[tuple[str, list[re.Pattern[str]], list[re.Pattern[str]]]]:
+    raw = rules.get("layer_inference_patterns")
+    if not isinstance(raw, dict):
+        return []
+    compiled: list[tuple[str, list[re.Pattern[str]], list[re.Pattern[str]]]] = []
+    # Deterministic precedence: DOMAIN -> APPLICATION -> INFRASTRUCTURE -> any extras sorted
+    preferred = ["DOMAIN", "APPLICATION", "INFRASTRUCTURE"]
+    ordered_layers = [lyr for lyr in preferred if lyr in raw] + sorted(
+        lyr for lyr in raw if lyr not in preferred
+    )
+    for layer_name in ordered_layers:
+        cfg = raw.get(layer_name)
+        if not isinstance(cfg, dict):
+            continue
+        path_pats = [
+            re.compile(str(pat), re.IGNORECASE)
+            for pat in cfg.get("path_patterns", [])
+            if pat
+        ]
+        sym_pats = [
+            re.compile(str(pat))
+            for pat in cfg.get("symbol_patterns", [])
+            if pat
+        ]
+        compiled.append((str(layer_name).upper(), path_pats, sym_pats))
+    return compiled
+
+
+def classify_component_layers(
+    components: list[dict[str, Any]],
+    policy_path: Path | str | None = None,
+) -> list[dict[str, Any]]:
+    """
+    Classify components into declarative architectural layers (DOMAIN, APPLICATION,
+    INFRASTRUCTURE) using `layer_inference_patterns` in `architecture-rules.yaml`.
+
+    Preserves explicit `layer` values and non-inferable component types (API_ROUTE,
+    UI_COMPONENT, explicit DOMAIN/APPLICATION/INFRASTRUCTURE) so existing rules stay intact.
+    """
+    rules = load_architecture_rules(policy_path)
+    patterns = _normalize_layer_patterns(rules)
+    enriched: list[dict[str, Any]] = []
+
+    for comp in components:
+        item = dict(comp)
+        raw_type = str(item.get("type", "")).strip()
+        existing_layer = str(item.get("layer", "")).strip()
+        if existing_layer:
+            enriched.append(item)
+            continue
+        if raw_type not in _LAYER_INFERABLE_TYPES:
+            if raw_type:
+                item["layer"] = raw_type.upper()
+            enriched.append(item)
+            continue
+
+        rel_file = str(item.get("file", "")).replace("\\", "/")
+        name = str(item.get("name", "")).strip()
+        inferred = ""
+        for layer_name, path_pats, _sym_pats in patterns:
+            if any(pat.search(rel_file) for pat in path_pats):
+                inferred = layer_name
+                break
+        if not inferred:
+            for layer_name, _path_pats, sym_pats in patterns:
+                if any(pat.search(name) for pat in sym_pats):
+                    inferred = layer_name
+                    break
+        if inferred:
+            item["layer"] = inferred
+        elif raw_type:
+            item["layer"] = raw_type.upper()
+        enriched.append(item)
+
+    return enriched
+
+
 def evaluate_architecture_fitness(
     components: list[dict[str, Any]],
     metrics: dict[str, Any] | None = None,
@@ -229,7 +315,8 @@ def evaluate_architecture_fitness(
     dependencies, complexity/duplication thresholds) and compute blast-radius metrics.
     """
     rules = load_architecture_rules(policy_path)
-    G = _build_component_graph(components, metrics=metrics)
+    classified_components = classify_component_layers(components, policy_path=policy_path)
+    G = _build_component_graph(classified_components, metrics=metrics)
 
     violations: list[FitnessViolation] = []
     present_layers = {str(G.nodes[n].get("layer", "")) for n in G.nodes()}
@@ -851,3 +938,287 @@ def discover_workspace_packages(repo_dir: Path) -> list[WorkspacePackage]:
                     pkg.internal_dependencies = sorted(resolved_deps)
 
     return sorted(packages_by_key.values(), key=lambda p: (p.path, p.name, p.ecosystem))
+
+
+def infer_architecture_styles(
+    components: list[dict[str, Any]],
+    repo_files: list[str],
+    workspace_packages: list[WorkspacePackage] | None = None,
+) -> list[str]:
+    """
+    Deterministically infer high-level architectural styles from component layers,
+    repository path conventions, and discovered monorepo workspace packages.
+    """
+    norm_files = [str(f).replace("\\", "/").lower() for f in repo_files if f]
+    comp_types = {str(c.get("type", "")).upper() for c in components if isinstance(c, dict)}
+    comp_layers = {
+        str(c.get("layer") or c.get("type") or "").upper()
+        for c in components
+        if isinstance(c, dict)
+    }
+    comp_files = [str(c.get("file", "")).replace("\\", "/").lower() for c in components]
+    all_paths = norm_files + comp_files
+    comp_names = [str(c.get("name", "")).lower() for c in components]
+
+    def _has_segment(*segments: str) -> bool:
+        return any(
+            re.search(rf"(^|/)(?:{'|'.join(re.escape(s) for s in segments)})(/|$)", p)
+            for p in all_paths
+        )
+
+    styles: set[str] = set()
+
+    # Hexagonal / Ports & Adapters
+    has_ports = _has_segment("ports") or any(n.endswith("port") for n in comp_names)
+    has_adapters = _has_segment("adapters") or any(n.endswith("adapter") for n in comp_names)
+    has_domain = _has_segment("domain", "core", "aggregates", "entities") or "DOMAIN" in comp_layers
+    if (has_ports and has_adapters) or (has_domain and has_adapters):
+        styles.add("Hexagonal / Ports & Adapters")
+
+    # Clean / Layered Architecture
+    has_app = _has_segment("application", "usecases", "use_cases") or "APPLICATION" in comp_layers
+    has_infra = (
+        _has_segment("infrastructure", "infra", "persistence", "gateways")
+        or "INFRASTRUCTURE" in comp_layers
+    )
+    if (
+        (has_domain and (has_app or has_infra))
+        or len({"DOMAIN", "APPLICATION", "INFRASTRUCTURE"} & comp_layers) >= 2
+        or {"API_ROUTE", "SERVICE", "DATA_ACCESS_LAYER"}.issubset(comp_types)
+    ):
+        styles.add("Clean / Layered Architecture")
+
+    # CQRS
+    has_commands = _has_segment("commands", "command") or any("command" in n for n in comp_names)
+    has_queries = _has_segment("queries", "query") or any("query" in n for n in comp_names)
+    if has_commands and has_queries:
+        styles.add("CQRS")
+
+    # Event-Driven
+    event_markers = (
+        "events",
+        "eventbus",
+        "kafka",
+        "rabbitmq",
+        "nats",
+        "sqs",
+        "consumers",
+        "producers",
+        "subscribers",
+        "outbox",
+    )
+    if _has_segment(*event_markers) or any(
+        kw in n
+        for n in comp_names
+        for kw in ("consumer", "producer", "subscriber", "eventhandler", "eventbus", "listener")
+    ):
+        styles.add("Event-Driven")
+
+    # Modular Monolith / Workspace
+    ws_roots: set[str] = set()
+    for p in norm_files:
+        parts = p.split("/")
+        if len(parts) >= 3 and parts[0] in ("packages", "apps", "services", "crates", "modules"):
+            ws_roots.add(f"{parts[0]}/{parts[1]}")
+    if (workspace_packages and len(workspace_packages) >= 2) or len(ws_roots) >= 2:
+        styles.add("Modular Monolith / Workspace")
+
+    # Microservice / API-First
+    has_contract_file = any(
+        p.endswith((".proto", ".graphql", ".gql"))
+        or re.search(r"(^|/)(?:openapi|swagger)[^/]*\.ya?ml$", p)
+        or re.search(r"(^|/)(?:openapi|swagger)[^/]*\.json$", p)
+        for p in norm_files
+    )
+    if (
+        "API_ROUTE" in comp_types
+        or has_contract_file
+        or _has_segment("controllers", "routes", "api")
+    ):
+        styles.add("Microservice / API-First")
+
+    # Container / IaC Platform
+    iac_types = {"CONTAINER_IMAGE", "IAC_SERVICE", "IAC_RESOURCE", "HELM_CHART"}
+    has_iac_file = any(
+        p.endswith((".tf", ".bicep"))
+        or Path(p).name.startswith(("dockerfile", "docker-compose", "compose."))
+        or Path(p).name in ("chart.yaml", "chart.yml", "kustomization.yaml", "kustomization.yml")
+        for p in norm_files
+    )
+    if (iac_types & comp_types) or has_iac_file:
+        styles.add("Container / IaC Platform")
+
+    return sorted(styles)
+
+
+def _attr_or_key(obj: Any, key: str, default: Any = None) -> Any:
+    if isinstance(obj, dict):
+        return obj.get(key, default)
+    return getattr(obj, key, default)
+
+
+def compute_architectural_risk_hotspots(
+    components: list[dict[str, Any]],
+    blast_radius: dict[str, Any],
+    fitness_violations: list[FitnessViolation] | None = None,
+    contracts: list[Any] | None = None,
+    vulnerabilities: list[Any] | None = None,
+    external_overlay: dict[str, Any] | None = None,
+    code_to_cloud_edges: list[Any] | None = None,
+) -> list[ArchitecturalRiskHotspot]:
+    """
+    Correlate high-PageRank architectural hubs with layer violations, unauthenticated
+    API routes, reachable/critical vulnerabilities, external SARIF hits, and production
+    deployment exposure into a ranked list of ArchitecturalRiskHotspot records.
+    """
+    pagerank_map: dict[str, float] = (
+        blast_radius.get("pagerank", {}) if isinstance(blast_radius, dict) else {}
+    )
+    ranked_map: dict[str, dict[str, Any]] = {}
+    for item in (blast_radius.get("ranked_nodes", []) if isinstance(blast_radius, dict) else []):
+        if isinstance(item, dict) and item.get("node"):
+            ranked_map[str(item["node"])] = item
+
+    # Pre-index violations by component name
+    viol_by_comp: dict[str, list[str]] = defaultdict(list)
+    for v in fitness_violations or []:
+        rule_id = str(_attr_or_key(v, "rule_id", "ARCH"))
+        src = str(_attr_or_key(v, "source_component", ""))
+        dst = str(_attr_or_key(v, "target_component", ""))
+        if src:
+            viol_by_comp[src].append(rule_id)
+        if dst and dst != src:
+            viol_by_comp[dst].append(rule_id)
+
+    # Pre-index unauthenticated HTTP routes by normalized file path
+    unauth_by_file: dict[str, int] = defaultdict(int)
+    for c in contracts or []:
+        if str(_attr_or_key(c, "kind", "")) == "http_route" and (
+            _attr_or_key(c, "auth_guarded", None) is False
+        ):
+            fpath = str(_attr_or_key(c, "file_source", "")).replace("\\", "/")
+            if fpath:
+                unauth_by_file[fpath] += 1
+
+    # Pre-index critical/reachable vulnerabilities by manifest dir or file
+    crit_vulns = 0
+    for vuln in vulnerabilities or []:
+        sev = str(_attr_or_key(vuln, "severity", "")).upper()
+        reach = str(_attr_or_key(vuln, "reachability", "")).upper()
+        if sev in ("CRITICAL", "HIGH") or "REACHABLE" in reach:
+            crit_vulns += 1
+
+    # Pre-index external SARIF overlay hits by mapped_component or file_source
+    sarif_by_comp: dict[str, int] = defaultdict(int)
+    sarif_by_file: dict[str, int] = defaultdict(int)
+    overlay_findings = (
+        external_overlay.get("findings", []) if isinstance(external_overlay, dict) else []
+    )
+    for sf in overlay_findings or []:
+        mapped = str(_attr_or_key(sf, "mapped_component", "")).strip()
+        fpath = str(_attr_or_key(sf, "file_source", "")).replace("\\", "/")
+        if mapped:
+            sarif_by_comp[mapped] += 1
+        if fpath:
+            sarif_by_file[fpath] += 1
+
+    # Pre-index production Code-to-Cloud exposure signals
+    prod_exposed_sources: set[str] = set()
+    for edge in code_to_cloud_edges or []:
+        src = str(_attr_or_key(edge, "source", "")).replace("\\", "/")
+        tgt = str(_attr_or_key(edge, "target", "")).lower()
+        rel = str(_attr_or_key(edge, "relationship", "")).lower()
+        prod_kws = (
+            "prod",
+            "production",
+            "k8s",
+            "deploy",
+            "docker",
+            "cloud",
+            "aws",
+            "gcp",
+            "azure",
+        )
+        if src and (any(k in tgt for k in prod_kws) or "deploy" in rel):
+            prod_exposed_sources.add(src)
+
+    max_pr = max(pagerank_map.values(), default=0.0) or 1.0
+    hotspots: list[ArchitecturalRiskHotspot] = []
+    seen_names: set[str] = set()
+
+    for comp in components:
+        if not isinstance(comp, dict):
+            continue
+        name = str(comp.get("name", "")).strip()
+        if not name or name in seen_names:
+            continue
+        seen_names.add(name)
+
+        layer = str(comp.get("layer") or comp.get("type") or "").upper()
+        fpath = str(comp.get("file", "")).replace("\\", "/")
+        pr = float(pagerank_map.get(name, 0.0))
+        br_count = int(ranked_map.get(name, {}).get("blast_radius_count", 0))
+
+        score = 0.0
+        signals: list[str] = []
+
+        if pr > 0:
+            pr_norm = pr / max_pr
+            if pr_norm >= 0.5 or br_count >= 2:
+                score += round(25.0 * pr_norm, 2)
+                signals.append(f"high_pagerank:{pr:.4f}")
+            else:
+                score += round(10.0 * pr_norm, 2)
+
+        if br_count > 0:
+            score += min(15.0, br_count * 3.0)
+            signals.append(f"blast_radius:{br_count}")
+
+        comp_viols = sorted(set(viol_by_comp.get(name, [])))
+        if comp_viols:
+            score += min(25.0, len(comp_viols) * 12.5)
+            signals.append(f"fitness_violations:{','.join(comp_viols)}")
+
+        unauth_cnt = unauth_by_file.get(fpath, 0) if fpath else 0
+        if unauth_cnt > 0:
+            score += min(20.0, unauth_cnt * 10.0)
+            signals.append(f"unauth_routes:{unauth_cnt}")
+
+        sarif_cnt = sarif_by_comp.get(name, 0) + (sarif_by_file.get(fpath, 0) if fpath else 0)
+        if sarif_cnt > 0:
+            score += min(25.0, sarif_cnt * 10.0)
+            signals.append(f"external_sarif_hits:{sarif_cnt}")
+
+        is_prod_exposed = name in prod_exposed_sources or (
+            bool(fpath) and any(
+                fpath == s or fpath.startswith(f"{s}/") or s.startswith(f"{fpath}/")
+                for s in prod_exposed_sources
+            )
+        )
+        if is_prod_exposed:
+            score += 10.0
+            signals.append("production_deployed")
+
+        if crit_vulns > 0 and (is_prod_exposed or unauth_cnt > 0 or sarif_cnt > 0):
+            score += min(10.0, crit_vulns * 2.5)
+            signals.append(f"repo_high_crit_vulns:{crit_vulns}")
+
+        final_score = round(min(100.0, score), 2)
+        if signals and final_score >= 15.0:
+            hotspots.append(
+                ArchitecturalRiskHotspot(
+                    component=name,
+                    layer=layer,
+                    file_source=fpath,
+                    risk_score=final_score,
+                    pagerank=round(pr, 6),
+                    blast_radius_count=br_count,
+                    signals=sorted(signals),
+                )
+            )
+
+    hotspots.sort(
+        key=lambda h: (-h.risk_score, -h.pagerank, -h.blast_radius_count, h.component)
+    )
+    return hotspots
+

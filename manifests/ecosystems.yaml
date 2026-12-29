@@ -102,6 +102,11 @@ ecosystems:
         content_patterns:
           - "\\bflask\\b"
           - "Flask\\("
+      - name: "Python CLI"
+        path_patterns: []
+        content_patterns:
+          - "\\btyper\\b"
+          - "\\bclick\\b"
 
   - id: go
     display_name: "Go"
@@ -271,6 +276,48 @@ ecosystems:
       - name: "TypeScript"
         path_patterns:
           - "(^|/)tsconfig\\.json$"
+        content_patterns: []
+
+  - id: dart_flutter
+    display_name: "Dart/Flutter"
+    priority: 65
+    manifest_patterns:
+      - "(^|/)pubspec\\.ya?ml$"
+    extension_patterns:
+      - "\\.dart$"
+    path_signals:
+      - "(^|/)lib/main\\.dart$"
+    frameworks:
+      - name: "Flutter"
+        path_patterns: []
+        content_patterns:
+          - "\\bflutter\\s*:"
+          - "package:flutter/"
+      - name: "Dart"
+        path_patterns:
+          - "(^|/)pubspec\\.ya?ml$"
+        content_patterns: []
+
+  - id: agent_skills
+    display_name: "AI Agent Skills / MCP Toolkit"
+    priority: 20
+    manifest_patterns:
+      - "(^|/)SKILL\\.md$"
+    extension_patterns: []
+    path_signals:
+      - "(^|/)AGENTS\\.md$"
+      - "(^|/)\\.mcp\\.json$"
+      - "(^|/)mcp\\.json$"
+    frameworks:
+      - name: "MCP Toolkit"
+        path_patterns:
+          - "(^|/)\\.mcp\\.json$"
+          - "(^|/)mcp\\.json$"
+        content_patterns: []
+      - name: "AI Agent Skills"
+        path_patterns:
+          - "(^|/)SKILL\\.md$"
+          - "(^|/)AGENTS\\.md$"
         content_patterns: []
 
   - id: infra_devops

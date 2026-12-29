@@ -425,3 +425,202 @@ def test_fitness_engine_bridges_import_edges_and_is_deterministic():
     assert v1[0].rule_id == "ATRUSS-ARCH-001"
     assert v1[0].source_component == "RouteHandler"
     assert v1[0].target_component == "DbModel"
+
+
+def test_classify_component_layers_activates_arch_003():
+    from src.analyzers.code.fitness_engine import classify_component_layers
+
+    components = [
+        {
+            "name": "order_aggregate",
+            "type": "MODULE",
+            "file": "src/domain/order.py",
+            "dependencies": ["sql_repo"],
+        },
+        {
+            "name": "create_order",
+            "type": "SERVICE",
+            "file": "src/application/usecases/create_order.py",
+            "dependencies": ["order_aggregate"],
+        },
+        {
+            "name": "sql_repo",
+            "type": "DATA_ACCESS_LAYER",
+            "file": "src/infrastructure/sql_repo.py",
+            "dependencies": [],
+        },
+        {
+            "name": "OrderController",
+            "type": "API_ROUTE",
+            "file": "src/api/orders.py",
+            "dependencies": ["create_order"],
+        },
+        {
+            "name": "OrderCard",
+            "type": "UI_COMPONENT",
+            "file": "src/components/OrderCard.tsx",
+            "dependencies": [],
+        },
+    ]
+    classified = classify_component_layers(components)
+    layers = {c["name"]: c["layer"] for c in classified}
+    assert layers["order_aggregate"] == "DOMAIN"
+    assert layers["create_order"] == "APPLICATION"
+    assert layers["sql_repo"] == "INFRASTRUCTURE"
+    # Existing explicit types remain preserved
+    assert layers["OrderController"] == "API_ROUTE"
+    assert layers["OrderCard"] == "UI_COMPONENT"
+
+    violations, summary = evaluate_architecture_fitness(components)
+    assert summary["passed"] is False
+    arch_003 = [v for v in violations if v.rule_id == "ATRUSS-ARCH-003"]
+    assert len(arch_003) == 1
+    assert arch_003[0].source_component == "order_aggregate"
+    assert arch_003[0].target_component == "sql_repo"
+    assert arch_003[0].source_layer == "DOMAIN"
+    assert arch_003[0].target_layer == "INFRASTRUCTURE"
+
+
+def test_infer_architecture_styles_all_patterns():
+    from src.analyzers.code.fitness_engine import infer_architecture_styles
+    from src.models.artifacts import WorkspacePackage
+
+    components = [
+        {
+            "name": "OrderPort",
+            "type": "MODULE",
+            "layer": "DOMAIN",
+            "file": "src/domain/ports/order.py",
+        },
+        {
+            "name": "PostgresAdapter",
+            "type": "MODULE",
+            "layer": "INFRASTRUCTURE",
+            "file": "src/adapters/pg.py",
+        },
+        {
+            "name": "CreateOrderCommandHandler",
+            "type": "SERVICE",
+            "file": "src/commands/create_order.py",
+        },
+        {"name": "GetOrderQueryHandler", "type": "SERVICE", "file": "src/queries/get_order.py"},
+        {"name": "OrderEventConsumer", "type": "SERVICE", "file": "src/events/consumer.py"},
+        {"name": "GetOrders", "type": "API_ROUTE", "file": "src/api/orders.py"},
+        {"name": "api", "type": "CONTAINER_IMAGE", "file": "Dockerfile"},
+    ]
+    repo_files = [
+        "src/domain/ports/order.py",
+        "src/adapters/pg.py",
+        "src/application/usecases/place_order.py",
+        "src/commands/create_order.py",
+        "src/queries/get_order.py",
+        "src/events/consumer.py",
+        "openapi.yaml",
+        "Dockerfile",
+    ]
+    ws_pkgs = [
+        WorkspacePackage(name="api", path="apps/api", ecosystem="python"),
+        WorkspacePackage(name="core", path="packages/core", ecosystem="python"),
+    ]
+    styles = infer_architecture_styles(components, repo_files, workspace_packages=ws_pkgs)
+    assert styles == sorted(styles)
+    assert {
+        "CQRS",
+        "Clean / Layered Architecture",
+        "Container / IaC Platform",
+        "Event-Driven",
+        "Hexagonal / Ports & Adapters",
+        "Microservice / API-First",
+        "Modular Monolith / Workspace",
+    }.issubset(set(styles))
+
+
+def test_compute_architectural_risk_hotspots_correlation():
+    from src.analyzers.code.fitness_engine import compute_architectural_risk_hotspots
+    from src.models.artifacts import (
+        ApiContractRecord,
+        CodeToCloudEdge,
+        FitnessViolation,
+        VulnerabilityRecord,
+    )
+
+    components = [
+        {"name": "OrderCore", "type": "MODULE", "layer": "DOMAIN", "file": "src/domain/order.py"},
+        {"name": "PublicApi", "type": "API_ROUTE", "file": "src/api/orders.py"},
+        {"name": "LeafUtil", "type": "MODULE", "file": "src/util.py"},
+    ]
+    blast_radius = {
+        "pagerank": {"OrderCore": 0.65, "PublicApi": 0.25, "LeafUtil": 0.10},
+        "ranked_nodes": [
+            {"node": "OrderCore", "pagerank": 0.65, "blast_radius_count": 4},
+            {"node": "PublicApi", "pagerank": 0.25, "blast_radius_count": 1},
+            {"node": "LeafUtil", "pagerank": 0.10, "blast_radius_count": 0},
+        ],
+    }
+    violations = [
+        FitnessViolation(
+            rule_id="ATRUSS-ARCH-003",
+            type="LAYER_VIOLATION",
+            severity="MEDIUM",
+            message="DOMAIN -> INFRASTRUCTURE",
+            source_component="OrderCore",
+            target_component="SqlRepo",
+        )
+    ]
+    contracts = [
+        ApiContractRecord(
+            kind="http_route",
+            name="DELETE /orders/{id}",
+            method="DELETE",
+            path="/orders/{id}",
+            file_source="src/api/orders.py",
+            line=10,
+            auth_guarded=False,
+        )
+    ]
+    vulns = [
+        VulnerabilityRecord(
+            id="GHSA-1234",
+            package="demo",
+            purl="pkg:pypi/demo@1.0",
+            severity="CRITICAL",
+            reachability="REACHABLE_RUNTIME",
+        )
+    ]
+    overlay = {
+        "findings": [
+            {
+                "mapped_component": "OrderCore",
+                "file_source": "src/domain/order.py",
+                "severity": "HIGH",
+            }
+        ]
+    }
+    c2c = [
+        CodeToCloudEdge(
+            source="OrderCore",
+            source_type="component",
+            target="prod-k8s-deploy",
+            target_type="deployment",
+            relationship="deploys_to",
+        )
+    ]
+
+    hotspots = compute_architectural_risk_hotspots(
+        components,
+        blast_radius,
+        fitness_violations=violations,
+        contracts=contracts,
+        vulnerabilities=vulns,
+        external_overlay=overlay,
+        code_to_cloud_edges=c2c,
+    )
+    assert len(hotspots) == 2
+    assert hotspots[0].component == "OrderCore"
+    assert hotspots[0].risk_score > hotspots[1].risk_score
+    assert any(s.startswith("high_pagerank:") for s in hotspots[0].signals)
+    assert any(s.startswith("fitness_violations:") for s in hotspots[0].signals)
+    assert any(s.startswith("external_sarif_hits:") for s in hotspots[0].signals)
+    assert "production_deployed" in hotspots[0].signals
+    assert any(s.startswith("unauth_routes:") for s in hotspots[1].signals)
+

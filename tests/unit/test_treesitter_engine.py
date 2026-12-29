@@ -404,3 +404,213 @@ def test_empty_repo_treesitter_metrics(tmp_path: Path):
     assert m["dead_code_symbols"] == []
     assert m["file_complexities"] == []
     assert m["import_edges"] == []
+
+
+def test_five_new_languages_treesitter_metrics_and_imports(tmp_path: Path):
+    assert detect_language("cmd/server/main.go") == "go"
+    assert detect_language("src/lib.rs") == "rust"
+    assert detect_language("app/services/billing.rb") == "ruby"
+    assert detect_language("app/Services/OrderService.php") == "php"
+    assert detect_language("lib/orders.ex") == "elixir"
+    assert detect_language("test/orders_test.exs") == "elixir"
+
+    # Go
+    go_dir = tmp_path / "go"
+    go_dir.mkdir()
+    (go_dir / "service.go").write_text(
+        'package orders\n'
+        'import (\n'
+        '    "fmt"\n'
+        '    "example.com/repo/helper"\n'
+        ')\n'
+        'func Handle(a, b bool, items []int) int {\n'
+        '    if a && b {\n'
+        '        for _, x := range items {\n'
+        '            switch x {\n'
+        '            case 1:\n'
+        '                return x\n'
+        '            default:\n'
+        '                return 0\n'
+        '            }\n'
+        '        }\n'
+        '    } else if a || b {\n'
+        '        return 2\n'
+        '    }\n'
+        '    fmt.Println(helper.Run())\n'
+        '    return 1\n'
+        '}\n'
+        'func deadGoHelper() int { return 0 }\n',
+        encoding="utf-8",
+    )
+    (go_dir / "helper.go").write_text(
+        "package orders\nfunc Run() int { return 1 }\n",
+        encoding="utf-8",
+    )
+    go_comps, go_metrics = treesitter_engine.analyze_polyglot_directory(go_dir, (".go",))
+    assert go_metrics["ast_engine"] == "tree-sitter"
+    assert go_metrics["files_analyzed"] == 2
+    assert go_metrics["max_cyclomatic_complexity"] >= 6
+    assert go_metrics["max_cognitive_complexity"] >= 6
+    assert all(c["type"] == "MODULE" for c in go_comps)
+    assert any(d["name"] == "deadGoHelper" for d in go_metrics["dead_code_symbols"])
+    assert any(e["target_symbol"] == "helper" for e in go_metrics["import_edges"])
+
+    # Rust
+    rs_dir = tmp_path / "rust"
+    rs_dir.mkdir()
+    (rs_dir / "lib.rs").write_text(
+        "use std::collections::HashMap;\n"
+        "use crate::domain::Order;\n"
+        "pub fn process(a: bool, b: bool, n: i32) -> i32 {\n"
+        "    if a && b {\n"
+        "        for i in 0..n {\n"
+        "            match i {\n"
+        "                1 => return 1,\n"
+        "                _ => {}\n"
+        "            }\n"
+        "        }\n"
+        "    } else if a || b {\n"
+        "        return 2;\n"
+        "    }\n"
+        "    0\n"
+        "}\n"
+        "fn dead_rust_helper() -> i32 { 42 }\n",
+        encoding="utf-8",
+    )
+    rs_res = analyze_source_with_treesitter("lib.rs", (rs_dir / "lib.rs").read_text("utf-8"))
+    assert rs_res["ast_engine"] == "tree-sitter"
+    assert rs_res["cyclomatic_complexity"] >= 6
+    assert rs_res["cognitive_complexity"] >= 6
+    assert {i["module"] for i in rs_res["imports"]} >= {
+        "std/collections/HashMap",
+        "crate/domain/Order",
+    }
+    rs_metrics = analyze_repo_treesitter_metrics(rs_dir, (".rs",))
+    assert any(d["name"] == "dead_rust_helper" for d in rs_metrics["dead_code_symbols"])
+
+    # Ruby
+    rb_dir = tmp_path / "ruby"
+    rb_dir.mkdir()
+    (rb_dir / "service.rb").write_text(
+        "require 'json'\n"
+        "require_relative './helper'\n"
+        "class BillingService\n"
+        "  def calculate(a, b, items)\n"
+        "    begin\n"
+        "      if a && b\n"
+        "        for x in items\n"
+        "          return x if x > 0\n"
+        "        end\n"
+        "      elsif a || b\n"
+        "        return 2\n"
+        "      end\n"
+        "    rescue StandardError\n"
+        "      return 0\n"
+        "    end\n"
+        "    1\n"
+        "  end\n"
+        "  private\n"
+        "  def dead_ruby_helper\n"
+        "    99\n"
+        "  end\n"
+        "end\n",
+        encoding="utf-8",
+    )
+    rb_metrics = analyze_repo_treesitter_metrics(rb_dir, (".rb",))
+    assert rb_metrics["ast_engine"] == "tree-sitter"
+    assert rb_metrics["max_cyclomatic_complexity"] >= 6
+    assert rb_metrics["max_cognitive_complexity"] >= 6
+    assert any(d["name"] == "dead_ruby_helper" for d in rb_metrics["dead_code_symbols"])
+    assert any(e["target_symbol"] == "helper" for e in rb_metrics["import_edges"])
+
+    # PHP
+    php_dir = tmp_path / "php"
+    php_dir.mkdir()
+    (php_dir / "OrderService.php").write_text(
+        "<?php\n"
+        "namespace App\\Services;\n"
+        "use App\\Models\\Order;\n"
+        "class OrderService {\n"
+        "    public function handle($a, $b, $items) {\n"
+        "        try {\n"
+        "            if ($a && $b) {\n"
+        "                foreach ($items as $x) {\n"
+        "                    if ($x > 0) { return $x; }\n"
+        "                }\n"
+        "            } elseif ($a || $b) {\n"
+        "                return 2;\n"
+        "            }\n"
+        "        } catch (\\Exception $e) {\n"
+        "            return 0;\n"
+        "        }\n"
+        "        return 1;\n"
+        "    }\n"
+        "    private function deadPhpHelper() { return 0; }\n"
+        "}\n",
+        encoding="utf-8",
+    )
+    php_metrics = analyze_repo_treesitter_metrics(php_dir, (".php",))
+    assert php_metrics["ast_engine"] == "tree-sitter"
+    assert php_metrics["max_cyclomatic_complexity"] >= 6
+    assert php_metrics["max_cognitive_complexity"] >= 6
+    assert any(d["name"] == "deadPhpHelper" for d in php_metrics["dead_code_symbols"])
+    assert any(e["target_symbol"] == "Order" for e in php_metrics["import_edges"])
+
+    # Elixir
+    ex_dir = tmp_path / "elixir"
+    ex_dir.mkdir()
+    (ex_dir / "orders.ex").write_text(
+        "defmodule MyApp.Orders do\n"
+        "  alias MyApp.Repo\n"
+        "  import Enum\n"
+        "  def process(a, b) do\n"
+        "    if a and b do\n"
+        "      case a do\n"
+        "        :ok -> 1\n"
+        "        _ -> 0\n"
+        "      end\n"
+        "    else\n"
+        "      2\n"
+        "    end\n"
+        "  rescue\n"
+        "    _ -> 0\n"
+        "  end\n"
+        "  defp dead_elixir_helper(x), do: x + 1\n"
+        "end\n",
+        encoding="utf-8",
+    )
+    ex_metrics = analyze_repo_treesitter_metrics(ex_dir, (".ex", ".exs"))
+    assert ex_metrics["ast_engine"] == "tree-sitter"
+    assert ex_metrics["max_cyclomatic_complexity"] >= 4
+    assert ex_metrics["max_cognitive_complexity"] >= 3
+    assert any(d["name"] == "dead_elixir_helper" for d in ex_metrics["dead_code_symbols"])
+    assert any(e["target_symbol"] == "Repo" for e in ex_metrics["import_edges"])
+
+
+def test_optional_grammar_fallback_does_not_break_core_languages(monkeypatch):
+    treesitter_engine._build_ts_language.cache_clear()
+    monkeypatch.setattr(treesitter_engine, "tree_sitter_go", None)
+    go_res = analyze_source_with_treesitter("svc.go", "package main\nfunc f(a bool) { if a {} }\n")
+    py_res = analyze_source_with_treesitter("svc.py", "def f(a):\n    if a:\n        return 1\n")
+    assert go_res["ast_engine"] == "fallback"
+    assert py_res["ast_engine"] == "tree-sitter"
+    treesitter_engine._build_ts_language.cache_clear()
+
+
+def test_skip_dirs_excludes_exports_cache_vendor_third_party_terraform(tmp_path: Path):
+    from src.analyzers.code.base import SKIP_DIRS, iter_source_files
+
+    for d in ("exports", ".cache", "vendor", "third_party", ".terraform"):
+        assert d in SKIP_DIRS
+        (tmp_path / d).mkdir()
+        (tmp_path / d / "ignored.go").write_text("package ignored\n", encoding="utf-8")
+
+    (tmp_path / "src").mkdir()
+    (tmp_path / "src" / "real.go").write_text("package src\n", encoding="utf-8")
+
+    found = [
+        str(p.relative_to(tmp_path)).replace("\\", "/")
+        for p in iter_source_files(tmp_path, (".go",))
+    ]
+    assert found == ["src/real.go"]
+
