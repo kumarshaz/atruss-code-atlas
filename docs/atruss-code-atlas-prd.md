@@ -1,12 +1,12 @@
-# Atruss Code Atlas: Consolidated Product Requirements Document (Master PRD v2.0)
+# Atruss Code Atlas: Consolidated Product Requirements Document (Master PRD v2.2)
 
 **Document ID**: `PRD-ATRUSS-MASTER-V2`  
-**Version**: `2.1.0` (Consolidated Baseline `001`–`008`, Delivered Horizon 2 `FR-021`–`FR-030` & Docs Sync)  
-**Branch**: `docs/sync-docs-and-specs` (synced against `origin/main`)  
-**Date**: 2026-11-15  
-**Status**: Active — Canonical Product Intent & Implementation Reconciliation  
+**Version**: `2.2.0` *(Consolidated Baseline `001`–`008`, Horizon 2 `FR-021`–`FR-030` & Spec `011` Architectural Backbone / Scorecard v2 / Boundary Posture Baseline)*  
+**Branch**: `improve/2026-year-end` (synced against `origin/main` + Spec `011`)  
+**Date**: 2026-12-29  
+**Status**: Active — Canonical Product Intent & Spec `011` Implementation Reconciliation  
 **Baseline Reference**: [`docs/atruss-code-atlas-prd-baseline.md`](./atruss-code-atlas-prd-baseline.md)  
-**Companion Unified SpecKit Specification**: [`docs/atruss-code-atlas-unified-spec.md`](./atruss-code-atlas-unified-spec.md) & [`specs/009-unified-atlas-spec/spec.md`](../specs/009-unified-atlas-spec/spec.md)
+**Companion Specifications**: [`docs/atruss-code-atlas-unified-spec.md`](./atruss-code-atlas-unified-spec.md) · [`specs/009-unified-atlas-spec/spec.md`](../specs/009-unified-atlas-spec/spec.md) · [`specs/011-2026-year-end-architecture/spec.md`](../specs/011-2026-year-end-architecture/spec.md) · [`docs/2026-year-end-enhancement-plan.md`](./2026-year-end-enhancement-plan.md)
 
 ---
 
@@ -15,7 +15,9 @@
 ### 1.1 Product Vision & Intent Declaration
 Enterprises suffer from **architectural drift** and **CI/CD pipeline fragmentation**. Across large GitHub organizations, engineering teams act as "Master Blacksmiths"—hand-crafting bespoke GitHub Actions workflows, embedding domain logic inside undocumented monorepos, and deploying container workloads without consistent quality gates.
 
-**Atruss Code Atlas** is a passive, offline-capable **Architectural & Pipeline Observability Platform**. It ingests any GitHub organization or repository list, performs declarative Policy-as-Code ecosystem classification, reconstructs CI/CD workflow Directed Acyclic Graphs (DAGs) with security/anti-pattern detection, extracts multi-language structural code boundaries, and emits **immutable, deterministic Docs-as-Code artifacts** (`JSON`, `CSV`, `YAML`, `SARIF`, `CycloneDX SBOM`, `llms.txt`, and `Arc42 Markdown` with embedded `Mermaid` diagrams). These artifacts are consumed at build time by a zero-backend **Astro 6 + Starlight + Google Material Design 3 (M3)** static web observatory deployable directly to GitHub Pages, S3, or air-gapped intranets.
+**Atruss Code Atlas** is a passive, offline-capable **Architectural Backbone & Boundary Posture Observatory**. It ingests any GitHub organization or repository list, performs declarative Policy-as-Code ecosystem classification (including `Python CLI`, `Dart/Flutter`, and `AI Agent Skills / MCP Toolkit`), reconstructs multi-CI workflow Directed Acyclic Graphs (**GitHub Actions, GitLab CI, Azure Pipelines, and local composite actions**) with delivery & agentic boundary guardrails, extracts **9-language Tree-sitter CST** structure, IaC topologies, DDD/Hexagonal layers, and API/data/integration contracts, and emits **immutable, deterministic Docs-as-Code artifacts** (`JSON`, `CSV`, `YAML`, `SARIF v2.1.0`, `CycloneDX v1.6 SBOM`, portfolio & per-repo `llms.txt`, and `Arc42 Markdown` with embedded `Mermaid` diagrams). These artifacts are consumed at build time by a zero-backend **Astro 6 + Starlight + Google Material Design 3 (M3)** static web observatory (`/`, `/orgs/`, `/drift/`, and 4-Tab Repository Detail Views).
+
+> **Explicit Non-Goals (BYO-Scanner Scope Guardrail)**: Atruss Code Atlas deliberately does **not** rebuild general-purpose SAST/taint engines (use **CodeQL / Semgrep / SonarQube**), 500-pattern secret engines or Git-history scrubbers (use **Gitleaks / TruffleHog**), commercial SCA/VEX platforms (use **Snyk / Dependabot / Trivy / Grype**), or CIS/AWS/K8s/Terraform compliance catalogs (use **Trivy / Checkov / Wiz**). Instead, Atruss repairs its built-in baseline signal, guards structural delivery and agentic trust boundaries (`ATRUSS-PIPE-015..018`, `ATRUSS-AI-001..003`), and passively ingests external scanner outputs via **`--ingest-sarif`** (OASIS SARIF v2.1.0) projected onto Atruss's Architecture Tree, PageRank blast-radius hubs, and Code-to-Cloud topology.
 
 ### 1.2 Market Gap & Competitive Differentiation
 
@@ -326,18 +328,18 @@ flowchart LR
     accTitle: Atruss Code Atlas v2.0 Hexagonal Architecture and Static Web Portal Pipeline
     accDescr: Architecture diagram showing Inbound Ports (atruss CLI including mcp/check/diff/benchmark, and validate_agent_workflow), Core Domain analyzers, Outbound Adapters (GitHubClient, GitCloner, OSVBatchClient, ExportManager), Immutable Filesystem Contract in exports/latest, and Astro 6 / Mermaid v12 ELK static web portal build pipeline.
     subgraph Inbound["Inbound Ports (CLI & Agent Interfaces)"]
-        CLI["atruss CLI (Typer)<br/>discover | analyze-pipeline | analyze-code<br/>analyze-coverage | benchmark | diff | check | mcp"]
-        MCP["atruss mcp (Stdio Server)<br/>Read-Only Agentic Context Port (10 Tools)"]
+        CLI["atruss CLI (Typer)<br/>discover | analyze-pipeline | analyze-code (--ingest-sarif)<br/>analyze-coverage | benchmark | diff | check (single-pass) | mcp"]
+        MCP["atruss mcp (Stdio Server)<br/>Read-Only Agentic Context Port (14 Tools)"]
         VAL["validate_agent_workflow.py<br/>5-Gate SDD/TDD Validator"]
     end
 
     subgraph Core["Hexagonal Core Domain (Stateless In-Memory Engine)"]
         CLS["Policy-as-Code Classifier<br/>(manifests/ecosystems.yaml — 10 Ecosystems)"]
-        DAG["Pipeline YAML Parser & NetworkX DAG<br/>+ 14 Security/Anti-Pattern Rules"]
-        AST["Polyglot Code & AST Orchestrator<br/>(Tree-Sitter 5 Langs + Generic Structural + Fitness Rules)"]
-        SCA["Lockfile & Dependency Analyzer (9 Eco)<br/>+ Secret Entropy Scanner + Coverage Parser"]
-        SCR["6-Dimension A-F Scorecard<br/>& Code-to-Cloud Traceability Linker"]
-        DRF["Temporal Drift Diffing Engine<br/>(Snapshot t1 vs Snapshot t2)"]
+        DAG["Multi-CI Parser (GH/GitLab/ADO/Composite)<br/>& NetworkX DAG + 18 Boundary Rules"]
+        AST["9-Language Tree-Sitter CST + IaC Structural<br/>+ DDD/Hexagonal Layers + API Contracts"]
+        SCA["Hydrated OSV + Versionless Guard (9 Eco)<br/>+ Context-Scoped Secrets + Agentic AI-001..003"]
+        SCR["Calibrated Scorecard v2 + SARIF Overlay<br/>& Repo-Scoped Code-to-Cloud Traceability"]
+        DRF["Signal-Only Temporal Drift Engine<br/>(Snapshot t1 vs Snapshot t2 + Regressions)"]
     end
 
     subgraph Outbound["Outbound Adapters (Clients & Deterministic Exporters)"]
@@ -354,7 +356,7 @@ flowchart LR
     subgraph Frontend["Static Web Consumer (Zero-Backend SSG)"]
         ORG["generate-org-summary.py<br/>Org Maturity Rollup JSON"]
         STUB["generate-report-stubs.py<br/>Build-Time MDX Bridge"]
-        ASTRO["Astro 6 + Starlight + Mermaid v12 ELK + M3<br/>Layer 1: Command Center (/ — 15 Chips, 24/Page)<br/>Layer 2: 4-Tab Repo Detail (/reports/{org}/{repo})<br/>Layer 3: Org Leaderboard & Topology (/orgs/ — 20/Page)"]
+        ASTRO["Astro 6 + Starlight + Mermaid v12 ELK + M3<br/>Command Center (/) | 4-Tab Repo (/reports/{org}/{repo})<br/>Org Benchmarks (/orgs/) | Evolution (/drift/)"]
         GHP["GitHub Pages / Static Host<br/>(deploy-pages.yml)"]
     end
 
@@ -398,11 +400,13 @@ exports/
     ├── drift/                                    # [v2.0 Rec #7, created by `atruss diff`]
     │   ├── drift_report.json                     # Temporal delta between baseline and target export snapshots
     │   └── drift_report.md                       # Human-readable architectural & pipeline drift summary
-    ├── llms/                                     # [v2.0 Rec #9]
+    ├── llms/                                     # [v2.0 Rec #9 + Spec 011]
     │   ├── llms.txt                              # Concise AI agent architectural index
-    │   └── llms-full.txt                         # Full AI agent architectural & pipeline context map
+    │   ├── llms-full.txt                         # Full AI agent architectural & pipeline context map
+    │   └── {org}-{repo}.txt                      # Concise per-repository AI context summary
     ├── catalog-history.json                      # Longitudinal corpus / scan snapshot history index
-    ├── orgs-summary.json                         # Precomputed org maturity & 6-D health rollups (`generate-org-summary.py`)
+    ├── catalog-index.json                        # Compact precomputed repo/scorecard index (`generate-org-summary.py`)
+    ├── orgs-summary.json                         # Precomputed calibrated org maturity & 6-D health rollups (`generate-org-summary.py`)
     ├── benchmark_manifest.json                   # Deterministic replay manifest (seed, corpus/random targets, SHAs)
     ├── benchmark_summary.json                    # Benchmark accuracy, runtime, and SLA scorecard (372-repo corpus / random)
     ├── benchmark_summary.md                      # Markdown benchmark report
@@ -446,10 +450,10 @@ All requirements across Baseline PRD v1.0, SpecKit Iterations `001`–`008`, and
 | ID | Requirement Statement | Priority | Lineage Origin | Status |
 | :--- | :--- | :---: | :--- | :--- |
 | **FR-ANA-01** | System MUST extract structural architectural components (`API_ROUTE`, `SERVICE`, `DATA_ACCESS_LAYER`, `UI_COMPONENT`, `MODULE`) and compute `files_analyzed`, `loc`, and `sloc` across the core 4 ecosystems (`python_ast.py`, `dotnet_structural.py`, `js_ts_structural.py`, `java_structural.py`), extended in `orchestrator.py` across all 10 ecosystems via generic structural/IaC fallback for Go, Rust, Ruby, PHP, Elixir, and Container/Helm/IaC. | P0 | `001` FR-007, `006-core` FR-007, PR #3/#4 | **Implemented** |
-| **FR-ANA-02** | System MUST compute Cyclomatic Complexity (`avg_cyclomatic_complexity`, `max_cyclomatic_complexity`) for Python via `radon`/AST and across `.NET`, `React/TS/JS`, and `Java` via `tree-sitter` AST decision-point traversal (with deterministic fallback when `tree-sitter` is absent or for Go/Rust/Ruby/PHP/Elixir/Infra). | P0 | Baseline `FR-ANA-02`, `006-core` T011 + **Rec #2** | **Implemented (5-Lang Tree-sitter + Fallback)** |
+| **FR-ANA-02** | System MUST compute Cyclomatic Complexity (`avg_cyclomatic_complexity`, `max_cyclomatic_complexity`) for Python via `radon`/AST and across `.NET`, `React/TS/JS`, and `Java` via `tree-sitter` AST decision-point traversal (with deterministic fallback when `tree-sitter` is absent or for Go/Rust/Ruby/PHP/Elixir/Infra). | P0 | Baseline `FR-ANA-02`, `006-core` T011 + **Rec #2** | **Implemented (9-Lang Tree-sitter + IaC Structural)** |
 | **FR-ANA-03** | System MUST extract test coverage percentages (`±2%` tolerance) from CI/CD test artifacts and logs supporting `pytest` (`coverage.xml`/stdout), `Jest`/`Vitest`, `dotnet test` (Cobertura), and `JaCoCo` (`jacoco.xml`). | P1 | `001` FR-009 (`coverage_parser.py`) | **Implemented** |
-| **FR-ANA-04** | System MUST compute per-class/module **Cognitive Complexity** (penalizing nested control flow structures and recursion) and **AST Token Clone Duplication %** via `tree-sitter` (Python, C#, TS/JS, Java) with structural fallback on remaining ecosystems. | P1 | Baseline `FR-ANA-03/04` + **Rec #2** | **Implemented (5-Lang Tree-sitter + Fallback)** |
-| **FR-ANA-05** | System MUST construct file-level and symbol-level import/call graphs to identify **Dead Code** (unreferenced internal functions/classes/exports) and actual cross-component dependency edges. | P1 | Baseline `FR-ANA-05` + **Rec #2** | **Implemented (5-Lang Tree-sitter + Fallback)** |
+| **FR-ANA-04** | System MUST compute per-class/module **Cognitive Complexity** (penalizing nested control flow structures and recursion) and **AST Token Clone Duplication %** via `tree-sitter` (Python, C#, TS/JS, Java) with structural fallback on remaining ecosystems. | P1 | Baseline `FR-ANA-03/04` + **Rec #2** | **Implemented (9-Lang Tree-sitter + IaC Structural)** |
+| **FR-ANA-05** | System MUST construct file-level and symbol-level import/call graphs to identify **Dead Code** (unreferenced internal functions/classes/exports) and actual cross-component dependency edges. | P1 | Baseline `FR-ANA-05` + **Rec #2** | **Implemented (9-Lang Tree-sitter + IaC Structural)** |
 | **FR-ANA-06** | System MUST evaluate declarative **Architectural Fitness Functions** from `manifests/architecture-rules.yaml` against the internal import graph to flag forbidden layer bypasses (`ATRUSS-ARCH-001`–`ATRUSS-ARCH-005`) and circular module dependencies (`nx.simple_cycles`). | P1 | **Rec #3** (Fitness Functions) | **Implemented (`009` Horizon 2)** |
 | **FR-ANA-07** | System MUST correlate discovered code submodules, `Dockerfile` / Kubernetes / Terraform manifests, and GitHub Actions deployment jobs into a unified **Code-to-Cloud Traceability Graph** (Arc42 Section 7 Deployment View). | P1 | **Rec #6** (Code-to-Cloud Bridge) | **Implemented (`009` Horizon 2)** |
 
@@ -458,7 +462,7 @@ All requirements across Baseline PRD v1.0, SpecKit Iterations `001`–`008`, and
 | ID | Requirement Statement | Priority | Lineage Origin | Status |
 | :--- | :--- | :---: | :--- | :--- |
 | **FR-SEC-01** | System MUST parse direct and locked transitive package dependencies across 9 code ecosystems (`requirements.txt`, `pyproject.toml`, `uv.lock`, `poetry.lock`, `*.csproj`, `packages.lock.json`, `package.json`, `package-lock.json`, `pnpm-lock.yaml`, `pom.xml`, `build.gradle`, `go.mod`, `Cargo.lock`, `Gemfile`, `composer.json`, `mix.exs`, etc.). *(Gap note: `DependencyRecord.is_outdated` / `latest_version` schema fields exist but remain unpopulated by registry version checks.)* | P1 | Baseline `FR-ING-06` + **Rec #4** | **Implemented (No Registry Version Lookup)** |
-| **FR-SEC-02** | System MUST query Google's **OSV.dev Batch API (`https://api.osv.dev/v1/querybatch`)** with offline cache fallback to detect vulnerable dependencies, malware advisories (`MAL-*`), severity ratings, and fixed upgrade versions. *(Gap note: optional NIST NVD CVSS enrichment is not implemented in `src/`; offline `atruss check` passes `vulnerabilities=[]`.)* | P1 | Baseline `FR-ANA-06/08` + **Rec #4** | **Implemented (`OSV.dev` Only)** |
+| **FR-SEC-02** | System MUST query Google's **OSV.dev Batch API (`https://api.osv.dev/v1/querybatch`)** with offline cache fallback to detect vulnerable dependencies, malware advisories (`MAL-*`), severity ratings, and fixed upgrade versions. *(Spec `011`: Phase-2 `/v1/vulns/{id}` hydration cached in `osv_vulns_cache.json`, `MAL-* -> CRITICAL`, versionless query guard, and single-pass `atruss check --osv-cache / --live-osv` implemented; NIST NVD enrichment intentionally omitted under the OSV + `--ingest-sarif` strategy.)* | P1 | Baseline `FR-ANA-06/08` + **Rec #4** | **Implemented (`OSV.dev` Only)** |
 | **FR-SEC-03** | System MUST export a standard **CycloneDX v1.6 JSON SBOM** (`exports/latest/sbom/{org}-{repo}.cdx.json`) containing all discovered packages, PURL identifiers, licenses, and vulnerability annotations. | P2 | **Rec #4** (SBOM Compliance) | **Implemented (`009` Horizon 2)** |
 | **FR-SEC-04** | System MUST scan both `.github/workflows/*.yml` and repository source/configuration files for hardcoded secrets using combined regex signatures (`AKIA*`, `ghp_*`, `github_pat_*`, `sk-*`, private keys) and Shannon entropy analysis while honoring `.gitignore`. | P0 | Baseline `FR-ANA-07`, `006-core` T006 + **Rec #4** | **Implemented (`009` Horizon 2)** |
 
@@ -471,7 +475,7 @@ All requirements across Baseline PRD v1.0, SpecKit Iterations `001`–`008`, and
 | **FR-RPT-03** | System MUST compute a deterministic **6-Dimension A–F Repository Scorecard** (*Code Quality*, *Security*, *Maintainability*, *Test Coverage*, *Dependency Health*, *Pipeline Health*) and **Composite Technical Debt Score (`0–100`)** for every analyzed repository and monorepo module. | P0 | Baseline `FR-RPT-04`, `FR-ANA-10` + **Rec #5** | **Implemented (`009` Horizon 2)** |
 | **FR-RPT-04** | System MUST provide an `atruss diff --baseline <dir1> --target <dir2>` CLI command that compares two export snapshots to generate `exports/latest/drift/drift_report.{json,md}` detailing new anti-patterns, complexity changes, architectural violations, and scorecard grade regressions. | P1 | **Rec #7** (Temporal Drift) | **Implemented (`009` Horizon 2)** |
 | **FR-RPT-05** | System MUST export static analysis findings (pipeline anti-patterns, hardcoded secrets, CVEs, and architectural fitness violations) in **OASIS SARIF v2.1.0** format (`exports/latest/sarif/{org}-{repo}.sarif.json`) and support `atruss check --sarif` for CI/CD PR quality gates. | P1 | **Rec #8** (SARIF PR Gate) | **Implemented (`009` Horizon 2)** |
-| **FR-RPT-06** | System MUST generate AI-ready **`llms.txt`** and **`llms-full.txt`** architectural context indexes (`exports/latest/llms/`) and provide a read-only stdio **Model Context Protocol server (`atruss mcp`)** exposing 10 tools for AI coding agents. | P2 | **Rec #9** (MCP & `llms.txt`) | **Implemented (`009` Horizon 2)** |
+| **FR-RPT-06** | System MUST generate AI-ready **`llms.txt`**, **`llms-full.txt`**, and per-repository **`{org}-{repo}.txt`** architectural context indexes (`exports/latest/llms/`) and provide a read-only stdio **Model Context Protocol server (`atruss mcp`)** exposing **14 tools** for AI coding agents. | P2 | **Rec #9** + Spec `011` | **Implemented (Spec `011`)** |
 
 ### 5.6 Domain 6: Material Design 3 Astro Observatory & Interactive UX (`FR-UI-*`)
 
@@ -499,7 +503,7 @@ All requirements across Baseline PRD v1.0, SpecKit Iterations `001`–`008`, and
 ## 6. Policy-as-Code Manifests, Heuristics & Scoring Specifications
 
 ### 6.1 Ecosystem Classification & Monorepo Resolution (`manifests/ecosystems.yaml`)
-- **Declared 10-Ecosystem Priority Order (`manifests/ecosystems.yaml`)**: `java_springboot` (100) > `.net` (90) > `python` (80) > `go` (78) > `rust` (76) > `ruby` (74) > `php` (72) > `elixir` (71) > `react_ts_js` (70) > `infra_devops` (40).
+- **Declared 12-Ecosystem Priority Order (`manifests/ecosystems.yaml`)**: `java_springboot` (100) > `.net` (90) > `python` (80, incl. `Python CLI`) > `go` (75) > `rust` (74) > `ruby` (73) > `php` (72) > `elixir` (71) > `react_ts_js` (70) > `dart_flutter` (65) > `agent_skills` (20) > `infra_devops` (10).
 - **Sub-Classifications**:
   - **Java (`java_springboot`)**: `Spring Boot`, `Quarkus`, `Java Maven/Gradle`.
   - **.NET (`.net`)**: `ASP.NET Core`, `.NET Worker Service`, `Blazor`, `.NET Application`, `.NET Library`.
@@ -508,7 +512,9 @@ All requirements across Baseline PRD v1.0, SpecKit Iterations `001`–`008`, and
   - **Additional 6 Production Corpus Ecosystems**: `Go` (`go.mod`), `Rust` (`Cargo.toml`), `Ruby` (`Gemfile`), `PHP` (`composer.json`), `Elixir` (`mix.exs`), and `Container / Helm / IaC` (`Dockerfile`, `Chart.yaml`, `*.tf`).
 - **27-Column Discovery Signals**: Declarative regex lists in `manifests/ecosystems.yaml` evaluate `HasAPI`, `HasService`, `HasFrontend`, `HasDatabase`, `HasDockerfile`, `HasPipeline`, `HasKubernetes`, and `HasTerraform`, mapping to `DeployableTypes`, `TechnologyStack`, and 4-tier `DocumentationPriority` (`Tier 1 - Critical` when 90-day releases >= 3; `Tier 2 - Active` when `HasPipeline` is true on primary ecosystems; `Tier 3 - Maintenance` when language is known; `Tier 4 - Unclassified` otherwise).
 
-### 6.2 Complete 14-Rule Pipeline Anti-Pattern & Security Matrix
+### 6.2 Complete 18-Rule Pipeline Anti-Pattern & Delivery-Boundary Matrix (+ 3 Agentic Rules)
+
+*Also complemented by 3 lightweight Agentic Boundary Guardrails in `src/analyzers/agentic_boundaries.py`: **`ATRUSS-AI-001`** (`HIDDEN_UNICODE_AGENT_RULE`, `CRITICAL`), **`ATRUSS-AI-002`** (`UNPINNED_OR_SECRET_MCP_CONFIG`, `HIGH`/`CRITICAL`), and **`ATRUSS-AI-003`** (`UNTRUSTED_AI_CI_WORKFLOW`, `CRITICAL`).*
 
 | Rule ID | Type Code | Severity | Detection Logic | Status |
 | :--- | :--- | :---: | :--- | :--- |
@@ -526,18 +532,20 @@ All requirements across Baseline PRD v1.0, SpecKit Iterations `001`–`008`, and
 | **PIPE-012** | `NO_TIMEOUT` | `LOW` | Job omits `timeout-minutes:`, allowing hung runners to run up to 360 minutes. | **Implemented (`009` Horizon 2)** |
 | **PIPE-013** | `ARTIFACT_CREDENTIAL_PERSISTENCE` | `MEDIUM` | Job runs `actions/checkout` without `persist-credentials: false` and uploads workspace artifacts. | **Implemented (`009` Horizon 2)** |
 | **PIPE-014** | `STATIC_CLOUD_CREDENTIALS` | `HIGH` | Cloud auth step uses static secret keys without `permissions: id-token: write` (OIDC). | **Implemented (`009` Horizon 2)** |
+| **PIPE-015** | `WORKFLOW_RUN_ARTIFACT_TRUST` | `CRITICAL` | Privileged `workflow_run` job downloads/executes untrusted artifacts or holds write permissions. | **Implemented (Spec `011`)** |
+| **PIPE-016** | `SECRETS_INHERIT_EXPOSURE` | `HIGH` | `secrets: inherit` passed to external reusable workflow beyond least privilege. | **Implemented (Spec `011`)** |
+| **PIPE-017** | `SELF_HOSTED_UNTRUSTED_TRIGGER` | `CRITICAL` | `self-hosted` runner triggered by untrusted external events (`pull_request`, `pull_request_target`, `issue_comment`). | **Implemented (Spec `011`)** |
+| **PIPE-018** | `COMPOSITE_ACTION_UNPINNED_OR_INJECTION` | `HIGH` | Local `.github/actions/**/action.yml` uses unpinned actions/images or unsafe expression interpolation. | **Implemented (Spec `011`)** |
 
-### 6.3 6-Dimension A–F Repository Scorecard & Org Maturity Formulas
+### 6.3 Calibrated Scorecard v2 (`2.0`) & Org Maturity Formulas
 
-#### Per-Repository 6-Dimension Scorecard (`0–100` -> `A` / `B` / `C` / `D` / `F`)
-- **Grade Thresholds**: `A` (`90–100`), `B` (`80–89`), `C` (`70–79`), `D` (`60–69`), `F` (`< 60`).
-- **Dimension Weights for Composite Repository Health / Technical Debt Score**:
-  $$\text{RepoHealthScore} = 0.20 \cdot S_{\text{Quality}} + 0.20 \cdot S_{\text{Security}} + 0.15 \cdot S_{\text{Maintainability}} + 0.15 \cdot S_{\text{Coverage}} + 0.15 \cdot S_{\text{Dependencies}} + 0.15 \cdot S_{\text{Pipeline}}$$
-  $$\text{TechnicalDebtScore} = 100 - \text{RepoHealthScore}$$
+Full exact formulas live in [`docs/metrics-methodology.md`](./metrics-methodology.md) matching [`src/analyzers/scorecard.py`](../src/analyzers/scorecard.py) and [`src/core/exporters/org_summary_exporter.py`](../src/core/exporters/org_summary_exporter.py):
+- **Grade Thresholds**: `A` (`90–100`), `B` (`80–89`), `C` (`70–79`), `D` (`60–69`), `F` (`< 60`), `N/A` (`UNMEASURED`, excluded from composite denominator).
+- **Confidence-Weighted Composite (`scorecard_schema_version = "2.0"`)**: Weight-renormalized over active (`confidence != "UNMEASURED"`) dimensions (`Code Quality 0.20`, `Security 0.20`, `Maintainability 0.15`, `Test Coverage 0.15`, `Dependency Health 0.15`, `Pipeline Health 0.15`). Uses `log2(1 + count)` diminishing decay, density caps (`NO_TIMEOUT`/`NO_CACHE`/`SEQUENTIAL_ONLY` capped at `15.0`), prod-vs-test secret `context_scope` weighting, passive test maturity (`40–85`), and critical floors (`Security <= 50.0`).
 
-#### Organization Maturity Score (`/orgs/` Leaderboard, Implemented in `006`/`007`)
-$$\text{OrgMaturityScore} = \left(\frac{\text{repos\_with\_pipeline}}{\text{total\_repos}} \times 60\right) + \left(\frac{\text{repos\_without\_antipatterns}}{\text{repos\_with\_pipeline}} \times 40\right)$$
-*(Guarded: returns `0` if `repos_with_pipeline == 0`; falls back to `pipeline_coverage_pct * 60` when pipeline JSONs have not yet been generated).*
+#### Calibrated Organization Maturity Score (`/orgs/` Leaderboard, Spec `011`)
+$$\text{OrgMaturityScore} = (0.60 \times \text{pipeline\_coverage\_pct}) + (0.40 \times \text{avg\_pipeline\_health\_score})$$
+*(Guarded: returns `0.0` if `repos_with_pipeline == 0`; falls back to `(clean / evaluated) * 40.0` only when scorecard `pipeline_health` dimensions are unavailable).*
 
 ---
 
@@ -567,17 +575,26 @@ $$\text{OrgMaturityScore} = \left(\frac{\text{repos\_with\_pipeline}}{\text{tota
 - [x] **Track `009` (Unified Spec & Polyglot AST / Fitness Engine — Recs `#2`, `#3`, `#5`)**: `tree-sitter` polyglot AST integration (Python, C#, TS/JS, Java), Cognitive Complexity & Clone Duplication, `manifests/architecture-rules.yaml` layer violation detection, and the 6-Dimension A–F Repository Scorecard (`src/analyzers/scorecard.py`).
 - [x] **Track `010` (CI/CD Supply-Chain Security & OSV/SBOM Scanner — Recs `#1`, `#4`)**: 7 advanced GitHub Actions supply-chain rules (`PIPE-008`–`PIPE-014`), `workflow_call` / `workflow_run` cross-workflow DAG edges, 9-ecosystem lockfile parsing, `OSV.dev` batch vulnerability lookup (`--live-osv`), redacted secret scanning, and CycloneDX v1.6 SBOM export.
 - [x] **Track `011` (Code-to-Cloud Traceability, Drift Diffing & SARIF PR Gate — Recs `#6`, `#7`, `#8`)**: Arc42 Section 7 Code-to-Cloud deployment graph, `atruss diff` snapshot delta engine, and `atruss check --sarif` OASIS SARIF v2.1.0 exporter.
-- [x] **Track `012` (AI Agent MCP / `llms.txt` & M3 Interactive Exports — Recs `#9`, `#10`)**: Build-time `llms.txt` / `llms-full.txt` generation, `atruss mcp` stdio server (10 tools), client-side SVG/PNG/PDF export buttons, `ScorecardHeatmap.astro`, and `CrossRepoTopology.astro`.
+- [x] **Track `012` (AI Agent MCP / `llms.txt` & M3 Interactive Exports — Recs `#9`, `#10`)**: Build-time `llms.txt` / `llms-full.txt` generation, `atruss mcp` stdio server (10 baseline tools; expanded to 14 in Spec `011`), client-side SVG/PNG/PDF export buttons, `ScorecardHeatmap.astro`, and `CrossRepoTopology.astro`.
 
 ---
 
-## 9. Implementation Audit & Known Gaps vs Target Specification (2026-11-15)
+### 8.3 Spec `011` Architectural Backbone, Boundary Posture & Display Track (`2026-12-29`)
+- [x] **Coordinator Foundation & Wave A (`T001`–`T019`, Merged)**:
+  - **OSV & Supply-Chain Signal Repair**: `/v1/vulns/{id}` hydration (`osv_vulns_cache.json`), `MAL-* -> CRITICAL`, `(id, purl)` deduplication preserving `manifest_files`, lockfile version resolution with versionless query guard (`is_unpinned=True`), 9-ecosystem import reachability (`pypi`, `npm`, `nuget`, `maven`, `golang`, `cargo`, `gem`, `composer`, `hex`), secret `context_scope` (`PRODUCTION`, `CI_WORKFLOW`, `IAC_CONFIG`, `TEST_FIXTURE`, `DOCUMENTATION`, `EXAMPLE`) + `.atrussignore`/`# atruss:ignore`, and CycloneDX v1.6 `dependsOn` + licenses + `pkg:githubactions/...`.
+  - **9-Language CST, IaC, Layers & Contracts**: Go, Rust, Ruby, PHP, and Elixir Tree-sitter CST, `iac_structural.py`, `Python CLI` / `Dart/Flutter` / `AI Agent Skills / MCP Toolkit` ecosystems, `DOMAIN`/`APPLICATION`/`INFRASTRUCTURE` (`ATRUSS-ARCH-003`), inferred `architecture_styles`, `contract_extractor.py`, and `architectural_risk_hotspots`.
+  - **Delivery & Agentic Boundaries + Passive `--ingest-sarif`**: Fixed `ATRUSS-PIPE-004/008/009/011`, added `ATRUSS-PIPE-015..018`, GitLab CI / Azure Pipelines / composite actions, repo-scoped C2C edges (`repo_scoped_target`), `ATRUSS-AI-001..003` (`agentic_boundaries.py`), passive `--ingest-sarif` (`sarif_overlay.py`), and single-pass `atruss check` (`--osv-cache`, `--live-osv`, `--ingest-sarif`).
+  - **Scorecard v2, Drift, `llms.txt` & 14 MCP Tools**: `scorecard_schema_version: "2.0"`, calibrated `OrgMaturityScore`, `catalog-index.json`, signal-only `drift_report.md`, per-repo `llms/{org}-{repo}.txt`, and 4 new read-only MCP tools (`get_drift_summary`, `get_api_contracts`, `get_external_sarif_overlay`, `find_shared_action_or_package_usage`).
+- [ ] **Wave B (`T020`–`T027`, Active)** & **Final Gate (`T028`)**: Memoized `exports-cache.ts`, Command Center `/` & `/orgs/` upgrades, new `/drift/` temporal evolution route, 4-Tab Repo upgrades (`overall_grade`, Layer/Complexity/SARIF tree toggle, API Contracts, interactive C2C Mermaid card, Cross-Workflow DAG + filters, artifact downloads, 6-Axis SVG Radar, Confidence badges, Prod/Test secret toggle, External SARIF Overlay, searchable/paginated tables), and docs sync.
 
-A forensic audit comparing the Consolidated Master PRD, Specs `007`–`009`, and `origin/main` implementation identified the following remaining gaps between documented targets and runtime code:
+---
 
-1. **Outdated Dependency Lookup (`DependencyRecord.is_outdated` / `latest_version`) & NVD Enrichment (`FR-SEC-01`, `FR-SEC-02`)**: `src/models/artifacts.py` declares `is_outdated` and `latest_version` and `src/analyzers/scorecard.py` reads `is_outdated`, but no analyzer queries package registries to populate those fields (`is_outdated` stays `False`). Only `OSV.dev` (`/v1/querybatch`) is implemented; NIST NVD lookup is absent, and offline `atruss check` passes `vulnerabilities=[]`.
-2. **Polyglot Tree-sitter Coverage Across the 10-Ecosystem Corpus (`FR-ANA-02`, `FR-ANA-04`, `FR-ANA-05`)**: `TreeSitterEngine` (`pyproject.toml` + `src/analyzers/code/treesitter_engine.py`) supports Python, C#, TypeScript/TSX, JavaScript, and Java. Go, Rust, Ruby, PHP, Elixir, and Container/Helm/IaC (`infra_devops`) currently fall back to `_run_generic_structural()` (LOC metrics and top 250 `"module"` entries).
-3. **Latest 372-Repo Benchmark Run vs Spec 008 SLA & Accuracy Targets (`SC-003`, `SC-010`)**: In `exports/latest/benchmark_summary.md` (`Run ID: 2026-11-15_05-24-40`, `--timeout 60`), 372 repositories achieved **86.02%** (`320/372`) crash-free completion (**52** timeouts on large monorepos such as `n8n`, `supabase`, `home-assistant/core`) and **85.31%** (`273/320`) classification accuracy—below Spec 008 targets (`>= 98%` crash-free and `>= 90%` accuracy). Furthermore, `scripts/curate_corpus.py` still defines 100 entries in `CURATED_CATALOG` while `tests/fixtures/popular_100_corpus.json` contains 372 repos, and `benchmark --random-sample` (`ECOSYSTEM_SEARCH_LANG`) searches 4 languages.
-4. **Pipeline Topology Markdown Filename Drift (`FR-VIZ-04`)**: Consolidated PRD and Spec 009 reference `exports/latest/reports/pipeline_topology.md`, whereas `src/core/exporters/markdown_exporter.py` emits `exports/latest/reports/pipeline_architecture.md`.
-5. **Material Design UI Implementation Alignment (`FR-UI-01`, `FR-UI-04`, `Spec 007`, `SC-001`)**: `web/package.json` includes `@material/web` (`^2.5.0`) and Astro components render Material Design 3 styling via custom `.m3-*` classes and CSS custom properties in `web/src/styles/material-theme.css` rather than `<md-*>` web components; per-repo stubs emit `reports/{org}/{repo}.mdx` across 4 tabs (evolved beyond Spec 007's 3 tabs and 8 filter chips). At 323 generated pages from the 372-repo corpus, full `npm run build` takes ~59s (compared to the initial `< 30s` target).
-6. **Local Environment Tree-sitter Sync Sensitivity (`SC-006`)**: Environments whose `.venv` lacks `tree-sitter*` wheels declared in `pyproject.toml` / `requirements.txt` fail 5 tests in `tests/unit/test_treesitter_engine.py`; installing declared `[dev]` dependencies (`uv pip install -e ".[dev]"`) is required for full CST test parity.
+## 9. Implementation Audit & Remaining Open Items (Post-Spec `011`, 2026-12-29)
+
+**Resolved by Spec `011`**: 9-language Tree-sitter CST coverage (`Go`, `Rust`, `Ruby`, `PHP`, `Elixir`), `atruss check` single-pass OSV/SARIF parity, OSV `/v1/vulns/{id}` hydration, secret `context_scope`, `ATRUSS-ARCH-003` layer activation, `ArchitectureView.astro` `overall_grade` fix, repo-scoped `CrossRepoTopology`, and `catalog-history.json` build memoization.
+
+**Remaining Open Items**:
+1. **Outdated Dependency Lookup (`DependencyRecord.is_outdated` / `latest_version`)**: Schema fields remain `False` / unset in offline scans without registry-latest lookups. *(NIST NVD enrichment is intentionally omitted under the OSV-native + `--ingest-sarif` BYO-Scanner strategy.)*
+2. **372-Repo Benchmark SLA & Corpus Script Sync**: `scripts/curate_corpus.py` still holds the legacy 100-entry `CURATED_CATALOG` (vs. 372 repos in `tests/fixtures/popular_100_corpus.json`), `benchmark --random-sample` searches 4 languages, and full 372-repo `--timeout 180` recertification remains a follow-up.
+3. **Pipeline Topology Markdown Filename Note (`FR-VIZ-04`)**: `src/core/exporters/markdown_exporter.py` emits `exports/latest/reports/pipeline_architecture.md` (rather than `pipeline_topology.md`).
+4. **Material Design Token Styling Note (`FR-UI-01`)**: Astro components apply M3 styling via `.m3-*` CSS classes and custom properties in `web/src/styles/material-theme.css` (rather than `<md-*>` custom elements).

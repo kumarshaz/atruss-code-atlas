@@ -81,6 +81,10 @@ export default defineConfig({
 					link: '/orgs/',
 				},
 				{
+					label: 'Architectural Drift',
+					link: '/drift/',
+				},
+				{
 					label: 'Extracted Reports',
 					autogenerate: { directory: 'reports' },
 				},

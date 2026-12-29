@@ -326,10 +326,123 @@ function testRefreshCadenceIdentifiersAndFilters() {
   );
 }
 
+function testSpec011WaveBContracts() {
+  const exportsCachePath = path.resolve(process.cwd(), 'src/lib/exports-cache.ts');
+  assert.ok(fs.existsSync(exportsCachePath), 'exports-cache.ts must exist');
+  const exportsCacheSrc = fs.readFileSync(exportsCachePath, 'utf8');
+  for (const fn of [
+    'loadCatalogHistorySnapshots',
+    'loadCatalogIndex',
+    'lookupCatalogRepo',
+    'loadRepoAnalysisJson',
+  ]) {
+    assert.ok(exportsCacheSrc.includes(fn), `exports-cache.ts must export ${fn}`);
+  }
+
+  const archSrc = fs.readFileSync(
+    path.resolve(process.cwd(), 'src/components/ArchitectureView.astro'),
+    'utf8'
+  );
+  assert.ok(
+    archSrc.includes('scorecard?.overall_grade') && !archSrc.includes('scorecard?.grade'),
+    'ArchitectureView.astro must use scorecard.overall_grade instead of dead scorecard.grade'
+  );
+  assert.ok(
+    archSrc.includes('data-arch-overlay-mode'),
+    'ArchitectureView.astro must expose component tree coloring/overlay toggle'
+  );
+  assert.ok(
+    archSrc.includes('architecture_styles'),
+    'ArchitectureView.astro must render inferred architecture_styles badges'
+  );
+  assert.ok(
+    archSrc.includes('data-contracts-root'),
+    'ArchitectureView.astro must render API & Data Contracts section'
+  );
+  assert.ok(
+    archSrc.includes('data-c2c-root'),
+    'ArchitectureView.astro must render interactive Code-to-Cloud Mermaid card'
+  );
+
+  const scorecardSrc = fs.readFileSync(
+    path.resolve(process.cwd(), 'src/components/ScorecardHeatmap.astro'),
+    'utf8'
+  );
+  assert.ok(
+    scorecardSrc.includes('loadCatalogHistorySnapshots') &&
+      scorecardSrc.includes('../lib/exports-cache') &&
+      !scorecardSrc.includes('fs.readFileSync'),
+    'ScorecardHeatmap.astro must use memoized exports-cache instead of direct readFileSync'
+  );
+  assert.ok(
+    scorecardSrc.includes('m3-radar-svg'),
+    'ScorecardHeatmap.astro must render 6-axis inline SVG radar chart'
+  );
+  assert.ok(
+    scorecardSrc.includes('m3-conf-badge'),
+    'ScorecardHeatmap.astro must render per-dimension confidence badges'
+  );
+  assert.ok(
+    scorecardSrc.includes('data-scope-filter="prod"') &&
+      scorecardSrc.includes('data-scope-filter="nonprod"'),
+    'ScorecardHeatmap.astro must provide Production vs Test/Docs secrets scope toggle'
+  );
+  assert.ok(
+    scorecardSrc.includes('architectural_risk_hotspots') &&
+      scorecardSrc.includes('agentic_findings') &&
+      scorecardSrc.includes('external_security_overlay'),
+    'ScorecardHeatmap.astro must render risk hotspots, agentic guardrails, and external SARIF overlay'
+  );
+  assert.ok(
+    scorecardSrc.includes('data-paged-table') &&
+      scorecardSrc.includes('data-page-prev') &&
+      scorecardSrc.includes('data-page-next') &&
+      !scorecardSrc.includes('vulnerabilities.slice(0, 40)'),
+    'ScorecardHeatmap.astro must paginate full findings lists without silent .slice(0, 40) truncation'
+  );
+
+  const pipelineSrc = fs.readFileSync(
+    path.resolve(process.cwd(), 'src/components/PipelineView.astro'),
+    'utf8'
+  );
+  assert.ok(
+    pipelineSrc.includes('data-pipeline-cross-card'),
+    'PipelineView.astro must render Cross-Workflow DAG card'
+  );
+  assert.ok(
+    pipelineSrc.includes('Delivery Security') &&
+      pipelineSrc.includes('Operational') &&
+      pipelineSrc.includes('data-pipe-sev'),
+    'PipelineView.astro must expose Category and Severity finding filters'
+  );
+
+  const tabsSrc = fs.readFileSync(
+    path.resolve(process.cwd(), 'src/components/RepoTabs.astro'),
+    'utf8'
+  );
+  assert.ok(
+    tabsSrc.includes('PUBLIC_ATRUSS_EXPORTS_RAW_BASE') &&
+      tabsSrc.includes('.cdx.json') &&
+      tabsSrc.includes('.sarif.json') &&
+      tabsSrc.includes('m3-artifact-download-bar'),
+    'RepoTabs.astro must expose existence-checked Direct Artifact Download Bar'
+  );
+
+  const astroCfgSrc = fs.readFileSync(path.resolve(process.cwd(), 'astro.config.mjs'), 'utf8');
+  assert.ok(
+    astroCfgSrc.includes('/drift/'),
+    'astro.config.mjs sidebar must include /drift/ route'
+  );
+
+  const driftViewPath = path.resolve(process.cwd(), 'src/components/DriftTimelineView.astro');
+  assert.ok(fs.existsSync(driftViewPath), 'DriftTimelineView.astro must exist');
+}
+
 testSlugAndBasePathFormatting();
 testM3ComponentsAndTokensPresent();
 testUiLayoutAndDiagramTraversalContracts();
 testHorizon2UiComponentsAndContracts();
 testMermaidWatermarkAndTitleContracts();
 testRefreshCadenceIdentifiersAndFilters();
+testSpec011WaveBContracts();
 console.log('AtlasSummary & Horizon 2 UI layout/diagram traversal checks passed.');

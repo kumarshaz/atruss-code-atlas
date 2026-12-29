@@ -1,4 +1,16 @@
 ---
+interface OrgDrilldownRepo {
+    name: string;
+    href: string;
+    language: string;
+    isDaily: boolean;
+    grade?: string;
+    overallScore?: number | null;
+    securityScore?: number | null;
+    vulnCount?: number;
+    fitnessViolations?: number;
+}
+
 interface OrgMaturityScore {
     org: string;
     total_repos: number;
@@ -16,6 +28,7 @@ interface OrgMaturityScore {
     daily_repo_count?: number;
     primary_is_daily?: boolean;
     daily_repos?: Array<{ name: string; href: string }>;
+    repos?: OrgDrilldownRepo[];
 }
 
 interface Props {
@@ -33,24 +46,84 @@ const getScoreBadgeClass = (score: number) => {
 };
 ---
 
+<div class="m3-org-controls" data-org-controls="true">
+    <div class="m3-org-controls-left">
+        <label class="m3-org-search-field">
+            <span class="material-symbols-outlined" aria-hidden="true">search</span>
+            <input
+                id="org-search-input"
+                type="search"
+                placeholder="Search organizations or repositories..."
+                aria-label="Search organizations"
+                autocomplete="off"
+            />
+        </label>
+        <span id="org-count-badge" class="m3-chip m3-chip-tonal-secondary" aria-live="polite">
+            {sortedOrgs.length} organizations
+        </span>
+    </div>
+    <span class="m3-org-hint">Click any column header to sort · expand row to inspect repos</span>
+</div>
+
 <div class="m3-table-surface m3-leaderboard-wrap">
-    <table class="m3-leaderboard-table">
+    <table class="m3-leaderboard-table" id="org-leaderboard-table">
         <thead>
             <tr>
                 <th>Rank</th>
-                <th>Organization</th>
-                <th>Total Repos</th>
-                <th>Containerized</th>
-                <th>Pipeline Coverage</th>
-                <th>Maturity Score</th>
-                <th>6-D Scorecard</th>
-                <th>Security &amp; Fitness</th>
+                <th aria-sort="none">
+                    <button type="button" class="m3-sort-th" data-sort-col="org">
+                        <span>Organization</span>
+                        <span class="material-symbols-outlined m3-sort-icon" aria-hidden="true">unfold_more</span>
+                    </button>
+                </th>
+                <th aria-sort="none">
+                    <button type="button" class="m3-sort-th" data-sort-col="repos">
+                        <span>Repos</span>
+                        <span class="material-symbols-outlined m3-sort-icon" aria-hidden="true">unfold_more</span>
+                    </button>
+                </th>
+                <th aria-sort="none">
+                    <button type="button" class="m3-sort-th" data-sort-col="docker">
+                        <span>Docker</span>
+                        <span class="material-symbols-outlined m3-sort-icon" aria-hidden="true">unfold_more</span>
+                    </button>
+                </th>
+                <th aria-sort="none">
+                    <button type="button" class="m3-sort-th" data-sort-col="coverage">
+                        <span>Coverage %</span>
+                        <span class="material-symbols-outlined m3-sort-icon" aria-hidden="true">unfold_more</span>
+                    </button>
+                </th>
+                <th aria-sort="descending">
+                    <button type="button" class="m3-sort-th is-sorted" data-sort-col="maturity">
+                        <span>Maturity</span>
+                        <span class="material-symbols-outlined m3-sort-icon" aria-hidden="true">arrow_downward</span>
+                    </button>
+                </th>
+                <th aria-sort="none">
+                    <button type="button" class="m3-sort-th" data-sort-col="scorecard">
+                        <span>Avg Score</span>
+                        <span class="material-symbols-outlined m3-sort-icon" aria-hidden="true">unfold_more</span>
+                    </button>
+                </th>
+                <th aria-sort="none">
+                    <button type="button" class="m3-sort-th" data-sort-col="cves">
+                        <span>Open CVEs</span>
+                        <span class="material-symbols-outlined m3-sort-icon" aria-hidden="true">unfold_more</span>
+                    </button>
+                </th>
+                <th aria-sort="none">
+                    <button type="button" class="m3-sort-th" data-sort-col="fitness">
+                        <span>Fitness Alerts</span>
+                        <span class="material-symbols-outlined m3-sort-icon" aria-hidden="true">unfold_more</span>
+                    </button>
+                </th>
             </tr>
         </thead>
         <tbody>
             {sortedOrgs.length === 0 ? (
                 <tr>
-                    <td colspan="8" class="m3-empty-row">
+                    <td colspan="9" class="m3-empty-row">
                         No organization benchmarks available yet.
                     </td>
                 </tr>
@@ -59,9 +132,9 @@ const getScoreBadgeClass = (score: number) => {
                     const pct = Math.round(org.pipeline_coverage_pct);
                     const score = Math.round(org.maturity_score);
                     const hasSc = typeof org.avg_scorecard === 'number';
-                    const hasSec = org.open_cves !== null && org.open_cves !== undefined;
+                    const hasCves = org.open_cves !== null && org.open_cves !== undefined;
+                    const hasFitness = org.fitness_alerts !== null && org.fitness_alerts !== undefined;
                     const href = org.primary_repo_href || '';
-                    const isClean = hasSec && (org.open_cves ?? 0) === 0 && (org.fitness_alerts ?? 0) === 0;
                     const primaryNameLow = String(org.primary_repo_name || '').trim().toLowerCase();
                     const dailyRepos = Array.isArray(org.daily_repos) ? org.daily_repos : [];
                     const primaryIsDaily =
@@ -73,113 +146,194 @@ const getScoreBadgeClass = (score: number) => {
                     const nonPrimaryDailyRepos = dailyRepos.filter(
                         (dr) => String(dr.name || '').trim().toLowerCase() !== primaryNameLow
                     );
+                    const drillRepos = Array.isArray(org.repos) ? org.repos : [];
+                    const rowId = `org-detail-${index}`;
+                    const repoSearchText = drillRepos.map((r) => r.name).join(' ');
 
                     return (
-                        <tr
-                            class={href ? 'm3-clickable-row' : undefined}
-                            data-href={href || undefined}
-                            tabindex={href ? 0 : undefined}
-                            role={href ? 'link' : undefined}
-                            aria-label={href ? `Open ${org.org} flagship report (${org.primary_repo_name})` : undefined}
-                        >
-                            <td class="m3-rank-cell">
-                                {index < 3 ? (
-                                    <span class="m3-chip m3-chip-tonal-primary">
-                                        <span class="material-symbols-outlined" aria-hidden="true">
-                                            workspace_premium
-                                        </span>
-                                        #{index + 1}
-                                    </span>
-                                ) : (
-                                    <span class="m3-rank-num">#{index + 1}</span>
-                                )}
-                            </td>
-                            <td class="m3-org-cell">
-                                {href ? (
-                                    <>
-                                        <a href={href} class="m3-org-link">
-                                            <span class="m3-org-name">
-                                                {org.org}
-                                                <span class="material-symbols-outlined m3-org-arrow" aria-hidden="true">
-                                                    arrow_forward
+                        <>
+                            <tr
+                                class={`m3-org-main-row ${href ? 'm3-clickable-row' : ''}`}
+                                data-org-row="true"
+                                data-detail-id={drillRepos.length > 0 ? rowId : undefined}
+                                data-href={href || undefined}
+                                data-search={`${org.org} ${org.primary_ecosystem || ''} ${org.primary_repo_name || ''} ${repoSearchText}`.toLowerCase()}
+                                data-org={org.org.toLowerCase()}
+                                data-repos={String(org.total_repos)}
+                                data-docker={String(org.repos_with_docker)}
+                                data-coverage={String(pct)}
+                                data-maturity={String(org.maturity_score)}
+                                data-scorecard={String(hasSc ? org.avg_scorecard : -1)}
+                                data-cves={String(hasCves ? org.open_cves : -1)}
+                                data-fitness={String(hasFitness ? org.fitness_alerts : -1)}
+                                tabindex={href ? 0 : undefined}
+                                role={href ? 'link' : undefined}
+                                aria-label={href ? `Open ${org.org} flagship report (${org.primary_repo_name})` : undefined}
+                            >
+                                <td class="m3-rank-cell" data-rank-cell="true">
+                                    <div class="m3-rank-actions">
+                                        {drillRepos.length > 0 && (
+                                            <button
+                                                type="button"
+                                                class="m3-org-expand-btn"
+                                                data-org-expand={rowId}
+                                                aria-expanded="false"
+                                                aria-controls={rowId}
+                                                title={`Show ${drillRepos.length} repositories for ${org.org}`}
+                                            >
+                                                <span class="material-symbols-outlined" aria-hidden="true">
+                                                    chevron_right
                                                 </span>
-                                            </span>
-                                            {(org.primary_ecosystem || org.primary_repo_name || primaryIsDaily) && (
-                                                <span class="m3-org-sub">
-                                                    {org.primary_ecosystem && (
-                                                        <span class="m3-org-eco">{org.primary_ecosystem}</span>
-                                                    )}
-                                                    {org.primary_repo_name && (
-                                                        <span class="m3-org-repo">→ {org.primary_repo_name}</span>
-                                                    )}
-                                                    {primaryIsDaily && (
-                                                        <span
-                                                            class="m3-cadence-badge is-daily m3-cadence-compact"
-                                                            title={`${org.org}/${org.primary_repo_name} refreshes daily`}
-                                                        >
-                                                            * Daily
-                                                        </span>
-                                                    )}
+                                            </button>
+                                        )}
+                                        <span data-rank-badge="true">
+                                            {index < 3 ? (
+                                                <span class="m3-chip m3-chip-tonal-primary">
+                                                    <span class="material-symbols-outlined" aria-hidden="true">
+                                                        workspace_premium
+                                                    </span>
+                                                    #{index + 1}
                                                 </span>
+                                            ) : (
+                                                <span class="m3-rank-num">#{index + 1}</span>
                                             )}
-                                        </a>
-                                        {nonPrimaryDailyRepos.length > 0 && (
-                                            <div class="m3-org-daily-links">
-                                                {nonPrimaryDailyRepos.map((dr) => (
-                                                    <a
-                                                        href={dr.href}
-                                                        class="m3-cadence-badge is-daily m3-cadence-compact m3-org-daily-link"
-                                                        title={`Curated daily refresh repository: ${org.org}/${dr.name}`}
-                                                    >
-                                                        * Daily: {dr.name}
+                                        </span>
+                                    </div>
+                                </td>
+                                <td class="m3-org-cell">
+                                    {href ? (
+                                        <>
+                                            <a href={href} class="m3-org-link">
+                                                <span class="m3-org-name">
+                                                    {org.org}
+                                                    <span class="material-symbols-outlined m3-org-arrow" aria-hidden="true">
+                                                        arrow_forward
+                                                    </span>
+                                                </span>
+                                                {(org.primary_ecosystem || org.primary_repo_name || primaryIsDaily) && (
+                                                    <span class="m3-org-sub">
+                                                        {org.primary_ecosystem && (
+                                                            <span class="m3-org-eco">{org.primary_ecosystem}</span>
+                                                        )}
+                                                        {org.primary_repo_name && (
+                                                            <span class="m3-org-repo">→ {org.primary_repo_name}</span>
+                                                        )}
+                                                        {primaryIsDaily && (
+                                                            <span
+                                                                class="m3-cadence-badge is-daily m3-cadence-compact"
+                                                                title={`${org.org}/${org.primary_repo_name} refreshes daily`}
+                                                            >
+                                                                * Daily
+                                                            </span>
+                                                        )}
+                                                    </span>
+                                                )}
+                                            </a>
+                                            {nonPrimaryDailyRepos.length > 0 && (
+                                                <div class="m3-org-daily-links">
+                                                    {nonPrimaryDailyRepos.map((dr) => (
+                                                        <a
+                                                            href={dr.href}
+                                                            class="m3-cadence-badge is-daily m3-cadence-compact m3-org-daily-link"
+                                                            title={`Curated daily refresh repository: ${org.org}/${dr.name}`}
+                                                        >
+                                                            * Daily: {dr.name}
+                                                        </a>
+                                                    ))}
+                                                </div>
+                                            )}
+                                        </>
+                                    ) : (
+                                        <span>{org.org}</span>
+                                    )}
+                                </td>
+                                <td class="m3-numeric-cell">{org.total_repos}</td>
+                                <td class="m3-numeric-cell">{org.repos_with_docker}</td>
+                                <td>
+                                    <div class="m3-coverage-cell">
+                                        <div class="m3-coverage-track">
+                                            <div class="m3-coverage-bar" style={`width: ${pct}%;`} />
+                                        </div>
+                                        <span class="m3-numeric-cell">{pct}%</span>
+                                    </div>
+                                </td>
+                                <td>
+                                    <span class={`m3-chip ${getScoreBadgeClass(score)}`}>
+                                        {score} / 100
+                                    </span>
+                                </td>
+                                <td>
+                                    {hasSc ? (
+                                        <span class={`m3-chip ${getScoreBadgeClass(org.avg_scorecard || 0)}`}>
+                                            {org.avg_grade || '?'} ({org.avg_scorecard})
+                                        </span>
+                                    ) : (
+                                        <span class="m3-empty-cell">—</span>
+                                    )}
+                                </td>
+                                <td class="m3-numeric-cell">
+                                    {hasCves ? (
+                                        <span class={`m3-chip ${(org.open_cves ?? 0) === 0 ? 'm3-chip-tonal-success' : 'm3-chip-tonal-warning'}`}>
+                                            {org.open_cves}
+                                        </span>
+                                    ) : (
+                                        <span class="m3-empty-cell">—</span>
+                                    )}
+                                </td>
+                                <td class="m3-numeric-cell">
+                                    {hasFitness ? (
+                                        <span class={`m3-chip ${(org.fitness_alerts ?? 0) === 0 ? 'm3-chip-tonal-success' : 'm3-chip-tonal-warning'}`}>
+                                            {org.fitness_alerts}
+                                        </span>
+                                    ) : (
+                                        <span class="m3-empty-cell">—</span>
+                                    )}
+                                </td>
+                            </tr>
+
+                            {drillRepos.length > 0 && (
+                                <tr id={rowId} class="m3-org-detail-row" data-org-detail="true" hidden>
+                                    <td colspan="9">
+                                        <div class="m3-org-drilldown-panel">
+                                            <div class="m3-org-drilldown-head">
+                                                <strong>{org.org} Repositories ({drillRepos.length})</strong>
+                                            </div>
+                                            <div class="m3-org-drilldown-grid">
+                                                {drillRepos.map((repo) => (
+                                                    <a href={repo.href} class="m3-drill-repo-card">
+                                                        <div class="m3-drill-repo-top">
+                                                            <span class="m3-drill-repo-name">
+                                                                {repo.name}
+                                                                {repo.isDaily && (
+                                                                    <span class="m3-daily-asterisk" title="Refreshed daily">*</span>
+                                                                )}
+                                                            </span>
+                                                            {repo.grade && (
+                                                                <span class={`m3-grade-micro is-grade-${repo.grade.toLowerCase()}`}>
+                                                                    {repo.grade}
+                                                                </span>
+                                                            )}
+                                                        </div>
+                                                        <div class="m3-drill-repo-meta">
+                                                            <span>{repo.language || 'Unknown'}</span>
+                                                            {typeof repo.overallScore === 'number' && (
+                                                                <span>Score {repo.overallScore.toFixed(1)}</span>
+                                                            )}
+                                                            {typeof repo.vulnCount === 'number' && repo.vulnCount > 0 && (
+                                                                <span>{repo.vulnCount} CVE</span>
+                                                            )}
+                                                            {typeof repo.fitnessViolations === 'number' && repo.fitnessViolations > 0 && (
+                                                                <span>{repo.fitnessViolations} Rule</span>
+                                                            )}
+                                                        </div>
                                                     </a>
                                                 ))}
                                             </div>
-                                        )}
-                                    </>
-                                ) : (
-                                    <span>{org.org}</span>
-                                )}
-                            </td>
-                            <td class="m3-numeric-cell">{org.total_repos}</td>
-                            <td class="m3-numeric-cell">{org.repos_with_docker}</td>
-                            <td>
-                                <div class="m3-coverage-cell">
-                                    <div class="m3-coverage-track">
-                                        <div class="m3-coverage-bar" style={`width: ${pct}%;`} />
-                                    </div>
-                                    <span class="m3-numeric-cell">{pct}%</span>
-                                </div>
-                            </td>
-                            <td>
-                                <span class={`m3-chip ${getScoreBadgeClass(score)}`}>
-                                    {score} / 100
-                                </span>
-                            </td>
-                            <td>
-                                {hasSc ? (
-                                    <span
-                                        class={`m3-chip ${getScoreBadgeClass(org.avg_scorecard || 0)}`}
-                                    >
-                                        Grade {org.avg_grade || '?'} ({org.avg_scorecard})
-                                    </span>
-                                ) : (
-                                    <span class="m3-empty-cell">—</span>
-                                )}
-                            </td>
-                            <td class="m3-numeric-cell">
-                                {hasSec ? (
-                                    <span class={`m3-chip ${isClean ? 'm3-chip-tonal-success' : 'm3-chip-tonal-warning'}`}>
-                                        <span class="material-symbols-outlined" aria-hidden="true">
-                                            {isClean ? 'verified' : 'warning'}
-                                        </span>
-                                        {org.open_cves} CVE · {org.fitness_alerts ?? 0} Rule
-                                    </span>
-                                ) : (
-                                    <span class="m3-empty-cell">—</span>
-                                )}
-                            </td>
-                        </tr>
+                                        </div>
+                                    </td>
+                                </tr>
+                            )}
+                        </>
                     );
                 })
             )}
@@ -205,79 +359,263 @@ const getScoreBadgeClass = (score: number) => {
 
 <script>
     const initClickableLeaderboard = () => {
+        const table = document.getElementById('org-leaderboard-table') as HTMLTableElement | null;
+        if (!table || table.dataset.bound === '1') return;
+        table.dataset.bound = '1';
+
+        const tbody = table.querySelector('tbody');
+        if (!tbody) return;
+
         const PAGE_SIZE = 20;
-        const rows = Array.from(
-            document.querySelectorAll<HTMLTableRowElement>('.m3-leaderboard-table tbody tr')
-        );
+        const mainRows = Array.from(tbody.querySelectorAll<HTMLTableRowElement>('tr[data-org-row="true"]'));
+        const detailMap = new Map<string, HTMLTableRowElement>();
+        tbody.querySelectorAll<HTMLTableRowElement>('tr[data-org-detail="true"]').forEach((dr) => {
+            if (dr.id) detailMap.set(dr.id, dr);
+        });
+
+        const searchInput = document.getElementById('org-search-input') as HTMLInputElement | null;
+        const countBadge = document.getElementById('org-count-badge');
+        const pagination = document.getElementById('org-table-pagination');
         const prevBtn = document.getElementById('org-page-prev') as HTMLButtonElement | null;
         const nextBtn = document.getElementById('org-page-next') as HTMLButtonElement | null;
         const statusEl = document.getElementById('org-page-status');
-        let currentPage = 1;
-        const totalPages = Math.max(1, Math.ceil(rows.length / PAGE_SIZE));
+        const sortButtons = Array.from(table.querySelectorAll<HTMLButtonElement>('[data-sort-col]'));
 
-        const renderPage = () => {
-            if (rows.length > PAGE_SIZE) {
-                const start = (currentPage - 1) * PAGE_SIZE;
-                const end = start + PAGE_SIZE;
-                rows.forEach((r, i) => {
-                    r.hidden = i < start || i >= end;
-                });
-                if (prevBtn) prevBtn.disabled = currentPage <= 1;
-                if (nextBtn) nextBtn.disabled = currentPage >= totalPages;
-                if (statusEl) {
-                    statusEl.textContent = `Page ${currentPage} of ${totalPages} (${rows.length} organizations)`;
+        let sortCol = 'maturity';
+        let sortDir: 'asc' | 'desc' = 'desc';
+        let currentPage = 1;
+        let filteredRows: HTMLTableRowElement[] = [...mainRows];
+
+        const sortRows = (rows: HTMLTableRowElement[]): HTMLTableRowElement[] => {
+            const num = (el: HTMLElement, key: string) => {
+                const v = Number(el.dataset[key]);
+                return Number.isFinite(v) ? v : -1;
+            };
+            return [...rows].sort((a, b) => {
+                const mul = sortDir === 'asc' ? 1 : -1;
+                if (sortCol === 'org') {
+                    return (a.dataset.org || '').localeCompare(b.dataset.org || '') * mul;
                 }
+                const diff = num(a, sortCol) - num(b, sortCol);
+                if (diff !== 0) return diff * mul;
+                return (a.dataset.org || '').localeCompare(b.dataset.org || '');
+            });
+        };
+
+        const syncSortHeaders = () => {
+            sortButtons.forEach((btn) => {
+                const col = btn.dataset.sortCol || '';
+                const th = btn.closest('th');
+                const icon = btn.querySelector('.m3-sort-icon');
+                const active = col === sortCol;
+                btn.classList.toggle('is-sorted', active);
+                if (th) {
+                    th.setAttribute('aria-sort', active ? (sortDir === 'asc' ? 'ascending' : 'descending') : 'none');
+                }
+                if (icon) {
+                    icon.textContent = !active
+                        ? 'unfold_more'
+                        : sortDir === 'asc'
+                          ? 'arrow_upward'
+                          : 'arrow_downward';
+                }
+            });
+        };
+
+        const renderTable = () => {
+            const totalPages = Math.max(1, Math.ceil(filteredRows.length / PAGE_SIZE));
+            if (currentPage > totalPages) currentPage = totalPages;
+            const start = (currentPage - 1) * PAGE_SIZE;
+            const end = start + PAGE_SIZE;
+
+            const frag = document.createDocumentFragment();
+            filteredRows.forEach((r) => {
+                frag.appendChild(r);
+                const detailId = r.dataset.detailId;
+                if (detailId && detailMap.has(detailId)) {
+                    frag.appendChild(detailMap.get(detailId)!);
+                }
+            });
+            mainRows.forEach((r) => {
+                if (!filteredRows.includes(r)) {
+                    frag.appendChild(r);
+                    const detailId = r.dataset.detailId;
+                    if (detailId && detailMap.has(detailId)) {
+                        frag.appendChild(detailMap.get(detailId)!);
+                    }
+                }
+            });
+            tbody.appendChild(frag);
+
+            const visibleSet = new Set(filteredRows.slice(start, end));
+            mainRows.forEach((r) => {
+                const isVisible = visibleSet.has(r);
+                r.hidden = !isVisible;
+                const detailId = r.dataset.detailId;
+                if (detailId && detailMap.has(detailId)) {
+                    const detailRow = detailMap.get(detailId)!;
+                    const btn = r.querySelector<HTMLButtonElement>('[data-org-expand]');
+                    const expanded = btn?.getAttribute('aria-expanded') === 'true';
+                    detailRow.hidden = !(isVisible && expanded);
+                }
+            });
+
+            filteredRows.forEach((r, idx) => {
+                const badge = r.querySelector<HTMLElement>('[data-rank-badge="true"]');
+                if (!badge) return;
+                const rank = idx + 1;
+                if (rank <= 3) {
+                    badge.innerHTML = `<span class="m3-chip m3-chip-tonal-primary"><span class="material-symbols-outlined" aria-hidden="true">workspace_premium</span>#${rank}</span>`;
+                } else {
+                    badge.innerHTML = `<span class="m3-rank-num">#${rank}</span>`;
+                }
+            });
+
+            if (countBadge) {
+                countBadge.textContent =
+                    filteredRows.length === mainRows.length
+                        ? `${mainRows.length} organizations`
+                        : `${filteredRows.length} of ${mainRows.length} organizations`;
+            }
+
+            if (pagination) {
+                pagination.hidden = filteredRows.length <= PAGE_SIZE;
+            }
+            if (prevBtn) prevBtn.disabled = currentPage <= 1;
+            if (nextBtn) nextBtn.disabled = currentPage >= totalPages;
+            if (statusEl) {
+                statusEl.textContent = `Page ${currentPage} of ${totalPages} (${filteredRows.length} organizations)`;
             }
         };
 
-        if (prevBtn && !prevBtn.dataset.bound) {
-            prevBtn.dataset.bound = '1';
-            prevBtn.addEventListener('click', () => {
-                if (currentPage > 1) {
-                    currentPage--;
-                    renderPage();
-                }
-            });
-        }
-        if (nextBtn && !nextBtn.dataset.bound) {
-            nextBtn.dataset.bound = '1';
-            nextBtn.addEventListener('click', () => {
-                if (currentPage < totalPages) {
-                    currentPage++;
-                    renderPage();
-                }
-            });
-        }
-        renderPage();
+        const applySearchAndSort = () => {
+            const q = (searchInput?.value || '').trim().toLowerCase();
+            const matching = mainRows.filter((r) => !q || (r.dataset.search || '').includes(q));
+            filteredRows = sortRows(matching);
+            currentPage = 1;
+            renderTable();
+        };
 
-        document.querySelectorAll<HTMLTableRowElement>('tr.m3-clickable-row[data-href]').forEach((row) => {
-            if (row.dataset.bound === '1') return;
-            row.dataset.bound = '1';
+        sortButtons.forEach((btn) => {
+            btn.addEventListener('click', () => {
+                const col = btn.dataset.sortCol || 'maturity';
+                if (sortCol === col) {
+                    sortDir = sortDir === 'asc' ? 'desc' : 'asc';
+                } else {
+                    sortCol = col;
+                    sortDir = col === 'org' ? 'asc' : 'desc';
+                }
+                syncSortHeaders();
+                applySearchAndSort();
+            });
+        });
 
+        searchInput?.addEventListener('input', applySearchAndSort);
+
+        prevBtn?.addEventListener('click', () => {
+            if (currentPage > 1) {
+                currentPage--;
+                renderTable();
+            }
+        });
+        nextBtn?.addEventListener('click', () => {
+            const totalPages = Math.max(1, Math.ceil(filteredRows.length / PAGE_SIZE));
+            if (currentPage < totalPages) {
+                currentPage++;
+                renderTable();
+            }
+        });
+
+        tbody.querySelectorAll<HTMLButtonElement>('[data-org-expand]').forEach((btn) => {
+            btn.addEventListener('click', (event) => {
+                event.stopPropagation();
+                const detailId = btn.dataset.orgExpand || '';
+                const detailRow = detailMap.get(detailId);
+                if (!detailRow) return;
+                const nextExpanded = btn.getAttribute('aria-expanded') !== 'true';
+                btn.setAttribute('aria-expanded', String(nextExpanded));
+                btn.classList.toggle('is-open', nextExpanded);
+                detailRow.hidden = !nextExpanded;
+            });
+        });
+
+        mainRows.forEach((row) => {
+            if (!row.dataset.href) return;
             row.addEventListener('click', (event) => {
                 const target = event.target as HTMLElement | null;
                 if (target && target.closest('a, button')) return;
-                const href = row.dataset.href;
-                if (href) window.location.href = href;
+                window.location.href = row.dataset.href!;
             });
-
             row.addEventListener('keydown', (event) => {
                 if (event.key === 'Enter' || event.key === ' ') {
                     const target = event.target as HTMLElement | null;
                     if (target && target.closest('a, button')) return;
                     event.preventDefault();
-                    const href = row.dataset.href;
-                    if (href) window.location.href = href;
+                    window.location.href = row.dataset.href!;
                 }
             });
         });
+
+        syncSortHeaders();
+        renderTable();
     };
 
     initClickableLeaderboard();
     document.addEventListener('astro:after-swap', initClickableLeaderboard);
+    document.addEventListener('astro:page-load', initClickableLeaderboard);
 </script>
 
 <style>
+    .m3-org-controls {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 0.75rem 1rem;
+        margin: 1.25rem 0 0.75rem;
+    }
+
+    .m3-org-controls-left {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 0.75rem;
+        flex: 1 1 320px;
+    }
+
+    .m3-org-search-field {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.45rem;
+        padding: 0 0.9rem;
+        height: 2.5rem;
+        min-width: min(100%, 260px);
+        flex: 1 1 260px;
+        max-width: 360px;
+        background-color: var(--md-sys-color-surface-container-high);
+        border: 1px solid var(--md-sys-color-outline-variant);
+        border-radius: var(--md-sys-shape-corner-full);
+        color: var(--md-sys-color-on-surface-variant);
+    }
+
+    .m3-org-search-field:focus-within {
+        border-color: var(--md-sys-color-primary);
+    }
+
+    .m3-org-search-field input {
+        border: none;
+        background: transparent;
+        color: var(--md-sys-color-on-surface);
+        font-size: 0.875rem;
+        width: 100%;
+        outline: none;
+    }
+
+    .m3-org-hint {
+        font-size: 0.78rem;
+        color: var(--md-sys-color-on-surface-variant);
+    }
+
     .m3-pagination {
         display: flex;
         flex-wrap: wrap;
@@ -285,6 +623,10 @@ const getScoreBadgeClass = (score: number) => {
         justify-content: center;
         gap: 1rem;
         margin: 1rem 0 1.5rem;
+    }
+
+    .m3-pagination[hidden] {
+        display: none;
     }
 
     .m3-page-status {
@@ -300,7 +642,7 @@ const getScoreBadgeClass = (score: number) => {
     }
 
     .m3-leaderboard-wrap {
-        margin: 1.5rem 0;
+        margin: 0.5rem 0 1.5rem;
         overflow-x: auto;
         max-width: 100%;
     }
@@ -308,6 +650,35 @@ const getScoreBadgeClass = (score: number) => {
     .m3-leaderboard-table {
         width: 100%;
         table-layout: auto;
+    }
+
+    .m3-sort-th {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.25rem;
+        padding: 0;
+        border: none;
+        background: transparent;
+        color: inherit;
+        font: inherit;
+        text-transform: inherit;
+        letter-spacing: inherit;
+        cursor: pointer;
+        white-space: nowrap;
+    }
+
+    .m3-sort-th:hover,
+    .m3-sort-th.is-sorted {
+        color: var(--md-sys-color-primary);
+    }
+
+    .m3-sort-icon {
+        font-size: 15px !important;
+        opacity: 0.7;
+    }
+
+    .m3-sort-th.is-sorted .m3-sort-icon {
+        opacity: 1;
     }
 
     tr.m3-clickable-row {
@@ -325,8 +696,43 @@ const getScoreBadgeClass = (score: number) => {
     }
 
     .m3-rank-cell {
-        width: 80px;
+        width: 104px;
         white-space: nowrap;
+    }
+
+    .m3-rank-actions {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.3rem;
+    }
+
+    .m3-org-expand-btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 1.65rem;
+        height: 1.65rem;
+        padding: 0;
+        border-radius: var(--md-sys-shape-corner-full);
+        border: 1px solid var(--md-sys-color-outline-variant);
+        background-color: var(--md-sys-color-surface-container);
+        color: var(--md-sys-color-on-surface-variant);
+        cursor: pointer;
+        transition: transform 150ms ease, background-color 150ms ease;
+    }
+
+    .m3-org-expand-btn:hover {
+        background-color: var(--md-sys-color-secondary-container);
+        color: var(--md-sys-color-on-secondary-container);
+    }
+
+    .m3-org-expand-btn .material-symbols-outlined {
+        font-size: 16px;
+        transition: transform 150ms ease;
+    }
+
+    .m3-org-expand-btn.is-open .material-symbols-outlined {
+        transform: rotate(90deg);
     }
 
     .m3-rank-cell .material-symbols-outlined,
@@ -419,8 +825,8 @@ const getScoreBadgeClass = (score: number) => {
     .m3-coverage-cell {
         display: flex;
         align-items: center;
-        gap: 0.625rem;
-        min-width: 120px;
+        gap: 0.5rem;
+        min-width: 112px;
     }
 
     .m3-coverage-track {
@@ -435,6 +841,67 @@ const getScoreBadgeClass = (score: number) => {
         height: 100%;
         background-color: var(--md-sys-color-primary);
         border-radius: var(--md-sys-shape-corner-full);
+    }
+
+    .m3-org-detail-row td {
+        background-color: var(--md-sys-color-surface-container);
+        padding: 0.85rem 1.1rem !important;
+    }
+
+    .m3-org-detail-row[hidden] {
+        display: none;
+    }
+
+    .m3-org-drilldown-head {
+        font-size: 0.8rem;
+        color: var(--md-sys-color-on-surface-variant);
+        margin-bottom: 0.65rem;
+    }
+
+    .m3-org-drilldown-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+        gap: 0.55rem;
+    }
+
+    .m3-drill-repo-card {
+        display: flex;
+        flex-direction: column;
+        gap: 0.3rem;
+        padding: 0.6rem 0.75rem;
+        border-radius: var(--md-sys-shape-corner-small);
+        border: 1px solid var(--md-sys-color-outline-variant);
+        background-color: var(--md-sys-color-surface-container-low);
+        text-decoration: none;
+        color: inherit;
+    }
+
+    .m3-drill-repo-card:hover {
+        border-color: var(--md-sys-color-primary);
+        background-color: var(--md-sys-color-surface-container-high);
+    }
+
+    .m3-drill-repo-top {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 0.4rem;
+    }
+
+    .m3-drill-repo-name {
+        font-family: var(--md-ref-typeface-mono);
+        font-size: 0.78rem;
+        font-weight: 600;
+        color: var(--md-sys-color-primary);
+        word-break: break-word;
+    }
+
+    .m3-drill-repo-meta {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.45rem;
+        font-size: 0.7rem;
+        color: var(--md-sys-color-on-surface-variant);
     }
 
     .m3-empty-cell {

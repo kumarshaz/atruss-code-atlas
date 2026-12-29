@@ -1,8 +1,7 @@
 ---
-import fs from 'node:fs';
-import path from 'node:path';
 import EmptyStatePrompt from './EmptyStatePrompt.astro';
-import { buildArchTreeIndex } from '../lib/architecture-tree';
+import { loadRepoAnalysisJson } from '../lib/exports-cache';
+import { buildArchTreeIndex, type ArchOverlayContext } from '../lib/architecture-tree';
 
 interface Props {
     repo_name: string;
@@ -25,32 +24,11 @@ for (const [modPath, mod] of Object.entries(mdModules)) {
     }
 }
 
-let analysisJson: any = null;
-try {
-    const reportDirs = [
-        path.resolve(process.cwd(), '../exports/latest/reports'),
-        path.resolve(process.cwd(), 'src/data/latest/reports'),
-    ];
-    for (const dir of reportDirs) {
-        const candidates = [
-            path.join(dir, `${org}-${repo_name}-analysis.json`),
-            path.join(dir, `local-${repo_name}-analysis.json`),
-            path.join(dir, `${repo_name}-analysis.json`),
-        ];
-        for (const candidate of candidates) {
-            if (fs.existsSync(candidate)) {
-                analysisJson = JSON.parse(fs.readFileSync(candidate, 'utf8'));
-                break;
-            }
-        }
-        if (analysisJson) break;
-    }
-} catch (e) {
-    console.error('Failed to read analysis JSON:', e);
-}
+const analysisJson = loadRepoAnalysisJson(org, repo_name);
 
 const metrics = analysisJson?.metrics || {};
 const scorecard = analysisJson?.scorecard || null;
+const scorecardGrade = scorecard?.overall_grade || null;
 const osvVulns = Array.isArray(analysisJson?.vulnerabilities) ? analysisJson.vulnerabilities : [];
 const fitnessViolations = Array.isArray(analysisJson?.fitness_violations)
     ? analysisJson.fitness_violations
@@ -60,10 +38,87 @@ const archComponents = Array.isArray(analysisJson?.architecture_components)
     : [];
 const compCount = archComponents.length || metrics.component_count || 0;
 
-const archTree = buildArchTreeIndex(`${org}/${repo_name}`, archComponents);
+const architectureStyles: string[] = Array.isArray(analysisJson?.architecture_styles)
+    ? analysisJson.architecture_styles.map((s: any) => String(s || '').trim()).filter(Boolean)
+    : [];
+
+const rawContracts = Array.isArray(analysisJson?.contracts) ? analysisJson.contracts : [];
+const normalizedContracts = rawContracts.map((c: any) => {
+    const method = String(c?.method || '').trim().toUpperCase();
+    const target = String(c?.endpoint_or_target || c?.path || c?.name || '—').trim();
+    const protocol = String(c?.protocol || c?.framework || '').trim();
+    const filePath = String(c?.file_source || c?.file_path || '').trim();
+    const lineNum = Number(c?.line || 0);
+    let authText = 'Unspecified';
+    let authTone: 'success' | 'warning' | 'neutral' = 'neutral';
+    if (Array.isArray(c?.auth_guards) && c.auth_guards.length > 0) {
+        authText = c.auth_guards.join(', ');
+        authTone = 'success';
+    } else if (typeof c?.auth_guards === 'string' && c.auth_guards.trim()) {
+        authText = c.auth_guards.trim();
+        authTone = 'success';
+    } else if (c?.auth_guarded === true) {
+        authText = c?.auth_mechanism ? String(c.auth_mechanism) : 'Guarded';
+        authTone = 'success';
+    } else if (c?.auth_guarded === false) {
+        authText = 'None Detected';
+        authTone = 'warning';
+    }
+    return {
+        kind: String(c?.kind || 'contract').toUpperCase(),
+        protocol: protocol || '—',
+        method: method || '—',
+        target,
+        authText,
+        authTone,
+        fileLoc: filePath ? (lineNum > 0 ? `${filePath}:${lineNum}` : filePath) : '—',
+        searchKey: `${c?.kind || ''} ${protocol} ${method} ${target} ${authText} ${filePath}`.toLowerCase(),
+    };
+});
+
+const codeToCloudEdges = Array.isArray(analysisJson?.code_to_cloud_edges)
+    ? analysisJson.code_to_cloud_edges
+    : [];
+
+// Normalize external SARIF overlay (supports both dict v2 shape and legacy array shape)
+const rawOverlay = analysisJson?.external_security_overlay;
+const externalSarifByComponent =
+    rawOverlay && !Array.isArray(rawOverlay) && typeof rawOverlay.by_component === 'object'
+        ? rawOverlay.by_component
+        : undefined;
+const externalSarifFindings = Array.isArray(rawOverlay)
+    ? rawOverlay
+    : Array.isArray(rawOverlay?.findings)
+      ? rawOverlay.findings
+      : [];
+
+const overlayContext: ArchOverlayContext = {
+    fileComplexities: Array.isArray(metrics.file_complexities) ? metrics.file_complexities : [],
+    externalSarifByComponent,
+    externalSarifFindings,
+    // Project strictly non-sensitive metadata for tree risk highlighting
+    secrets: (Array.isArray(analysisJson?.secrets) ? analysisJson.secrets : []).map((s: any) => ({
+        file_source: s?.file_source,
+        file_path: s?.file_path,
+        context_scope: s?.context_scope,
+        severity: s?.severity,
+    })),
+    riskHotspots: Array.isArray(analysisJson?.architectural_risk_hotspots)
+        ? analysisJson.architectural_risk_hotspots
+        : [],
+};
+
+const archTree = buildArchTreeIndex(`${org}/${repo_name}`, archComponents, overlayContext);
 const serializedArchTree = JSON.stringify(archTree)
     .replace(/<\//g, '<\\/')
     .replace(/<!--/g, '<\\!--');
+const serializedC2C = JSON.stringify({
+    repoLabel: `${org}/${repo_name}`,
+    edges: codeToCloudEdges,
+})
+    .replace(/<\//g, '<\\/')
+    .replace(/<!--/g, '<\\!--');
+
 const jumpableNodes = Object.values(archTree.nodes)
     .filter((n) => n.id === archTree.rootId || n.children.length > 0 || n.topFiles.length > 0)
     .sort((a, b) => {
@@ -73,9 +128,10 @@ const jumpableNodes = Object.values(archTree.nodes)
     });
 const repoSlug = `${org}-${repo_name}`;
 const defaultArchTreeTitle = `${org}/${repo_name} — Module Architecture Tree`;
+const defaultC2CTitle = `${org}/${repo_name} — Code-to-Cloud Traceability`;
 ---
 
-{Content || archTree.hasTree ? (
+{Content || archTree.hasTree || normalizedContracts.length > 0 || codeToCloudEdges.length > 0 ? (
     <div class="m3-architecture-wrap" data-repo-slug={repoSlug}>
         {analysisJson && (
             <div class="m3-arch-chips">
@@ -105,18 +161,18 @@ const defaultArchTreeTitle = `${org}/${repo_name} — Module Architecture Tree`;
                         Avg CC: {metrics.avg_cyclomatic_complexity}
                     </span>
                 )}
-                {scorecard?.grade && (
+                {scorecardGrade && (
                     <span
                         class={`m3-chip ${
-                            scorecard.grade === 'A' || scorecard.grade === 'B'
+                            scorecardGrade === 'A' || scorecardGrade === 'B'
                                 ? 'm3-chip-tonal-success'
-                                : scorecard.grade === 'C'
+                                : scorecardGrade === 'C'
                                   ? 'm3-chip-tonal-warning'
                                   : 'm3-chip-tonal-error'
                         }`}
                     >
                         <span class="material-symbols-outlined" aria-hidden="true">grade</span>
-                        Scorecard: {scorecard.grade} ({Math.round(scorecard.overall_score || 0)})
+                        Scorecard: {scorecardGrade} ({Math.round(scorecard.overall_score || 0)})
                     </span>
                 )}
                 {analysisJson.dependencies && (
@@ -138,12 +194,27 @@ const defaultArchTreeTitle = `${org}/${repo_name} — Module Architecture Tree`;
             </div>
         )}
 
+        {architectureStyles.length > 0 && (
+            <section class="m3-card-filled m3-arch-styles-bar" aria-label="Inferred architectural styles">
+                <span class="m3-arch-styles-label">
+                    <span class="material-symbols-outlined" aria-hidden="true">layers</span>
+                    Inferred Styles:
+                </span>
+                <div class="m3-arch-styles-list">
+                    {architectureStyles.map((style) => (
+                        <span class="m3-chip m3-chip-tonal-primary m3-style-chip">{style}</span>
+                    ))}
+                </div>
+            </section>
+        )}
+
         {archTree.hasTree && (
             <section
                 class="m3-card-elevated m3-arch-tree-card"
                 data-arch-root="true"
                 data-zoom-container="true"
                 data-zoom-mode="svg"
+                data-overlay-mode="complexity"
                 aria-label={defaultArchTreeTitle}
             >
                 <script
@@ -199,6 +270,37 @@ const defaultArchTreeTitle = `${org}/${repo_name} — Module Architecture Tree`;
                     </div>
                 </header>
 
+                <div class="m3-arch-overlay-bar" role="group" aria-label="Component tree coloring mode">
+                    <span class="m3-overlay-label">Color / Overlay:</span>
+                    <div class="m3-overlay-segmented">
+                        <button
+                            type="button"
+                            class="m3-overlay-btn is-active"
+                            data-arch-overlay-mode="complexity"
+                            aria-pressed="true"
+                        >
+                            Complexity
+                        </button>
+                        <button
+                            type="button"
+                            class="m3-overlay-btn"
+                            data-arch-overlay-mode="layer"
+                            aria-pressed="false"
+                        >
+                            Architectural Layer
+                        </button>
+                        <button
+                            type="button"
+                            class="m3-overlay-btn"
+                            data-arch-overlay-mode="risk"
+                            aria-pressed="false"
+                        >
+                            SARIF / Risk Overlay
+                        </button>
+                    </div>
+                    <div class="m3-overlay-legend" data-arch-legend="true" />
+                </div>
+
                 <div class="m3-tree-nav">
                     <div class="m3-tree-breadcrumbs">
                         <nav
@@ -236,6 +338,143 @@ const defaultArchTreeTitle = `${org}/${repo_name} — Module Architecture Tree`;
                 <div class="m3-diagram-viewport">
                     <div class="m3-diagram-canvas" data-arch-canvas="true" data-zoom-target="true">
                         <p class="m3-diagram-loading">Rendering top-level architecture tree...</p>
+                    </div>
+                </div>
+            </section>
+        )}
+
+        <section class="m3-card-elevated m3-contracts-card" data-contracts-root="true">
+            <header class="m3-arch-toolbar">
+                <div class="m3-arch-title">
+                    <span class="material-symbols-outlined" aria-hidden="true">api</span>
+                    <h4>API &amp; Data Contracts</h4>
+                </div>
+                <div class="m3-contracts-meta">
+                    <span class={`m3-chip ${normalizedContracts.length > 0 ? 'm3-chip-tonal-primary' : 'm3-chip-tonal-secondary'}`}>
+                        {normalizedContracts.length} Contract(s)
+                    </span>
+                    {normalizedContracts.length > 8 && (
+                        <input
+                            type="search"
+                            class="m3-contract-search"
+                            data-contract-search="true"
+                            placeholder="Filter contracts..."
+                            aria-label="Filter API and data contracts"
+                        />
+                    )}
+                </div>
+            </header>
+
+            {normalizedContracts.length === 0 ? (
+                <p class="m3-empty-note">
+                    No API routes, RPC schemas, or outbound data contracts recorded in this analysis snapshot. Re-run <code>atruss analyze-code</code> to extract Spec 011 contract metadata.
+                </p>
+            ) : (
+                <div class="m3-table-surface m3-contracts-scroll">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Kind</th>
+                                <th>Protocol</th>
+                                <th>Method</th>
+                                <th>Endpoint / Target</th>
+                                <th>Auth Guards</th>
+                                <th>File Path</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {normalizedContracts.map((c) => (
+                                <tr data-contract-row={c.searchKey}>
+                                    <td><span class="m3-chip m3-chip-tonal-secondary m3-contract-chip">{c.kind}</span></td>
+                                    <td class="m3-mono-cell">{c.protocol}</td>
+                                    <td><code class="m3-method-pill">{c.method}</code></td>
+                                    <td class="m3-mono-cell m3-contract-target">{c.target}</td>
+                                    <td>
+                                        <span
+                                            class={`m3-chip m3-contract-chip ${
+                                                c.authTone === 'success'
+                                                    ? 'm3-chip-tonal-success'
+                                                    : c.authTone === 'warning'
+                                                      ? 'm3-chip-tonal-warning'
+                                                      : ''
+                                            }`}
+                                        >
+                                            {c.authText}
+                                        </span>
+                                    </td>
+                                    <td><code class="m3-file-loc">{c.fileLoc}</code></td>
+                                </tr>
+                            ))}
+                        </tbody>
+                    </table>
+                </div>
+            )}
+        </section>
+
+        {codeToCloudEdges.length > 0 && (
+            <section
+                class="m3-card-elevated m3-arch-tree-card"
+                data-c2c-root="true"
+                data-zoom-container="true"
+                data-zoom-mode="svg"
+                aria-label={defaultC2CTitle}
+            >
+                <script type="application/json" data-c2c-payload="true" set:html={serializedC2C} />
+
+                <header class="m3-diagram-toolbar">
+                    <div class="m3-section-header">
+                        <span class="material-symbols-outlined" aria-hidden="true">cloud_sync</span>
+                        <h4 data-diagram-title="true">{defaultC2CTitle}</h4>
+                    </div>
+                    <div class="m3-zoom-controls" role="group" aria-label={`Controls for ${defaultC2CTitle}`}>
+                        <button type="button" class="m3-zoom-btn" data-zoom-action="out" title="Zoom out">
+                            <span class="material-symbols-outlined" aria-hidden="true">zoom_out</span>
+                        </button>
+                        <span class="m3-zoom-pct" data-zoom-label="true">100%</span>
+                        <button type="button" class="m3-zoom-btn" data-zoom-action="in" title="Zoom in">
+                            <span class="material-symbols-outlined" aria-hidden="true">zoom_in</span>
+                        </button>
+                        <button type="button" class="m3-zoom-btn" data-zoom-action="reset" title="Reset zoom">
+                            <span class="material-symbols-outlined" aria-hidden="true">restart_alt</span>
+                        </button>
+                        <button
+                            type="button"
+                            class="m3-zoom-btn"
+                            data-export-format="svg"
+                            title={`Download SVG: ${defaultC2CTitle}`}
+                            aria-label={`Download SVG: ${defaultC2CTitle}`}
+                        >
+                            <span class="material-symbols-outlined" aria-hidden="true">download</span>
+                        </button>
+                        <button
+                            type="button"
+                            class="m3-zoom-btn"
+                            data-export-format="png"
+                            title={`Download high-resolution PNG: ${defaultC2CTitle}`}
+                            aria-label={`Download high-resolution PNG: ${defaultC2CTitle}`}
+                        >
+                            <span class="material-symbols-outlined" aria-hidden="true">image</span>
+                        </button>
+                        <button
+                            type="button"
+                            class="m3-zoom-btn"
+                            data-expand-toggle="true"
+                            aria-expanded="false"
+                            title="Open diagram in fullscreen lightbox"
+                            aria-label="Open diagram in fullscreen lightbox"
+                        >
+                            <span class="material-symbols-outlined" aria-hidden="true">fullscreen</span>
+                        </button>
+                    </div>
+                </header>
+
+                <div class="m3-diagram-hint">
+                    Showing {Math.min(codeToCloudEdges.length, 24)} of {codeToCloudEdges.length} repo-scoped Code-to-Cloud traceability edge(s).
+                </div>
+
+                <div class="m3-diagram-viewport">
+                    <div class="m3-diagram-canvas" data-c2c-canvas="true" data-zoom-target="true">
+                        <p class="m3-diagram-loading">Rendering Code-to-Cloud traceability graph...</p>
                     </div>
                 </div>
             </section>
@@ -282,8 +521,48 @@ const defaultArchTreeTitle = `${org}/${repo_name} — Module Architecture Tree`;
     import {
         buildArchTreeGraph,
         buildBreadcrumbs,
+        buildCodeToCloudGraph,
+        type ArchOverlayMode,
         type ArchTreePayload,
     } from '../lib/architecture-tree';
+
+    const OVERLAY_LEGENDS: Record<ArchOverlayMode, Array<{ label: string; tone: string }>> = {
+        complexity: [
+            { label: 'Low (<8)', tone: 'low' },
+            { label: 'Moderate (8–19)', tone: 'mod' },
+            { label: 'High (20–39)', tone: 'high' },
+            { label: 'Critical (40+)', tone: 'crit' },
+        ],
+        layer: [
+            { label: 'DOMAIN', tone: 'domain' },
+            { label: 'APPLICATION', tone: 'app' },
+            { label: 'INFRASTRUCTURE', tone: 'infra' },
+            { label: 'UNKNOWN', tone: 'unknown' },
+        ],
+        risk: [
+            { label: 'Clear', tone: 'low' },
+            { label: 'Medium / Watch', tone: 'mod' },
+            { label: 'SARIF / High', tone: 'high' },
+            { label: 'Critical Hotspot', tone: 'crit' },
+        ],
+    };
+
+    function renderOverlayLegend(root: HTMLElement, mode: ArchOverlayMode): void {
+        const legendEl = root.querySelector<HTMLElement>('[data-arch-legend]');
+        if (!legendEl) return;
+        legendEl.replaceChildren();
+        for (const item of OVERLAY_LEGENDS[mode] || []) {
+            const pill = document.createElement('span');
+            pill.className = `m3-legend-item m3-legend-${item.tone}`;
+            const swatch = document.createElement('span');
+            swatch.className = 'm3-legend-swatch';
+            swatch.setAttribute('aria-hidden', 'true');
+            const text = document.createElement('span');
+            text.textContent = item.label;
+            pill.append(swatch, text);
+            legendEl.appendChild(pill);
+        }
+    }
 
     function updateArchNavigation(
         root: HTMLElement,
@@ -352,10 +631,17 @@ const defaultArchTreeTitle = `${org}/${repo_name} — Module Architecture Tree`;
 
         if (hintEl) {
             const loc = current.path ? `"${current.path}"` : 'repository root';
+            const mode = (root.dataset.overlayMode || 'complexity') as ArchOverlayMode;
+            const modeNote =
+                mode === 'layer' && !payload.hasLayerData
+                    ? ' (No explicit layer annotations in this snapshot — defaulting to UNKNOWN.)'
+                    : mode === 'risk' && !payload.hasRiskData
+                      ? ' (No external SARIF, secret, or hotspot signals recorded for this snapshot.)'
+                      : '';
             hintEl.textContent =
                 current.children.length > 0
-                    ? `Viewing ${loc} (${current.totalComponents} components, flowchart TD). Click any module node or pill to traverse deeper.`
-                    : `Leaf directory ${loc} (${current.totalFiles} files, ${current.directComponents} components). Use breadcrumbs above to traverse back up.`;
+                    ? `Viewing ${loc} (${current.totalComponents} components, flowchart TD). Click any subfolder node or pill to traverse deeper.${modeNote}`
+                    : `Leaf directory ${loc} (${current.totalFiles} files, ${current.directComponents} components). Use breadcrumbs above to traverse back up.${modeNote}`;
         }
     }
 
@@ -375,9 +661,16 @@ const defaultArchTreeTitle = `${org}/${repo_name} — Module Architecture Tree`;
         if (!payload.hasTree) return;
 
         const activeNodeId = root.dataset.activeNode || payload.rootId || 'root';
+        const overlayMode = (root.dataset.overlayMode || 'complexity') as ArchOverlayMode;
+        root.querySelectorAll<HTMLButtonElement>('[data-arch-overlay-mode]').forEach((btn) => {
+            const active = btn.dataset.archOverlayMode === overlayMode;
+            btn.classList.toggle('is-active', active);
+            btn.setAttribute('aria-pressed', String(active));
+        });
+        renderOverlayLegend(root, overlayMode);
         updateArchNavigation(root, payload, activeNodeId);
 
-        const graphDef = buildArchTreeGraph(payload, activeNodeId);
+        const graphDef = buildArchTreeGraph(payload, activeNodeId, overlayMode);
         const diagramTitle = resolveDiagramTitle(
             graphDef,
             root,
@@ -409,6 +702,56 @@ const defaultArchTreeTitle = `${org}/${repo_name} — Module Architecture Tree`;
         }
     }
 
+    async function renderCodeToCloud(root: HTMLElement): Promise<void> {
+        if (root.closest('[hidden]')) return;
+        const payloadEl = root.querySelector<HTMLScriptElement>('[data-c2c-payload]');
+        const canvas = root.querySelector<HTMLElement>('[data-c2c-canvas]');
+        if (!payloadEl || !canvas) return;
+
+        let payload: { repoLabel?: string; edges?: any[] };
+        try {
+            payload = JSON.parse(payloadEl.textContent || '{}');
+        } catch {
+            return;
+        }
+        const graphDef = buildCodeToCloudGraph(payload.repoLabel || 'Repository', payload.edges || []);
+        const diagramTitle = resolveDiagramTitle(
+            graphDef,
+            root,
+            0,
+            `${payload.repoLabel || 'Repository'} — Code-to-Cloud Traceability`
+        );
+        syncDiagramCardTitle(root, diagramTitle);
+        canvas.dataset.diagramSource = graphDef;
+
+        try {
+            const svg = await renderMermaidSvg('c2c-dag', graphDef);
+            canvas.innerHTML = svg;
+            const svgEl = canvas.querySelector('svg');
+            if (svgEl) {
+                finalizeRenderedMermaidSvg(svgEl);
+            }
+        } catch (err) {
+            console.error('Mermaid Code-to-Cloud render failed:', err);
+        }
+    }
+
+    function bindContractSearch(scope: ParentNode): void {
+        scope.querySelectorAll<HTMLElement>('[data-contracts-root="true"]').forEach((card) => {
+            if (card.dataset.contractsBound === 'true') return;
+            card.dataset.contractsBound = 'true';
+            const input = card.querySelector<HTMLInputElement>('[data-contract-search]');
+            if (!input) return;
+            const rows = Array.from(card.querySelectorAll<HTMLTableRowElement>('[data-contract-row]'));
+            input.addEventListener('input', () => {
+                const q = input.value.trim().toLowerCase();
+                rows.forEach((row) => {
+                    row.hidden = Boolean(q && !(row.dataset.contractRow || '').includes(q));
+                });
+            });
+        });
+    }
+
     function initArchitectureScope(scope: ParentNode = document, forceMarkdown = false): void {
         scope.querySelectorAll<HTMLElement>('[data-arch-root="true"]').forEach((root) => {
             const wrap = root.closest<HTMLElement>('[data-repo-slug]');
@@ -417,6 +760,7 @@ const defaultArchTreeTitle = `${org}/${repo_name} — Module Architecture Tree`;
             if (!root.dataset.archBound) {
                 root.dataset.archBound = 'true';
                 root.dataset.activeNode = 'root';
+                root.dataset.overlayMode = root.dataset.overlayMode || 'complexity';
 
                 const dropdown = root.querySelector<HTMLSelectElement>('[data-arch-dropdown]');
                 if (dropdown) {
@@ -425,6 +769,13 @@ const defaultArchTreeTitle = `${org}/${repo_name} — Module Architecture Tree`;
                         renderArchTree(root);
                     });
                 }
+
+                root.querySelectorAll<HTMLButtonElement>('[data-arch-overlay-mode]').forEach((btn) => {
+                    btn.addEventListener('click', () => {
+                        root.dataset.overlayMode = btn.dataset.archOverlayMode || 'complexity';
+                        renderArchTree(root);
+                    });
+                });
 
                 const canvas = root.querySelector<HTMLElement>('[data-arch-canvas]');
                 bindDiagramExportButtons(root, {
@@ -443,12 +794,34 @@ const defaultArchTreeTitle = `${org}/${repo_name} — Module Architecture Tree`;
             }
         });
 
+        scope.querySelectorAll<HTMLElement>('[data-c2c-root="true"]').forEach((c2cRoot) => {
+            const wrap = c2cRoot.closest<HTMLElement>('[data-repo-slug]');
+            const slug = wrap?.dataset.repoSlug || 'architecture';
+            if (!c2cRoot.dataset.c2cBound) {
+                c2cRoot.dataset.c2cBound = 'true';
+                const canvas = c2cRoot.querySelector<HTMLElement>('[data-c2c-canvas]');
+                bindDiagramExportButtons(c2cRoot, {
+                    getSvgContainer: () => canvas,
+                    getSource: () => canvas?.dataset.diagramSource,
+                    filenameBase: () =>
+                        buildDiagramFilename(
+                            slug,
+                            c2cRoot.dataset.diagramTitle || 'Code-to-Cloud Traceability'
+                        ),
+                });
+            }
+            if (!c2cRoot.closest('[hidden]')) {
+                renderCodeToCloud(c2cRoot);
+            }
+        });
+
         scope.querySelectorAll<HTMLElement>('[data-arch-markdown="true"]').forEach((mdCard) => {
             const wrap = mdCard.closest<HTMLElement>('[data-repo-slug]');
             const slug = wrap?.dataset.repoSlug || 'architecture';
             repairVisibleMermaidBlocks(mdCard, forceMarkdown, { filenamePrefix: slug });
         });
 
+        bindContractSearch(scope);
         bindDiagramZoom(scope);
         bindDiagramExpand(scope);
     }
@@ -501,10 +874,199 @@ const defaultArchTreeTitle = `${org}/${repo_name} — Module Architecture Tree`;
         font-size: 16px;
     }
 
+    .m3-arch-styles-bar {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 0.6rem;
+        padding: 0.85rem 1.25rem;
+        border: 1px solid var(--md-sys-color-outline-variant);
+        border-radius: var(--md-sys-shape-corner-large);
+    }
+
+    .m3-arch-styles-label {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.35rem;
+        font-family: var(--md-ref-typeface-mono);
+        font-size: 0.78rem;
+        font-weight: 600;
+        color: var(--md-sys-color-on-surface-variant);
+    }
+
+    .m3-arch-styles-label .material-symbols-outlined {
+        font-size: 16px;
+        color: var(--md-sys-color-primary);
+    }
+
+    .m3-arch-styles-list {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.4rem;
+    }
+
+    .m3-style-chip {
+        height: 1.65rem;
+        font-size: 0.75rem;
+        font-weight: 600;
+    }
+
     .m3-arch-tree-card,
+    .m3-contracts-card,
     .m3-architecture-card {
         padding: 1.5rem;
         overflow: hidden;
+    }
+
+    .m3-arch-overlay-bar {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 0.65rem;
+        margin-bottom: 0.85rem;
+        padding: 0.6rem 0.85rem;
+        background-color: var(--md-sys-color-surface-container);
+        border: 1px solid var(--md-sys-color-outline-variant);
+        border-radius: var(--md-sys-shape-corner-medium);
+    }
+
+    .m3-overlay-label {
+        font-family: var(--md-ref-typeface-mono);
+        font-size: 0.74rem;
+        font-weight: 600;
+        color: var(--md-sys-color-on-surface-variant);
+    }
+
+    .m3-overlay-segmented {
+        display: inline-flex;
+        flex-wrap: wrap;
+        gap: 0.25rem;
+    }
+
+    .m3-overlay-btn {
+        padding: 0.3rem 0.7rem;
+        border-radius: var(--md-sys-shape-corner-full);
+        border: 1px solid var(--md-sys-color-outline-variant);
+        background-color: var(--md-sys-color-surface-container-high);
+        color: var(--md-sys-color-on-surface-variant);
+        font-size: 0.76rem;
+        font-weight: 600;
+        cursor: pointer;
+        transition: background-color 150ms ease, color 150ms ease, border-color 150ms ease;
+    }
+
+    .m3-overlay-btn.is-active {
+        background-color: var(--md-sys-color-primary-container);
+        border-color: var(--md-sys-color-primary);
+        color: var(--md-sys-color-on-primary-container);
+    }
+
+    .m3-overlay-legend {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 0.6rem;
+        margin-left: auto;
+        font-family: var(--md-ref-typeface-mono);
+        font-size: 0.7rem;
+        color: var(--md-sys-color-on-surface-variant);
+    }
+
+    .m3-overlay-legend :global(.m3-legend-item) {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.3rem;
+    }
+
+    .m3-overlay-legend :global(.m3-legend-swatch) {
+        width: 0.65rem;
+        height: 0.65rem;
+        border-radius: 3px;
+        border: 1px solid currentColor;
+    }
+
+    .m3-overlay-legend :global(.m3-legend-low .m3-legend-swatch),
+    .m3-overlay-legend :global(.m3-legend-app .m3-legend-swatch) {
+        background-color: #22c55e;
+        border-color: #15803d;
+    }
+
+    .m3-overlay-legend :global(.m3-legend-mod .m3-legend-swatch),
+    .m3-overlay-legend :global(.m3-legend-domain .m3-legend-swatch) {
+        background-color: #3b82f6;
+        border-color: #1d4ed8;
+    }
+
+    .m3-overlay-legend :global(.m3-legend-high .m3-legend-swatch),
+    .m3-overlay-legend :global(.m3-legend-infra .m3-legend-swatch) {
+        background-color: #f59e0b;
+        border-color: #b45309;
+    }
+
+    .m3-overlay-legend :global(.m3-legend-crit .m3-legend-swatch) {
+        background-color: #ef4444;
+        border-color: #b91c1c;
+    }
+
+    .m3-overlay-legend :global(.m3-legend-unknown .m3-legend-swatch) {
+        background-color: #94a3b8;
+        border-color: #475569;
+    }
+
+    .m3-contracts-meta {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 0.5rem;
+    }
+
+    .m3-contract-search {
+        padding: 0.32rem 0.7rem;
+        border-radius: var(--md-sys-shape-corner-small);
+        border: 1px solid var(--md-sys-color-outline-variant);
+        background-color: var(--md-sys-color-surface-container-high);
+        color: var(--md-sys-color-on-surface);
+        font-size: 0.8rem;
+        min-width: 180px;
+    }
+
+    .m3-contracts-scroll {
+        max-height: 420px;
+        overflow: auto;
+    }
+
+    .m3-contract-chip {
+        height: 1.4rem;
+        font-size: 0.68rem;
+        font-family: var(--md-ref-typeface-mono);
+    }
+
+    .m3-method-pill {
+        font-family: var(--md-ref-typeface-mono);
+        font-size: 0.74rem;
+        font-weight: 700;
+        color: var(--md-sys-color-primary);
+    }
+
+    .m3-contract-target {
+        word-break: break-word;
+        max-width: 300px;
+    }
+
+    .m3-mono-cell {
+        font-family: var(--md-ref-typeface-mono);
+        font-size: 0.78rem;
+    }
+
+    .m3-file-loc {
+        font-family: var(--md-ref-typeface-mono);
+        font-size: 0.72rem;
+    }
+
+    .m3-empty-note {
+        margin: 0 !important;
+        font-size: 0.875rem;
+        color: var(--md-sys-color-on-surface-variant);
     }
 
     .m3-arch-toolbar {

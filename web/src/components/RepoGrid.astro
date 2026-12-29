@@ -33,6 +33,11 @@ const filterChips = [
     { id: 'all', label: 'All', icon: 'apps', group: 'reset' },
     { id: 'daily_refresh', label: `* Daily Refresh (${dailyCount})`, icon: 'autorenew', group: 'cadence' },
     { id: 'weekly_refresh', label: `Weekly Catalog (${weeklyCount})`, icon: 'event_repeat', group: 'cadence' },
+    { id: 'grade_a', label: 'Grade A', icon: 'grade', group: 'grade' },
+    { id: 'grade_b', label: 'Grade B', icon: 'grade', group: 'grade' },
+    { id: 'grade_c', label: 'Grade C', icon: 'grade', group: 'grade' },
+    { id: 'grade_d', label: 'Grade D', icon: 'grade', group: 'grade' },
+    { id: 'grade_f', label: 'Grade F', icon: 'grade', group: 'grade' },
     { id: 'python', label: 'Python', icon: 'code', group: 'ecosystem' },
     { id: '.net', label: '.NET', icon: 'terminal', group: 'ecosystem' },
     { id: 'js_ts', label: 'JavaScript/TypeScript', icon: 'javascript', group: 'ecosystem' },
@@ -54,24 +59,39 @@ const filterChips = [
     <div class="m3-directory-toolbar">
         <div class="m3-directory-heading">
             <h2>Repository Directory</h2>
-            <span id="repo-count-badge" class="m3-chip m3-chip-tonal-secondary">
+            <span id="repo-count-badge" class="m3-chip m3-chip-tonal-secondary" aria-live="polite">
                 {sortedRepos.length} repositories
             </span>
         </div>
 
-        <label class="m3-search-field">
-            <span class="material-symbols-outlined" aria-hidden="true">search</span>
-            <input
-                id="repo-search-input"
-                type="search"
-                placeholder="Search repositories, stacks, frameworks..."
-                aria-label="Search repositories"
-                autocomplete="off"
-            />
-        </label>
+        <div class="m3-directory-controls">
+            <label class="m3-sort-field">
+                <span class="material-symbols-outlined" aria-hidden="true">sort</span>
+                <select id="repo-sort-select" aria-label="Sort repositories">
+                    <option value="priority">Sort: Priority</option>
+                    <option value="score_desc">Score ↓ (High → Low)</option>
+                    <option value="score_asc">Score ↑ (Low → High)</option>
+                    <option value="security_desc">Security ↓ (High → Low)</option>
+                    <option value="security_asc">Security ↑ (Low → High)</option>
+                    <option value="vulns_desc">Vulnerabilities ↓</option>
+                    <option value="name_asc">Name A–Z</option>
+                </select>
+            </label>
+
+            <label class="m3-search-field">
+                <span class="material-symbols-outlined" aria-hidden="true">search</span>
+                <input
+                    id="repo-search-input"
+                    type="search"
+                    placeholder="Search repositories, stacks, grades..."
+                    aria-label="Search repositories"
+                    autocomplete="off"
+                />
+            </label>
+        </div>
     </div>
 
-    <div class="m3-chip-bar" role="group" aria-label="Filter repositories by ecosystem or signal">
+    <div class="m3-chip-bar" role="group" aria-label="Filter repositories by cadence, grade, ecosystem, or signal">
         {filterChips.map((chip, idx) => (
             <button
                 type="button"
@@ -134,11 +154,13 @@ const filterChips = [
     function initRepoFilters() {
         const PAGE_SIZE = 24;
         const grid = document.getElementById('repo-grid-list');
-        if (!grid) return;
+        if (!grid || grid.dataset.bound === '1') return;
+        grid.dataset.bound = '1';
 
         const cards = Array.from(grid.querySelectorAll<HTMLElement>('[data-repo-card="true"]'));
         const chips = Array.from(document.querySelectorAll<HTMLButtonElement>('[data-filter-chip]'));
         const searchInput = document.getElementById('repo-search-input') as HTMLInputElement | null;
+        const sortSelect = document.getElementById('repo-sort-select') as HTMLSelectElement | null;
         const countBadge = document.getElementById('repo-count-badge');
         const emptyBanner = document.getElementById('repo-filter-empty');
         const resetBtn = document.getElementById('repo-reset-filters');
@@ -148,6 +170,16 @@ const filterChips = [
         const pageStatus = document.getElementById('repo-page-status');
 
         const selectedFilters = new Set<string>();
+        const VALID_SORTS = new Set([
+            'priority',
+            'score_desc',
+            'score_asc',
+            'security_desc',
+            'security_asc',
+            'vulns_desc',
+            'name_asc',
+        ]);
+        const chipIdSet = new Set(chips.map((c) => c.dataset.filterChip || '').filter(Boolean));
         let matchedCards: HTMLElement[] = [...cards];
         let currentPage = 1;
 
@@ -184,6 +216,11 @@ const filterChips = [
             return true;
         };
 
+        const matchesGrade = (card: HTMLElement, filter: string): boolean => {
+            const target = filter.replace(/^grade_/, '');
+            return (card.dataset.grade || '') === target;
+        };
+
         const syncChipUI = () => {
             const isAll = selectedFilters.size === 0;
             chips.forEach((c) => {
@@ -194,11 +231,115 @@ const filterChips = [
             });
         };
 
+        const sortCardList = (list: HTMLElement[], sortKey: string): HTMLElement[] => {
+            const num = (el: HTMLElement, field: string, fallback: number) => {
+                const v = Number(el.dataset[field]);
+                return Number.isFinite(v) ? v : fallback;
+            };
+            return [...list].sort((a, b) => {
+                const nameA = a.dataset.repoKey || a.dataset.name || '';
+                const nameB = b.dataset.repoKey || b.dataset.name || '';
+                if (sortKey === 'score_desc') {
+                    return num(b, 'score', -1) - num(a, 'score', -1) || nameA.localeCompare(nameB);
+                }
+                if (sortKey === 'score_asc') {
+                    const sA = num(a, 'score', -1);
+                    const sB = num(b, 'score', -1);
+                    const vA = sA < 0 ? 999 : sA;
+                    const vB = sB < 0 ? 999 : sB;
+                    return vA - vB || nameA.localeCompare(nameB);
+                }
+                if (sortKey === 'security_desc') {
+                    return (
+                        num(b, 'securityScore', -1) - num(a, 'securityScore', -1) ||
+                        nameA.localeCompare(nameB)
+                    );
+                }
+                if (sortKey === 'security_asc') {
+                    const sA = num(a, 'securityScore', -1);
+                    const sB = num(b, 'securityScore', -1);
+                    const vA = sA < 0 ? 999 : sA;
+                    const vB = sB < 0 ? 999 : sB;
+                    return vA - vB || nameA.localeCompare(nameB);
+                }
+                if (sortKey === 'vulns_desc') {
+                    return num(b, 'vulns', 0) - num(a, 'vulns', 0) || nameA.localeCompare(nameB);
+                }
+                if (sortKey === 'name_asc') {
+                    return nameA.localeCompare(nameB);
+                }
+                const pA = a.dataset.priority || 'P4';
+                const pB = b.dataset.priority || 'P4';
+                if (pA < pB) return -1;
+                if (pA > pB) return 1;
+                return nameA.localeCompare(nameB);
+            });
+        };
+
+        const syncUrlParams = () => {
+            const url = new URL(window.location.href);
+            const q = (searchInput?.value || '').trim();
+            const sortVal = sortSelect?.value || 'priority';
+            const tierValues = Array.from(selectedFilters).filter((f) => !f.startsWith('grade_'));
+            const gradeValues = Array.from(selectedFilters)
+                .filter((f) => f.startsWith('grade_'))
+                .map((f) => f.replace(/^grade_/, '').toUpperCase());
+
+            if (q) url.searchParams.set('q', q);
+            else url.searchParams.delete('q');
+
+            if (tierValues.length > 0) url.searchParams.set('tier', tierValues.join(','));
+            else url.searchParams.delete('tier');
+
+            if (gradeValues.length > 0) url.searchParams.set('grade', gradeValues.join(','));
+            else url.searchParams.delete('grade');
+
+            if (sortVal && sortVal !== 'priority') url.searchParams.set('sort', sortVal);
+            else url.searchParams.delete('sort');
+
+            window.history.replaceState(null, '', url.toString());
+        };
+
+        const hydrateFromUrlParams = () => {
+            const params = new URLSearchParams(window.location.search);
+            const q = params.get('q');
+            if (q && searchInput) {
+                searchInput.value = q;
+            }
+            const tierParam = params.get('tier');
+            if (tierParam) {
+                tierParam
+                    .split(',')
+                    .map((s) => s.trim().toLowerCase())
+                    .filter((s) => chipIdSet.has(s) && s !== 'all')
+                    .forEach((s) => selectedFilters.add(s));
+            }
+            const gradeParam = params.get('grade');
+            if (gradeParam) {
+                gradeParam
+                    .split(',')
+                    .map((s) => `grade_${s.trim().toLowerCase()}`)
+                    .filter((s) => chipIdSet.has(s))
+                    .forEach((s) => selectedFilters.add(s));
+            }
+            const sortParam = params.get('sort');
+            if (sortParam && sortSelect && VALID_SORTS.has(sortParam)) {
+                sortSelect.value = sortParam;
+            }
+        };
+
         const renderPage = () => {
             const totalPages = Math.max(1, Math.ceil(matchedCards.length / PAGE_SIZE));
             if (currentPage > totalPages) currentPage = totalPages;
             const start = (currentPage - 1) * PAGE_SIZE;
             const end = start + PAGE_SIZE;
+
+            const frag = document.createDocumentFragment();
+            matchedCards.forEach((c) => frag.appendChild(c));
+            cards.forEach((c) => {
+                if (!matchedCards.includes(c)) frag.appendChild(c);
+            });
+            grid.appendChild(frag);
 
             const visibleSet = new Set(matchedCards.slice(start, end));
             cards.forEach((card) => {
@@ -215,8 +356,10 @@ const filterChips = [
             }
         };
 
-        const applyFilters = () => {
+        const applyFilters = (syncUrl: boolean = true) => {
             const query = (searchInput?.value || '').trim().toLowerCase();
+            const sortVal = sortSelect?.value || 'priority';
+
             const activeEcosystems = chips
                 .filter(
                     (c) =>
@@ -231,6 +374,13 @@ const filterChips = [
                         selectedFilters.has(c.dataset.filterChip || '')
                 )
                 .map((c) => c.dataset.filterChip || '');
+            const activeGrades = chips
+                .filter(
+                    (c) =>
+                        c.dataset.filterGroup === 'grade' &&
+                        selectedFilters.has(c.dataset.filterChip || '')
+                )
+                .map((c) => c.dataset.filterChip || '');
             const activeSignals = chips
                 .filter(
                     (c) =>
@@ -239,30 +389,38 @@ const filterChips = [
                 )
                 .map((c) => c.dataset.filterChip || '');
 
-            matchedCards = cards.filter((card) => {
+            const filtered = cards.filter((card) => {
                 const haystack = card.dataset.name || '';
                 const queryOk = !query || haystack.includes(query);
                 const cadenceOk =
                     activeCadences.length === 0 ||
                     activeCadences.some((cad) => matchesCadence(card, cad));
+                const gradeOk =
+                    activeGrades.length === 0 ||
+                    activeGrades.some((gr) => matchesGrade(card, gr));
                 const ecoOk =
                     activeEcosystems.length === 0 ||
                     activeEcosystems.some((eco) => matchesEcosystem(card, eco));
                 const sigOk =
                     activeSignals.length === 0 ||
                     activeSignals.every((sig) => matchesSignal(card, sig));
-                return queryOk && cadenceOk && ecoOk && sigOk;
+                return queryOk && cadenceOk && gradeOk && ecoOk && sigOk;
             });
 
+            matchedCards = sortCardList(filtered, sortVal);
             currentPage = 1;
             renderPage();
 
             if (countBadge) {
-                countBadge.textContent = `${matchedCards.length} of ${cards.length} repositories`;
+                countBadge.textContent =
+                    matchedCards.length === cards.length
+                        ? `${cards.length} repositories`
+                        : `${matchedCards.length} of ${cards.length} repositories`;
             }
             if (emptyBanner) {
                 emptyBanner.hidden = matchedCards.length > 0;
             }
+            if (syncUrl) syncUrlParams();
         };
 
         chips.forEach((chip) => {
@@ -276,17 +434,19 @@ const filterChips = [
                     selectedFilters.add(id);
                 }
                 syncChipUI();
-                applyFilters();
+                applyFilters(true);
             });
         });
 
-        searchInput?.addEventListener('input', applyFilters);
+        searchInput?.addEventListener('input', () => applyFilters(true));
+        sortSelect?.addEventListener('change', () => applyFilters(true));
 
         resetBtn?.addEventListener('click', () => {
             selectedFilters.clear();
             if (searchInput) searchInput.value = '';
+            if (sortSelect) sortSelect.value = 'priority';
             syncChipUI();
-            applyFilters();
+            applyFilters(true);
         });
 
         prevBtn?.addEventListener('click', () => {
@@ -306,9 +466,12 @@ const filterChips = [
             }
         });
 
-        renderPage();
+        hydrateFromUrlParams();
+        syncChipUI();
+        applyFilters(false);
     }
 
+    initRepoFilters();
     document.addEventListener('DOMContentLoaded', initRepoFilters);
     document.addEventListener('astro:page-load', initRepoFilters);
 </script>
@@ -339,13 +502,55 @@ const filterChips = [
         color: var(--md-sys-color-on-surface);
     }
 
+    .m3-directory-controls {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 0.65rem;
+        flex: 1 1 380px;
+        justify-content: flex-end;
+    }
+
+    .m3-sort-field {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.35rem;
+        padding: 0 0.75rem;
+        height: 2.75rem;
+        background-color: var(--md-sys-color-surface-container-high);
+        border: 1px solid var(--md-sys-color-outline-variant);
+        border-radius: var(--md-sys-shape-corner-full);
+        color: var(--md-sys-color-on-surface-variant);
+    }
+
+    .m3-sort-field:focus-within {
+        border-color: var(--md-sys-color-primary);
+    }
+
+    .m3-sort-field select {
+        border: none;
+        background: transparent;
+        color: var(--md-sys-color-on-surface);
+        font-size: 0.85rem;
+        font-weight: 500;
+        outline: none;
+        cursor: pointer;
+    }
+
+    .m3-sort-field select option {
+        background-color: var(--md-sys-color-surface-container);
+        color: var(--md-sys-color-on-surface);
+    }
+
     .m3-search-field {
         display: inline-flex;
         align-items: center;
         gap: 0.5rem;
         padding: 0 1rem;
         height: 2.75rem;
-        min-width: min(100%, 320px);
+        min-width: min(100%, 270px);
+        flex: 1 1 270px;
+        max-width: 360px;
         background-color: var(--md-sys-color-surface-container-high);
         border: 1px solid var(--md-sys-color-outline-variant);
         border-radius: var(--md-sys-shape-corner-full);
@@ -368,21 +573,21 @@ const filterChips = [
     .m3-chip-bar {
         display: flex;
         flex-wrap: wrap;
-        gap: 0.5rem;
-        margin-bottom: 1.25rem;
+        gap: 0.45rem;
+        margin-bottom: 1.15rem;
     }
 
     .m3-filter-chip {
         display: inline-flex;
         align-items: center;
-        gap: 0.375rem;
-        height: 2.125rem;
-        padding: 0 0.875rem;
+        gap: 0.35rem;
+        height: 2.05rem;
+        padding: 0 0.8rem;
         border-radius: var(--md-sys-shape-corner-small);
         border: 1px solid var(--md-sys-color-outline-variant);
         background-color: var(--md-sys-color-surface-container-low);
         color: var(--md-sys-color-on-surface-variant);
-        font-size: 0.8125rem;
+        font-size: 0.8rem;
         font-weight: 500;
         cursor: pointer;
         transition: background-color 150ms ease, color 150ms ease, border-color 150ms ease;
@@ -400,7 +605,7 @@ const filterChips = [
     }
 
     .m3-filter-chip .material-symbols-outlined {
-        font-size: 16px;
+        font-size: 15px;
     }
 
     .m3-filter-chip[data-filter-chip='daily_refresh'] {
@@ -418,7 +623,7 @@ const filterChips = [
         display: flex;
         flex-wrap: wrap;
         gap: 0.75rem 1.5rem;
-        margin: -0.5rem 0 1.25rem;
+        margin: -0.4rem 0 1.25rem;
         padding: 0.55rem 0.9rem;
         border-radius: var(--md-sys-shape-corner-small);
         background-color: var(--md-sys-color-surface-container-low);

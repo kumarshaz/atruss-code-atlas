@@ -1,4 +1,6 @@
 ---
+import { loadCatalogIndex, loadDriftReport } from '../lib/exports-cache';
+
 interface Repo {
     Organization: string;
     RepositoryName: string;
@@ -17,10 +19,90 @@ interface Props {
 
 const { repos = [] } = Astro.props;
 
+const baseUrl = (import.meta.env.BASE_URL || '/').replace(/\/$/, '');
+const withBase = (p: string) => `${baseUrl}${p.startsWith('/') ? p : '/' + p}`;
+
 const totalRepos = repos.length;
 const reposWithPipeline = repos.filter((r) => Boolean(r.HasPipeline)).length;
 const reposWithDocker = repos.filter((r) => Boolean(r.HasDockerfile)).length;
 const pipelinePct = totalRepos > 0 ? Math.round((reposWithPipeline / totalRepos) * 100) : 0;
+
+const catalog = loadCatalogIndex();
+const summary = catalog?.summary || {};
+const scoredRepos = Number(summary.scored_repos ?? 0);
+const avgOverallScore =
+    typeof summary.avg_overall_score === 'number' ? summary.avg_overall_score : null;
+const avgSecurityScore =
+    typeof summary.avg_security_score === 'number' ? summary.avg_security_score : null;
+const totalSecrets = Number(summary.total_prod_secrets ?? 0);
+const totalFitness = Number(summary.total_fitness_violations ?? 0);
+const totalVulns = Number(summary.total_vulnerabilities ?? 0);
+
+const totalCriticalThreats = catalog
+    ? Object.values(catalog.repositories).reduce(
+          (sum, entry) => sum + Number(entry.critical_threats || 0),
+          0
+      )
+    : 0;
+
+const gradeDist: Record<string, number> = {
+    A: Number(summary.grade_distribution?.A ?? 0),
+    B: Number(summary.grade_distribution?.B ?? 0),
+    C: Number(summary.grade_distribution?.C ?? 0),
+    D: Number(summary.grade_distribution?.D ?? 0),
+    F: Number(summary.grade_distribution?.F ?? 0),
+};
+const gradeTotal = Object.values(gradeDist).reduce((a, b) => a + b, 0) || 1;
+const gradeOrder = ['A', 'B', 'C', 'D', 'F'] as const;
+const gradeSegments = gradeOrder
+    .map((g) => {
+        const count = gradeDist[g];
+        const pct = (count / gradeTotal) * 100;
+        return { grade: g, count, pct };
+    })
+    .filter((seg) => seg.count > 0);
+
+const treeSitterCount = Number(summary.ast_engines?.['tree-sitter'] ?? 0);
+const fallbackCount = Number(summary.ast_engines?.fallback ?? 0);
+const astTotal = treeSitterCount + fallbackCount;
+const treeSitterPct = astTotal > 0 ? Math.round((treeSitterCount / astTotal) * 100) : 0;
+const fallbackPct = astTotal > 0 ? 100 - treeSitterPct : 0;
+
+const overallGrade =
+    avgOverallScore === null
+        ? '—'
+        : avgOverallScore >= 90
+          ? 'A'
+          : avgOverallScore >= 80
+            ? 'B'
+            : avgOverallScore >= 70
+              ? 'C'
+              : avgOverallScore >= 60
+                ? 'D'
+                : 'F';
+
+const driftReport = loadDriftReport();
+const hasRegression = Boolean(driftReport?.has_regression);
+const driftSummary = driftReport?.summary || {};
+const newVulns = Number(driftSummary.new_vulnerabilities_count ?? 0);
+const newSecrets = Number(driftSummary.new_secrets_count ?? 0);
+const newFitness = Number(driftSummary.new_fitness_violations_count ?? 0);
+const newAntipatterns = Number(driftSummary.new_antipatterns_count ?? 0);
+const totalDriftSignals = newVulns + newSecrets + newFitness + newAntipatterns;
+
+const driftPillClass = hasRegression
+    ? 'm3-chip-tonal-error'
+    : totalDriftSignals > 0
+      ? 'm3-chip-tonal-warning'
+      : 'm3-chip-tonal-success';
+
+const driftLabel = !driftReport
+    ? 'No drift baseline'
+    : hasRegression
+      ? `Regression (${driftSummary.regressions_count || 1})`
+      : totalDriftSignals > 0
+        ? `${totalDriftSignals} drift signal${totalDriftSignals === 1 ? '' : 's'}`
+        : 'Baseline clean';
 
 const latestTimestamp = repos
     .map((r) => r.LastUpdate || r.AnalyzedDate || '')
@@ -30,74 +112,142 @@ const latestTimestamp = repos
 
 const formattedDate = latestTimestamp
     ? new Date(latestTimestamp).toLocaleDateString('en-US', {
+          timeZone: 'UTC',
           year: 'numeric',
           month: 'short',
           day: 'numeric',
       })
     : 'Unknown';
+
+const formatNum = (n: number) => n.toLocaleString('en-US');
 ---
 
-<section class="m3-kpi-grid" aria-label="Organization Health Key Performance Indicators">
-    <article class="m3-card-elevated m3-kpi-card">
-        <div class="m3-kpi-icon m3-chip-tonal-primary">
-            <span class="material-symbols-outlined" aria-hidden="true">folder_managed</span>
-        </div>
-        <div class="m3-kpi-body">
-            <span class="m3-kpi-label">Total Repositories</span>
-            <span class="m3-kpi-value">{totalRepos}</span>
-        </div>
-    </article>
+<section class="m3-exec-strip" aria-label="Executive Portfolio KPIs">
+    <div class="m3-kpi-grid">
+        <article class="m3-card-elevated m3-kpi-card">
+            <div class="m3-kpi-icon m3-chip-tonal-primary">
+                <span class="material-symbols-outlined" aria-hidden="true">folder_managed</span>
+            </div>
+            <div class="m3-kpi-body">
+                <span class="m3-kpi-label">Repositories</span>
+                <span class="m3-kpi-value">
+                    {totalRepos}
+                    <span class="m3-kpi-sub">({pipelinePct}% CI)</span>
+                </span>
+                <span class="m3-kpi-meta">{reposWithPipeline} CI/CD · {reposWithDocker} Docker</span>
+            </div>
+        </article>
 
-    <article class="m3-card-elevated m3-kpi-card">
-        <div class="m3-kpi-icon m3-chip-tonal-secondary">
-            <span class="material-symbols-outlined" aria-hidden="true">account_tree</span>
+        <article class="m3-card-elevated m3-kpi-card">
+            <div class={`m3-kpi-icon m3-grade-tile is-grade-${overallGrade.toLowerCase()}`}>
+                <span class="m3-grade-letter">{overallGrade}</span>
+            </div>
+            <div class="m3-kpi-body">
+                <span class="m3-kpi-label">Avg 6-D Score</span>
+                <span class="m3-kpi-value">
+                    {avgOverallScore !== null ? avgOverallScore.toFixed(1) : '—'}
+                    <span class="m3-kpi-sub">/ 100</span>
+                </span>
+                <span class="m3-kpi-meta">
+                    {scoredRepos} scored · Security {avgSecurityScore !== null ? avgSecurityScore.toFixed(1) : '—'}
+                </span>
+            </div>
+        </article>
+
+        <article class="m3-card-elevated m3-kpi-card">
+            <div class="m3-kpi-icon m3-chip-tonal-tertiary">
+                <span class="material-symbols-outlined" aria-hidden="true">code_blocks</span>
+            </div>
+            <div class="m3-kpi-body">
+                <span class="m3-kpi-label">Tree-sitter AST</span>
+                <span class="m3-kpi-value">
+                    {astTotal > 0 ? `${treeSitterPct}%` : '—'}
+                    <span class="m3-kpi-sub">{astTotal > 0 ? `(${treeSitterCount})` : ''}</span>
+                </span>
+                <span class="m3-kpi-meta">
+                    {astTotal > 0 ? `${fallbackCount} fallback (${fallbackPct}%)` : 'AST metadata pending'}
+                </span>
+            </div>
+        </article>
+
+        <article class="m3-card-elevated m3-kpi-card">
+            <div class={`m3-kpi-icon ${totalSecrets > 0 || totalCriticalThreats > 0 ? 'm3-chip-tonal-error' : 'm3-chip-tonal-success'}`}>
+                <span class="material-symbols-outlined" aria-hidden="true">shield</span>
+            </div>
+            <div class="m3-kpi-body">
+                <span class="m3-kpi-label">Secrets &amp; Threats</span>
+                <span class="m3-kpi-value">
+                    {formatNum(totalSecrets)}
+                    <span class="m3-kpi-sub">· {formatNum(totalCriticalThreats)} crit</span>
+                </span>
+                <span class="m3-kpi-meta">
+                    {formatNum(totalVulns)} CVEs · {formatNum(totalFitness)} fitness rules
+                </span>
+            </div>
+        </article>
+    </div>
+
+    <div class="m3-card-elevated m3-exec-summary-bar">
+        <div class="m3-grade-dist-wrap">
+            <div class="m3-grade-dist-head">
+                <span class="m3-kpi-label">6-D Grade Distribution</span>
+                <div class="m3-grade-dist-legend">
+                    {gradeOrder.map((g) => (
+                        <span class={`m3-grade-legend-chip is-grade-${g.toLowerCase()}`}>
+                            <strong>{g}</strong> {gradeDist[g]}
+                        </span>
+                    ))}
+                </div>
+            </div>
+            <div class="m3-grade-stack" role="img" aria-label={`Grade distribution: A ${gradeDist.A}, B ${gradeDist.B}, C ${gradeDist.C}, D ${gradeDist.D}, F ${gradeDist.F}`}>
+                {gradeSegments.map((seg) => (
+                    <span
+                        class={`m3-grade-segment is-grade-${seg.grade.toLowerCase()}`}
+                        style={`width: ${seg.pct}%;`}
+                        title={`Grade ${seg.grade}: ${seg.count} repositories (${seg.pct.toFixed(1)}%)`}
+                    />
+                ))}
+            </div>
         </div>
-        <div class="m3-kpi-body">
-            <span class="m3-kpi-label">With CI/CD Pipeline</span>
-            <span class="m3-kpi-value">
-                {reposWithPipeline}
-                <span class="m3-kpi-sub">({pipelinePct}%)</span>
+
+        <div class="m3-exec-bar-right">
+            <a href={withBase('/drift/')} class={`m3-chip m3-drift-pill ${driftPillClass}`}>
+                <span class="material-symbols-outlined" aria-hidden="true">
+                    {hasRegression ? 'trending_down' : totalDriftSignals > 0 ? 'timeline' : 'verified'}
+                </span>
+                <span>Drift: {driftLabel}</span>
+                <span class="material-symbols-outlined m3-drift-arrow" aria-hidden="true">arrow_forward</span>
+            </a>
+            <span class="m3-exec-date" title={`Latest catalog scan: ${formattedDate}`}>
+                <span class="material-symbols-outlined" aria-hidden="true">schedule</span>
+                {formattedDate}
             </span>
         </div>
-    </article>
-
-    <article class="m3-card-elevated m3-kpi-card">
-        <div class="m3-kpi-icon m3-chip-tonal-tertiary">
-            <span class="material-symbols-outlined" aria-hidden="true">deployed_code</span>
-        </div>
-        <div class="m3-kpi-body">
-            <span class="m3-kpi-label">Containerized (Docker)</span>
-            <span class="m3-kpi-value">{reposWithDocker}</span>
-        </div>
-    </article>
-
-    <article class="m3-card-elevated m3-kpi-card">
-        <div class="m3-kpi-icon m3-chip-tonal-success">
-            <span class="material-symbols-outlined" aria-hidden="true">schedule</span>
-        </div>
-        <div class="m3-kpi-body">
-            <span class="m3-kpi-label">Latest Activity</span>
-            <span class="m3-kpi-date">{formattedDate}</span>
-        </div>
-    </article>
+    </div>
 </section>
 
 <style>
+    .m3-exec-strip {
+        display: flex;
+        flex-direction: column;
+        gap: 0.9rem;
+        margin-bottom: 1.5rem;
+    }
+
     .m3-kpi-grid {
         display: grid;
-        grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+        grid-template-columns: repeat(auto-fit, minmax(225px, 1fr));
         gap: 1rem;
-        margin-bottom: 1.5rem;
         align-items: stretch;
     }
 
     .m3-kpi-card {
         display: flex;
         align-items: center;
-        gap: 1rem;
+        gap: 0.9rem;
         height: 100%;
         margin: 0 !important;
-        padding: 1.25rem;
+        padding: 1.15rem;
     }
 
     .m3-kpi-icon {
@@ -114,6 +264,13 @@ const formattedDate = latestTimestamp
         font-size: 24px;
     }
 
+    .m3-grade-letter {
+        font-family: var(--md-ref-typeface-mono);
+        font-size: 1.35rem;
+        font-weight: 800;
+        line-height: 1;
+    }
+
     .m3-kpi-body {
         display: flex;
         flex-direction: column;
@@ -121,31 +278,131 @@ const formattedDate = latestTimestamp
     }
 
     .m3-kpi-label {
-        font-size: 0.75rem;
-        font-weight: 600;
+        font-size: 0.72rem;
+        font-weight: 700;
         text-transform: uppercase;
         letter-spacing: 0.05em;
         color: var(--md-sys-color-on-surface-variant);
     }
 
     .m3-kpi-value {
-        font-size: 1.875rem;
+        font-size: 1.65rem;
         font-weight: 700;
         line-height: 1.15;
         color: var(--md-sys-color-on-surface);
-        margin-top: 0.25rem;
+        margin-top: 0.2rem;
+        white-space: nowrap;
     }
 
     .m3-kpi-sub {
-        font-size: 0.9375rem;
+        font-size: 0.85rem;
         font-weight: 500;
         color: var(--md-sys-color-on-surface-variant);
     }
 
-    .m3-kpi-date {
-        font-size: 1.125rem;
+    .m3-kpi-meta {
+        margin-top: 0.2rem;
+        font-size: 0.74rem;
+        color: var(--md-sys-color-on-surface-variant);
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+    }
+
+    .m3-exec-summary-bar {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 1rem 1.5rem;
+        margin: 0 !important;
+        padding: 0.95rem 1.25rem;
+    }
+
+    .m3-grade-dist-wrap {
+        flex: 1 1 360px;
+        min-width: 0;
+        display: flex;
+        flex-direction: column;
+        gap: 0.5rem;
+    }
+
+    .m3-grade-dist-head {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 0.5rem;
+    }
+
+    .m3-grade-dist-legend {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.4rem;
+    }
+
+    .m3-grade-legend-chip {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.25rem;
+        padding: 0.12rem 0.45rem;
+        border-radius: var(--md-sys-shape-corner-small);
+        font-family: var(--md-ref-typeface-mono);
+        font-size: 0.72rem;
         font-weight: 600;
-        color: var(--md-sys-color-on-surface);
-        margin-top: 0.35rem;
+    }
+
+    .m3-grade-stack {
+        display: flex;
+        width: 100%;
+        height: 0.7rem;
+        border-radius: var(--md-sys-shape-corner-full);
+        overflow: hidden;
+        background-color: var(--md-sys-color-surface-container-highest);
+    }
+
+    .m3-grade-segment {
+        display: block;
+        height: 100%;
+        min-width: 3px;
+    }
+
+    .m3-exec-bar-right {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 0.75rem;
+    }
+
+    .m3-drift-pill {
+        text-decoration: none;
+        font-weight: 600;
+    }
+
+    .m3-drift-pill:hover {
+        filter: brightness(1.06);
+    }
+
+    .m3-drift-pill .material-symbols-outlined {
+        font-size: 16px;
+    }
+
+    .m3-drift-arrow {
+        font-size: 15px !important;
+        opacity: 0.8;
+    }
+
+    .m3-exec-date {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.35rem;
+        font-family: var(--md-ref-typeface-mono);
+        font-size: 0.78rem;
+        color: var(--md-sys-color-on-surface-variant);
+        white-space: nowrap;
+    }
+
+    .m3-exec-date .material-symbols-outlined {
+        font-size: 16px;
     }
 </style>

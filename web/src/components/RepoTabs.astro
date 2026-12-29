@@ -1,4 +1,6 @@
 ---
+import fs from 'node:fs';
+import path from 'node:path';
 import { formatScanDate } from '../lib/refresh-cadence';
 
 interface Props {
@@ -31,6 +33,96 @@ const formattedScan = formatScanDate(analyzed_date || last_updated, true);
 const baseUrl = (import.meta.env.BASE_URL || '/').replace(/\/$/, '');
 const withBase = (p: string) => `${baseUrl}${p.startsWith('/') ? p : '/' + p}`;
 const tabGroupId = `${org}-${repo_name}`.replace(/[^a-zA-Z0-9_-]/g, '-').toLowerCase();
+
+const rawExportsBase = String(
+    import.meta.env.PUBLIC_ATRUSS_EXPORTS_RAW_BASE ||
+        'https://raw.githubusercontent.com/kumarshaz/atruss-code-atlas/main/exports/latest'
+).replace(/\/$/, '');
+
+const exportsLatestDir = path.resolve(process.cwd(), '../exports/latest');
+const safeOrg = String(org || 'local').replace(/\//g, '_');
+const repoSlugCandidates = Array.from(
+    new Set([`${org}-${repo_name}`, `${safeOrg}-${repo_name}`, `local-${repo_name}`, repo_name])
+);
+
+function findArtifactFile(subdir: string, suffixes: string[]): string | null {
+    const dir = path.join(exportsLatestDir, subdir);
+    if (!fs.existsSync(dir)) return null;
+    for (const slug of repoSlugCandidates) {
+        for (const suffix of suffixes) {
+            const fileName = `${slug}${suffix}`;
+            if (fs.existsSync(path.join(dir, fileName))) {
+                return fileName;
+            }
+        }
+    }
+    return null;
+}
+
+interface ArtifactLink {
+    label: string;
+    href: string;
+    icon: string;
+    title: string;
+}
+
+const artifactLinks: ArtifactLink[] = [];
+const sbomFile = findArtifactFile('sbom', ['.cdx.json']);
+if (sbomFile) {
+    artifactLinks.push({
+        label: 'SBOM (CDX)',
+        href: `${rawExportsBase}/sbom/${sbomFile}`,
+        icon: 'inventory_2',
+        title: `Download CycloneDX v1.6 SBOM (${sbomFile})`,
+    });
+}
+const sarifFile = findArtifactFile('sarif', ['.sarif.json']);
+if (sarifFile) {
+    artifactLinks.push({
+        label: 'SARIF',
+        href: `${rawExportsBase}/sarif/${sarifFile}`,
+        icon: 'security',
+        title: `Download OASIS SARIF v2.1.0 report (${sarifFile})`,
+    });
+}
+const analysisFile = findArtifactFile('reports', ['-analysis.json']);
+if (analysisFile) {
+    artifactLinks.push({
+        label: 'Analysis JSON',
+        href: `${rawExportsBase}/reports/${analysisFile}`,
+        icon: 'data_object',
+        title: `Download machine-readable analysis JSON (${analysisFile})`,
+    });
+}
+const reportMdFile = findArtifactFile('reports', ['-report.md']);
+if (reportMdFile) {
+    artifactLinks.push({
+        label: 'Arc42 MD',
+        href: `${rawExportsBase}/reports/${reportMdFile}`,
+        icon: 'article',
+        title: `Download Arc42 Markdown report (${reportMdFile})`,
+    });
+}
+const perRepoLlmsFile = path.join(exportsLatestDir, 'llms', `${org}-${repo_name}.txt`);
+const catalogLlmsFile = path.join(exportsLatestDir, 'llms', 'llms.txt');
+if (fs.existsSync(perRepoLlmsFile)) {
+    const publicPerRepo = path.resolve(process.cwd(), 'public/llms', `${org}-${repo_name}.txt`);
+    artifactLinks.push({
+        label: 'llms.txt',
+        href: fs.existsSync(publicPerRepo)
+            ? withBase(`/llms/${org}-${repo_name}.txt`)
+            : `${rawExportsBase}/llms/${org}-${repo_name}.txt`,
+        icon: 'smart_toy',
+        title: `Download per-repository LLM context (${org}-${repo_name}.txt)`,
+    });
+} else if (fs.existsSync(catalogLlmsFile)) {
+    artifactLinks.push({
+        label: 'llms.txt (Catalog)',
+        href: `${rawExportsBase}/llms/llms.txt`,
+        icon: 'smart_toy',
+        title: 'Download catalog LLM index (llms.txt)',
+    });
+}
 
 const priorityClass =
     doc_priority === 'P1'
@@ -78,6 +170,23 @@ const priorityClass =
                     </span>
                 )}
             </div>
+            {artifactLinks.length > 0 && (
+                <div class="m3-artifact-download-bar" role="group" aria-label="Direct artifact downloads">
+                    <span class="m3-artifact-label">Artifacts:</span>
+                    {artifactLinks.map((item) => (
+                        <a
+                            href={item.href}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            class="m3-artifact-link"
+                            title={item.title}
+                        >
+                            <span class="material-symbols-outlined" aria-hidden="true">{item.icon}</span>
+                            <span>{item.label}</span>
+                        </a>
+                    ))}
+                </div>
+            )}
         </div>
 
         <div class="m3-report-actions">
@@ -341,6 +450,50 @@ const priorityClass =
 
     .m3-report-badges .material-symbols-outlined {
         font-size: 16px;
+    }
+
+    .m3-artifact-download-bar {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 0.45rem;
+        margin-top: 0.75rem;
+        padding-top: 0.65rem;
+        border-top: 1px dashed var(--md-sys-color-outline-variant);
+    }
+
+    .m3-artifact-label {
+        font-family: var(--md-ref-typeface-mono);
+        font-size: 0.75rem;
+        font-weight: 600;
+        color: var(--md-sys-color-on-surface-variant);
+        margin-right: 0.15rem;
+    }
+
+    .m3-artifact-link {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.3rem;
+        padding: 0.25rem 0.6rem;
+        border-radius: var(--md-sys-shape-corner-small);
+        border: 1px solid var(--md-sys-color-outline-variant);
+        background-color: var(--md-sys-color-surface-container);
+        color: var(--md-sys-color-primary);
+        font-family: var(--md-ref-typeface-mono);
+        font-size: 0.72rem;
+        font-weight: 600;
+        text-decoration: none;
+        transition: background-color 150ms ease, border-color 150ms ease, color 150ms ease;
+    }
+
+    .m3-artifact-link:hover {
+        background-color: var(--md-sys-color-primary-container);
+        border-color: var(--md-sys-color-primary);
+        color: var(--md-sys-color-on-primary-container);
+    }
+
+    .m3-artifact-link .material-symbols-outlined {
+        font-size: 14px;
     }
 
     .m3-tabs-bar {

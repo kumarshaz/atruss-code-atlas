@@ -1,4 +1,6 @@
 ---
+import { loadCatalogIndex, lookupCatalogRepo } from '../lib/exports-cache';
+
 interface Repo {
     Organization: string;
     RepositoryName: string;
@@ -11,6 +13,18 @@ interface Props {
     repos: Repo[];
 }
 
+interface WatchItem {
+    org: string;
+    name: string;
+    href: string;
+    vector: 'threats' | 'secrets' | 'fitness' | 'agentic' | 'no_ci';
+    vectorLabel: string;
+    metricLabel: string;
+    severityScore: number;
+    tone: 'error' | 'warning';
+    grade?: string;
+}
+
 const { repos = [] } = Astro.props;
 
 const baseUrl = (import.meta.env.BASE_URL || '/').replace(/\/$/, '');
@@ -21,55 +35,247 @@ const normalizeSlug = (segment: string) =>
         .toLowerCase()
         .replace(/^\.+/, '');
 
-const atRiskRepos = repos.filter(
-    (r) => r.HasDockerfile === true && r.HasPipeline === false
-);
+const catalog = loadCatalogIndex();
+const summary = catalog?.summary || {};
+const totalAgentic = Number(summary.total_agentic_findings ?? 0);
+const totalExternalSarif = Number(summary.total_external_sarif_findings ?? 0);
+
+const threatItems: WatchItem[] = [];
+const secretItems: WatchItem[] = [];
+const fitnessItems: WatchItem[] = [];
+const agenticItems: WatchItem[] = [];
+const noCiItems: WatchItem[] = [];
+
+for (const repo of repos) {
+    const org = String(repo.Organization || '').trim();
+    const name = String(repo.RepositoryName || '').trim();
+    if (!org || !name) continue;
+    const href = withBase(`/reports/${normalizeSlug(org)}/${normalizeSlug(name)}/`);
+    const entry = lookupCatalogRepo(org, name);
+
+    if (entry && entry.critical_threats > 0) {
+        threatItems.push({
+            org,
+            name,
+            href,
+            vector: 'threats',
+            vectorLabel: 'Critical Threat',
+            metricLabel: `${entry.critical_threats} crit`,
+            severityScore: entry.critical_threats * 100 + entry.vuln_count * 0.01,
+            tone: 'error',
+            grade: entry.overall_grade,
+        });
+    }
+    if (entry && entry.prod_secrets > 0) {
+        secretItems.push({
+            org,
+            name,
+            href,
+            vector: 'secrets',
+            vectorLabel: 'Prod Secret',
+            metricLabel: `${entry.prod_secrets} secret${entry.prod_secrets === 1 ? '' : 's'}`,
+            severityScore: entry.prod_secrets * 25,
+            tone: 'error',
+            grade: entry.overall_grade,
+        });
+    }
+    if (entry && entry.fitness_violations > 0) {
+        fitnessItems.push({
+            org,
+            name,
+            href,
+            vector: 'fitness',
+            vectorLabel: 'Fitness Drift',
+            metricLabel: `${entry.fitness_violations} rule${entry.fitness_violations === 1 ? '' : 's'}`,
+            severityScore: entry.fitness_violations * 10,
+            tone: 'warning',
+            grade: entry.overall_grade,
+        });
+    }
+    if (entry && (entry.agentic_findings_count > 0 || entry.external_sarif_count > 0)) {
+        const count = entry.agentic_findings_count + entry.external_sarif_count;
+        agenticItems.push({
+            org,
+            name,
+            href,
+            vector: 'agentic',
+            vectorLabel: 'Agentic / SARIF',
+            metricLabel: `${count} finding${count === 1 ? '' : 's'}`,
+            severityScore: count * 20,
+            tone: 'warning',
+            grade: entry.overall_grade,
+        });
+    }
+    if (repo.HasDockerfile === true && repo.HasPipeline === false) {
+        noCiItems.push({
+            org,
+            name,
+            href,
+            vector: 'no_ci',
+            vectorLabel: 'No CI/CD',
+            metricLabel: 'Docker, no CI',
+            severityScore: 15,
+            tone: 'warning',
+            grade: entry?.overall_grade,
+        });
+    }
+}
+
+threatItems.sort((a, b) => b.severityScore - a.severityScore);
+secretItems.sort((a, b) => b.severityScore - a.severityScore);
+fitnessItems.sort((a, b) => b.severityScore - a.severityScore);
+agenticItems.sort((a, b) => b.severityScore - a.severityScore);
+noCiItems.sort((a, b) => a.org.localeCompare(b.org) || a.name.localeCompare(b.name));
+
+const combinedItems: WatchItem[] = [
+    ...threatItems.slice(0, 6),
+    ...secretItems.slice(0, 6),
+    ...fitnessItems.slice(0, 6),
+    ...agenticItems.slice(0, 6),
+    ...noCiItems.slice(0, 6),
+];
+
+const hasAnyFlags =
+    threatItems.length > 0 ||
+    secretItems.length > 0 ||
+    fitnessItems.length > 0 ||
+    agenticItems.length > 0 ||
+    noCiItems.length > 0;
+
+const tabs = [
+    { id: 'all', label: 'Top Risks', count: combinedItems.length },
+    { id: 'secrets', label: 'Secrets', count: secretItems.length },
+    { id: 'threats', label: 'Threats', count: threatItems.length },
+    { id: 'fitness', label: 'Fitness', count: fitnessItems.length },
+    ...(agenticItems.length > 0 || totalAgentic > 0 || totalExternalSarif > 0
+        ? [{ id: 'agentic', label: 'Agentic/SARIF', count: agenticItems.length }]
+        : []),
+    { id: 'no_ci', label: 'No CI/CD', count: noCiItems.length },
+];
 ---
 
-<section class="m3-card-elevated m3-risk-card">
+<section class="m3-card-elevated m3-risk-card" data-watchlist-root="true">
     <header class="m3-risk-header">
-        <div class={`m3-risk-icon ${atRiskRepos.length > 0 ? 'm3-chip-tonal-error' : 'm3-chip-tonal-success'}`}>
+        <div class={`m3-risk-icon ${hasAnyFlags ? 'm3-chip-tonal-error' : 'm3-chip-tonal-success'}`}>
             <span class="material-symbols-outlined" aria-hidden="true">
-                {atRiskRepos.length > 0 ? 'gpp_maybe' : 'verified_user'}
+                {hasAnyFlags ? 'gpp_maybe' : 'verified_user'}
             </span>
         </div>
-        <div>
+        <div class="m3-risk-head-text">
             <h3>
-                {atRiskRepos.length > 0
-                    ? 'Risk Detection: Unmanaged Containers'
-                    : 'Deployment Governance Healthy'}
+                {hasAnyFlags
+                    ? 'Multi-Vector Governance Watchlist'
+                    : 'Deployment &amp; Security Governance Healthy'}
             </h3>
             <p class="m3-risk-subtitle">
-                {atRiskRepos.length > 0
-                    ? `${atRiskRepos.length} repositories declare a Dockerfile without a CI/CD workflow.`
-                    : 'All containerized repositories define automated CI/CD workflows.'}
+                {hasAnyFlags
+                    ? `Tracking ${threatItems.length} threat · ${secretItems.length} secret · ${fitnessItems.length} fitness · ${noCiItems.length} unmanaged-container repos.`
+                    : 'No active threats, secrets, fitness violations, or unmanaged containers detected.'}
             </p>
         </div>
     </header>
 
-    {atRiskRepos.length > 0 && (
-        <ul class="m3-risk-list">
-            {atRiskRepos.map((repo) => (
-                <li>
-                    <a
-                        href={withBase(
-                            `/reports/${normalizeSlug(repo.Organization)}/${normalizeSlug(repo.RepositoryName)}/`
-                        )}
-                        class="m3-risk-item"
+    {hasAnyFlags && (
+        <>
+            <div class="m3-watchlist-tabs" role="tablist" aria-label="Filter governance watchlist by risk vector">
+                {tabs.map((tab, idx) => (
+                    <button
+                        type="button"
+                        class={`m3-watch-tab ${idx === 0 ? 'is-active' : ''}`}
+                        role="tab"
+                        aria-selected={idx === 0 ? 'true' : 'false'}
+                        data-watch-filter={tab.id}
                     >
-                        <span class="m3-risk-name">
-                            <span class="m3-risk-org">{repo.Organization} / </span>
-                            <strong>{repo.RepositoryName}</strong>
-                        </span>
-                        <span class="material-symbols-outlined m3-risk-arrow" aria-hidden="true">
-                            arrow_forward
-                        </span>
-                    </a>
-                </li>
-            ))}
-        </ul>
+                        <span>{tab.label}</span>
+                        <span class="m3-watch-count">{tab.count}</span>
+                    </button>
+                ))}
+            </div>
+
+            <ul class="m3-risk-list" data-watch-list="true">
+                {[
+                    ...threatItems.slice(0, 10),
+                    ...secretItems.slice(0, 10),
+                    ...fitnessItems.slice(0, 10),
+                    ...agenticItems.slice(0, 10),
+                    ...noCiItems.slice(0, 10),
+                ].map((item, idx) => (
+                    <li
+                        data-watch-item="true"
+                        data-watch-vector={item.vector}
+                        data-watch-top={combinedItems.includes(item) ? '1' : '0'}
+                        hidden={!combinedItems.includes(item)}
+                        data-idx={idx}
+                    >
+                        <a href={item.href} class={`m3-risk-item is-tone-${item.tone}`}>
+                            <div class="m3-risk-left">
+                                <span class="m3-risk-name">
+                                    <span class="m3-risk-org">{item.org} / </span>
+                                    <strong>{item.name}</strong>
+                                </span>
+                                <span class="m3-risk-vector">{item.vectorLabel}</span>
+                            </div>
+                            <div class="m3-risk-right">
+                                {item.grade && (
+                                    <span class={`m3-grade-micro is-grade-${item.grade.toLowerCase()}`}>
+                                        {item.grade}
+                                    </span>
+                                )}
+                                <span class="m3-risk-metric">{item.metricLabel}</span>
+                                <span class="material-symbols-outlined m3-risk-arrow" aria-hidden="true">
+                                    arrow_forward
+                                </span>
+                            </div>
+                        </a>
+                    </li>
+                ))}
+            </ul>
+            <p class="m3-watch-empty" data-watch-empty="true" hidden>
+                No repositories flagged in this governance vector.
+            </p>
+        </>
     )}
 </section>
+
+<script>
+    function initGovernanceWatchlist() {
+        document.querySelectorAll<HTMLElement>('[data-watchlist-root="true"]').forEach((root) => {
+            if (root.dataset.bound === '1') return;
+            root.dataset.bound = '1';
+
+            const buttons = Array.from(root.querySelectorAll<HTMLButtonElement>('[data-watch-filter]'));
+            const items = Array.from(root.querySelectorAll<HTMLElement>('[data-watch-item="true"]'));
+            const emptyMsg = root.querySelector<HTMLElement>('[data-watch-empty="true"]');
+
+            const applyVector = (vector: string) => {
+                let shown = 0;
+                items.forEach((el) => {
+                    const match =
+                        vector === 'all'
+                            ? el.dataset.watchTop === '1'
+                            : el.dataset.watchVector === vector;
+                    el.hidden = !match;
+                    if (match) shown++;
+                });
+                buttons.forEach((btn) => {
+                    const active = btn.dataset.watchFilter === vector;
+                    btn.classList.toggle('is-active', active);
+                    btn.setAttribute('aria-selected', String(active));
+                });
+                if (emptyMsg) emptyMsg.hidden = shown > 0;
+            };
+
+            buttons.forEach((btn) => {
+                btn.addEventListener('click', () => {
+                    applyVector(btn.dataset.watchFilter || 'all');
+                });
+            });
+        });
+    }
+
+    initGovernanceWatchlist();
+    document.addEventListener('astro:page-load', initGovernanceWatchlist);
+</script>
 
 <style>
     .m3-risk-card {
@@ -84,6 +290,10 @@ const atRiskRepos = repos.filter(
         display: flex;
         align-items: flex-start;
         gap: 0.875rem;
+    }
+
+    .m3-risk-head-text {
+        min-width: 0;
     }
 
     .m3-risk-icon {
@@ -105,20 +315,57 @@ const atRiskRepos = repos.filter(
 
     .m3-risk-subtitle {
         margin: 0.25rem 0 0 !important;
-        font-size: 0.875rem;
+        font-size: 0.825rem;
         color: var(--md-sys-color-on-surface-variant);
+    }
+
+    .m3-watchlist-tabs {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.4rem;
+        margin-top: 0.9rem;
+    }
+
+    .m3-watch-tab {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.35rem;
+        padding: 0.28rem 0.65rem;
+        border-radius: var(--md-sys-shape-corner-full);
+        border: 1px solid var(--md-sys-color-outline-variant);
+        background-color: var(--md-sys-color-surface-container-low);
+        color: var(--md-sys-color-on-surface-variant);
+        font-size: 0.74rem;
+        font-weight: 600;
+        cursor: pointer;
+    }
+
+    .m3-watch-tab:hover {
+        background-color: var(--md-sys-color-surface-container-high);
+    }
+
+    .m3-watch-tab.is-active {
+        background-color: var(--md-sys-color-primary-container);
+        color: var(--md-sys-color-on-primary-container);
+        border-color: transparent;
+    }
+
+    .m3-watch-count {
+        font-family: var(--md-ref-typeface-mono);
+        font-size: 0.7rem;
+        opacity: 0.85;
     }
 
     .m3-risk-list {
         list-style: none;
         padding: 0;
-        margin: 1.125rem 0 0 !important;
+        margin: 0.9rem 0 0 !important;
         flex: 1;
         min-height: 0;
         display: flex;
         flex-direction: column;
-        gap: 0.5rem;
-        max-height: 356px;
+        gap: 0.45rem;
+        max-height: 310px;
         overflow-y: auto;
         padding-right: 0.25rem;
     }
@@ -127,26 +374,48 @@ const atRiskRepos = repos.filter(
         margin: 0 !important;
     }
 
+    .m3-risk-list > li[hidden] {
+        display: none;
+    }
+
     .m3-risk-item {
         display: flex;
         align-items: center;
         justify-content: space-between;
-        gap: 0.75rem;
-        padding: 0.625rem 0.875rem;
+        gap: 0.65rem;
+        padding: 0.55rem 0.75rem;
         border-radius: var(--md-sys-shape-corner-medium);
-        background-color: var(--md-sys-color-error-container);
-        color: var(--md-sys-color-on-error-container);
         text-decoration: none;
+        border: 1px solid transparent;
         transition: filter 150ms ease, transform 150ms ease;
     }
 
+    .m3-risk-item.is-tone-error {
+        background-color: color-mix(in srgb, var(--md-sys-color-error-container) 62%, var(--md-sys-color-surface-container));
+        color: var(--md-sys-color-on-error-container);
+        border-color: color-mix(in srgb, var(--md-sys-color-error) 35%, transparent);
+    }
+
+    .m3-risk-item.is-tone-warning {
+        background-color: color-mix(in srgb, var(--md-sys-color-warning-container) 58%, var(--md-sys-color-surface-container));
+        color: var(--md-sys-color-on-warning-container);
+        border-color: color-mix(in srgb, var(--md-sys-color-warning) 35%, transparent);
+    }
+
     .m3-risk-item:hover {
-        filter: brightness(1.08);
+        filter: brightness(1.07);
         transform: translateX(2px);
     }
 
+    .m3-risk-left {
+        display: flex;
+        flex-direction: column;
+        min-width: 0;
+        gap: 0.1rem;
+    }
+
     .m3-risk-name {
-        font-size: 0.875rem;
+        font-size: 0.84rem;
         min-width: 0;
         overflow: hidden;
         text-overflow: ellipsis;
@@ -154,11 +423,42 @@ const atRiskRepos = repos.filter(
     }
 
     .m3-risk-org {
-        opacity: 0.8;
-        font-size: 0.8125rem;
+        opacity: 0.82;
+        font-size: 0.78rem;
+    }
+
+    .m3-risk-vector {
+        font-size: 0.68rem;
+        font-family: var(--md-ref-typeface-mono);
+        opacity: 0.82;
+    }
+
+    .m3-risk-right {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.4rem;
+        flex-shrink: 0;
+    }
+
+    .m3-risk-metric {
+        font-family: var(--md-ref-typeface-mono);
+        font-size: 0.72rem;
+        font-weight: 700;
+        white-space: nowrap;
     }
 
     .m3-risk-arrow {
-        font-size: 18px;
+        font-size: 16px;
+    }
+
+    .m3-watch-empty {
+        margin: 1rem 0 0 !important;
+        font-size: 0.85rem;
+        color: var(--md-sys-color-on-surface-variant);
+        font-style: italic;
+    }
+
+    .m3-watch-empty[hidden] {
+        display: none;
     }
 </style>

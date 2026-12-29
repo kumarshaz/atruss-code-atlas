@@ -1,7 +1,6 @@
 ---
-import fs from 'node:fs';
-import path from 'node:path';
 import EmptyStatePrompt from './EmptyStatePrompt.astro';
+import { loadCatalogHistorySnapshots, loadRepoAnalysisJson } from '../lib/exports-cache';
 
 interface Props {
     repo_name: string;
@@ -10,58 +9,15 @@ interface Props {
 
 const { repo_name, org } = Astro.props;
 
-let analysisJson: any = null;
-try {
-    const reportDirs = [
-        path.resolve(process.cwd(), '../exports/latest/reports'),
-        path.resolve(process.cwd(), 'src/data/latest/reports'),
-    ];
-    const safeOrg = String(org || 'local').replace(/\//g, '_');
-    for (const dir of reportDirs) {
-        const candidates = [
-            path.join(dir, `${org}-${repo_name}-analysis.json`),
-            path.join(dir, `${safeOrg}-${repo_name}-analysis.json`),
-            path.join(dir, `local-${repo_name}-analysis.json`),
-            path.join(dir, `${repo_name}-analysis.json`),
-        ];
-        for (const candidate of candidates) {
-            if (fs.existsSync(candidate)) {
-                analysisJson = JSON.parse(fs.readFileSync(candidate, 'utf8'));
-                break;
-            }
-        }
-        if (analysisJson) break;
-    }
-} catch (e) {
-    console.error('ScorecardHeatmap failed to load analysis JSON:', e);
-}
-
-let historySnapshots: any[] = [];
-try {
-    const historyCandidates = [
-        path.resolve(process.cwd(), '../exports/latest/catalog-history.json'),
-        path.resolve(process.cwd(), 'src/data/latest/catalog-history.json'),
-    ];
-    for (const hPath of historyCandidates) {
-        if (fs.existsSync(hPath)) {
-            const loaded = JSON.parse(fs.readFileSync(hPath, 'utf8'));
-            historySnapshots = Array.isArray(loaded?.snapshots)
-                ? loaded.snapshots
-                : Array.isArray(loaded)
-                  ? loaded
-                  : [];
-            break;
-        }
-    }
-} catch (e) {
-    console.error('ScorecardHeatmap failed to load catalog-history.json:', e);
-}
+const analysisJson = loadRepoAnalysisJson(org, repo_name);
+const historySnapshots = loadCatalogHistorySnapshots();
 
 const metrics = analysisJson?.metrics || {};
 const scorecard =
     analysisJson?.scorecard && typeof analysisJson.scorecard === 'object'
         ? analysisJson.scorecard
         : null;
+const schemaVersion = String(scorecard?.scorecard_schema_version || '1.0');
 
 const DIMENSION_ORDER = [
     'code_quality',
@@ -72,13 +28,33 @@ const DIMENSION_ORDER = [
     'pipeline_health',
 ];
 
-const getGradeTone = (grade: string) => {
+const DIMENSION_SHORT_LABELS: Record<string, string> = {
+    code_quality: 'Code Quality',
+    security: 'Security',
+    maintainability: 'Maintainability',
+    test_coverage: 'Test Coverage',
+    dependency_health: 'Dependencies',
+    pipeline_health: 'Pipeline',
+};
+
+const getGradeTone = (grade: string, confidence?: string) => {
+    if (String(confidence || '').toUpperCase() === 'UNMEASURED') {
+        return { badge: 'm3-grade-na', bar: 'var(--md-sys-color-outline)' };
+    }
     const g = String(grade || 'F').trim().toUpperCase();
     if (g === 'A') return { badge: 'm3-grade-a', bar: 'var(--md-sys-color-success)' };
     if (g === 'B') return { badge: 'm3-grade-b', bar: 'var(--md-sys-color-primary)' };
     if (g === 'C') return { badge: 'm3-grade-c', bar: 'var(--md-sys-color-warning)' };
     if (g === 'D') return { badge: 'm3-grade-d', bar: 'var(--md-sys-color-tertiary)' };
     return { badge: 'm3-grade-f', bar: 'var(--md-sys-color-error)' };
+};
+
+const getConfidenceClass = (conf: string) => {
+    const c = conf.toUpperCase();
+    if (c === 'MEASURED') return 'm3-conf-measured';
+    if (c === 'ESTIMATED') return 'm3-conf-estimated';
+    if (c === 'UNMEASURED') return 'm3-conf-unmeasured';
+    return 'm3-conf-legacy';
 };
 
 const getSeverityClass = (severity: string) => {
@@ -95,24 +71,85 @@ const getReachabilityClass = (reachability: string) => {
     return 'm3-chip-tonal-error';
 };
 
-const orderedDimensions: Array<{ key: string; data: any }> = [];
+const orderedDimensions: Array<{ key: string; data: any; confidence: string }> = [];
 if (scorecard?.dimensions && typeof scorecard.dimensions === 'object') {
     const dims = scorecard.dimensions as Record<string, any>;
     const seen = new Set<string>();
     for (const k of DIMENSION_ORDER) {
         if (dims[k]) {
-            orderedDimensions.push({ key: k, data: dims[k] });
+            const conf = dims[k]?.confidence
+                ? String(dims[k].confidence).toUpperCase()
+                : 'LEGACY';
+            orderedDimensions.push({ key: k, data: dims[k], confidence: conf });
             seen.add(k);
         }
     }
     for (const k of Object.keys(dims)) {
         if (!seen.has(k) && dims[k]) {
-            orderedDimensions.push({ key: k, data: dims[k] });
+            const conf = dims[k]?.confidence
+                ? String(dims[k].confidence).toUpperCase()
+                : 'LEGACY';
+            orderedDimensions.push({ key: k, data: dims[k], confidence: conf });
         }
     }
 }
 
-// Extract sparkline points from catalog-history.json snapshots
+// 6-Axis Inline SVG Radar Chart geometry
+const RADAR_SIZE = 280;
+const RADAR_CX = 140;
+const RADAR_CY = 136;
+const RADAR_R = 86;
+const radarDims = DIMENSION_ORDER.map((key) => {
+    const found = orderedDimensions.find((d) => d.key === key);
+    const conf = found?.confidence || 'UNMEASURED';
+    const isUnmeasured = conf === 'UNMEASURED';
+    const score = isUnmeasured ? 0 : Math.max(0, Math.min(100, Number(found?.data?.score ?? 0)));
+    return {
+        key,
+        label: DIMENSION_SHORT_LABELS[key] || found?.data?.name || key,
+        score,
+        grade: isUnmeasured ? 'N/A' : String(found?.data?.grade || '?'),
+        confidence: conf,
+        isUnmeasured,
+    };
+});
+
+const radarPoint = (idx: number, ratio: number) => {
+    const angle = (-Math.PI / 2) + (idx * 2 * Math.PI) / radarDims.length;
+    return {
+        x: Number((RADAR_CX + Math.cos(angle) * RADAR_R * ratio).toFixed(1)),
+        y: Number((RADAR_CY + Math.sin(angle) * RADAR_R * ratio).toFixed(1)),
+    };
+};
+
+const radarRings = [0.25, 0.5, 0.75, 1].map((r) =>
+    radarDims.map((_, idx) => {
+        const p = radarPoint(idx, r);
+        return `${p.x},${p.y}`;
+    }).join(' ')
+);
+const radarAxes = radarDims.map((dim, idx) => {
+    const outer = radarPoint(idx, 1);
+    const labelPos = radarPoint(idx, 1.24);
+    const valPos = radarPoint(idx, dim.isUnmeasured ? 0.14 : dim.score / 100);
+    return {
+        ...dim,
+        outer,
+        labelPos,
+        valPos,
+        anchor:
+            Math.abs(labelPos.x - RADAR_CX) < 12
+                ? 'middle'
+                : labelPos.x > RADAR_CX
+                  ? 'start'
+                  : 'end',
+    };
+});
+const radarPolygonPoints = radarAxes
+    .map((a) => `${a.valPos.x},${a.valPos.y}`)
+    .join(' ');
+
+// Extract sparkline points from memoized catalog-history.json snapshots
 interface SparkPoint {
     score: number;
     timestamp: string;
@@ -203,7 +240,7 @@ const deadCodeSymbols = Array.isArray(metrics.dead_code_symbols)
     ? metrics.dead_code_symbols.slice(0, 12)
     : [];
 
-// Architectural Fitness Violations
+// Architectural Fitness Violations (NO silent truncation — paginated at 25/page)
 const fitnessViolations = Array.isArray(analysisJson?.fitness_violations)
     ? analysisJson.fitness_violations
     : [];
@@ -212,7 +249,66 @@ const fitnessPassed =
         ? Boolean(metrics.fitness_passed)
         : fitnessViolations.length === 0;
 
-// Dependencies & OSV Vulnerabilities
+// Architectural Risk Hotspots
+const rawHotspots = Array.isArray(analysisJson?.architectural_risk_hotspots)
+    ? analysisJson.architectural_risk_hotspots
+    : [];
+const riskHotspots = rawHotspots.map((hs: any) => ({
+    component: String(hs?.component || hs?.component_name || 'component'),
+    layer: String(hs?.layer || 'UNKNOWN').toUpperCase(),
+    file_source: String(hs?.file_source || hs?.file_path || ''),
+    risk_score: Number(hs?.risk_score || 0),
+    pagerank: Number(hs?.pagerank || 0),
+    blast_radius: hs?.blast_radius_count ?? hs?.complexity ?? null,
+    signals: Array.isArray(hs?.signals)
+        ? hs.signals.map(String)
+        : Array.isArray(hs?.reasons)
+          ? hs.reasons.map(String)
+          : [],
+    vuln_count: Number(hs?.vuln_count || 0),
+    sarif_count: Number(hs?.external_sarif_count || 0),
+    secret_count: Number(hs?.secret_count || 0),
+}));
+
+// Agentic & AI Boundary Guardrails (ATRUSS-AI-001..003)
+const rawAgentic = Array.isArray(analysisJson?.agentic_findings)
+    ? analysisJson.agentic_findings
+    : [];
+const agenticFindings = rawAgentic.map((af: any) => ({
+    rule_id: String(af?.rule_id || 'ATRUSS-AI-001'),
+    type: String(af?.type || af?.title || 'AGENTIC_BOUNDARY'),
+    severity: String(af?.severity || 'HIGH').toUpperCase(),
+    file_source: String(af?.file_source || af?.file_path || ''),
+    start_line: Number(af?.start_line || af?.line || 1),
+    message: String(af?.message || ''),
+    remediation: String(af?.remediation || ''),
+}));
+
+// External SARIF Overlay (supports both v2 dict and legacy array form)
+const rawOverlay = analysisJson?.external_security_overlay;
+const overlayTools: string[] =
+    rawOverlay && !Array.isArray(rawOverlay) && Array.isArray(rawOverlay.tools)
+        ? rawOverlay.tools.map(String)
+        : [];
+const rawOverlayFindings: any[] = Array.isArray(rawOverlay)
+    ? rawOverlay
+    : Array.isArray(rawOverlay?.findings)
+      ? rawOverlay.findings
+      : [];
+const externalSarifFindings = rawOverlayFindings.map((ef: any) => ({
+    source_tool: String(ef?.source_tool || ef?.tool_name || 'SARIF'),
+    rule_id: String(ef?.rule_id || 'RULE'),
+    severity: String(ef?.severity || 'MEDIUM').toUpperCase(),
+    message: String(ef?.message || ''),
+    file_source: String(ef?.file_source || ef?.file_path || ''),
+    start_line: Number(ef?.start_line || ef?.line || 1),
+    mapped_component: String(ef?.mapped_component || ''),
+    mapped_layer: String(ef?.mapped_layer || ef?.architectural_layer || ''),
+    blast_radius: ef?.blast_radius_count ?? ef?.blast_radius_score ?? 0,
+    pagerank: Number(ef?.pagerank || 0),
+}));
+
+// Dependencies & OSV Vulnerabilities (NO silent truncation — paginated at 25/page)
 const dependencies = Array.isArray(analysisJson?.dependencies) ? analysisJson.dependencies : [];
 const outdatedDepsCount = dependencies.filter((d: any) => Boolean(d?.is_outdated)).length;
 const vulnerabilities = Array.isArray(analysisJson?.vulnerabilities)
@@ -220,15 +316,26 @@ const vulnerabilities = Array.isArray(analysisJson?.vulnerabilities)
     : [];
 
 // STRICTLY project ONLY redacted fields for secrets — never touch any unredacted field
+const NON_PROD_SCOPES = new Set(['TEST_FIXTURE', 'DOCUMENTATION', 'EXAMPLE']);
 const rawSecrets = Array.isArray(analysisJson?.secrets) ? analysisJson.secrets : [];
-const redactedSecrets = rawSecrets.map((s: any) => ({
-    rule_id: String(s?.rule_id || 'ATRUSS-SEC-001'),
-    severity: String(s?.severity || 'HIGH'),
-    file_source: String(s?.file_source || ''),
-    start_line: Number(s?.start_line || 1),
-    redacted_snippet: String(s?.redacted_snippet || '[REDACTED]'),
-    message: String(s?.message || ''),
-}));
+const hasExplicitSecretScopes = rawSecrets.some((s: any) => Boolean(s?.context_scope));
+const redactedSecrets = rawSecrets.map((s: any) => {
+    const scope = String(s?.context_scope || 'PRODUCTION').toUpperCase();
+    const scopeBucket = NON_PROD_SCOPES.has(scope) ? 'nonprod' : 'prod';
+    return {
+        rule_id: String(s?.rule_id || 'ATRUSS-SEC-001'),
+        severity: String(s?.severity || 'HIGH').toUpperCase(),
+        file_source: String(s?.file_source || ''),
+        start_line: Number(s?.start_line || 1),
+        redacted_snippet: String(s?.redacted_snippet || '[REDACTED]'),
+        context_scope: scope,
+        scope_bucket: scopeBucket,
+        message: String(s?.message || ''),
+    };
+});
+const prodSecretCount = redactedSecrets.filter((s: any) => s.scope_bucket === 'prod').length;
+const nonProdSecretCount = redactedSecrets.filter((s: any) => s.scope_bucket === 'nonprod').length;
+const defaultSecretScope = hasExplicitSecretScopes ? 'prod' : 'all';
 
 // Code-to-Cloud & Workspace Packages
 const codeToCloudEdges = Array.isArray(analysisJson?.code_to_cloud_edges)
@@ -238,6 +345,7 @@ const workspacePackages = Array.isArray(analysisJson?.workspace_packages)
     ? analysisJson.workspace_packages
     : [];
 
+const PAGE_SIZE = 25;
 const analyzeCmd = 'atruss analyze-code --path . --format sarif --exports-dir exports';
 ---
 
@@ -306,7 +414,7 @@ const analyzeCmd = 'atruss analyze-code --path . --format sarif --exports-dir ex
         </section>
     </div>
 ) : (
-    <div class="m3-scorecard-shell">
+    <div class="m3-scorecard-shell" data-scorecard-root="true">
         <section class="m3-card-elevated m3-scorecard-hero">
             <div class="m3-scorecard-overall">
                 <div
@@ -316,7 +424,12 @@ const analyzeCmd = 'atruss analyze-code --path . --format sarif --exports-dir ex
                     {scorecard.overall_grade || '?'}
                 </div>
                 <div class="m3-scorecard-overall-meta">
-                    <span class="m3-stat-label">6-Dimension Overall Score</span>
+                    <div class="m3-scorecard-label-row">
+                        <span class="m3-stat-label">6-Dimension Overall Score</span>
+                        <span class={`m3-schema-pill ${schemaVersion === '2.0' ? 'is-v2' : ''}`}>
+                            v{schemaVersion}
+                        </span>
+                    </div>
                     <div class="m3-scorecard-score-line">
                         <strong class="m3-scorecard-score-num">
                             {Number(scorecard.overall_score ?? 0).toFixed(1)}
@@ -431,35 +544,157 @@ const analyzeCmd = 'atruss analyze-code --path . --format sarif --exports-dir ex
                     How Metrics Are Derived
                 </a>
             </div>
-            <div class="m3-scorecard-dims-grid">
-                {orderedDimensions.map(({ key, data }) => {
-                    const dimScore = Number(data?.score ?? 0);
-                    const pct = Math.max(0, Math.min(100, dimScore));
-                    const weightPct = Math.round(Number(data?.weight ?? 0) * 100);
-                    const tone = getGradeTone(data?.grade);
-                    return (
-                        <article class="m3-card-elevated m3-scorecard-dim-card" data-dimension={key}>
-                            <div class="m3-dim-top">
-                                <div>
-                                    <h5 class="m3-dim-title">{data?.name || key}</h5>
-                                    <span class="m3-dim-weight">Weight {weightPct}%</span>
+
+            <div class="m3-dims-with-radar">
+                <article class="m3-card-elevated m3-radar-card" aria-label="6-Axis Scorecard Radar Chart">
+                    <div class="m3-radar-title">6-Axis Posture Radar</div>
+                    <svg
+                        class="m3-radar-svg"
+                        viewBox={`0 0 ${RADAR_SIZE} ${RADAR_SIZE}`}
+                        role="img"
+                        aria-label={`6-axis radar chart for ${org}/${repo_name}`}
+                    >
+                        {radarRings.map((pts) => (
+                            <polygon points={pts} class="m3-radar-ring" />
+                        ))}
+                        {radarAxes.map((a) => (
+                            <line
+                                x1={RADAR_CX}
+                                y1={RADAR_CY}
+                                x2={a.outer.x}
+                                y2={a.outer.y}
+                                class="m3-radar-axis"
+                            />
+                        ))}
+                        <polygon points={radarPolygonPoints} class="m3-radar-area" />
+                        {radarAxes.map((a) => (
+                            <circle
+                                cx={a.valPos.x}
+                                cy={a.valPos.y}
+                                r={a.isUnmeasured ? '3' : '4'}
+                                class={`m3-radar-dot ${a.isUnmeasured ? 'is-na' : ''}`}
+                            >
+                                <title>{`${a.label}: ${a.isUnmeasured ? 'N/A (UNMEASURED)' : `${a.score.toFixed(1)} (${a.grade}, ${a.confidence})`}`}</title>
+                            </circle>
+                        ))}
+                        {radarAxes.map((a) => (
+                            <text
+                                x={a.labelPos.x}
+                                y={a.labelPos.y}
+                                text-anchor={a.anchor}
+                                dominant-baseline="middle"
+                                class="m3-radar-label"
+                            >
+                                {a.label}
+                            </text>
+                        ))}
+                    </svg>
+                </article>
+
+                <div class="m3-scorecard-dims-grid">
+                    {orderedDimensions.map(({ key, data, confidence }) => {
+                        const isUnmeasured = confidence === 'UNMEASURED';
+                        const dimScore = Number(data?.score ?? 0);
+                        const pct = isUnmeasured ? 0 : Math.max(0, Math.min(100, dimScore));
+                        const weightPct = Math.round(Number(data?.weight ?? 0) * 100);
+                        const tone = getGradeTone(data?.grade, confidence);
+                        return (
+                            <article class="m3-card-elevated m3-scorecard-dim-card" data-dimension={key}>
+                                <div class="m3-dim-top">
+                                    <div>
+                                        <h5 class="m3-dim-title">{data?.name || key}</h5>
+                                        <div class="m3-dim-meta-row">
+                                            <span class="m3-dim-weight">
+                                                {isUnmeasured ? 'N/A (Excluded)' : `Weight ${weightPct}%`}
+                                            </span>
+                                            <span class={`m3-conf-badge ${getConfidenceClass(confidence)}`}>
+                                                {confidence}
+                                            </span>
+                                        </div>
+                                    </div>
+                                    <span class={`m3-dim-grade ${tone.badge}`}>
+                                        {isUnmeasured ? 'N/A' : data?.grade || '?'}
+                                    </span>
                                 </div>
-                                <span class={`m3-dim-grade ${tone.badge}`}>{data?.grade || '?'}</span>
-                            </div>
-                            <div class="m3-dim-score-row">
-                                <div class="m3-dim-track" aria-hidden="true">
-                                    <div
-                                        class="m3-dim-bar"
-                                        style={`width: ${pct}%; background-color: ${tone.bar};`}
-                                    />
+                                <div class="m3-dim-score-row">
+                                    <div class="m3-dim-track" aria-hidden="true">
+                                        <div
+                                            class="m3-dim-bar"
+                                            style={`width: ${pct}%; background-color: ${tone.bar};`}
+                                        />
+                                    </div>
+                                    <span class="m3-dim-num">{isUnmeasured ? 'N/A' : dimScore.toFixed(1)}</span>
                                 </div>
-                                <span class="m3-dim-num">{dimScore.toFixed(1)}</span>
-                            </div>
-                            {data?.details && <p class="m3-dim-details">{data.details}</p>}
-                        </article>
-                    );
-                })}
+                                {data?.details && <p class="m3-dim-details">{data.details}</p>}
+                            </article>
+                        );
+                    })}
+                </div>
             </div>
+        </section>
+
+        <section class="m3-card-elevated m3-hotspots-section">
+            <header class="m3-diagram-toolbar">
+                <div class="m3-section-header">
+                    <span class="material-symbols-outlined" aria-hidden="true">whatshot</span>
+                    <h4>Architectural Risk Hotspots</h4>
+                </div>
+                <span class={`m3-chip ${riskHotspots.length > 0 ? 'm3-chip-tonal-warning' : 'm3-chip-tonal-success'}`}>
+                    {riskHotspots.length} Hotspot(s)
+                </span>
+            </header>
+
+            {riskHotspots.length === 0 ? (
+                <p class="m3-empty-note">
+                    No converged architectural risk hotspots (PageRank × complexity × findings) recorded in this snapshot.
+                </p>
+            ) : (
+                <div class="m3-table-surface">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Component</th>
+                                <th>Layer</th>
+                                <th>PageRank</th>
+                                <th>Blast Radius</th>
+                                <th>Signals</th>
+                                <th>Risk Score</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {riskHotspots.map((hs: any) => (
+                                <tr>
+                                    <td>
+                                        <strong>{hs.component}</strong>
+                                        {hs.file_source && (
+                                            <div class="m3-table-sub"><code>{hs.file_source}</code></div>
+                                        )}
+                                    </td>
+                                    <td><span class="m3-chip m3-mini-chip">{hs.layer}</span></td>
+                                    <td class="m3-mono-cell">{hs.pagerank.toFixed(4)}</td>
+                                    <td class="m3-mono-cell">{hs.blast_radius ?? '—'}</td>
+                                    <td class="m3-signals-cell">
+                                        {hs.signals.length > 0
+                                            ? hs.signals.join(', ')
+                                            : [
+                                                  hs.vuln_count ? `CVEs: ${hs.vuln_count}` : '',
+                                                  hs.sarif_count ? `SARIF: ${hs.sarif_count}` : '',
+                                                  hs.secret_count ? `Secrets: ${hs.secret_count}` : '',
+                                              ]
+                                                  .filter(Boolean)
+                                                  .join(', ') || '—'}
+                                    </td>
+                                    <td>
+                                        <span class={`m3-chip ${hs.risk_score >= 70 ? 'm3-chip-tonal-error' : hs.risk_score >= 40 ? 'm3-chip-tonal-warning' : 'm3-chip-tonal-secondary'}`}>
+                                            {hs.risk_score.toFixed(1)}
+                                        </span>
+                                    </td>
+                                </tr>
+                            ))}
+                        </tbody>
+                    </table>
+                </div>
+            )}
         </section>
 
         <section class="m3-card-elevated m3-heatmap-section">
@@ -521,7 +756,50 @@ const analyzeCmd = 'atruss analyze-code --path . --format sarif --exports-dir ex
             )}
         </section>
 
-        <section class="m3-card-elevated m3-fitness-section">
+        <section class="m3-card-elevated m3-agentic-section">
+            <header class="m3-diagram-toolbar">
+                <div class="m3-section-header">
+                    <span class="material-symbols-outlined" aria-hidden="true">smart_toy</span>
+                    <h4>Agentic &amp; AI Boundary Guardrails</h4>
+                </div>
+                <span class={`m3-chip ${agenticFindings.length > 0 ? 'm3-chip-tonal-error' : 'm3-chip-tonal-success'}`}>
+                    {agenticFindings.length} Finding(s)
+                </span>
+            </header>
+
+            {agenticFindings.length === 0 ? (
+                <p class="m3-empty-note">
+                    No agentic instruction, MCP configuration, or AI workflow guardrail issues detected (<code>ATRUSS-AI-001..003</code>).
+                </p>
+            ) : (
+                <div class="m3-findings-stack">
+                    {agenticFindings.map((af: any) => (
+                        <article class="m3-finding-row">
+                            <div class="m3-finding-head">
+                                <span class={`m3-chip ${getSeverityClass(af.severity)}`}>{af.severity}</span>
+                                <code class="m3-rule-id">{af.rule_id}</code>
+                                <span class="m3-finding-type">{af.type}</span>
+                                {af.file_source && (
+                                    <code class="m3-file-loc">{af.file_source}:{af.start_line}</code>
+                                )}
+                            </div>
+                            {af.message && <p class="m3-finding-msg">{af.message}</p>}
+                            {af.remediation && (
+                                <p class="m3-finding-remediation">
+                                    <strong>Remediation:</strong> {af.remediation}
+                                </p>
+                            )}
+                        </article>
+                    ))}
+                </div>
+            )}
+        </section>
+
+        <section
+            class="m3-card-elevated m3-fitness-section"
+            data-paged-table="fitness"
+            data-page-size={PAGE_SIZE}
+        >
             <header class="m3-diagram-toolbar">
                 <div class="m3-section-header">
                     <span class="material-symbols-outlined" aria-hidden="true">rule</span>
@@ -538,36 +816,78 @@ const analyzeCmd = 'atruss analyze-code --path . --format sarif --exports-dir ex
             {fitnessViolations.length === 0 ? (
                 <p class="m3-empty-note">All architectural boundary, cycle, and complexity thresholds passed.</p>
             ) : (
-                <div class="m3-findings-stack">
-                    {fitnessViolations.slice(0, 30).map((fv: any) => (
-                        <article class="m3-finding-row">
-                            <div class="m3-finding-head">
-                                <span class={`m3-chip ${getSeverityClass(fv.severity)}`}>
-                                    {String(fv.severity || 'HIGH').toUpperCase()}
-                                </span>
-                                <code class="m3-rule-id">{fv.rule_id}</code>
-                                <span class="m3-finding-type">{fv.type}</span>
-                                {fv.file_source && (
-                                    <code class="m3-file-loc">
-                                        {fv.file_source}:{fv.start_line || 1}
-                                    </code>
-                                )}
-                            </div>
-                            <p class="m3-finding-msg">{fv.message}</p>
-                            <div class="m3-finding-edge">
-                                <span>{fv.source_component}</span>
-                                {fv.source_layer && <span class="m3-layer-tag">({fv.source_layer})</span>}
-                                <span aria-hidden="true">→</span>
-                                <span>{fv.target_component}</span>
-                                {fv.target_layer && <span class="m3-layer-tag">({fv.target_layer})</span>}
-                            </div>
-                        </article>
-                    ))}
-                </div>
+                <>
+                    <div class="m3-table-controls">
+                        <input
+                            type="search"
+                            class="m3-table-search"
+                            data-table-search="true"
+                            placeholder="Search rule ID, component, file..."
+                            aria-label="Search fitness violations"
+                        />
+                        <select class="m3-table-select" data-table-severity="true" aria-label="Filter fitness violations by severity">
+                            <option value="all">All Severities</option>
+                            <option value="CRITICAL">CRITICAL</option>
+                            <option value="HIGH">HIGH</option>
+                            <option value="MEDIUM">MEDIUM</option>
+                            <option value="LOW">LOW</option>
+                        </select>
+                        <span class="m3-table-count" data-table-count="true">
+                            {fitnessViolations.length} violation(s)
+                        </span>
+                    </div>
+
+                    <div class="m3-findings-stack">
+                        {fitnessViolations.map((fv: any, idx: number) => {
+                            const sev = String(fv.severity || 'HIGH').toUpperCase();
+                            const searchText = `${fv.rule_id || ''} ${fv.type || ''} ${fv.message || ''} ${fv.source_component || ''} ${fv.target_component || ''} ${fv.file_source || ''}`.toLowerCase();
+                            return (
+                                <article
+                                    class="m3-finding-row"
+                                    data-paged-row="true"
+                                    data-row-severity={sev}
+                                    data-row-search={searchText}
+                                    hidden={idx >= PAGE_SIZE}
+                                >
+                                    <div class="m3-finding-head">
+                                        <span class={`m3-chip ${getSeverityClass(sev)}`}>{sev}</span>
+                                        <code class="m3-rule-id">{fv.rule_id}</code>
+                                        <span class="m3-finding-type">{fv.type}</span>
+                                        {fv.file_source && (
+                                            <code class="m3-file-loc">
+                                                {fv.file_source}:{fv.start_line || 1}
+                                            </code>
+                                        )}
+                                    </div>
+                                    <p class="m3-finding-msg">{fv.message}</p>
+                                    <div class="m3-finding-edge">
+                                        <span>{fv.source_component}</span>
+                                        {fv.source_layer && <span class="m3-layer-tag">({fv.source_layer})</span>}
+                                        <span aria-hidden="true">→</span>
+                                        <span>{fv.target_component}</span>
+                                        {fv.target_layer && <span class="m3-layer-tag">({fv.target_layer})</span>}
+                                    </div>
+                                </article>
+                            );
+                        })}
+                    </div>
+
+                    {fitnessViolations.length > PAGE_SIZE && (
+                        <div class="m3-pagination-bar">
+                            <button type="button" class="m3-page-btn" data-page-prev="true">Previous</button>
+                            <span class="m3-page-info" data-page-info="true" />
+                            <button type="button" class="m3-page-btn" data-page-next="true">Next</button>
+                        </div>
+                    )}
+                </>
             )}
         </section>
 
-        <section class="m3-card-elevated m3-supplychain-section">
+        <section
+            class="m3-card-elevated m3-supplychain-section"
+            data-paged-table="vulns"
+            data-page-size={PAGE_SIZE}
+        >
             <header class="m3-diagram-toolbar">
                 <div class="m3-section-header">
                     <span class="material-symbols-outlined" aria-hidden="true">shield</span>
@@ -591,85 +911,320 @@ const analyzeCmd = 'atruss analyze-code --path . --format sarif --exports-dir ex
             {vulnerabilities.length === 0 ? (
                 <p class="m3-empty-note">No known OSV vulnerabilities detected across {dependencies.length} parsed dependencies.</p>
             ) : (
-                <div class="m3-table-surface">
-                    <table>
-                        <thead>
-                            <tr>
-                                <th>Severity</th>
-                                <th>Advisory</th>
-                                <th>Package</th>
-                                <th>Installed / Fixed</th>
-                                <th>Reachability</th>
-                                <th>Summary</th>
-                            </tr>
-                        </thead>
-                        <tbody>
-                            {vulnerabilities.slice(0, 40).map((v: any) => (
+                <>
+                    <div class="m3-table-controls">
+                        <input
+                            type="search"
+                            class="m3-table-search"
+                            data-table-search="true"
+                            placeholder="Search CVE, GHSA, package, manifest..."
+                            aria-label="Search OSV vulnerabilities"
+                        />
+                        <select class="m3-table-select" data-table-severity="true" aria-label="Filter vulnerabilities by severity">
+                            <option value="all">All Severities</option>
+                            <option value="CRITICAL">CRITICAL</option>
+                            <option value="HIGH">HIGH</option>
+                            <option value="MEDIUM">MEDIUM</option>
+                            <option value="LOW">LOW</option>
+                        </select>
+                        <span class="m3-table-count" data-table-count="true">
+                            {vulnerabilities.length} finding(s)
+                        </span>
+                    </div>
+
+                    <div class="m3-table-surface">
+                        <table>
+                            <thead>
                                 <tr>
-                                    <td>
-                                        <span class={`m3-chip ${getSeverityClass(v.severity)}`}>
-                                            {String(v.severity || 'MEDIUM').toUpperCase()}
-                                        </span>
-                                    </td>
-                                    <td>
-                                        <code>{v.id}</code>
-                                    </td>
-                                    <td>
-                                        <strong title={v.purl || ''}>{v.package}</strong>
-                                        {v.manifest_file && (
-                                            <div class="m3-table-sub">
-                                                <code>{v.manifest_file}:{v.line || 1}</code>
-                                            </div>
-                                        )}
-                                    </td>
-                                    <td class="m3-mono-cell">
-                                        {v.installed_version || '—'} → {v.fixed_version || 'No fix'}
-                                    </td>
-                                    <td>
-                                        <span class={`m3-chip ${getReachabilityClass(v.reachability)}`}>
-                                            {v.reachability || 'UNKNOWN'}
-                                        </span>
-                                    </td>
-                                    <td class="m3-vuln-summary">{v.summary || '—'}</td>
+                                    <th>Severity</th>
+                                    <th>Advisory</th>
+                                    <th>Package</th>
+                                    <th>Installed / Fixed</th>
+                                    <th>Reachability</th>
+                                    <th>Summary</th>
                                 </tr>
-                            ))}
-                        </tbody>
-                    </table>
-                </div>
+                            </thead>
+                            <tbody>
+                                {vulnerabilities.map((v: any, idx: number) => {
+                                    const sev = String(v.severity || 'MEDIUM').toUpperCase();
+                                    const manifests =
+                                        Array.isArray(v.manifest_files) && v.manifest_files.length > 0
+                                            ? v.manifest_files
+                                            : v.manifest_file
+                                              ? [v.manifest_file]
+                                              : [];
+                                    const aliases = Array.isArray(v.aliases) ? v.aliases : [];
+                                    const searchText = `${v.id || ''} ${aliases.join(' ')} ${v.package || ''} ${v.purl || ''} ${manifests.join(' ')} ${v.summary || ''}`.toLowerCase();
+                                    return (
+                                        <tr
+                                            data-paged-row="true"
+                                            data-row-severity={sev}
+                                            data-row-search={searchText}
+                                            hidden={idx >= PAGE_SIZE}
+                                        >
+                                            <td>
+                                                <span class={`m3-chip ${getSeverityClass(sev)}`}>{sev}</span>
+                                                {typeof v.cvss_score === 'number' && (
+                                                    <div class="m3-table-sub">CVSS {v.cvss_score.toFixed(1)}</div>
+                                                )}
+                                            </td>
+                                            <td>
+                                                <code>{v.id}</code>
+                                                {aliases.length > 0 && (
+                                                    <div class="m3-table-sub">{aliases.slice(0, 2).join(', ')}</div>
+                                                )}
+                                                {v.hydrated === true && (
+                                                    <span class="m3-hydrated-tag">hydrated</span>
+                                                )}
+                                            </td>
+                                            <td>
+                                                <strong title={v.purl || ''}>{v.package}</strong>
+                                                {manifests.length > 0 && (
+                                                    <div class="m3-table-sub">
+                                                        <code>{manifests[0]}{manifests.length > 1 ? ` (+${manifests.length - 1})` : ''}</code>
+                                                    </div>
+                                                )}
+                                            </td>
+                                            <td class="m3-mono-cell">
+                                                {v.installed_version || '—'} → {v.fixed_version || 'No fix'}
+                                            </td>
+                                            <td>
+                                                <span class={`m3-chip ${getReachabilityClass(v.reachability)}`}>
+                                                    {v.reachability || 'UNKNOWN'}
+                                                </span>
+                                            </td>
+                                            <td class="m3-vuln-summary">{v.summary || '—'}</td>
+                                        </tr>
+                                    );
+                                })}
+                            </tbody>
+                        </table>
+                    </div>
+
+                    {vulnerabilities.length > PAGE_SIZE && (
+                        <div class="m3-pagination-bar">
+                            <button type="button" class="m3-page-btn" data-page-prev="true">Previous</button>
+                            <span class="m3-page-info" data-page-info="true" />
+                            <button type="button" class="m3-page-btn" data-page-next="true">Next</button>
+                        </div>
+                    )}
+                </>
             )}
         </section>
 
-        <section class="m3-card-elevated m3-secrets-section">
+        <section
+            class="m3-card-elevated m3-secrets-section"
+            data-paged-table="secrets"
+            data-page-size={PAGE_SIZE}
+            data-default-scope={defaultSecretScope}
+        >
             <header class="m3-diagram-toolbar">
                 <div class="m3-section-header">
                     <span class="material-symbols-outlined" aria-hidden="true">key_off</span>
                     <h4>Redacted Secret Findings</h4>
                 </div>
-                <span class={`m3-chip ${redactedSecrets.length > 0 ? 'm3-chip-tonal-error' : 'm3-chip-tonal-success'}`}>
-                    {redactedSecrets.length} Finding(s)
-                </span>
+                <div class="m3-heatmap-summary-chips">
+                    <span class={`m3-chip ${prodSecretCount > 0 ? 'm3-chip-tonal-error' : 'm3-chip-tonal-success'}`}>
+                        {prodSecretCount} Prod/CI/IaC
+                    </span>
+                    {nonProdSecretCount > 0 && (
+                        <span class="m3-chip m3-chip-tonal-secondary">
+                            {nonProdSecretCount} Test/Docs/Example
+                        </span>
+                    )}
+                </div>
             </header>
 
             {redactedSecrets.length === 0 ? (
                 <p class="m3-empty-note">No hardcoded secret patterns detected.</p>
             ) : (
-                <div class="m3-findings-stack">
-                    {redactedSecrets.map((sec: any) => (
-                        <article class="m3-finding-row">
-                            <div class="m3-finding-head">
-                                <span class={`m3-chip ${getSeverityClass(sec.severity)}`}>
-                                    {sec.severity.toUpperCase()}
-                                </span>
-                                <code class="m3-rule-id">{sec.rule_id}</code>
-                                <code class="m3-file-loc">
-                                    {sec.file_source}:{sec.start_line}
-                                </code>
-                            </div>
-                            {sec.message && <p class="m3-finding-msg">{sec.message}</p>}
-                            <pre class="m3-redacted-snippet"><code>{sec.redacted_snippet}</code></pre>
-                        </article>
-                    ))}
+                <>
+                    <div class="m3-table-controls">
+                        <div class="m3-scope-toggle" role="group" aria-label="Filter secrets by context scope">
+                            <button
+                                type="button"
+                                class={`m3-scope-btn ${defaultSecretScope === 'prod' ? 'is-active' : ''}`}
+                                data-scope-filter="prod"
+                            >
+                                Prod / CI / IaC ({prodSecretCount})
+                            </button>
+                            <button
+                                type="button"
+                                class="m3-scope-btn"
+                                data-scope-filter="nonprod"
+                            >
+                                Test / Docs / Example ({nonProdSecretCount})
+                            </button>
+                            <button
+                                type="button"
+                                class={`m3-scope-btn ${defaultSecretScope === 'all' ? 'is-active' : ''}`}
+                                data-scope-filter="all"
+                            >
+                                All ({redactedSecrets.length})
+                            </button>
+                        </div>
+                        <input
+                            type="search"
+                            class="m3-table-search"
+                            data-table-search="true"
+                            placeholder="Search file, rule ID, scope..."
+                            aria-label="Search redacted secrets"
+                        />
+                        <select class="m3-table-select" data-table-severity="true" aria-label="Filter secrets by severity">
+                            <option value="all">All Severities</option>
+                            <option value="CRITICAL">CRITICAL</option>
+                            <option value="HIGH">HIGH</option>
+                            <option value="MEDIUM">MEDIUM</option>
+                            <option value="LOW">LOW</option>
+                        </select>
+                        <span class="m3-table-count" data-table-count="true">
+                            {redactedSecrets.length} finding(s)
+                        </span>
+                    </div>
+
+                    <div class="m3-findings-stack">
+                        {redactedSecrets.map((sec: any, idx: number) => {
+                            const searchText = `${sec.rule_id} ${sec.file_source} ${sec.context_scope} ${sec.message}`.toLowerCase();
+                            const initialHide =
+                                (defaultSecretScope === 'prod' && sec.scope_bucket !== 'prod') ||
+                                idx >= PAGE_SIZE;
+                            return (
+                                <article
+                                    class="m3-finding-row"
+                                    data-paged-row="true"
+                                    data-row-severity={sec.severity}
+                                    data-row-scope={sec.scope_bucket}
+                                    data-row-search={searchText}
+                                    hidden={initialHide}
+                                >
+                                    <div class="m3-finding-head">
+                                        <span class={`m3-chip ${getSeverityClass(sec.severity)}`}>
+                                            {sec.severity}
+                                        </span>
+                                        <span class={`m3-chip m3-mini-chip ${sec.scope_bucket === 'prod' ? 'm3-chip-tonal-warning' : 'm3-chip-tonal-secondary'}`}>
+                                            {sec.context_scope}
+                                        </span>
+                                        <code class="m3-rule-id">{sec.rule_id}</code>
+                                        <code class="m3-file-loc">
+                                            {sec.file_source}:{sec.start_line}
+                                        </code>
+                                    </div>
+                                    {sec.message && <p class="m3-finding-msg">{sec.message}</p>}
+                                    <pre class="m3-redacted-snippet"><code>{sec.redacted_snippet}</code></pre>
+                                </article>
+                            );
+                        })}
+                    </div>
+
+                    <div class="m3-pagination-bar" data-pagination-wrap="true">
+                        <button type="button" class="m3-page-btn" data-page-prev="true">Previous</button>
+                        <span class="m3-page-info" data-page-info="true" />
+                        <button type="button" class="m3-page-btn" data-page-next="true">Next</button>
+                    </div>
+                </>
+            )}
+        </section>
+
+        <section
+            class="m3-card-elevated m3-sarif-overlay-section"
+            data-paged-table="sarif"
+            data-page-size={PAGE_SIZE}
+        >
+            <header class="m3-diagram-toolbar">
+                <div class="m3-section-header">
+                    <span class="material-symbols-outlined" aria-hidden="true">layers</span>
+                    <h4>External SARIF Overlay (Bring-Your-Own-Scanner)</h4>
                 </div>
+                <div class="m3-heatmap-summary-chips">
+                    {overlayTools.map((tool) => (
+                        <span class="m3-chip m3-chip-tonal-tertiary">{tool}</span>
+                    ))}
+                    <span class={`m3-chip ${externalSarifFindings.length > 0 ? 'm3-chip-tonal-warning' : 'm3-chip-tonal-secondary'}`}>
+                        {externalSarifFindings.length} Finding(s)
+                    </span>
+                </div>
+            </header>
+
+            {externalSarifFindings.length === 0 ? (
+                <p class="m3-empty-note">
+                    No external SARIF scanner overlays ingested. Pass <code>--ingest-sarif &lt;file.sarif&gt;</code> to map Semgrep, CodeQL, Trivy, or Snyk findings onto architectural components and blast-radius hubs.
+                </p>
+            ) : (
+                <>
+                    <div class="m3-table-controls">
+                        <input
+                            type="search"
+                            class="m3-table-search"
+                            data-table-search="true"
+                            placeholder="Search tool, rule ID, component, file..."
+                            aria-label="Search external SARIF findings"
+                        />
+                        <select class="m3-table-select" data-table-severity="true" aria-label="Filter external SARIF findings by severity">
+                            <option value="all">All Severities</option>
+                            <option value="CRITICAL">CRITICAL</option>
+                            <option value="HIGH">HIGH</option>
+                            <option value="MEDIUM">MEDIUM</option>
+                            <option value="LOW">LOW</option>
+                        </select>
+                        <span class="m3-table-count" data-table-count="true">
+                            {externalSarifFindings.length} finding(s)
+                        </span>
+                    </div>
+
+                    <div class="m3-table-surface">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Tool</th>
+                                    <th>Severity</th>
+                                    <th>Rule ID</th>
+                                    <th>Mapped Component</th>
+                                    <th>Layer</th>
+                                    <th>Blast Radius</th>
+                                    <th>Location / Message</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {externalSarifFindings.map((ef: any, idx: number) => {
+                                    const searchText = `${ef.source_tool} ${ef.rule_id} ${ef.mapped_component} ${ef.mapped_layer} ${ef.file_source} ${ef.message}`.toLowerCase();
+                                    return (
+                                        <tr
+                                            data-paged-row="true"
+                                            data-row-severity={ef.severity}
+                                            data-row-search={searchText}
+                                            hidden={idx >= PAGE_SIZE}
+                                        >
+                                            <td><span class="m3-chip m3-mini-chip">{ef.source_tool}</span></td>
+                                            <td>
+                                                <span class={`m3-chip ${getSeverityClass(ef.severity)}`}>
+                                                    {ef.severity}
+                                                </span>
+                                            </td>
+                                            <td><code>{ef.rule_id}</code></td>
+                                            <td>{ef.mapped_component || '—'}</td>
+                                            <td><span class="m3-chip m3-mini-chip">{ef.mapped_layer || 'UNKNOWN'}</span></td>
+                                            <td class="m3-mono-cell">{ef.blast_radius}</td>
+                                            <td class="m3-vuln-summary">
+                                                {ef.file_source && (
+                                                    <div><code>{ef.file_source}:{ef.start_line}</code></div>
+                                                )}
+                                                <span>{ef.message || '—'}</span>
+                                            </td>
+                                        </tr>
+                                    );
+                                })}
+                            </tbody>
+                        </table>
+                    </div>
+
+                    {externalSarifFindings.length > PAGE_SIZE && (
+                        <div class="m3-pagination-bar">
+                            <button type="button" class="m3-page-btn" data-page-prev="true">Previous</button>
+                            <span class="m3-page-info" data-page-info="true" />
+                            <button type="button" class="m3-page-btn" data-page-next="true">Next</button>
+                        </div>
+                    )}
+                </>
             )}
         </section>
 
@@ -723,15 +1278,15 @@ const analyzeCmd = 'atruss analyze-code --path . --format sarif --exports-dir ex
                             {codeToCloudEdges.slice(0, 30).map((edge: any) => (
                                 <div class="m3-c2c-row">
                                     <span class="m3-c2c-node">
-                                        <strong>{edge.source}</strong>
-                                        <small>({edge.source_type})</small>
+                                        <strong>{edge.source_component || edge.source}</strong>
+                                        <small>({edge.source_type || 'component'})</small>
                                     </span>
                                     <span class="m3-chip m3-chip-tonal-tertiary m3-c2c-rel">
-                                        {edge.relationship}
+                                        {edge.relationship || edge.edge_type}
                                     </span>
                                     <span class="m3-c2c-node">
-                                        <strong>{edge.target}</strong>
-                                        <small>({edge.target_type})</small>
+                                        <strong>{edge.repo_scoped_target || edge.target_resource || edge.target}</strong>
+                                        <small>({edge.target_type || 'resource'})</small>
                                     </span>
                                 </div>
                             ))}
@@ -742,6 +1297,109 @@ const analyzeCmd = 'atruss analyze-code --path . --format sarif --exports-dir ex
         </section>
     </div>
 )}
+
+<script>
+    function initPagedTables() {
+        document.querySelectorAll<HTMLElement>('[data-paged-table]').forEach((section) => {
+            if (section.dataset.pagedBound === 'true') return;
+            section.dataset.pagedBound = 'true';
+
+            const pageSize = Math.max(1, Number(section.dataset.pageSize || 25));
+            const rows = Array.from(section.querySelectorAll<HTMLElement>('[data-paged-row]'));
+            if (rows.length === 0) return;
+
+            const searchInput = section.querySelector<HTMLInputElement>('[data-table-search]');
+            const sevSelect = section.querySelector<HTMLSelectElement>('[data-table-severity]');
+            const scopeBtns = Array.from(section.querySelectorAll<HTMLButtonElement>('[data-scope-filter]'));
+            const prevBtn = section.querySelector<HTMLButtonElement>('[data-page-prev]');
+            const nextBtn = section.querySelector<HTMLButtonElement>('[data-page-next]');
+            const pageInfo = section.querySelector<HTMLElement>('[data-page-info]');
+            const countEl = section.querySelector<HTMLElement>('[data-table-count]');
+            const pageWrap = section.querySelector<HTMLElement>('.m3-pagination-bar');
+
+            let currentPage = 1;
+            let activeScope = section.dataset.defaultScope || 'all';
+
+            const renderPage = () => {
+                const q = (searchInput?.value || '').trim().toLowerCase();
+                const sev = sevSelect?.value || 'all';
+
+                const matched = rows.filter((row) => {
+                    const rowScope = row.dataset.rowScope || 'all';
+                    const matchScope = activeScope === 'all' || rowScope === activeScope;
+                    const matchSev = sev === 'all' || (row.dataset.rowSeverity || '').toUpperCase() === sev;
+                    const matchQuery = !q || (row.dataset.rowSearch || '').includes(q);
+                    return matchScope && matchSev && matchQuery;
+                });
+
+                const totalPages = Math.max(1, Math.ceil(matched.length / pageSize));
+                if (currentPage > totalPages) currentPage = totalPages;
+                if (currentPage < 1) currentPage = 1;
+
+                const start = (currentPage - 1) * pageSize;
+                const end = start + pageSize;
+                const visibleSet = new Set(matched.slice(start, end));
+
+                rows.forEach((row) => {
+                    row.hidden = !visibleSet.has(row);
+                });
+
+                if (countEl) {
+                    countEl.textContent = `${matched.length} matching (of ${rows.length})`;
+                }
+                if (pageInfo) {
+                    pageInfo.textContent = `Page ${currentPage} of ${totalPages}`;
+                }
+                if (prevBtn) prevBtn.disabled = currentPage <= 1;
+                if (nextBtn) nextBtn.disabled = currentPage >= totalPages;
+                if (pageWrap) {
+                    pageWrap.hidden = matched.length <= pageSize;
+                }
+            };
+
+            if (searchInput) {
+                searchInput.addEventListener('input', () => {
+                    currentPage = 1;
+                    renderPage();
+                });
+            }
+            if (sevSelect) {
+                sevSelect.addEventListener('change', () => {
+                    currentPage = 1;
+                    renderPage();
+                });
+            }
+            scopeBtns.forEach((btn) => {
+                btn.addEventListener('click', () => {
+                    activeScope = btn.dataset.scopeFilter || 'all';
+                    scopeBtns.forEach((b) => b.classList.toggle('is-active', b === btn));
+                    currentPage = 1;
+                    renderPage();
+                });
+            });
+            if (prevBtn) {
+                prevBtn.addEventListener('click', () => {
+                    if (currentPage > 1) {
+                        currentPage -= 1;
+                        renderPage();
+                    }
+                });
+            }
+            if (nextBtn) {
+                nextBtn.addEventListener('click', () => {
+                    currentPage += 1;
+                    renderPage();
+                });
+            }
+
+            renderPage();
+        });
+    }
+
+    document.addEventListener('DOMContentLoaded', initPagedTables);
+    document.addEventListener('astro:page-load', initPagedTables);
+    document.addEventListener('atruss:tab-activated', initPagedTables);
+</script>
 
 <style>
     .m3-scorecard-shell {
@@ -803,10 +1461,13 @@ const analyzeCmd = 'atruss analyze-code --path . --format sarif --exports-dir ex
 
     .m3-baseline-card,
     .m3-scorecard-hero,
+    .m3-hotspots-section,
     .m3-heatmap-section,
+    .m3-agentic-section,
     .m3-fitness-section,
     .m3-supplychain-section,
     .m3-secrets-section,
+    .m3-sarif-overlay-section,
     .m3-traceability-section {
         padding: 1.25rem;
     }
@@ -835,6 +1496,30 @@ const analyzeCmd = 'atruss analyze-code --path . --format sarif --exports-dir ex
         margin: 0 !important;
     }
 
+    .m3-scorecard-label-row {
+        display: flex;
+        align-items: center;
+        gap: 0.45rem;
+        flex-wrap: wrap;
+    }
+
+    .m3-schema-pill {
+        font-family: var(--md-ref-typeface-mono);
+        font-size: 0.65rem;
+        font-weight: 700;
+        padding: 0.1rem 0.45rem;
+        border-radius: var(--md-sys-shape-corner-full);
+        background-color: var(--md-sys-color-surface-container-high);
+        color: var(--md-sys-color-on-surface-variant);
+        border: 1px solid var(--md-sys-color-outline-variant);
+    }
+
+    .m3-schema-pill.is-v2 {
+        background-color: var(--md-sys-color-primary-container);
+        color: var(--md-sys-color-on-primary-container);
+        border-color: var(--md-sys-color-primary);
+    }
+
     .m3-scorecard-grade,
     .m3-dim-grade {
         display: inline-flex;
@@ -853,9 +1538,10 @@ const analyzeCmd = 'atruss analyze-code --path . --format sarif --exports-dir ex
     }
 
     .m3-dim-grade {
-        width: 2rem;
+        min-width: 2rem;
         height: 2rem;
-        font-size: 0.95rem;
+        padding: 0 0.35rem;
+        font-size: 0.85rem;
     }
 
     .m3-grade-a {
@@ -881,6 +1567,12 @@ const analyzeCmd = 'atruss analyze-code --path . --format sarif --exports-dir ex
     .m3-grade-f {
         background-color: var(--md-sys-color-error-container);
         color: var(--md-sys-color-on-error-container);
+    }
+
+    .m3-grade-na {
+        background-color: var(--md-sys-color-surface-container-highest);
+        color: var(--md-sys-color-on-surface-variant);
+        border: 1px dashed var(--md-sys-color-outline);
     }
 
     .m3-scorecard-score-line {
@@ -975,6 +1667,82 @@ const analyzeCmd = 'atruss analyze-code --path . --format sarif --exports-dir ex
         stroke-width: 1.5;
     }
 
+    .m3-dims-with-radar {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 0.875rem;
+        align-items: stretch;
+    }
+
+    @media (min-width: 960px) {
+        .m3-dims-with-radar {
+            grid-template-columns: minmax(260px, 300px) 1fr;
+        }
+    }
+
+    .m3-radar-card {
+        padding: 1rem;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 0.5rem;
+        margin: 0 !important;
+    }
+
+    .m3-radar-title {
+        font-family: var(--md-ref-typeface-mono);
+        font-size: 0.76rem;
+        font-weight: 700;
+        color: var(--md-sys-color-on-surface-variant);
+        text-transform: uppercase;
+        letter-spacing: 0.04em;
+    }
+
+    .m3-radar-svg {
+        width: 100%;
+        max-width: 270px;
+        height: auto;
+        display: block;
+    }
+
+    .m3-radar-ring {
+        fill: none;
+        stroke: var(--md-sys-color-outline-variant);
+        stroke-width: 1;
+    }
+
+    .m3-radar-axis {
+        stroke: var(--md-sys-color-outline-variant);
+        stroke-width: 1;
+        stroke-dasharray: 2 2;
+    }
+
+    .m3-radar-area {
+        fill: var(--md-sys-color-primary);
+        fill-opacity: 0.22;
+        stroke: var(--md-sys-color-primary);
+        stroke-width: 2;
+        stroke-linejoin: round;
+    }
+
+    .m3-radar-dot {
+        fill: var(--md-sys-color-primary);
+        stroke: var(--md-sys-color-surface);
+        stroke-width: 1.5;
+    }
+
+    .m3-radar-dot.is-na {
+        fill: var(--md-sys-color-outline);
+    }
+
+    .m3-radar-label {
+        font-family: var(--md-ref-typeface-mono);
+        font-size: 9.5px;
+        fill: var(--md-sys-color-on-surface-variant);
+        font-weight: 600;
+    }
+
     .m3-scorecard-dims-grid {
         display: grid;
         grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
@@ -1005,10 +1773,43 @@ const analyzeCmd = 'atruss analyze-code --path . --format sarif --exports-dir ex
         color: var(--md-sys-color-on-surface);
     }
 
+    .m3-dim-meta-row {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 0.35rem;
+        margin-top: 0.15rem;
+    }
+
     .m3-dim-weight {
-        font-size: 0.75rem;
+        font-size: 0.72rem;
         color: var(--md-sys-color-on-surface-variant);
         font-family: var(--md-ref-typeface-mono);
+    }
+
+    .m3-conf-badge {
+        font-family: var(--md-ref-typeface-mono);
+        font-size: 0.62rem;
+        font-weight: 700;
+        padding: 0.08rem 0.4rem;
+        border-radius: var(--md-sys-shape-corner-full);
+        letter-spacing: 0.03em;
+    }
+
+    .m3-conf-measured {
+        background-color: var(--md-sys-color-success-container);
+        color: var(--md-sys-color-on-success-container);
+    }
+
+    .m3-conf-estimated {
+        background-color: var(--md-sys-color-warning-container);
+        color: var(--md-sys-color-on-warning-container);
+    }
+
+    .m3-conf-unmeasured,
+    .m3-conf-legacy {
+        background-color: var(--md-sys-color-surface-container-highest);
+        color: var(--md-sys-color-on-surface-variant);
     }
 
     .m3-dim-score-row {
@@ -1042,6 +1843,118 @@ const analyzeCmd = 'atruss analyze-code --path . --format sarif --exports-dir ex
         margin: 0 !important;
         font-size: 0.8rem;
         color: var(--md-sys-color-on-surface-variant);
+    }
+
+    .m3-table-controls {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 0.6rem;
+        margin-bottom: 0.85rem;
+    }
+
+    .m3-table-search,
+    .m3-table-select {
+        padding: 0.35rem 0.7rem;
+        border-radius: var(--md-sys-shape-corner-small);
+        border: 1px solid var(--md-sys-color-outline-variant);
+        background-color: var(--md-sys-color-surface-container-high);
+        color: var(--md-sys-color-on-surface);
+        font-size: 0.8rem;
+    }
+
+    .m3-table-search {
+        flex: 1 1 200px;
+        min-width: 180px;
+    }
+
+    .m3-table-count {
+        font-family: var(--md-ref-typeface-mono);
+        font-size: 0.74rem;
+        color: var(--md-sys-color-on-surface-variant);
+        margin-left: auto;
+    }
+
+    .m3-scope-toggle {
+        display: inline-flex;
+        flex-wrap: wrap;
+        gap: 0.25rem;
+    }
+
+    .m3-scope-btn {
+        padding: 0.3rem 0.65rem;
+        border-radius: var(--md-sys-shape-corner-full);
+        border: 1px solid var(--md-sys-color-outline-variant);
+        background-color: var(--md-sys-color-surface-container-high);
+        color: var(--md-sys-color-on-surface-variant);
+        font-size: 0.74rem;
+        font-weight: 600;
+        cursor: pointer;
+    }
+
+    .m3-scope-btn.is-active {
+        background-color: var(--md-sys-color-primary-container);
+        border-color: var(--md-sys-color-primary);
+        color: var(--md-sys-color-on-primary-container);
+    }
+
+    .m3-pagination-bar {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 0.75rem;
+        margin-top: 0.85rem;
+        padding-top: 0.75rem;
+        border-top: 1px solid var(--md-sys-color-outline-variant);
+    }
+
+    .m3-pagination-bar[hidden] {
+        display: none !important;
+    }
+
+    .m3-page-btn {
+        padding: 0.3rem 0.75rem;
+        border-radius: var(--md-sys-shape-corner-small);
+        border: 1px solid var(--md-sys-color-outline-variant);
+        background-color: var(--md-sys-color-surface-container-high);
+        color: var(--md-sys-color-on-surface);
+        font-size: 0.78rem;
+        font-weight: 600;
+        cursor: pointer;
+    }
+
+    .m3-page-btn:disabled {
+        opacity: 0.45;
+        cursor: not-allowed;
+    }
+
+    .m3-page-info {
+        font-family: var(--md-ref-typeface-mono);
+        font-size: 0.76rem;
+        color: var(--md-sys-color-on-surface-variant);
+    }
+
+    .m3-mini-chip {
+        height: 1.35rem;
+        font-size: 0.68rem;
+        font-family: var(--md-ref-typeface-mono);
+    }
+
+    .m3-hydrated-tag {
+        display: inline-block;
+        margin-top: 0.15rem;
+        padding: 0.05rem 0.35rem;
+        border-radius: 4px;
+        font-family: var(--md-ref-typeface-mono);
+        font-size: 0.64rem;
+        background-color: var(--md-sys-color-primary-container);
+        color: var(--md-sys-color-on-primary-container);
+    }
+
+    .m3-signals-cell {
+        font-size: 0.78rem;
+        color: var(--md-sys-color-on-surface-variant);
+        max-width: 240px;
     }
 
     .m3-heatmap-summary-chips {
@@ -1212,6 +2125,11 @@ const analyzeCmd = 'atruss analyze-code --path . --format sarif --exports-dir ex
         gap: 0.45rem;
     }
 
+    .m3-finding-row[hidden],
+    tr[data-paged-row][hidden] {
+        display: none !important;
+    }
+
     .m3-finding-head {
         display: flex;
         flex-wrap: wrap;
@@ -1234,6 +2152,12 @@ const analyzeCmd = 'atruss analyze-code --path . --format sarif --exports-dir ex
     .m3-finding-msg {
         margin: 0 !important;
         font-size: 0.875rem;
+        color: var(--md-sys-color-on-surface-variant);
+    }
+
+    .m3-finding-remediation {
+        margin: 0 !important;
+        font-size: 0.8rem;
         color: var(--md-sys-color-on-surface-variant);
     }
 

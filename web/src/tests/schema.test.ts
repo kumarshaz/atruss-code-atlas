@@ -147,7 +147,37 @@ function testHorizon2OptionalExportSchemas() {
   }
 }
 
+function testCatalogIndexSchema() {
+  const indexPath = path.resolve(process.cwd(), '../exports/latest/catalog-index.json');
+  assert.ok(fs.existsSync(indexPath), `Missing catalog-index.json: ${indexPath}`);
+
+  const index = JSON.parse(fs.readFileSync(indexPath, 'utf8'));
+  assert.ok(typeof index.schema_version === 'string' && index.schema_version.length > 0, 'catalog-index.json must declare schema_version');
+  assert.ok(typeof index.repo_count === 'number' && index.repo_count > 0, 'catalog-index.json must declare positive repo_count');
+  assert.ok(index.summary && typeof index.summary === 'object', 'catalog-index.json must contain summary object');
+  assert.ok(index.repositories && typeof index.repositories === 'object', 'catalog-index.json must contain repositories map');
+
+  const keys = Object.keys(index.repositories);
+  assert.equal(keys.length, index.repo_count, 'catalog-index.json repo_count must match repositories map length');
+
+  const sample = index.repositories[keys[0]];
+  for (const field of [
+    'overall_score',
+    'overall_grade',
+    'security_score',
+    'security_grade',
+    'vuln_count',
+    'fitness_violations',
+  ]) {
+    assert.ok(
+      Object.prototype.hasOwnProperty.call(sample, field),
+      `catalog-index.json sample entry missing field: ${field}`
+    );
+  }
+}
+
 testExportsLatestContracts();
 testHorizon2OptionalExportSchemas();
 testSocialCardMetadataContracts();
+testCatalogIndexSchema();
 console.log('Astro data contract & Horizon 2 schema checks passed.');

@@ -49,20 +49,60 @@ const totalJobs = workflows.reduce(
     0
 );
 
+const OPERATIONAL_RULE_IDS = new Set([
+    'ATRUSS-PIPE-001',
+    'ATRUSS-PIPE-002',
+    'ATRUSS-PIPE-003',
+    'ATRUSS-PIPE-005',
+    'ATRUSS-PIPE-012',
+]);
+const OPERATIONAL_TYPES = new Set([
+    'NO_TEST_GATE',
+    'NO_CACHE',
+    'NO_ARTIFACT_HANDOFF',
+    'SEQUENTIAL_ONLY',
+    'NO_TIMEOUT',
+]);
+
+const classifyFindingCategory = (ap: any): 'Delivery Security' | 'Operational' => {
+    const rawCat = String(ap?.category || '').trim().toLowerCase();
+    if (rawCat.includes('oper')) return 'Operational';
+    if (rawCat.includes('sec')) return 'Delivery Security';
+    const ruleId = String(ap?.rule_id || '').trim().toUpperCase();
+    const type = String(ap?.type || '').trim().toUpperCase();
+    if (OPERATIONAL_RULE_IDS.has(ruleId) || OPERATIONAL_TYPES.has(type)) {
+        return 'Operational';
+    }
+    return 'Delivery Security';
+};
+
 const antiPatterns: any[] = [];
 const crossWorkflowEdges: any[] = [];
 workflows.forEach((wf: any) => {
+    const wfName = wf.name || wf.id || 'workflow';
     if (Array.isArray(wf.anti_patterns)) {
         wf.anti_patterns.forEach((ap: any) => {
-            antiPatterns.push({ ...ap, workflowName: wf.name || wf.id });
+            antiPatterns.push({
+                ...ap,
+                workflowName: wfName,
+                category: classifyFindingCategory(ap),
+                severityNorm: String(ap?.severity || 'LOW').trim().toUpperCase(),
+            });
         });
     }
     if (Array.isArray(wf.cross_workflow_edges)) {
         wf.cross_workflow_edges.forEach((edge: any) => {
-            crossWorkflowEdges.push({ ...edge, workflowName: wf.name || wf.id });
+            crossWorkflowEdges.push({ ...edge, workflowName: wfName });
         });
     }
 });
+
+const deliverySecurityCount = antiPatterns.filter((a) => a.category === 'Delivery Security').length;
+const operationalCount = antiPatterns.filter((a) => a.category === 'Operational').length;
+const criticalCount = antiPatterns.filter((a) => a.severityNorm === 'CRITICAL').length;
+const highCount = antiPatterns.filter((a) => a.severityNorm === 'HIGH').length;
+const mediumCount = antiPatterns.filter((a) => a.severityNorm === 'MEDIUM').length;
+const lowCount = antiPatterns.filter((a) => a.severityNorm === 'LOW').length;
 
 const classifyWorkflowCategory = (name: string, triggers: string[] = []): string => {
     const hay = `${name} ${triggers.join(' ')}`.toLowerCase();
@@ -73,11 +113,29 @@ const classifyWorkflowCategory = (name: string, triggers: string[] = []): string
     return 'Automation & Other';
 };
 
+const SEVERITY_ORDER: Record<string, number> = {
+    '': 0,
+    LOW: 1,
+    MEDIUM: 2,
+    HIGH: 3,
+    CRITICAL: 4,
+};
+
 const clientPayload = {
     repoLabel: `${org}/${repo_name}`,
+    crossWorkflowEdges: crossWorkflowEdges.map((edge: any) => ({
+        source_workflow: String(edge.source_workflow || edge.workflowName || 'workflow'),
+        source_job: String(edge.source_job || ''),
+        target_workflow: String(edge.target_workflow || 'target'),
+        edge_type: String(edge.edge_type || 'workflow_call'),
+    })),
     workflows: workflows.map((wf: any, idx: number) => {
         const triggers = Array.isArray(wf.triggers) ? wf.triggers.map(String) : [];
         const name = String(wf.name || wf.id || `Workflow ${idx + 1}`);
+        const wfFindings = Array.isArray(wf.anti_patterns) ? wf.anti_patterns : [];
+        const blastScore = Number(
+            wf?.blast_radius?.score ?? wf?.blast_radius?.fan_out ?? wf?.blast_radius?.count ?? 0
+        );
         const jobs = Array.isArray(wf.jobs)
             ? wf.jobs.map((j: any) => ({
                   id: String(j.id || j.name || 'job'),
@@ -85,15 +143,34 @@ const clientPayload = {
                   runner: String(j.runner || 'ubuntu-latest'),
                   needs: Array.isArray(j.needs) ? j.needs.map(String) : [],
                   steps: Number(j.steps_count || 0),
+                  riskScore: Number(j.blast_radius_score ?? j.risk_score ?? 0),
               }))
             : [];
+        let maxSeverity = '';
+        for (const ap of wfFindings) {
+            const sev = String(ap?.severity || 'LOW').trim().toUpperCase();
+            if ((SEVERITY_ORDER[sev] || 0) > (SEVERITY_ORDER[maxSeverity] || 0)) {
+                maxSeverity = sev;
+            }
+        }
         return {
             index: idx,
             name,
+            path: String(wf.path || ''),
             category: classifyWorkflowCategory(name, triggers),
             triggers,
             jobs,
-            antiPatternCount: Array.isArray(wf.anti_patterns) ? wf.anti_patterns.length : 0,
+            antiPatternCount: wfFindings.length,
+            maxSeverity,
+            blastScore,
+            findings: wfFindings.map((ap: any) => ({
+                rule_id: String(ap?.rule_id || ''),
+                type: String(ap?.type || ''),
+                severity: String(ap?.severity || 'LOW').trim().toUpperCase(),
+                category: classifyFindingCategory(ap),
+                message: String(ap?.message || ''),
+                job_id: String(ap?.job_id || ap?.target_job || ''),
+            })),
         };
     }),
 };
@@ -109,6 +186,8 @@ const defaultPipelineTitle =
         : clientPayload.workflows.length > 5 && distinctCategories.size > 1
           ? `${org}/${repo_name} — Pipeline Categories Overview`
           : `${org}/${repo_name} — Workflow Hierarchy Overview`;
+const crossDagTitle = `${org}/${repo_name} — Cross-Workflow Dependency DAG`;
+const showCrossDagCard = crossWorkflowEdges.length > 0;
 ---
 
 {showEmptyState ? (
@@ -226,6 +305,12 @@ const defaultPipelineTitle =
                     : 'Top-down (TD) job execution DAG.'}
             </div>
 
+            <div class="m3-job-legend" aria-label="Job severity legend">
+                <span class="m3-job-legend-item m3-jl-crit"><span class="m3-jl-dot" />Critical / High Security</span>
+                <span class="m3-job-legend-item m3-jl-warn"><span class="m3-jl-dot" />Operational / Warning</span>
+                <span class="m3-job-legend-item m3-jl-ok"><span class="m3-jl-dot" />No Direct Findings</span>
+            </div>
+
             <div class="m3-diagram-viewport">
                 <div class="m3-diagram-canvas" data-pipeline-canvas="true" data-zoom-target="true">
                     <p class="m3-diagram-loading">Rendering workflow DAG...</p>
@@ -264,21 +349,157 @@ const defaultPipelineTitle =
             </span>
         </div>
 
-        {antiPatterns.length > 0 && (
-            <section class="m3-card-elevated m3-findings-card">
-                <header class="m3-section-header">
-                    <span class="material-symbols-outlined" aria-hidden="true">policy_alert</span>
-                    <h4>Pipeline Anti-Patterns Detected</h4>
+        {showCrossDagCard && (
+            <section
+                class="m3-card-elevated m3-diagram-card"
+                data-pipeline-cross-card="true"
+                data-zoom-container="true"
+                data-zoom-mode="svg"
+                aria-label={crossDagTitle}
+            >
+                <header class="m3-diagram-toolbar">
+                    <div class="m3-section-header">
+                        <span class="material-symbols-outlined" aria-hidden="true">call_split</span>
+                        <h4 data-diagram-title="true">{crossDagTitle}</h4>
+                    </div>
+                    <div class="m3-zoom-controls" role="group" aria-label={`Controls for ${crossDagTitle}`}>
+                        <button type="button" class="m3-zoom-btn" data-zoom-action="out" title="Zoom out">
+                            <span class="material-symbols-outlined" aria-hidden="true">zoom_out</span>
+                        </button>
+                        <span class="m3-zoom-pct" data-zoom-label="true">100%</span>
+                        <button type="button" class="m3-zoom-btn" data-zoom-action="in" title="Zoom in">
+                            <span class="material-symbols-outlined" aria-hidden="true">zoom_in</span>
+                        </button>
+                        <button type="button" class="m3-zoom-btn" data-zoom-action="reset" title="Reset zoom">
+                            <span class="material-symbols-outlined" aria-hidden="true">restart_alt</span>
+                        </button>
+                        <button
+                            type="button"
+                            class="m3-zoom-btn"
+                            data-export-format="svg"
+                            title={`Download SVG: ${crossDagTitle}`}
+                            aria-label={`Download SVG: ${crossDagTitle}`}
+                        >
+                            <span class="material-symbols-outlined" aria-hidden="true">download</span>
+                        </button>
+                        <button
+                            type="button"
+                            class="m3-zoom-btn"
+                            data-export-format="png"
+                            title={`Download high-resolution PNG: ${crossDagTitle}`}
+                            aria-label={`Download high-resolution PNG: ${crossDagTitle}`}
+                        >
+                            <span class="material-symbols-outlined" aria-hidden="true">image</span>
+                        </button>
+                        <button
+                            type="button"
+                            class="m3-zoom-btn"
+                            data-expand-toggle="true"
+                            aria-expanded="false"
+                            title="Open diagram in fullscreen lightbox"
+                            aria-label="Open diagram in fullscreen lightbox"
+                        >
+                            <span class="material-symbols-outlined" aria-hidden="true">fullscreen</span>
+                        </button>
+                    </div>
                 </header>
+
+                <div class="m3-diagram-hint">
+                    Visualizes <code>workflow_call</code> and <code>workflow_run</code> orchestration edges across {workflows.length} workflow(s).
+                </div>
+
+                <div class="m3-diagram-viewport">
+                    <div class="m3-diagram-canvas" data-pipeline-cross-canvas="true" data-zoom-target="true">
+                        <p class="m3-diagram-loading">Rendering cross-workflow DAG...</p>
+                    </div>
+                </div>
+            </section>
+        )}
+
+        {antiPatterns.length > 0 && (
+            <section class="m3-card-elevated m3-findings-card" data-pipeline-findings-root="true">
+                <header class="m3-diagram-toolbar">
+                    <div class="m3-section-header">
+                        <span class="material-symbols-outlined" aria-hidden="true">policy_alert</span>
+                        <h4>Pipeline Anti-Patterns Detected</h4>
+                    </div>
+                    <span class="m3-findings-count" data-pipeline-findings-count="true">
+                        Showing {antiPatterns.length} of {antiPatterns.length} finding(s)
+                    </span>
+                </header>
+
+                <div class="m3-findings-filters">
+                    <div class="m3-filter-group" role="group" aria-label="Filter pipeline findings by category">
+                        <span class="m3-filter-label">Category:</span>
+                        <button type="button" class="m3-filter-pill is-active" data-pipe-cat="all">
+                            All ({antiPatterns.length})
+                        </button>
+                        <button type="button" class="m3-filter-pill" data-pipe-cat="Delivery Security">
+                            Delivery Security ({deliverySecurityCount})
+                        </button>
+                        <button type="button" class="m3-filter-pill" data-pipe-cat="Operational">
+                            Operational ({operationalCount})
+                        </button>
+                    </div>
+
+                    <div class="m3-filter-group" role="group" aria-label="Filter pipeline findings by severity">
+                        <span class="m3-filter-label">Severity:</span>
+                        <button type="button" class="m3-filter-pill is-active" data-pipe-sev="all">All</button>
+                        <button type="button" class="m3-filter-pill" data-pipe-sev="CRITICAL">
+                            CRITICAL ({criticalCount})
+                        </button>
+                        <button type="button" class="m3-filter-pill" data-pipe-sev="HIGH">
+                            HIGH ({highCount})
+                        </button>
+                        <button type="button" class="m3-filter-pill" data-pipe-sev="MEDIUM">
+                            MEDIUM ({mediumCount})
+                        </button>
+                        <button type="button" class="m3-filter-pill" data-pipe-sev="LOW">
+                            LOW ({lowCount})
+                        </button>
+                    </div>
+                </div>
+
                 <div class="m3-findings-list">
                     {antiPatterns.map((ap) => (
-                        <AntiPatternBadge
-                            type={ap.type || 'UNKNOWN_PATTERN'}
-                            severity={ap.severity || 'LOW'}
-                            message={`[${ap.workflowName}] ${ap.message || ''}`}
-                        />
+                        <div
+                            class="m3-finding-wrapper"
+                            data-finding-category={ap.category}
+                            data-finding-severity={ap.severityNorm}
+                        >
+                            <div class="m3-finding-meta-strip">
+                                <span
+                                    class={`m3-chip m3-cat-chip ${
+                                        ap.category === 'Delivery Security'
+                                            ? 'm3-chip-tonal-error'
+                                            : 'm3-chip-tonal-secondary'
+                                    }`}
+                                >
+                                    {ap.category}
+                                </span>
+                                {ap.rule_id && <code class="m3-rule-code">{ap.rule_id}</code>}
+                                {ap.file_source && (
+                                    <code class="m3-loc-code">
+                                        {ap.file_source}:{ap.start_line || 1}
+                                    </code>
+                                )}
+                            </div>
+                            <AntiPatternBadge
+                                type={ap.type || 'UNKNOWN_PATTERN'}
+                                severity={ap.severityNorm}
+                                message={`[${ap.workflowName}] ${ap.message || ''}`}
+                            />
+                            {ap.remediation && (
+                                <p class="m3-finding-remediation">
+                                    <strong>Remediation:</strong> {ap.remediation}
+                                </p>
+                            )}
+                        </div>
                     ))}
                 </div>
+                <p class="m3-filter-empty" data-pipeline-findings-empty="true" hidden>
+                    No pipeline findings match the selected category and severity filters.
+                </p>
             </section>
         )}
 
@@ -289,13 +510,14 @@ const defaultPipelineTitle =
                     <h4>Cross-Workflow Triggers &amp; Reusable Calls</h4>
                 </header>
                 <div class="m3-cross-wf-grid">
-                    {crossWorkflowEdges.slice(0, 20).map((edge) => (
+                    {crossWorkflowEdges.slice(0, 24).map((edge) => (
                         <article class="m3-cross-wf-item">
                             <span class="m3-chip m3-chip-tonal-tertiary m3-cross-wf-type">
                                 {edge.edge_type || 'workflow_call'}
                             </span>
                             <code>
-                                {edge.source_workflow || edge.workflowName} → {edge.target_workflow}
+                                {edge.source_workflow || edge.workflowName}
+                                {edge.source_job ? `#${edge.source_job}` : ''} → {edge.target_workflow}
                             </code>
                         </article>
                     ))}
@@ -319,6 +541,22 @@ const defaultPipelineTitle =
         safeLabel,
         syncDiagramCardTitle,
     } from '../lib/mermaid-client';
+
+    function getJobClassDefs(): string[] {
+        const isDark = document.documentElement.getAttribute('data-theme') !== 'light';
+        if (isDark) {
+            return [
+                '  classDef jobCrit fill:#93000a,stroke:#ffb4ab,stroke-width:2px,color:#ffdad6,font-weight:600',
+                '  classDef jobWarn fill:#4e3400,stroke:#f6be6b,stroke-width:1.5px,color:#ffdfad',
+                '  classDef jobOk fill:#0f3822,stroke:#8bd99b,stroke-width:1px,color:#c8f7d2',
+            ];
+        }
+        return [
+            '  classDef jobCrit fill:#fee2e2,stroke:#b91c1c,stroke-width:2px,color:#7f1d1d,font-weight:600',
+            '  classDef jobWarn fill:#fef3c7,stroke:#b45309,stroke-width:1.5px,color:#78350f',
+            '  classDef jobOk fill:#dcfce7,stroke:#15803d,stroke-width:1px,color:#14532d',
+        ];
+    }
 
     function buildOverviewGraph(
         payload: any,
@@ -367,7 +605,6 @@ const defaultPipelineTitle =
             return { graphDef: lines.join('\n'), catNames };
         }
 
-        // Large multi-workflow repos: show clean top-level Category tree first so overview stays tall & readable
         if (!filterCategory && wfs.length > 5 && sortedCats.length > 1) {
             sortedCats.forEach(([catName, items], cIdx) => {
                 const catId = `cat_${cIdx}_node`;
@@ -386,7 +623,12 @@ const defaultPipelineTitle =
         const emitWorkflowNode = (wf: any, parentNodeId: string) => {
             const wfId = `wf_${wf.index}_node`;
             const alertTag = wf.antiPatternCount > 0 ? ` · ${wf.antiPatternCount} alerts` : '';
-            const cls = wf.antiPatternCount > 0 ? ':::atlasAlert' : ':::atlasWorkflow';
+            const cls =
+                wf.maxSeverity === 'CRITICAL' || wf.maxSeverity === 'HIGH'
+                    ? ':::atlasAlert'
+                    : wf.antiPatternCount > 0
+                      ? ':::atlasCategory'
+                      : ':::atlasWorkflow';
             lines.push(`  ${wfId}["${safeLabel(wf.name)} (${wf.jobs.length} jobs${alertTag})"]${cls}`);
             lines.push(`  ${parentNodeId} --> ${wfId}`);
         };
@@ -400,7 +642,6 @@ const defaultPipelineTitle =
             if (slice.length <= 4) {
                 slice.forEach((wf: any) => emitWorkflowNode(wf, catId));
             } else {
-                // Chunk workflows into rows of 3 stacked vertically so wide horizontal sprawl cannot happen
                 let prevBatchId = catId;
                 for (let i = 0; i < slice.length; i += 3) {
                     const batch = slice.slice(i, i + 3);
@@ -425,6 +666,36 @@ const defaultPipelineTitle =
         return { graphDef: lines.join('\n'), catNames };
     }
 
+    function classifyJobNodeStyle(job: any, wfFindings: any[]): { cls: string; tag: string } {
+        const jIdLow = String(job.id || '').toLowerCase();
+        const jNameLow = String(job.name || '').toLowerCase();
+        const matched = wfFindings.filter((f: any) => {
+            const fJob = String(f.job_id || '').toLowerCase();
+            if (fJob && (fJob === jIdLow || fJob === jNameLow)) return true;
+            const msg = String(f.message || '').toLowerCase();
+            if (jIdLow.length >= 3 && msg.includes(jIdLow)) return true;
+            if (jNameLow.length >= 3 && jNameLow !== jIdLow && msg.includes(jNameLow)) return true;
+            return false;
+        });
+
+        if (matched.length === 0) {
+            if (Number(job.riskScore || 0) >= 70) return { cls: 'jobCrit', tag: ' · HIGH RISK' };
+            if (Number(job.riskScore || 0) >= 40) return { cls: 'jobWarn', tag: ' · ELEVATED' };
+            return { cls: 'jobOk', tag: '' };
+        }
+
+        const hasCrit = matched.some(
+            (m: any) =>
+                m.category === 'Delivery Security' &&
+                (m.severity === 'CRITICAL' || m.severity === 'HIGH')
+        );
+        if (hasCrit) {
+            const sevLabel = matched.some((m: any) => m.severity === 'CRITICAL') ? 'CRIT' : 'HIGH';
+            return { cls: 'jobCrit', tag: ` · ${sevLabel} (${matched.length})` };
+        }
+        return { cls: 'jobWarn', tag: ` · WARN (${matched.length})` };
+    }
+
     function buildWorkflowGraph(wf: any, repoLabel?: string): string {
         const cleanRepo = String(repoLabel || '')
             .replace(/[\r\n]+/g, ' ')
@@ -436,7 +707,12 @@ const defaultPipelineTitle =
             ? `${cleanRepo} — ${cleanWf} Job Dependency DAG`
             : `${cleanWf} Job Dependency DAG`;
 
-        const lines = ['flowchart TD', `  %% title: ${titleText}`, ...getMermaidClassDefs()];
+        const lines = [
+            'flowchart TD',
+            `  %% title: ${titleText}`,
+            ...getMermaidClassDefs(),
+            ...getJobClassDefs(),
+        ];
         if (!wf) {
             lines.push('  empty["Workflow Not Found"]:::atlasMore');
             return lines.join('\n');
@@ -446,7 +722,14 @@ const defaultPipelineTitle =
             Array.isArray(wf.triggers) && wf.triggers.length > 0
                 ? wf.triggers.slice(0, 3).join(', ')
                 : 'manual / default';
-        lines.push(`  wf_trigger(["${safeLabel(wf.name)} · on: ${safeLabel(trigLabel)}"]):::atlasRoot`);
+        const wfFindings = Array.isArray(wf.findings) ? wf.findings : [];
+        const alertNote =
+            wf.antiPatternCount > 0 ? ` · ${wf.antiPatternCount} finding(s)` : '';
+        const rootCls =
+            wf.maxSeverity === 'CRITICAL' || wf.maxSeverity === 'HIGH' ? 'atlasAlert' : 'atlasRoot';
+        lines.push(
+            `  wf_trigger(["${safeLabel(wf.name)} · on: ${safeLabel(trigLabel)}${alertNote}"]):::${rootCls}`
+        );
 
         const jobs = Array.isArray(wf.jobs) ? wf.jobs : [];
         if (jobs.length === 0) {
@@ -463,8 +746,9 @@ const defaultPipelineTitle =
             const jobId = `job_${safeId(job.id)}`;
             declared.add(jobId);
             const stepsInfo = job.steps > 0 ? `, ${job.steps} steps` : '';
+            const st = classifyJobNodeStyle(job, wfFindings);
             lines.push(
-                `  ${jobId}["${safeLabel(job.name)} (${safeLabel(job.runner)}${stepsInfo})"]:::atlasJob`
+                `  ${jobId}["${safeLabel(job.name)} (${safeLabel(job.runner)}${stepsInfo}${safeLabel(st.tag)})"]:::${st.cls}`
             );
         }
 
@@ -484,7 +768,6 @@ const defaultPipelineTitle =
             }
         }
 
-        // Organize large unlinked root fan-outs into balanced vertical tiers so TD diagrams never turn into wide strips
         if (rootJobs.length <= 5) {
             for (const rj of rootJobs) {
                 lines.push(`  wf_trigger --> ${rj}`);
@@ -513,6 +796,102 @@ const defaultPipelineTitle =
         return lines.join('\n');
     }
 
+    function buildCrossWorkflowDag(payload: any): string {
+        const cleanRepo = String(payload?.repoLabel || 'Repository')
+            .replace(/[\r\n]+/g, ' ')
+            .trim();
+        const edges = Array.isArray(payload?.crossWorkflowEdges) ? payload.crossWorkflowEdges : [];
+        const lines = [
+            'flowchart TD',
+            `  %% title: ${cleanRepo} — Cross-Workflow Dependency DAG`,
+            ...getMermaidClassDefs(),
+        ];
+
+        if (edges.length === 0) {
+            lines.push('  cwe_empty["No Cross-Workflow Edges Detected"]:::atlasMore');
+            return lines.join('\n');
+        }
+
+        const shortWf = (raw: string) => {
+            const clean = String(raw || '').trim();
+            const parts = clean.split('/');
+            return parts.length > 2 ? `${parts[0]}/…/${parts[parts.length - 1]}` : clean;
+        };
+
+        const slice = edges.slice(0, 24);
+        const declaredNodes = new Set<string>();
+        const declaredEdges = new Set<string>();
+
+        for (const edge of slice) {
+            const srcRaw = String(edge.source_workflow || 'workflow');
+            const dstRaw = String(edge.target_workflow || 'target');
+            const relRaw = String(edge.edge_type || 'workflow_call');
+            const jobNote = edge.source_job ? ` (${edge.source_job})` : '';
+
+            const srcId = `xwf_${safeId(srcRaw)}`;
+            const dstId = `xwf_${safeId(dstRaw)}`;
+
+            if (!declaredNodes.has(srcId)) {
+                declaredNodes.add(srcId);
+                lines.push(`  ${srcId}["${safeLabel(shortWf(srcRaw))}"]:::atlasWorkflow`);
+            }
+            if (!declaredNodes.has(dstId)) {
+                declaredNodes.add(dstId);
+                const isExternal = !dstRaw.startsWith('.github/') && dstRaw.includes('/');
+                const cls = isExternal ? 'atlasCategory' : 'atlasTarget';
+                lines.push(`  ${dstId}["${safeLabel(shortWf(dstRaw))}"]:::${cls}`);
+            }
+
+            const key = `${srcId}|${relRaw}${jobNote}|${dstId}`;
+            if (!declaredEdges.has(key)) {
+                declaredEdges.add(key);
+                lines.push(`  ${srcId} -->|"${safeLabel(relRaw + jobNote)}"| ${dstId}`);
+            }
+        }
+
+        if (edges.length > slice.length) {
+            lines.push(`  xwf_more["+${edges.length - slice.length} more edge(s)"]:::atlasMore`);
+        }
+
+        return lines.join('\n');
+    }
+
+    async function renderCrossWorkflowCard(root: HTMLElement): Promise<void> {
+        if (root.closest('[hidden]')) return;
+        const crossCard = root.querySelector<HTMLElement>('[data-pipeline-cross-card="true"]');
+        const crossCanvas = root.querySelector<HTMLElement>('[data-pipeline-cross-canvas="true"]');
+        const payloadScript = root.querySelector<HTMLScriptElement>('[data-pipeline-payload]');
+        if (!crossCard || !crossCanvas || !payloadScript) return;
+
+        let payload: any;
+        try {
+            payload = JSON.parse(payloadScript.textContent || '{}');
+        } catch {
+            return;
+        }
+
+        const graphDef = buildCrossWorkflowDag(payload);
+        const diagramTitle = resolveDiagramTitle(
+            graphDef,
+            crossCard,
+            0,
+            `${payload.repoLabel || 'Pipeline'} — Cross-Workflow Dependency DAG`
+        );
+        syncDiagramCardTitle(crossCard, diagramTitle);
+        crossCanvas.dataset.diagramSource = graphDef;
+
+        try {
+            const svg = await renderMermaidSvg('pipe-cross-dag', graphDef);
+            crossCanvas.innerHTML = svg;
+            const svgEl = crossCanvas.querySelector('svg');
+            if (svgEl) {
+                finalizeRenderedMermaidSvg(svgEl);
+            }
+        } catch (err) {
+            console.error('Mermaid cross-workflow DAG render failed:', err);
+        }
+    }
+
     async function renderPipelineView(root: HTMLElement) {
         if (root.closest('[hidden]')) return;
 
@@ -537,7 +916,7 @@ const defaultPipelineTitle =
             const idx = Number(mode.slice(3));
             const wf = payload.workflows?.[idx];
             graphDef = buildWorkflowGraph(wf, payload.repoLabel);
-            hintText = `Viewing job dependency DAG for "${wf?.name || 'workflow'}" (flowchart TD).`;
+            hintText = `Viewing job dependency DAG for "${wf?.name || 'workflow'}" (flowchart TD) with finding-severity highlighting.`;
         } else if (mode.startsWith('cat:')) {
             const cat = mode.slice(4);
             const built = buildOverviewGraph(payload, cat);
@@ -584,7 +963,6 @@ const defaultPipelineTitle =
             if (svgEl) {
                 finalizeRenderedMermaidSvg(svgEl);
 
-                // Allow clicking category or workflow nodes inside the SVG to drill down
                 if (!mode.startsWith('wf:')) {
                     svgEl.querySelectorAll<SVGGElement>('.node').forEach((nodeEl) => {
                         const nid = nodeEl.id || nodeEl.getAttribute('data-id') || '';
@@ -614,6 +992,58 @@ const defaultPipelineTitle =
         } catch (err) {
             console.error('Mermaid pipeline render failed:', err);
         }
+
+        renderCrossWorkflowCard(root);
+    }
+
+    function bindPipelineFindingsFilters(scope: ParentNode): void {
+        scope.querySelectorAll<HTMLElement>('[data-pipeline-findings-root="true"]').forEach((box) => {
+            if (box.dataset.filtersBound === 'true') return;
+            box.dataset.filtersBound = 'true';
+
+            let activeCat = 'all';
+            let activeSev = 'all';
+            const rows = Array.from(box.querySelectorAll<HTMLElement>('[data-finding-category]'));
+            const countEl = box.querySelector<HTMLElement>('[data-pipeline-findings-count]');
+            const emptyEl = box.querySelector<HTMLElement>('[data-pipeline-findings-empty]');
+
+            const apply = () => {
+                let visible = 0;
+                rows.forEach((row) => {
+                    const matchCat = activeCat === 'all' || row.dataset.findingCategory === activeCat;
+                    const matchSev = activeSev === 'all' || row.dataset.findingSeverity === activeSev;
+                    const show = matchCat && matchSev;
+                    row.hidden = !show;
+                    if (show) visible += 1;
+                });
+                if (countEl) {
+                    countEl.textContent = `Showing ${visible} of ${rows.length} finding(s)`;
+                }
+                if (emptyEl) {
+                    emptyEl.hidden = visible > 0;
+                }
+            };
+
+            box.querySelectorAll<HTMLButtonElement>('[data-pipe-cat]').forEach((btn) => {
+                btn.addEventListener('click', () => {
+                    activeCat = btn.dataset.pipeCat || 'all';
+                    box.querySelectorAll<HTMLButtonElement>('[data-pipe-cat]').forEach((b) => {
+                        b.classList.toggle('is-active', b === btn);
+                    });
+                    apply();
+                });
+            });
+
+            box.querySelectorAll<HTMLButtonElement>('[data-pipe-sev]').forEach((btn) => {
+                btn.addEventListener('click', () => {
+                    activeSev = btn.dataset.pipeSev || 'all';
+                    box.querySelectorAll<HTMLButtonElement>('[data-pipe-sev]').forEach((b) => {
+                        b.classList.toggle('is-active', b === btn);
+                    });
+                    apply();
+                });
+            });
+        });
     }
 
     function initPipelineRoots(scope: ParentNode = document) {
@@ -650,12 +1080,28 @@ const defaultPipelineTitle =
                             titleTarget.dataset.diagramTitle || 'Workflow Dependency DAG'
                         ),
                 });
+
+                const crossCard = root.querySelector<HTMLElement>('[data-pipeline-cross-card="true"]');
+                const crossCanvas = root.querySelector<HTMLElement>('[data-pipeline-cross-canvas="true"]');
+                if (crossCard && crossCanvas) {
+                    bindDiagramExportButtons(crossCard, {
+                        getSvgContainer: () => crossCanvas,
+                        getSource: () => crossCanvas.dataset.diagramSource,
+                        filenameBase: () =>
+                            buildDiagramFilename(
+                                slug,
+                                crossCard.dataset.diagramTitle || 'Cross-Workflow Dependency DAG'
+                            ),
+                    });
+                }
             }
 
             if (!root.closest('[hidden]')) {
                 renderPipelineView(root);
             }
         });
+
+        bindPipelineFindingsFilters(scope);
     }
 
     const themeObserver = new MutationObserver(() => {
@@ -710,6 +1156,137 @@ const defaultPipelineTitle =
         padding: 1.25rem;
     }
 
+    .m3-job-legend {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.75rem;
+        margin-bottom: 0.65rem;
+        font-family: var(--md-ref-typeface-mono);
+        font-size: 0.72rem;
+        color: var(--md-sys-color-on-surface-variant);
+    }
+
+    .m3-job-legend-item {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.3rem;
+    }
+
+    .m3-jl-dot {
+        width: 0.6rem;
+        height: 0.6rem;
+        border-radius: 3px;
+        display: inline-block;
+    }
+
+    .m3-jl-crit .m3-jl-dot {
+        background-color: #ef4444;
+    }
+
+    .m3-jl-warn .m3-jl-dot {
+        background-color: #f59e0b;
+    }
+
+    .m3-jl-ok .m3-jl-dot {
+        background-color: #22c55e;
+    }
+
+    .m3-findings-count {
+        font-family: var(--md-ref-typeface-mono);
+        font-size: 0.75rem;
+        color: var(--md-sys-color-on-surface-variant);
+    }
+
+    .m3-findings-filters {
+        display: flex;
+        flex-direction: column;
+        gap: 0.6rem;
+        padding: 0.75rem;
+        margin-bottom: 0.875rem;
+        border-radius: var(--md-sys-shape-corner-medium);
+        background-color: var(--md-sys-color-surface-container);
+        border: 1px solid var(--md-sys-color-outline-variant);
+    }
+
+    .m3-filter-group {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 0.4rem;
+    }
+
+    .m3-filter-label {
+        font-family: var(--md-ref-typeface-mono);
+        font-size: 0.74rem;
+        font-weight: 600;
+        color: var(--md-sys-color-on-surface-variant);
+        min-width: 4.5rem;
+    }
+
+    .m3-filter-pill {
+        padding: 0.25rem 0.65rem;
+        border-radius: var(--md-sys-shape-corner-full);
+        border: 1px solid var(--md-sys-color-outline-variant);
+        background-color: var(--md-sys-color-surface-container-high);
+        color: var(--md-sys-color-on-surface-variant);
+        font-size: 0.74rem;
+        font-weight: 600;
+        cursor: pointer;
+    }
+
+    .m3-filter-pill.is-active {
+        background-color: var(--md-sys-color-primary-container);
+        border-color: var(--md-sys-color-primary);
+        color: var(--md-sys-color-on-primary-container);
+    }
+
+    .m3-finding-wrapper {
+        display: flex;
+        flex-direction: column;
+        gap: 0.3rem;
+        padding: 0.65rem;
+        border-radius: var(--md-sys-shape-corner-medium);
+        background-color: var(--md-sys-color-surface-container-low);
+        border: 1px solid var(--md-sys-color-outline-variant);
+    }
+
+    .m3-finding-wrapper[hidden] {
+        display: none !important;
+    }
+
+    .m3-finding-meta-strip {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 0.45rem;
+    }
+
+    .m3-cat-chip {
+        height: 1.35rem;
+        font-size: 0.68rem;
+        font-family: var(--md-ref-typeface-mono);
+    }
+
+    .m3-rule-code,
+    .m3-loc-code {
+        font-family: var(--md-ref-typeface-mono);
+        font-size: 0.72rem;
+        color: var(--md-sys-color-on-surface-variant);
+    }
+
+    .m3-finding-remediation {
+        margin: 0.15rem 0 0 !important;
+        font-size: 0.78rem;
+        color: var(--md-sys-color-on-surface-variant);
+        padding-left: 0.25rem;
+    }
+
+    .m3-filter-empty {
+        margin: 0.75rem 0 0 !important;
+        font-size: 0.85rem;
+        color: var(--md-sys-color-on-surface-variant);
+    }
+
     .m3-cross-wf-grid {
         margin-top: 0.875rem;
         display: grid;
@@ -756,7 +1333,7 @@ const defaultPipelineTitle =
         display: flex;
         flex-direction: column;
         gap: 0.625rem;
-        margin-top: 1rem;
+        margin-top: 0.5rem;
     }
 
     .m3-diagram-toolbar {
@@ -839,7 +1416,7 @@ const defaultPipelineTitle =
     .m3-diagram-hint {
         font-size: 0.8125rem;
         color: var(--md-sys-color-on-surface-variant);
-        margin-bottom: 0.75rem;
+        margin-bottom: 0.55rem;
     }
 
     .m3-diagram-loading {

@@ -1,5 +1,6 @@
 ---
 import { formatScanDate } from '../lib/refresh-cadence';
+import { lookupCatalogRepo } from '../lib/exports-cache';
 
 interface Repo {
     Organization: string;
@@ -32,11 +33,28 @@ const framework = repo.FrameworkType && repo.FrameworkType !== 'Unknown' ? repo.
 const priority = repo.DocumentationPriority || 'P3';
 const hasPipeline = Boolean(repo.HasPipeline);
 const hasDocker = Boolean(repo.HasDockerfile);
-const isHighRisk = (hasDocker && !hasPipeline) || priority === 'P1';
 const isDailyRefresh = Boolean(repo.IsDailyRefresh || repo.RefreshCadence === 'daily');
 const refreshCadence = isDailyRefresh ? 'daily' : 'weekly';
 const shortAnalyzed = formatScanDate(repo.AnalyzedDate, false);
 const fullAnalyzed = formatScanDate(repo.AnalyzedDate, true);
+
+const cat = lookupCatalogRepo(repo.Organization, repo.RepositoryName);
+const overallGrade = (cat?.overall_grade || '').toUpperCase();
+const overallScore = cat ? Number(cat.overall_score.toFixed(1)) : -1;
+const securityGrade = (cat?.security_grade || '').toUpperCase();
+const securityScore = cat ? Number(cat.security_score.toFixed(0)) : -1;
+const vulnCount = cat ? Number(cat.vuln_count) : 0;
+const criticalThreats = cat ? Number(cat.critical_threats) : 0;
+const prodSecrets = cat ? Number(cat.prod_secrets) : 0;
+const fitnessViolations = cat ? Number(cat.fitness_violations) : 0;
+const astEngine = cat ? String(cat.ast_engine || 'fallback').toLowerCase() : 'unknown';
+const isTreeSitter = astEngine === 'tree-sitter';
+
+const isHighRisk =
+    (hasDocker && !hasPipeline) ||
+    priority === 'P1' ||
+    criticalThreats > 0 ||
+    prodSecrets > 0;
 
 // Align with Starlight docsLoader normalized slug rules
 const normalizeSlug = (segment: string) =>
@@ -60,35 +78,51 @@ const getPriorityChipClass = (p: string) => {
     href={href}
     class="m3-repo-card-link"
     data-repo-card="true"
-    data-name={`${repo.Organization}/${repo.RepositoryName} ${language} ${framework} ${repo.TechnologyStack || ''} ${refreshCadence}`.toLowerCase()}
+    data-name={`${repo.Organization}/${repo.RepositoryName} ${language} ${framework} ${repo.TechnologyStack || ''} ${refreshCadence} ${overallGrade ? `grade ${overallGrade}` : ''}`.toLowerCase()}
+    data-repo-key={`${repo.Organization}/${repo.RepositoryName}`.toLowerCase()}
     data-lang={language.toLowerCase()}
     data-pipeline={String(hasPipeline)}
     data-docker={String(hasDocker)}
     data-risk={String(isHighRisk)}
     data-priority={priority}
     data-refresh={refreshCadence}
+    data-grade={overallGrade.toLowerCase()}
+    data-score={String(overallScore)}
+    data-security-score={String(securityScore)}
+    data-vulns={String(vulnCount)}
+    data-ast-engine={astEngine}
 >
     <article class={`m3-card-elevated m3-repo-card ${isDailyRefresh ? 'is-daily-refresh' : 'is-weekly-refresh'}`}>
         <div class="m3-repo-top">
             <div class="m3-repo-header-row">
                 <span class="m3-repo-org">{repo.Organization}</span>
-                {isDailyRefresh ? (
-                    <span
-                        class="m3-cadence-badge is-daily"
-                        title={`Curated Daily Refresh (*) · Last scanned ${fullAnalyzed || 'Latest'}`}
-                    >
-                        <span class="material-symbols-outlined" aria-hidden="true">autorenew</span>
-                        <span>* Daily</span>
-                    </span>
-                ) : (
-                    <span
-                        class="m3-cadence-badge is-weekly"
-                        title={`Weekly Catalog Refresh · Last scanned ${fullAnalyzed || 'Scheduled weekly'}`}
-                    >
-                        <span class="material-symbols-outlined" aria-hidden="true">event_repeat</span>
-                        <span>Weekly</span>
-                    </span>
-                )}
+                <div class="m3-repo-top-badges">
+                    {overallGrade && (
+                        <span
+                            class={`m3-grade-pill is-grade-${overallGrade.toLowerCase()}`}
+                            title={`6-D Scorecard Grade ${overallGrade} (${overallScore}/100)`}
+                        >
+                            {overallGrade} · {overallScore}
+                        </span>
+                    )}
+                    {isDailyRefresh ? (
+                        <span
+                            class="m3-cadence-badge is-daily"
+                            title={`Curated Daily Refresh (*) · Last scanned ${fullAnalyzed || 'Latest'}`}
+                        >
+                            <span class="material-symbols-outlined" aria-hidden="true">autorenew</span>
+                            <span>* Daily</span>
+                        </span>
+                    ) : (
+                        <span
+                            class="m3-cadence-badge is-weekly"
+                            title={`Weekly Catalog Refresh · Last scanned ${fullAnalyzed || 'Scheduled weekly'}`}
+                        >
+                            <span class="material-symbols-outlined" aria-hidden="true">event_repeat</span>
+                            <span>Weekly</span>
+                        </span>
+                    )}
+                </div>
             </div>
             <h4 class="m3-repo-title">
                 {repo.RepositoryName}
@@ -109,7 +143,41 @@ const getPriorityChipClass = (p: string) => {
                 <span class="m3-chip">{framework}</span>
             )}
             <span class={`m3-chip ${getPriorityChipClass(priority)}`}>{priority}</span>
+            {cat && (
+                <span
+                    class={`m3-chip m3-ast-chip ${isTreeSitter ? 'is-cst' : 'is-fallback'}`}
+                    title={isTreeSitter ? 'Parsed with Tree-sitter CST' : 'Parsed with regex/heuristic fallback AST'}
+                >
+                    {isTreeSitter ? 'CST' : 'Fallback'}
+                </span>
+            )}
         </div>
+
+        {cat && (securityScore >= 0 || criticalThreats > 0 || prodSecrets > 0 || fitnessViolations > 0) && (
+            <div class="m3-repo-risk-row" aria-label="Scorecard and risk summary">
+                <span
+                    class={`m3-micro-pill is-grade-${(securityGrade || 'f').toLowerCase()}`}
+                    title={`Security score ${securityScore}/100 (Grade ${securityGrade})`}
+                >
+                    Sec {securityGrade} ({securityScore})
+                </span>
+                {criticalThreats > 0 && (
+                    <span class="m3-micro-pill is-danger" title={`${criticalThreats} critical threat(s)`}>
+                        {criticalThreats} Crit
+                    </span>
+                )}
+                {prodSecrets > 0 && (
+                    <span class="m3-micro-pill is-danger" title={`${prodSecrets} production secret finding(s)`}>
+                        {prodSecrets} Sec
+                    </span>
+                )}
+                {fitnessViolations > 0 && (
+                    <span class="m3-micro-pill is-warn" title={`${fitnessViolations} architecture fitness violation(s)`}>
+                        {fitnessViolations} Fit
+                    </span>
+                )}
+            </div>
+        )}
 
         <footer class="m3-repo-signals" aria-label="Detected platform signals">
             <span class={`m3-signal-pill ${hasPipeline ? 'active' : ''}`} title="CI/CD Pipeline">
@@ -145,12 +213,12 @@ const getPriorityChipClass = (p: string) => {
     }
 
     .m3-repo-card {
-        padding: 1.25rem;
+        padding: 1.15rem;
         height: 100%;
         display: flex;
         flex-direction: column;
         justify-content: space-between;
-        gap: 1rem;
+        gap: 0.75rem;
     }
 
     .m3-repo-card-link:hover .m3-repo-card,
@@ -167,9 +235,16 @@ const getPriorityChipClass = (p: string) => {
         margin-bottom: 0.25rem;
     }
 
+    .m3-repo-top-badges {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.35rem;
+        flex-shrink: 0;
+    }
+
     .m3-repo-org {
         display: block;
-        font-size: 0.75rem;
+        font-size: 0.72rem;
         font-weight: 600;
         letter-spacing: 0.05em;
         text-transform: uppercase;
@@ -190,7 +265,7 @@ const getPriorityChipClass = (p: string) => {
 
     .m3-repo-title {
         margin: 0 !important;
-        font-size: 1.0625rem !important;
+        font-size: 1.05rem !important;
         font-weight: 600;
         color: var(--md-sys-color-on-surface);
         word-break: break-word;
@@ -199,20 +274,32 @@ const getPriorityChipClass = (p: string) => {
     .m3-repo-chips {
         display: flex;
         flex-wrap: wrap;
-        gap: 0.5rem;
+        gap: 0.4rem;
+    }
+
+    .m3-repo-chips .m3-chip {
+        height: 1.65rem;
+        padding: 0 0.55rem;
+        font-size: 0.74rem;
     }
 
     .m3-repo-chips .material-symbols-outlined {
-        font-size: 16px;
+        font-size: 14px;
+    }
+
+    .m3-repo-risk-row {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.35rem;
     }
 
     .m3-repo-signals {
         display: flex;
         flex-wrap: wrap;
-        gap: 0.75rem;
-        padding-top: 0.75rem;
+        gap: 0.65rem;
+        padding-top: 0.65rem;
         border-top: 1px solid var(--md-sys-color-outline-variant);
-        font-size: 0.75rem;
+        font-size: 0.74rem;
         color: var(--md-sys-color-on-surface-variant);
     }
 

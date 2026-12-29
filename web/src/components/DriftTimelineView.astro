@@ -1,0 +1,963 @@
+---
+import { loadCatalogHistorySnapshots, loadDriftReport } from '../lib/exports-cache';
+
+interface SnapshotPoint {
+    rawTimestamp: string;
+    label: string;
+    shortDate: string;
+    command: string;
+    repo_count: number;
+    average_overall_score: number;
+    total_vulnerabilities: number;
+    total_fitness_violations: number;
+    total_secrets: number;
+}
+
+function parseSnapshotDate(raw: string): Date | null {
+    const clean = String(raw || '').trim();
+    if (!clean) return null;
+    // Handle underscore format: YYYY-MM-DD_HH-MM-SS
+    const m = clean.match(/^(\d{4}-\d{2}-\d{2})_(\d{2})-(\d{2})-(\d{2})$/);
+    const iso = m ? `${m[1]}T${m[2]}:${m[3]}:${m[4]}Z` : clean;
+    const d = new Date(iso);
+    return Number.isNaN(d.getTime()) ? null : d;
+}
+
+function formatShortDate(raw: string): string {
+    const d = parseSnapshotDate(raw);
+    if (!d) return raw.slice(0, 10);
+    return d.toLocaleDateString('en-US', {
+        timeZone: 'UTC',
+        month: 'short',
+        day: 'numeric',
+    });
+}
+
+function formatFullDate(raw: string): string {
+    const d = parseSnapshotDate(raw);
+    if (!d) return raw;
+    return `${d.toISOString().slice(0, 16).replace('T', ' ')} UTC`;
+}
+
+const rawSnapshots = loadCatalogHistorySnapshots();
+const snapshots: SnapshotPoint[] = rawSnapshots
+    .map((s: any) => {
+        const rawTs = String(s?.timestamp || s?.run_id || '');
+        return {
+            rawTimestamp: rawTs,
+            label: formatFullDate(rawTs),
+            shortDate: formatShortDate(rawTs),
+            command: String(s?.command || 'benchmark'),
+            repo_count: Number(s?.repo_count ?? 0),
+            average_overall_score: Number(s?.average_overall_score ?? 0),
+            total_vulnerabilities: Number(s?.total_vulnerabilities ?? 0),
+            total_fitness_violations: Number(s?.total_fitness_violations ?? 0),
+            total_secrets: Number(s?.total_secrets ?? 0),
+        };
+    })
+    .filter((s) => Boolean(s.rawTimestamp));
+
+const firstSnap = snapshots[0] || null;
+const lastSnap = snapshots[snapshots.length - 1] || null;
+
+interface MetricConfig {
+    id: keyof Pick<
+        SnapshotPoint,
+        | 'average_overall_score'
+        | 'total_vulnerabilities'
+        | 'total_fitness_violations'
+        | 'total_secrets'
+        | 'repo_count'
+    >;
+    label: string;
+    shortLabel: string;
+    color: string;
+    fillColor: string;
+    goodDirection: 'up' | 'down' | 'neutral';
+    decimals: number;
+}
+
+const metricConfigs: MetricConfig[] = [
+    {
+        id: 'average_overall_score',
+        label: 'Average 6-D Score',
+        shortLabel: 'Avg 6-D Score',
+        color: 'var(--md-sys-color-primary)',
+        fillColor: 'color-mix(in srgb, var(--md-sys-color-primary) 18%, transparent)',
+        goodDirection: 'up',
+        decimals: 2,
+    },
+    {
+        id: 'total_vulnerabilities',
+        label: 'Total Vulnerabilities',
+        shortLabel: 'Vulnerabilities',
+        color: 'var(--md-sys-color-error)',
+        fillColor: 'color-mix(in srgb, var(--md-sys-color-error) 18%, transparent)',
+        goodDirection: 'down',
+        decimals: 0,
+    },
+    {
+        id: 'total_fitness_violations',
+        label: 'Fitness Violations',
+        shortLabel: 'Fitness Rules',
+        color: 'var(--md-sys-color-warning)',
+        fillColor: 'color-mix(in srgb, var(--md-sys-color-warning) 18%, transparent)',
+        goodDirection: 'down',
+        decimals: 0,
+    },
+    {
+        id: 'total_secrets',
+        label: 'Production Secrets',
+        shortLabel: 'Prod Secrets',
+        color: 'var(--md-sys-color-tertiary)',
+        fillColor: 'color-mix(in srgb, var(--md-sys-color-tertiary) 18%, transparent)',
+        goodDirection: 'down',
+        decimals: 0,
+    },
+    {
+        id: 'repo_count',
+        label: 'Repository Count',
+        shortLabel: 'Repo Count',
+        color: 'var(--md-sys-color-success)',
+        fillColor: 'color-mix(in srgb, var(--md-sys-color-success) 18%, transparent)',
+        goodDirection: 'neutral',
+        decimals: 0,
+    },
+];
+
+const SVG_W = 860;
+const SVG_H = 260;
+const PAD_L = 56;
+const PAD_R = 20;
+const PAD_T = 18;
+const PAD_B = 34;
+const PLOT_W = SVG_W - PAD_L - PAD_R;
+const PLOT_H = SVG_H - PAD_T - PAD_B;
+
+function buildSeries(cfg: MetricConfig) {
+    const values = snapshots.map((s) => Number(s[cfg.id]));
+    const rawMin = values.length > 0 ? Math.min(...values) : 0;
+    const rawMax = values.length > 0 ? Math.max(...values) : 1;
+    const span = rawMax - rawMin;
+    const pad = span === 0 ? Math.max(1, Math.abs(rawMax) * 0.08) : span * 0.1;
+    const min = Math.max(0, rawMin - pad);
+    const max = rawMax + pad;
+    const range = max - min || 1;
+
+    const coords = snapshots.map((s, idx) => {
+        const x =
+            snapshots.length <= 1
+                ? PAD_L + PLOT_W / 2
+                : PAD_L + (idx / (snapshots.length - 1)) * PLOT_W;
+        const val = Number(s[cfg.id]);
+        const y = PAD_T + PLOT_H - ((val - min) / range) * PLOT_H;
+        return { x: Number(x.toFixed(1)), y: Number(y.toFixed(1)), val, snap: s };
+    });
+
+    const linePath = coords
+        .map((pt, i) => `${i === 0 ? 'M' : 'L'} ${pt.x} ${pt.y}`)
+        .join(' ');
+    const areaPath =
+        coords.length > 0
+            ? `${linePath} L ${coords[coords.length - 1].x} ${PAD_T + PLOT_H} L ${coords[0].x} ${PAD_T + PLOT_H} Z`
+            : '';
+
+    const ticks = [0, 0.25, 0.5, 0.75, 1].map((t) => {
+        const val = min + range * (1 - t);
+        const y = PAD_T + PLOT_H * t;
+        return {
+            y: Number(y.toFixed(1)),
+            label:
+                cfg.decimals > 0
+                    ? val.toFixed(1)
+                    : val >= 1000
+                      ? `${(val / 1000).toFixed(1)}k`
+                      : Math.round(val).toString(),
+        };
+    });
+
+    const latestVal = values.length > 0 ? values[values.length - 1] : 0;
+    const firstVal = values.length > 0 ? values[0] : 0;
+    const delta = latestVal - firstVal;
+
+    const formatVal = (v: number) =>
+        cfg.decimals > 0 ? v.toFixed(cfg.decimals) : Math.round(v).toLocaleString('en-US');
+
+    return {
+        ...cfg,
+        coords,
+        linePath,
+        areaPath,
+        ticks,
+        rawMin,
+        rawMax,
+        firstVal,
+        latestVal,
+        delta,
+        formattedMin: formatVal(rawMin),
+        formattedMax: formatVal(rawMax),
+        formattedLatest: formatVal(latestVal),
+        formattedDelta: `${delta > 0 ? '+' : ''}${formatVal(delta)}`,
+    };
+}
+
+const builtSeries = metricConfigs.map(buildSeries);
+
+const xLabelIndices =
+    snapshots.length <= 6
+        ? snapshots.map((_, i) => i)
+        : [0, 0.25, 0.5, 0.75, 1].map((p) => Math.round(p * (snapshots.length - 1)));
+const uniqueXLabels = Array.from(new Set(xLabelIndices));
+
+// Latest drift report (signal-only)
+const drift = loadDriftReport();
+const driftSummary = drift?.summary || {};
+const hasRegression = Boolean(drift?.has_regression);
+const regressions: any[] = Array.isArray(drift?.regressions) ? drift.regressions : [];
+
+const addedRepos: any[] = Array.isArray(drift?.inventory?.added) ? drift.inventory.added : [];
+const removedRepos: any[] = Array.isArray(drift?.inventory?.removed) ? drift.inventory.removed : [];
+const newAntipatterns: any[] = Array.isArray(drift?.pipelines?.new_antipatterns)
+    ? drift.pipelines.new_antipatterns
+    : [];
+const resolvedAntipatterns: any[] = Array.isArray(drift?.pipelines?.resolved_antipatterns)
+    ? drift.pipelines.resolved_antipatterns
+    : [];
+const newFitness: any[] = Array.isArray(drift?.architecture?.new_fitness_violations)
+    ? drift.architecture.new_fitness_violations
+    : [];
+const resolvedFitness: any[] = Array.isArray(drift?.architecture?.resolved_fitness_violations)
+    ? drift.architecture.resolved_fitness_violations
+    : [];
+const newVulns: any[] = Array.isArray(drift?.architecture?.new_vulnerabilities)
+    ? drift.architecture.new_vulnerabilities
+    : [];
+const resolvedVulns: any[] = Array.isArray(drift?.architecture?.resolved_vulnerabilities)
+    ? drift.architecture.resolved_vulnerabilities
+    : [];
+const newSecrets: any[] = Array.isArray(drift?.architecture?.new_secrets)
+    ? drift.architecture.new_secrets
+    : [];
+const resolvedSecrets: any[] = Array.isArray(drift?.architecture?.resolved_secrets)
+    ? drift.architecture.resolved_secrets
+    : [];
+
+const metricDeltasRaw = drift?.architecture?.metric_deltas;
+const metricDeltaEntries: Array<{ repo: string; metrics: Array<{ name: string; from: number; to: number; delta: number }> }> = [];
+if (metricDeltasRaw && typeof metricDeltasRaw === 'object' && !Array.isArray(metricDeltasRaw)) {
+    for (const [repo, vals] of Object.entries(metricDeltasRaw)) {
+        if (!vals || typeof vals !== 'object') continue;
+        const metrics: Array<{ name: string; from: number; to: number; delta: number }> = [];
+        for (const [mName, mVal] of Object.entries(vals as Record<string, any>)) {
+            if (mVal && typeof mVal === 'object' && Number(mVal.delta ?? 0) !== 0) {
+                metrics.push({
+                    name: mName,
+                    from: Number(mVal.from ?? 0),
+                    to: Number(mVal.to ?? 0),
+                    delta: Number(mVal.delta ?? 0),
+                });
+            }
+        }
+        if (metrics.length > 0) metricDeltaEntries.push({ repo, metrics });
+    }
+}
+
+// Strict signal-only filter: omit unchanged +0.00 repos!
+const rawTransitions = drift?.scorecard_transitions || {};
+const changedTransitions = Object.entries(rawTransitions)
+    .map(([repo, val]: [string, any]) => {
+        const ov = val?.overall || {};
+        const td = val?.technical_debt || {};
+        const fromGrade = String(ov.from ?? '');
+        const toGrade = String(ov.to ?? '');
+        const fromScore = Number(ov.from_score ?? 0);
+        const toScore = Number(ov.to_score ?? 0);
+        const delta = Number(ov.delta ?? toScore - fromScore);
+        const debtDelta = Number(td.delta ?? 0);
+        return { repo, fromGrade, toGrade, fromScore, toScore, delta, debtDelta };
+    })
+    .filter(
+        (t) =>
+            t.delta !== 0 ||
+            t.fromGrade !== t.toGrade ||
+            t.fromScore !== t.toScore ||
+            t.debtDelta !== 0
+    )
+    .sort((a, b) => Math.abs(b.delta) - Math.abs(a.delta));
+
+const totalSignalCount =
+    addedRepos.length +
+    removedRepos.length +
+    newAntipatterns.length +
+    resolvedAntipatterns.length +
+    newFitness.length +
+    resolvedFitness.length +
+    newVulns.length +
+    resolvedVulns.length +
+    newSecrets.length +
+    resolvedSecrets.length +
+    metricDeltaEntries.length +
+    changedTransitions.length;
+
+const formatItemSummary = (item: any): string => {
+    if (typeof item === 'string') return item;
+    if (!item || typeof item !== 'object') return String(item ?? '');
+    const repo = item.repository || item.repo || '';
+    const id = item.id || item.rule_id || item.name || item.package || '';
+    const sev = item.severity ? `[${item.severity}]` : '';
+    const extra = item.package && item.package !== id ? `(${item.package})` : item.file || '';
+    return [repo, id, extra, sev].filter(Boolean).join(' · ');
+};
+---
+
+<div class="m3-drift-shell">
+    <section class="m3-card-filled m3-drift-hero">
+        <div class="m3-drift-hero-top">
+            <span class="m3-chip m3-chip-tonal-primary">
+                <span class="material-symbols-outlined" aria-hidden="true">timeline</span>
+                <span>Longitudinal Telemetry &amp; Drift</span>
+            </span>
+            {drift && (
+                <span class={`m3-chip ${hasRegression ? 'm3-chip-tonal-error' : totalSignalCount > 0 ? 'm3-chip-tonal-warning' : 'm3-chip-tonal-success'}`}>
+                    <span class="material-symbols-outlined" aria-hidden="true">
+                        {hasRegression ? 'warning' : totalSignalCount > 0 ? 'notifications_active' : 'verified'}
+                    </span>
+                    {hasRegression
+                        ? `Regression Detected (${regressions.length})`
+                        : totalSignalCount > 0
+                          ? `${totalSignalCount} Signal${totalSignalCount === 1 ? '' : 's'} in Latest Diff`
+                          : 'Latest Diff Clean'}
+                </span>
+            )}
+        </div>
+        <h2>Architectural Drift Observatory</h2>
+        <p>
+            Tracking <strong>{snapshots.length}</strong> catalog snapshot{snapshots.length === 1 ? '' : 's'}
+            {firstSnap && lastSnap ? (
+                <> from <strong>{firstSnap.shortDate}</strong> through <strong>{lastSnap.shortDate}</strong></>
+            ) : null}.
+            The latest drift panel suppresses unchanged <code>+0.00</code> repositories so only actionable
+            architectural, pipeline, and security deltas surface.
+        </p>
+    </section>
+
+    <section class="m3-card-elevated m3-drift-chart-card" data-drift-chart-root="true">
+        <header class="m3-drift-chart-header">
+            <div>
+                <h3>Longitudinal Snapshot Trends</h3>
+                <p class="m3-drift-sub">
+                    Interactive SVG series computed across all {snapshots.length} snapshots in <code>catalog-history.json</code>.
+                </p>
+            </div>
+            <div class="m3-drift-metric-tabs" role="tablist" aria-label="Select longitudinal metric">
+                {builtSeries.map((series, idx) => (
+                    <button
+                        type="button"
+                        role="tab"
+                        aria-selected={idx === 0 ? 'true' : 'false'}
+                        class={`m3-drift-tab ${idx === 0 ? 'is-active' : ''}`}
+                        data-drift-metric={series.id}
+                    >
+                        {series.shortLabel}
+                    </button>
+                ))}
+            </div>
+        </header>
+
+        {snapshots.length === 0 ? (
+            <p class="m3-empty-note">No longitudinal snapshots found in <code>catalog-history.json</code>.</p>
+        ) : (
+            <>
+                {builtSeries.map((series, idx) => (
+                    <div
+                        class="m3-drift-series-panel"
+                        data-drift-panel={series.id}
+                        hidden={idx !== 0}
+                    >
+                        <div class="m3-drift-stats-row">
+                            <div class="m3-drift-stat">
+                                <span class="m3-drift-stat-label">Latest</span>
+                                <span class="m3-drift-stat-val">{series.formattedLatest}</span>
+                            </div>
+                            <div class="m3-drift-stat">
+                                <span class="m3-drift-stat-label">Net Δ (First → Latest)</span>
+                                <span class="m3-drift-stat-val">{series.formattedDelta}</span>
+                            </div>
+                            <div class="m3-drift-stat">
+                                <span class="m3-drift-stat-label">Range (Min – Max)</span>
+                                <span class="m3-drift-stat-val">{series.formattedMin} – {series.formattedMax}</span>
+                            </div>
+                        </div>
+
+                        <div class="m3-drift-svg-wrap">
+                            <svg
+                                viewBox={`0 0 ${SVG_W} ${SVG_H}`}
+                                class="m3-drift-svg"
+                                role="img"
+                                aria-label={`${series.label} trend across ${snapshots.length} snapshots`}
+                            >
+                                {series.ticks.map((tick) => (
+                                    <g>
+                                        <line
+                                            x1={PAD_L}
+                                            y1={tick.y}
+                                            x2={SVG_W - PAD_R}
+                                            y2={tick.y}
+                                            class="m3-drift-gridline"
+                                        />
+                                        <text x={PAD_L - 8} y={tick.y + 4} text-anchor="end" class="m3-drift-axis-text">
+                                            {tick.label}
+                                        </text>
+                                    </g>
+                                ))}
+
+                                {uniqueXLabels.map((sIdx) => {
+                                    const pt = series.coords[sIdx];
+                                    if (!pt) return null;
+                                    return (
+                                        <text
+                                            x={pt.x}
+                                            y={SVG_H - 10}
+                                            text-anchor={sIdx === 0 ? 'start' : sIdx === snapshots.length - 1 ? 'end' : 'middle'}
+                                            class="m3-drift-axis-text"
+                                        >
+                                            {pt.snap.shortDate}
+                                        </text>
+                                    );
+                                })}
+
+                                <path d={series.areaPath} fill={series.fillColor} />
+                                <path
+                                    d={series.linePath}
+                                    fill="none"
+                                    stroke={series.color}
+                                    stroke-width="2.5"
+                                    stroke-linejoin="round"
+                                    stroke-linecap="round"
+                                />
+
+                                {series.coords.map((pt) => (
+                                    <circle
+                                        cx={pt.x}
+                                        cy={pt.y}
+                                        r="3.2"
+                                        fill={series.color}
+                                        class="m3-drift-point"
+                                    >
+                                        <title>{`${pt.snap.label}: ${series.label} = ${series.decimals > 0 ? pt.val.toFixed(series.decimals) : pt.val.toLocaleString('en-US')} (${pt.snap.repo_count} repos)`}</title>
+                                    </circle>
+                                ))}
+                            </svg>
+                        </div>
+                    </div>
+                ))}
+
+                <details class="m3-drift-table-details">
+                    <summary>Accessible Snapshot Data Table ({snapshots.length} rows)</summary>
+                    <div class="m3-table-surface m3-drift-table-wrap">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Timestamp (UTC)</th>
+                                    <th>Repos</th>
+                                    <th>Avg 6-D Score</th>
+                                    <th>Vulnerabilities</th>
+                                    <th>Fitness Violations</th>
+                                    <th>Prod Secrets</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {[...snapshots].reverse().map((s) => (
+                                    <tr>
+                                        <td class="m3-mono-cell">{s.label}</td>
+                                        <td class="m3-mono-cell">{s.repo_count}</td>
+                                        <td class="m3-mono-cell">{s.average_overall_score.toFixed(2)}</td>
+                                        <td class="m3-mono-cell">{s.total_vulnerabilities.toLocaleString('en-US')}</td>
+                                        <td class="m3-mono-cell">{s.total_fitness_violations.toLocaleString('en-US')}</td>
+                                        <td class="m3-mono-cell">{s.total_secrets.toLocaleString('en-US')}</td>
+                                    </tr>
+                                ))}
+                            </tbody>
+                        </table>
+                    </div>
+                </details>
+            </>
+        )}
+    </section>
+
+    <section class="m3-card-elevated m3-drift-panel">
+        <header class="m3-drift-panel-header">
+            <div>
+                <h3>Latest Drift Report (Signal-Only)</h3>
+                <p class="m3-drift-sub">
+                    {drift
+                        ? `${driftSummary.baseline_dir || 'previous'} → ${driftSummary.target_dir || 'latest'}`
+                        : 'No drift/drift_report.json found in exports/latest/.'}
+                </p>
+            </div>
+            {drift && (
+                <span class={`m3-chip ${hasRegression ? 'm3-chip-tonal-error' : 'm3-chip-tonal-success'}`}>
+                    {hasRegression ? 'Regression Gate: FAIL' : 'Regression Gate: PASS'}
+                </span>
+            )}
+        </header>
+
+        {drift && (
+            <>
+                <div class="m3-drift-delta-grid">
+                    <div class="m3-delta-card">
+                        <span class="m3-drift-stat-label">Repos Added / Removed</span>
+                        <strong>+{addedRepos.length} / -{removedRepos.length}</strong>
+                    </div>
+                    <div class="m3-delta-card">
+                        <span class="m3-drift-stat-label">Antipatterns New / Resolved</span>
+                        <strong>+{newAntipatterns.length} / -{resolvedAntipatterns.length}</strong>
+                    </div>
+                    <div class="m3-delta-card">
+                        <span class="m3-drift-stat-label">Fitness New / Resolved</span>
+                        <strong>+{newFitness.length} / -{resolvedFitness.length}</strong>
+                    </div>
+                    <div class={`m3-delta-card ${newVulns.length > 0 ? 'is-alert' : ''}`}>
+                        <span class="m3-drift-stat-label">Vulns New / Resolved</span>
+                        <strong>+{newVulns.length} / -{resolvedVulns.length}</strong>
+                    </div>
+                    <div class={`m3-delta-card ${newSecrets.length > 0 ? 'is-alert' : ''}`}>
+                        <span class="m3-drift-stat-label">Secrets New / Resolved</span>
+                        <strong>+{newSecrets.length} / -{resolvedSecrets.length}</strong>
+                    </div>
+                    <div class="m3-delta-card">
+                        <span class="m3-drift-stat-label">Scorecard Changes</span>
+                        <strong>{changedTransitions.length} repos</strong>
+                    </div>
+                </div>
+
+                {regressions.length > 0 && (
+                    <div class="m3-drift-signal-block is-error">
+                        <h4>Regressions ({regressions.length})</h4>
+                        <ul>
+                            {regressions.slice(0, 25).map((item) => (
+                                <li>{formatItemSummary(item)}</li>
+                            ))}
+                        </ul>
+                    </div>
+                )}
+
+                {addedRepos.length > 0 && (
+                    <div class="m3-drift-signal-block">
+                        <h4>Added Repositories ({addedRepos.length})</h4>
+                        <ul>
+                            {addedRepos.slice(0, 25).map((item) => (
+                                <li>{formatItemSummary(item)}</li>
+                            ))}
+                        </ul>
+                    </div>
+                )}
+
+                {removedRepos.length > 0 && (
+                    <div class="m3-drift-signal-block">
+                        <h4>Removed Repositories ({removedRepos.length})</h4>
+                        <ul>
+                            {removedRepos.slice(0, 25).map((item) => (
+                                <li>{formatItemSummary(item)}</li>
+                            ))}
+                        </ul>
+                    </div>
+                )}
+
+                {newVulns.length > 0 && (
+                    <div class="m3-drift-signal-block is-warn">
+                        <h4>New Vulnerabilities ({newVulns.length})</h4>
+                        <ul>
+                            {newVulns.slice(0, 30).map((item) => (
+                                <li>{formatItemSummary(item)}</li>
+                            ))}
+                        </ul>
+                    </div>
+                )}
+
+                {resolvedVulns.length > 0 && (
+                    <div class="m3-drift-signal-block is-ok">
+                        <h4>Resolved Vulnerabilities ({resolvedVulns.length})</h4>
+                        <ul>
+                            {resolvedVulns.slice(0, 30).map((item) => (
+                                <li>{formatItemSummary(item)}</li>
+                            ))}
+                        </ul>
+                    </div>
+                )}
+
+                {newSecrets.length > 0 && (
+                    <div class="m3-drift-signal-block is-error">
+                        <h4>New Production Secrets ({newSecrets.length})</h4>
+                        <ul>
+                            {newSecrets.slice(0, 25).map((item) => (
+                                <li>{formatItemSummary(item)}</li>
+                            ))}
+                        </ul>
+                    </div>
+                )}
+
+                {newFitness.length > 0 && (
+                    <div class="m3-drift-signal-block is-warn">
+                        <h4>New Fitness Violations ({newFitness.length})</h4>
+                        <ul>
+                            {newFitness.slice(0, 25).map((item) => (
+                                <li>{formatItemSummary(item)}</li>
+                            ))}
+                        </ul>
+                    </div>
+                )}
+
+                {newAntipatterns.length > 0 && (
+                    <div class="m3-drift-signal-block is-warn">
+                        <h4>New Pipeline Antipatterns ({newAntipatterns.length})</h4>
+                        <ul>
+                            {newAntipatterns.slice(0, 25).map((item) => (
+                                <li>{formatItemSummary(item)}</li>
+                            ))}
+                        </ul>
+                    </div>
+                )}
+
+                {metricDeltaEntries.length > 0 && (
+                    <div class="m3-drift-signal-block">
+                        <h4>Codebase Metric Deltas ({metricDeltaEntries.length} repos)</h4>
+                        <ul>
+                            {metricDeltaEntries.slice(0, 20).map((entry) => (
+                                <li>
+                                    <strong>{entry.repo}</strong>:{' '}
+                                    {entry.metrics
+                                        .map((m) => `${m.name} ${m.from} → ${m.to} (${m.delta > 0 ? '+' : ''}${m.delta})`)
+                                        .join(', ')}
+                                </li>
+                            ))}
+                        </ul>
+                    </div>
+                )}
+
+                <div class="m3-drift-transitions">
+                    <h4>Non-Zero Scorecard Transitions ({changedTransitions.length})</h4>
+                    {changedTransitions.length === 0 ? (
+                        <p class="m3-empty-note">
+                            0 repositories changed grade or overall score in this diff (unchanged <code>+0.00</code> repos suppressed).
+                        </p>
+                    ) : (
+                        <div class="m3-table-surface">
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th>Repository</th>
+                                        <th>Grade Transition</th>
+                                        <th>Score</th>
+                                        <th>Delta</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    {changedTransitions.map((t) => (
+                                        <tr>
+                                            <td class="m3-mono-cell">{t.repo}</td>
+                                            <td>
+                                                <span class={`m3-grade-micro is-grade-${t.fromGrade.toLowerCase()}`}>{t.fromGrade}</span>
+                                                {' → '}
+                                                <span class={`m3-grade-micro is-grade-${t.toGrade.toLowerCase()}`}>{t.toGrade}</span>
+                                            </td>
+                                            <td class="m3-mono-cell">{t.fromScore.toFixed(2)} → {t.toScore.toFixed(2)}</td>
+                                            <td class={`m3-mono-cell ${t.delta > 0 ? 'm3-delta-pos' : t.delta < 0 ? 'm3-delta-neg' : ''}`}>
+                                                {t.delta > 0 ? '+' : ''}{t.delta.toFixed(2)}
+                                            </td>
+                                        </tr>
+                                    ))}
+                                </tbody>
+                            </table>
+                        </div>
+                    )}
+                </div>
+            </>
+        )}
+    </section>
+</div>
+
+<script>
+    function initDriftCharts() {
+        document.querySelectorAll<HTMLElement>('[data-drift-chart-root="true"]').forEach((root) => {
+            if (root.dataset.bound === '1') return;
+            root.dataset.bound = '1';
+
+            const tabs = Array.from(root.querySelectorAll<HTMLButtonElement>('[data-drift-metric]'));
+            const panels = Array.from(root.querySelectorAll<HTMLElement>('[data-drift-panel]'));
+
+            const activate = (id: string) => {
+                tabs.forEach((tab) => {
+                    const active = tab.dataset.driftMetric === id;
+                    tab.classList.toggle('is-active', active);
+                    tab.setAttribute('aria-selected', String(active));
+                });
+                panels.forEach((panel) => {
+                    panel.hidden = panel.dataset.driftPanel !== id;
+                });
+            };
+
+            tabs.forEach((tab) => {
+                tab.addEventListener('click', () => {
+                    activate(tab.dataset.driftMetric || '');
+                });
+            });
+        });
+    }
+
+    initDriftCharts();
+    document.addEventListener('astro:page-load', initDriftCharts);
+</script>
+
+<style>
+    .m3-drift-shell {
+        display: flex;
+        flex-direction: column;
+        gap: 1.25rem;
+    }
+
+    .m3-drift-hero {
+        padding: 1.5rem;
+        border: 1px solid var(--md-sys-color-outline-variant);
+        border-radius: var(--md-sys-shape-corner-extra-large);
+    }
+
+    .m3-drift-hero-top {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 0.75rem;
+    }
+
+    .m3-drift-hero h2 {
+        margin: 0.75rem 0 0.45rem !important;
+        font-size: 1.75rem !important;
+        color: var(--md-sys-color-on-surface);
+    }
+
+    .m3-drift-hero p {
+        margin: 0 !important;
+        color: var(--md-sys-color-on-surface-variant);
+    }
+
+    .m3-drift-chart-card,
+    .m3-drift-panel {
+        padding: 1.4rem;
+    }
+
+    .m3-drift-chart-header,
+    .m3-drift-panel-header {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: flex-start;
+        justify-content: space-between;
+        gap: 1rem;
+        margin-bottom: 1rem;
+    }
+
+    .m3-drift-chart-header h3,
+    .m3-drift-panel-header h3 {
+        margin: 0 !important;
+        font-size: 1.2rem !important;
+        color: var(--md-sys-color-on-surface);
+    }
+
+    .m3-drift-sub {
+        margin: 0.2rem 0 0 !important;
+        font-size: 0.84rem;
+        color: var(--md-sys-color-on-surface-variant);
+    }
+
+    .m3-drift-metric-tabs {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.4rem;
+    }
+
+    .m3-drift-tab {
+        padding: 0.35rem 0.75rem;
+        border-radius: var(--md-sys-shape-corner-full);
+        border: 1px solid var(--md-sys-color-outline-variant);
+        background-color: var(--md-sys-color-surface-container-low);
+        color: var(--md-sys-color-on-surface-variant);
+        font-size: 0.78rem;
+        font-weight: 600;
+        cursor: pointer;
+    }
+
+    .m3-drift-tab:hover {
+        background-color: var(--md-sys-color-surface-container-high);
+    }
+
+    .m3-drift-tab.is-active {
+        background-color: var(--md-sys-color-primary-container);
+        color: var(--md-sys-color-on-primary-container);
+        border-color: transparent;
+    }
+
+    .m3-drift-series-panel[hidden] {
+        display: none;
+    }
+
+    .m3-drift-stats-row {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+        gap: 0.75rem;
+        margin-bottom: 0.9rem;
+    }
+
+    .m3-drift-stat,
+    .m3-delta-card {
+        padding: 0.75rem 0.95rem;
+        border-radius: var(--md-sys-shape-corner-medium);
+        background-color: var(--md-sys-color-surface-container);
+        border: 1px solid var(--md-sys-color-outline-variant);
+        display: flex;
+        flex-direction: column;
+        gap: 0.2rem;
+    }
+
+    .m3-delta-card.is-alert {
+        border-color: var(--md-sys-color-warning);
+        background-color: color-mix(in srgb, var(--md-sys-color-warning-container) 35%, var(--md-sys-color-surface-container));
+    }
+
+    .m3-drift-stat-label {
+        font-size: 0.7rem;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
+        color: var(--md-sys-color-on-surface-variant);
+    }
+
+    .m3-drift-stat-val,
+    .m3-delta-card strong {
+        font-family: var(--md-ref-typeface-mono);
+        font-size: 1.15rem;
+        font-weight: 700;
+        color: var(--md-sys-color-on-surface);
+    }
+
+    .m3-drift-svg-wrap {
+        width: 100%;
+        overflow-x: auto;
+        border-radius: var(--md-sys-shape-corner-medium);
+        background-color: var(--md-sys-color-surface-container-lowest);
+        border: 1px solid var(--md-sys-color-outline-variant);
+        padding: 0.75rem;
+    }
+
+    .m3-drift-svg {
+        width: 100%;
+        min-width: 520px;
+        height: auto;
+        display: block;
+    }
+
+    .m3-drift-gridline {
+        stroke: var(--md-sys-color-outline-variant);
+        stroke-width: 1;
+        stroke-dasharray: 4 4;
+        opacity: 0.65;
+    }
+
+    .m3-drift-axis-text {
+        fill: var(--md-sys-color-on-surface-variant);
+        font-family: var(--md-ref-typeface-mono);
+        font-size: 11px;
+    }
+
+    .m3-drift-point {
+        cursor: pointer;
+    }
+
+    .m3-drift-table-details {
+        margin-top: 1rem;
+    }
+
+    .m3-drift-table-details summary {
+        cursor: pointer;
+        font-size: 0.85rem;
+        font-weight: 600;
+        color: var(--md-sys-color-primary);
+        margin-bottom: 0.6rem;
+    }
+
+    .m3-drift-table-wrap {
+        max-height: 360px;
+        overflow-y: auto;
+    }
+
+    .m3-drift-delta-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+        gap: 0.7rem;
+        margin-bottom: 1rem;
+    }
+
+    .m3-drift-signal-block {
+        padding: 0.85rem 1rem;
+        margin-bottom: 0.75rem;
+        border-radius: var(--md-sys-shape-corner-medium);
+        border: 1px solid var(--md-sys-color-outline-variant);
+        background-color: var(--md-sys-color-surface-container);
+    }
+
+    .m3-drift-signal-block.is-error {
+        border-color: var(--md-sys-color-error);
+        background-color: color-mix(in srgb, var(--md-sys-color-error-container) 32%, var(--md-sys-color-surface-container));
+    }
+
+    .m3-drift-signal-block.is-warn {
+        border-color: var(--md-sys-color-warning);
+        background-color: color-mix(in srgb, var(--md-sys-color-warning-container) 32%, var(--md-sys-color-surface-container));
+    }
+
+    .m3-drift-signal-block.is-ok {
+        border-color: var(--md-sys-color-success);
+        background-color: color-mix(in srgb, var(--md-sys-color-success-container) 32%, var(--md-sys-color-surface-container));
+    }
+
+    .m3-drift-signal-block h4,
+    .m3-drift-transitions h4 {
+        margin: 0 0 0.45rem !important;
+        font-size: 0.92rem !important;
+        color: var(--md-sys-color-on-surface);
+    }
+
+    .m3-drift-signal-block ul {
+        margin: 0 !important;
+        padding-left: 1.25rem;
+        font-family: var(--md-ref-typeface-mono);
+        font-size: 0.78rem;
+        color: var(--md-sys-color-on-surface);
+    }
+
+    .m3-drift-transitions {
+        margin-top: 1rem;
+    }
+
+    .m3-mono-cell {
+        font-family: var(--md-ref-typeface-mono);
+        font-size: 0.8rem;
+        white-space: nowrap;
+    }
+
+    .m3-delta-pos {
+        color: var(--md-sys-color-success);
+        font-weight: 700;
+    }
+
+    .m3-delta-neg {
+        color: var(--md-sys-color-error);
+        font-weight: 700;
+    }
+
+    .m3-empty-note {
+        margin: 0.25rem 0 0 !important;
+        font-size: 0.875rem;
+        color: var(--md-sys-color-on-surface-variant);
+        font-style: italic;
+    }
+</style>

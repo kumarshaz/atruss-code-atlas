@@ -995,3 +995,121 @@ header.header {
 .m3-repo-card-link:focus-visible .m3-repo-card.is-daily-refresh {
   border-color: var(--md-sys-color-success);
 }
+
+/* Spec 011: 6-D Grade Badges, AST Engine Pills & Risk Micro-Badges */
+.m3-grade-tile,
+.m3-grade-pill,
+.m3-grade-micro,
+.m3-grade-legend-chip,
+.m3-grade-segment {
+  --grade-bg: var(--md-sys-color-surface-container-highest);
+  --grade-fg: var(--md-sys-color-on-surface);
+  --grade-solid: var(--md-sys-color-outline);
+}
+
+.is-grade-a {
+  --grade-bg: var(--md-sys-color-success-container);
+  --grade-fg: var(--md-sys-color-on-success-container);
+  --grade-solid: var(--md-sys-color-success);
+}
+
+.is-grade-b {
+  --grade-bg: color-mix(in srgb, var(--md-sys-color-primary-container) 78%, var(--md-sys-color-success-container));
+  --grade-fg: var(--md-sys-color-on-primary-container);
+  --grade-solid: color-mix(in srgb, var(--md-sys-color-primary) 70%, var(--md-sys-color-success));
+}
+
+.is-grade-c {
+  --grade-bg: var(--md-sys-color-secondary-container);
+  --grade-fg: var(--md-sys-color-on-secondary-container);
+  --grade-solid: var(--md-sys-color-primary);
+}
+
+.is-grade-d {
+  --grade-bg: var(--md-sys-color-warning-container);
+  --grade-fg: var(--md-sys-color-on-warning-container);
+  --grade-solid: var(--md-sys-color-warning);
+}
+
+.is-grade-f {
+  --grade-bg: var(--md-sys-color-error-container);
+  --grade-fg: var(--md-sys-color-on-error-container);
+  --grade-solid: var(--md-sys-color-error);
+}
+
+.m3-grade-tile,
+.m3-grade-pill,
+.m3-grade-micro,
+.m3-grade-legend-chip {
+  background-color: var(--grade-bg);
+  color: var(--grade-fg);
+}
+
+.m3-grade-segment {
+  background-color: var(--grade-solid);
+}
+
+.m3-grade-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.14rem 0.48rem;
+  border-radius: var(--md-sys-shape-corner-full);
+  font-family: var(--md-ref-typeface-mono);
+  font-size: 0.68rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.m3-grade-micro {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 1.35rem;
+  height: 1.25rem;
+  padding: 0 0.32rem;
+  border-radius: var(--md-sys-shape-corner-extra-small);
+  font-family: var(--md-ref-typeface-mono);
+  font-size: 0.68rem;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.m3-ast-chip {
+  font-family: var(--md-ref-typeface-mono);
+  font-weight: 600;
+  border-color: transparent;
+}
+
+.m3-ast-chip.is-cst {
+  background-color: var(--md-sys-color-tertiary-container);
+  color: var(--md-sys-color-on-tertiary-container);
+}
+
+.m3-ast-chip.is-fallback {
+  background-color: var(--md-sys-color-surface-container-highest);
+  color: var(--md-sys-color-on-surface-variant);
+}
+
+.m3-micro-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.12rem 0.45rem;
+  border-radius: var(--md-sys-shape-corner-extra-small);
+  font-family: var(--md-ref-typeface-mono);
+  font-size: 0.68rem;
+  font-weight: 600;
+  white-space: nowrap;
+  background-color: var(--grade-bg, var(--md-sys-color-surface-container-highest));
+  color: var(--grade-fg, var(--md-sys-color-on-surface-variant));
+}
+
+.m3-micro-pill.is-danger {
+  background-color: var(--md-sys-color-error-container);
+  color: var(--md-sys-color-on-error-container);
+}
+
+.m3-micro-pill.is-warn {
+  background-color: var(--md-sys-color-warning-container);
+  color: var(--md-sys-color-on-warning-container);
+}
+
