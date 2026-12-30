@@ -216,7 +216,7 @@ flowchart LR
     classDef atlasTarget fill:#005227,stroke:#8bd99b,stroke-width:1.5px,color:#a7f6b6
     subgraph code_modules["Code Modules"]
         mod__devcontainer[".devcontainer"]:::atlasCategory
-        mod_0359f609_2ac1_4ebc_ae4b_b12c2726326e["0359f609-2ac1-4ebc-ae4b-b12c2726326e"]:::atlasCategory
+        mod_b34a8811_033d_4d25_822d_3757b27e33a8["b34a8811-033d-4d25-822d-3757b27e33a8"]:::atlasCategory
     end
     subgraph build_artifacts["Build Artifacts / Containers"]
         art__devcontainer_Dockerfile[".devcontainer/Dockerfile"]:::atlasWorkflow
@@ -232,14 +232,14 @@ flowchart LR
     end
     job_deploy_and_test_cluster_yml_deploy_and_test_cluster -->|DEPLOYS_TO| env_kubernetes
     mod__devcontainer -->|PACKAGED_BY| art__devcontainer_Dockerfile
-    mod_0359f609_2ac1_4ebc_ae4b_b12c2726326e -->|PACKAGED_BY| art_docker_compose_yml
+    mod_b34a8811_033d_4d25_822d_3757b27e33a8 -->|PACKAGED_BY| art_docker_compose_yml
     art_k8s_db_yml -->|DEPLOYED_BY| job_deploy_and_test_cluster_yml_deploy_and_test_cluster
     art_k8s_petclinic_yml -->|DEPLOYED_BY| job_deploy_and_test_cluster_yml_deploy_and_test_cluster
 ```
 
 - `deploy-and-test-cluster.yml#deploy-and-test-cluster` (ci_job) --[DEPLOYS_TO]--> `kubernetes` (environment)
 - `.devcontainer` (code_module) --[PACKAGED_BY]--> `.devcontainer/Dockerfile` (container)
-- `0359f609-2ac1-4ebc-ae4b-b12c2726326e` (code_module) --[PACKAGED_BY]--> `docker-compose.yml` (container)
+- `b34a8811-033d-4d25-822d-3757b27e33a8` (code_module) --[PACKAGED_BY]--> `docker-compose.yml` (container)
 - `k8s/db.yml` (iac) --[DEPLOYED_BY]--> `deploy-and-test-cluster.yml#deploy-and-test-cluster` (ci_job)
 - `k8s/petclinic.yml` (iac) --[DEPLOYED_BY]--> `deploy-and-test-cluster.yml#deploy-and-test-cluster` (ci_job)
 

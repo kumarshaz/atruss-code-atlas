@@ -116,6 +116,7 @@
 - **chatwoot/chatwoot**: Overall `D` -> `D` (score delta `+0.00`, debt delta `+0.00`)
 - **chatwoot/chatwoot-react-native-widget**: Overall `F` -> `F` (score delta `+0.00`, debt delta `+0.00`)
 - **dani-garcia/vaultwarden**: Overall `D` -> `D` (score delta `+0.00`, debt delta `+0.00`)
+  - `code_quality`: `A` -> `A` (`+0.01`)
 - **directus/directus**: Overall `F` -> `F` (score delta `+0.00`, debt delta `+0.00`)
 - **directus/mcp**: Overall `F` -> `F` (score delta `+0.00`, debt delta `+0.00`)
 - **directus/rstore**: Overall `F` -> `F` (score delta `+0.00`, debt delta `+0.00`)
