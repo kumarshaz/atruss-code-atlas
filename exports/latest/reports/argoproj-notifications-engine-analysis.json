@@ -693,7 +693,7 @@
     "overall_score": 72.47,
     "overall_grade": "C",
     "technical_debt_score": 27.53,
-    "remediation_hours": 134.88,
+    "remediation_hours": 135.88,
     "dimensions": {
       "code_quality": {
         "name": "Code Quality",
@@ -707,7 +707,7 @@
         "score": 0.0,
         "grade": "F",
         "weight": 0.2,
-        "details": "vulnerabilities=120, secrets=2, pipeline_security_findings=2"
+        "details": "vulnerabilities=121, secrets=2, pipeline_security_findings=2"
       },
       "maintainability": {
         "name": "Maintainability",
@@ -2338,6 +2338,7 @@
       "is_outdated": false,
       "latest_version": null,
       "vulnerability_ids": [
+        "GHSA-jpjm-c3r5-q96r",
         "GO-2026-5970",
         "GO-2026-6629"
       ]
@@ -3968,6 +3969,19 @@
       "line": 120
     },
     {
+      "id": "GHSA-jpjm-c3r5-q96r",
+      "package": "golang.org/x/text",
+      "purl": "pkg:golang/golang.org/x/text@0.25.0",
+      "installed_version": "0.25.0",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "go.mod",
+      "line": 122
+    },
+    {
       "id": "GO-2026-5970",
       "package": "golang.org/x/text",
       "purl": "pkg:golang/golang.org/x/text@0.25.0",
@@ -4151,21 +4165,21 @@
   "fitness_violations": [],
   "code_to_cloud_edges": [
     {
-      "source": "27135bab-a0de-400b-bccb-91726ac92d5b",
+      "source": "8f16681d-ff41-44c5-9ab9-612fb2ca581c",
       "source_type": "code_module",
       "target": "ci.yaml#lint-go",
       "target_type": "ci_job",
       "relationship": "BUILT_BY"
     },
     {
-      "source": "27135bab-a0de-400b-bccb-91726ac92d5b",
+      "source": "8f16681d-ff41-44c5-9ab9-612fb2ca581c",
       "source_type": "code_module",
       "target": "ci.yaml#test",
       "target_type": "ci_job",
       "relationship": "BUILT_BY"
     },
     {
-      "source": "27135bab-a0de-400b-bccb-91726ac92d5b",
+      "source": "8f16681d-ff41-44c5-9ab9-612fb2ca581c",
       "source_type": "code_module",
       "target": "coverage.out",
       "target_type": "container",

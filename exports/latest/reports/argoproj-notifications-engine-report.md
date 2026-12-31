@@ -142,7 +142,7 @@ Showing top 60 representative components out of 82 across 3 module group(s):
 
 - **Overall Grade**: `C` (72.47/100)
 - **Technical Debt Score**: 27.53
-- **Estimated Remediation Effort**: 134.88h
+- **Estimated Remediation Effort**: 135.88h
 
 | Dimension | Grade | Score | Weight | Details |
 | :--- | :---: | :---: | :---: | :--- |
@@ -150,12 +150,12 @@ Showing top 60 representative components out of 82 across 3 module group(s):
 | Dependency Health | `B` | 80.77 | 0.15 | dependencies=130, outdated=0, vulnerable=11, has_lockfile=False |
 | Maintainability | `A` | 100.00 | 0.15 | avg_cognitive=0.00, max_cognitive=0, fitness_violations=0, oversized_files=0 |
 | Pipeline Health | `A` | 99.00 | 0.15 | workflows=1, operational_antipatterns=2, parallel_branches=True |
-| Security | `F` | 0.00 | 0.20 | vulnerabilities=120, secrets=2, pipeline_security_findings=2 |
+| Security | `F` | 0.00 | 0.20 | vulnerabilities=121, secrets=2, pipeline_security_findings=2 |
 | Test Coverage | `C` | 70.00 | 0.15 | coverage=unavailable, ci_test_job=True, test_files_detected=True |
 
 ## Supply Chain Dependencies, Vulnerabilities & Secrets
 
-- **Dependencies Parsed**: 130 | **Vulnerabilities**: 120 | **Secrets**: 2
+- **Dependencies Parsed**: 130 | **Vulnerabilities**: 121 | **Secrets**: 2
 
 ### Known Vulnerabilities (OSV)
 - **[MEDIUM] `GHSA-259r-337f-4rfw`** `github.com/klauspost/compress` `1.18.0` (fixed: `none`, UNREACHABLE_DORMANT)
@@ -182,6 +182,7 @@ Showing top 60 representative components out of 82 across 3 module group(s):
 - **[MEDIUM] `GHSA-gxhx-2686-5h9g`** `github.com/slack-go/slack` `0.16.0` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-hrxh-6v49-42gf`** `google.golang.org/grpc` `1.71.0` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-j5w8-q4qc-rx2x`** `golang.org/x/crypto` `0.38.0` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-jpjm-c3r5-q96r`** `golang.org/x/text` `0.25.0` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-jppx-rxg9-jmrx`** `golang.org/x/crypto` `0.38.0` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-jxxm-27vp-c3m5`** `github.com/nats-io/nats-server/v2` `2.11.4` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-mh63-6h87-95cp`** `github.com/golang-jwt/jwt/v4` `4.5.1` (fixed: `none`, UNREACHABLE_DORMANT)
@@ -197,7 +198,6 @@ Showing top 60 representative components out of 82 across 3 module group(s):
 - **[MEDIUM] `GHSA-qrcv-3558-gj4f`** `github.com/nats-io/nats-server/v2` `2.11.4` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-qrvq-68c2-7grw`** `github.com/nats-io/nats-server/v2` `2.11.4` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-r72h-j7qq-v6qg`** `github.com/nats-io/nats-server/v2` `2.11.4` (fixed: `none`, UNREACHABLE_DORMANT)
-- **[MEDIUM] `GHSA-rm3j-f69w-wqmq`** `golang.org/x/crypto` `0.38.0` (fixed: `none`, UNREACHABLE_DORMANT)
 
 ### Secret Findings (Redacted)
 - **[CRITICAL] `ATRUSS-SEC-004`** at `docs/services/github.md:48` (`-----BEGIN ... PRIVATE KEY----- [REDACTED]`)
@@ -246,7 +246,7 @@ flowchart LR
     classDef atlasJob fill:#171c22,stroke:#8d9199,stroke-width:1px,color:#dfe3eb
     classDef atlasTarget fill:#005227,stroke:#8bd99b,stroke-width:1.5px,color:#a7f6b6
     subgraph code_modules["Code Modules"]
-        mod_27135bab_a0de_400b_bccb_91726ac92d5b["27135bab-a0de-400b-bccb-91726ac92d5b"]:::atlasCategory
+        mod_8f16681d_ff41_44c5_9ab9_612fb2ca581c["8f16681d-ff41-44c5-9ab9-612fb2ca581c"]:::atlasCategory
     end
     subgraph build_artifacts["Build Artifacts / Containers"]
         art_coverage_out["coverage.out"]:::atlasWorkflow
@@ -255,14 +255,14 @@ flowchart LR
         job_ci_yaml_lint_go["ci.yaml#lint-go"]:::atlasJob
         job_ci_yaml_test["ci.yaml#test"]:::atlasJob
     end
-    mod_27135bab_a0de_400b_bccb_91726ac92d5b -->|BUILT_BY| job_ci_yaml_lint_go
-    mod_27135bab_a0de_400b_bccb_91726ac92d5b -->|BUILT_BY| job_ci_yaml_test
-    mod_27135bab_a0de_400b_bccb_91726ac92d5b -->|PACKAGED_BY| art_coverage_out
+    mod_8f16681d_ff41_44c5_9ab9_612fb2ca581c -->|BUILT_BY| job_ci_yaml_lint_go
+    mod_8f16681d_ff41_44c5_9ab9_612fb2ca581c -->|BUILT_BY| job_ci_yaml_test
+    mod_8f16681d_ff41_44c5_9ab9_612fb2ca581c -->|PACKAGED_BY| art_coverage_out
 ```
 
-- `27135bab-a0de-400b-bccb-91726ac92d5b` (code_module) --[BUILT_BY]--> `ci.yaml#lint-go` (ci_job)
-- `27135bab-a0de-400b-bccb-91726ac92d5b` (code_module) --[BUILT_BY]--> `ci.yaml#test` (ci_job)
-- `27135bab-a0de-400b-bccb-91726ac92d5b` (code_module) --[PACKAGED_BY]--> `coverage.out` (container)
+- `8f16681d-ff41-44c5-9ab9-612fb2ca581c` (code_module) --[BUILT_BY]--> `ci.yaml#lint-go` (ci_job)
+- `8f16681d-ff41-44c5-9ab9-612fb2ca581c` (code_module) --[BUILT_BY]--> `ci.yaml#test` (ci_job)
+- `8f16681d-ff41-44c5-9ab9-612fb2ca581c` (code_module) --[PACKAGED_BY]--> `coverage.out` (container)
 
 
 ## CI/CD Pipeline Topology

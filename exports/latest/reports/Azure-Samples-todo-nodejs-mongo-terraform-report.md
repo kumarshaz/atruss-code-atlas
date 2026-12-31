@@ -122,7 +122,7 @@ graph TD;
 
 - **Overall Grade**: `F` (56.93/100)
 - **Technical Debt Score**: 43.07
-- **Estimated Remediation Effort**: 360.84h
+- **Estimated Remediation Effort**: 363.84h
 
 | Dimension | Grade | Score | Weight | Details |
 | :--- | :---: | :---: | :---: | :--- |
@@ -130,7 +130,7 @@ graph TD;
 | Dependency Health | `A` | 96.72 | 0.15 | dependencies=1356, outdated=0, vulnerable=89, has_lockfile=True |
 | Maintainability | `D` | 68.50 | 0.15 | avg_cognitive=3.68, max_cognitive=29, fitness_violations=3, oversized_files=0 |
 | Pipeline Health | `C` | 77.00 | 0.15 | workflows=1, operational_antipatterns=2, parallel_branches=False |
-| Security | `F` | 0.00 | 0.20 | vulnerabilities=319, secrets=0, pipeline_security_findings=7 |
+| Security | `F` | 0.00 | 0.20 | vulnerabilities=322, secrets=0, pipeline_security_findings=7 |
 | Test Coverage | `C` | 70.00 | 0.15 | coverage=unavailable, ci_test_job=False, test_files_detected=True |
 
 ## Architecture Fitness & Workspace Boundaries
@@ -141,7 +141,7 @@ graph TD;
 
 ## Supply Chain Dependencies, Vulnerabilities & Secrets
 
-- **Dependencies Parsed**: 1356 | **Vulnerabilities**: 319 | **Secrets**: 0
+- **Dependencies Parsed**: 1356 | **Vulnerabilities**: 322 | **Secrets**: 0
 
 ### Known Vulnerabilities (OSV)
 - **[MEDIUM] `GHSA-23c5-xmqv-rm74`** `minimatch` `3.1.2` (fixed: `none`, UNREACHABLE_DORMANT)
@@ -167,6 +167,9 @@ graph TD;
 - **[MEDIUM] `GHSA-2rq8-3rm6-2w8f`** `react-router` `7.5.2` (fixed: `none`, REACHABLE_FROM_RUNTIME)
 - **[MEDIUM] `GHSA-2v37-7h3g-55p8`** `nanoid` `3.3.8` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-2w69-qvjg-hvjx`** `react-router` `7.5.2` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-2xrw-5p2q-h55j`** `js-yaml` `3.14.1` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-2xrw-5p2q-h55j`** `js-yaml` `4.1.0` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-2xrw-5p2q-h55j`** `js-yaml` `4.1.0` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-337j-9hxr-rhxg`** `react-router` `7.5.2` (fixed: `none`, REACHABLE_FROM_RUNTIME)
 - **[MEDIUM] `GHSA-35jp-ww65-95wh`** `axios` `1.8.2` (fixed: `none`, REACHABLE_FROM_RUNTIME)
 - **[MEDIUM] `GHSA-35jp-ww65-95wh`** `axios` `1.8.2` (fixed: `none`, REACHABLE_FROM_RUNTIME)
@@ -181,9 +184,6 @@ graph TD;
 - **[MEDIUM] `GHSA-3jxr-9vmj-r5cp`** `brace-expansion` `1.1.11` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-3jxr-9vmj-r5cp`** `brace-expansion` `1.1.11` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-3p68-rc4w-qgx5`** `axios` `1.8.2` (fixed: `none`, REACHABLE_FROM_RUNTIME)
-- **[MEDIUM] `GHSA-3p68-rc4w-qgx5`** `axios` `1.8.2` (fixed: `none`, REACHABLE_FROM_RUNTIME)
-- **[MEDIUM] `GHSA-3ppc-4f35-3m26`** `minimatch` `3.1.2` (fixed: `none`, UNREACHABLE_DORMANT)
-- **[MEDIUM] `GHSA-3ppc-4f35-3m26`** `minimatch` `3.1.2` (fixed: `none`, UNREACHABLE_DORMANT)
 
 ### Inventory Sample
 - `@azure/identity` `4.2.1` (npm, `src/api/package-lock.json`)

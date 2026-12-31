@@ -2,7 +2,7 @@
   "$schema": "http://cyclonedx.org/schema/bom-1.6.schema.json",
   "bomFormat": "CycloneDX",
   "specVersion": "1.6",
-  "serialNumber": "urn:uuid:02bf0c2c-d9c0-4e30-80c4-ed3ef210a73d",
+  "serialNumber": "urn:uuid:2661f7a3-b93c-4d1d-8bb8-80dbf6be88db",
   "version": 1,
   "metadata": {
     "tools": {
@@ -16,9 +16,9 @@
     },
     "component": {
       "type": "application",
-      "bom-ref": "pkg:github/dani-garcia/vaultwarden@17e0e81874cb321aa4ee9481767e902cf69d1c19",
+      "bom-ref": "pkg:github/dani-garcia/vaultwarden@8c567d959512e6bd6aa7a90a06a1bba93afd5e40",
       "name": "dani-garcia/vaultwarden",
-      "version": "17e0e81874cb321aa4ee9481767e902cf69d1c19"
+      "version": "8c567d959512e6bd6aa7a90a06a1bba93afd5e40"
     }
   },
   "components": [
@@ -7151,9 +7151,10 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:cargo/openidconnect",
+      "bom-ref": "pkg:cargo/openidconnect@4.1.1",
       "name": "openidconnect",
-      "purl": "pkg:cargo/openidconnect",
+      "version": "4.1.1",
+      "purl": "pkg:cargo/openidconnect@4.1.1",
       "scope": "required",
       "properties": [
         {
@@ -7166,29 +7167,7 @@
         },
         {
           "name": "atruss:manifest_files",
-          "value": "Cargo.toml"
-        }
-      ]
-    },
-    {
-      "type": "library",
-      "bom-ref": "pkg:cargo/openidconnect@4.1.0",
-      "name": "openidconnect",
-      "version": "4.1.0",
-      "purl": "pkg:cargo/openidconnect@4.1.0",
-      "scope": "optional",
-      "properties": [
-        {
-          "name": "atruss:ecosystem",
-          "value": "cargo"
-        },
-        {
-          "name": "atruss:is_direct",
-          "value": "false"
-        },
-        {
-          "name": "atruss:manifest_files",
-          "value": "Cargo.lock"
+          "value": "Cargo.lock,Cargo.toml"
         }
       ]
     },
@@ -19527,7 +19506,7 @@
   ],
   "dependencies": [
     {
-      "ref": "pkg:github/dani-garcia/vaultwarden@17e0e81874cb321aa4ee9481767e902cf69d1c19",
+      "ref": "pkg:github/dani-garcia/vaultwarden@8c567d959512e6bd6aa7a90a06a1bba93afd5e40",
       "dependsOn": [
         "pkg:cargo/argon2@0.6.0",
         "pkg:cargo/aws-config@1.15.0",
@@ -19568,7 +19547,7 @@
         "pkg:cargo/num-traits@0.2.19",
         "pkg:cargo/opendal-http-transport-reqwest@0.60.0",
         "pkg:cargo/opendal@0.60.0",
-        "pkg:cargo/openidconnect",
+        "pkg:cargo/openidconnect@4.1.1",
         "pkg:cargo/pastey@0.2.3",
         "pkg:cargo/percent-encoding@2.3.2",
         "pkg:cargo/pico-args@0.5.0",
@@ -20915,11 +20894,7 @@
       "dependsOn": []
     },
     {
-      "ref": "pkg:cargo/openidconnect",
-      "dependsOn": []
-    },
-    {
-      "ref": "pkg:cargo/openidconnect@4.1.0",
+      "ref": "pkg:cargo/openidconnect@4.1.1",
       "dependsOn": []
     },
     {
@@ -22961,6 +22936,39 @@
   ],
   "vulnerabilities": [
     {
+      "id": "GHSA-25qv-j4h4-x525",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/GHSA-25qv-j4h4-x525"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:npm/ws@8.21.3",
+          "versions": [
+            {
+              "version": "8.21.3",
+              "status": "affected"
+            }
+          ]
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "UNREACHABLE_DORMANT"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "playwright/package-lock.json"
+        }
+      ]
+    },
+    {
       "id": "GHSA-37g9-w4hg-h9qr",
       "source": {
         "name": "OSV",
@@ -23076,6 +23084,39 @@
           "versions": [
             {
               "version": "3.2.2",
+              "status": "affected"
+            }
+          ]
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "UNREACHABLE_DORMANT"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "playwright/package-lock.json"
+        }
+      ]
+    },
+    {
+      "id": "GHSA-8862-65x6-997w",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/GHSA-8862-65x6-997w"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:npm/ws@8.21.3",
+          "versions": [
+            {
+              "version": "8.21.3",
               "status": "affected"
             }
           ]
@@ -23423,6 +23464,39 @@
       ]
     },
     {
+      "id": "GHSA-rx28-c24h-x234",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/GHSA-rx28-c24h-x234"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:npm/ws@8.21.3",
+          "versions": [
+            {
+              "version": "8.21.3",
+              "status": "affected"
+            }
+          ]
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "UNREACHABLE_DORMANT"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "playwright/package-lock.json"
+        }
+      ]
+    },
+    {
       "id": "GHSA-v6pg-v89r-w8wr",
       "source": {
         "name": "OSV",
@@ -23518,6 +23592,39 @@
         {
           "name": "atruss:manifest_file",
           "value": "Cargo.lock"
+        }
+      ]
+    },
+    {
+      "id": "GHSA-w7p6-25gg-jppr",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/GHSA-w7p6-25gg-jppr"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:npm/ws@8.21.3",
+          "versions": [
+            {
+              "version": "8.21.3",
+              "status": "affected"
+            }
+          ]
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "UNREACHABLE_DORMANT"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "playwright/package-lock.json"
         }
       ]
     },
