@@ -205,7 +205,7 @@ flowchart LR
     classDef atlasJob fill:#171c22,stroke:#8d9199,stroke-width:1px,color:#dfe3eb
     classDef atlasTarget fill:#005227,stroke:#8bd99b,stroke-width:1.5px,color:#a7f6b6
     subgraph code_modules["Code Modules"]
-        mod_b8c07399_57a1_4394_9806_32f0a393a7fb["b8c07399-57a1-4394-9806-32f0a393a7fb"]:::atlasCategory
+        mod_b5eaca81_dfab_4dbe_ac38_f58249289bc9["b5eaca81-dfab-4dbe-ac38-f58249289bc9"]:::atlasCategory
         mod_src_PublicApi["src/PublicApi"]:::atlasCategory
         mod_src_Web["src/Web"]:::atlasCategory
     end
@@ -218,8 +218,8 @@ flowchart LR
         art_src_PublicApi_Dockerfile["src/PublicApi/Dockerfile"]:::atlasWorkflow
         art_src_Web_Dockerfile["src/Web/Dockerfile"]:::atlasWorkflow
     end
-    mod_b8c07399_57a1_4394_9806_32f0a393a7fb -->|PACKAGED_BY| art_docker_compose_override_yml
-    mod_b8c07399_57a1_4394_9806_32f0a393a7fb -->|PACKAGED_BY| art_docker_compose_yml
+    mod_b5eaca81_dfab_4dbe_ac38_f58249289bc9 -->|PACKAGED_BY| art_docker_compose_override_yml
+    mod_b5eaca81_dfab_4dbe_ac38_f58249289bc9 -->|PACKAGED_BY| art_docker_compose_yml
     mod_src_PublicApi -->|PACKAGED_BY| art_docker_compose_yml
     mod_src_PublicApi -->|PACKAGED_BY| art_src_PublicApi_Dockerfile
     mod_src_Web -->|PACKAGED_BY| art_docker_compose_yml
@@ -232,8 +232,8 @@ flowchart LR
     art_src_Web_Dockerfile -->|PACKAGED_BY| art_infra_main_bicep
 ```
 
-- `b8c07399-57a1-4394-9806-32f0a393a7fb` (code_module) --[PACKAGED_BY]--> `docker-compose.override.yml` (container)
-- `b8c07399-57a1-4394-9806-32f0a393a7fb` (code_module) --[PACKAGED_BY]--> `docker-compose.yml` (container)
+- `b5eaca81-dfab-4dbe-ac38-f58249289bc9` (code_module) --[PACKAGED_BY]--> `docker-compose.override.yml` (container)
+- `b5eaca81-dfab-4dbe-ac38-f58249289bc9` (code_module) --[PACKAGED_BY]--> `docker-compose.yml` (container)
 - `src/PublicApi` (code_module) --[PACKAGED_BY]--> `docker-compose.yml` (container)
 - `src/PublicApi` (code_module) --[PACKAGED_BY]--> `src/PublicApi/Dockerfile` (container)
 - `src/Web` (code_module) --[PACKAGED_BY]--> `docker-compose.yml` (container)
